@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,10 +21,10 @@ class Script(BaseScript):
     rx_sys = re.compile(
         r"Module in slot.+?Model.*?Name:\s+(?P<platform>.+?),$", re.MULTILINE | re.DOTALL
     )
-    rx_ver = re.compile(r"System.*?Description:\s+(?P<version>.+?)\s.*$", re.MULTILINE | re.DOTALL)
+    rx_ver = re.compile(r"System.*?Description:\s+(?P<version>.+?)\s", re.MULTILINE | re.DOTALL)
     rx_ser = re.compile(r"Serial Number:\s+(?P<serial>.+?),$", re.MULTILINE | re.DOTALL)
     rx_ver1 = re.compile(
-        r"System.*?Description:\s+Alcatel-Lucent\s+(?P<ver1>\S+)\s+(?P<version>\S+)\s.*$",
+        r"System.*?Description:\s+Alcatel-Lucent\s+(?P<ver1>\S+)\s+(?P<version>\S+)\s",
         re.MULTILINE | re.DOTALL,
     )
 

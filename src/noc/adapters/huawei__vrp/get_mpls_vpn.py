@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,10 +23,12 @@ class Script(BaseScript):
     rx_int = re.compile(r"^(?:\s{,4}Interfaces :\s+|\s{6,})(?P<iface>.+?),?\s*$", re.IGNORECASE)
     rx_desc = re.compile(r"^\s+Description :\s+(?P<desc>.*)\s*", re.IGNORECASE)
     rx_import = re.compile(
-        r"^\s+Import VPN Targets :\s+(?P<rt_import>(\S+:\S+\s*){1,}|<not set>)\s*", re.IGNORECASE
+        r"^\s+Import VPN Targets :\s+(?P<rt_import>(?:(?:\S+:\S+)(?:\s+\S+:\S+)*)|<not set>)\s*",
+        re.IGNORECASE,
     )
     rx_export = re.compile(
-        r"^\s+Export VPN Targets :\s+(?P<rt_export>(\S+:\S+\s*){1,}|<not set>)\s*", re.IGNORECASE
+        r"^\s+Export VPN Targets :\s+(?P<rt_export>(?:(?:\S+:\S+)(?:\s+\S+:\S+)*)|<not set>)\s*",
+        re.IGNORECASE,
     )
     rx_rt_format = re.compile(r"(\d+\:\d+,?)+")
     rx_iface_format = re.compile(r"(\S+,?)+")

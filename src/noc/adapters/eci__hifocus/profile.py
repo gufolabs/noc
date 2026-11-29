@@ -2,7 +2,7 @@
 # Vendor: ECI http://www.ecitele.com/
 # OS:     HiFOCuS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -74,7 +74,7 @@ class Profile(BaseProfile):
             return "{shelf}/{slot}/{port}/{mani}.{layer}:{uni}".format(**match.groupdict())
         return s
 
-    rx_header = re.compile(r"(?:\=+\|?)+")
+    rx_header = re.compile(r"[=|]+")
 
     rx_column_split = re.compile(r"\s*\|\s*")
 

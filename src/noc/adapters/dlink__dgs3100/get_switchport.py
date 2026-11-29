@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,9 @@ class Script(BaseScript):
     rx_channel_description = re.compile(
         r"^(?P<interface>ch\d+)\s+((?P<description>\S+)|)$", re.MULTILINE
     )
-    rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TODO
+    rx_vlan_stack = re.compile(
+        r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE | re.MULTILINE
+    )  # TODO
 
     def execute(self):
         # Get portchannels

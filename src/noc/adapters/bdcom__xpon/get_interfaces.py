@@ -32,7 +32,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    rx_lldp = re.compile(r"(?P<ifname>^\S+):\nRx: (?P<lldp_rx>\S+)\nTx: (?P<lldp_tx>\S+)")
+    rx_lldp = re.compile(
+        r"(?P<ifname>^\S+):\nRx: (?P<lldp_rx>\S+)\nTx: (?P<lldp_tx>\S+)", re.MULTILINE
+    )
 
     types = {
         "GigaEthernet-TX": "physical",  # GigabitEthernet

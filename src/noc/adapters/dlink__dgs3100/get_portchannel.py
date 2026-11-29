@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,8 +19,8 @@ class Script(BaseScript):
     interface = IGetPortchannel
     rx_trunk = re.compile(
         r"Group ID\s+:\s+(?P<trunk>\d+)\n"
-        r"Member Port\s+:\s*(?P<members>\S+)*\n"
-        r"Active Port\s+:\s*(?P<active>\S+)*\n"
+        r"Member Port\s+:\s*(?P<members>\S+)?\n"
+        r"Active Port\s+:\s*(?P<active>\S+)?\n"
         r"Status\s+:\s+(?P<status>\S+)\s+",
         re.MULTILINE | re.DOTALL,
     )

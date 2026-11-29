@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
     rx_lag = re.compile(
-        r"^(?P<port>\S+\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)+(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
+        r"^(?P<port>\S+\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
         re.MULTILINE,
     )
 

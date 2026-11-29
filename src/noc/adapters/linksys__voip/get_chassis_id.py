@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.VoIP.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ class Script(BaseScript):
     cache = True
     interface = IGetChassisID
 
-    rx_mac = re.compile(r"^MAC Address:+(?P<mac>\S+)+Client Certificate:", re.MULTILINE)
+    rx_mac = re.compile(r"^MAC Address:(?P<mac>\S+)Client Certificate:", re.MULTILINE)
 
     def execute(self):
         mac = self.http.get("/")

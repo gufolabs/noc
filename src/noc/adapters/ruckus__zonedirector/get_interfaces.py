@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ruckus.ZoneDirector.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Python modules
@@ -17,9 +17,9 @@ class Script(BaseScript):
     interface = IGetInterfaces
 
     rx_iface = re.compile(
-        r"\s*Interface=\s+(?P<name>\S+)+\n"
-        r"\s*MAC\sAddress=\s+(?P<mac>\S+)+\n"
-        r"\s*Physical\sLink=\s+(?P<admin_status>up|down)+\n",
+        r"\s*Interface=\s+(?P<name>\S+)\n"
+        r"\s*MAC\sAddress=\s+(?P<mac>\S+)\n"
+        r"\s*Physical\sLink=\s+(?P<admin_status>up|down)\n",
         re.MULTILINE | re.DOTALL,
     )
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.CatOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.script.base import BaseScript
 from noc.sa.interfaces.igetversion import IGetVersion
 
 rx_platform = re.compile(
-    r"^Hardware\s+Version:\s+(?:\d|\.)+\s+Model:\s+(?P<platform>\S+)\s+Serial\s+#:\s+\S+$",
+    r"^Hardware\s+Version:\s+[0-9.]+\s+Model:\s+(?P<platform>\S+)\s+Serial\s+#:\s+\S+$",
     re.MULTILINE | re.DOTALL,
 )
 rx_version = re.compile(

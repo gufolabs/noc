@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class Script(BaseScript):
     rx_iface_sep = re.compile(r"^\s*(\S+) current state\s*:\s*\s*", re.MULTILINE)
     rx_line_proto = re.compile(r"Line protocol current state : (?P<o_state>UP|DOWN)", re.IGNORECASE)
     rx_mac = re.compile("Hardware address is (?P<mac>[0-9af]{4}-[0-9a-f]{4}-[0-9a-f]{4})")
-    rx_iftype = re.compile(r"^(\S+?)\d+.*$")
+    rx_iftype = re.compile(r"^(\S+?)\d+")
 
     rx_dis_ip_int = re.compile(
         r"^(?P<interface>\S+?)\s+current\s+state\s+:\s*"

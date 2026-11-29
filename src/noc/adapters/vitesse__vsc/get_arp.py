@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vitesse.VSC.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ class Script(BaseScript):
     name = "Vitesse.VSC.get_arp"
     interface = IGetARP
     rx_line = re.compile(
-        r"^(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+via\s+(?P<interface>(VLAN )?\S+):(?P<mac>\S+)",
+        r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+via\s+(?P<interface>(VLAN )?\S+):(?P<mac>\S+)",
         re.MULTILINE,
     )
 

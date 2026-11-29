@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,7 +50,7 @@ class Script(BaseScript):
     )
     rx_int_mac = re.compile(r"Current\s+address\s+is\s+(?P<mac>\S+)", re.MULTILINE | re.IGNORECASE)
     rx_int_ipv4 = re.compile(
-        r"^Internet address is (?P<address>[0-9]\S+)", re.MULTILINE | re.IGNORECASE
+        r"^Internet address is (?P<address>\d\S+)", re.MULTILINE | re.IGNORECASE
     )
     rx_int_ifindex = re.compile(
         r"^Interface index is (?P<ifindex>\d+)", re.MULTILINE | re.IGNORECASE

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Script(BaseScript):
     interface = IGetInterfaces
 
     rx_admin_status = re.compile(
-        r"Port No\s+:(?P<interface>\d+).\s*Active\s+:(?P<admin>(Yes|No)).*$",
+        r"Port No\s+:(?P<interface>\d+).\s*Active\s+:(?P<admin>(Yes|No))",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
     rx_ipif = re.compile(

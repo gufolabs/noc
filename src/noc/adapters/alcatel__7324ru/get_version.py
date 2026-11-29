@@ -2,7 +2,7 @@
 # Alcatel.7324RU.get_config
 # Author: scanbox@gmail.com
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ class Script(BaseScript):
     interface = IGetVersion
 
     rx_sys = re.compile(r"Model\s*:\s*(?P<platform>.+?)\s*$", re.MULTILINE | re.DOTALL)
-    rx_ver = re.compile(r".+?version\s*:\s*(?P<version>.+?)\s+\|.*$", re.MULTILINE | re.DOTALL)
+    rx_ver = re.compile(r".+?version\s*:\s*(?P<version>.+?)\s+\|", re.MULTILINE | re.DOTALL)
     rx_boot_ver = re.compile(r"Bootbase version: (?P<bootprom>\S+)")
     rx_hw_ver = re.compile(r"Hardware version: (?P<hw_version>\S+)")
     rx_serial = re.compile(r"Serial number: (?P<serial>\S+)")

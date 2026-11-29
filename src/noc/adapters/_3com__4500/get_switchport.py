@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Script(BaseScript):
     interface = IGetSwitchport
 
     rx_iface = re.compile(
-        r"^\s+(?P<iface>(GigabitEthernet1\/0\/\S\S|Ethernet1\/0\/\S\S?))+ current state :\s+(?P<status>(UP|DOWN|ADMINISTRATIVELY DOWN))$",
+        r"^\s+(?P<iface>(GigabitEthernet1\/0\/\S\S|Ethernet1\/0\/\S\S?)) current state :\s+(?P<status>(UP|DOWN|ADMINISTRATIVELY DOWN))$",
         re.IGNORECASE,
     )
     rx_description = re.compile(r"^.*Description:\s(?P<description>\S+)$", re.MULTILINE)

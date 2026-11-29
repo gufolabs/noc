@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_interface_status
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,9 +18,9 @@ class Script(BaseScript):
     interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
-        r"^(?P<interface>\S+).+\s+(?P<status>up|down)\s+.*$", re.IGNORECASE
+        r"^(?P<interface>\S+).+\s+(?P<status>up|down)\s+", re.IGNORECASE
     )
-    rx_digit = re.compile(r"^[0-9]+$")
+    rx_digit = re.compile(r"^\d+$")
 
     def execute_cli(self, interface=None):
         r = []

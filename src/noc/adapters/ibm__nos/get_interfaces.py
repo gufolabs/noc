@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IBM.NOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ class Script(BaseScript):
 
     rx_a_stat = re.compile(r"configuration\:\s(?P<admin_status>\w+)")
 
-    rx_o_stat = re.compile(r"^(?P<port>\S+)\s+\d+")
+    rx_o_stat = re.compile(r"^(?P<port>\S+)\s+\d+", re.MULTILINE)
 
     def get_interfaces_up(self):
         try:

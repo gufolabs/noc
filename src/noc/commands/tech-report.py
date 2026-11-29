@@ -148,7 +148,7 @@ class Command(BaseCommand):
         self.print("")
 
     REQUIREMENTS_PATH = ".requirements"
-    rx = re.compile(r"^(?P<lib_name>[a-zA-Z][-a-zA-Z0-9_]*)\[*.*]*==(?P<version>[a-zA-Z0-9.]+).*$")
+    rx = re.compile(r"^(?P<lib_name>[a-zA-Z][-a-zA-Z0-9_]*)\[*.*]*==(?P<version>[a-zA-Z0-9.]+)")
 
     def handle_dependencies(self, *args, **options):
         def lib_key(s: str) -> str:

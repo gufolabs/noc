@@ -50,11 +50,11 @@ rx_cross_dst = re.compile(
     r"(?:ODU\d+)?(?P<port>(?:Ln|Cl|IN)_?\d+)(_(?P<odu>ODU\d+)(?P<odu_idx>_\d+))?"
 )
 rx_param_match = re.compile(
-    r"(?:pt)?(?P<port>Ln_\d+|Cl_\d+|Line\d+|Client\d+|Port\d+|OSC|H\d+|C\d+|Out\d+|ComOut|Ch\d+)?(?P<c_name>\w+\d)*(\w*)"
+    r"(?:pt)?(?P<port>Ln_\d+|Cl_\d+|Line\d+|Client\d+|Port\d+|OSC|H\d+|C\d+|Out\d+|ComOut|Ch\d+)?(?P<c_name>\w+\d)?(\w*)"
     r"(?P<code>Set\S+|EnableTx|TxInfo|TxCat|RxCat|RxInfo|Source|Destination)"
 )
 rx_metric_match = re.compile(
-    r"(?P<port>Ln_\d+|Cl_\d+|Line\d+|Client\d+|Port\d+)?(?P<c_name>\w+\d)*(\w*?)"
+    r"(?P<port>Ln_\d+|Cl_\d+|Line\d+|Client\d+|Port\d+)?(?P<c_name>\w+\d)?(\w*?)"
     r"(?P<direction>In|Out|Rx|Tx)?(?P<metric>OSCPwr|AttPwr|PwrDrift|Pwr|SigPwr|Att|Gain|GainTilt|ILD|ITEC|"
     r"Temp|Time|Speed|CPUUsage|MemLoad|DiskSpace|SNR|CD|DGD|Q|FECBER|EB|ES|SES|BBE|UAS|V)"
 )

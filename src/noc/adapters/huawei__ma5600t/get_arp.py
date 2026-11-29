@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,9 +22,7 @@ class Script(BaseScript):
         r"(?P<vlan>\d+)\s+(?P<interface>\d+\s*/\d+\s*/\d+\s*).*\n",
         re.MULTILINE,
     )
-    rx_arp2 = re.compile(
-        r"^(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<mac>\S+)\s*\n", re.MULTILINE
-    )
+    rx_arp2 = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s*\n", re.MULTILINE)
 
     def execute_cli(self, **kwargs):
         r = []

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DVG.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,9 +19,9 @@ class Script(BaseScript):
     cache = True
 
     rx_platform = re.compile(
-        r"^Software \[(==|\S+ ==) Ver\(+(?P<version>\S+)\s+\S+\s+\S+\)\s+"
-        r"PId\(+\S+\)\s+Drv\(+\S+\)\s+Hw\(+(?P<platform>\S+)+\) "
-        r"(== |== (?P<hardware>\S+))+\]$",
+        r"^Software \[(==|\S+ ==) Ver\((?P<version>\S+)\s+\S+\s+\S+\)\s+"
+        r"PId\(\S+\)\s+Drv\(\S+\)\s+Hw\((?P<platform>\S+)\) "
+        r"(== |== (?P<hardware>\S+))\]$",
         re.MULTILINE,
     )
 

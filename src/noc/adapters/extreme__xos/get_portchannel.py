@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
     rx_sh_master = re.compile(
-        r"^\s+(?P<trunk>\d+)+\s+(\d+\s+)?(?P<type>\S+)\s+\S+\s+(?P<member>\d+)\s+\S\s+(?P<status>\S).+",
+        r"^\s+(?P<trunk>\d+)\s+(\d+\s+)?(?P<type>\S+)\s+\S+\s+(?P<member>\d+)\s+\S\s+(?P<status>\S).+",
         re.IGNORECASE | re.DOTALL,
     )
     rx_sh_member = re.compile(r"^\s+Members:\s+(?P<members>\S+).+", re.IGNORECASE | re.DOTALL)
