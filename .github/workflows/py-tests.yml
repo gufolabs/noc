@@ -41,7 +41,7 @@ jobs:
         run: ruff format --check --diff .
 
       - name: Check ruff
-        run: ruff check -q .
+        run: ruff check -q --no-fix .
 
   py-test:
     runs-on: ubuntu-24.04
