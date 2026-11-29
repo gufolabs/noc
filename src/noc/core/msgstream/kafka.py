@@ -58,7 +58,7 @@ class KafkaClient:
         self.loop = asyncio.get_running_loop()
         self.stub = None
         kafka_logger = logging.getLogger("kafka")
-        kafka_logger.setLevel(logging.WARN)
+        kafka_logger.setLevel(logging.WARNING)
 
     @classmethod
     async def resolve_broker(cls) -> str:
