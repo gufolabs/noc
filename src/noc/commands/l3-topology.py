@@ -10,7 +10,8 @@ import argparse
 import os
 import subprocess
 import tempfile
-from collections import defaultdict, namedtuple
+from collections import defaultdict
+from typing import Any, NamedTuple
 
 # NOC modules
 from noc.core.ip import IP
@@ -59,7 +60,13 @@ class Command(BaseCommand):
             ),
         )
 
-    SI = namedtuple("SI", ["object", "interface", "fi", "ip", "prefix"])
+    class SI(NamedTuple):
+        object: Any
+        interface: str
+        fi: Any
+        ip: Any
+        prefix: str
+
     IPv4 = "4"
     IPv6 = "6"
 

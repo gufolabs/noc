@@ -63,7 +63,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
     def has_required_params(self):
         return any(p for n, p in self.gen_parameters() if p.required)
 
-    def clean(self, __profile=None, **kwargs):
+    def clean(self, __profile=None, /, **kwargs):
         """
         Clean up all parameters except "returns"
         """
@@ -101,16 +101,16 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             return rp.clean(result)
         return result
 
-    def script_clean_input(self, __profile, **kwargs):
+    def script_clean_input(self, __profile, /, **kwargs):
         return self.clean(__profile, **kwargs)
 
-    def script_clean_result(self, __profile, result):
+    def script_clean_result(self, __profile, /, result):
         rp = getattr(self, "returns", None)
         if rp:
             return rp.script_clean_result(__profile, result)
         return result
 
-    def template_clean_result(self, __profile, result):
+    def template_clean_result(self, __profile, /, result):
         return result
 
     def requires_input(self):

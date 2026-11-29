@@ -7,7 +7,7 @@
 
 # Python modules
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Self
 
 from .base import BaseConstraint
@@ -41,7 +41,7 @@ class ConstraintSet:
             r.extend(item)
         return r
 
-    def __iter__(self) -> Iterable[BaseConstraint]:
+    def __iter__(self) -> Iterator[BaseConstraint]:
         for items in self._data.values():
             yield from items
 

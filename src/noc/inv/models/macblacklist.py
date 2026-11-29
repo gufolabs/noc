@@ -1,15 +1,15 @@
 # ----------------------------------------------------------------------
 # MACBlacklist model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import operator
-from collections import namedtuple
 from pathlib import Path
 from threading import Lock
+from typing import NamedTuple
 
 # Third-party modules
 import cachetools
@@ -25,7 +25,13 @@ from noc.inv.models.platform import Platform
 from noc.inv.models.vendor import Vendor
 
 _list_lock = Lock()
-ListItem = namedtuple("ListItem", ["from_mac", "to_mac", "is_duplicated", "is_ignored"])
+
+
+class ListItem(NamedTuple):
+    from_mac: str
+    to_mac: str
+    is_duplicated: bool
+    is_ignored: bool
 
 
 class MACBlacklistAffected(EmbeddedDocument):

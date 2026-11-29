@@ -9,7 +9,7 @@
 import argparse
 import datetime as dt
 import operator
-from collections import namedtuple
+from typing import NamedTuple
 
 # NOC modules
 from noc.config import config
@@ -18,19 +18,16 @@ from noc.core.mongo.connection import connect
 from noc.fm.models.archivedalarm import ArchivedAlarm
 from noc.sa.models.managedobject import ManagedObject
 
-Record = namedtuple(
-    "Record",
-    [
-        "timestamp",
-        "alarm_id",
-        "root_id",
-        "managed_object",
-        "address",
-        "platform",
-        "uplink1",
-        "uplink2",
-    ],
-)
+
+class Record(NamedTuple):
+    timestamp: str
+    alarm_id: object
+    root_id: object
+    managed_object: str
+    address: str
+    platform: str
+    uplink1: str
+    uplink2: str
 
 
 class Command(BaseCommand):

@@ -7,9 +7,14 @@
 
 # Python files
 # Python modules
-from collections import namedtuple
+from typing import NamedTuple
 
-H264Profile = namedtuple("H264Profile", ["name", "id", "constraint"])
+
+class H264Profile(NamedTuple):
+    name: str
+    id: int
+    constraint: int | None
+
 
 H264_PROFILES = [
     H264Profile("CBP", 66, 1),

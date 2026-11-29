@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Protocol Discriminator Source loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import enum
-from collections.abc import Iterable
+from collections.abc import Iterator
 
 from .base import BaseDiscriminatorSource, DiscriminatorDataItem
 
@@ -40,7 +40,7 @@ class ProtocolDiscriminatorSource(BaseDiscriminatorSource):
 
     name = "optical_cwdm"
 
-    def __iter__(self) -> Iterable[str]:
+    def __iter__(self) -> Iterator[str]:
         """
         Iterate over Discriminator code
         """

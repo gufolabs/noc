@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
-from collections import namedtuple
+from typing import NamedTuple
 
 # Third-party modules
 from dateutil.parser import parse as parse_date
@@ -16,6 +16,17 @@ from dateutil.parser import parse as parse_date
 from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
 from noc.sa.interfaces.igetinventory import IGetInventory
+
+
+class InvItem(NamedTuple):
+    name: str
+    num: str | int
+    parent: str | None
+    description: str | None
+    type: str | None
+    vendor: str
+    barcode: str | None
+    mnf_date: str | None
 
 
 class Script(BaseScript):
@@ -41,9 +52,7 @@ class Script(BaseScript):
         r"(?P<properties>\[Board.?Properties\]\n(?:(?:\S+\=.*|[\w\s*,\(\)\*\/\-]+)\n)+)?",
         re.MULTILINE,
     )
-    inventory_item = namedtuple(
-        "InvItem", ["name", "num", "parent", "description", "type", "vendor", "barcode", "mnf_date"]
-    )
+    inventory_item = InvItem
 
     inv_property_map = {
         "boardtype": "type",

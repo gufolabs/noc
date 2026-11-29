@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Data type validators
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ rx_objectid = re.compile(r"^[0-9a-f]{24}$")
 #
 # Validators returning boolean
 #
-def is_int(v: str | int | float | None) -> bool:
+def is_int(v: str | float | None) -> bool:
     """
     Check for valid integer
 
@@ -57,7 +57,7 @@ def is_int(v: str | int | float | None) -> bool:
     return True
 
 
-def is_float(v: str | int | float | None) -> bool:
+def is_float(v: str | float | None) -> bool:
     """
     Check for valid float
 

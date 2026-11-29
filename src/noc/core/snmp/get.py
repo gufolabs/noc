@@ -1,14 +1,14 @@
 # ----------------------------------------------------------------------
 # SNMP GET PDU generator
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import random
-from collections import namedtuple
 from collections.abc import Callable
+from typing import Any, NamedTuple
 
 # NOC modules
 from noc.core.perf import metrics
@@ -100,9 +100,13 @@ def getbulk_pdu(
     )
 
 
-GetResponse = namedtuple(
-    "GetResponse", ["community", "request_id", "error_status", "error_index", "varbinds"]
-)
+class GetResponse(NamedTuple):
+    community: Any
+    request_id: Any
+    error_status: int
+    error_index: int
+    varbinds: list
+
 
 _DisplayHints = dict[str, Callable[[str, bytes], str | bytes]]
 _ResponseParser = Callable[[bytes, _DisplayHints | None], GetResponse]

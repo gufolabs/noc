@@ -73,7 +73,7 @@ class ConfigProxy:
         self.__base = base
         self.__override = override
 
-    def __getattribute__(self, __name: str) -> Any:
+    def __getattribute__(self, __name: str, /) -> Any:
         if __name.startswith("_"):
             return super().__getattribute__(__name)
         v = self.__override.get(__name, config_proxy_sentinel)

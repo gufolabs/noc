@@ -7,6 +7,7 @@
 
 # Python modules
 from types import TracebackType
+from typing import Self
 
 # Third-party modules
 import pytest
@@ -58,7 +59,7 @@ class ErrContext:
     def __init__(self, msg: str | None = None) -> None:
         self._msg = msg
 
-    def __enter__(self) -> ErrContext:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(

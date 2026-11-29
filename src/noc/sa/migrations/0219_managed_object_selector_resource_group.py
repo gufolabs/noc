@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # ManagedObjectSelector ResourceGroup
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import defaultdict, namedtuple
+from collections import defaultdict
 from typing import NamedTuple
 
 # Third-party modules
@@ -19,31 +19,31 @@ from noc.core.migration.base import BaseMigration
 from noc.core.mongo.connection import get_db
 from noc.core.validators import is_objectid
 
-selector = namedtuple(
-    "MOSSelector",
-    [
-        "id",
-        "name",
-        "description",
-        "filter_id",
-        "filter_name",
-        "filter_profile",
-        "filter_address",
-        "filter_administrative_domain_id",
-        "filter_description",
-        "filter_prefix_id",
-        "filter_object_profile_id",
-        "filter_vrf_id",
-        "filter_vc_domain_id",
-        "filter_pool",
-        "filter_vendor",
-        "filter_platform",
-        "filter_version",
-        "filter_tt_system",
-        "filter_labels",
-        "source_combine_method",
-    ],
-)
+
+class MOSSelector(NamedTuple):
+    id: str
+    name: str
+    description: str
+    filter_id: str
+    filter_name: str
+    filter_profile: str
+    filter_address: str
+    filter_administrative_domain_id: str
+    filter_description: str
+    filter_prefix_id: str
+    filter_object_profile_id: str
+    filter_vrf_id: str
+    filter_vc_domain_id: str
+    filter_pool: str
+    filter_vendor: str
+    filter_platform: str
+    filter_version: str
+    filter_tt_system: str
+    filter_labels: str
+    source_combine_method: str
+
+
+selector = MOSSelector
 BULK = 10000
 
 

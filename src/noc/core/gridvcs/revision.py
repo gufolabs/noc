@@ -1,11 +1,17 @@
 # ----------------------------------------------------------------------
 #  GridVCS object revision
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import namedtuple
+from typing import NamedTuple
 
-Revision = namedtuple("Revision", ["id", "ts", "ft", "compress", "length"])
+
+class Revision(NamedTuple):
+    id: str
+    ts: str
+    ft: str
+    compress: str | None
+    length: int

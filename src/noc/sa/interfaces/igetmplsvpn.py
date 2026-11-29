@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IGetMPLSVPN interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -61,7 +61,7 @@ class IGetMPLSVPN(BaseInterface):
             vpn["vpn_id"] = get_vpn_id(vpn)
         return result
 
-    def script_clean_result(self, __profile, result):
+    def script_clean_result(self, __profile, /, result):
         """
         Inject vpn_id
         :return:

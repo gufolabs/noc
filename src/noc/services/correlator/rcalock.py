@@ -9,6 +9,7 @@
 import asyncio
 import datetime as dt
 import random
+from typing import Self
 
 # Third-party modules
 import pymongo
@@ -52,7 +53,7 @@ class RCALock:
         coll.create_index([("items", pymongo.ASCENDING)], unique=True)
         coll.create_index([("expires", pymongo.ASCENDING)], expireAfterSeconds=0)
 
-    async def __aenter__(self) -> RCALock:
+    async def __aenter__(self) -> Self:
         await self.acquire()
         return self
 

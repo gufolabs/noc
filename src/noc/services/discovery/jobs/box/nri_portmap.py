@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # NRI Portmapper check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import namedtuple
+from typing import NamedTuple
 
 # Third-party modules
 from mongoengine.queryset.visitor import Q
@@ -19,7 +19,10 @@ from noc.inv.models.interface import Interface
 from noc.inv.models.sensor import Sensor
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
-IFHint = namedtuple("IFHint", ("name", "ifindex"))
+
+class IFHint(NamedTuple):
+    name: str
+    ifindex: int | str | None
 
 
 class NRIPortmapperCheck(DiscoveryCheck):

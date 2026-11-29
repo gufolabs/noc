@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # Interaction Audit
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import enum
-from collections import namedtuple
+from typing import NamedTuple
 
 # NOC modules
 from noc.config import config
@@ -17,7 +17,10 @@ TTL_LOGIN = config.audit.login_ttl
 TTL_REBOOT = config.audit.reboot_ttl
 TTL_CONFIG = config.audit.config_changed_ttl
 
-InteractionSetting = namedtuple("InteractionSetting", ["ttl", "text"])
+
+class InteractionSetting(NamedTuple):
+    ttl: int
+    text: str
 
 
 CONFIGS = {

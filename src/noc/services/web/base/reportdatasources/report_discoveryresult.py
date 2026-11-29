@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectDiscoveryResult datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -130,7 +130,7 @@ class ReportDiscoveryResult(BaseReportColumn):
         # return list(r.values())
 
     def convert(self, val):
-        dresult = namedtuple("DResult", self.ATTRS)
+        dresult = namedtuple("DResult", self.ATTRS)  # noqa: PYI024  # Fields are determined at runtime
         dresult.__new__.__defaults__ = ("",) * len(dresult._fields)
         for x in val:
             r = x["job"][0].get("problems")

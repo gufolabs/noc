@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Protocol Discriminator Source loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import itertools
-from collections.abc import Iterable
+from collections.abc import Iterator
 
 # NOC modules
 from noc.core.discriminator import LambdaDiscriminator
@@ -33,7 +33,7 @@ class OpticalDWDMDiscriminatorSource(BaseDiscriminatorSource):
         194.75: 1539.37,
     }
 
-    def __iter__(self) -> Iterable[str]:
+    def __iter__(self) -> Iterator[str]:
         """
         Iterate over Discriminator code
         """

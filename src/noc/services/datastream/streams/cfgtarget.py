@@ -1,14 +1,13 @@
 # ----------------------------------------------------------------------
 # cfgtrap datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import namedtuple
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, NamedTuple
 
 # NOC modules
 from noc.core.datastream.base import DataStream
@@ -24,52 +23,45 @@ from noc.sa.models.service import Service
 from noc.wf.models.state import State
 
 
-class Target(
-    namedtuple(
-        "Target",
-        [
-            "mo_id",
-            "name",
-            "bi_id",
-            "state",
-            "pool",
-            "fm_pool",
-            "sa_profile",
-            "adm_domain",
-            "adm_domain_name",
-            "adm_domain_remote_system",
-            "adm_domain_remote_id",
-            "mappings",
-            "remote_system",
-            "remote_id",
-            "address",
-            "labels",
-            "effective_labels",
-            "trap_community",
-            "trap_source_ip",
-            "trap_source_type",
-            "event_processing_policy",
-            "mop_event_processing_policy",
-            "mop_trapcollector_storm_policy",
-            "mop_trapcollector_storm_threshold",
-            "syslog_source_ip",
-            "syslog_source_type",
-            "syslog_archive_policy",
-            "mop_syslog_archive_policy",
-            "time_pattern",
-            "enable_ping",
-            "ping_interval",
-            "ping_policy",
-            "ping_size",
-            "ping_count",
-            "ping_timeout_ms",
-            "ping_time_expr_policy",
-            "report_ping_rtt",
-            "report_ping_attempts",
-        ],
-    )
-):
-    __slots__ = ()
+class Target(NamedTuple):
+    mo_id: str
+    name: str
+    bi_id: str
+    state: str
+    pool: str
+    fm_pool: str
+    sa_profile: str | None
+    adm_domain: str | None
+    adm_domain_name: str | None
+    adm_domain_remote_system: str | None
+    adm_domain_remote_id: str | None
+    mappings: list[dict[str, Any]] | None
+    remote_system: str | None
+    remote_id: str | None
+    address: str
+    labels: list[str]
+    effective_labels: list[str]
+    trap_community: str
+    trap_source_ip: str
+    trap_source_type: str
+    event_processing_policy: str
+    mop_event_processing_policy: str
+    mop_trapcollector_storm_policy: str
+    mop_trapcollector_storm_threshold: int
+    syslog_source_ip: str
+    syslog_source_type: str
+    syslog_archive_policy: str
+    mop_syslog_archive_policy: str
+    time_pattern: str
+    enable_ping: bool
+    ping_interval: int
+    ping_policy: str
+    ping_size: int
+    ping_count: int
+    ping_timeout_ms: int
+    ping_time_expr_policy: str
+    report_ping_rtt: int
+    report_ping_attempts: int
 
     @property
     def opaque_data(self):

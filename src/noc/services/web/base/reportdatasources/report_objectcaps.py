@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectHostname datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -45,7 +45,7 @@ class ReportObjectCaps(BaseReportColumn):
     def extract(self):
         # load(self, mo_ids, attributes):
         # Namedtuple caps, for save
-        Caps = namedtuple("Caps", list(self.ATTRS))
+        Caps = namedtuple("Caps", list(self.ATTRS))  # noqa: PYI024  # Fields are determined at runtime
         Caps.__new__.__defaults__ = ("",) * len(Caps._fields)
 
         mo_ids = self.sync_ids[:]
