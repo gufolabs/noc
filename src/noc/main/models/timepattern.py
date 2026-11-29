@@ -87,4 +87,4 @@ class TimePattern(NOCModel):
 
 # Avoid circular references
 # No delete, fixed 'TimePattern' object has no attribute 'timepatternterm_set'
-from .timepatternterm import TimePatternTerm  # noqa
+from .timepatternterm import TimePatternTerm  # noqa: F401

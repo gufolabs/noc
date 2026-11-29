@@ -320,7 +320,7 @@ def test_strip_html_tags(expected: str) -> None:
     [
         (
             [
-                '<?xml version="1.0" encoding="UTF-8" ?><response><action><row><a>1</a><b>2</b></row><row><a>3</a><b>4</b></row></action></response>'  # noqa
+                '<?xml version="1.0" encoding="UTF-8" ?><response><action><row><a>1</a><b>2</b></row><row><a>3</a><b>4</b></row></action></response>'
             ],
             [{"a": "1", "b": "2"}, {"a": "3", "b": "4"}],
         )

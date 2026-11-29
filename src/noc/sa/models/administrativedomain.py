@@ -206,4 +206,4 @@ class AdministrativeDomain(NOCModel):
 
 
 if TYPE_CHECKING:
-    from noc.inv.models.networksegment import NetworkSegment  # noqa
+    from noc.inv.models.networksegment import NetworkSegment  # noqa: I001

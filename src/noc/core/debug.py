@@ -203,7 +203,7 @@ def format_frames(frames, reverse=config.traceback.reverse):
                     pv = smart_text(repr(v))
                     if len(pv) > 72:
                         pv = "\n" + pprint.pformat(v)
-                except:  # noqa
+                except:
                     pv = "repr() failed"
                 r.append(f"{n:>20} = {pv}")
         else:
@@ -252,7 +252,7 @@ def get_traceback(reverse=config.traceback.reverse, fp=None, exc_info=None):
     t, v, tb = exc_info
     try:
         check_fatal_errors(t, v)
-    except:  # noqa
+    except:
         logger.error("Check fatal error raise exception. Skipping...")
     now = dt.datetime.now()
     r = [

@@ -454,7 +454,7 @@ class ServiceSummary(Document):
                     "summary": {"$sum": "$summary.summary"},
                 }
             },
-        ]  # noqa
+        ]
         try:
             for doc in ServiceSummary._get_collection().aggregate(pipeline):
                 profile = doc["_id"]["profile"]

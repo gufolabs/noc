@@ -213,6 +213,7 @@ select = [
   "INT", # flake8-gettext
   "ISC", # flake8-implicit-str-concat
   "LOG", # flake8-logging
+  "PGH", # pygrep-hooks
   "PIE", # flake8-pie
   "PLC", # pylint
   "PLE", # pylint

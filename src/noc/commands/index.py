@@ -30,7 +30,7 @@ class Command(BaseCommand):
             help="Output format",
         )
         # Rebuild parameters
-        rebuild_parser = subparsers.add_parser("rebuild", help="Rebuild index")  # noqa
+        rebuild_parser = subparsers.add_parser("rebuild", help="Rebuild index")  # noqa: F841
 
     def handle(self, cmd, *args, **options):
         connect()

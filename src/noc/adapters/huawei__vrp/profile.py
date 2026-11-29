@@ -157,7 +157,7 @@ class Profile(BaseProfile):
                     lambda s: s == 0,
                     [
                         (int(a) > int(b)) - (int(a) < int(b))
-                        for a, b in zip(a, b)  # noqa
+                        for a, b in zip(a, b)
                         if a is not None and b is not None
                     ],
                 )

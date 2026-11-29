@@ -62,7 +62,7 @@ class Command(BaseCommand):
         import_parser.add_argument("--path", help="Path name")
         import_parser.add_argument("paths", nargs=argparse.REMAINDER, help="Path to imported beef")
         # list command
-        list_parser = subparsers.add_parser("list")  # noqa
+        list_parser = subparsers.add_parser("list")
         list_parser.add_argument("--storage", help="External storage name or url")
         list_parser.add_argument("--path", help="Beef UUID or path name")
         # test command

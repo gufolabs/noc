@@ -281,7 +281,7 @@ class MonMapCard(BaseCard):
                                 html1 = "<td style='padding-right: 15px;'><span class='badge' style='color: %s;cursor: pointer;' id='%s-%s'>%s</span></td>"
                                 badge.append(
                                     html1
-                                    % (  # noqa
+                                    % (
                                         self.color_map.get(color, self.color_map["default"]),
                                         pv.id,
                                         color,

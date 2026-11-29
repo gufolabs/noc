@@ -194,4 +194,4 @@ class KBEntry(NOCModel):
 
 
 # No delete, fixed 'KBEntry' object has no attribute 'kbentryattachment_set'
-from .kbentryattachment import KBEntryAttachment  # noqa
+from .kbentryattachment import KBEntryAttachment  # noqa: F401

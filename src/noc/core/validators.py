@@ -15,7 +15,7 @@ try:
     # Third-party modules
     from django.forms import ValidationError
 # pragma: no cover
-except Exception:  # noqa
+except Exception:
     pass
 # NOC modules
 from noc.core.mac import MAC

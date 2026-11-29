@@ -26,7 +26,7 @@ from noc.main.models.template import Template
 from noc.sa.models.managedobject import (
     CREDENTIAL_CACHE_VERSION,
     ManagedObject,
-)  # noqa Do not delete
+)  # Do not delete
 from noc.sa.models.profile import Profile
 from noc.wf.models.state import State
 
@@ -240,7 +240,7 @@ class SAEAPI(JSONRPCAPI):
             password = ap_password
             super_password = ap_super_password
             snmp_ro = ap_snmp_ro
-            snmp_rw = ap_snmp_rw  # noqa just to be
+            snmp_rw = ap_snmp_rw  # noqa: F841
             snmp_security_level = ap_snmp_security_level
             snmp_username = ap_snmp_username
             snmp_auth_proto = ap_snmp_auth_proto

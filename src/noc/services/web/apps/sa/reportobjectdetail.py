@@ -404,9 +404,9 @@ class ReportObjectDetailApplication(ExtApplication):
             else:
                 mo_continer = ("",)
             if roa:
-                serial, hw_ver, boot_prom, patch = next(roa)[0]  # noqa
+                serial, hw_ver, boot_prom, patch = next(roa)[0]
             else:
-                serial, hw_ver, boot_prom, patch = "", "", "", ""  # noqa
+                serial, hw_ver, boot_prom, patch = "", "", "", ""
             r.append(
                 translate_row(
                     row(
