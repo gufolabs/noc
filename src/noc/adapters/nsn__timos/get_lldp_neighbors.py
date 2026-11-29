@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_lldp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -38,6 +38,7 @@ class Script(BaseScript):
     interface = IGetLLDPNeighbors
 
     rx_some = re.compile(r"^(?P<port>((esat-|)\d+/\d+/(c\d+|\d+)(/\d+|/u\d+|)|\w+\/\d+))\s+")
+    rx_port_name_spaces = re.compile(r"\n|\s+")
 
     rx_local_lldp = re.compile(r"""\s+?:\s(?P<local_interface_id>.+?)\s""")
     rx_remote_info = re.compile(
@@ -70,7 +71,7 @@ class Script(BaseScript):
             #                         30:2F:34:38
             #                       "XGigabitEthernet0/0/48"
             remote_port_name1, _remote_port__name2 = port.rsplit("\n", 1)
-            remote_port_name1 = re.sub(r"\n|\s+", "", remote_port_name1)
+            remote_port_name1 = Script.rx_port_name_spaces.sub("", remote_port_name1)
             return codecs.decode(remote_port_name1.strip().replace(":", ""), "hex").decode()
         if port_type == "7":
             return port.replace("\n", "")

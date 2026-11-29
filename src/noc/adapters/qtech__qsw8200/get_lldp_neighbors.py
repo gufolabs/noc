@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW8200.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,6 +25,7 @@ from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
 class Script(BaseScript):
     name = "Qtech.QSW8200.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
+    rx_descr_newlines = re.compile(r"\n\s{10,}")
 
     rx_int = re.compile(
         r"^(?P<interface>\S+) has\s+1 remotes:\s*\n"
@@ -77,12 +78,14 @@ class Script(BaseScript):
                 r["neighbors"][0]["remote_system_name"] = system_name
             system_descr = match.group("system_descr").strip()
             if system_descr and system_descr != "N/A":
-                r["neighbors"][0]["remote_system_description"] = re.sub(
-                    r"\n\s{10,}", "", system_descr
+                r["neighbors"][0]["remote_system_description"] = self.rx_descr_newlines.sub(
+                    "", system_descr
                 )
             port_descr = match.group("port_descr").strip()
             if port_descr and port_descr != "N/A":
-                r["neighbors"][0]["remote_port_description"] = re.sub(r"\n\s{10,}", "", port_descr)
+                r["neighbors"][0]["remote_port_description"] = self.rx_descr_newlines.sub(
+                    "", port_descr
+                )
             cap = 0
             caps = match.group("caps").strip()
             if caps and caps != "N/A":

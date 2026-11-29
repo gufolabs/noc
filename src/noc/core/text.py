@@ -14,6 +14,7 @@ from typing import Any, overload
 
 rx_header_start = re.compile(r"^\s*[-=]+[\s\+]+[-=]+")
 rx_col = re.compile(r"^([\s\+]*)([\-]+|[=]+)")
+rx_xml_item = re.compile(r"<([^\]+])>(.*?)</\1>", re.DOTALL | re.IGNORECASE)
 
 
 def default_line_wrapper(p_line: str) -> str:
@@ -189,15 +190,15 @@ def xml_to_table(s: str, root: str, row: str) -> list[dict[str, str]]:
     [{'a': '1', 'b': '2'}, {'a': '3', 'b': '4'}]
     """
     # Detect root element
-    match = re.search(rf"<{root}>(.*)</{root}>", s, re.DOTALL | re.IGNORECASE)
+    root_re = re.compile(rf"<{root}>(.*)</{root}>", re.DOTALL | re.IGNORECASE)
+    match = root_re.search(s)
     if not match:
         return []
     s = match.group(1)
     row_re = re.compile(rf"<{row}>(.*?)</{row}>", re.DOTALL | re.IGNORECASE)
-    item_re = re.compile(r"<([^\]+])>(.*?)</\1>", re.DOTALL | re.IGNORECASE)
     r: list[dict[str, str]] = []
     for m in [x for x in row_re.split(s) if x]:
-        data = item_re.findall(m)
+        data = rx_xml_item.findall(m)
         if data:
             r.append(dict(data))
     return r

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8100.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,6 +32,7 @@ class Script(BaseScript):
     name = "AlliedTelesis.AT8100.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
 
+    rx_spaces = re.compile(r"\s+")
     rx_lldp = re.compile(
         r"^\s+Local (?P<local_port>port\S+):\n"
         r"^\s+Neighbors table last updated \d+ hrs \d+ mins \d+ secs ago\n"
@@ -91,10 +92,10 @@ class Script(BaseScript):
                 n["remote_system_name"] = system_name
             system_description = match.group("system_description").strip()
             if system_description and system_description != "[not advertised]":
-                n["remote_system_description"] = re.sub(r"\s+", " ", system_description)
+                n["remote_system_description"] = self.rx_spaces.sub(" ", system_description)
             port_description = match.group("port_description").strip()
             if port_description and port_description != "[not advertised]":
-                n["remote_port_description"] = re.sub(r"\s+", " ", port_description)
+                n["remote_port_description"] = self.rx_spaces.sub(" ", port_description)
             iface["neighbors"].append(n)
             r.append(iface)
         return r

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,6 +46,7 @@ class Script(BaseScript):
     name = "DLink.DxS_Industrial_CLI.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
 
+    rx_newlines = re.compile(r"\n\s*")
     rx_entity = re.compile(
         r"^\s+Chassis ID Subtype\s+:(?P<chassis_id_type>.+)\s*\n"
         r"^\s+Chassis ID\s+:(?P<chassis_id>.+)\s*\n"
@@ -108,14 +109,16 @@ class Script(BaseScript):
                     n["remote_port"] = IPv4Parameter().clean(n["remote_port"])
 
                 if m.group("port_description").strip():
-                    n["remote_port_description"] = re.sub(
-                        r"\n\s*", "", m.group("port_description").strip()
+                    n["remote_port_description"] = self.rx_newlines.sub(
+                        "", m.group("port_description").strip()
                     )
                 if m.group("system_name").strip():
-                    n["remote_system_name"] = re.sub(r"\n\s*", "", m.group("system_name").strip())
+                    n["remote_system_name"] = self.rx_newlines.sub(
+                        "", m.group("system_name").strip()
+                    )
                 if m.group("system_description").strip():
-                    n["remote_system_description"] = re.sub(
-                        r"\n\s*", "", m.group("system_description").strip()
+                    n["remote_system_description"] = self.rx_newlines.sub(
+                        "", m.group("system_description").strip()
                     )
                 caps = lldp_caps_to_bits(
                     m.group("system_capabilities").split(","),

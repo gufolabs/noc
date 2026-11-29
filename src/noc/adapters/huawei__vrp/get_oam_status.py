@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------
 # Huawei.VRP.get_oam_status
 # ---------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------
 
@@ -34,7 +34,7 @@ class Script(BaseScript):
             v = self.cli("display efm all")
         except self.CLISyntaxError:
             raise self.NotSupportedError
-        oams = re.findall(self.oam_splitter, v)
+        oams = self.oam_splitter.findall(v)
         if not oams:
             return []
         for l in oams:

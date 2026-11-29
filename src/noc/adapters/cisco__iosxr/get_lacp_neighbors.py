@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,11 +16,14 @@ from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
 class Script(BaseScript):
     name = "Cisco.IOSXR.get_lacp_neighbors"
     interface = IGetLACPNeighbors
-    pattern_split_1 = r"^(\s+[-]+)+$"
-    pattern_split_2 = r"^\s+Link is.+"
+    pattern_split_1 = re.compile(r"^(\s+[-]+)+$")
+    pattern_split_2 = re.compile(r"^\s+Link is.+")
     split_group_re = re.compile(r"\nBundle-\w+(\d+)")
     split_group2_re = re.compile(r"\nBundle-\D+(\d+)")
     split_group3_re = re.compile(r"\n?[-]{5,}")
+    rx_partner_system = re.compile(r"Partner system:.+")
+    rx_partner_port = re.compile(r"Partner port:.+")
+    rx_actor_port = re.compile(r"Actor port:.+")
 
     rx_sys_id = re.compile(
         r"\s*(?P<sys_id>\w{2}-\w{2}-\w{2}-\w{2}-\w{2}-\w{2})",
@@ -43,7 +46,7 @@ class Script(BaseScript):
             for l in block.splitlines():
                 if not l:
                     continue
-                if re.match(self.pattern_split_1, l) or re.match(self.pattern_split_2, l):
+                if self.pattern_split_1.match(l) or self.pattern_split_2.match(l):
                     continue
                 l_l = l.split()
                 if table:
@@ -69,13 +72,13 @@ class Script(BaseScript):
                     continue
 
                 for l in sub_block.splitlines():
-                    if re.match(r"Partner system:.+", l):
+                    if self.rx_partner_system.match(l):
                         l_l = l.split()
                         dc_bundle["remote_system_id"] = l_l[3]
-                    elif re.match(r"Partner port:.+", l):
+                    elif self.rx_partner_port.match(l):
                         l_l = l.split()
                         dc_bundle["remote_port_id"] = int(l_l[3], 16)
-                    elif re.match(r"Actor port:.+", l):
+                    elif self.rx_actor_port.match(l):
                         l_l = l.split()
                         actor_port = int(l_l[3], 16)
 

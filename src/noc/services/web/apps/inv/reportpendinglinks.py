@@ -16,6 +16,14 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.cache.base import cache
+
+rx_nf = re.compile(r"Remote object '(.*?)' is not found")
+rg_pending_link = re.compile(
+    r"Pending\slink:\s(?P<local_iface>.+?)(\s-\s)(?P<remote_mo>.+?):(?P<remote_iface>\S+)",
+    re.IGNORECASE,
+)
+
+# NOC modules
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
 from noc.inv.models.discoveryid import DiscoveryID
@@ -44,11 +52,6 @@ class ReportPendingLinks:
     @staticmethod
     def load(ids, ignore_profiles=None, filter_exists_link=False):
         problems = defaultdict(dict)  # id -> problem
-        rx_nf = re.compile(r"Remote object '(.*?)' is not found")
-        rg = re.compile(
-            r"Pending\slink:\s(?P<local_iface>.+?)(\s-\s)(?P<remote_mo>.+?):(?P<remote_iface>\S+)",
-            re.IGNORECASE,
-        )
         mos_job = [
             f"discovery-noc.services.discovery.jobs.box.job.BoxDiscoveryJob-{int(mo_id)}"
             for mo_id in ids
@@ -126,7 +129,7 @@ class ReportPendingLinks:
                             }
                         }
                     if "Pending link:" in discovery["problems"]["lldp"][iface]:
-                        pend_str = rg.search(discovery["problems"]["lldp"][iface])
+                        pend_str = rg_pending_link.search(discovery["problems"]["lldp"][iface])
                         if not pend_str:
                             continue
                         try:
@@ -162,6 +165,10 @@ class ReportPendingLinks:
 
 class ReportDiscoveryTopologyProblemApplication(SimpleReport):
     title = t("app-title-reportpendinglinks")
+    rx_remote_id = re.compile(
+        r"'remote_chassis_id': u'(?P<rem_ch_id>\S+)'.+'remote_system_name': u'(?P<rem_s_name>\S+)'",
+        re.IGNORECASE,
+    )
 
     def get_form(self):
         class ReportForm(forms.Form):
@@ -193,10 +200,6 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
         filter_ignore_iface=True,
         **kwargs,
     ):
-        rn = re.compile(
-            r"'remote_chassis_id': u'(?P<rem_ch_id>\S+)'.+'remote_system_name': u'(?P<rem_s_name>\S+)'",
-            re.IGNORECASE,
-        )
         problem = {
             "Not found iface on remote": "->",
             "Not found local iface on remote": "<-",
@@ -241,7 +244,7 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
                     )
                 )
                 if problems[mo_id][iface]["problem"] == "Remote object is not found":
-                    match = rn.findall(problems[mo_id][iface]["remote_id"])
+                    match = self.rx_remote_id.findall(problems[mo_id][iface]["remote_id"])
                     if match:
                         not_found[match[0]] += 1
                 elif problems[mo_id][iface]["problem"] == "Not found iface on remote":

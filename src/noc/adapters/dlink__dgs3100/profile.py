@@ -16,6 +16,8 @@ from noc.core.profile.base import BaseProfile
 
 class Profile(BaseProfile):
     name = "DLink.DGS3100"
+    rx_group = re.compile(r"(?P<prefix>[ch\d\:]+)\((?P<range>[\d\-,]+)\)")
+    rx_range = re.compile(r"(?P<interface>[\d]+)(?P<comma>[-,])?")
     pattern_more = [
         (rb"CTRL\+C.+?a All", b"a"),
         (rb"CTRL\+C.+?a ALL ", b"a"),
@@ -69,17 +71,15 @@ class Profile(BaseProfile):
         Open brackets in expression
         "1:(1-2,5,7-9),ch(2,4-5)" -> "1:1-1:2,1:5,1:7-1:9,ch2,ch4-ch5"
         """
-        rx_group = re.compile(r"(?P<prefix>[ch\d\:]+)\((?P<range>[\d\-,]+)\)")
-        rx_range = re.compile(r"(?P<interface>[\d]+)(?P<comma>[-,])?")
         list_in = str
         list_out = list_in
-        for match in rx_group.finditer(list_in):
+        for match in self.rx_group.finditer(list_in):
             group = match.group()
             # group = prefix + "(" + range + ")"
             prefix = match.group("prefix")
             range = match.group("range")
             convert_group = ""
-            for match in rx_range.finditer(range):
+            for match in self.rx_range.finditer(range):
                 interface = match.group("interface")
                 comma = match.group("comma")
                 convert_group += prefix + interface

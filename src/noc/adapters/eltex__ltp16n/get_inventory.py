@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,6 +18,7 @@ class Script(BaseScript):
     name = "Eltex.LTP16N.get_inventory"
     interface = IGetInventory
     cache = True
+    rx_trailing_spaces = re.compile(r"\s+$")
 
     rx_platform = re.compile(
         r"^\s*([Tt][Yy][Pp][Ee]|Device\s+name):\s+(?P<part_no>\S+)\s*\n"
@@ -61,9 +62,9 @@ class Script(BaseScript):
                     {
                         "type": "XCVR",
                         "number": id,
-                        "vendor": re.sub(r"\s+$", "", vendor),
-                        "part_no": re.sub(r"\s+$", "", part_no),
-                        "revision": re.sub(r"\s+$", "", revision),
+                        "vendor": self.rx_trailing_spaces.sub("", vendor),
+                        "part_no": self.rx_trailing_spaces.sub("", part_no),
+                        "revision": self.rx_trailing_spaces.sub("", revision),
                     }
                 )
 
@@ -77,9 +78,9 @@ class Script(BaseScript):
                     {
                         "type": "XCVR",
                         "number": str(id + count_ports[1]),
-                        "vendor": re.sub(r"\s+$", "", vendor),
-                        "part_no": re.sub(r"\s+$", "", part_no),
-                        "revision": re.sub(r"\s+$", "", revision),
+                        "vendor": self.rx_trailing_spaces.sub("", vendor),
+                        "part_no": self.rx_trailing_spaces.sub("", part_no),
+                        "revision": self.rx_trailing_spaces.sub("", revision),
                     }
                 )
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -41,6 +41,7 @@ class Script(BaseScript):
     ChassisId field
     """
     rx_lldp = re.compile(r"^port(?P<port>\d+)\s+(?P<chassis_id>\S+)", re.MULTILINE)
+    rx_lldp_newlines = re.compile(r"\n\s{30}")
     rx_int = re.compile(
         r"^P(ort\s+port)?(?P<interface>\d+)\s+has\s+1\s+remotes:\s*\n"
         r"(^\s*\n)?"
@@ -124,15 +125,15 @@ class Script(BaseScript):
             if match.group("port_descr").strip():
                 p = match.group("port_descr").strip()
                 if p != "N/A":
-                    neighbor["remote_port_description"] = re.sub(r"\n\s{30}", "", p)
+                    neighbor["remote_port_description"] = self.rx_lldp_newlines.sub("", p)
             if match.group("sys_name").strip():
                 p = match.group("sys_name").strip()
                 if p != "N/A":
-                    neighbor["remote_system_name"] = re.sub(r"\n\s{30}", "", p)
+                    neighbor["remote_system_name"] = self.rx_lldp_newlines.sub("", p)
             if match.group("sys_descr").strip():
                 p = match.group("sys_descr").strip()
                 if p != "N/A":
-                    neighbor["remote_system_description"] = re.sub(r"\n\s{30}", "", p)
+                    neighbor["remote_system_description"] = self.rx_lldp_newlines.sub("", p)
             caps = lldp_caps_to_bits(
                 match.group("caps").strip().split(","),
                 {

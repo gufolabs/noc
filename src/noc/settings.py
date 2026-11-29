@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Django settings
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -51,9 +51,12 @@ DATETIME_FORMAT = config.date_time_formats.datetime_format
 # Set up date input formats
 DATE_INPUT_FORMATS = ["%Y-%m-%d"]
 if config.date_time_formats.date_format != DATE_INPUT_FORMATS[0]:
+    rx_date_input_format = re.compile(r"[^./: ]")
     DATE_INPUT_FORMATS.insert(
         0,
-        re.sub("[^./: ]", lambda match: f"%{match.group(0)}", config.date_time_formats.date_format),
+        rx_date_input_format.sub(
+            lambda match: f"%{match.group(0)}", config.date_time_formats.date_format
+        ),
     )
 SITE_ID = 1
 

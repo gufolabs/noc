@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,6 +27,7 @@ class Script(BaseScript):
     interface = IGetLLDPNeighbors
 
     rx_neighbor = re.compile(r"^(?P<local_interface>x?gei[_\-]\d+/\d+/\d+)\s+", re.MULTILINE)
+    rx_sysdescr_newlines = re.compile(r"\n\s{20,30}")
     rx_detail = re.compile(
         r"^Chassis ID: (?P<chassis_id>\S+) \| (?P<chassis_id_type>.+)\n"
         r"^Peer Port: (?P<port_id>\S+) \| (?P<port_id_type>.+)\n"
@@ -94,8 +95,8 @@ class Script(BaseScript):
                 n["remote_system_name"] = match1.group("system_name").strip()
             if match1.group("system_descr") and match1.group("system_descr").strip():
                 n["remote_system_description"] = match1.group("system_descr").strip()
-                n["remote_system_description"] = re.sub(
-                    r"\n\s{20,30}", "", n["remote_system_description"]
+                n["remote_system_description"] = self.rx_sysdescr_newlines.sub(
+                    "", n["remote_system_description"]
                 )
             i["neighbors"].append(n)
             r.append(i)

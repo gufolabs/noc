@@ -47,6 +47,8 @@ class Script(BaseScript):
     name = "DLink.DxS.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
 
+    rx_descr_newlines = re.compile(r"\n\s{49}")
+    rx_caps_spaces = re.compile(r"\s{49,50}")
     rx_port = re.compile(
         r"^Port ID : (?P<port>\S+)\s*\n"
         r"^-+\s*\n"
@@ -234,16 +236,16 @@ class Script(BaseScript):
 
                 if m.group("port_description").strip():
                     p = m.group("port_description").strip()
-                    n["remote_port_description"] = re.sub(r"\n\s{49}", "", p)
+                    n["remote_port_description"] = self.rx_descr_newlines.sub("", p)
                 if m.group("system_name").strip():
                     p = m.group("system_name").strip()
-                    n["remote_system_name"] = re.sub(r"\n\s{49}", "", p)
+                    n["remote_system_name"] = self.rx_descr_newlines.sub("", p)
                 if m.group("system_description").strip():
                     p = m.group("system_description").strip()
-                    n["remote_system_description"] = re.sub(r"\n\s{49}", "", p)
+                    n["remote_system_description"] = self.rx_descr_newlines.sub("", p)
                 caps = 0
                 for c in m.group("system_capabilities").split(","):
-                    c = re.sub(r"\s{49,50}", "", c)
+                    c = self.rx_caps_spaces.sub("", c)
                     c = c.strip()
                     if not c:
                         break

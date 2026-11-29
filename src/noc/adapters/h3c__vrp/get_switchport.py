@@ -18,27 +18,41 @@ class Script(BaseScript):
     interface = IGetSwitchport
 
     rx_vlan_comment = re.compile(r"\([^)]+\)", re.MULTILINE | re.DOTALL)
+    rx_port_vlan = re.compile(
+        r"(?P<interface>\S+)\s+(?P<mode>access|trunk|hybrid|trunking)\s+"
+        r"(?P<pvid>\d+)\s+(?P<vlans>(?:\d|\-|\s|\n)+)",
+        re.MULTILINE,
+    )
+    rx_iface = re.compile(
+        r"""
+               (?P<interface>\S+)\scurrent\sstate
+               .*?
+               PVID:\s(?P<pvid>\d+)
+               .*?
+               Port\slink-type:\s(?P<mode>access|trunk|hybrid|trunking)
+               .*?
+               (?:Tagged\s+VLAN\sID|VLAN\spermitted)?:\s(?P<vlans>.*?)\n
+               """,
+        re.MULTILINE | re.DOTALL | re.VERBOSE,
+    )
+    rx_descr = re.compile(r"^(?P<interface>\S+)\s+(?P<description>.+)", re.MULTILINE)
+    rx_descr_alt = re.compile(
+        r"^(?P<interface>(?:Eth|GE|TENGE)\d+/\d+/\d+)\s+"
+        r"(?P<status>(?:UP|(?:ADM\s)?DOWN))\s+(?P<speed>.+?)\s+"
+        r"(?P<duplex>.+?)\s+(?P<mode>access|trunk|hybrid|trunking)\s+"
+        r"(?P<pvid>\d+)(\s*(?P<description>\S*?))$",
+        re.MULTILINE,
+    )
 
     def execute(self):
-        rx_line = re.compile(
-            r"(?P<interface>\S+)\s+(?P<mode>access|trunk|hybrid|trunking)\s+"
-            r"(?P<pvid>\d+)\s+(?P<vlans>(?:\d|\-|\s|\n)+)",
-            re.MULTILINE,
-        )
-        rx_descr = re.compile(r"^(?P<interface>\S+)\s+(?P<description>.+)", re.MULTILINE)
+        rx_line = self.rx_port_vlan
 
         # Get descriptions
         descriptions = {}
         try:
             v = self.cli("display interface description")
         except self.CLISyntaxError:
-            rx_descr = re.compile(
-                r"^(?P<interface>(?:Eth|GE|TENGE)\d+/\d+/\d+)\s+"
-                r"(?P<status>(?:UP|(?:ADM\s)?DOWN))\s+(?P<speed>.+?)\s+"
-                r"(?P<duplex>.+?)\s+(?P<mode>access|trunk|hybrid|trunking)\s+"
-                r"(?P<pvid>\d+)(\s*(?P<description>\S*?))$",
-                re.MULTILINE,
-            )
+            rx_descr = self.rx_descr_alt
             try:
                 v = self.cli("display brief interface")
             except self.CLISyntaxError:
@@ -67,18 +81,7 @@ class Script(BaseScript):
         if self.is_53_version:
             v = self.cli("display port allow-vlan")
         elif self.is_310_version or self.is_52_version:
-            rx_line = re.compile(
-                r"""
-               (?P<interface>\S+)\scurrent\sstate
-               .*?
-               PVID:\s(?P<pvid>\d+)
-               .*?
-               Port\slink-type:\s(?P<mode>access|trunk|hybrid|trunking)
-               .*?
-               (?:Tagged\s+VLAN\sID|VLAN\spermitted)?:\s(?P<vlans>.*?)\n
-               """,
-                re.MULTILINE | re.DOTALL | re.VERBOSE,
-            )
+            rx_line = self.rx_iface
             v = self.cli("display interface")
         else:
             v = self.cli("display port vlan")

@@ -16,6 +16,7 @@ from noc.core.mib import mib
 
 class Script(BaseScript):
     name = "HP.Comware.get_capabilities"
+    rx_lldp_enabled = re.compile(r"Global status of LLDP: Enable")
 
     @false_on_cli_error
     def has_stp_cli(self):
@@ -43,7 +44,7 @@ class Script(BaseScript):
         """
         Check box has lldp enabled
         """
-        rx_lldp = re.compile(r"Global status of LLDP: Enable")
+        rx_lldp = self.rx_lldp_enabled
         cmd = self.cli("display lldp status | include Global")
         return rx_lldp.search(cmd) is not None
 

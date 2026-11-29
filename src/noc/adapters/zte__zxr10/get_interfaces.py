@@ -21,6 +21,18 @@ class Script(BaseScript):
 
     name = "ZTE.ZXR10.get_interfaces"
     interface = IGetInterfaces
+    rx_head = re.compile(
+        r"^(?P<vlan_id>VLAN\s+)"
+        r"(?P<vlan_name>Name\s+)"
+        r"(?P<pvid_ports>PvidPorts\s+)"
+        r"(?P<untag_ports>UntagPorts\s+)"
+        r"(?P<tag_ports>TagPorts\s+)"
+    )
+    rx_horizontal_rule = re.compile(r"-{79}")
+    rx_spaces = re.compile(r"\s+")
+    rx_interface_group = re.compile(
+        r"^(?P<int_group>.+(?:group|\/))(?P<first_num>\d+)-(?P<last_num>\d+)$"
+    )
 
     rx_int = re.compile(r"^(?P<name>.+?)\sis\s(?P<status>(?:administratively )?\S+),.+\sline.+$")
     rx_descr = re.compile(r"^\s+Description\sis\s+(?P<descr>.+?)\s*$")
@@ -146,20 +158,11 @@ class Script(BaseScript):
     def split_data_in_table_to_columns(self, rows):
         # For each row based on title column width calculate data width
         # After that add data from splitted rows to certain columns.
-        rx_head = re.compile(
-            r"^(?P<vlan_id>VLAN\s+)"
-            r"(?P<vlan_name>Name\s+)"
-            r"(?P<pvid_ports>PvidPorts\s+)"
-            r"(?P<untag_ports>UntagPorts\s+)"
-            r"(?P<tag_ports>TagPorts\s+)"
-        )
-        rx_horizontal_rule = re.compile(r"-{79}")
-        rx_spaces = re.compile(r"\s+")
         vl = {"id": [], "name": [], "pvid_ports": [], "untag_ports": [], "tag_ports": []}
         vlan_list = []
         for line in rows:
-            match_head = rx_head.search(line)
-            match_horizontal_rule = rx_horizontal_rule.search(line)
+            match_head = self.rx_head.search(line)
+            match_horizontal_rule = self.rx_horizontal_rule.search(line)
             if match_head:
                 vlan_id_len = len(match_head.group("vlan_id"))
                 vlan_name_len = len(match_head.group("vlan_name"))
@@ -172,7 +175,7 @@ class Script(BaseScript):
                 continue
             else:
                 shift = 0
-                if rx_spaces.sub("", "".join(line[shift : vlan_id_len + shift])) != "":
+                if self.rx_spaces.sub("", "".join(line[shift : vlan_id_len + shift])) != "":
                     if vl["id"] != []:
                         vlan_list.append(copy.deepcopy(vl))
                     vl["id"] = line[shift : vlan_id_len + shift]
@@ -199,12 +202,9 @@ class Script(BaseScript):
 
     def split_interface_groups(self, data):
         # desassembly interface groupping
-        rx_interface_group = re.compile(
-            r"^(?P<int_group>.+(?:group|\/))(?P<first_num>\d+)-(?P<last_num>\d+)$"
-        )
         result = []
         for interface in data:
-            match = rx_interface_group.search(interface)
+            match = self.rx_interface_group.search(interface)
             if match:
                 step = 0
                 for interface_group in range(
@@ -219,15 +219,13 @@ class Script(BaseScript):
         return result
 
     def split_interface(self, data):
-        rx_spaces = re.compile(r"\s+")
-        return rx_spaces.sub("", "".join(data)).split(",")
+        return self.rx_spaces.sub("", "".join(data)).split(",")
 
     def reformat_vlans(self, data):
-        rx_spaces = re.compile(r"\s+")
         vlan_list = []
         for vl in data:
-            vl["id"] = int(rx_spaces.sub("", "".join(vl["id"])))
-            vl["name"] = rx_spaces.sub("", "".join(vl["name"]))
+            vl["id"] = int(self.rx_spaces.sub("", "".join(vl["id"])))
+            vl["name"] = self.rx_spaces.sub("", "".join(vl["name"]))
             vl["tag_ports"] = self.split_interface(vl["tag_ports"])
             vl["pvid_ports"] = self.split_interface(vl["pvid_ports"])
             vl["untag_ports"] = self.split_interface(vl["untag_ports"])

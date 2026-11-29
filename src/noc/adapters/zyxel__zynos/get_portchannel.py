@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,6 +18,7 @@ class Script(BaseScript):
     interface = IGetPortchannel
 
     # 3.70 firmware
+    rx_spaces = re.compile(r"\s+")
     rx_trunk_370 = re.compile(
         r"^Group ID\s+(?P<trunk>\d+):\s+active\s*.\s*Member number:\s+\d+\s+Member:(?P<ports>(\d+\s+)*)$",
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
@@ -32,7 +33,7 @@ class Script(BaseScript):
                     "interface": f"T{match.group('trunk')}",
                     "type": "L",  # @todo: type detection is not implemented yet
                     "members": self.expand_rangelist(
-                        re.sub(r"\s+", ",", match.group("ports").strip())
+                        self.rx_spaces.sub(",", match.group("ports").strip())
                     ),
                 }
             )
@@ -56,7 +57,7 @@ class Script(BaseScript):
                     "interface": f"T{match.group('trunk')}",
                     "type": "L" if match.group("lacp").lower() == "lacp" else "S",
                     "members": self.expand_rangelist(
-                        re.sub(r"\s+", ",", match.group("ports").strip())
+                        self.rx_spaces.sub(",", match.group("ports").strip())
                     ),
                 }
             )

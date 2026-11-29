@@ -17,6 +17,25 @@ class Script(BaseScript):
     name = "Zyxel.ZyNOS.get_inventory"
     interface = IGetInventory
     keep_cli_session = False
+    rx_trans_v4 = re.compile(
+        r"Port\s+:\s+(?P<number>\d+)\s+\S+\n"
+        r"Vendor\s+:\s+(?P<vendor>\S+)\s*\n"
+        r"Part Number\s+:\s+(?P<part_no>\S+\s*\S*)\s*\n"
+        r"Serial Number\s+:\s+(?P<serial>\S+)\s*\n"
+        r"Revision\s+:\s+(?P<rev>\S+)?\s*\n"
+        r"Date Code\s+:\s+\S+\n"
+        r"Transceiver\s+:\s+(?P<type>\S+)",
+        re.MULTILINE | re.DOTALL,
+    )
+    rx_trans = re.compile(
+        r"SFP\s+:\s+(?P<number>\d+)\s*\n"
+        r"Vendor\s+:\s+(?P<vendor>\S+)?\s*\n"
+        r"Part\sNumber\s+:\s+(?P<part_no>\S+\s*\S*)?\s*\n"
+        r"Series\sNumber\s+:\s+(?P<serial>\S+)?\s*\n"
+        r"Revision\s+:\s+(?P<rev>\S+)?\s*\n"
+        r"Transceiver\s+:\s+(?P<type>\S+)",
+        re.MULTILINE | re.DOTALL,
+    )
 
     def remove_non_ascii(self, s, sub="?"):
         return "".join(i if ord(i) < 128 else sub for i in s)
@@ -52,16 +71,7 @@ class Script(BaseScript):
         if self.is_version_3_90 or self.is_version_4_xx:
             xcvr_n = get_offset(0)
             inv = self.cli("show interface transceiver *")
-            rx_trans = re.compile(
-                r"Port\s+:\s+(?P<number>\d+)\s+\S+\n"
-                r"Vendor\s+:\s+(?P<vendor>\S+)\s*\n"
-                r"Part Number\s+:\s+(?P<part_no>\S+\s*\S*)\s*\n"
-                r"Serial Number\s+:\s+(?P<serial>\S+)\s*\n"
-                r"Revision\s+:\s+(?P<rev>\S+)?\s*\n"
-                r"Date Code\s+:\s+\S+\n"
-                r"Transceiver\s+:\s+(?P<type>\S+)",
-                re.MULTILINE | re.DOTALL,
-            )
+            rx_trans = self.rx_trans_v4
         else:
             if self.is_platform_2024:
                 xcvr_n = get_offset(25)
@@ -71,15 +81,7 @@ class Script(BaseScript):
                 xcvr_n = get_offset(1)
             with self.zynos_mode():
                 inv = self.cli("sys sw sfp disp")
-            rx_trans = re.compile(
-                r"SFP\s+:\s+(?P<number>\d+)\s*\n"
-                r"Vendor\s+:\s+(?P<vendor>\S+)?\s*\n"
-                r"Part\sNumber\s+:\s+(?P<part_no>\S+\s*\S*)?\s*\n"
-                r"Series\sNumber\s+:\s+(?P<serial>\S+)?\s*\n"
-                r"Revision\s+:\s+(?P<rev>\S+)?\s*\n"
-                r"Transceiver\s+:\s+(?P<type>\S+)",
-                re.MULTILINE | re.DOTALL,
-            )
+            rx_trans = self.rx_trans
 
         for match in rx_trans.finditer(inv):
             vendor = "NONAME"
