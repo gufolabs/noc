@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Reporter testing
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
 import yaml
+from pathlib import Path
 
 # Third-party modules
 import pytest
@@ -27,8 +27,8 @@ from noc.core.reporter.types import OutputType, ReportConfig, RunParams
     ],
 )
 def test_report(report: str, params) -> None:
-    path = os.path.realpath(os.path.dirname(__file__))
-    with open(os.path.join(path, f"{report}.yml"), "rb") as f:
+    path = Path(__file__).resolve().parent
+    with (path / f"{report}.yml").open("rb") as f:
         cfg = yaml.safe_load(f)
     # r = yaml.safe_load(report_config)
     report_engine = ReportEngine(report_print_error=True)
@@ -37,5 +37,5 @@ def test_report(report: str, params) -> None:
     out_doc = report_engine.run_report(r_params=rp)
     re_out = out_doc.content.decode("utf8")
     re_out = re_out.replace("\r\n", "\n")
-    with open(os.path.join(path, f"{report}.csv")) as f:
+    with (path / f"{report}.csv").open() as f:
         assert re_out == f.read()

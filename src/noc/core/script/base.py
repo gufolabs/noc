@@ -12,6 +12,7 @@ import operator
 import re
 from collections import defaultdict
 from functools import reduce
+from pathlib import Path
 from time import perf_counter
 from typing import Any, cast
 
@@ -844,7 +845,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
 
         if file:
             # Read from file
-            with open(file) as f:
+            with Path(file).open() as f:
                 return format_result(f.read())
         if cached:
             # Cached result

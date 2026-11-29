@@ -12,6 +12,7 @@ import datetime as dt
 import logging
 import socket
 from io import BytesIO
+from pathlib import Path
 
 # Third-party modules
 import xlsxwriter
@@ -119,7 +120,7 @@ class Command(BaseCommand):
             if exclude:
                 for fn in exclude:
                     try:
-                        with open(fn) as f:  # noqa: ASYNC230  # small input file, read once at startup
+                        with Path(fn).open() as f:  # noqa: ASYNC230  # small input file, read once at startup
                             for line in f:
                                 line = line.strip()
                                 ip = line.split("/")
@@ -163,7 +164,7 @@ class Command(BaseCommand):
             if inputs:
                 for fn in inputs:
                     try:
-                        with open(fn) as f:  # noqa: ASYNC230  # small input file, read once at startup
+                        with Path(fn).open() as f:  # noqa: ASYNC230  # small input file, read once at startup
                             for line in f:
                                 line = line.strip()
                                 ip = line.split("/")
@@ -415,7 +416,7 @@ class Command(BaseCommand):
             data += s + "\n"
 
         fn = "/tmp/report.csv"
-        file = open(fn, "w")
+        file = Path(fn).open("w")
         file.write(data)
         file.close()
         # mail in notification_group

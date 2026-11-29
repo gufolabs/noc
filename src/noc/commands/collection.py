@@ -7,7 +7,6 @@
 
 # Python modules
 import argparse
-import os
 from pathlib import Path
 
 # Third-party modules
@@ -99,9 +98,9 @@ class Command(BaseCommand):
         connect()
         install_files = install_files or []
         for fp in install_files:
-            if not os.path.isfile(fp):
+            if not Path(fp).is_file():
                 self.die(f"File not found: {fp}")
-            with open(fp) as f:
+            with Path(fp).open() as f:
                 data = orjson.loads(f.read())
             try:
                 Collection.install(data)
@@ -111,7 +110,7 @@ class Command(BaseCommand):
             except ValueError as e:
                 self.die(f"{fp} - {e!s}")
             if remove:
-                os.unlink(fp)
+                Path(fp).unlink()
 
     def handle_export(
         self,

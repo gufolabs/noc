@@ -1,13 +1,12 @@
 # ----------------------------------------------------------------------
 # Base API Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import hashlib
-import os
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path
@@ -44,7 +43,7 @@ class BaseAPI:
     openapi_tags: list[str] = []
 
     hash = None
-    PREFIX = os.getcwd()
+    PREFIX = Path.cwd()
 
     def __init__(self, router: APIRouter) -> None:
         self.service = get_service()
@@ -99,7 +98,7 @@ class BaseAPI:
         )
 
     def handler_index(self, request: Request):
-        templates_dir = os.path.join(self.PREFIX, "ui", "card")
+        templates_dir = self.PREFIX / "ui" / "card"
         language = config.language.value
         templates = Jinja2Templates(directory=templates_dir)
         result = templates.TemplateResponse(

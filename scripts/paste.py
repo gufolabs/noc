@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # CustomerPortal Paste CLI tool
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,6 +10,7 @@
 import logging
 import sys
 from optparse import OptionParser
+from pathlib import Path
 
 # NOC modules
 from noc.support.cp import CPClient
@@ -26,7 +27,7 @@ def handle_upgrade(status, log, quiet=False):
     if not cp.has_system():
         die("System is not registred", quiet)
     if log:
-        with open(log) as f:
+        with Path(log).open() as f:
             log = f.read()
     try:
         cp.upgrade(status, log)
@@ -91,7 +92,7 @@ def main():
     if args:
         data = []
         for a in args:
-            with open(a) as f:
+            with Path(a).open() as f:
                 data += [f.read()]
         data = "".join(data)
     else:

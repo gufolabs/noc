@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # set probe credentials
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import os
+from pathlib import Path
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
@@ -31,13 +32,13 @@ class Migration(BaseMigration):
         ):
             return
         # Check ./noc user is valid command
-        if not os.path.exists("main/management/commands/user.py"):
+        if not Path("main/management/commands/user.py").exists():
             return
         # Check ./scripts/set-conf.py is exists
-        if not os.path.exists("scripts/set-conf.py"):
+        if not Path("scripts/set-conf.py").exists():
             return
         # Check probe config is exists
-        if not os.path.exists("etc/noc-probe.conf"):
+        if not Path("etc/noc-probe.conf").exists():
             return
         # Create user and set config
         os.system(f"./scripts/set-conf.py etc/noc-probe.conf autoconf user {PROBEUSER}")

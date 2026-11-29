@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # Import data from CSV
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import argparse
 import sys
+from pathlib import Path
 
 # Third-party modules
 from django.apps import apps
@@ -75,7 +76,7 @@ class Command(BaseCommand):
         # Begin import
         for f in args[1:]:
             print(f"Importing {f}")
-            with open(f) as f:
+            with Path(f).open() as f:
                 count, error = csv_import(m, f, resolution=resolve, delimiter=options["delimiter"])
                 if count is None:
                     raise CommandError(error)

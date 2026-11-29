@@ -8,7 +8,6 @@
 # Python modules
 import json
 import logging
-import os
 import re
 import time
 from collections.abc import Iterable
@@ -103,7 +102,7 @@ class Data:
         Returns:
             Initialized Data structure
         """
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.load(fp)
         return cls(name=data["name"], items=[Item.from_json(x) for x in data["attrs"]])
 
@@ -146,10 +145,10 @@ def main():
         print(f"## {mi.name}")
         # Read current file
         path = DOCS / BOOK / f"{mi.name}.md"
-        if not os.path.exists(path):
+        if not path.exists():
             print(f"Missed file: {path}")
             continue
-        with open(path) as fp:
+        with path.open() as fp:
             data = fp.read()
         if not has_valid_markup(data):
             msg = f"Cannot find table markup in {path}"
@@ -158,11 +157,11 @@ def main():
         table = tpl.render(items=mi.items, bq=bq)
         data = rx_table.sub(table, data)
         # Write
-        with open(path, "w") as fp:
+        with path.open("w") as fp:
             fp.write(data)
     # Write navigation
     summary_path = BOOK / "SUMMARY.md"
-    with open(DOCS / summary_path, "w") as fp:
+    with (DOCS / summary_path).open("w") as fp:
         fp.writelines(nav.build_literate_nav())
 
 

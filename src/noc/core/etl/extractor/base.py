@@ -13,9 +13,9 @@ import io
 import itertools
 import logging
 import operator
-import os
 import re
 from collections.abc import Iterable
+from pathlib import Path
 from time import perf_counter
 from typing import Any
 
@@ -70,7 +70,7 @@ class BaseExtractor:
         self.system = system
         self.config = system.config
         self.logger = PrefixLoggerAdapter(logger, f"{system.name}][{self.name}")
-        self.import_dir = os.path.join(self.PREFIX, system.name, self.name)
+        self.import_dir = str(Path(self.PREFIX) / system.name / self.name)
         self.fatal_problems: list[Problem] = []
         self.quality_problems: list[Problem] = []
         self.extracted = 0
@@ -95,14 +95,14 @@ class BaseExtractor:
         Returns:
             Result of ensure import directory is exists.
         """
-        if os.path.isdir(self.import_dir):
+        if Path(self.import_dir).is_dir():
             return
         self.logger.info("Creating directory %s", self.import_dir)
-        os.makedirs(self.import_dir)
+        Path(self.import_dir).mkdir(parents=True)
 
     def get_new_state(self) -> io.TextIOBase:
         self.ensure_import_dir()
-        path = compressor.get_path(os.path.join(self.import_dir, "import.jsonl"))
+        path = compressor.get_path(str(Path(self.import_dir) / "import.jsonl"))
         self.logger.info("Writing to %s", path)
         return compressor(path, "w").open()
 
@@ -125,7 +125,7 @@ class BaseExtractor:
 
     def get_problem_file(self) -> io.TextIOBase:
         self.ensure_import_dir()
-        path = compressor.get_path(os.path.join(self.import_dir, "import.csv.rej"))
+        path = compressor.get_path(str(Path(self.import_dir) / "import.csv.rej"))
         self.logger.info("Writing to %s", path)
         return compressor(path, "w").open()
 
@@ -176,18 +176,21 @@ class BaseExtractor:
             List of items or None
         """
         # Check if import_dir is exists
-        if not os.path.isdir(self.import_dir):
+        if not Path(self.import_dir).is_dir():
             return None  # No state
         # Check if archive dir is exists
-        archive_dir = os.path.join(self.import_dir, "archive")
-        if not os.path.isdir(archive_dir):
+        archive_dir = str(Path(self.import_dir) / "archive")
+        if not Path(archive_dir).is_dir():
             return None  # No archive
         # Read list of archive files
-        fn = sorted((f for f in os.listdir(archive_dir) if self.rx_archive.match(f)), reverse=True)
+        fn = sorted(
+            (f.name for f in Path(archive_dir).iterdir() if self.rx_archive.match(f.name)),
+            reverse=True,
+        )
         if not fn:
             return None  # No files
         # Read file
-        path = os.path.join(self.import_dir, "archive", fn[0])
+        path = str(Path(archive_dir) / fn[0])
         self.logger.info("Reading current state from %s", path)
         data = []
         with compressor(path, "r") as f:

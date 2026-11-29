@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Manage alarms
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import time
 import yaml
+from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -219,7 +220,7 @@ class Command(BaseCommand):
     def handle_run_test(self, *args, name: str | None = None, **options):
         name = name or "default"
         for path in args:
-            with open(path) as f:
+            with Path(path).open() as f:
                 if path.endswith("yml") or path.endswith("yaml"):
                     data = yaml.safe_load(f.read())
                     ac = AlarmConfig(**data[name])

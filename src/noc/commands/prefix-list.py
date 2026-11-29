@@ -7,6 +7,7 @@
 
 # Python modules
 import argparse
+from pathlib import Path
 
 # NOC modules
 from noc.core.management.base import BaseCommand, CommandError
@@ -53,7 +54,7 @@ class Command(BaseCommand):
                 raise CommandError(f"Invalid profile: {options['profile']}")
         # Create output
         try:
-            out = open(options["output"], "w")
+            out = Path(options["output"]).open("w")
         except OSError as e:
             raise CommandError(str(e))
         # Build

@@ -1,15 +1,15 @@
 # ---------------------------------------------------------------------
 # SUMAVISION.EMR.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # __author__ = 'FeNikS'
 
 # Python modules
 import gzip
-import os
 from ftplib import FTP
+from pathlib import Path
 from xml.dom.minidom import parseString
 
 # NOC modules
@@ -27,20 +27,20 @@ def check_path_existence(path):
     for folder in folders:
         if folder:
             path += folder + "/"
-            if not os.path.exists(path):
-                os.mkdir(path)
+            if not Path(path).exists():
+                Path(path).mkdir()
 
 
 def clear_dir(path):
-    if not os.path.exists(path):
+    p = Path(path)
+    if not p.exists():
         return
-    for element in os.listdir(path):
-        full_path = os.path.join(path, element)
-        if (not os.path.islink(full_path)) and (os.path.isdir(full_path)):
-            clear_dir(full_path)
+    for element in p.iterdir():
+        if not element.is_symlink() and element.is_dir():
+            clear_dir(element)
         else:
-            os.remove(full_path)
-    os.rmdir(path)
+            element.unlink()
+    p.rmdir()
 
 
 class Script(BaseScript):
@@ -68,7 +68,7 @@ class Script(BaseScript):
                 for name in names:
                     if name.endswith(".gz"):
                         copy_file_path = temp_dir + name
-                        lf = open(copy_file_path, "wb")
+                        lf = Path(copy_file_path).open("wb")
                         ftp.retrbinary("RETR " + name, lf.write, 8 * 1024)
                         copy_files.append(copy_file_path)
             finally:

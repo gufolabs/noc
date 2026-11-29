@@ -6,9 +6,9 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
 import re
 import yaml
+from pathlib import Path
 
 # Third-party modules
 import pytest
@@ -26,13 +26,12 @@ rx_ipv4_class = re.compile(r"IPv4\(\d+\.\d+\.\d+\.\d+\)")
 
 
 def iter_test_paths():
-    for root, dirs, files in os.walk(os.path.join(*PREFIX)):
-        prefix = tuple(root.split(os.sep)[3:])
+    base = Path(*PREFIX)
+    for root, dirs, files in base.walk():
         for f in files:
             if f.startswith(".") or not f.endswith(".yml"):
                 continue
-            path = (*prefix, f)
-            yield os.path.join(*path)
+            yield (root / f).relative_to(base)
 
 
 class MockProfile:
@@ -63,8 +62,8 @@ yaml.add_constructor("!IP", create_ip, Loader)
 @pytest.mark.parametrize("path", list(iter_test_paths()))
 def test_profile(path) -> None:
     # Open YAML
-    full_path = (*PREFIX, path)
-    with open(os.path.join(*full_path)) as f:
+    full_path = Path(*PREFIX) / path
+    with full_path.open() as f:
         test = yaml.load(f.read(), Loader)
     # Check test format
     assert "config" in test, "Test must have 'config' section"
@@ -73,7 +72,7 @@ def test_profile(path) -> None:
     assert test["result"], "Result section must be non-empty"
     assert isinstance(test["result"], list), "Result section must be list"
     # Load profile
-    profile_name = ".".join(path.split(os.sep)[:2])
+    profile_name = ".".join(path.parts[:2])
     profile = profile_loader.get_profile(profile_name)
     assert profile, f"Invalid profile '{profile_name}'"
     # Create mock object

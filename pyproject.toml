@@ -217,6 +217,7 @@ select = [
   "PLR", # pylint
   "PLW", # pylint
   "PT", # flake8-pytest-style
+  "PTH", # flake8-use-pathlib
   "PYI", # flake8-pyi
   "RET", # flake8-return
   "RUF", # ruff specific

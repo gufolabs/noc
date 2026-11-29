@@ -11,8 +11,8 @@ import contextlib
 import datetime as dt
 import gzip
 import logging
-import os
 import re
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -105,11 +105,11 @@ class Command(BaseCommand):
         if path:
             self.prepare_dirs(path)
             self.print(f"Writing to file {path}")
-            if os.path.splitext(path)[-1] == ".gz":
+            if Path(path).suffix == ".gz":
                 with gzip.GzipFile(path, "w") as f:
                     yield lambda x: f.write(smart_bytes(x))
             else:
-                with open(path, "w") as f:
+                with Path(path).open("w") as f:
                     yield f.write
         else:
             self.print("Dumping to stdout")
@@ -227,17 +227,16 @@ class Command(BaseCommand):
             f(data)
 
     def prepare_dirs(self, path):
-        d = os.path.dirname(path)
-        if not os.path.isdir(d):
+        d = Path(path).parent
+        if not d.is_dir():
             self.print("Creating directory %s", d)
-            os.makedirs(d)
+            d.mkdir(parents=True)
 
     def handle_import(self, paths, *args, **kwargs):
         left_paths = []
         for p in paths:
-            if os.path.isdir(p):
-                for file in os.listdir(p):
-                    left_paths.append(os.path.join(p, file))
+            if Path(p).is_dir():
+                left_paths += [str(f) for f in Path(p).iterdir()]
                 continue
             left_paths.append(p)
         while left_paths:
@@ -255,7 +254,7 @@ class Command(BaseCommand):
         Upload mib from file
         :return:
         """
-        with open(path, "rb") as f:
+        with Path(path).open("rb") as f:
             data = f.read()
         try:
             r = self.svc.compile(MIB.guess_encoding(data))

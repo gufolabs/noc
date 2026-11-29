@@ -96,7 +96,7 @@ class SecretParameter(BaseParameter[str]):
     ):
         if path and path.exists():
             # Read defaults from file
-            with open(path) as fp:
+            with path.open() as fp:
                 data = fp.read().strip()
                 if data:
                     default = data

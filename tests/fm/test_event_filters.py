@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Test Event classifier
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
+from pathlib import Path
 
 # Third-party modules
 import pytest
@@ -87,8 +87,8 @@ event_config = EventConfig(
 def test_dedup(events, expected: int) -> None:
     dedup_filter: DedupFilter = DedupFilter()
     r = 0
-    path = os.path.realpath(os.path.dirname(__file__))
-    with open(os.path.join(path, "events", "mac_events.json"), "rb") as f:
+    path = Path(__file__).resolve().parent
+    with (path / "events" / "mac_events.json").open("rb") as f:
         event = Event.model_validate_json(f.read())
     for ts, event_vars in events:
         event.ts = ts
@@ -148,8 +148,8 @@ def test_dedup(events, expected: int) -> None:
 def test_suppress(events, expected: int) -> None:
     suppress_filter: SuppressFilter = SuppressFilter()
     r = 0
-    path = os.path.realpath(os.path.dirname(__file__))
-    with open(os.path.join(path, "events", "mac_events.json"), "rb") as f:
+    path = Path(__file__).resolve().parent
+    with (path / "events" / "mac_events.json").open("rb") as f:
         event = Event.model_validate_json(f.read())
     for ts, event_vars in events:
         event.ts = ts

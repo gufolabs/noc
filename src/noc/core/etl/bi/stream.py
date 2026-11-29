@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Base BI extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 import datetime as dt
 import gzip
 import itertools
-import os
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -36,7 +36,7 @@ class Stream:
 
     def __del__(self) -> None:
         if self.out:
-            os.unlink(self.out_path)
+            self.out_path.unlink()
 
     def push(self, date=None, **kwargs):
         if not date:
@@ -44,8 +44,8 @@ class Stream:
                 ts = kwargs[self.ts_field]
                 date = dt.date(year=ts.year, month=ts.month, day=ts.day)
         if not self.out:
-            self.out_path = os.path.join(
-                self.prefix, f"{self.fs}-{int(next(self.chunk_count)):06}.jsonl.gz.tmp"
+            self.out_path = (
+                Path(self.prefix) / f"{self.fs}-{int(next(self.chunk_count)):06}.jsonl.gz.tmp"
             )
             self.out = gzip.open(self.out_path, "wb")
             self.chunk_size = 0

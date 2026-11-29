@@ -7,8 +7,8 @@
 
 # Python modules
 import argparse
-import os
 import re
+from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -101,9 +101,9 @@ class Command(BaseCommand):
         """
 
         def read_file(path):
-            if not os.path.exists(path):
+            if not Path(path).exists():
                 self.die(f"Cannot open file '{path}'")
-            with open(path) as f:
+            with Path(path).open() as f:
                 return f.read()
 
         def parse_json(j):

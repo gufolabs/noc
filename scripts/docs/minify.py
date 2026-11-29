@@ -7,8 +7,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-import os
-import stat
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
 
@@ -26,9 +24,9 @@ def total_size() -> int:
     Calculate total size used by docs
     """
     size = 0
-    for root, _, files in os.walk(DOCS):
-        for fn in files:
-            size += os.stat(os.path.join(root, fn))[stat.ST_SIZE]
+    for p in DOCS.rglob("*"):
+        if p.is_file():
+            size += p.stat().st_size
     return size
 
 
@@ -57,15 +55,15 @@ def minify(path: Path) -> None:
     Minify single file
     """
     # Read
-    with open(path) as fp:
+    with path.open() as fp:
         r = preprocess(path, fp.read())
         r = minify_html.minify(r)
     # Write
     tmp = path.with_suffix(".tmp")
-    with open(tmp, "w") as fp:
+    with tmp.open("w") as fp:
         fp.write(r)
     # Substitute
-    os.replace(tmp, path)
+    tmp.replace(path)
 
 
 def compress() -> None:
@@ -81,7 +79,7 @@ def clean_summary():
     Remove SUMMARY.md files
     """
     for path in DOCS.rglob("SUMMARY.md"):
-        os.unlink(path)
+        path.unlink()
 
 
 def main() -> None:

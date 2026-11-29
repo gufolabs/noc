@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ./noc crashinfo
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,9 +9,9 @@
 import argparse
 import datetime as dt
 import operator
-import os
 import re
 import stat
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -43,20 +43,20 @@ class Command(BaseCommand):
 
     def handle_list(self):
         # Get last update timestamp
-        if os.path.exists(".git/index"):
-            uts = os.stat(".git/index")[stat.ST_MTIME]
+        if Path(".git/index").exists():
+            uts = Path(".git/index").stat()[stat.ST_MTIME]
         else:
             uts = 0
         # Build list
         fl = []
-        if os.path.exists(self.PREFIX):
-            for fn in os.listdir(self.PREFIX):
-                if not fn.endswith(".json"):
+        p = Path(self.PREFIX)
+        if p.exists():
+            for path in p.iterdir():
+                if not path.name.endswith(".json"):
                     continue
-                path = os.path.join(self.PREFIX, fn)
-                ts = os.stat(path)[stat.ST_MTIME]
+                ts = path.stat().st_mtime
                 t = dt.datetime.fromtimestamp(ts)
-                with open(path) as f:
+                with path.open() as f:
                     data = orjson.loads(f.read())
                 service = data["process"]
                 if service.startswith("services/") and service.endswith("/service.py"):
@@ -73,7 +73,7 @@ class Command(BaseCommand):
                 x = smart_text(x)[:100].encode("utf-8")
                 fl.append(
                     {
-                        "uuid": fn[:-5],
+                        "uuid": path.name[:-5],
                         "time": t,
                         "status": "*" if uts and ts > uts else " ",
                         "service": service,
@@ -96,14 +96,13 @@ class Command(BaseCommand):
 
     def handle_view(self, view_uuids, *args, **options):
         for u in view_uuids:
-            path = os.path.join(self.PREFIX, f"{u}.json")
-            if not os.path.exists(path):
+            path = Path(self.PREFIX) / f"{u}.json"
+            if not path.exists():
                 self.stderr.write(f"Crashinfo not found: {u}\n")
-                if os.path.exists(u):
-                    path = u
-                else:
+                path = Path(u)
+                if not path.exists():
                     continue
-            with open(path) as f:
+            with path.open() as f:
                 data = orjson.loads(f.read())
             self.stdout.write(data["traceback"])
             self.stdout.write("\n\n")
@@ -115,11 +114,13 @@ class Command(BaseCommand):
                 " './noc crashinfo clear UUID1 UUID2 ...'\n"
             )
         if clear_uuids and clear_uuids[0] == "all":
-            clear_uuids = [fn[:-5] for fn in os.listdir(self.PREFIX) if fn.endswith(".json")]
+            clear_uuids = [
+                p.name[:-5] for p in Path(self.PREFIX).iterdir() if p.name.endswith(".json")
+            ]
         for u in clear_uuids:
-            path = os.path.join(self.PREFIX, f"{u}.json")
-            if not os.path.exists(path):
+            path = Path(self.PREFIX) / f"{u}.json"
+            if not path.exists():
                 self.stderr.write(f"Crashinfo not found: {u}\n")
             else:
                 self.stdout.write(f"Removing {u}\n")
-                os.unlink(path)
+                path.unlink()

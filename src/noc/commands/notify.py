@@ -7,6 +7,7 @@
 
 # Python modules
 import argparse
+from pathlib import Path
 
 # NOC modules
 from noc.core.management.base import BaseCommand
@@ -56,7 +57,7 @@ class Command(BaseCommand):
         if subject and (body or body_file):
             # Get message from command line
             if body_file:
-                with open(body_file) as f:
+                with Path(body_file).open() as f:
                     body = f.read()
         elif template:
             # Get message from template

@@ -9,7 +9,6 @@
 import argparse
 import codecs
 import datetime as dt
-import os
 import pprint
 import re
 import uuid
@@ -182,7 +181,7 @@ class Command(BaseCommand):
         """
         Resolve object by name or by id
         """
-        if object_name.endswith(".json") and os.path.isfile(object_name):
+        if object_name.endswith(".json") and Path(object_name).is_file():
             return JSONObject(object_name)
 
         # Third-party modules
@@ -260,9 +259,9 @@ class Command(BaseCommand):
         """
 
         def read_file(path):
-            if not os.path.exists(path):
+            if not Path(path).exists():
                 self.die(f"Cannot open file '{path}'")
-            with open(path) as f:
+            with Path(path).open() as f:
                 return f.read()
 
         def parse_json(j):
@@ -454,7 +453,7 @@ class VersionStub:
 
 class JSONObject:
     def __init__(self, path) -> None:
-        with open(path) as f:
+        with Path(path).open() as f:
             data = orjson.loads(f.read())
         self.scheme = {"telnet": TELNET, "ssh": SSH, "http": HTTP, "https": HTTPS}.get(
             data.get("scheme", "telnet"), TELNET

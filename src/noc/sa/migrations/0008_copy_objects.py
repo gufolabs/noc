@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # copy objects
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
+from pathlib import Path
 
 # Third-party modules
 from django.db import models
@@ -75,7 +75,7 @@ class Migration(BaseMigration):
                 SELECT id,repo_path,activator_id,profile_name,scheme,address,port,\"user\",password,super_password,
                 remote_path,location_id,trap_source_ip,trap_community FROM cm_config"""
         ):
-            name = os.path.basename(repo_path)
+            name = Path(repo_path).name
             self.db.execute(
                 """INSERT INTO sa_managedobject(name,repo_path,activator_id,profile_name,scheme,address,port,\"user\",
                     password,super_password,remote_path,administrative_domain_id,trap_source_ip,trap_community)

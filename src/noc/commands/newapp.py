@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Create application skeleton
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -100,21 +100,21 @@ class Command(BaseCommand):
     def compact(self, s):
         return self.rx_empty.sub("", s)
 
-    def create_dir(self, path):
-        if os.path.isdir(path):
+    def create_dir(self, path: Path) -> None:
+        if path.is_dir():
             return
         self.print(f"    Creating directory {path} ...")
         try:
-            os.mkdir(path)
+            path.mkdir()
             self.print("done")
         except OSError as e:
             self.print("failed:", e)
             raise CommandError("Failed to create directory")
 
-    def create_file(self, path, data):
+    def create_file(self, path: Path, data: str) -> None:
         self.print(f"    Writing file {path} ...")
         try:
-            with open(path, "w") as f:
+            with path.open("w") as f:
                 f.write(data)
             self.print("done")
         except OSError as e:
@@ -175,8 +175,8 @@ class Command(BaseCommand):
         if options["report"]:
             templateset = {"simple": "simplereport"}[options["report"]]
         # Check templateset
-        ts_root = os.path.join("templates", "newapp", templateset)
-        if not os.path.isdir(ts_root):
+        ts_root = Path("templates") / "newapp" / templateset
+        if not Path(ts_root).is_dir():
             raise CommandError(f"Inconsistent template set {templateset}")
         # Fill templates
         for app in args:
@@ -184,7 +184,7 @@ class Command(BaseCommand):
             m, a = app.split(".", 1)
             if "." in a:
                 raise CommandError("Application name must be in form <module>.<app>")
-            if not os.path.isdir(Path("services", "web", "apps", m)):
+            if not Path("services", "web", "apps", m).is_dir():
                 raise CommandError(f"Invalid module: {m}")
             # Fill template variables
             tv = vars.copy()
@@ -280,31 +280,29 @@ class Command(BaseCommand):
                     form_fields.append(ff)
                 tv["js_form_fields"] = self.to_js(form_fields, 1)
             # Check applications is not exists
-            app_root = os.path.join("services", "web", "apps", m, a)
-            if os.path.exists(app_root):
+            app_root = Path("services") / "web" / "apps" / m / a
+            if app_root.exists():
                 raise CommandError(f"Application {app} is already exists")
             # Create apps/__init__.py if missed
-            ui_root = os.path.join("ui", "web", m, a)
+            ui_root = Path("ui") / "web" / m / a
             # Create application directory
             self.create_dir(app_root)
             # Fill templates
             for dirpath, dirnames, files in os.walk(ts_root):
-                dp = dirpath.split(os.sep)[3:]  # strip templates/newapp/<ts>/
+                dp = Path(dirpath).parts[3:]  # strip templates/newapp/<ts>/
                 # Create directories
                 for fn in files:
                     if fn == "DELETE":
                         continue
                     # Fill template
-                    with open(os.path.join(dirpath, fn)) as f:
+                    with (Path(dirpath) / fn).open() as f:
                         template = f.read()
                     content = Template(template).render(tv)
                     content = self.compact(content)
                     # Write template
                     if fn.endswith(".js.j2"):
-                        pp = [ui_root, *dp[:-1]]
-                        dn = os.path.join(*pp)
+                        dn = ui_root.joinpath(*dp[:-1])
                     else:
-                        pp = [app_root, *dp]
-                        dn = os.path.join(*pp)
+                        dn = app_root.joinpath(*dp)
                     self.create_dir(dn)
-                    self.create_file(os.path.join(dn, fn[:-3]), content)
+                    self.create_file(dn / fn[:-3], content)

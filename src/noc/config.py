@@ -1316,11 +1316,12 @@ class Config(BaseConfig):
         """
         # An empty component preserves the historical repository-root behavior.
         args = args or ("",)
-        rpath = os.path.join(*args)
+        # Returns strings; Path("") == Path("."), so os.path.join keeps the empty-string contract
+        rpath = os.path.join(*args)  # noqa: PTH118
         if not self.path.custom_path:
             return [rpath]
-        cpath = os.path.join(self.path.custom_path, *args)
-        if os.path.exists(cpath):
+        cpath = os.path.join(self.path.custom_path, *args)  # noqa: PTH118
+        if Path(cpath).exists():
             if prefer_custom:
                 return [cpath, rpath]
             return [rpath, cpath]

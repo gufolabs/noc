@@ -96,5 +96,5 @@ class Command(BaseCommand):
         r.append(yaml.dump({"params": params}, Dumper=ConfigDocsDumper))
         path = Path("docs", "config-reference", "params.yml")
         self.print(f"Writing {path}")
-        with open(path, "w") as fp:
+        with path.open("w") as fp:
             fp.write("\n".join(r))

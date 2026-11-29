@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # Convert ruff format output to junit xml
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,6 +12,7 @@ import os
 import sys
 from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 
@@ -61,7 +62,7 @@ def process(out: str | None = None, tee: bool = False) -> int:
     r.append("</testsuite>")
     if problems:
         if out:
-            with open(out, "w") as f:
+            with Path(out).open("w") as f:
                 f.write("\n".join(r))
         else:
             sys.stdout.write("\n".join(r))

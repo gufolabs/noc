@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # ./noc inventory command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import argparse
+from pathlib import Path
 
 # NOC modules
 from noc.core.inv.codec import InvData, decode, encode
@@ -96,7 +97,7 @@ class Command(BaseCommand):
         inv_data, result_info = encode(Object.objects.filter(id__in=objects))
         json_data = inv_data.model_dump_json(indent=2, by_alias=True, exclude_none=True)
         if output:
-            with open(output, "w") as f:
+            with Path(output).open("w") as f:
                 f.write(json_data)
         else:
             self.print(json_data)
@@ -116,7 +117,7 @@ class Command(BaseCommand):
     def handle_import(self, input: str, container_id: str | None = None):
         connect()
         container = Object.get_by_id(container_id) if container_id else None
-        with open(input) as f:
+        with Path(input).open() as f:
             json_data = f.read()
         inv_data = InvData.model_validate_json(json_data)
         _result, result_info = decode(container, inv_data)

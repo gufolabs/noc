@@ -10,10 +10,10 @@ import argparse
 import asyncio
 import datetime as dt
 import gzip
-import os
 import random
 import time
 from gc import collect
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -148,14 +148,14 @@ class Command(BaseCommand):
             if not dcls:
                 continue
             # Temporary XML
-            xpath = os.path.join(self.DICT_XML_PREFIX, f"{dcls._meta.name}.xml.tml")
+            xpath = Path(self.DICT_XML_PREFIX) / f"{dcls._meta.name}.xml.tml"
             self.stdout.write(f"Extracting dictionary XML to {xpath}\n")
-            with open(xpath, "w") as f:
+            with xpath.open("w") as f:
                 f.write(dcls.get_config())
             # Move temporary XML
-            xf = xpath[:-4]
+            xf = xpath.with_suffix("")
             self.stdout.write(f"Rename dictionary XML to {xf}\n")
-            os.rename(xpath, xf)
+            xpath.rename(xf)
 
     def iter_id(self, model):
         if not isinstance(model, tuple):
@@ -262,13 +262,12 @@ class Command(BaseCommand):
                         partition=random.randint(0, n_parts - 1),
                     )
 
-        for fn in sorted(os.listdir(self.data_prefix)):
-            if not fn.endswith(".jsonl.gz"):
+        for p in sorted(Path(self.data_prefix).iterdir()):
+            if not p.name.endswith(".jsonl.gz"):
                 continue
-            path = os.path.join(self.data_prefix, fn)
             # Read data
-            with gzip.open(path, "rb") as f:
+            with gzip.open(p, "rb") as f:
                 data = f.read().splitlines()
-            table = fn.split("-", 1)[0]
+            table = p.name.split("-", 1)[0]
             asyncio.run(upload(table, data))
-            os.unlink(path)
+            p.unlink()

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # help command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,6 +10,7 @@ import argparse
 import ast
 import os
 import subprocess
+from pathlib import Path
 
 # NOC modules
 from noc.config import config
@@ -27,7 +28,7 @@ class Command(BaseCommand):
 
     def list_commands(self):
         def get_help_from_command(path: str) -> str:
-            with open(path) as f:
+            with Path(path).open() as f:
                 tree = ast.parse(f.read())
             for node in ast.walk(tree):
                 if isinstance(node, ast.ClassDef) and node.name == "Command":
@@ -40,11 +41,11 @@ class Command(BaseCommand):
         commands = set()
         for root in config.get_customized_paths("commands"):
             prefix = "" if root == "commands" else "custom/"
-            for f in os.listdir(root):
-                if f.startswith("_") or f.startswith("."):
+            for p in Path(root).iterdir():
+                if p.name.startswith("_") or p.name.startswith("."):
                     continue
-                if f.endswith(".py"):
-                    commands.add((prefix, f[:-3], get_help_from_command(os.path.join(root, f))))
+                if p.name.endswith(".py"):
+                    commands.add((prefix, p.name[:-3], get_help_from_command(str(p))))
         for cmd in sorted(commands):
             self.print(f"{cmd[0] + cmd[1]:20} {cmd[2]}")
         return 0
@@ -52,8 +53,8 @@ class Command(BaseCommand):
     def help_command(self, cmd):
         for root in config.get_customized_paths("commands"):
             # Python, call help
-            path = os.path.join(root, f"{cmd}.py")
-            if os.path.exists(path):
+            path = Path(root) / f"{cmd}.py"
+            if path.exists():
                 return subprocess.call([os.environ.get("NOC_CMD", "./noc"), cmd, "--help"])
         # Command not found
         self.print(f"Unknown command '{cmd}'")

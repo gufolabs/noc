@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-import os
+from pathlib import Path
 
 # Third-party modules
 from django.db import models
@@ -41,7 +41,7 @@ class MIMEType(NOCModel):
         """
         Determine MIME type from filename
         """
-        _r, ext = os.path.splitext(filename)
+        ext = Path(filename).suffix
         try:
             m = MIMEType.objects.get(extension=ext.lower())
             return m.mime_type

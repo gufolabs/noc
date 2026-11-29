@@ -9,10 +9,10 @@
 import importlib
 import inspect
 import logging
-import os
 import threading
 from collections.abc import Iterator
 from importlib.resources import files
+from pathlib import Path
 from typing import cast
 
 # NOC modules
@@ -89,7 +89,7 @@ class BaseLoader:
         """
         return ".." not in name
 
-    def get_path(self, base: str, name: str) -> str:
+    def get_path(self, base: str, name: str) -> Path:
         """Build the source file path for an object.
 
         Args:
@@ -101,9 +101,9 @@ class BaseLoader:
             Path to the object's Python source file.
         """
         if base:
-            return os.path.join(base, *cast("tuple[str, ...]", self.base_path), f"{name}.py")
-        return os.path.join(
-            str(files("noc")), *cast("tuple[str, ...]", self.base_path), f"{name}.py"
+            return Path(base).joinpath(*cast("tuple[str, ...]", self.base_path), f"{name}.py")
+        return Path(str(files("noc"))).joinpath(
+            *cast("tuple[str, ...]", self.base_path), f"{name}.py"
         )
 
     def get_module_name(self, base: str, name: str) -> str:
@@ -137,9 +137,11 @@ class BaseLoader:
                     return None
                 for p in config.get_customized_paths(prefer_custom=True):
                     path = self.get_path(p, name)
-                    if not os.path.exists(path):
+                    if not path.exists():
                         continue
-                    base_name = os.path.basename(os.path.dirname(p)) if p else "noc"
+                    # Custom modules are importable under the noc.custom namespace
+                    # (see NOCImportRouter), same as in the script loader
+                    base_name = "noc.custom" if p else "noc"
                     module_name = self.get_module_name(base_name, name)
                     kls = self.find_class(module_name, cast("type", self.base_cls), name)
                     if kls:
@@ -188,11 +190,11 @@ class BaseLoader:
         names = set()
         base_path = cast("tuple[str, ...]", self.base_path)
         for base in config.get_customized_paths(prefer_custom=True):
-            dn = os.path.join(base or str(files("noc")), *base_path)
-            for fn in os.listdir(dn):
-                if fn.startswith("_") or not fn.endswith(".py"):
+            dn = Path(base or str(files("noc"))).joinpath(*base_path)
+            for fn in dn.iterdir():
+                if fn.name.startswith("_") or not fn.name.endswith(".py"):
                     continue
-                name = fn[:-3]
+                name = fn.name[:-3]
                 if name not in self.ignored_names:
                     names.add(name)
         return names

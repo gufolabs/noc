@@ -19,7 +19,6 @@ The implementation uses PEP 451 import protocol and requires Python 3.11+.
 import importlib
 import importlib.abc
 import importlib.util
-import os
 import sys
 from collections.abc import Sequence
 from importlib.machinery import ModuleSpec
@@ -307,7 +306,7 @@ class NOCImportRouter(importlib.abc.MetaPathFinder):
         """
         custom_path = config.path.custom_path
 
-        self._check_custom = bool(custom_path and os.path.exists(custom_path))
+        self._check_custom = bool(custom_path and Path(custom_path).exists())
 
     def set_custom_path(self, custom_path: str | Path | None) -> None:
         """Set the custom module root and update custom import routing.
@@ -319,7 +318,7 @@ class NOCImportRouter(importlib.abc.MetaPathFinder):
         if custom_path is not None:
             custom_path = str(custom_path)
         config.path.custom_path = custom_path
-        self._check_custom = bool(custom_path and os.path.exists(custom_path))
+        self._check_custom = bool(custom_path and Path(custom_path).exists())
 
     def find_spec(
         self,

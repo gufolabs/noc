@@ -28,8 +28,8 @@ class Version:
         Returns:
             Result of check .git directory is exists and git executable is in $path.
         """
-        if os.path.exists(".git"):
-            with open(os.devnull, "w") as null:
+        if Path(".git").exists():
+            with Path(os.devnull).open("w") as null:
                 return subprocess.call([WHICH, "git"], stdout=null) == 0
         return False
 

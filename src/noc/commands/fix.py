@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # fix command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import argparse
-import os
+from pathlib import Path
 
 # NOC modules
 from noc.config import config
@@ -30,12 +30,13 @@ class Command(BaseCommand):
     def handle_list(self, *args, **options):
         fixes = set()
         for d in self.FIX_DIRS:
-            if not os.path.isdir(d):
+            p = Path(d)
+            if not p.is_dir():
                 continue
-            files = os.listdir(d)
+            files = [f.name for f in p.iterdir()]
             if "__init__.py" not in files:
                 print(
-                    f"WARNING: {os.path.join(d, '__init__.py')} is missed. Create empty file or all fixes from {d} will be ignored",
+                    f"WARNING: {p / '__init__.py'} is missed. Create empty file or all fixes from {d} will be ignored",
                     file=self.stdout,
                 )
                 continue
@@ -47,8 +48,8 @@ class Command(BaseCommand):
 
     def get_fix(self, name):
         for d in self.FIX_DIRS:
-            if os.path.isfile(os.path.join(d, f"{name}.py")):
-                return get_handler(f"noc.{d.replace(os.sep, '.')}.{name}.fix")
+            if (Path(d) / f"{name}.py").is_file():
+                return get_handler(f"noc.{d.replace('/', '.')}.{name}.fix")
         return None
 
     def handle_apply(self, fixes=None, *args, **options):

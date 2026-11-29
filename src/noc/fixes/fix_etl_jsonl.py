@@ -7,7 +7,7 @@
 
 # Python modules
 import csv
-import os
+from pathlib import Path
 
 # NOC modules
 from noc.config import config
@@ -16,26 +16,24 @@ from noc.core.etl.models.base import etl_model_loader
 
 
 def fix():
-    root = config.path.etl_import
-    if not os.path.exists(root):
+    root = Path(config.path.etl_import)
+    if not root.exists():
         return  # Nothing to convert
-    for rs in os.listdir(root):
-        rs_root = os.path.join(root, rs)
-        for d in os.listdir(rs_root):
-            sys_root = os.path.join(root, rs, d)
-            if not os.path.exists(sys_root):
+    for rs_root in root.iterdir():
+        for sys_root in rs_root.iterdir():
+            if not sys_root.exists():
                 continue
-            imports = [f for f in os.listdir(sys_root) if f.startswith("import.csv")]
-            if "import.csv" in imports:
-                ensure_format(os.path.join(sys_root, "import.csv"))
+            imports = [f for f in sys_root.iterdir() if f.name.startswith("import.csv")]
+            if any(f.name == "import.csv" for f in imports):
+                ensure_format(sys_root / "import.csv")
             elif len(imports) == 1:
-                ensure_format(os.path.join(sys_root, imports[0]))
-            arch_root = os.path.join(sys_root, "archive")
-            if not os.path.exists(arch_root):
+                ensure_format(imports[0])
+            arch_root = sys_root / "archive"
+            if not arch_root.exists():
                 continue
-            archives = {f for f in os.listdir(arch_root) if f.startswith("import-")}
+            archives = {f for f in arch_root.iterdir() if f.name.startswith("import-")}
             for f in archives:
-                ensure_format(os.path.join(arch_root, f))
+                ensure_format(f)
 
 
 def iter_cleaned(g):
@@ -49,6 +47,7 @@ def iter_cleaned(g):
 
 
 def ensure_format(path):
+    path = str(Path(path))
     comp = compressor_loader.get(config.etl.compression)
     if comp.ext:
         if not path.endswith(comp.ext):
@@ -58,7 +57,7 @@ def ensure_format(path):
         s_path = path
     if not s_path.endswith(".csv"):
         return  # Already completed
-    parts = os.path.dirname(path).split(os.sep)
+    parts = Path(path).parent.parts
     if parts[-1] == "archive":
         name = parts[-2]
     else:
@@ -75,4 +74,4 @@ def ensure_format(path):
                     ff.write(f"\n{data.json(exclude_defaults=True, exclude_unset=True)}")
                 else:
                     ff.write(data.json(exclude_defaults=True, exclude_unset=True))
-    os.unlink(path)
+    Path(path).unlink()

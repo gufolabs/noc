@@ -7,7 +7,7 @@
 
 # Python modules
 import operator
-import os
+from pathlib import Path
 
 # Third-party modules
 from django.apps import apps
@@ -123,10 +123,10 @@ class RefAppplication(ExtApplication):
 
     def build_sound(self):
         r = [{"id": "", "label": "---"}]
-        if os.path.isdir(self.NOC_SOUND_PATH):
-            for f in sorted(os.listdir(self.NOC_SOUND_PATH)):
-                if f.endswith(".mp3"):
-                    r.append({"id": f[:-4], "label": f[:-4]})
+        if Path(self.NOC_SOUND_PATH).is_dir():
+            for f in sorted(Path(self.NOC_SOUND_PATH).iterdir()):
+                if f.name.endswith(".mp3"):
+                    r.append({"id": f.name[:-4], "label": f.name[:-4]})
         return r
 
     def build_unotificationmethod(self):

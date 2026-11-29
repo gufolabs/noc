@@ -67,7 +67,7 @@ class Data:
         Returns:
             Initialized Data structure
         """
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.load(fp)
         return cls(
             name=data["name"],
@@ -115,11 +115,11 @@ def main():
     items = sorted(iter_data())
     # Render table
     table = tpl.render(items=items)
-    with open(DOCS / BOOK) as fp:
+    with (DOCS / BOOK).open() as fp:
         data = fp.read()
     data = rx_table.sub(table, data)
     # Write
-    with open(DOCS / BOOK, "w") as fp:
+    with (DOCS / BOOK).open("w") as fp:
         fp.write(data)
 
 

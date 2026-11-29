@@ -3,15 +3,15 @@
 # migrate-repo
 # Migrate HG repo to GridVCS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import datetime as dt
-import os
 import subprocess
 import sys
+from pathlib import Path
 
 # Third-party modules
 from django.db import connection
@@ -61,7 +61,7 @@ def import_file(repo, id, path):
 
 
 def migrate_dns():
-    files = {f.split(os.sep)[-1]: f for f in get_hg_files()}
+    files = {Path(f).name: f for f in get_hg_files()}
     c = connection.cursor()
     c.execute("SELECT id, name FROM dns_dnszone")
     for id, name in c:
@@ -81,8 +81,8 @@ def migrate_config():
 if __name__ == "__main__":
     repo = sys.argv[1]
     assert repo in ["dns", "config"]
-    REPO = os.path.join(REPO, repo)
-    if not os.path.isdir(REPO):
+    REPO = f"{REPO}/{repo}"
+    if not Path(REPO).is_dir():
         sys.exit(0)
     if repo == "dns":
         GRIDVCS = GridVCS("dnszone")

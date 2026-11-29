@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
+from pathlib import Path
 
 # Third-party modules
 from django.db import models
@@ -28,11 +28,11 @@ def render_template(name, context=None):
     """
 
     def get_path(name):
-        local_path = os.path.join("local", "templates", name)
-        if os.path.exists(local_path):
+        local_path = Path("local") / "templates" / name
+        if local_path.exists():
             return local_path
-        default_path = os.path.join("templates", name)
-        if os.path.exists(default_path):
+        default_path = Path("templates") / name
+        if default_path.exists():
             return default_path
         return None
 
@@ -40,7 +40,7 @@ def render_template(name, context=None):
     if name not in _tpl_cache:
         path = get_path(name)
         if path:
-            with open(path) as f:
+            with path.open() as f:
                 _tpl_cache[name] = Template(f.read())
         else:
             _tpl_cache[name] = None

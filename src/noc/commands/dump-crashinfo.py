@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # ./noc dump-crashinfo
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import argparse
 import time
+from pathlib import Path
 from pickle import load
 
 # NOC modules
@@ -22,7 +23,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         for path in args:
-            with open(path) as f:
+            with Path(path).open() as f:
                 self.dump_crashinfo(path, load(f))
 
     def dump_crashinfo(self, path, data):

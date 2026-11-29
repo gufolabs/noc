@@ -7,7 +7,7 @@
 
 # Python modules
 import argparse
-import os
+from pathlib import Path
 
 # NOC modules
 from noc.config import config
@@ -105,9 +105,9 @@ class Command(BaseCommand):
     def handle_tokenizer(self, object=None, profile=None, config=None, *args, **kwargs):
         cfg = None
         if config:
-            if not os.path.exists(config):
+            if not Path(config).exists():
                 self.die(f"File not found: {config}")
-            with open(config) as f:
+            with Path(config).open() as f:
                 cfg = f.read()
         if object:
             connect()
@@ -140,9 +140,9 @@ class Command(BaseCommand):
     ):
         cfg = None
         if config:
-            if not os.path.exists(config):
+            if not Path(config).exists():
                 self.die(f"File not found: {config}")
-            with open(config) as f:
+            with Path(config).open() as f:
                 cfg = f.read()
         if object:
             # NOC modules
@@ -176,9 +176,9 @@ class Command(BaseCommand):
     def handle_query(self, object=None, profile=None, config=None, query=None, *args, **kwargs):
         cfg = None
         if config:
-            if not os.path.exists(config):
+            if not Path(config).exists():
                 self.die(f"File not found: {config}")
-            with open(config) as f:
+            with Path(config).open() as f:
                 cfg = f.read()
         if object:
             connect()

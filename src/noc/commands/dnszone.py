@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Import DNS Zone
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import argparse
 import re
 from itertools import zip_longest
+from pathlib import Path
 
 # Third-party modules
 import dns
@@ -240,7 +241,7 @@ class Command(BaseCommand):
         if path:
             self.print(f"Loading zone file '{path}'")
             self.print("Parsing zone file using BIND parser")
-            with open(path) as f:
+            with Path(path).open() as f:
                 rrs = self.iter_bind_zone_rr(f)
                 try:
                     soa = next(rrs)

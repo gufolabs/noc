@@ -11,10 +11,9 @@
 import argparse
 import datetime as dt
 import gc
-import os
 import re
-import stat
 import sys
+from pathlib import Path
 
 # NOC modules
 from noc.aaa.models.user import User
@@ -47,14 +46,14 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.encoding = options["encoding"]
-        self.pages = os.path.join(args[0], "pages")
+        self.pages = Path(args[0]) / "pages"
         self.user = User.objects.order_by("id")[0]  # Get first created user as owner
         self.language = Language.objects.get(name=options["language"])
         # Find category
         self.tags = options["tags"]
         oc = len(gc.get_objects())
-        for page in os.listdir(self.pages):
-            self.convert_page(page)
+        for p in self.pages.iterdir():
+            self.convert_page(p.name)
             gc.collect()
             new_oc = len(gc.get_objects())
             self.out(f"{int(new_oc - oc)} leaked objects\n")
@@ -87,23 +86,23 @@ class Command(BaseCommand):
             r = "".join(r)
             return smart_text(r, encoding=self.encoding)
 
-        root = os.path.join(self.pages, page)
+        root = self.pages / page
         name = rx_hexseq.sub(convert_hexseq, page)
         self.out(f"Converting {page} ({name})...")
         # Find current revisions
-        current_path = os.path.join(root, "current")
-        if not os.path.exists(current_path):
+        current_path = root / "current"
+        if not current_path.exists():
             return  # Return on incomplete pages
-        with open(current_path) as f:
+        with current_path.open() as f:
             current = f.read().split()  # noqa
         # Write all revisions
         kbe = None
-        revisions = sorted(os.listdir(os.path.join(root, "revisions")))
+        revisions = sorted(p.name for p in (root / "revisions").iterdir())
         for rev in revisions:
-            rev_path = os.path.join(root, "revisions", rev)
-            with open(rev_path) as f:
+            rev_path = root / "revisions" / rev
+            with rev_path.open() as f:
                 body = self.convert_body(smart_text(f.read(), encoding=self.encoding))
-            mtime = dt.datetime.fromtimestamp(os.stat(rev_path)[stat.ST_MTIME])  # Revision time
+            mtime = dt.datetime.fromtimestamp(rev_path.stat().st_mtime)  # Revision time
             if kbe is None:
                 kbe = KBEntry(
                     subject=name, body=body, language=self.language, markup_language="Creole"
@@ -123,15 +122,13 @@ class Command(BaseCommand):
         if kbe is None:
             return  # Return when no revisions found
         # Write all attachments
-        attachments_root = os.path.join(root, "attachments")
-        if os.path.isdir(attachments_root):
-            for a in os.listdir(attachments_root):
+        attachments_root = root / "attachments"
+        if attachments_root.is_dir():
+            for a_p in attachments_root.iterdir():
+                a = a_p.name
                 self.out(f"     {a}...")
-                a_path = os.path.join(attachments_root, a)
-                mtime = dt.datetime.fromtimestamp(
-                    os.stat(a_path)[stat.ST_MTIME]
-                )  # Attach modification time
-                with open(a_path) as f:
+                mtime = dt.datetime.fromtimestamp(a_p.stat().st_mtime)  # Attach modification time
+                with a_p.open() as f:
                     dbs_path = f"/kb/{int(kbe.id)}/{a}"
                     database_storage.save(dbs_path, f)
                     # Correct mtime

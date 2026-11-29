@@ -14,6 +14,7 @@ import pprint
 import sys
 import traceback
 import uuid
+from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -87,7 +88,7 @@ def get_lines_from_file(filename, lineno, context_lines, loader=None, module_nam
             source = source.splitlines()
     if source is None:
         try:
-            with open(filename) as f:
+            with Path(filename).open() as f:
                 source = f.readlines()
         except OSError:
             pass
@@ -264,7 +265,7 @@ def get_traceback(reverse=config.traceback.reverse, fp=None, exc_info=None):
     if fp:
         r.append(f"ERROR FINGERPRINT: {fp}")
     r += [
-        f"WORKING DIRECTORY: {os.getcwd()}",
+        f"WORKING DIRECTORY: {Path.cwd()}",
         f"EXCEPTION: {t} {v}",
         format_frames(get_traceback_frames(tb), reverse=reverse),
     ]
@@ -283,7 +284,7 @@ def excepthook(t, v, tb):
 
     now = dt.datetime.now()
     r = [f"UNHANDLED EXCEPTION ({now!s})"]
-    r.append(f"Working directory: {os.getcwd()}")
+    r.append(f"Working directory: {Path.cwd()}")
     r += [str(t), str(v)]
     r.append(format_frames(get_traceback_frames(tb)))
     sys.stdout.write("\n".join(r))
@@ -303,8 +304,8 @@ def error_report(reverse=config.traceback.reverse, logger=logger, suppress_log=F
             logger.error("Failed to sent problem report to Sentry: %s", e)
     if ENABLE_CP:
         fp = error_fingerprint()
-        path = os.path.join(CP_NEW, fp + ".json")
-        if os.path.exists(path):
+        path = Path(CP_NEW) / (fp + ".json")
+        if path.exists():
             # Touch file
             os.utime(path, None)
         else:
@@ -338,7 +339,7 @@ def frame_report(frame, caption=None, logger=logger):
     if caption:
         r.append(caption)
     r.append(f"EXECUTION FRAME REPORT ({now!s})")
-    r.append(f"Working directory: {os.getcwd()}")
+    r.append(f"Working directory: {Path.cwd()}")
     r.append(format_frames(get_execution_frames(frame)))
     logger.error("\n".join(r))
 

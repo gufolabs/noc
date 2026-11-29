@@ -10,9 +10,9 @@ import argparse
 import csv
 import datetime as dt
 import operator
-import os
 import time
 from collections import defaultdict
+from pathlib import Path
 
 # NOC modules
 from noc.core.fileutils import iter_open
@@ -72,7 +72,7 @@ class Command(BaseCommand):
         stats = defaultdict(int)
         total = 0
         for p in paths:
-            if not os.path.isfile(p):
+            if not Path(p).is_file():
                 continue
             for f in iter_open(p):
                 for event in reader(f):

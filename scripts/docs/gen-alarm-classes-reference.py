@@ -8,7 +8,6 @@
 # Python modules
 import json
 import logging
-import os
 import re
 import time
 from collections import defaultdict
@@ -173,7 +172,7 @@ class Data:
         Returns:
             Initialized Data structure
         """
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.load(fp)
         return cls(
             name=data["name"],
@@ -295,7 +294,7 @@ def alnum_key(d: Data) -> str:
 def get_events() -> dict[str, list[Event]]:
     r: defaultdict[str, list[Event]] = defaultdict(list)
     for path in EC_COLLECTION_ROOT.rglob("*.json"):
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.loads(fp.read())
             disposition = data.get("disposition")
             if not disposition:
@@ -331,14 +330,14 @@ def main():
         logger.debug("Rendering %s (%d items)", out, len(items))
         # with mkdocs_gen_files.open(out, "w") as fp:
         out_path = DOCS / out
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w") as fp:
+        out_path.parent.mkdir(exist_ok=True, parents=True)
+        with out_path.open("w") as fp:
             title = " | ".join(bucket)
             fp.write(tpl.render(items=items, title=title))
     # Write navigation
     summary_path = BOOK / "SUMMARY.md"
     # with mkdocs_gen_files.open(summary_path, "w") as fp:
-    with open(DOCS / summary_path, "w") as fp:
+    with (DOCS / summary_path).open("w") as fp:
         fp.writelines(nav.build_literate_nav())
 
 

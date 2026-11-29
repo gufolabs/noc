@@ -9,6 +9,7 @@
 import argparse
 import datetime as dt
 import os
+from pathlib import Path
 
 # Third-party modules
 import bson
@@ -217,9 +218,9 @@ class Command(BaseCommand):
                 data = self.vcs.get(self.clean_id(o_id))
                 if data:
                     if split:
-                        mpath = os.path.realpath(os.path.join(mirror, str(pool), str(address)))
+                        mpath = os.path.realpath(Path(mirror) / str(pool) / str(address))
                     else:
-                        mpath = os.path.realpath(os.path.join(mirror, str(address)))
+                        mpath = os.path.realpath(Path(mirror) / str(address))
                     if mpath.startswith(mirror):
                         safe_rewrite(mpath, data)
                     else:
