@@ -53,16 +53,7 @@ class ReportDiscoveryLinks(ReportSource):
         sql.register("mo", r.lazy())
         od_report = Report.get_by_code("OBJECT_DETAIL")
         if od_report:
-            url = f"/main/reportconfig/{od_report.id}/run?" + "&".join(
-                [
-                    "output_type=xlsx",
-                    (
-                        "fields=name,address,object_profile,avail,profile,administrativedomain,"
-                        "segment,pool,link_count"
-                    ),
-                    "detail_query=%s&pool=%s",
-                ]
-            )
+            url = f"/main/reportconfig/{od_report.id}/run?output_type=xlsx&fields=name,address,object_profile,avail,profile,administrativedomain,segment,pool,link_count&detail_query=%s&pool=%s"
         else:
             url = ""
 

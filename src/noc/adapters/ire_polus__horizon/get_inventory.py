@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ class Script(BaseScript):
             Cl_5_ODU2 -> Cl_5
         """
         t, n, _ = n.split("_", 2)
-        return "_".join([t, n])
+        return f"{t}_{n}"
 
     @staticmethod
     def convert_datatype_to_odu(datatype: str) -> str:

@@ -52,7 +52,7 @@ class Script(BaseScript):
             host = self.access_profile.address
             login = self.access_profile.user
             password = self.access_profile.password
-            temp_dir = "/".join([path_to_temp_files, path_to_files, host, ""])
+            temp_dir = f"{path_to_temp_files}/{path_to_files}/{host}/"
             clear_dir(temp_dir)
             check_path_existence(temp_dir)
 
@@ -92,4 +92,4 @@ class Script(BaseScript):
             if temp_dir:
                 clear_dir(temp_dir)
 
-        return "".join(["<root>\n", result, "</root>"])
+        return f"<root>\n{result}</root>"
