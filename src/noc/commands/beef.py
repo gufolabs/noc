@@ -9,6 +9,7 @@
 import argparse
 import codecs
 import datetime as dt
+import os
 import re
 import uuid
 import yaml
@@ -121,7 +122,10 @@ class Command(BaseCommand):
 
         # Get spec data
         if ":" in spec:
-            path, file = smart_text(Path(spec).parent), smart_text(Path(spec).name)
+            # Spec is a blob URL (e.g., ftp://host:2121/...), not a filesystem path:
+            # keep os.path here, Path() collapses '//' after the scheme and drops netloc
+            path = os.path.dirname(spec)  # noqa: PTH120
+            file = os.path.basename(spec)  # noqa: PTH119
             with ExtStorage.from_url(path) as blob:
                 sp = Spec.from_json(blob[file])
             sp.quiz = FakeSpec("Ad-Hoc")

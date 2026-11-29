@@ -139,7 +139,9 @@ class BaseLoader:
                     path = self.get_path(p, name)
                     if not path.exists():
                         continue
-                    base_name = Path(p).parent.name if p else "noc"
+                    # Custom modules are importable under the noc.custom namespace
+                    # (see NOCImportRouter), same as in the script loader
+                    base_name = "noc.custom" if p else "noc"
                     module_name = self.get_module_name(base_name, name)
                     kls = self.find_class(module_name, cast("type", self.base_cls), name)
                     if kls:
