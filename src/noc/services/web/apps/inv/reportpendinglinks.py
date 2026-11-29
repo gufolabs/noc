@@ -16,14 +16,6 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.cache.base import cache
-
-rx_nf = re.compile(r"Remote object '(.*?)' is not found")
-rg_pending_link = re.compile(
-    r"Pending\slink:\s(?P<local_iface>.+?)(\s-\s)(?P<remote_mo>.+?):(?P<remote_iface>\S+)",
-    re.IGNORECASE,
-)
-
-# NOC modules
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
 from noc.inv.models.discoveryid import DiscoveryID
@@ -34,6 +26,12 @@ from noc.main.models.pool import Pool
 from noc.sa.models.managedobject import ManagedObject, ManagedObjectProfile
 from noc.sa.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SectionRow, SimpleReport
+
+rx_nf = re.compile(r"Remote object '(.*?)' is not found")
+rg_pending_link = re.compile(
+    r"Pending\slink:\s(?P<local_iface>.+?)(\s-\s)(?P<remote_mo>.+?):(?P<remote_iface>\S+)",
+    re.IGNORECASE,
+)
 
 
 class ReportPendingLinks:
