@@ -72,7 +72,7 @@ class Firmware(Document):
     _object_settings_cache = cachetools.TTLCache(100, ttl=600)
 
     def __str__(self):
-        return self.full_name if self.full_name else self.version
+        return self.full_name or self.version
 
     def __eq__(self, other: Firmware) -> bool:
         if not other:

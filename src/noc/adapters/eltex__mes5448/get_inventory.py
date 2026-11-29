@@ -43,9 +43,9 @@ class Script(BaseScript):
                 if i[2] == "OEM":
                     if i[9] in ["1000LX", "1GBase-LX"]:
                         r["part_no"] = "NoName | Transceiver | 1G | SFP LX"
-                    elif i[9] in ["1GBase-BX10"]:  # Only BX10U and BX10D exist
+                    elif i[9] == "1GBase-BX10":  # Only BX10U and BX10D exist
                         r["part_no"] = "NoName | Transceiver | 1G | SFP"
-                    elif i[9] in ["1GBase-T"]:
+                    elif i[9] == "1GBase-T":
                         r["part_no"] = "NoName | Transceiver | 1G | SFP T"
                     elif i[9] == "10GBase-SR":
                         r["part_no"] = "NoName | Transceiver | 10G | SFP+ SR"

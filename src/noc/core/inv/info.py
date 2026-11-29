@@ -40,7 +40,7 @@ class PathItem:
         while current:
             r.append(
                 PathItem(
-                    label=current.parent_connection if current.parent_connection else current.name,
+                    label=current.parent_connection or current.name,
                     id=str(current.id),
                 )
             )
@@ -169,7 +169,7 @@ def _info_for_object(resource: str) -> Info | None:
         )
     # Info for object
     return Info(
-        title=obj.parent_connection if obj.parent_connection else obj.name,
+        title=obj.parent_connection or obj.name,
         path=PathItem.from_object(obj),
         description=f"{obj.model.get_short_label()}",
         buttons=[

@@ -25,7 +25,7 @@ class Script(BaseScript):
         r"system boot( prom)? version\s+:\s*(?P<bootprom>\S+).+"
         r"(system protocol version\s+:\s+(?P<protover>\S+).+)?"
         r"system serial number\s+:\s*(?P<serial>\S+)",
-        re.MULTILINE | re.DOTALL | re.I,
+        re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
     rx_snmp_ver = re.compile(r"^(?:WS6-)?(?P<platform>\S+)\s*")
 

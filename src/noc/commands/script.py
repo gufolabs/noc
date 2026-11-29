@@ -136,7 +136,7 @@ class Command(BaseCommand):
                 "version": obj.version.version if obj.version else None,
             }
             if obj.software_image:
-                version["image"] = obj.software_image if obj.software_image else None
+                version["image"] = obj.software_image or None
             # if getattr(obj, "get_caps", None):
             #    attrs = {x["key"]: x["value"] for x in obj.managedobjectattribute_set.values()}
             #    if attrs:
@@ -340,9 +340,7 @@ class Command(BaseCommand):
         for ans in spec.answers:
             if (ans.name == s_name or ans.name.startswith(s_name + ".")) and ans.type == "cli":
                 names.add(ans.name)
-                if ans.value in commands:
-                    # Already recorded
-                    commands.remove(ans.value)
+                commands.discard(ans.value)
         if commands:
             # New commands left
             max_n = 0

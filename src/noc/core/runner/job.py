@@ -364,7 +364,7 @@ class Job:
                         msg = f"Dependency refers to unknown job {i.job}"
                         raise ValueError(msg)
         # Check for dependency cycles
-        graph = {j.name: j.depends_on if j.depends_on else [] for j in req.jobs}
+        graph = {j.name: j.depends_on or [] for j in req.jobs}
         if cls._has_loops(graph):
             msg = "Job graph cannot contain a cycle"
             raise ValueError(msg)

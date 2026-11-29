@@ -289,7 +289,7 @@ class Application(metaclass=ApplicationBase):
         if template.endswith(".j2"):
             env = self.get_environment()
             tpl = env.get_template(template)
-            return HttpResponse(tpl.render(request=request, app=self, **(dict if dict else kwargs)))
+            return HttpResponse(tpl.render(request=request, app=self, **(dict or kwargs)))
         ctx = {"app": self, "t": t}
         if dict:
             ctx.update(dict)
@@ -461,7 +461,7 @@ class Application(metaclass=ApplicationBase):
                         required=False, label=f.label, choices=[("", "---"), *f.get_enums()]
                     )
                 else:
-                    ml = f.max_length if f.max_length else 256
+                    ml = f.max_length or 256
                     ff = forms.CharField(required=False, label=f.label, max_length=ml)
             elif f.type == "int":
                 ff = forms.IntegerField(required=False, label=f.label)

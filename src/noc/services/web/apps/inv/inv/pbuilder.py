@@ -59,10 +59,7 @@ class CrossingProposalsBuilder:
             current = current.parent
             path.insert(0, current)
         return {
-            "path": [
-                {"id": str(x.id), "label": x.parent_connection if x.parent_connection else x.name}
-                for x in path
-            ],
+            "path": [{"id": str(x.id), "label": x.parent_connection or x.name} for x in path],
             "model": obj.model.get_short_label(),
         }
 

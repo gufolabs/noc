@@ -98,8 +98,7 @@ class Script(BaseScript):
             phy = phy.replace(" )", "")
             match = self.rx_phy_name.search(phy)
             name = match.group("ifname")
-            if name.endswith(")"):
-                name = name[:-1]
+            name = name.removesuffix(")")
             # Do not remove, additional verification
             if not self.filter_interface(0, name, True):
                 continue
@@ -343,8 +342,7 @@ class Script(BaseScript):
             :returns: Cleaned interface name
             """
             s = s.strip()
-            if s.endswith("*"):
-                s = s[:-1]
+            s = s.removesuffix("*")
             if s.lower() == "none":
                 s = ""
             return s

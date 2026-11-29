@@ -30,5 +30,5 @@ class Script(BaseScript):
         return {
             "vendor": "Harmonic",
             "platform": "bNSG 9000",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

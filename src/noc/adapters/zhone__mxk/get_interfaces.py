@@ -121,7 +121,7 @@ class Script(BaseScript):
             slot_no = match.group("slot_no")
             port_count = match.group("port_count")
             port_type = match.group("port_type")
-            if port_type not in ["GPON"]:
+            if port_type != "GPON":
                 continue
             for port in range(1, int(port_count)):
                 c = self.cli(f"showlinestatus {slot_no} {port}")

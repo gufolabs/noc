@@ -36,7 +36,7 @@ class Script(BaseScript):
             r.append(
                 {
                     "vlan_id": int(match.group("vlan_id")),
-                    "mac": mac if mac else match.group("mac"),
+                    "mac": mac or match.group("mac"),
                     "interfaces": [match.group("interface")],
                     "type": {"DYNAMIC": "D", "STATIC": "S"}[match.group("type")],
                 }

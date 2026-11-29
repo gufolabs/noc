@@ -80,8 +80,7 @@ def get_free(container: Object, obj: Object) -> Iterable[ModulePosition]:
             # Oversized
             if size > 1:
                 for cn in m.model.iter_next_connections(obj.parent_connection, size - 1):
-                    if cn.name in used_slots:
-                        used_slots.remove(cn.name)
+                    used_slots.discard(cn.name)
         # Iterate through modules
         for cn in m.model.connections:
             # Leave only inner and unused connections

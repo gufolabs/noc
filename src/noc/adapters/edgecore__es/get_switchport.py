@@ -114,7 +114,7 @@ class Script(BaseScript):
                 # QinQ
                 mqinq = self.rx_interface_qinq_3526.search(block)
                 if mqinq and mqinq.group("qstatus").lower() == "enable":
-                    if mqinq.group("qmode").lower() in ["access"]:
+                    if mqinq.group("qmode").lower() == "access":
                         swport["802.1ad Tunnel"] = True
                     # untagged/tagged
                 vlans = self.rx_vlans.sub(r"),\g<2>", match.group("vlans").rstrip(",\n "))

@@ -147,7 +147,7 @@ class ReportTTSystemStatApplication(SimpleReport):
             }
             query = q3 % " and ".join(q_where)
             for row in ch.execute(query):
-                if row[2] in ["create_massive_damage_outer"]:
+                if row[2] == "create_massive_damage_outer":
                     row[2] = "Создание ТТ"
                     try:
                         row[3] = ManagedObject.objects.get(tt_system_id=int(row[3]))
@@ -159,7 +159,7 @@ class ReportTTSystemStatApplication(SimpleReport):
                             tt_system_id=int(row[3]), is_managed=True
                         )
                         row[4] = ""
-                elif row[2] in ["change_massive_damage_outer_close"]:
+                elif row[2] == "change_massive_damage_outer_close":
                     row[2] = "Закрытие ТТ"
                     row[4] = row[3]
                     row[3] = aa[row[3]].managed_object if row[3] in aa else row[3]

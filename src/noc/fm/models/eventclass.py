@@ -374,8 +374,7 @@ class EventClass(CategoryMixin, Document):
             r.append(",\n".join(plugins))
             r.append("    ]")
         # Close
-        if r[-1].endswith(","):
-            r[-1] = r[-1][:-1]
+        r[-1] = r[-1].removesuffix(",")
         r += ["}", ""]
         return "\n".join(r)
 

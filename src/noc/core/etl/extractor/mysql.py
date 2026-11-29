@@ -46,11 +46,7 @@ class MySQLExtractor(SQLExtractor):
                 user=str(self.config.get("MYSQL_USER")),
                 password=str(self.config.get("MYSQL_PASSWORD")),
                 db=str(self.config.get("MYSQL_DB")),
-                charset=str(
-                    self.config.get("MYSQL_CHARSET")
-                    if self.config.get("MYSQL_CHARSET")
-                    else "utf8mb4"
-                ),
+                charset=str(self.config.get("MYSQL_CHARSET") or "utf8mb4"),
             )
 
             os.environ = old_env  # Restore environment

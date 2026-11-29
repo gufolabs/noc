@@ -125,7 +125,7 @@ class Script(BaseScript):
         index = type_id << 25
         index += shelfID << 19
         index += slotID << 13
-        if int_type in ["Vlan"]:
+        if int_type == "Vlan":
             index += intNum
         elif int_type in ["xDSLchan", "DOCSISup", "DOCSISdown"]:
             index += intNum << 5
@@ -418,7 +418,7 @@ class Script(BaseScript):
 
                 self.get_pvc(interfaces, slot)
 
-            if b_type in {"GPON"}:  # For feature use
+            if b_type == "GPON":  # For feature use
                 for p_name, p in ports.items():
                     if self.is_gpon_uplink:
                         ifindex = self.snmp_index("XG-PON", 0, slot, int(p["num"]))

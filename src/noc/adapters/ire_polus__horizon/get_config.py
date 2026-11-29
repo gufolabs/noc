@@ -39,7 +39,7 @@ class Script(BaseScript):
                 if pp.get("acs") != "W":
                     continue
                 name = pp["nam"]
-                if name in {"SetFactory"}:
+                if name == "SetFactory":
                     continue
                 value = pp.get("val", "").strip()
                 if value == "::" or not value:

@@ -189,7 +189,7 @@ class TableColumn(ReportNode):
     def __init__(self, name, title=None, align=None, format=None, total=None, total_label=None):
         super().__init__(name=name)
         # self.name = name
-        self.title = title if title else name
+        self.title = title or name
         self.align = (
             {
                 "l": self.ALIGN_LEFT,
@@ -415,7 +415,7 @@ class SectionRow:
 
     def __init__(self, name, title=None, subtotal=True):
         self.name = name
-        self.title = title if title else name
+        self.title = title or name
         self.subtotal = subtotal
         self.data = {}
 

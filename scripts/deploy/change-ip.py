@@ -135,7 +135,7 @@ def get_old_ip():
         ipfilepath = "/etc/hosts"
         with open(ipfilepath) as file:
             hostname = socket.gethostname()
-            for line in file.readlines():
+            for line in file:
                 if line.strip().endswith(hostname):
                     return line.split()[0]
     except OSError:

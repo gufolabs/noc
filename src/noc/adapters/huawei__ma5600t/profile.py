@@ -250,7 +250,7 @@ class Profile(BaseProfile):
         index = type_id << 25
         index += shelfID << 19
         index += slotID << 13
-        if int_type in ["Vlan"]:
+        if int_type == "Vlan":
             index += intNum
         elif int_type in ["xDSLchan", "DOCSISup", "DOCSISdown"]:
             index += intNum << 5

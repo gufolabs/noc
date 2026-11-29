@@ -205,7 +205,7 @@ class KSPFinder:
         # Find solution
         while open_set:
             # Current is the node in open_set having the lowest f_score value
-            current = sorted(open_set, key=lambda x: f_score[x])[0]
+            current = min(open_set, key=lambda x: f_score[x])
             # If current matches goal, solution found
             if self.goal.is_goal(current):
                 return reconstruct_path(current)

@@ -302,7 +302,7 @@ class Script(BaseScript):
                             i["subinterfaces"].append(sub)
                 match = self.rx_mac.search(self.cli("sys info show"))
                 iface_mac.append({"ifname": "Ethernet", "mac": match.group("mac")})
-            elif ver["platform"] in ["IES-1000"]:
+            elif ver["platform"] == "IES-1000":
                 try:
                     adsl = self.cli("adsl show ports")
                 except self.CLISyntaxError:

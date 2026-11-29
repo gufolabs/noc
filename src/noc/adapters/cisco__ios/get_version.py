@@ -68,10 +68,7 @@ class Script(BaseScript):
         :return:
         """
         # Clear K9 in platform
-        if platform.endswith("/K9"):
-            platform = platform[:-3]
-
-        return platform
+        return platform.removesuffix("/K9")
 
     def snmp_get_or_none(self, oid):
         try:
@@ -122,10 +119,8 @@ class Script(BaseScript):
                         s = self.snmp_get_or_none(mib["ENTITY-MIB::entPhysicalSerialNum", 2001])
                     if p:
                         p = p.strip()  # Cisco 3845 return 'CISCO3845         '
-                        if p.startswith("CISCO"):
-                            p = p[5:]
-                        if p.endswith("-CHASSIS"):
-                            p = p[:-8]
+                        p = p.removeprefix("CISCO")
+                        p = p.removesuffix("-CHASSIS")
                         # '2651XM chassis, Hw Serial#: 2297211811, Hw Revision: 0x301'
                         match1 = self.rx_old_platform.search(p)
                         if match1:
@@ -176,8 +171,7 @@ class Script(BaseScript):
                     match1 = self.rx_c4900m.search(descr)
                     if match1:
                         pid = match1.group("part_no")
-                if pid.startswith("CISCO"):
-                    pid = pid[5:]
+                pid = pid.removeprefix("CISCO")
                 platform = pid
                 serial = match.group("serial")
                 break

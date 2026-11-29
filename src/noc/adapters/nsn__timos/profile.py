@@ -44,9 +44,7 @@ class Profile(BaseProfile):
             return s
         if "," in s:
             s = s.split(",", 1)[0].strip()
-        if s.startswith("port"):
-            s = s[4:]
-        return s
+        return s.removeprefix("port")
 
     INTERFACE_TYPES = {
         "port": "physical",

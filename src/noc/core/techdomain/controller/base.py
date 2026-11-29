@@ -179,7 +179,7 @@ class BaseController:
             *_, last = self.iter_path(start)
         except ValueError:
             return None  # No path
-        return Endpoint(object=last.object, name=last.output if last.output else last.input)
+        return Endpoint(object=last.object, name=last.output or last.input)
 
     def iter_adhoc_endpoints(
         self, obj: Object

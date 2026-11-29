@@ -271,7 +271,7 @@ class AssetCheck(DiscoveryCheck):
             o = Object(
                 model=m,
                 data=o_data,
-                parent=self.object.container if self.object.container else self.lost_and_found,
+                parent=self.object.container or self.lost_and_found,
                 mode=mode,
             )
             o.save()
@@ -981,7 +981,7 @@ class AssetCheck(DiscoveryCheck):
         o = Object(
             model=model,
             data=[ObjectAttr(scope="", interface="asset", attr="serial", value=serial), *data],
-            parent=self.object.container if self.object.container else self.lost_and_found,
+            parent=self.object.container or self.lost_and_found,
         )
         o.save()
         o.log(

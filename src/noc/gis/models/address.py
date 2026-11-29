@@ -70,7 +70,7 @@ class Address(Document):
         """
 
         def q(x):
-            return x if x else ""
+            return x or ""
 
         def nq(x):
             if not x:

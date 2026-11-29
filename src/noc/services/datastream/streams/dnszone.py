@@ -179,7 +179,7 @@ class DNSZoneDataStream(DataStream):
                 zone=zone.name,
                 name=zr.name,
                 type=zr.type,
-                ttl=zr.ttl if zr.ttl else zone.profile.zone_ttl,
+                ttl=zr.ttl or zone.profile.zone_ttl,
                 priority=zr.priority,
                 rdata=zr.content,
             )

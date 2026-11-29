@@ -29,7 +29,7 @@ class SlotRule(OIDRule):
             sys_slot_index = [0]
 
         for ms in sys_slot_index:
-            if ms in [0]:
+            if ms == 0:
                 # nt-a card - 3 sensors
                 if "Temperature" in metric.metric:
                     for s_i in range(1, 5):

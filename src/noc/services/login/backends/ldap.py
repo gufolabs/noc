@@ -220,7 +220,7 @@ class LdapBackend(BaseAuthBackend):
             return user_info
         entry = connection.entries[0]
         attrs = entry.entry_attributes_as_dict
-        self.logger.debug("User attributes: %s", attrs if attrs else "No attributes response")
+        self.logger.debug("User attributes: %s", attrs or "No attributes response")
         user_info["user_dn"] = entry.entry_dn
         for k, v in ldap_domain.get_attr_mappings().items():
             if k in attrs:

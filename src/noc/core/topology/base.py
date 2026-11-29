@@ -290,7 +290,7 @@ class TopologyBase(ABC):
         id_to_name = {}
         dl_map = {}  # downlink -> uplink port
         for p in self.G.nodes[uplink]["ports"]:
-            id_to_name[p["id"]] = sorted(p["ports"], key=alnum_key)[0]
+            id_to_name[p["id"]] = min(p["ports"], key=alnum_key)
         for dl in downlinks:
             for p in self.G.edges[uplink, dl]["ports"]:
                 if p in id_to_name:

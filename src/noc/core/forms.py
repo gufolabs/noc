@@ -26,7 +26,7 @@ class NOCBoundField(BoundField):
 
     def label_tag(self, contents=None, attrs=None):
         if not contents:
-            contents = smart_text(escape(self.field.label if self.field.label else self.name)) + (
+            contents = smart_text(escape(self.field.label or self.name)) + (
                 ":" if not self.is_checkbox else ""
             )
         classes = []

@@ -190,7 +190,7 @@ class ReportAlarmDetailApplication(ExtApplication):
             elif values:
                 # filters += [{"name": name, "values": [values]}]
                 d_filters[name] = [values]
-        if source in ["long_archive"]:
+        if source == "long_archive":
             report_ds = "reportdsalarmsbiarchive"
             o_format = "csv_zip"
             if td - fd > dt.timedelta(days=390):

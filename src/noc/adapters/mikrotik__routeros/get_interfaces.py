@@ -420,7 +420,7 @@ class Script(BaseScript):
                     if self.get_mtu(i) is not None:
                         self.si["mtu"] = self.get_mtu(i)
                     i["subinterfaces"].append(self.si)
-                if r["mode"] in ["802.3ad"]:
+                if r["mode"] == "802.3ad":
                     i["enabled_protocols"].append("LACP")
                 if r["slaves"]:
                     slaves = r["slaves"].split(",")

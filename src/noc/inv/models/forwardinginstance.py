@@ -48,7 +48,7 @@ class ForwardingInstance(Document):
     rt_import = ListField(StringField(required=False))
 
     def __str__(self):
-        return f"{self.managed_object.name}: {self.name if self.name else 'default'}"
+        return f"{self.managed_object.name}: {self.name or 'default'}"
 
     @classmethod
     def get_by_id(cls, oid: str | ObjectId) -> ForwardingInstance | None:

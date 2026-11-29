@@ -51,8 +51,7 @@ class Script(BaseScript):
                 else:
                     vlan_id = 1
                 ifname = match.group("interfaces")
-                if ifname.endswith(".0"):
-                    ifname = ifname[:-2]
+                ifname = ifname.removesuffix(".0")
                 r.append(
                     {
                         "vlan_id": vlan_id,

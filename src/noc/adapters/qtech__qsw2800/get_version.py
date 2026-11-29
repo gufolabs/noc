@@ -115,8 +115,7 @@ class Script(BaseScript):
         return platform
 
     def get_platform_by_sysoid(self, oid: str) -> str:
-        if oid.startswith("."):
-            oid = oid[1:]
+        oid = oid.removeprefix(".")
         # self.snmp.get(mib[".1.3.6.1.4.1.27514.1.1.1.1.1.1", 0], cached=True)
         platform = self.qtech_platforms.get(oid)
         if platform is None:

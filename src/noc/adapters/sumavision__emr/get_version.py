@@ -28,5 +28,5 @@ class Script(BaseScript):
         return {
             "vendor": "Sumavision",
             "platform": "EMR",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

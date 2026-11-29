@@ -274,7 +274,7 @@ class CommutationPlugin(InvPlugin):
         def render_subgraph(node: Node, r: dict[str, Any]) -> None:
             g = get_graph_template()
             g["graphAttributes"]["label"] = get_label(
-                node.parent_connection if node.parent_connection else node.name, node.model
+                node.parent_connection or node.name, node.model
             )
             g["name"] = f"cluster_{node.object_id}"
             # Attach as subgraph
@@ -303,11 +303,7 @@ class CommutationPlugin(InvPlugin):
                 )
 
         def render_node(node: Node, r: dict[str, Any]) -> None:
-            slots = [
-                get_label(
-                    node.parent_connection if node.parent_connection else node.name, node.model
-                )
-            ]
+            slots = [get_label(node.parent_connection or node.name, node.model)]
             slots.extend(get_conn(s.local_name) for s in node.connections)
             # Append node
             r["nodes"].append(

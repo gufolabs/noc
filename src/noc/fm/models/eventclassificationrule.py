@@ -248,7 +248,7 @@ class EventClassificationRule(CategoryMixin, Document):
                     data=[],
                     type=mt,
                     message=tc.message,
-                    labels=tc.input_labels if tc.input_labels else None,
+                    labels=tc.input_labels or None,
                 ),
                 self.resolve_vars(tc.raw_vars),
             )

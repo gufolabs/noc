@@ -53,8 +53,7 @@ class Command(BaseCommand):
         for ip in InterfaceProfile.objects.filter(metrics__exists=True):
             checks = set(metrics)
             for mc in ip.metrics:
-                if mc.metric_type in checks:
-                    checks.remove(mc.metric_type)
+                checks.discard(mc.metric_type)
             if checks:
                 self.print(
                     f"[{ip.name}] Not configured metrics: ", ",".join(c.name for c in checks)

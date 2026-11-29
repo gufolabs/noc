@@ -323,7 +323,7 @@ class Script(BaseScript):
                     "input": in_port,
                     "output": "COM_OUT",
                     "input_discriminator": str(LambdaDiscriminator.from_channel(cname)),
-                    "gain_db": out_gain if out_gain else 1,
+                    "gain_db": out_gain or 1,
                 }
             )
 

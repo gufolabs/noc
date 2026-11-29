@@ -470,9 +470,7 @@ class Site:
             raise ValueError("invalid module name")
         rel_name = rel_name[18:]
         # Strip ending `.views`
-        if rel_name.endswith(".views"):
-            rel_name = rel_name[:-6]
-        return rel_name
+        return rel_name.removesuffix(".views")
 
     def autodiscover(self) -> None:
         """Auto-load and initialize all application classes."""

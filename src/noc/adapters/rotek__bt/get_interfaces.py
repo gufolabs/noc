@@ -57,7 +57,7 @@ class Script(BaseScript):
                 {
                     "type": "physical",
                     "name": "st",
-                    "mac": mac if mac else None,
+                    "mac": mac or None,
                     "admin_status": True,
                     "oper_status": True,
                     "hints": ["noc::interface::role::uplink"],

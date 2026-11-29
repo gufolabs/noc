@@ -220,7 +220,7 @@ class OTNOTUController(BaseController):
             if not common:
                 return None  # No common set
             # Get highest available
-            r = sorted(common, key=otu_rank, reverse=True)[0]
+            r = max(common, key=otu_rank)
             return f"otu::{r}"
 
         def get_crossing_otu(ep: Endpoint) -> str | None:
