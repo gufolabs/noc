@@ -23,23 +23,23 @@ from noc.core.validators import is_objectid
 class MOSSelector(NamedTuple):
     id: str
     name: str
-    description: str
-    filter_id: str
-    filter_name: str
-    filter_profile: str
-    filter_address: str
-    filter_administrative_domain_id: str
-    filter_description: str
-    filter_prefix_id: str
-    filter_object_profile_id: str
-    filter_vrf_id: str
-    filter_vc_domain_id: str
-    filter_pool: str
-    filter_vendor: str
-    filter_platform: str
-    filter_version: str
-    filter_tt_system: str
-    filter_labels: str
+    description: str | None
+    filter_id: str | None
+    filter_name: str | None
+    filter_profile: str | None
+    filter_address: str | None
+    filter_administrative_domain_id: str | None
+    filter_description: str | None
+    filter_prefix_id: str | None
+    filter_object_profile_id: str | None
+    filter_vrf_id: str | None
+    filter_vc_domain_id: str | None
+    filter_pool: str | None
+    filter_vendor: str | None
+    filter_platform: str | None
+    filter_version: str | None
+    filter_tt_system: str | None
+    filter_labels: list[str]
     source_combine_method: str
 
 
