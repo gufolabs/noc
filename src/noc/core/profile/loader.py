@@ -23,7 +23,6 @@ import importlib
 import inspect
 import logging
 import re
-import sys
 import threading
 from collections.abc import Iterable, Iterator
 from importlib.resources import files
@@ -148,7 +147,7 @@ class ProfileLoader(Loader[type[BaseProfile]]):
         try:
             profile_mod = importlib.import_module(module_name)
         except ImportError as e:
-            logger.error("Failed to load profile module %s: %s", module_name, e)
+            self.logger.error("Failed to load profile module %s: %s", module_name, e)
             return
         for n, o in inspect.getmembers(profile_mod):
             if n.startswith("__") and n.endswith("__"):
@@ -169,7 +168,6 @@ class ProfileLoader(Loader[type[BaseProfile]]):
             if not self.is_valid_name(name):
                 self.logger.error("Invalid profile name")
                 return None
-        self.logger.info("Loading profile %s", name)
         kls = self.get(name)
         with self._state_lock:
             if kls is None:
@@ -182,27 +180,13 @@ class ProfileLoader(Loader[type[BaseProfile]]):
                 self._missing.add(name)
                 return None
             if kls not in self._initialized:
+                self.logger.info("Loading profile %s", name)
                 kls.initialize()
                 self._initialized.add(kls)
             return kls
 
     def is_valid_name(self, name) -> bool:
         return ".." not in name
-
-    def reload(self) -> None:
-        """
-        Reset profile cache and release all modules
-        """
-        with self._state_lock:
-            self.logger.info("Reloading profiles")
-            # Gufo Loader item cache (module name -> class)
-            for kls in self._classes.values():
-                self.logger.debug("Reload profile %s", kls.name)
-                importlib.reload(sys.modules[kls.__module__])
-            self._classes.clear()
-            self._missing.clear()
-            self._initialized.clear()
-            self.all_profiles = set()
 
     def find_profiles(self) -> None:
         """
