@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,6 +19,7 @@ class Script(BaseScript):
     interface = IGetSwitchport
 
     objstr = {"ifName": "interface", "ifDescr": "description", "ifOperStatus": "status"}
+    rx_portsnum = re.compile(r"[^\d-]+")
 
     def getVlanPort(self):
         untag = {}
@@ -52,7 +53,7 @@ class Script(BaseScript):
 
     def execute(self):
         port = self.cli("walkMIB dot1dBaseNumPorts").split("=")[1]
-        portsnum = int(re.sub(r"[^\d-]+", "", port))
+        portsnum = int(self.rx_portsnum.sub("", port))
         untagged, tagged = self.getVlanPort()
         iface = {}
         sports = []

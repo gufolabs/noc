@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,6 +33,7 @@ class Script(BaseScript):
     name = "Extreme.XOS.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
 
+    rx_lldp_newlines = re.compile(r"\\\n\s*")
     rx_lldp_nei = re.compile(
         r"^(?P<interface>\d+(\:\d+)?)\s+(\(\d\.\d\))?(?P<chassis_id>\S+)\s+"
         r"(?P<port_id>\S+\s\S+|\S+)\s+\d+\s+\d+",
@@ -111,16 +112,16 @@ class Script(BaseScript):
                     port_descr = match.group("port_descr")
                     if port_descr:
                         n["remote_port_description"] = port_descr.replace('"', "").strip()
-                        n["remote_port_description"] = re.sub(
-                            r"\\\n\s*", "", n["remote_port_description"]
+                        n["remote_port_description"] = self.rx_lldp_newlines.sub(
+                            "", n["remote_port_description"]
                         )
                     n["remote_system_name"] = match.group("system_name").replace('"', "").strip()
-                    n["remote_system_name"] = re.sub(r"\\\n\s*", "", n["remote_system_name"])
+                    n["remote_system_name"] = self.rx_lldp_newlines.sub("", n["remote_system_name"])
                     sys_descr = match.group("system_descr")
                     if sys_descr:
                         n["remote_system_description"] = sys_descr.replace('"', "").strip()
-                        n["remote_system_description"] = re.sub(
-                            r"\\\n\s*", "", n["remote_system_description"]
+                        n["remote_system_description"] = self.rx_lldp_newlines.sub(
+                            "", n["remote_system_description"]
                         )
                     n["remote_port_subtype"] = self.port_types[
                         match.group("port_id_subtype").strip()

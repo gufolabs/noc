@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7324RU.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class Script(BaseScript):
         ipif = self.cli("ip show")
         mgmt_vlan = self.cli("switch vlan cpu show")
         sys_mac = self.cli("sys info show")
-        mac = re.findall(self.rx_mac, sys_mac)[0]
+        mac = self.rx_mac.findall(sys_mac)[0]
         vl = mgmt_vlan.splitlines()[0].split(":")[1].strip()
         ip = [IPv4(parse_table(ipif)[0][1], netmask=parse_table(ipif)[0][2]).prefix]
         i = [

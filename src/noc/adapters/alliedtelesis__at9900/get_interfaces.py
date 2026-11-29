@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT9900.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,6 +19,7 @@ class Script(BaseScript):
     cache = True
     interface = IGetInterfaces
 
+    rx_spaces = re.compile(r"\s+")
     rx_port = re.compile(
         r" Port.+ (?P<port>\d+)\n"
         r"\s*Description\s*\.+ (?P<descr>.+)\n"
@@ -83,7 +84,7 @@ class Script(BaseScript):
         ip = ""
         vlan = ""
         for l in v.splitlines():
-            line = re.split(r"\s+", l)
+            line = self.rx_spaces.split(l)
             if len(line) > 2:
                 if line[0].startswith("vlan"):
                     vlan = line[0]

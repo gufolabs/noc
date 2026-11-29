@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -41,6 +41,7 @@ class Script(BaseScript):
     interface = IGetLLDPNeighbors
 
     rx_entry = re.compile(r"^\-+(?P<item>.+?)TTL:\s+\d+\n", re.MULTILINE | re.DOTALL)
+    rx_sysdescr_newlines = re.compile(r"\n\s{18}")
 
     rx_item = re.compile(
         r"^Interface:\s+(?P<local_interface>\S+), via: LLDP.+\n"
@@ -111,8 +112,8 @@ class Script(BaseScript):
                 and match1.group("remote_system_description").strip()
             ):
                 n["remote_system_description"] = match1.group("remote_system_description")
-                n["remote_system_description"] = re.sub(
-                    r"\n\s{18}", "", n["remote_system_description"]
+                n["remote_system_description"] = self.rx_sysdescr_newlines.sub(
+                    "", n["remote_system_description"]
                 )
             if (
                 match1.group("remote_port_description")

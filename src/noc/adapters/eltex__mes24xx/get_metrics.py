@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Eltex.MES24xx.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,6 +18,7 @@ from noc.core.mib import mib
 
 class Script(GetMetricsScript):
     name = "Eltex.MES24xx.get_metrics"
+    rx_te = re.compile(r"Te")
 
     @metrics(
         [
@@ -31,7 +32,7 @@ class Script(GetMetricsScript):
             ifindex = iface.ifindex
             ilabels = iface.labels
 
-            if re.search("Te", ilabels[0]):
+            if self.rx_te.search(ilabels[0]):
                 v = self.snmp.get(mib["IF-MIB::ifHighSpeed"], ifindex)
                 self.set_metric(
                     id=("Interface | Speed", None),

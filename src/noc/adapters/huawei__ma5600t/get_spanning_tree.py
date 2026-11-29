@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,6 +18,8 @@ class Script(BaseScript):
     interface = IGetSpanningTree
 
     rx_region = re.compile(r"region-name\s+(?P<region>\S+)")
+    rx_vlans_to = re.compile(r"\s+to\s+")
+    rx_vlans_spaces = re.compile(r"\s{2,}")
     rx_vlans = re.compile(r"^\s+instance\s+(?P<inst>\d+)\s+vlan\s+(?P<vlans>\d+.+)", re.MULTILINE)
     rx_inst_split = re.compile(r"^\s+=+ Instance\s+", re.MULTILINE)
     rx_inst_id = re.compile(r"^\s*(?P<id>\d+)", re.MULTILINE)
@@ -128,9 +130,9 @@ class Script(BaseScript):
                         if int(match.group("inst")) == instance["id"]:
                             vlans = match.group("vlans").strip()
                             # 90   to   91
-                            vlans = re.sub(r"\s+to\s+", "-", vlans)
+                            vlans = self.rx_vlans_to.sub("-", vlans)
                             # 90  100
-                            vlans = re.sub(r"\s{2,}", " ", vlans)
+                            vlans = self.rx_vlans_spaces.sub(" ", vlans)
                             vlans = vlans.replace(" ", ",")
                             break
                 if vlans == "":

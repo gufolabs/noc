@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,6 +34,7 @@ class Script(BaseScript):
     name = "Raisecom.ROS.get_lldp_neighbors"
     interface = IGetLLDPNeighbors
 
+    rx_descr_newlines = re.compile(r"\n\s{29,30}")
     rx_lldp = re.compile(
         r"^\s*\w*?(?:Port\s+)?(port)?(?P<port>gigaethernet1/1/\d+|\d+)\s*has\s+1\s*remotes:\s*\n(?:\n)?"
         r"^\s*Remote\s*1\s*\n"
@@ -130,10 +131,10 @@ class Script(BaseScript):
                 sd = match.group("sys_descr").strip()
                 if "SysDesc:" in sd:
                     sd = sd.split()[-1]
-                n["remote_system_description"] = re.sub(r"\n\s{29,30}", "", sd)
+                n["remote_system_description"] = self.rx_descr_newlines.sub("", sd)
             if match.group("port_descr").strip() != "N/A":
-                n["remote_port_description"] = re.sub(
-                    r"\n\s{29,30}", "", match.group("port_descr").strip()
+                n["remote_port_description"] = self.rx_descr_newlines.sub(
+                    "", match.group("port_descr").strip()
                 )
                 match.group("port_descr")
             if n["remote_chassis_id"] is None:

@@ -13,6 +13,8 @@
 # Python modules
 import re
 
+RX_SEGMENT = re.compile(r"[^a-z0-9]+")
+
 
 def mangle_profile_name(name: str) -> str:
     """
@@ -37,7 +39,7 @@ def mangle_profile_name(name: str) -> str:
     Returns:
         Flat module name safe to use in a Python import.
     """
-    flat = "__".join(re.sub(r"[^a-z0-9]+", "_", segment.lower()) for segment in name.split("."))
+    flat = "__".join(RX_SEGMENT.sub("_", segment.lower()) for segment in name.split("."))
     if flat[:1].isdigit() or flat.startswith("_"):
         flat = "_" + flat
     return flat

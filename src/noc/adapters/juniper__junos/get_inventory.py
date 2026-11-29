@@ -22,6 +22,7 @@ class Script(BaseScript):
     interface = IGetInventory
 
     UNKNOWN_XCVR = "NoName | Transceiver | Unknown"
+    rx_xmlns = re.compile(r' xmlns="[^"]+"')
 
     rx_chassis = re.compile(
         r"^Chassis\s+(?P<revision>REV \d+)?\s+(?P<serial>\S+)\s+(?P<rest>.+)$", re.IGNORECASE
@@ -160,7 +161,7 @@ class Script(BaseScript):
 
     def parse_chassis_environment(self, response):
         # Cut the unnecessary namespaces
-        xmlstring = re.sub(' xmlns="[^"]+"', "", response)
+        xmlstring = self.rx_xmlns.sub("", response)
         root = ET.fromstring(xmlstring)
 
         env_info = root.find("environment-information")

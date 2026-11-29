@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -43,6 +43,7 @@ class Script(BaseScript):
         "macAddress": LLDP_CHASSIS_SUBTYPE_MAC,
         "networkAddress": LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS,
     }
+    rx_descr_newlines = re.compile(r"\n\s{10,}")
     PORT_TYPE = {
         "interfaceAlias": LLDP_PORT_SUBTYPE_ALIAS,
         "portComponent": LLDP_PORT_SUBTYPE_COMPONENT,
@@ -76,12 +77,14 @@ class Script(BaseScript):
                 r["neighbors"][0]["remote_system_name"] = system_name
             system_descr = match.group("system_descr").strip()
             if system_descr and system_descr != "N/A":
-                r["neighbors"][0]["remote_system_description"] = re.sub(
-                    r"\n\s{10,}", "", system_descr
+                r["neighbors"][0]["remote_system_description"] = self.rx_descr_newlines.sub(
+                    "", system_descr
                 )
             port_descr = match.group("port_descr").strip()
             if port_descr and port_descr != "N/A":
-                r["neighbors"][0]["remote_port_description"] = re.sub(r"\n\s{10,}", "", port_descr)
+                r["neighbors"][0]["remote_port_description"] = self.rx_descr_newlines.sub(
+                    "", port_descr
+                )
 
             result.append(r)
         return result

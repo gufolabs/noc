@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Maipu.OS.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,6 +15,7 @@ from noc.adapters.generic__host.get_capabilities import false_on_cli_error
 
 class Script(BaseScript):
     name = "Maipu.OS.get_capabilities"
+    rx_lldp_enabled = re.compile(r"\s+Global status of LLDP\s+:\s+Enable")
 
     @false_on_cli_error
     def has_lldp_cli(self):
@@ -22,5 +23,5 @@ class Script(BaseScript):
         Check box has lldp enabled
         """
         r = self.cli("show lldp")
-        m = re.match(r"\s+Global status of LLDP\s+:\s+Enable", r)
+        m = self.rx_lldp_enabled.match(r)
         return bool(m)

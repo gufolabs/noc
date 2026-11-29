@@ -301,6 +301,7 @@ class AddressExtractor(BaseExtractor):
 
     name = "address"
     model = Address
+    rx_num = re.compile(r"^\d+")
 
     def __init__(self, system, *args, **kwargs) -> None:
         super().__init__(system)
@@ -366,7 +367,7 @@ class AddressExtractor(BaseExtractor):
         return building
 
     def num_letter(self, num_letter):
-        found = re.search(r"^\d+", num_letter.rstrip())
+        found = self.rx_num.search(num_letter.rstrip())
         if found:
             num = found.group()
             letter = num_letter.rstrip()[len(num) :]

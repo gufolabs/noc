@@ -17,6 +17,8 @@ from noc.core.profile.base import BaseProfile
 
 class Profile(BaseProfile):
     name = "Qtech.QSW2800"
+    rx_k_v_splitter = re.compile(r"\s*(?P<key>.+?):\s+(?P<value>.+?)(?:\s\s|\n)", re.IGNORECASE)
+    rx_part_splitter = re.compile(r"\s*(?P<part_name>\S+?):\s*\n", re.IGNORECASE)
     pattern_more = [
         (rb"^\s*--More--\s*$", b" "),
         (rb"^Confirm to overwrite current startup-config configuration [Y/N]:", b"\nY\n"),
@@ -136,8 +138,6 @@ class Profile(BaseProfile):
         :type block: str
         :return:
         """
-        k_v_splitter = re.compile(r"\s*(?P<key>.+?):\s+(?P<value>.+?)(?:\s\s|\n)", re.IGNORECASE)
-        part_splitter = re.compile(r"\s*(?P<part_name>\S+?):\s*\n", re.IGNORECASE)
         r = {}
         is_table = False
         is_part = False
@@ -152,7 +152,7 @@ class Profile(BaseProfile):
                 is_table = True
                 # print("Table start")
                 continue
-            if part_splitter.match(line) and is_part:
+            if Profile.rx_part_splitter.match(line) and is_part:
                 # @todo many table in part ?
                 is_part = False
                 is_table = False
@@ -162,9 +162,9 @@ class Profile(BaseProfile):
                 # print("Part End")
                 k_v_list = []
                 row = []
-            if part_splitter.match(line) and not is_part:
+            if Profile.rx_part_splitter.match(line) and not is_part:
                 is_part = True
-                part_name = part_splitter.match(line).group(1)
+                part_name = Profile.rx_part_splitter.match(line).group(1)
                 # print("Part start: %s" % part_name)
                 continue
             if not line.strip():
@@ -175,7 +175,7 @@ class Profile(BaseProfile):
             if is_part and is_table:
                 row.append(line.split())
             elif is_part and not is_table:
-                k_v_list.extend(k_v_splitter.findall(line))
+                k_v_list.extend(Profile.rx_k_v_splitter.findall(line))
             continue
         r[part_name] = dict(k_v_list)
         if row:

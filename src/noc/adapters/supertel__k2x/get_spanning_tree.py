@@ -18,31 +18,29 @@ class Script(BaseScript):
     interface = IGetSpanningTree
 
     TIMEOUT = 240
+    rx_port = re.compile(
+        r"^\s*(?P<interface>\S+)\s+(?P<status>(enabled|disabled))\s+"
+        r"(?P<priority>\d+)\.(?P<port_id>\d+)\s+(?P<cost>\d+)\s+"
+        r"(?P<state>\S+)\s+(?P<role>\S+)\s+(Yes|No)\s+"
+        r"(?P<p2p>(P2p\s+\S+\s+\S+|P2p\s+\S+|-))\s*$",
+        re.IGNORECASE | re.MULTILINE,
+    )
+    rx_ins = re.compile(r"^(?P<instance>\d+)\s+Vlans Mapped:\s+(?P<vlans>\S+)$", re.MULTILINE)
 
     def get_ports_attrs(self, cli_stp, sep):
         """
         Get port attributes (Link type and edge status)
         :return: hash of port -> {link_type: , edge, role, status}
         """
-        rx_port = re.compile(
-            r"^\s*(?P<interface>\S+)\s+(?P<status>(enabled|disabled))\s+"
-            r"(?P<priority>\d+)\.(?P<port_id>\d+)\s+(?P<cost>\d+)\s+"
-            r"(?P<state>\S+)\s+(?P<role>\S+)\s+(Yes|No)\s+"
-            r"(?P<p2p>(P2p\s+\S+\s+\S+|P2p\s+\S+|-))\s*$",
-            re.IGNORECASE | re.MULTILINE,
-        )
-
-        rx_ins = re.compile(r"^(?P<instance>\d+)\s+Vlans Mapped:\s+(?P<vlans>\S+)$", re.MULTILINE)
-
         ports = {}  # instance -> port -> attributes
 
         instance_id = 0
         for instance in cli_stp.split(sep):
-            match = rx_ins.search(instance)
+            match = self.rx_ins.search(instance)
             if match:
                 instance_id = int(match.group("instance"))
             ports[instance_id] = {}
-            for I in rx_port.finditer(instance):
+            for I in self.rx_port.finditer(instance):
                 interface = I.group("interface")
                 priority = I.group("priority")
                 ports[instance_id][interface] = {

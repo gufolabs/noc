@@ -17,23 +17,24 @@ class Script(BaseScript):
     name = "Brocade.CER.get_spanning_tree"
     interface = IGetSpanningTree
 
+    rx_port = re.compile("\\d+\\/\\d+")
+    rx_glob_stp = re.compile(
+        "(?P<vlan_id>\\d+)\\s+(?P<root_id>[0-9a-f]+)\\s+(?P<root_cost>\\d+)\\s+(?P<root_port>[0-9a-z/]+)\\s+"
+        "(?P<priority>[0-9a-f]+)\\s+(\\d+\\s+){6}\\s+(?P<bridge_address>[0-9a-f]+)",
+        re.DOTALL | re.IGNORECASE | re.MULTILINE,
+    )
+    rx_dpi = re.compile("Interface:\\s(?P<dpi>[0-9/]+)")
+
     def process_pvst(self, cli_stp, proto):
         sep = "Global STP (IEEE 802.1D) Parameters:"
         dsep = "======================================================================"
-        port_rx = re.compile("\\d+\\/\\d+")
-        glob_stp_rx = re.compile(
-            "(?P<vlan_id>\\d+)\\s+(?P<root_id>[0-9a-f]+)\\s+(?P<root_cost>\\d+)\\s+(?P<root_port>[0-9a-z/]+)\\s+"
-            "(?P<priority>[0-9a-f]+)\\s+(\\d+\\s+){6}\\s+(?P<bridge_address>[0-9a-f]+)",
-            re.DOTALL | re.IGNORECASE | re.MULTILINE,
-        )
-        dpi_rx = re.compile("Interface:\\s(?P<dpi>[0-9/]+)")
         r = {"mode": proto, "instances": []}
         detail = self.cli("show span detail")
         for E in cli_stp.split(sep)[1:]:
-            match = glob_stp_rx.search(E)
+            match = self.rx_glob_stp.search(E)
             interfaces = []
             for line in E.splitlines():
-                if port_rx.match(line):
+                if self.rx_port.match(line):
                     i = line.split()
                     state = i[3].lower()
                     vlan = match.group("vlan_id")
@@ -41,8 +42,8 @@ class Script(BaseScript):
                     pos = detail.find(f"VLAN {vlan}")
                     v = detail[pos:].split(dsep)[1]
                     p = v.find(f"Port {interface}")
-                    if dpi_rx.search(v[p:]):
-                        dpi = dpi_rx.search(v[p:]).group("dpi")
+                    if self.rx_dpi.search(v[p:]):
+                        dpi = self.rx_dpi.search(v[p:]).group("dpi")
                     else:
                         dpi = 0
                     interfaces.append(

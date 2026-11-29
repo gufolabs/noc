@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,6 +22,7 @@ class Script(BaseScript):
     rx_dgs30xx = re.compile(r"DGS-(3024|3048)")
     rx_des1210me = re.compile(r"DES-1210-(10|26|28)\/ME")
     rx_dgs1100_06me = re.compile(r"DGS-1100-06\/ME")
+    rx_config_time = re.compile(r"config time \d+[^\n]*\n")
     rx_not_supported1 = re.compile(r"DES-1210")
     rx_not_supported2 = re.compile(r"DES-32(26|50)")
     rx_not_supported3 = re.compile(r"DES-33(26|50|52)")
@@ -50,7 +51,7 @@ class Script(BaseScript):
         if self.rx_des1210me.search(platform):
             config = self.cli("show config current_config")
             config = self.strip_first_lines(config, 4)
-            config = re.sub(r"config time \d+[^\n]*\n", "", config)
+            config = self.rx_config_time.sub("", config)
             while config.endswith("\n\n"):
                 config = config[:-1]
             return self.cleaned_config(config)
@@ -59,7 +60,7 @@ class Script(BaseScript):
         if self.rx_dgs1100_06me.search(platform):
             config = self.cli("show config current_config")
             config = self.strip_first_lines(config, 4)
-            config = re.sub(r"config time \d+[^\n]*\n", "", config)
+            config = self.rx_config_time.sub("", config)
             while config.endswith("\n\n"):
                 config = config[:-1]
             return self.cleaned_config(config)

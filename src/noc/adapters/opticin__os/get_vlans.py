@@ -19,6 +19,10 @@ class Script(BaseScript):
     name = "Opticin.OS.get_vlans"
     cache = True
     interface = IGetVlans
+    rx_vlan_line = re.compile(
+        r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S*\s+\S*)",
+        re.IGNORECASE | re.DOTALL | re.MULTILINE,
+    )
 
     def execute_snmp(self):
         oids = {}
@@ -35,12 +39,8 @@ class Script(BaseScript):
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
     def execute_cli(self):
-        rx_vlan_line = re.compile(
-            r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S*\s+\S*)",
-            re.IGNORECASE | re.DOTALL | re.MULTILINE,
-        )
         vlans = self.cli("show vlan")
         return [
             {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
-            for match in rx_vlan_line.finditer(vlans)
+            for match in self.rx_vlan_line.finditer(vlans)
         ]
