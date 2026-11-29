@@ -96,8 +96,8 @@ class RepoInline:
 
     def api_get_diff(self, request, parent, rev1, rev2):
         c = self.get_field(request.user, parent).diff(rev1, rev2)
-        return c if c else "IS EQUAL"
+        return c or "IS EQUAL"
 
     def api_get_mdiff(self, request, parent, rev1, obj2, rev2):
         c = self.get_field(request.user, parent).mdiff(rev1, self.clean_parent(obj2), rev2)
-        return c if c else "IS EQUAL"
+        return c or "IS EQUAL"

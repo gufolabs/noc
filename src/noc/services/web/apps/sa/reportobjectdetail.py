@@ -453,7 +453,7 @@ class ReportObjectDetailApplication(ExtApplication):
                 caps = {c["capability"]: c["value"] for c in caps}
                 r[-1].extend([caps.get(cid) for cid, __ in capslist])
             if "object_labels" in columns_filter:
-                r[-1].append(",".join(labels if labels else []))
+                r[-1].append(",".join(labels or []))
             if "sorted_labels" in columns_filter:
                 out_labels = [""] * len(labels_o)
                 try:

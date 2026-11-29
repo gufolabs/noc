@@ -434,8 +434,7 @@ class SVG:
         """
         Convert attribute to float size.
         """
-        if s.endswith("mm"):
-            s = s[:-2]
+        s = s.removesuffix("mm")
         return float(s)
 
     @property

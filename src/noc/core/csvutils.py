@@ -111,7 +111,7 @@ def csv_export(model, queryset=None, first_row_only=False):
                 "effective_client_groups",
             }:
                 row.append(",".join(v))
-            elif f in {"vendor"} and getattr(v, "code", None):
+            elif f == "vendor" and getattr(v, "code", None):
                 row += v.code
             elif rel is None or not v:
                 row.append(v)

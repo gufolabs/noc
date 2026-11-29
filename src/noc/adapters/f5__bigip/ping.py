@@ -26,7 +26,7 @@ class Script(BaseScript):
 
     def execute(self, address, count=None, source_address=None, size=None, df=None):
         cmd = ["run /util ping"]
-        cmd.append(f"-c {int(count if count else 5)}")
+        cmd.append(f"-c {int(count or 5)}")
         if size:
             cmd.append(f"-s {int(size)}")
         cmd.append(address)

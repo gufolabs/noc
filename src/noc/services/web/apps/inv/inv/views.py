@@ -465,9 +465,7 @@ class InvApplication(ExtApplication):
         path = [{"id": str(o.id), "name": o.name}]
         while o.parent:
             o = o.parent
-            path.insert(
-                0, {"id": str(o.id), "name": o.parent_connection if o.parent_connection else o.name}
-            )
+            path.insert(0, {"id": str(o.id), "name": o.parent_connection or o.name})
         return path
 
     @api.get(

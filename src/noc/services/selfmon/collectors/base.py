@@ -58,8 +58,7 @@ class BaseCollector:
         n = 0
         for metric, value in self.iter_metrics():
             self.last_metrics[metric] = value
-            if metric in left_metrics:
-                left_metrics.remove(metric)
+            left_metrics.discard(metric)
             metrics[metric] = value
             n += 1
         # Delete left metrics

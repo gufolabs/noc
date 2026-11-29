@@ -143,7 +143,7 @@ class Span:
                 if self.parent == DEFAULT_ID:
                     self.parent = self.span_parent
         else:
-            self.span_context = self.context if self.context else self.span_id
+            self.span_context = self.context or self.span_id
             cv_span_context.set(self.span_context)
         cv_span_parent.set(self.span_id)
         self.start = time.time()

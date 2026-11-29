@@ -47,7 +47,7 @@ class Script(BaseScript):
                     continue
                 l_l = l.split()
                 if table:
-                    port[int(l_l[4][2:], 16)] = l_l[0]
+                    port[int(l_l[4], 0)] = l_l[0]
                 if l_l[0] == "Port":
                     table = True
 

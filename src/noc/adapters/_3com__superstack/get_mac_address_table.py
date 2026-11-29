@@ -46,7 +46,7 @@ class Script(BaseScript):
                 r.append(
                     {
                         "vlan_id": vid,
-                        "mac": mac if mac else match.group("mac"),
+                        "mac": mac or match.group("mac"),
                         "interfaces": [match.group("interfaces")],
                         "type": {"no": "D", "yes": "S"}[match.group("type").lower()],
                     }

@@ -130,14 +130,12 @@ class ToolsAppplication(Application):
                     host = dns.name.from_text(f"{row[0]}.{zone}.")
                     ip = dns.reversename.to_address(host)
                     fqdn = row[4]
-                    if fqdn.endswith("."):
-                        fqdn = fqdn[:-1]
+                    fqdn = fqdn.removesuffix(".")
                 elif row[3] in ("A", "AAAA"):
                     fqdn = row[0]
                     if fqdn.endswith(zz):
                         fqdn = fqdn[:-lz]
-                    if fqdn.endswith("."):
-                        fqdn = fqdn[:-1]
+                    fqdn = fqdn.removesuffix(".")
                     ip = row[4]
                 # Leave only addresses residing into "prefix"
                 # To prevent uploading to not-owned blocks

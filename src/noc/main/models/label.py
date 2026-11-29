@@ -1059,7 +1059,7 @@ class Label(Document):
         # Construct query
         sql = f"""
         UPDATE {model._meta.db_table}
-        SET effective_labels=ARRAY {query_set if query_set else " []::varchar[] "}
+        SET effective_labels=ARRAY {query_set or " []::varchar[] "}
         """
         if conditions:
             sql += f" WHERE {' AND '.join(conditions)} "

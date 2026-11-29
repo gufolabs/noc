@@ -231,7 +231,7 @@ class Script(BaseScript):
             and (
                 part_no.endswith("PWD")
                 or part_no.endswith("PWA")
-                or part_no in ["PDC-350WC-B"]
+                or part_no == "PDC-350WC-B"
                 or self.is_cloud_engine_switch  # PDC1000S12-DB
             )
         ):

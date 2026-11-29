@@ -29,5 +29,5 @@ class Script(BaseScript):
         return {
             "vendor": "Cisco",
             "platform": "DCM D9902",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

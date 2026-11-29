@@ -255,8 +255,7 @@ class Script(BaseScript):
             # Get chassis part number from description
             if t == "CHASSIS":
                 part_no = description.split()[0].upper()
-                if part_no.endswith(","):  # EX4200-48T, 8 POE
-                    part_no = part_no[:-1]
+                part_no = part_no.removesuffix(",")
                 chassis_sn.add(serial)
             elif t == "FPC":
                 fpc_number = number
@@ -272,8 +271,7 @@ class Script(BaseScript):
                         continue
                     t = "CHASSIS"
                     part_no = description.split()[0].upper()
-                    if part_no.endswith(","):  # EX4200-48T, 8 POE
-                        part_no = part_no[:-1]
+                    part_no = part_no.removesuffix(",")
                     chassis_sn.add(serial)
             elif t == "PIC":
                 pic_number = number
@@ -586,8 +584,7 @@ class Script(BaseScript):
                     continue
                 slot_type = "CHASSIS"
                 part_no = description.split()[0].upper()
-                if part_no.endswith(","):  # EX4200-48T, 8 POE
-                    part_no = part_no[:-1]
+                part_no = part_no.removesuffix(",")
                 chassis_sn.add(serial)
 
             if serial == "BUILTIN" or (serial in chassis_sn and slot_type != "CHASSIS"):

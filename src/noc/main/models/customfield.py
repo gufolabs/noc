@@ -129,7 +129,7 @@ class CustomField(NOCModel):
         name = str(self.name)
         if self.is_table:
             if self.type == "str":
-                max_length = self.max_length if self.max_length else 256
+                max_length = self.max_length or 256
                 return models.CharField(
                     name=name,
                     db_column=self.db_column,
@@ -166,7 +166,7 @@ class CustomField(NOCModel):
         # @todo: Use django's capabilities to generate SQL
         # field.db_type ?
         if self.type == "str":
-            ms = self.max_length if self.max_length else 256
+            ms = self.max_length or 256
             r = f"VARCHAR({ms})"
         elif self.type == "int":
             r = "INTEGER"

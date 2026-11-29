@@ -58,7 +58,7 @@ def start_maintenance(maintenance_id):
     logger.info("[%s] Creating TT", maintenance_id)
     with TTSystemCtx(
         tt_system=tt_system.get_system(),
-        queue=m.escalate_managed_object.tt_queue if m.escalate_managed_object.tt_queue else 1,
+        queue=m.escalate_managed_object.tt_queue or 1,
         reason="0",
         login="correlator",
         timestamp=m.start,
@@ -93,7 +93,7 @@ def close_maintenance(maintenance_id):
         return
     with TTSystemCtx(
         tt_system=tts,
-        queue=m.escalate_managed_object.tt_queue if m.escalate_managed_object.tt_queue else 1,
+        queue=m.escalate_managed_object.tt_queue or 1,
         reason="0",
         login="correlator",
         timestamp=m.start,

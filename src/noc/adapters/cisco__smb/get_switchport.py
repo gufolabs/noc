@@ -114,7 +114,7 @@ class Script(BaseScript):
                     untagged = match.group("avlan")
                 is_trunk = False
                 is_qnq = False
-            elif amode in ("customer",):
+            elif amode == "customer":
                 is_qnq = True
                 is_trunk = True
 
@@ -130,7 +130,7 @@ class Script(BaseScript):
                         if match:
                             vid = int(match.group("vid"))
                             erule = match.group("erule").lower()
-                            if erule in ("tagged",):
+                            if erule == "tagged":
                                 tagged.append(vid)
 
             iface = {

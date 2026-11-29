@@ -31,7 +31,7 @@ class Script(BaseScript):
             if not m:
                 continue
             if (not mac or m.upper() == mac) and (not vlan or v == svlan):
-                p = trk if trk else port
+                p = trk or port
                 if interface and interface != p:
                     continue
                 if v == "4095":  # Built-in vlans on port 19

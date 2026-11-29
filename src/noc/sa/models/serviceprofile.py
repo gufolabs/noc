@@ -563,7 +563,7 @@ class ServiceProfile(Document):
         """
 
     def get_rule_by_alarm(self, aa, is_reference: bool = False) -> AlarmStatusRule | None:
-        if self.alarm_affected_policy in {"D"}:
+        if self.alarm_affected_policy == "D":
             return None
         if self.alarm_affected_policy == "B" and not self.alarm_status_rules:
             return AlarmStatusRule(affected_instance=False)

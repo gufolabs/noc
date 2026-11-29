@@ -101,8 +101,7 @@ class Script(BaseScript):
                 # AGENT-MIB::swMultiImageVersion
                 if oid.startswith(f"{info_entry}.2.{image_id}"):
                     version = v
-                    if version.startswith("Build "):
-                        version = version[6:]
+                    version = version.removeprefix("Build ")
                     break
         r = {
             "vendor": "DLink",

@@ -63,7 +63,7 @@ class ReportAvailabilityApplication(SimpleReport):
         q = Q(start__gte=b) | Q(stop__gte=b) | Q(stop__exists=False)
         for o in Outage.objects.filter(q).read_preference(ReadPreference.SECONDARY_PREFERRED):
             start = max(o.start, b)
-            stop = o.stop if o.stop else now
+            stop = o.stop or now
             outages[o.object] += (stop - start).total_seconds()
         td = d.total_seconds()  # Normalize to percents
         return {o: (td - outages[o]) * 100.0 / td for o in outages}

@@ -336,8 +336,7 @@ class JsonDSAPI:
                     result.append(
                         {"target": f"{field} | {row['target']}", "datapoints": row[field]}
                     )
-                    if field in request_metrics:
-                        request_metrics.remove(field)
+                    request_metrics.discard(field)
             # Add metrics without data
             for rm_name in request_metrics:
                 result.append({"target": f"{rm_name}", "datapoints": []})

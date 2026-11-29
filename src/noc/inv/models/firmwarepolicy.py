@@ -177,7 +177,7 @@ class FirmwarePolicy(Document):
             versions.append(fp.firmware)
         if versions:
             # Get latest acceptable version
-            return sorted(versions, key=operator.attrgetter("version"))[-1]
+            return max(versions, key=operator.attrgetter("version"))
         return None
 
     def is_fw_match(self, firmware: Firmware):

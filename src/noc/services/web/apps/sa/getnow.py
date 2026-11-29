@@ -43,5 +43,5 @@ class GetNowApplication(ObjectListApplication):
             "last_success": last_success,
             "status": job["s"] if job else "--",
             "last_status": last_status,
-            "last_update": last_update if last_update else None,
+            "last_update": last_update or None,
         }

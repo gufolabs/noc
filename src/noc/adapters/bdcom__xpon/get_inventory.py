@@ -91,7 +91,7 @@ class Script(BaseScript):
                 # Old device do not display `part_no`
                 if t in ["Giga-FX-SFP", "Giga-Combo-FX-SFP"]:
                     part_no = "SFP"
-                elif t in ["10Giga-FX-SFP"]:
+                elif t == "10Giga-FX-SFP":
                     part_no = "SFP+"
                 elif not t in ["GPON", "Giga-PON"]:
                     # xPON interfaces do not display the absence of a transceiver
@@ -126,7 +126,7 @@ class Script(BaseScript):
                 )
             else:
                 xcvr_type = match.group("xcvr_type")
-                if xcvr_type in ["10G-BASE-DAC"]:
+                if xcvr_type == "10G-BASE-DAC":
                     lm = int(match.group("lm"))
                     if lm == 1:
                         part_no = "NoName | Transceiver | 10G | SFP-H10GB-CU1M"

@@ -303,13 +303,11 @@ class XMLParser:
             self.rackset = RackSet(id=attrs.get("id", None), label=attrs.get("label", None))
         elif name == "rack":
             height = attrs.get("height", "1U").upper()
-            if height.endswith("U"):
-                height = height[:-1]
+            height = height.removesuffix("U")
             self.last_rack = Rack(self.rackset, id=attrs.get("id", None), height=int(height))
         elif name == "allocation":
             height = attrs.get("height", "1U").upper()
-            if height.endswith("U"):
-                height = height[:-1]
+            height = height.removesuffix("U")
             self.last_allocation = Allocation(
                 self.last_rack,
                 id=attrs.get("id", None),

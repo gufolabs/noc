@@ -265,8 +265,7 @@ class Command(BaseCommand):
                     name = rr.name
                     if name.endswith(zz):
                         name = name[:-lz]
-                    if name.endswith("."):
-                        name = name[:-1]
+                    name = name.removesuffix(".")
                     # rr = None
                     # Skip zone NS
                     if rr.type == "NS" and not name:
@@ -337,14 +336,12 @@ class Command(BaseCommand):
                     host = dns.name.from_text(f"{row[0]}.{zone}.")
                     ip = dns.reversename.to_address(host)
                     fqdn = row[4]
-                    if fqdn.endswith("."):
-                        fqdn = fqdn[:-1]
+                    fqdn = fqdn.removesuffix(".")
                 elif row[3] in ("A", "AAAA"):
                     fqdn = row[0]
                     if fqdn.endswith(zz):
                         fqdn = fqdn[:-lz]
-                    if fqdn.endswith("."):
-                        fqdn = fqdn[:-1]
+                    fqdn = fqdn.removesuffix(".")
                     ip = row[4]
                 else:
                     continue

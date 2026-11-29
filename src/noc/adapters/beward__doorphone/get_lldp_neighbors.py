@@ -25,7 +25,7 @@ class Script(BaseScript):
         timeticks of the last access to the upstream device
         """
         value = self.snmp.get(timetick_oid)
-        return value if value else None
+        return value or None
 
     def execute_snmp(self):
         result = {"local_interface": "eth0", "local_interface_id": 1}

@@ -29,5 +29,5 @@ class Script(BaseScript):
         return {
             "vendor": "Harmonic",
             "platform": "ProStream 1000",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

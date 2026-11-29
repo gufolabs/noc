@@ -74,7 +74,7 @@ class ReportOutagesApplication(SimpleReport):
         otime = defaultdict(int)
         for o in Outage.objects.filter(q):
             start = max(o.start, b)
-            stop = o.stop if o.stop else now
+            stop = o.stop or now
             outages[o.object].append(o)
             otime[o.object] += (stop - start).total_seconds()
         td = d.total_seconds()

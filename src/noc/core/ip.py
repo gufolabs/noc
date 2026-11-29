@@ -602,7 +602,7 @@ class IPv6(IP):
             p = [int(x) for x in parts[-1].split(".")]
             parts = [*parts[:-1], f"{p[0]:02x}{p[1]:02x}", f"{p[2]:02x}{p[3]:02x}"]
         if len(parts) == 8:
-            parts = [pp if pp else "0" for pp in parts]
+            parts = [pp or "0" for pp in parts]
         else:
             # Expand ::
             i = parts.index("")
@@ -620,7 +620,7 @@ class IPv6(IP):
         """Count the number of set bits in an IPv6 mask string."""
         n = 0
         for p in IPv6.__split_parts(mask):
-            n += bin(p).count("1")
+            n += p.bit_count()
         return n
 
     def _get_parts(self) -> list[int]:

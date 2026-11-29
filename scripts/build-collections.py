@@ -17,8 +17,7 @@ def build(spath):
     version = os.environ.get("CI_COMMIT_SHA")
     src_prefix = spec["src_prefix"]
     dst_prefix = spec["dst_prefix"]
-    if dst_prefix.startswith("/"):
-        dst_prefix = dst_prefix[1:]
+    dst_prefix = dst_prefix.removeprefix("/")
     dist_path = os.path.join("dist", f"{pkg}@{version}.tar.bz2")
     tmp_path = dist_path + ".tmp"
     tf = tarfile.open(tmp_path, "w:bz2")

@@ -39,7 +39,7 @@ class Script(BaseScript):
         return {
             "success": match.group("success"),
             "count": match.group("count"),
-            "min": match.group("min") if match.group("min") else 0.0,
-            "avg": match.group("avg") if match.group("avg") else 0.0,
-            "max": match.group("max") if match.group("max") else 0.0,
+            "min": match.group("min") or 0.0,
+            "avg": match.group("avg") or 0.0,
+            "max": match.group("max") or 0.0,
         }

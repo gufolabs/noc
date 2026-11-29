@@ -139,8 +139,7 @@ class Command(BaseCommand):
                     custom_revision = subprocess.check_output(
                         ["cat", ".git/HEAD"], cwd=custom_path, encoding="utf-8"
                     )
-                    if custom_revision.endswith("\n"):
-                        custom_revision = custom_revision[:-1]
+                    custom_revision = custom_revision.removesuffix("\n")
                 except subprocess.CalledProcessError:
                     pass
             self.print(f"Custom revision   : {custom_revision}")

@@ -129,7 +129,7 @@ class Script(BaseScript):
                 part_no = "PM350-220/12"
             else:
                 raise self.NotSupportedError(f"Unknown PS type: {pwr_type}")
-        elif platform in ["MES-2348P"]:
+        elif platform == "MES-2348P":
             part_no = "PM950"
         else:
             raise self.NotSupportedError(f"PS on unknown platform: {platform}")

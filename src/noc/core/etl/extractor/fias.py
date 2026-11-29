@@ -263,7 +263,7 @@ class StreetExtractor(BaseExtractor):
         streets.open(dbf.READ_WRITE)
         with tmp:
             for record in tmp:
-                if record.AOLEVEL in [7]:
+                if record.AOLEVEL == 7:
                     streets.append(record)
                 else:
                     cities.append(record)

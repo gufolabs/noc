@@ -62,28 +62,28 @@ class Profile(BaseProfile):
 
     def get_platform(self, script, slot_no, hw):
         if slot_no == 5:
-            if hw in ["MSC1000G"]:
+            if hw == "MSC1000G":
                 return "IES-5005"
         if slot_no == 6:
             if hw in ["MSC1024GB", "MSC1224GB"]:
                 return "IES-5106M"
-            if hw in ["MSC1000"]:
+            if hw == "MSC1000":
                 return "IES-2000"
-            if hw in ["MSC1000A"]:
+            if hw == "MSC1000A":
                 return "IES-2000M"
         if slot_no == 10:
-            if hw in ["MSC1000G"]:
+            if hw == "MSC1000G":
                 return "IES-5000"
         if slot_no == 12:
             if hw in ["MSC1024GB", "MSC1224GB"]:
                 return "IES-5112M"
         if slot_no == 6:
-            if hw in ["MSC1000"]:
+            if hw == "MSC1000":
                 return "IES-3000"
-            if hw in ["MSC1000A"]:
+            if hw == "MSC1000A":
                 return "IES-3000M"
         if slot_no == 16:
-            if hw in ["MSC1000"]:
+            if hw == "MSC1000":
                 return "IES-3000"
         if slot_no == 17:
             if hw in ["MSC1024GB", "MSC1224GB", "MSC1024G", "MSC1224G"]:

@@ -94,8 +94,7 @@ class Script(BaseScript):
                 iface_name = names[int(v[3])]
             else:
                 iface_name = v[3]
-            if iface_name.endswith(".0"):
-                iface_name = iface_name[:-2]
+            iface_name = iface_name.removesuffix(".0")
             r[v[0]] = {"local_interface": iface_name, "local_interface_subtype": v[2]}
         return r
 
@@ -188,6 +187,5 @@ class Script(BaseScript):
                         i["local_interface_id"] = local_port_ids[local_if]
                     r.append(i)
         for q in r:
-            if q["local_interface"].endswith(".0"):
-                q["local_interface"] = q["local_interface"][:-2]
+            q["local_interface"] = q["local_interface"].removesuffix(".0")
         return r

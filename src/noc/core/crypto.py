@@ -35,7 +35,7 @@ def md5crypt(password: bytes, salt: bytes | None = None, magic: bytes = b"$1$") 
     >>> md5crypt(b"test", salt=b"1234", magic=b"$5$")
     b'$5$1234$x29w4cwzSDnesjss/m2O1.'
     """
-    salt = salt if salt else gen_salt(8)
+    salt = salt or gen_salt(8)
     # /* The password first, since that is what is most unknown */ /* Then our magic string */ /* Then the raw salt */
     m = hashlib.md5(password + magic + salt)
     # /* Then just as many characters of the MD5(pw,salt,pw) */

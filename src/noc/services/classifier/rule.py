@@ -106,7 +106,7 @@ class Rule:
     @classmethod
     def from_config(cls, data: dict[str, Any], enumerations, r_format: str | None = None):
         """Create from EventClassification rule config"""
-        matcher, message_rx = [], data["message_rx"] if data["message_rx"] else None
+        matcher, message_rx = [], data["message_rx"] or None
         source = EventSource(data["sources"][0]) if data["sources"] else EventSource.OTHER
         profiles = data.get("profiles") or []
         patterns, transform = [], {}

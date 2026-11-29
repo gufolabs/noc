@@ -171,7 +171,7 @@ def is_ipv6(v: str) -> bool:
         return False
     if len(parts) == 8:
         # Replace empty parts with "0"
-        parts = [pp if pp else "0" for pp in parts]
+        parts = [pp or "0" for pp in parts]
     else:
         # Expand ::
         try:

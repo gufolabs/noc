@@ -137,7 +137,7 @@ class MaintenanceApplication(ExtDocApplication):
                 o.escalate_managed_object.name if o.escalate_managed_object else ""
             ),
             "escalation_policy": o.escalation_policy,
-            "escalation_tt": o.escalation_tt if o.escalation_tt else None,
+            "escalation_tt": o.escalation_tt or None,
             "is_completed": o.is_completed,
             "direct_objects": [],
             "direct_segments": [],

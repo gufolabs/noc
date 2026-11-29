@@ -171,8 +171,7 @@ class UnsaltedMd5Hasher(BaseHasher):
 
     @classmethod
     def verify(cls, password: str, encoded: str) -> bool:
-        if encoded.startswith("md5$$"):
-            encoded = encoded[5:]
+        encoded = encoded.removeprefix("md5$$")
         h = md5(password.encode()).hexdigest()
         return cls.compare(h, encoded)
 

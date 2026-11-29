@@ -20,5 +20,5 @@ class Script(BaseScript):
         return {
             "vendor": "Bradbury",
             "platform": "HighVideo",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

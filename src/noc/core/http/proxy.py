@@ -20,8 +20,7 @@ def setup_proxies():
     def get_addr(a):
         if "://" in a:
             aa = a.split("://", 1)[1]
-            if aa.endswith("/"):
-                aa = aa[:-1]
+            aa = aa.removesuffix("/")
             host, port = aa.rsplit(":", 1)
         else:
             host, port = a.rsplit(":", 1)

@@ -32,5 +32,5 @@ class Script(BaseScript):
         return {
             "vendor": "Harmonic",
             "platform": "DiviComElectra",
-            "version": version if version else "Unknown",
+            "version": version or "Unknown",
         }

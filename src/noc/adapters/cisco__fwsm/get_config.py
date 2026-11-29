@@ -18,8 +18,7 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         if self.access_profile.path:
             context = self.access_profile.path
-            if context.startswith("/"):
-                context = context[1:]
+            context = context.removeprefix("/")
             self.cli(f"changeto context {context}")
         self.cli("terminal pager 0")
         config = self.cli("show running-config")

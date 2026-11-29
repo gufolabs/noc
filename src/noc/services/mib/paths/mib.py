@@ -169,7 +169,7 @@ class MIBAPI(JSONRPCAPI):
             # Get MIB latest revision date
             try:
                 last_updated = dt.datetime.strptime(
-                    sorted([x["date"] for x in m.MIB[mib_name]["revisions"]])[-1], "%Y-%m-%d %H:%M"
+                    max([x["date"] for x in m.MIB[mib_name]["revisions"]]), "%Y-%m-%d %H:%M"
                 )
             except ValueError, KeyError:
                 last_updated = dt.datetime(year=1970, month=1, day=1)

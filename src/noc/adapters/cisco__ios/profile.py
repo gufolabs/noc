@@ -143,8 +143,7 @@ class Profile(BaseProfile):
         # StackSub, Stack
         if il.startswith("stack"):
             return il
-        if il.endswith(" type tunnel"):
-            il = il[:-12]
+        il = il.removesuffix(" type tunnel")
         if il.startswith("virtual-template"):
             return f"Vi {il[16:].strip()}"
         if il.startswith("service-engine"):

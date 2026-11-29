@@ -350,7 +350,7 @@ class Command(BaseCommand):
                 x8 = self.mo[ipx]["name"]
                 x11 = str(self.mo[ipx]["is_managed"])
                 if self.mo[ipx]["labels"]:
-                    x9 = ",".join(self.mo[ipx]["labels"] if self.mo[ipx]["labels"] else [])
+                    x9 = ",".join(self.mo[ipx]["labels"] or [])
             else:
                 if autoadd:
                     m = ManagedObject(

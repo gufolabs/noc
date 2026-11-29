@@ -123,7 +123,7 @@ def add_watch(
                 after=after,
                 args=kwargs,  # Convert to string
                 wait_avail=wait_avail,
-                remote_system=remote_system if remote_system else None,
+                remote_system=remote_system or None,
             )
         )
     if to_watchers:
