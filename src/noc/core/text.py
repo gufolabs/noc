@@ -440,7 +440,7 @@ def indent(text: str, n: int = 4) -> str:
     return i + text.replace("\n", "\n" + i)
 
 
-rx_split_alnum = re.compile(r"(\d+|[^\\d]+)")
+rx_split_alnum = re.compile(r"(\d+|[^\d]+)")
 
 
 def _iter_split_alnum(s: str) -> Iterable[str]:

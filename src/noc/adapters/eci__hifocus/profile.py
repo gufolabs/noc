@@ -74,7 +74,7 @@ class Profile(BaseProfile):
             return "{shelf}/{slot}/{port}/{mani}.{layer}:{uni}".format(**match.groupdict())
         return s
 
-    rx_header = re.compile(r"[=|]+")
+    rx_header = re.compile(r"(?:\=+\|?)+")
 
     rx_column_split = re.compile(r"\s*\|\s*")
 
