@@ -1,16 +1,16 @@
 # ----------------------------------------------------------------------
 # CDAG utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import argparse
 import datetime as dt
-import os
 from collections import defaultdict
 from collections.abc import Iterable
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -59,12 +59,12 @@ class Command(BaseCommand):
         if not output:
             self.print(cdag.get_dot())
             return
-        with open(output, "w") as f:
+        with Path(output).open("w") as f:
             f.write(cdag.get_dot())
 
     @staticmethod
     def input_from_file(f_input: str) -> Iterable[dict[str, float | str]]:
-        with open(f_input) as f:
+        with Path(f_input).open() as f:
             for line in f:
                 line = line.strip()
                 if not line:
@@ -194,7 +194,7 @@ class Command(BaseCommand):
         for s in senders:
             key_fields |= {kf for kf in s.iter_unbound_inputs() if kf not in ("ts", "labels")}
         if f_output:
-            f_output = open(f_output, "wb")
+            f_output = Path(f_output).open("wb")
         for num, data in enumerate(self.iter_metrics(f_input, metrics=list(probes))):
             tx = cdag.begin()
             units = data.get("_units") or {}
@@ -274,9 +274,9 @@ class Command(BaseCommand):
         return cdag
 
     def from_config_file(self, path: str) -> CDAG:
-        with open(path) as f:
+        with Path(path).open() as f:
             cfg = f.read()
-        ext = os.path.splitext(path)[1]
+        ext = Path(path).suffix
         if ext == ".json":
             return self.from_config_file_json(cfg)
         if ext in (".yml", ".yaml"):

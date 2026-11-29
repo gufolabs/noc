@@ -599,7 +599,7 @@ class ExtDocApplication(ExtApplication):
         d = path.parent
         if d.name and not d.exists():
             d.mkdir(parents=True)
-        with open(path, "w") as fp:
+        with path.open("w") as fp:
             fp.write(o.to_json())
         return {"status": True}
 

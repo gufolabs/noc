@@ -9,7 +9,6 @@
 # Python modules
 import csv
 import logging
-import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -102,14 +101,14 @@ class AdmDivExtractor(BaseExtractor):
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
-            os.makedirs(path)
+            dirpath.mkdir(parents=True)
 
     def download(self):
         with HttpClient() as client:
             code, _, res = client.get(self.oktmo_url)
-        self.csv_path = os.path.join(self.cache_path, "oktmo.csv")
+        self.csv_path = Path(self.cache_path) / "oktmo.csv"
         if code == 200:
-            with open(self.csv_path, "wb") as f:
+            with self.csv_path.open("wb") as f:
                 f.write(res)
 
     def extract(self, incremental: bool = False, **kwargs) -> None:
@@ -150,7 +149,7 @@ class AdmDivExtractor(BaseExtractor):
 
     def iter_data(self, checkpoint=None, **kwargs):
         self.download()
-        with open(self.csv_path, encoding="cp1251") as f:
+        with self.csv_path.open(encoding="cp1251") as f:
             reader = csv.reader(f, delimiter=";", quotechar='"')
             for row in reader:
                 ter = row[0]
@@ -186,9 +185,9 @@ class StreetExtractor(BaseExtractor):
         self.cache_path = str(self.config.get("CACHE_PATH"))
         self.region = str(self.config.get("FIAS_REGION"))
         self.check_path(self.cache_path)
-        self.zip_path = os.path.join(self.cache_path, "fias_dbf.zip")
+        self.zip_path = Path(self.cache_path) / "fias_dbf.zip"
         self.dbf_file = f"ADDROB{self.region}.DBF"
-        self.dbf_path = os.path.join(self.cache_path, self.dbf_file)
+        self.dbf_path = Path(self.cache_path) / self.dbf_file
 
         self.parent_admdiv_data = self.parent_admdiv_data()
 
@@ -196,18 +195,17 @@ class StreetExtractor(BaseExtractor):
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
-            os.makedirs(path)
+            dirpath.mkdir(parents=True)
 
     def download(self):
         if (
-            not os.path.isfile(self.zip_path)
-            or datetime.fromtimestamp(os.path.getctime(self.zip_path)).date()
-            != datetime.now().date()
+            not self.zip_path.is_file()
+            or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()
         ):
             with HttpClient() as client:
                 code, _, res = client.get(self.fias_url)
             if code == 200:
-                with open(self.zip_path, "wb") as f:
+                with self.zip_path.open("wb") as f:
                     f.write(res)
         if is_zipfile(self.zip_path):
             with ZipFile(self.zip_path, "r") as f:
@@ -310,9 +308,9 @@ class AddressExtractor(BaseExtractor):
         self.cache_path = str(self.config.get("CACHE_PATH"))
         self.region = str(self.config.get("FIAS_REGION"))
         self.check_path(self.cache_path)
-        self.zip_path = os.path.join(self.cache_path, "fias_dbf.zip")
+        self.zip_path = Path(self.cache_path) / "fias_dbf.zip"
         self.dbf_file = f"HOUSE{self.region}.DBF"
-        self.dbf_path = os.path.join(self.cache_path, self.dbf_file)
+        self.dbf_path = Path(self.cache_path) / self.dbf_file
         self.now = datetime.now().date()
 
         self.street = self.street_data()
@@ -322,18 +320,17 @@ class AddressExtractor(BaseExtractor):
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
-            os.makedirs(path)
+            dirpath.mkdir(parents=True)
 
     def download(self):
         if (
-            not os.path.isfile(self.zip_path)
-            or datetime.fromtimestamp(os.path.getctime(self.zip_path)).date()
-            != datetime.now().date()
+            not self.zip_path.is_file()
+            or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()
         ):
             with HttpClient() as client:
                 code, _, res = client.get(self.fias_url)
             if code == 200:
-                with open(self.zip_path, "wb") as f:
+                with self.zip_path.open("wb") as f:
                     f.write(res)
         if is_zipfile(self.zip_path):
             with ZipFile(self.zip_path, "r") as f:
@@ -405,11 +402,11 @@ class BuildingExtractor(BaseExtractor):
         self.cache_path = str(self.config.get("CACHE_PATH"))
         self.region = str(self.config.get("FIAS_REGION"))
         self.check_path(self.cache_path)
-        self.zip_path = os.path.join(self.cache_path, "fias_dbf.zip")
+        self.zip_path = Path(self.cache_path) / "fias_dbf.zip"
         self.dbf_file_house = f"HOUSE{self.region}.DBF"
         self.dbf_file_address = f"ADDROB{self.region}.DBF"
-        self.dbf_path_house = os.path.join(self.cache_path, self.dbf_file_house)
-        self.dbf_path_address = os.path.join(self.cache_path, self.dbf_file_address)
+        self.dbf_path_house = Path(self.cache_path) / self.dbf_file_house
+        self.dbf_path_address = Path(self.cache_path) / self.dbf_file_address
         self.now = datetime.now().date()
 
         self.adm_div = self.adm_div_data()
@@ -418,7 +415,7 @@ class BuildingExtractor(BaseExtractor):
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
-            os.makedirs(path)
+            dirpath.mkdir(parents=True)
 
     def adm_div_data(self):
         div_data = set()
@@ -434,14 +431,13 @@ class BuildingExtractor(BaseExtractor):
 
     def download(self):
         if (
-            not os.path.isfile(self.zip_path)
-            or datetime.fromtimestamp(os.path.getctime(self.zip_path)).date()
-            != datetime.now().date()
+            not self.zip_path.is_file()
+            or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()
         ):
             with HttpClient() as client:
                 code, _, res = client.get(self.fias_url)
             if code == 200:
-                with open(self.zip_path, "wb") as f:
+                with self.zip_path.open("wb") as f:
                     f.write(res)
         if is_zipfile(self.zip_path):
             with ZipFile(self.zip_path, "r") as f:

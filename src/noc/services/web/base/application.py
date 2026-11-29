@@ -10,7 +10,6 @@ import datetime as dt
 import functools
 import importlib
 import logging
-import os
 from collections import OrderedDict
 from http import HTTPStatus
 from pathlib import Path
@@ -234,9 +233,9 @@ class Application(metaclass=ApplicationBase):
         r = []
         for tpl in template:
             r += [
-                os.path.join("services", "web", "apps", self.module, self.app, "templates", tpl),
-                os.path.join(self.module, "templates", tpl),
-                os.path.join("templates", tpl),
+                f"services/web/apps/{self.module}/{self.app}/templates/{tpl}",
+                f"{self.module}/templates/{tpl}",
+                f"templates/{tpl}",
             ]
         return r
 

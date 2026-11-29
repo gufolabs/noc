@@ -8,8 +8,8 @@
 # Python modules
 import datetime as dt
 import logging
-import os
 import time
+from pathlib import Path
 
 # Third-party modules
 from mongoengine.document import Document
@@ -99,23 +99,26 @@ class ReportSubscription(Document):
             return None
         # Check file can be written
         today = dt.date.today()
-        dirname = os.path.join(
-            self.PREFIX, f"{int(today.year):04}", f"{int(today.month):02}", f"{int(today.day):02}"
+        dirname = (
+            Path(self.PREFIX)
+            / f"{int(today.year):04}"
+            / f"{int(today.month):02}"
+            / f"{int(today.day):02}"
         )
-        if not os.path.exists(dirname):
+        if not dirname.exists():
             try:
-                os.makedirs(dirname)
+                dirname.mkdir(parents=True)
             except OSError as e:
                 logger.error("[%s] Failed to create directory %s: %s", self.file_name, dirname, e)
                 return None
-        path = os.path.join(dirname, self.file_name)
+        path = dirname / self.file_name
         app = site.apps[app_id]
         args = app.get_predefined_args(variant)
         request = self.RequestStub(user=self.run_as)
         report = app.get_data(request, **args)
         data = report.to_csv()
         logger.info("[%s] Writing file %s", self.file_name, path)
-        with open(path, "w") as f:
+        with path.open("w") as f:
             f.write(data)
         delta = time.time() - t0
         logger.info("[%s] Done in %.2fs (%d bytes)", self.file_name, delta, len(data))
@@ -123,7 +126,7 @@ class ReportSubscription(Document):
 
     def send_report(self, path):
         addresses = [r.contact for r in self.notification_group.members if r.method == "mail"]
-        with open(path) as f:
+        with path.open() as f:
             data = f.read()
         for a in addresses:
             logger.info("[%s] Sending to %s", self.file_name, a)

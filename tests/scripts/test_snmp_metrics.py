@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
 
 # Third-party modules
 import orjson
@@ -25,13 +24,13 @@ def get_json_paths():
     r = []
     metrics_dirs = []
     profiles_root = config.noc_base / "sa" / "profiles"
-    for root, dirs, files in os.walk(str(profiles_root)):
+    for root, dirs, files in profiles_root.walk():
         if "snmp_metrics" in dirs:
-            metrics_dirs += [os.path.join(root, "snmp_metrics")]
+            metrics_dirs.append(root / "snmp_metrics")
     for root in metrics_dirs:
-        for f in os.listdir(root):
-            if f.endswith(".json"):
-                r += [os.path.join(root, f)]
+        for f in root.iterdir():
+            if f.name.endswith(".json"):
+                r.append(f)
     return r
 
 
@@ -39,7 +38,7 @@ def get_json_paths():
 def test_snmp_metrics_json(path) -> None:
     # Test loading
     try:
-        with open(path) as f:
+        with path.open() as f:
             data = orjson.loads(f.read())
     except ValueError as e:
         pytest.fail(f"Invalid JSON: {e}")

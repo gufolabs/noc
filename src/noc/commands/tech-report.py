@@ -13,7 +13,6 @@
 
 # Python modules
 import argparse
-import os
 import re
 import subprocess
 import sys
@@ -131,10 +130,10 @@ class Command(BaseCommand):
         self.print(f"Installation name : {config.installation_name}")
         custom_path = config.path.custom_path
         if custom_path:
-            cp_exists = f"exists {OK}" if os.path.exists(custom_path) else f"NOT exists {SKIPPED}"
+            cp_exists = f"exists {OK}" if Path(custom_path).exists() else f"NOT exists {SKIPPED}"
             self.print(f"Custom path       : {config.path.custom_path} ({cp_exists})")
             custom_revision = "-"
-            if os.path.exists(custom_path):
+            if Path(custom_path).exists():
                 try:
                     custom_revision = subprocess.check_output(
                         ["cat", ".git/HEAD"], cwd=custom_path, encoding="utf-8"
@@ -167,9 +166,9 @@ class Command(BaseCommand):
         root_path = Path(self.REQUIREMENTS_PATH)
         libraries: dict[str, Library] = {}
         for fp in root_path.glob("*.txt"):
-            if not fp.is_file:
+            if not fp.is_file():
                 continue
-            with open(fp) as f:
+            with fp.open() as f:
                 btext = f.read()
                 lines = btext.split("\n")
             for line in lines:

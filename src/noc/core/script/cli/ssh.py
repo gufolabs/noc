@@ -9,8 +9,8 @@
 import codecs
 import logging
 import operator
-import os
 import threading
+from pathlib import Path
 
 # Third-party modules
 # Third-party modules modules
@@ -58,15 +58,15 @@ class SSHStream(BaseStream):
             bytes, bytes or None, None
         """
         logger.debug("Getting keys for pool %s", pool)
-        pub_path = os.path.join(config.path.ssh_key_prefix, pool, "id_rsa.pub")
-        priv_path = os.path.join(config.path.ssh_key_prefix, pool, "id_rsa")
-        if not os.path.exists(pub_path):
+        pub_path = Path(config.path.ssh_key_prefix) / pool / "id_rsa.pub"
+        priv_path = Path(config.path.ssh_key_prefix) / pool / "id_rsa"
+        if not pub_path.exists():
             logger.debug("No public key for pool %s (%s)", pool, pub_path)
             return None, None
-        if not os.path.exists(priv_path):
+        if not priv_path.exists():
             logger.debug("No private key for pool %s (%s)", pool, priv_path)
             return None, None
-        with open(pub_path, "rb") as fpub, open(priv_path, "rb") as fpriv:
+        with pub_path.open("rb") as fpub, priv_path.open("rb") as fpriv:
             return fpub.read(), fpriv.read()
 
     async def startup(self):

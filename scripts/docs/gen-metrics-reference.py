@@ -82,7 +82,7 @@ class Metric:
 
     @classmethod
     def read(cls, path: Path) -> Self:
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.load(fp)
         return cls(
             scope=data["scope__name"],
@@ -162,7 +162,7 @@ class Data:
         Returns:
             Initialized Data structure
         """
-        with open(path) as fp:
+        with path.open() as fp:
             data = json.load(fp)
         return cls(
             name=data["name"],
@@ -220,12 +220,12 @@ def main():
         out = BOOK / rel_path
         logger.debug("Rendering %s", out)
         # with mkdocs_gen_files.open(out, "w") as fp:
-        with open(DOCS / out, "w") as fp:
+        with (DOCS / out).open("w") as fp:
             fp.write(tpl.render(scope=scope))
     # Write navigation
     summary_path = BOOK / "SUMMARY.md"
     # with mkdocs_gen_files.open(summary_path, "w") as fp:
-    with open(DOCS / summary_path, "w") as fp:
+    with (DOCS / summary_path).open("w") as fp:
         fp.writelines(nav.build_literate_nav())
 
 

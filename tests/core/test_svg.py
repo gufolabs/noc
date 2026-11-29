@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # SVG tests utilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import tempfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 # Third-party modules
 import pytest
@@ -142,7 +143,7 @@ def test_from_string() -> None:
 
 def test_from_file() -> None:
     with tempfile.NamedTemporaryFile() as tmp:
-        with open(tmp.name, "w") as fp:
+        with Path(tmp.name).open("w") as fp:
             fp.write(G1)
         SVG.from_file(tmp.name)
 

@@ -13,6 +13,7 @@ import io
 import os
 import re
 import time
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -57,7 +58,7 @@ class Command(BaseCommand):
             for f in files:
                 if not f.startswith(".") and (f.endswith(".json.gz") or f.endswith(".json")):
                     mib_name = f.split(".", 1)[0]
-                    yield mib_name, os.path.join(root, f)
+                    yield mib_name, str(Path(root) / f)
 
     def sync_mibs(self, force=False):
         """
@@ -67,7 +68,7 @@ class Command(BaseCommand):
         def open_mib(path: str) -> io.TextIOWrapper:
             if path.endswith(".gz"):
                 return gzip.open(path, "rt", encoding="utf-8")
-            return open(path, encoding="utf-8")
+            return Path(path).open(encoding="utf-8")
 
         connect()
         for mib_name, path in self.get_bundled_mibs():

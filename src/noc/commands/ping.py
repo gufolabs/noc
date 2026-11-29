@@ -9,6 +9,7 @@
 import argparse
 import asyncio
 from collections.abc import Iterable
+from pathlib import Path
 
 # Third-party modules
 from gufo.ping import Ping
@@ -67,7 +68,7 @@ class Command(BaseCommand):
         if input:
             for fn in input:
                 try:
-                    with open(fn) as f:
+                    with Path(fn).open() as f:
                         addresses.update(line.strip() for line in f if is_ipv4(line.strip()))
                 except OSError as e:
                     self.die(f"Cannot read file {fn}: {e}\n")

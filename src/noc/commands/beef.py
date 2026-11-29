@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Beef management
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,10 +9,10 @@
 import argparse
 import codecs
 import datetime as dt
-import os
 import re
 import uuid
 import yaml
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -121,7 +121,7 @@ class Command(BaseCommand):
 
         # Get spec data
         if ":" in spec:
-            path, file = smart_text(os.path.dirname(spec)), smart_text(os.path.basename(spec))
+            path, file = smart_text(Path(spec).parent), smart_text(Path(spec).name)
             with ExtStorage.from_url(path) as blob:
                 sp = Spec.from_json(blob[file])
             sp.quiz = FakeSpec("Ad-Hoc")
@@ -234,7 +234,7 @@ class Command(BaseCommand):
         if not export_path:
             self.print(yaml.dump(data))
         else:
-            with open(export_path, "w") as f:
+            with Path(export_path).open("w") as f:
                 f.write(yaml.dump(data))
 
     def handle_import(self, storage, path=None, paths=None, *args, **options):
@@ -244,7 +244,7 @@ class Command(BaseCommand):
         """
         for import_path in paths:
             self.print(f"Importing {import_path} ...")
-            with open(import_path) as f:
+            with Path(import_path).open() as f:
                 data = yaml.safe_load(f)
             for c in data["cli_fsm"]:
                 c["reply"] = [
@@ -411,12 +411,12 @@ class Command(BaseCommand):
                 # config = cfg[beef.uuid][0] if beef.uuid in cfg else cfg[""][0]
                 config["beef"] = str(beef.uuid)
                 self.print(f"Writing {test_storage}:{save_path}/test-config.yml")
-                blob[smart_text(os.path.join(save_path, "test-config.yml"))] = smart_bytes(
+                blob[smart_text(f"{save_path}/test-config.yml")] = smart_bytes(
                     yaml.dump(config, default_flow_style=False)
                 )
                 # Write beef
                 self.print(f"Writing {test_storage}:{save_path}/beef.json.bz2")
-                beef.save(test_storage, smart_text(os.path.join(save_path, "beef.json.bz2")))
+                beef.save(test_storage, smart_text(f"{save_path}/beef.json.bz2"))
                 if build:
                     self.handle_build_test_case(test_storage, save_path)
 
@@ -433,10 +433,10 @@ class Command(BaseCommand):
             test_st = test_storage
         if not cfg:
             # Get config
-            data = test_st.read_bytes(smart_text(os.path.join(test_path, "test-config.yml")))
+            data = test_st.read_bytes(smart_text(f"{test_path}/test-config.yml"))
             cfg = yaml.safe_load(data)
         # Get beef
-        beef_path = os.path.join(test_path, "beef.json.bz2")
+        beef_path = f"{test_path}/beef.json.bz2"
         beef = self.get_beef(test_st, beef_path)
         # Get capabilities
         caps = {}
@@ -483,7 +483,7 @@ class Command(BaseCommand):
                 "result": result,
             }
             data = bz2.compress(orjson.dumps(tc))
-            rn = os.path.join(test_path, f"{n:04d}.{test['script']}.json.bz2")
+            rn = f"{test_path}/{n:04d}.{test['script']}.json.bz2"
             self.print(f"[{n:04d}] Writing {rn}")
             test_st.write_bytes(smart_text(rn), data)
 
@@ -559,8 +559,8 @@ class Command(BaseCommand):
                     continue
                 if test_config and beef.uuid in test_config:
                     tc = test_config[beef.uuid]
-                elif test_config and os.path.dirname(beef_path) in test_config:
-                    tc = test_config[os.path.dirname(beef_path)]
+                elif test_config and Path(beef_path).parent in test_config:
+                    tc = test_config[Path(beef_path).parent]
                 else:
                     tc = None
                 beef._path = beef_path
@@ -591,9 +591,9 @@ class Command(BaseCommand):
         """
 
         def read_file(path):
-            if not os.path.exists(path):
+            if not Path(path).exists():
                 self.die(f"Cannot open file '{path}'")
-            with open(path) as f:
+            with Path(path).open() as f:
                 return f.read()
 
         def parse_json(j):

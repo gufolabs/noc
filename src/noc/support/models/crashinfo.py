@@ -1,14 +1,14 @@
 # ---------------------------------------------------------------------
 # Crashinfo
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import logging
-import os
 import uuid
+from pathlib import Path
 
 # Third-party modules
 import dateutil.parser
@@ -63,19 +63,19 @@ class Crashinfo(Document):
         """
         Scan cls.NEW_ROOT for new crashinfos
         """
-        for f in os.listdir(cls.NEW_ROOT):
-            if not f.endswith(".json"):
+        for f in Path(cls.NEW_ROOT).iterdir():
+            if not f.name.endswith(".json"):
                 continue
             try:
-                u = uuid.UUID(f[:-5])
+                u = uuid.UUID(f.name[:-5])
             except ValueError:
                 continue  # Badly formed UUID
             if Crashinfo.objects.filter(uuid=u).count():
                 continue  # Known
             logger.info("New crashinfo found: %s", u)
             try:
-                with open(os.path.join(cls.NEW_ROOT, f)) as f:
-                    ci = orjson.loads(f.read())
+                with f.open() as fh:
+                    ci = orjson.loads(fh.read())
             except Exception as why:
                 logger.error("Unable to load and decode crashinfo %s: %s", u, why)
                 continue
@@ -90,15 +90,15 @@ class Crashinfo(Document):
             c.save()
 
     @property
-    def json_path(self):
-        return os.path.join(self.NEW_ROOT, f"{self.uuid}.json")
+    def json_path(self) -> Path:
+        return Path(self.NEW_ROOT) / f"{self.uuid}.json"
 
     @property
     def json(self):
         path = self.json_path
-        if os.path.exists(path):
+        if path.exists():
             try:
-                with open(path) as f:
+                with path.open() as f:
                     return orjson.loads(f.read())
             except Exception as why:
                 logger.error("Unable to load and decode crashinfo %s: %s", self.uuid, why)
@@ -114,10 +114,10 @@ class Crashinfo(Document):
     @classmethod
     def on_delete(cls, sender, document, **kwargs):
         path = document.json_path
-        if os.path.exists(path):
+        if path.exists():
             logger.debug("Removing file %s", path)
             try:
-                os.unlink(path)
+                path.unlink()
             except OSError as why:
                 logger.error("Cannot remove file %s: %s", path, why)
 

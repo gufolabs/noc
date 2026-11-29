@@ -271,7 +271,7 @@ def define_env(env):
         nonlocal config_params
         if not config_params:
             path = Path("docs", "config-reference", "params.yml")
-            with open(path) as fp:
+            with path.open() as fp:
                 defs = yaml.load(fp.read(), yaml.SafeLoader)
                 config_params = defs["params"]
         p = config_params[param]

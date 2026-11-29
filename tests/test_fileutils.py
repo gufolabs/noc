@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
 import time
 from pathlib import Path
 
@@ -25,28 +24,28 @@ from noc.core.fileutils import safe_rewrite, temporary_file, write_tempfile
     ],
 )
 def test_read_write(start: str, tail: str, expected: str) -> None:
-    fn = os.path.join("/tmp", f"noc-test-fu-{int(time.time())}")
+    fn = Path("/tmp") / f"noc-test-fu-{int(time.time())}"
     safe_rewrite(fn, start)
-    with open(fn, "a") as f:
+    with fn.open("a") as f:
         f.write(tail)
-    data = Path(fn).read_text()
-    os.unlink(fn)
+    data = fn.read_text()
+    fn.unlink()
     assert data == expected
 
 
 @pytest.mark.parametrize("text", ["Lorem ipsum dorem sit amet", "Буря мглою небо кроет"])
 def test_write_tempfile(text: str) -> None:
     fn = write_tempfile(text)
-    assert os.path.exists(fn)
+    assert Path(fn).exists()
     data = Path(fn).read_text()
-    os.unlink(fn)
+    Path(fn).unlink()
     assert data == text
 
 
 @pytest.mark.parametrize("text", ["Lorem ipsum dorem sit amet", "Буря мглою небо кроет"])
 def test_temporary_file(text: str) -> None:
     with temporary_file(text) as fn:
-        assert os.path.exists(fn)
+        assert Path(fn).exists()
         data = Path(fn).read_text()
-    assert not os.path.exists(fn)
+    assert not Path(fn).exists()
     assert data == text

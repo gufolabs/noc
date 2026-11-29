@@ -12,6 +12,7 @@ import os
 import socket
 import subprocess
 import sys
+from pathlib import Path
 
 TOWER_DB_PATH = "/opt/tower/var/tower/db/config.db"
 NATS_DEB_PATH = "/etc/nats/nats-server.conf"
@@ -119,7 +120,7 @@ def get_my_ip():
 
 def change_ip_address(path, old_ip, new_ip):
     try:
-        if os.path.isfile(path):
+        if Path(path).is_file():
             print("Changing ip in: ", path)
             for line in fileinput.input(files=path, inplace=True):
                 line = line.replace(old_ip, new_ip)
@@ -133,7 +134,7 @@ def get_old_ip():
     """Read old ip from file from /etc/hosts"""
     try:
         ipfilepath = "/etc/hosts"
-        with open(ipfilepath) as file:
+        with Path(ipfilepath).open() as file:
             hostname = socket.gethostname()
             for line in file:
                 if line.strip().endswith(hostname):
@@ -147,7 +148,7 @@ def set_hosts_address(address):
     etc_path = "/etc/hosts"
     for path in [etc_path]:
         try:
-            if os.path.isfile(path):
+            if Path(path).is_file():
                 hostname = socket.gethostname()
                 for line in fileinput.input(files=path, inplace=True):
                     if line.strip().endswith(hostname):
@@ -169,7 +170,7 @@ def change_ip_everywhere(paths, old_ip, new_ip):
 def change_inside_tower(old_ip, new_ip):
     """Change ip inside tower.db on same host"""
     try:
-        if os.path.isfile(TOWER_DB_PATH):
+        if Path(TOWER_DB_PATH).is_file():
             print("Changing address in: ", TOWER_DB_PATH)
             os.system(f"sqlite3 {TOWER_DB_PATH} \"UPDATE node SET address = '{new_ip}';\"")
             os.system(

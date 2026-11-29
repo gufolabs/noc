@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Dashboadr Loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import logging
-import os
+from pathlib import Path
 
 # NOC modules
 from noc.core.loader.base import BaseLoader
@@ -15,7 +15,7 @@ from noc.core.loader.base import BaseLoader
 from .base import BaseDashboard
 
 logger = logging.getLogger(__name__)
-BASE_PREFIX = os.path.join("services", "web", "apps", "pm", "ddash", "dashboards")
+BASE_PREFIX = Path("services", "web", "apps", "pm", "ddash", "dashboards")
 
 
 class PMDashboardLoader(BaseLoader):

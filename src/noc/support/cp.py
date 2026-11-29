@@ -1,14 +1,14 @@
 # ---------------------------------------------------------------------
 # CustomerPortal client
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import logging
-import os
 from configparser import RawConfigParser
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -46,7 +46,7 @@ class CPClient:
         self.t_id = 0
 
     def load_config(self):
-        if os.path.exists(self.CONFIG):
+        if Path(self.CONFIG).exists():
             logger.debug("Loading config %s", self.CONFIG)
             config = RawConfigParser()
             config.read(self.CONFIG)
@@ -108,7 +108,7 @@ class CPClient:
             ]
         cfg.append("")
         logger.info("Saving %s", self.CONFIG)
-        with open(self.CONFIG, "w") as f:
+        with Path(self.CONFIG).open("w") as f:
             f.write("\n".join(cfg))
 
     def call(self, service, method, *args):

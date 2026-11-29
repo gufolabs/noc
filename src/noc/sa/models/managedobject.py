@@ -13,7 +13,6 @@ import datetime as dt
 import difflib
 import logging
 import operator
-import os
 import re
 import warnings
 from collections import defaultdict
@@ -1631,8 +1630,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                     difflib.unified_diff(
                         old_data.splitlines(True),
                         new_data.splitlines(True),
-                        fromfile=os.path.join("a", smart_text(self.name)),
-                        tofile=os.path.join("b", smart_text(self.name)),
+                        fromfile=f"a/{smart_text(self.name)}",
+                        tofile=f"b/{smart_text(self.name)}",
                     )
                 )
         if changed:

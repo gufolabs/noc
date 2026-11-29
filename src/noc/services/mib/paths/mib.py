@@ -7,11 +7,11 @@
 
 # Python modules
 import datetime as dt
-import os
 import re
 import shutil
 import subprocess
 from importlib.machinery import SourceFileLoader
+from pathlib import Path
 
 # Third-party modules
 from fastapi import APIRouter
@@ -51,7 +51,7 @@ class MIBAPI(JSONRPCAPI):
         :param name: MIB name
         :return: path
         """
-        return os.path.join(config.path.mib_path, f"{name}.mib")
+        return str(Path(config.path.mib_path) / f"{name}.mib")
 
     @api
     def get_text(self, name):
@@ -61,8 +61,8 @@ class MIBAPI(JSONRPCAPI):
         :return:
         """
         path = self.get_path(name)
-        if os.path.exists(path):
-            with open(path) as f:
+        if Path(path).exists():
+            with Path(path).open() as f:
                 return {"status": True, "data": f.read()}
         return {"status": False, "msg": "Not found", "code": ERR_MIB_NOT_FOUND}
 
@@ -73,14 +73,14 @@ class MIBAPI(JSONRPCAPI):
         :param data: MIB text
         :return:
         """
-        if config.path.smilint and os.path.exists(config.path.smilint):
+        if config.path.smilint and Path(config.path.smilint).exists():
             smilint_path = config.path.smilint
         else:
             smilint_path = shutil.which("smilint")
             if not smilint_path:
                 self.logger.error("Can't find smilint executable")
                 return {"status": False, "msg": "smilint is missed", "error": ERR_MIB_TOOL_MISSED}
-        if config.path.smidump and os.path.exists(config.path.smidump):
+        if config.path.smidump and Path(config.path.smidump).exists():
             smidump_path = config.path.smidump
         else:
             smidump_path = shutil.which("smidump")
@@ -141,9 +141,9 @@ class MIBAPI(JSONRPCAPI):
                     [smidump_path, "-k", "-q", "-f", "python", "-o", py_path, tmp_path],
                     env=self.SMI_ENV,
                 )
-                with open(py_path) as f:
+                with Path(py_path).open() as f:
                     p_data = f.read().encode()
-                with open(py_path, "wb") as f:
+                with Path(py_path).open("wb") as f:
                     f.write(p_data)
                 m = SourceFileLoader("mib", py_path).load_module()
             # NOW we can deduce module name

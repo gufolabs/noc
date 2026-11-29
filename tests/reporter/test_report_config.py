@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Datasource testing
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
-import os
 import yaml
+from pathlib import Path
 
 # Third-party modules
 import pytest
@@ -26,8 +26,8 @@ class RequestStub:
 
 @pytest.mark.parametrize("report", ["report_objectsummary", "report_source_classificationrule"])
 def test_report_config(report: str) -> None:
-    path = os.path.realpath(os.path.dirname(__file__))
-    with open(os.path.join(path, f"{report}.yml"), "rb") as f:
+    path = Path(__file__).resolve().parent
+    with (path / f"{report}.yml").open("rb") as f:
         cfg = yaml.safe_load(f)
     args = cfg.pop("args", None) or {}
     if "request" in args:

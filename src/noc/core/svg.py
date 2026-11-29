@@ -99,7 +99,7 @@ class SVG:
         Returns:
             New SVG instance.
         """
-        with open(path) as fp:
+        with Path(path).open() as fp:
             return cls.read(fp)
 
     def to_string(self) -> str:

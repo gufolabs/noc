@@ -84,7 +84,7 @@ class YAMLBackend(DataConfigBackend):
         params = self.params
         if not params.path.exists():
             return None
-        with open(params.path) as fp:
+        with Path(params.path).open() as fp:
             data = yaml.safe_load(fp)
         if not isinstance(data, dict):
             return None

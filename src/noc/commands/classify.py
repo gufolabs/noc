@@ -164,7 +164,7 @@ class Command(BaseCommand):
         """
         Parse events from syslog-format file located on the path 'filepath'
         """
-        with open(filepath) as f:
+        with filepath.open() as f:
             lines = f.read().splitlines()
         events = []
         for line in lines:
@@ -193,7 +193,7 @@ class Command(BaseCommand):
 
     @staticmethod
     def save_output(path: Path, data: dict[str, Any]) -> None:
-        with open(path, "wb") as f:
+        with path.open("wb") as f:
             f.write(orjson.dumps(data, option=orjson.OPT_INDENT_2))
 
     def process_events(self, profile, ruleset, output_dir, filepath: Path, events: list[Event]):
@@ -244,7 +244,7 @@ class Command(BaseCommand):
         """
         Repeat classify events for JSON-file located on the path 'filepath'
         """
-        with open(path) as f:
+        with path.open() as f:
             data = orjson.loads(f.read())
         old_stats = Stats.from_json(path, data["stats"])
         msg_cnt, cls_cnt = 0, 0
@@ -328,7 +328,7 @@ class Command(BaseCommand):
 
     def handle_show(self, paths: list[str], unknown: bool = False, **options) -> None:
         for path in self._iter_path(paths):
-            with open(path) as fp:
+            with path.open() as fp:
                 data = orjson.loads(fp.read())
             for item in data["data"]:
                 event = item.get("event")
@@ -346,7 +346,7 @@ class Command(BaseCommand):
 
     def handle_stats(self, paths: list[str], **options) -> None:
         for path in self._iter_path(paths):
-            with open(path) as fp:
+            with path.open() as fp:
                 data = orjson.loads(fp.read())
             stats = Stats.from_json(path, data["stats"])
             self.print(str(stats))

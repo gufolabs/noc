@@ -10,6 +10,7 @@ import shutil
 import tarfile
 import tempfile
 from io import BytesIO
+from pathlib import Path
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -24,21 +25,21 @@ def safe_rewrite(
     Create new file filled with "text" safely
     """
     text = smart_text(text)
-    d = os.path.dirname(path)
-    if d and not os.path.exists(d):
-        os.makedirs(d)
-    b = os.path.basename(path)
+    d = Path(path).parent
+    if d and not d.exists():
+        d.mkdir(parents=True)
+    b = Path(path).name
     h, p = tempfile.mkstemp(suffix=".tmp", prefix=b, dir=d)
     f = os.fdopen(h, "w")
     f.write(text)
     f.flush()
     f.close()
-    if os.path.exists(path):
-        os.unlink(path)
+    if Path(path).exists():
+        Path(path).unlink()
     os.link(p, path)
-    os.unlink(p)
+    Path(p).unlink()
     if mode:
-        os.chmod(path, mode)
+        Path(path).chmod(mode)
 
 
 def write_tempfile(text: str) -> str:
@@ -70,7 +71,7 @@ class temporary_file:
         return self.p
 
     def __exit__(self, type, value, tb):
-        os.unlink(self.p)
+        Path(self.p).unlink()
 
 
 def urlopen(url, auto_deflate=False):
@@ -117,12 +118,12 @@ def iter_open(path):
         yield f
         f.close()
     else:
-        f = open(path)
+        f = Path(path).open()
         yield f
         f.close()
 
 
-def make_persistent(path: str, tmp_suffix: str = ".tmp") -> bool | None:
+def make_persistent(path: str | Path, tmp_suffix: str = ".tmp") -> bool | None:
     """
     Make file persistent removing `tmp_suffix` suffix
 
@@ -131,6 +132,7 @@ def make_persistent(path: str, tmp_suffix: str = ".tmp") -> bool | None:
     Returns:
         True if file has been moved, false otherwise
     """
+    path = str(Path(path))
     if not path.endswith(tmp_suffix):
         return False
     shutil.move(path, path[: -len(tmp_suffix)])

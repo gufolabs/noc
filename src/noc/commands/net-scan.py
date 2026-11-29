@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import socket
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -332,7 +333,7 @@ class Command(BaseCommand):
         if input:
             for fn in input:
                 try:
-                    with open(fn) as f:
+                    with Path(fn).open() as f:
                         r.update(IP.prefix(line.strip()) for line in f if is_ipv4(line.strip()))
                 except OSError as e:
                     self.die(f"Cannot read file {fn}: {e}\n")

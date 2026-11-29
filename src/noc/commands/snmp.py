@@ -9,6 +9,7 @@
 import argparse
 import asyncio
 from collections.abc import Iterable
+from pathlib import Path
 from time import perf_counter
 
 # Third-party modules
@@ -204,7 +205,7 @@ class Command(BaseCommand):
         if input:
             for fn in input:
                 try:
-                    with open(fn) as f:
+                    with Path(fn).open() as f:
                         for line in f:
                             line = line.strip()
                             if is_ipv4(line):

@@ -10,13 +10,13 @@ import csv
 import datetime as dt
 import functools
 import logging
-import os
 import re
 import shutil
 import time
 from collections import defaultdict
 from collections.abc import Iterable
 from io import StringIO, TextIOWrapper
+from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -118,9 +118,9 @@ class BaseLoader:
         self.system = chain.system
         self.logger = PrefixLoggerAdapter(logger, f"{self.system.name}][{self.name}")
         self.disable_mappings = False
-        self.import_dir = os.path.join(config.path.etl_import, self.system.name, self.name)
-        self.archive_dir = os.path.join(self.import_dir, "archive")
-        self.mappings_path = os.path.join(self.import_dir, "mappings.csv")
+        self.import_dir = str(Path(config.path.etl_import) / self.system.name / self.name)
+        self.archive_dir = str(Path(self.import_dir) / "archive")
+        self.mappings_path = str(Path(self.import_dir) / "mappings.csv")
         self.mappings: dict[str, str] = {}
         self.remote_mappings: dict[tuple[str, str], dict[str, str]] = {}
         self.wf_state_mappings = {}
@@ -184,10 +184,10 @@ class BaseLoader:
                 self.update_document_clean_map()
             else:
                 self.update_model_clean_map()
-        if not os.path.exists(self.mappings_path):
+        if not Path(self.mappings_path).exists():
             return
         self.logger.info("Loading mappings from %s", self.mappings_path)
-        with open(self.mappings_path) as f:
+        with Path(self.mappings_path).open() as f:
             reader = csv.reader(f)
             for k, v in reader:
                 self.mappings[self.clean_str(k)] = v
@@ -245,8 +245,8 @@ class BaseLoader:
         Returns file object of new state, or None when not present
         """
         # Try import.csv
-        path = compressor.get_path(os.path.join(self.import_dir, "import.jsonl"))
-        if not os.path.isfile(path):
+        path = compressor.get_path(str(Path(self.import_dir) / "import.jsonl"))
+        if not Path(path).is_file():
             return None
         logger.info("Loading from %s", path)
         self.new_state_path = path
@@ -257,20 +257,22 @@ class BaseLoader:
         Returns file object of current state
         """
         self.load_mappings()
-        if not os.path.isdir(self.archive_dir):
+        if not Path(self.archive_dir).is_dir():
             self.logger.info("Creating archive directory: %s", self.archive_dir)
             try:
-                os.mkdir(self.archive_dir)
+                Path(self.archive_dir).mkdir()
             except OSError as e:
                 self.logger.error("Failed to create directory: %s (%s)", self.archive_dir, e)
                 # @todo: Die
-        if os.path.isdir(self.archive_dir):
-            fn = sorted(f for f in os.listdir(self.archive_dir) if self.rx_archive.match(f))
+        if Path(self.archive_dir).is_dir():
+            fn = sorted(
+                f.name for f in Path(self.archive_dir).iterdir() if self.rx_archive.match(f.name)
+            )
         else:
             fn = []
         if not fn:
             return StringIO("")
-        path = os.path.join(self.archive_dir, fn[-1])
+        path = str(Path(self.archive_dir) / fn[-1])
         logger.info("Current state from %s", path)
         return compressor(path, "r").open()
 
@@ -727,11 +729,11 @@ class BaseLoader:
             "Error delete by referred: %s", "\n".join(b.json() for _, b in self.referred_errors)
         )
         t = time.localtime()
-        archive_path = os.path.join(
-            self.archive_dir,
-            compressor.get_path(
+        archive_path = str(
+            Path(self.archive_dir)
+            / compressor.get_path(
                 f"import-{t[0]:04d}-{t[1]:02d}-{t[2]:02d}-{t[3]:02d}-{t[4]:02d}-{t[5]:02d}.jsonl"
-            ),
+            )
         )
         self.logger.info("Moving %s to %s", self.new_state_path, archive_path)
         if self.new_state_path.endswith(compressor.ext):
@@ -740,9 +742,9 @@ class BaseLoader:
         else:
             # Compress the file
             self.logger.info("Compressing")
-            with open(self.new_state_path) as s, compressor(archive_path, "w") as d:
+            with Path(self.new_state_path).open() as s, compressor(archive_path, "w") as d:
                 d.write(s.read())
-            os.unlink(self.new_state_path)
+            Path(self.new_state_path).unlink()
         self.logger.info("Saving mappings to %s", self.mappings_path)
         mdata = "\n".join(f"{k},{self.mappings[k]}" for k in sorted(self.mappings))
         safe_rewrite(self.mappings_path, mdata)

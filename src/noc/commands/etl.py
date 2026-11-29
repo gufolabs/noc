@@ -1,16 +1,16 @@
 # ----------------------------------------------------------------------
 # Extract/Transfer/Load commands
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import argparse
 import datetime as dt
-import os
 import time
 import yaml
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -89,7 +89,7 @@ class Command(BaseCommand):
         )
 
     def get_config(self):
-        with open(self.CONF) as f:
+        with Path(self.CONF).open() as f:
             return yaml.safe_load(f)
 
     def handle(self, cmd, *args, **options):
@@ -244,9 +244,13 @@ class Command(BaseCommand):
         for ldr in chain:
             if extractors and ldr.name not in extractors:
                 continue
-            if os.path.isdir(ldr.archive_dir):
+            if Path(ldr.archive_dir).is_dir():
                 fn = sorted(
-                    (f for f in os.listdir(ldr.archive_dir) if ldr.rx_archive.match(f)),
+                    (
+                        f.name
+                        for f in Path(ldr.archive_dir).iterdir()
+                        if ldr.rx_archive.match(f.name)
+                    ),
                     reverse=True,
                 )
             else:
@@ -268,7 +272,7 @@ class Command(BaseCommand):
             if not clean_files:
                 self.print("Nothing to remove. Continue...")
             else:
-                clean_paths += [os.path.join(ldr.archive_dir, f) for f in clean_files]
+                clean_paths += [Path(ldr.archive_dir) / f for f in clean_files]
             self.print(f"Cleanup files ({len(clean_files)}):\n {'\n'.join(clean_files)} ")
         if not dry_run:
             self.print("Claimed data will be Loss..\n")
@@ -277,5 +281,5 @@ class Command(BaseCommand):
                 time.sleep(1)
             for path in list(clean_paths):
                 self.print(f"Clean {path}")
-                os.unlink(path)
+                path.unlink()
             self.print("# Done.")

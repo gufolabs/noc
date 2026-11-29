@@ -7,10 +7,10 @@
 
 # Python modules
 import argparse
-import os
 import subprocess
 import tempfile
 from collections import defaultdict
+from pathlib import Path
 from typing import Any, NamedTuple
 
 # NOC modules
@@ -84,7 +84,7 @@ class Command(BaseCommand):
         # Check graphviz options
         ext = None
         if options["output"]:
-            ext = os.path.splitext(options["output"])[-1]
+            ext = Path(options["output"]).suffix
             if ext in self.GV_FORMAT:
                 # @todo: Check graphvis
                 pass
@@ -137,7 +137,7 @@ class Command(BaseCommand):
         if ext is None:
             print(data)
         elif ext == ".dot":
-            with open(options["output"], "w") as f:
+            with Path(options["output"]).open("w") as f:
                 f.write(data)
         else:
             # Pass to grapviz

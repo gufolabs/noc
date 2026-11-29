@@ -297,7 +297,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
                 yield get_single(item)
 
         # Read file
-        with open(path) as f:
+        with path.open() as f:
             try:
                 data = orjson.loads(f.read())
             except ValueError as e:

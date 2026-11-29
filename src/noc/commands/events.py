@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Reclassify events
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,6 +11,7 @@ import datetime as dt
 import re
 import time
 from html.entities import name2codepoint
+from pathlib import Path
 
 # Third-party modules
 import orjson
@@ -163,7 +164,7 @@ class Command(BaseCommand):
     def load_events(self, path, remote_system: str):
         """Load event from JSON File"""
         rs = RemoteSystem.get_by_name(remote_system)
-        with open(path) as f:
+        with Path(path).open() as f:
             try:
                 data = orjson.loads(f.read())
             except ValueError as e:

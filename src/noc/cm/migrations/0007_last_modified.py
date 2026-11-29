@@ -1,14 +1,13 @@
 # ----------------------------------------------------------------------
 # last modified
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import datetime as dt
-import os
-import stat
+from pathlib import Path
 
 # Third-party modules
 from django.db import models
@@ -30,11 +29,11 @@ class Migration(BaseMigration):
                 models.DateTimeField(blank=True, null=True),
             )
             if repo_root:
-                repo = os.path.join(repo_root, TYPES[ot])
+                repo = Path(repo_root) / TYPES[ot]
                 for id, repo_path in self.db.execute(f"SELECT id,repo_path FROM cm_{ot}"):
-                    path = os.path.join(repo, repo_path)
-                    if os.path.exists(path):
-                        lm = dt.datetime.fromtimestamp(os.stat(path)[stat.ST_MTIME])
+                    path = repo / repo_path
+                    if path.exists():
+                        lm = dt.datetime.fromtimestamp(path.stat().st_mtime)
                         self.db.execute(
                             f"UPDATE cm_{ot} SET last_modified=%s WHERE id=%s", [lm, id]
                         )
