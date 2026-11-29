@@ -169,7 +169,7 @@ class ChannelMetaclass(type):
                 for uuid in v._CLEANUP_HANDLERS:
                     attrs["_CLEANUP_HANDLERS"][uuid] = v
                 delattr(v, "_CLEANUP_HANDLERS")
-        return cast(type["ChannelMixin"], type.__new__(mcs, name, bases, attrs))
+        return cast("type[ChannelMixin]", type.__new__(mcs, name, bases, attrs))
 
 
 class ChannelMixin(HorizonMixin, metaclass=ChannelMetaclass):

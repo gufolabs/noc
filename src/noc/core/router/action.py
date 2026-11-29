@@ -61,7 +61,7 @@ class ActionBase(type):
     def __new__(
         mcs: type[ActionBase], name: str, bases: tuple[type[Any], ...], attrs: dict[str, Any]
     ) -> type[Action]:
-        cls = cast(type["Action"], type.__new__(mcs, name, bases, attrs))
+        cls = cast("type[Action]", type.__new__(mcs, name, bases, attrs))
         name = getattr(cls, "name", None)
         if name:
             ACTION_TYPES[name] = cls

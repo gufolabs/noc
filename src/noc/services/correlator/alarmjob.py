@@ -305,7 +305,7 @@ class AlarmJob:
         job: Self | None = None
         for w in alarm.watchers:
             if w.effect == Effect.ESCALATION and w.key == str(profile.id) and w.job:
-                job = cast(Self, cls.get_by_id(w.job))
+                job = cast("Self", cls.get_by_id(w.job))
         if job:
             return job
         if not profile.allowed_escalation(alarm, check_active_groups=True):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # AgentProfile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -64,4 +64,4 @@ class AgentProfile(Document):
                 workflow=Workflow.objects.filter(name=cls.DEFAULT_WORKFLOW_NAME).first(),
             )
             sp.save()
-        return cast(Self, sp)
+        return cast("Self", sp)

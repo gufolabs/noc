@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Discovered Object model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -372,7 +372,7 @@ class DiscoveredObject(Document):
                     "[%s|%s] Run update data: %s/%s", pool.name, address, update_ts, o.last_seen
                 )
             o.update_data(data, checks)  # Remove data
-        return cast(Self, o)
+        return cast("Self", o)
 
     @classmethod
     def merge_discovered_objects(

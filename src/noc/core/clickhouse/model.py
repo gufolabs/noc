@@ -35,7 +35,7 @@ class ModelBase(type):
         attrs: dict[str, Any],
     ) -> type[Model]:
         # Initialize class
-        cls = cast(type["Model"], type.__new__(mcs, name, bases, attrs))
+        cls = cast("type[Model]", type.__new__(mcs, name, bases, attrs))
         # Append _meta
         cls._meta = ModelMeta(
             engine=getattr(cls.Meta, "engine", None),
@@ -543,7 +543,7 @@ class DictionaryBase(ModelBase):
         from .fields import DateTimeField, UInt64Field
 
         # Initialize class
-        cls = cast(type["DictionaryModel"], type.__new__(mcs, name, bases, attrs))
+        cls = cast("type[DictionaryModel]", type.__new__(mcs, name, bases, attrs))
         # Append _meta
         cls._meta = DictionaryMeta(
             name=getattr(cls.Meta, "name"),

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # VLAN Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ class VLANProfile(Document):
                 workflow=Workflow.objects.filter(name=cls.DEFAULT_WORKFLOW_NAME).first(),
             )
             vp.save()
-        return cast(Self, vp)
+        return cast("Self", vp)
 
     @property
     def role_label(self):

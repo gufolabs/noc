@@ -123,7 +123,7 @@ class BaseNormalizerMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseNormalizer]:
-        n = cast(type["BaseNormalizer"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BaseNormalizer]", type.__new__(mcs, name, bases, attrs))
         # Initialize matching tree
         n.mtree = RootNode()
         for base in bases:

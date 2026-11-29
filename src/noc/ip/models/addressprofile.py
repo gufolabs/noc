@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Address Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -118,7 +118,7 @@ class AddressProfile(Document):
                 workflow=wf,
             )
             ap.save()
-        return cast(Self, ap)
+        return cast("Self", ap)
 
     def get_css_class(self) -> str | None:
         return self.style.get_css_class() if self.style else None

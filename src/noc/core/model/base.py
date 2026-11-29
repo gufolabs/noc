@@ -32,7 +32,7 @@ class NOCModelBase(ModelBase):
             # NOCModel base class must be replaced to django's Model
             bases = tuple(base if base != NOCModel else Model for base in bases)
         m = cast(
-            type["NOCModel"],  # type: ignore[return-value]
+            "type[NOCModel]",  # type: ignore[return-value]
             super().__new__(mcs, name, bases, attrs),
         )
         # Perform pants tucking: Fake up django's app registry population

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SLA Profile models
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -139,7 +139,7 @@ class SLAProfile(Document):
                 workflow=Workflow.objects.filter(name=cls.DEFAULT_WORKFLOW_NAME).first(),
             )
             sp.save()
-        return cast(Self, sp)
+        return cast("Self", sp)
 
     @classmethod
     def can_set_label(cls, label):
