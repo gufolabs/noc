@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -84,7 +84,7 @@ class Script(BaseScript):
         m = match.group("m")
         d = match.group("d")
         y = match.group("y")
-        return "-".join([y, m, d])
+        return f"{y}-{m}-{d}"
 
     def execute_snmp(self):
         r = []

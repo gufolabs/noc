@@ -128,9 +128,7 @@ class MODashboard(JinjaDashboard):
                                 iface.description, remove_letters=TITLE_BAD_CHARS
                             )
                             or "No description",
-                            "status": [
-                                ", Status : ".join([i.name, i.status]) for i in iface.lag_members
-                            ],
+                            "status": [f"{i.name}, Status : {i.status}" for i in iface.lag_members],
                         }
                     )
                     continue

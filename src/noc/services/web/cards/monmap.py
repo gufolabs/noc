@@ -278,14 +278,7 @@ class MonMapCard(BaseCard):
                             if count is None:
                                 badge.append("<td style='padding-right: 15px;'>&nbsp;</td>")
                             else:
-                                html1 = "".join(
-                                    [
-                                        "<td style='padding-right: ",
-                                        "15px;'><span class='badge' ",
-                                        "style='color: %s;cursor: pointer;'",
-                                        " id='%s-%s'>%s</span></td>",
-                                    ]
-                                )
+                                html1 = "<td style='padding-right: 15px;'><span class='badge' style='color: %s;cursor: pointer;' id='%s-%s'>%s</span></td>"
                                 badge.append(
                                     html1
                                     % (  # noqa
@@ -300,13 +293,7 @@ class MonMapCard(BaseCard):
                         badge = "</div>"
                     else:
                         badge = f'<span class="badge">{c}</span></div>'
-                    html2 = "".join(
-                        [
-                            "<td style='text-align: center; width: ",
-                            "50px; padding-right: 15px;'><i class='%s'",
-                            " title='%s' style='cursor: pointer;' id='%s'></i></td>",
-                        ]
-                    )
+                    html2 = "<td style='text-align: center; width: 50px; padding-right: 15px;'><i class='%s' title='%s' style='cursor: pointer;' id='%s'></i></td>"
                     v += ["<tr>", html2 % (pv.glyph, pv.name, pv.id), badge, "<tr/>"]
 
             v += ["</tbody>", "</table>"]

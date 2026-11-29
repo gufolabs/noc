@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Report Band Base Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ class Band:
                 line = f"{offset_str}│{row}│\n"
                 data_lines.append(line)
             data_lines = "".join(data_lines)
-            return "".join((top_line, data_lines, bot_line))
+            return f"{top_line}{data_lines}{bot_line}"
 
         def get_band_instance_image(band: Band, offset: int) -> str:
             """Image for band only (without children bands)"""
@@ -127,7 +127,7 @@ class Band:
             children_image = "".join(
                 get_band_instance_image(b, offset + level_offset) for b in band.children_bands
             )
-            return "\n\n".join((band_image, children_image))
+            return f"{band_image}\n\n{children_image}"
 
         def get_cropped_band_image(band: Band, offset: int) -> str:
             def crop_string(value: str) -> str:
