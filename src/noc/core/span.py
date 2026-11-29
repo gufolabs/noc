@@ -13,9 +13,9 @@ import struct
 import threading
 import time
 import uuid
-from collections import namedtuple
 from contextvars import ContextVar
 from time import perf_counter
+from typing import Any, NamedTuple
 
 # NOC modules
 from noc.config import config
@@ -41,7 +41,26 @@ SpanItemFields = [
     "out_label",
     "in_headers",
 ]
-SpanItem = namedtuple("SpanItem", SpanItemFields)
+
+
+class SpanItem(NamedTuple):
+    date: str
+    ts: str
+    ctx: int
+    id: int
+    parent: int
+    server: str
+    service: str
+    client: str
+    duration: float
+    error_code: int
+    error_text: str
+    sample: Any
+    in_label: str
+    out_label: str
+    in_headers: dict[str, str]
+
+
 # Collected spans, protected by lock
 span_lock = threading.Lock()
 cv_span_context: ContextVar[int | None] = ContextVar("cv_span_context", default=None)

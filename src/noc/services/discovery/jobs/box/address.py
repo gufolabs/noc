@@ -6,7 +6,8 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import defaultdict, namedtuple
+from collections import defaultdict
+from typing import NamedTuple
 
 # NOC modules
 from noc.core.handler import get_handler
@@ -18,10 +19,17 @@ from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
-DiscoveredAddress = namedtuple(
-    "DiscoveredAddress",
-    ["vpn_id", "address", "profile", "description", "source", "subinterface", "mac", "fqdn"],
-)
+
+class DiscoveredAddress(NamedTuple):
+    vpn_id: str
+    address: str
+    profile: str
+    description: str | None
+    source: str
+    subinterface: str | None
+    mac: str | None
+    fqdn: str | None
+
 
 GLOBAL_VRF = "0:0"
 SRC_MANAGEMENT = "m"

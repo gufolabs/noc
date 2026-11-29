@@ -1,15 +1,15 @@
 # ----------------------------------------------------------------------
 # Escalations Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python Modules
 # Python modules
 import datetime as dt
-from collections import namedtuple
 from collections.abc import AsyncIterable, Iterable
+from typing import NamedTuple
 
 # NOC modules
 from noc.fm.models.activealarm import ActiveAlarm
@@ -18,7 +18,12 @@ from noc.sa.models.managedobject import ManagedObject
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 
-MOInfo = namedtuple("MOInfo", ["name", "address", "platform", "segment"])
+
+class MOInfo(NamedTuple):
+    name: str
+    address: str
+    platform: str
+    segment: str
 
 
 class EscalationsDS(BaseDataSource):

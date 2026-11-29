@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 
 
 class Environment:
@@ -89,7 +89,7 @@ class Environment:
             self._data[name] = value
             self._is_dirty = True
 
-    def __iter__(self) -> Iterable[str]:
+    def __iter__(self) -> Iterator[str]:
         return self.keys()
 
     def _iter_parents(self) -> Iterable[Environment]:

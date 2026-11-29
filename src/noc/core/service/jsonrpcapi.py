@@ -1,14 +1,13 @@
 # ----------------------------------------------------------------------
 # JSON-RPC API object
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import asyncio
-from collections import namedtuple
-from typing import Any, ClassVar
+from typing import Any, ClassVar, NamedTuple
 
 # Third-party modules
 import orjson
@@ -25,7 +24,11 @@ from noc.core.service.loader import get_service
 from noc.core.service.models.jsonrpc import JSONRemoteProcedureCall, JSONRPCResponse
 from noc.core.span import Span
 
-Redirect = namedtuple("Redirect", ["location", "method", "params"])
+
+class Redirect(NamedTuple):
+    location: str
+    method: str
+    params: Any
 
 
 class NOCJSONRPCResponse(JSONResponse):

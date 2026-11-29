@@ -267,7 +267,7 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
         if interface_profile:
             interface_profile = InterfaceProfile.objects.filter(id=interface_profile).first()
 
-        mo_attrs = namedtuple("MOATTRs", [c for c in cols if c.startswith("object")])
+        mo_attrs = namedtuple("MOATTRs", [c for c in cols if c.startswith("object")])  # noqa: PYI024  # Fields are determined at runtime
 
         containers_address = {}
         if "object_container" in columns_filter:

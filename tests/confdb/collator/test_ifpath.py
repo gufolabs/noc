@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Run tests over tests/confdb/profiles
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 
 # Python modules
-from collections import namedtuple
+from typing import Any, NamedTuple
 
 # Third-party modules
 import pytest
@@ -333,7 +333,9 @@ PATHS5 = [
 ]
 
 
-PathItem = namedtuple("PathItem", ["object", "connection"])
+class PathItem(NamedTuple):
+    object: Any
+    connection: Any
 
 
 class MockObject:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportMetrics datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ class ReportMetrics(BaseReportColumn):
 
     def extract(self):
         # do_query_ch(self, moss, query_map, f_date, to_date)
-        Metrics = namedtuple("Metrics", [x[1] for x in self.KEY_FIELDS] + list(self.ATTRS))
+        Metrics = namedtuple("Metrics", [x[1] for x in self.KEY_FIELDS] + list(self.ATTRS))  # noqa: PYI024  # Fields are determined at runtime
         Metrics.__new__.__defaults__ = ("",) * len(Metrics._fields)
         current_mo, block = None, []
         for row in self.do_query():

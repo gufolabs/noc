@@ -7,7 +7,7 @@
 
 # Python modules
 from abc import ABC, abstractmethod
-from collections.abc import Iterable
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
@@ -34,7 +34,7 @@ class BaseDiscriminatorSource(ABC):
         self.protocol = protocol
         self.data = data
 
-    def __iter__(self) -> Iterable[str]:
+    def __iter__(self) -> Iterator[str]:
         """
         Iterate over Discriminator code
         """

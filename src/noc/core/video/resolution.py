@@ -6,9 +6,14 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections import namedtuple
+from typing import NamedTuple
 
-VideoResolution = namedtuple("VideoResolution", ["width", "height", "interlace"])
+
+class VideoResolution(NamedTuple):
+    width: int
+    height: int
+    interlace: bool
+
 
 # SDTV
 RES_480i = VideoResolution(width=720, height=480, interlace=True)

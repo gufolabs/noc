@@ -9,7 +9,7 @@
 import datetime as dt
 import itertools
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any
 
 # Third-party modules
@@ -157,7 +157,7 @@ class DiagnosticHub:
             self.__load_diagnostics()
         yield from self.__diagnostics.values()
 
-    def __iter__(self) -> Iterable[DiagnosticItem]:
+    def __iter__(self) -> Iterator[DiagnosticItem]:
         yield from self.iter_diagnostics()
 
     def has_active_diagnostic(self, name: str) -> bool:

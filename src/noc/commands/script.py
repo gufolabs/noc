@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ./noc script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,8 +14,8 @@ import pprint
 import re
 import uuid
 import yaml
-from collections import namedtuple
 from pathlib import Path
+from typing import NamedTuple
 
 # Third-party modules
 import orjson
@@ -43,9 +43,15 @@ from noc.services.activator.models.controller import ControllerConfig
 BEEF_FORMAT = "1"
 CLI_ENCODING = "quopri"
 MIB_ENCODING = "base64"
-Credentials = namedtuple(
-    "Credentials", ["user", "password", "super_password", "snmp_ro", "snmp_rw", "snmp_rate_limit"]
-)
+
+
+class Credentials(NamedTuple):
+    user: str | None
+    password: str | None
+    super_password: str | None
+    snmp_ro: str | None
+    snmp_rw: str | None
+    snmp_rate_limit: str | None
 
 
 class Command(BaseCommand):

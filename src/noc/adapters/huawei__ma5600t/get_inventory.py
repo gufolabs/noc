@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
-from collections import defaultdict, namedtuple
+from collections import defaultdict
+from typing import NamedTuple
 
 # Third-party modules
 # Third party modules
@@ -18,6 +19,17 @@ from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
 from noc.sa.interfaces.igetinventory import IGetInventory
+
+
+class InvItem(NamedTuple):
+    name: str
+    num: int
+    parent: str | None
+    description: str | None
+    type: str | None
+    vendor: str
+    barcode: str | None
+    mnf_date: str | None
 
 
 class Script(BaseScript):
@@ -77,9 +89,7 @@ class Script(BaseScript):
         r"(?P<properties>\[Board Properties\]\n(?:(?:\S+\=.*|[\w\s*,\(\)\*\/\-]+)\n)+)?",
         re.MULTILINE,
     )
-    inventory_item = namedtuple(
-        "InvItem", ["name", "num", "parent", "description", "type", "vendor", "barcode", "mnf_date"]
-    )
+    inventory_item = InvItem
 
     inv_property_map = {
         "boardtype": "type",

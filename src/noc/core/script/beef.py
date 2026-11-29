@@ -9,7 +9,6 @@
 import bisect
 import codecs
 import itertools
-from collections import namedtuple
 from io import StringIO
 from typing import NamedTuple
 
@@ -20,10 +19,28 @@ import orjson
 from noc.core.comp import smart_bytes, smart_text
 from noc.main.models.extstorage import ExtStorage
 
-Box = namedtuple("Box", ["profile", "vendor", "platform", "version"])
-CLIFSM = namedtuple("CLIFSM", ["state", "reply"])
-CLI = namedtuple("CLI", ["names", "request", "reply"])
-MIB = namedtuple("MIB", ["oid", "value"])
+
+class Box(NamedTuple):
+    profile: str
+    vendor: str
+    platform: str
+    version: str
+
+
+class CLIFSM(NamedTuple):
+    state: str
+    reply: list[bytes]
+
+
+class CLI(NamedTuple):
+    names: list[str]
+    request: bytes
+    reply: list[bytes]
+
+
+class MIB(NamedTuple):
+    oid: str
+    value: bytes
 
 
 class BoxData(NamedTuple):

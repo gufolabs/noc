@@ -3,7 +3,7 @@
 # with low memory and CPU footprints
 # See https://www.cs.rutgers.edu/~muthu/bquant.pdf for details
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,8 +12,10 @@ import math
 import operator
 import sys
 import threading
-from collections import deque, namedtuple
+from collections import deque
 from time import perf_counter
+from typing import Any, NamedTuple
+
 
 # Each sample contains
 # * value - sampled item from data stream
@@ -21,7 +23,12 @@ from time import perf_counter
 #           and the lowest possible rank of item i - 1
 # * delta - is the difference between the greatest possible rank of item i
 #           and the lowest possible rank of item i
-Sample = namedtuple("Sample", ["value", "width", "delta"])
+class Sample(NamedTuple):
+    value: Any
+    width: float
+    delta: float
+
+
 MAX_FLOAT = sys.float_info.max
 
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Prefix check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,8 @@
 from __future__ import annotations
 
 # Python modules
-from collections import defaultdict, namedtuple
+from collections import defaultdict
+from typing import Any, NamedTuple
 
 # NOC modules
 from noc.core.handler import get_handler
@@ -20,10 +21,17 @@ from noc.ip.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
 from noc.vc.models.vlan import VLAN
 
-DiscoveredPrefix = namedtuple(
-    "DiscoveredPrefix",
-    ["vpn_id", "prefix", "profile", "description", "source", "subinterface", "vlan", "asn"],
-)
+
+class DiscoveredPrefix(NamedTuple):
+    vpn_id: str
+    prefix: str
+    profile: str
+    description: str | None
+    source: str
+    subinterface: str | None
+    vlan: Any
+    asn: int | None
+
 
 GLOBAL_VRF = "0:0"
 SRC_INTERFACE = "i"

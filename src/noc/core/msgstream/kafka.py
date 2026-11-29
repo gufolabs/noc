@@ -11,6 +11,7 @@ import logging
 import random
 from collections import defaultdict
 from collections.abc import AsyncIterable
+from typing import Self
 
 # Third-party modules
 from aiokafka.admin import AIOKafkaAdminClient, NewTopic
@@ -80,7 +81,7 @@ class KafkaClient:
             self.bootstrap = await self.resolve_broker()
         return self.bootstrap
 
-    async def __aenter__(self) -> KafkaClient:
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):

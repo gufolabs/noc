@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Scale model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -127,7 +127,7 @@ class Scale(Document):
         return ", ".join(result[:-1])
 
     @classmethod
-    def humanize(cls, value: int | float, base: int = 10, min_exp: int = 3) -> tuple[float, str]:
+    def humanize(cls, value: float, base: int = 10, min_exp: int = 3) -> tuple[float, str]:
         """
         Humanize integer value for Scale suffix
         Attrs:

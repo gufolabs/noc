@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MeasurementUnits document model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -183,7 +183,7 @@ class MeasurementUnits(Document):
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
 
-    def humanize(self, value: float | int, with_units: bool = False) -> str:
+    def humanize(self, value: float, with_units: bool = False) -> str:
         if self.code == "1":
             return str(value)
         if self.code == "s":

@@ -9,7 +9,7 @@
 import asyncio
 import logging
 from collections.abc import AsyncIterable
-from typing import Any
+from typing import Any, Self
 
 # Third-party modules
 import orjson
@@ -60,7 +60,7 @@ class MessageStreamClient:
         logger.error("Cannot load MsgStream client")
         raise NotImplementedError("Cannot load MsgStream client")
 
-    async def __aenter__(self) -> MessageStreamClient:
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):

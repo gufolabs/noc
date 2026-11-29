@@ -11,12 +11,18 @@ import operator
 import re
 import sys
 import time
-from collections import namedtuple
+from typing import NamedTuple
 
 # NOC modules
 from noc.core.management.base import BaseCommand
 
-SpanData = namedtuple("SpanData", ["ts", "id", "server", "service", "label"])
+
+class SpanData(NamedTuple):
+    ts: str
+    id: str
+    server: str
+    service: str
+    label: str
 
 
 class Command(BaseCommand):

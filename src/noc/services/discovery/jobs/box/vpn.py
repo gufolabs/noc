@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # VPN discovery
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
-from collections import namedtuple
+from typing import NamedTuple
 
 # NOC modules
 from noc.core.handler import get_handler
@@ -15,9 +15,16 @@ from noc.core.vpn import get_vpn_id
 from noc.ip.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
-DiscoveredVPN = namedtuple(
-    "DiscoveredVPN", ["type", "rd", "vpn_id", "name", "profile", "description", "source"]
-)
+
+class DiscoveredVPN(NamedTuple):
+    type: str
+    rd: str | None
+    vpn_id: str
+    name: str | None
+    profile: str
+    description: str | None
+    source: str
+
 
 SRC_INTERFACE = "i"
 SRC_MPLS = "m"
