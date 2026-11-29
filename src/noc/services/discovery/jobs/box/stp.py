@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # STP check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ class STPCheck(TopologyDiscoveryCheck):
                         (iface["interface"], self.convert_port_id(iface["designated_port_id"]))
                     )
         roots = {ro: list(roots[ro]) for ro in roots}
-        self.logger.debug(f"Roots ports: {roots}")
+        self.logger.debug("Roots ports: %s", roots)
         return roots
 
     def get_designated_ports(self, ro):
@@ -86,7 +86,7 @@ class STPCheck(TopologyDiscoveryCheck):
                 if iface["role"] == "designated":
                     pi = self.convert_port_id(iface["port_id"])
                     dmap[pi] = iface["interface"]
-        self.logger.debug(f"Designate port map {dmap}")
+        self.logger.debug("Designate port map %s", dmap)
         return dmap
 
     get_neighbor = TopologyDiscoveryCheck.get_neighbor_by_mac

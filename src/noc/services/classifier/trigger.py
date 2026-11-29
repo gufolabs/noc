@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Trigger
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -45,7 +45,7 @@ class Trigger:
     def call(self, event):
         if not self.match(event):
             return
-        logger.debug(f"Calling trigger '{self.name}'")
+        logger.debug("Calling trigger '%s'", self.name)
         # Notify if necessary
         if self.notification_group and self.template:
             subject = {}

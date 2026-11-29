@@ -56,7 +56,7 @@ def moderate_trial(trial: BioSegTrial) -> None:
     attacker = NetworkSegment.get_by_id(trial.attacker_id)
     if attacker_object and (not attacker or attacker.id != attacker_object.segment.id):
         attacker = attacker_object.segment
-        logger.info(f"Attacker has been changed to {attacker.name}")
+        logger.info("Attacker has been changed to %s", attacker.name)
     if not attacker:
         logger.info("Attacker is not found")
         trial.set_error("Attacker is not found", fatal=True)
@@ -64,7 +64,7 @@ def moderate_trial(trial: BioSegTrial) -> None:
     target = NetworkSegment.get_by_id(trial.target_id)
     if target_object and (not target or target.id != target_object.segment.id):
         target = target_object.segment
-        logger.info(f"Target has been changed to {target.name}")
+        logger.info("Target has been changed to %s", target.name)
     if not target:
         logger.info("Target is not found")
         trial.set_error("Target is not found", fatal=True)
@@ -127,7 +127,7 @@ def moderate(
     attacker_policy = bioseg_policy_loader.get(attacker_c_policy.policy)
     if not attacker_policy:
         return None, "Cannot determine attacker policy", True
-    logger.info(f"Attacker policy is {attacker_policy.name}")
+    logger.info("Attacker policy is %s", attacker_policy.name)
     target_c_policy = get_collision_policy(
         target,
         attacker.profile.is_persistent,
@@ -139,13 +139,13 @@ def moderate(
     target_policy = bioseg_policy_loader.get(target_c_policy.policy)
     if not target_policy:
         return None, "Cannot determine target policy", False
-    logger.info(f"Target policy is {target_policy.name}")
+    logger.info("Target policy is %s", target_policy.name)
     # Calculate effective policy
     effective_policy_name = target_policy.get_effective_policy_name(target, attacker_policy.name)
     effective_policy = bioseg_policy_loader.get(effective_policy_name)
     if not effective_policy:
         return None, f"Unknown policy '{effective_policy_name}'", False
-    logger.info(f"Effective policy is {effective_policy.name}")
+    logger.info("Effective policy is %s", effective_policy.name)
     # Get settings
     if effective_policy_name == attacker_c_policy.policy:
         cp, power_funcs = attacker_c_policy.calcified_profile, attacker_c_policy.power_function

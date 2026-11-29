@@ -313,7 +313,7 @@ class Script(BaseScript):
                     for sub in i["subinterfaces"]:
                         if sub["name"] == r["interface"]:
                             self.logger.debug(
-                                f"\nError: subinterfaces already exists in interface \n{i}\n"
+                                "\nError: subinterfaces already exists in interface \n%s\n", i
                             )
                             break
                     else:

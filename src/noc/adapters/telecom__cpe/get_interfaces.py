@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Telecom.CPE.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ class Script(BaseScript):
                 interface["mac"] = ifPhysAddress[i]
             if n.startswith("wlan"):
                 interface["hints"] = ["technology::radio::wifi"]
-            self.logger.info(f"interface = {interface}")
+            self.logger.info("interface = %s", interface)
             interfaces.append(interface)
 
         return [{"interfaces": interfaces}]

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ class Script(BaseScript):
         if out and len(out.split()) == 3:
             val, mea, _he = out.split()
         else:
-            self.logger.warning(f"Unknown output format value: {out}, skipping")
+            self.logger.warning("Unknown output format value: %s, skipping", out)
             return None
         if mea == "uW":
             if float(val) == 0.0:

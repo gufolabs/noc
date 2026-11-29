@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -110,7 +110,7 @@ class Script(BaseScript):
                             #                       ID                     flag        state    state    state    side
                             #  -----------------------------------------------------------------------------
                             #
-                            self.logger.warning(f"Shift header row. {header}")
+                            self.logger.warning("Shift header row. %s", header)
                             ont_id, serial = t["ONT"][0].split()
                             status = self.status_map[t["Run ID"][0]]
                         # else:

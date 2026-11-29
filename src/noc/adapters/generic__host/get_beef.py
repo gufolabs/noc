@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # <describe module here>
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -75,7 +75,7 @@ class Script(BaseScript):
         self.logger.debug("Collecting CLI beef")
         self.start_tracking()
         for cmd in cmd_answers:
-            self.logger.debug(f"Collecting command: {cmd}")
+            self.logger.debug("Collecting command: %s", cmd)
             # Issue command
             try:
                 self.cli(cmd)

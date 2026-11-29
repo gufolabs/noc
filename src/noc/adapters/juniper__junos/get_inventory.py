@@ -557,7 +557,12 @@ class Script(BaseScript):
 
             if not slot_type:
                 self.logger.error(
-                    f"Unknown module: {slot_type}, {revision}, {part_no}, {serial}, {description}"
+                    "Unknown module: %s, %s, %s, %s, %s",
+                    slot_type,
+                    revision,
+                    part_no,
+                    serial,
+                    description,
                 )
                 continue
 

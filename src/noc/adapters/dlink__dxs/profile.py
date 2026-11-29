@@ -240,7 +240,7 @@ class Profile(BaseProfile):
                     self.cluster_member = p[8:].strip()
         # Switch to cluster member, if necessary
         if self.cluster_member:
-            script.logger.debug(f"Switching to SIM member {script.cluster_member}")
+            script.logger.debug("Switching to SIM member %s", script.cluster_member)
             script.cli(f"reconfig member_id {script.cluster_member}")
 
     def shutdown_session(self, script):

@@ -166,7 +166,7 @@ class ServiceStub:
                             return len(meta.metadata[stream])
                         break
                 # Cluster election in progress or cluster is misconfigured
-                self.logger.info(f"Stream '{stream}' has no active partitions. Waiting")
+                self.logger.info("Stream '%s' has no active partitions. Waiting", stream)
                 await asyncio.sleep(1)
 
     @staticmethod

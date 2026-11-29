@@ -138,7 +138,7 @@ class BaseBioSegPolicy:
         Returns:
             Result of try to destroy empty network segment.
         """
-        self.logger.info(f"Try to destroy segment {seg.name}")
+        self.logger.info("Try to destroy segment %s", seg.name)
         if seg.profile.is_persistent:
             self.logger.info("Cannot destroy persistent segment. Giving up.")
             return
@@ -151,7 +151,7 @@ class BaseBioSegPolicy:
             c_seg.parent = seg.parent
             c_seg.save()
         # Finally destroy segment
-        self.logger.info(f"Deleting segment {seg.name}")
+        self.logger.info("Deleting segment %s", seg.name)
         seg.delete()
         # Invalidate TTL cache
         NetworkSegment._reset_caches(seg.id)

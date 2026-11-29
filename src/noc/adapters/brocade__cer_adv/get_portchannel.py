@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER-ADV.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,25 +30,25 @@ class Script(BaseScript):
         rawportlist = []
         st = self.cli("show lag brief")
         for trunk in self.rx_trunk.findall(st):
-            self.logger.debug("\nRAWPORTLIST:" + trunk[5] + "<--")
+            self.logger.debug("\nRAWPORTLIST:%s<--", trunk[5])
             rawportlist = trunk[5].split("e ")
-            self.logger.debug("\nPORTLIST:".join(map(str, rawportlist)) + "<--")
+            self.logger.debug("%s<--", "\nPORTLIST:".join(map(str, rawportlist)))
             portlist = []
             for port in rawportlist:
                 if port:
                     port = port.strip()
-                    self.logger.debug("\n   PORT:" + port)
+                    self.logger.debug("\n   PORT:%s", port)
                     if port.find(" to ") > 0:
                         first = port.split()[0].split("/")[1]
                         last = port.split()[2].split("/")[1]
                         for n in range(int(first), int(last) + 1):
                             self.logger.debug(
-                                "\n   ADDING PORT:" + port.split()[0].split("/")[0] + "/" + repr(n)
+                                "\n   ADDING PORT:%s/%s", port.split()[0].split("/")[0], repr(n)
                             )
                             portlist.append(port.split()[0].split("/")[0] + "/" + repr(n))
 
                     else:
-                        self.logger.debug("\n   ADDING PORT:" + port)
+                        self.logger.debug("\n   ADDING PORT:%s", port)
                         portlist.append(port)
 
             r.append({"interface": trunk[0], "members": portlist, "type": trunk[1]})

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.ASA.get_capabilities_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Python modules
@@ -24,5 +24,5 @@ class Script(BaseScript):
         if "Invalid input detected at" not in v:
             match = self.re_search(self.sec_mode, v)
             sec_mode = match.group("mode")
-            self.logger.debug(f"Mode {sec_mode}")
+            self.logger.debug("Mode %s", sec_mode)
             caps["Cisco | ASA | Security | Context | Mode"] = sec_mode

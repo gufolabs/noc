@@ -728,5 +728,5 @@ def update_diagnostic_checks(results: dict[str, dict[str, Any]]):
         try:
             obj.diagnostic.update_checks(statuses)
         except Exception as e:
-            diagnostic_logger.error(f"[{obj}] Failed when update diagnostic Statuses: {e}")
+            diagnostic_logger.error("[%s] Failed when update diagnostic Statuses: %s", obj, e)
             continue

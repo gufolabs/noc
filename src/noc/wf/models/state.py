@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # State model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -276,7 +276,7 @@ class State(Document):
                 try:
                     h = get_handler(str(hn))
                 except ImportError as e:
-                    logger.error(f"Error import on_enter handler: {e}")
+                    logger.error("Error import on_enter handler: %s", e)
                     h = None
                 if h:
                     logger.debug("[%s|%s] Running %s", obj, self.name, hn)
@@ -289,7 +289,7 @@ class State(Document):
             try:
                 h = get_handler(self.job_handler)
             except ImportError as e:
-                logger.error(f"Error import state job handler: {e}")
+                logger.error("Error import state job handler: %s", e)
                 h = None
             if h:
                 defer(
@@ -315,7 +315,7 @@ class State(Document):
                 try:
                     h = get_handler(str(hn))
                 except ImportError as e:
-                    logger.error(f"Error import on_leave_state handler: {e}")
+                    logger.error("Error import on_leave_state handler: %s", e)
                     h = None
                 if h:
                     logger.debug("[%s|%s] Running %s", obj, self.name, hn)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Base dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -62,10 +62,10 @@ class BaseDashboard:
                         t[file.name.split(".")[0]] = orjson.loads(data_file.read())
                     except ValueError:
                         self.logger.error(
-                            f"Dashboard template file '{file}' not contains valid JSON"
+                            "Dashboard template file '%s' not contains valid JSON", file
                         )
             else:
-                self.logger.info(f"Extension file '{file}' is not .json")
+                self.logger.info("Extension file '%s' is not .json", file)
 
         for prefix in ("noc.custom", "noc"):
             t_path = self.templates_path or "services.web.apps.pm.ddash.dashboards.templates"
@@ -73,7 +73,7 @@ class BaseDashboard:
             try:
                 templates_dir: Traversable = files(pkg)
             except ModuleNotFoundError:
-                self.logger.warning(f"Templates path '{pkg}' is not exist")
+                self.logger.warning("Templates path '%s' is not exist", pkg)
                 continue
             t = {}
             for f in templates_dir.iterdir():

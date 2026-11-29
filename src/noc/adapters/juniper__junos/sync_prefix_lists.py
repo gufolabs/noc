@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.sync_prefix_lists
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class Script(BaseScript):
             name = l["name"]
             if len(l["prefix_list"]) == 0:
                 result.append({"name": name, "status": False})
-                self.logger.error(f"Refusing to apply empty policy-option {name}")
+                self.logger.error("Refusing to apply empty policy-option %s", name)
                 continue
             suffix = "exact" if l["strict"] else "orlonger"
             # Retrieve prefix list

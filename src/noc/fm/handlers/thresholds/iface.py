@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Interface event handlers
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -50,7 +50,7 @@ def handler(mo, event):
         event["ts_from_date"] = grafana_date()
         if "Duplex" in event["metric"]:
             if event["value"] != 2:
-                logger.debug(f"Value {event['value']} is not True")
+                logger.debug("Value %s is not True", event["value"])
                 return None
         if "Status" in event["metric"]:
             if "Admin" in event["metric"]:

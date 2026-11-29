@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # objectmetrics API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -165,7 +165,7 @@ class ObjectMetricsAPI(NBIAPI):
             try:
                 data = connect.execute(query)
             except ClickhouseError as e:
-                self.logger.error(f"SQL Error: {e}")
+                self.logger.error("SQL Error: %s", e)
                 raise HTTPException(500, f"SQL Error: {e}")
             # Process result
             for row in data:

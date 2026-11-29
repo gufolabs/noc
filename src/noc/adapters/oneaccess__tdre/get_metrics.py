@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OneAccess.TDRE.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -45,7 +45,7 @@ class Script(GetMetricsScript):
 
     def collect_profile_metrics(self, metrics):
         if self.has_capability("OneAccess | IP | SLA | Probes"):
-            self.logger.debug(f"Merics {metrics}")
+            self.logger.debug("Merics %s", metrics)
             if self.ALL_SLA_METRICS.intersection({m.metric for m in metrics}):
                 self.collect_ip_sla_metrics(metrics)
 

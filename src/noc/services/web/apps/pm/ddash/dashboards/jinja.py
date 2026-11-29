@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Jinja dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ class JinjaDashboard(BaseDashboard):
 
     def render(self):
         context = self.get_context()
-        self.logger.info(f"Context with data: {context}")
+        self.logger.info("Context with data: %s", context)
         template_paths = []
         for p in config.get_customized_paths(prefer_custom=True):
             if not p:

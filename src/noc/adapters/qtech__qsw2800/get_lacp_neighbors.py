@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -44,9 +44,9 @@ class Script(BaseScript):
                 pc_name = block
                 continue
             # pc_name = block
-            self.logger.debug(f"Block is: {block}\n\n")
+            self.logger.debug("Block is: %s\n\n", block)
             out = self.profile.parse_table(block.lstrip(), part_name="lacp")
-            self.logger.debug(f"Out, {out}\n\n")
+            self.logger.debug("Out, %s\n\n", out)
             bundle = []
             if not out.get("Remote", None):
                 first = True
@@ -61,7 +61,7 @@ class Script(BaseScript):
                 if partner:
                     r_id, r_p_id = partner[0]
                 else:
-                    self.logger.info(f"Partner for interface {bun[0]} not find, skip")
+                    self.logger.info("Partner for interface %s not find, skip", bun[0])
                     # Partner not find, skip
                     continue
 

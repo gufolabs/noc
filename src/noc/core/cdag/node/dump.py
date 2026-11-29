@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # DumpNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ class DumpNode(BaseCDAGNode):
                 continue
             r.append(f"{k}: {v}")
         ts = dt.datetime.fromtimestamp(ts // NS)
-        logger.info(f"[{ts}|{';'.join(labels)}] Inputs: {','.join(r)}")
+        logger.info("[%s|%s] Inputs: %s", ts, ";".join(labels), ",".join(r))
 
     def get_input_type(self, name: str) -> int:
         if name in {"ts", "labels"}:

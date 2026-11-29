@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -191,7 +191,7 @@ class Profile(BaseProfile):
                     cluster_member = p[8:].strip()
             # Switch to cluster member, if necessary
             if cluster_member:
-                script.logger.debug(f"Switching to cluster member '{cluster_member}'")
+                script.logger.debug("Switching to cluster member '%s'", cluster_member)
                 script.cli(f"rc {cluster_member}")
 
     INTERFACE_TYPES = {

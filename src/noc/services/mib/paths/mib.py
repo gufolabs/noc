@@ -128,7 +128,7 @@ class MIBAPI(JSONRPCAPI):
                     }
                 match = self.rx_object_identifier_unknown.search(line.strip())
                 if match:
-                    self.logger.warning(f"Object Identifier unknown: {match.group(1)}")
+                    self.logger.warning("Object Identifier unknown: %s", match.group(1))
                     # return {
                     #     "status": False,
                     #     "msg": "Object Identifier unknown: %s" % match.group(1),

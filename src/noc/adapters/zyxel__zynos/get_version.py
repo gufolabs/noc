@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ class Script(BaseScript):
                             fwser = self.snmp.get(f"1.3.6.1.4.1.890.1.5.8.{int(oid)}.1.10.0")
                             attributes["Serial Number"] = fwser
                     else:
-                        self.logger.error(f"Cannot find base OID for model '{platform}'")
+                        self.logger.error("Cannot find base OID for model '%s'", platform)
                         raise self.snmp.TimeOutError  # Fallback to CLI
                 except self.snmp.TimeOutError:
                     pass

@@ -2,7 +2,7 @@
 # ---------------------------------------------------------------------
 # Classifier service
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -786,7 +786,11 @@ class ClassifierService(BaseService):
             if total:
                 speed = total / delta
                 self.logger.info(
-                    f"REPORT: {total} events in {delta * 1000:.2f}ms. {speed:.2f}ev/s ({', '.join(r)})"
+                    "REPORT: %s events in %.2fms. %.2fev/s (%s)",
+                    total,
+                    delta * 1000,
+                    speed,
+                    ", ".join(r),
                 )
         self.last_ts = t
 

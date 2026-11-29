@@ -90,7 +90,7 @@ async def whois_async(query, fields=None):
         query = smart_bytes(query) + b"\r\n"
         data = await send_whois_request(host=server, port=DEFAULT_WHOIS_PORT, query=query)
     except socket.gaierror as e:
-        logger.error(f"Cannot resolve host {server}: {e}")
+        logger.error("Cannot resolve host %s: %s", server, e)
         return None
     data = data.decode()
     data = parse_response(data)
