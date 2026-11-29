@@ -40,7 +40,7 @@ class ActionMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseAction]:
-        m = cast(type["BaseAction"], type.__new__(mcs, name, bases, attrs))
+        m = cast("type[BaseAction]", type.__new__(mcs, name, bases, attrs))
         # Get inputs
         m.inputs = {}
         m.clean = {}

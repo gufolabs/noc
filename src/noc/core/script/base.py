@@ -56,7 +56,7 @@ class BaseScriptMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseScript]:
-        n = cast(type["BaseScript"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BaseScript]", type.__new__(mcs, name, bases, attrs))
         n._execute_chain = sorted(
             (v for v in attrs.values() if hasattr(v, "_seq")), key=operator.attrgetter("_seq")
         )

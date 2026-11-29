@@ -31,7 +31,7 @@ class BaseProfileMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseProfile]:
-        n = cast(type["BaseProfile"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BaseProfile]", type.__new__(mcs, name, bases, attrs))
         if bases and n.name is None:
             raise RuntimeError(f"{n.__module__}.{name}: 'name' is required")
         n.rogue_char_cleaners = n._get_rogue_chars_cleaners()

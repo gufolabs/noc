@@ -155,8 +155,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
             model: Model class (Django model or mongoengine document).
         """
         if is_document(model):
-            return cast(Self, DocumentCollection(cast(type[Document], model)))
-        return cast(Self, ModelCollection(cast(type[NOCModel], model)))
+            return cast("Self", DocumentCollection(cast("type[Document]", model)))
+        return cast("Self", ModelCollection(cast("type[NOCModel]", model)))
 
     @classmethod
     def get_by_name(cls, name: str) -> Self:
@@ -363,7 +363,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         if v:
             return v
         # .objects manager is added dynamically by metaclasses, not visible in stubs
-        v = cast(Any, ref).objects.filter(**{field: key}).first()
+        v = cast("Any", ref).objects.filter(**{field: key}).first()
         if v:
             self.ref_cache[RefKey(ref, field, key)] = v
             return v
@@ -377,7 +377,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
     @property
     def objects(self) -> Any:
         # Model manager, added dynamically by model metaclasses, not visible in stubs
-        return cast(Any, self.model).objects
+        return cast("Any", self.model).objects
 
     def is_clean(self) -> bool:
         """
@@ -546,7 +546,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         """Write data to the proper collection JSON path."""
         c = cls.get_by_name(data["$collection"])
         data = c.dereference(data)
-        o = cast(Any, c.model(**data))
+        o = cast("Any", c.model(**data))
         # Format JSON
         json_data = o.to_json()
         # Write
@@ -661,7 +661,7 @@ class DocumentCollection(BaseCollection[type[Document]]):
                     v = None
                     self.partial_errors[d["uuid"]] = str(e)
             elif isinstance(field, ListField) and isinstance(mf.field, ReferenceField):
-                edoc = cast(Any, mf.field).document_type
+                edoc = cast("Any", mf.field).document_type
                 try:
                     v = [self.lookup(edoc, "name", x) for x in d[k]]
                 except ValueError as e:

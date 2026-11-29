@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service Instance
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -219,7 +219,7 @@ class ServiceInstance(Document):
             logger.info("[%s] Create new Instance: %s", service.id, cfg.type)
             instance = cls.from_config(service, cfg)
             instance.save()
-        return cast(Self, instance)
+        return cast("Self", instance)
 
     @classmethod
     def from_config(

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # L2Domain Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -133,7 +133,7 @@ class L2DomainProfile(Document):
                 workflow=Workflow.objects.filter(name=cls.DEFAULT_WORKFLOW_NAME).first(),
             )
             l2p.save()
-        return cast(Self, l2p)
+        return cast("Self", l2p)
 
     def clean(self):
         if self.vlan_template and self.vlan_template.type != "l2domain":

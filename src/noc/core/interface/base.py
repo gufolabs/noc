@@ -24,7 +24,7 @@ class BaseInterfaceMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseInterface]:
-        n = cast(type["BaseInterface"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BaseInterface]", type.__new__(mcs, name, bases, attrs))
         n._INPUT_PARAMS = []  # Populated by metaclass
         n._INPUT_MAP = {}  # name -> parameter, Populated by metaclass
         n._INPUT_DEFAULTS = {}  # name -> default, populated by metaclass

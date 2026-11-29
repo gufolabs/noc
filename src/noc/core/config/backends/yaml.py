@@ -88,4 +88,4 @@ class YAMLBackend(DataConfigBackend):
             data = yaml.safe_load(fp)
         if not isinstance(data, dict):
             return None
-        return cast(dict[str, object], data)
+        return cast("dict[str, object]", data)

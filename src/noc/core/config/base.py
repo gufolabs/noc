@@ -43,7 +43,7 @@ class ConfigSectionBase(type):
         Returns:
             Created configuration section class.
         """
-        cls = cast(type["ConfigSection"], type.__new__(mcs, name, bases, attrs))
+        cls = cast("type[ConfigSection]", type.__new__(mcs, name, bases, attrs))
         cls._params = {}
         for k in attrs:
             if isinstance(attrs[k], BaseParameter):
@@ -200,7 +200,7 @@ class ConfigBase(type):
         Returns:
             Created configuration class.
         """
-        cls = cast(type["BaseConfig"], type.__new__(mcs, name, bases, attrs))
+        cls = cast("type[BaseConfig]", type.__new__(mcs, name, bases, attrs))
         cls._params = {}
         for k in attrs:
             if isinstance(attrs[k], BaseParameter):

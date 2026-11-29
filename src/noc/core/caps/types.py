@@ -73,7 +73,7 @@ class CapsValue:
         if not self.config.set_label:
             return None
         if self.capability.multi:
-            values = cast(list[str], self.value)
+            values = cast("list[str]", self.value)
             return [f"{self.config.set_label[:-1]}{v}" for v in values]
         if self.capability.type == ValueType.BOOL:
             if not self.value or self.config.set_label[-1] == "*":

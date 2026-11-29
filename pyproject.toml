@@ -184,6 +184,9 @@ ignore = [
   "RUF009", # @todo: Manual work! Do not perform function call `Layout` in dataclass defaults
   "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
   "RUF100", # Unused blanket `noqa` directive
+  "TC001", # Move application import `{x}` into a type-checking block - same as TC003
+  "TC002", #  Move third-party import `{x}` into a type-checking block - same as TC002
+  "TC003", # Move standard library import `{x}` into a type-checking block - migrate to lazy import with Py3.15
 ]
 # Enable checks. Keep commented first, sort other.
 select = [
@@ -217,6 +220,7 @@ select = [
   "RET", # flake8-return
   "RUF", # ruff specific
   "SIM", # flake8-simplify
+  "TC", # flake8-type-checking
   "UP", # pyupgrade
   "W", # Pycodestyle Warning
   "YTT", # flake8-2020

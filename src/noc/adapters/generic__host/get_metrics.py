@@ -163,7 +163,7 @@ class MetricScriptBase(BaseScriptMetaclass):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[Script]:  # type: ignore[return-value]
-        m = cast(type["Script"], super().__new__(mcs, name, bases, attrs))
+        m = cast("type[Script]", super().__new__(mcs, name, bases, attrs))
         # Inject metric_type -> [handler] mappings
         m._mt_map = defaultdict(list)
         # Get @metrics handlers

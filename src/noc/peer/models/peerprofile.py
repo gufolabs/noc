@@ -122,7 +122,7 @@ class PeerProfile(NOCModel):
         if not pp:
             pp = cls(name=cls.DEFAULT_PROFILE_NAME)
             pp.save()
-        return cast(Self, pp)
+        return cast("Self", pp)
 
     @classmethod
     @cachetools.cachedmethod(

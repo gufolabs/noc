@@ -89,7 +89,7 @@ class BaseCDAGNodeMetaclass(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BaseCDAGNode]:
-        n = cast(type["BaseCDAGNode"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BaseCDAGNode]", type.__new__(mcs, name, bases, attrs))
         sig = inspect.signature(n.get_value)
         n.allow_dynamic = "kwargs" in sig.parameters
         n.static_inputs = {sys.intern(x) for x in sig.parameters if x not in ("self", "kwargs")}

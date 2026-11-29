@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BaseLoader class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -101,8 +101,10 @@ class BaseLoader:
             Path to the object's Python source file.
         """
         if base:
-            return os.path.join(base, *cast(tuple[str, ...], self.base_path), f"{name}.py")
-        return os.path.join(str(files("noc")), *cast(tuple[str, ...], self.base_path), f"{name}.py")
+            return os.path.join(base, *cast("tuple[str, ...]", self.base_path), f"{name}.py")
+        return os.path.join(
+            str(files("noc")), *cast("tuple[str, ...]", self.base_path), f"{name}.py"
+        )
 
     def get_module_name(self, base: str, name: str) -> str:
         """Build the fully qualified module name for an object.
@@ -114,7 +116,7 @@ class BaseLoader:
         Returns:
             Fully qualified module name.
         """
-        return f"{base}.{'.'.join(cast(tuple[str, ...], self.base_path))}.{name}"
+        return f"{base}.{'.'.join(cast('tuple[str, ...]', self.base_path))}.{name}"
 
     def get_class(self, name: str) -> type | None:
         """Load and cache the class identified by ``name``.
@@ -139,7 +141,7 @@ class BaseLoader:
                         continue
                     base_name = os.path.basename(os.path.dirname(p)) if p else "noc"
                     module_name = self.get_module_name(base_name, name)
-                    kls = self.find_class(module_name, cast(type, self.base_cls), name)
+                    kls = self.find_class(module_name, cast("type", self.base_cls), name)
                     if kls:
                         break
                 if not kls:
@@ -184,7 +186,7 @@ class BaseLoader:
             Names of Python modules not listed in ``ignored_names``.
         """
         names = set()
-        base_path = cast(tuple[str, ...], self.base_path)
+        base_path = cast("tuple[str, ...]", self.base_path)
         for base in config.get_customized_paths(prefer_custom=True):
             dn = os.path.join(base or str(files("noc")), *base_path)
             for fn in os.listdir(dn):

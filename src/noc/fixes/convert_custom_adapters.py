@@ -71,7 +71,7 @@ def _ensure_profile_name(profile_py: Path, name: str) -> None:
         idx = kls.body[0].lineno - 1
     indent = " " * (kls.body[0].col_offset)
     lines = text.splitlines(keepends=True)
-    lines.insert(cast(int, idx), f'{indent}name = "{name}"\n')
+    lines.insert(cast("int", idx), f'{indent}name = "{name}"\n')
     profile_py.write_text("".join(lines))
 
 

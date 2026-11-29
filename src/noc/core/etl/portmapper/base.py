@@ -25,7 +25,7 @@ class PortMapperBase(type):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[BasePortMapper]:
-        n = cast(type["BasePortMapper"], type.__new__(mcs, name, bases, attrs))
+        n = cast("type[BasePortMapper]", type.__new__(mcs, name, bases, attrs))
         for m in dir(n):
             mm = getattr(n, m)
             if hasattr(mm, "_match"):

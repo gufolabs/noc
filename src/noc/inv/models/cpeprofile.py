@@ -199,7 +199,7 @@ class CPEProfile(Document):
                 workflow=Workflow.objects.filter(name=cls.DEFAULT_WORKFLOW_NAME).first(),
             )
             sp.save()
-        return cast(Self, sp)
+        return cast("Self", sp)
 
     @classmethod
     @cachetools.cachedmethod(
