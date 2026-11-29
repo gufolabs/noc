@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # whois utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -149,10 +149,10 @@ class WhoisCacheLoader:
         try:
             f = self.urlopen(url)
         except URLError as e:
-            logger.error(f"Failed to download {url}: {e}")
+            logger.error("Failed to download %s: %s", url, e)
             raise self.DownloadError(f"Failed to download {url}: {e}")
         except OSError as e:
-            logger.error(f"Failed to download {url}: {e}")
+            logger.error("Failed to download %s: %s", url, e)
             raise self.DownloadError(f"Failed to download {url}: {e}")
         logger.info("Parsing")
         for o in parser(f, [key_field, values_field]):
@@ -175,20 +175,20 @@ class WhoisCacheLoader:
             v = self.update_from_rpsl(
                 self.RIPE_AS_SET_MEMBERS, r, "as-set", "members", True, self.parse_rpsl
             )
-            logger.info(f"Processed RIPE as-set -> members: {int(v)} records")
+            logger.info("Processed RIPE as-set -> members: %s records", int(v))
         if self.use_arin:
             logger.info("Processing ARIN as-set -> members")
             v = self.update_from_rpsl(self.ARIN, r, "as-set", "members", True, self.parse_rpsl)
-            logger.info(f"Processed ARIN as-set -> members: {int(v)} records")
+            logger.info("Processed ARIN as-set -> members: %s records", int(v))
         if self.use_radb:
             logger.info("Processing RADb as-set -> members")
             v = self.update_from_rpsl(self.RADB, r, "as-set", "members", True, self.parse_rpsl)
-            logger.info(f"Processed RADb as-set -> members: {int(v)} records")
+            logger.info("Processed RADb as-set -> members: %s records", int(v))
         if r:
             # Upload to database
             logger.info("Updating noc.whois.asset.members collection")
             count = WhoisASSetMembers.upload(r)
-            logger.info(f"{int(count)} records written into noc.whois.asset.members collection")
+            logger.info("%s records written into noc.whois.asset.members collection", int(count))
         else:
             logger.info("Nothing to update")
 
@@ -231,21 +231,21 @@ class WhoisCacheLoader:
         if self.use_ripe:
             logger.info("Processing RIPE origin -> route")
             v = self.update_from_rpsl(self.RIPE_ROUTE_ORIGIN, r, "route", "origin", False, parser)
-            logger.info(f"Processed RIPE origin -> route: {int(v)} records")
+            logger.info("Processed RIPE origin -> route: %s records", int(v))
         if self.use_arin:
             logger.info("Processing ARIN origin -> route")
             v = self.update_from_rpsl(self.ARIN, r, "route", "origin", False, parser)
-            logger.info(f"Processed ARIN origin -> route: {int(v)} records")
+            logger.info("Processed ARIN origin -> route: %s records", int(v))
         if self.use_radb:
             logger.info("Processing RADb origin -> route")
             v = self.update_from_rpsl(self.RADB, r, "route", "origin", False, parser)
-            logger.info(f"Processed RADb origin -> route: {int(v)} records")
+            logger.info("Processed RADb origin -> route: %s records", int(v))
         if r:
             # Upload to database
             logger.info("Updating noc.whois.origin.route collection")
             self.require_db_connect()
             count = WhoisOriginRoute.upload(r)
-            logger.info(f"{int(count)} records written into noc.whois.origin.route collection")
+            logger.info("%s records written into noc.whois.origin.route collection", int(count))
         if as_routes:
             self.require_db_connect()
             delay = 0

@@ -95,7 +95,7 @@ class Script(BaseScript):
                     part_no = "SFP+"
                 elif not t in ["GPON", "Giga-PON"]:
                     # xPON interfaces do not display the absence of a transceiver
-                    self.logger.info(f"{ifname} - Unknown port type '{t}'.")
+                    self.logger.info("%s - Unknown port type '%s'.", ifname, t)
             if not match:
                 # Some devices can not get transceiver info
                 continue
@@ -108,7 +108,7 @@ class Script(BaseScript):
                         vendor = match1.group("vendor").upper()
                         part_no = match1.group("part_no")
                         self.logger.info(
-                            f"{ifname} - Extract `vendor` and `part_no` from '{description}'."
+                            "%s - Extract `vendor` and `part_no` from '%s'.", ifname, description
                         )
 
             if vendor not in ["OEM", "NO"]:
@@ -211,7 +211,7 @@ class Script(BaseScript):
                             part_no = part_no + "SFP+"
                     else:
                         self.logger.info(
-                            f"{ifname} - Unknown xcvr_type '{xcvr_type}' for SFP+ `part_no`."
+                            "%s - Unknown xcvr_type '%s' for SFP+ `part_no`.", ifname, xcvr_type
                         )
                         part_no = part_no + "SFP+"
                 elif p == "SFP":
@@ -221,14 +221,14 @@ class Script(BaseScript):
                         part_no = part_no + "1G | SFP"
                     else:
                         self.logger.info(
-                            f"{ifname} - Unknown xcvr_type '{xcvr_type}' for SFP `part_no`."
+                            "%s - Unknown xcvr_type '%s' for SFP `part_no`.", ifname, xcvr_type
                         )
                         part_no = part_no + "Unknown SFP"
                 elif xcvr_type == "1000BASE-LX":
                     # Found with part_no DPB-3512-S2
                     part_no = part_no + "1G | SFP LX"
                 else:
-                    self.logger.info(f"{ifname} - Unknown `part_no` '{p}'.")
+                    self.logger.info("%s - Unknown `part_no` '%s'.", ifname, p)
                     part_no = part_no + "Unknown SFP"
                 r.append(
                     {

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Telecom.FXS.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ class Script(GetMetricsScript):
             value = self.snmp.get(oid)
             if value == "empty":
                 continue
-            self.logger.info(f"v=={int(value.split('.', 1)[0])}")
+            self.logger.info("v==%s", int(value.split(".", 1)[0]))
             if value is not None:
                 self.set_metric(
                     id=("Environment | Temperature", None),

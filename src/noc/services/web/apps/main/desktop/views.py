@@ -49,7 +49,7 @@ class DesktopApplication(ExtApplication):
         try:
             return Group.objects.get(name=name)
         except Group.DoesNotExist:
-            self.logger.error(f"Group '{name}' is not found")
+            self.logger.error("Group '%s' is not found", name)
             return None
 
     def get_language(self):

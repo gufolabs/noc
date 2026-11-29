@@ -50,17 +50,17 @@ class InterfaceStatusCheck(DiscoveryCheck):
         if iface.profile.status_discovery in {"ca", "rc"} and a_status is False:
             msg["$op"] = "clear"
             self.logger.info(
-                f"Clear {alarm_class.name}: on interface {iface.name}. Reason: Admin Status Down"
+                "Clear %s: on interface %s. Reason: Admin Status Down", alarm_class.name, iface.name
             )
         if iface.profile.status_discovery in {"c", "rc", "ca"} and o_status:
             msg["$op"] = "clear"
-            self.logger.info(f"Clear {alarm_class.name}: on interface {iface.name}")
+            self.logger.info("Clear %s: on interface %s", alarm_class.name, iface.name)
         if iface.profile.status_discovery == "rc" and o_status is False and a_status is True:
             msg["$op"] = "raise"
             msg["managed_object"] = str(self.object.id)
             msg["alarm_class"] = alarm_class.name
             msg["vars"] = {"interface": iface.name}
-            self.logger.info(f"Raise {alarm_class.name}: on interface {iface.name}")
+            self.logger.info("Raise %s: on interface %s", alarm_class.name, iface.name)
         if msg.get("$op"):
             stream, partition = self.object.alarms_stream_and_partition
             self.service.publish(

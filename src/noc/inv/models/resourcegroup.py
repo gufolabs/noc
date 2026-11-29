@@ -723,7 +723,7 @@ def invalidate_instance_cache(model_id: str, ids: list[int]):
     """
     if not model_id:
         return
-    logger.info(f"[{model_id}] Invalidate instances cache: {len(ids)}")
+    logger.info("[%s] Invalidate instances cache: %s", model_id, len(ids))
     model = get_model(model_id)
     if not hasattr(model, "_reset_caches"):
         return

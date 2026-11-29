@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ class Script(BaseScript):
                 hw = match.group("hw").lower()
                 t = self.types.get(hw, "unknown")
                 if t == "unknown":
-                    self.logger.error(f"Unknown hardware type: {hw}")
+                    self.logger.error("Unknown hardware type: %s", hw)
                 ifaces[current]["type"] = t
                 mac = match.group("mac")
                 if mac:

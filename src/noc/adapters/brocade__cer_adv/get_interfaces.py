@@ -148,12 +148,12 @@ class Script(BaseScript):
         tagged = {}
         untagged = {}
         for v in shrunvlan.split("!"):
-            self.logger.debug("\nPROCESSING:" + v + "\n")
+            self.logger.debug("\nPROCESSING:%s\n", v)
             match = self.rx_vlan_list.findall(v)
             if match:
                 tag = 1
                 for m in match:
-                    self.logger.debug("    m[0]:" + m[0] + "\n")
+                    self.logger.debug("    m[0]:%s\n", m[0])
                     if not m[0]:
                         tag = 0
                         continue
@@ -239,7 +239,7 @@ class Script(BaseScript):
         c = c.strip("\n")
         for ii in c.split("\n"):
             if not ii.startswith("Port"):
-                self.logger.debug("\nPROCESSING LINE: " + ii + "\n")
+                self.logger.debug("\nPROCESSING LINE: %s\n", ii)
                 ii = ii.lower()
                 ii = ii.replace("disabled", " disabled ")
                 ii = ii.replace("disabn", " disabled n")
@@ -249,7 +249,7 @@ class Script(BaseScript):
                 if len(port) > 1:
                     ifname = port[0]
                     ift = ""
-                    self.logger.debug("INT :" + ifname + "\n")
+                    self.logger.debug("INT :%s\n", ifname)
                     if ifname.find("/") > 0:
                         ift = "physical"
                         self.logger.debug("FOUND PHYSICAL\n")
@@ -285,7 +285,7 @@ class Script(BaseScript):
                         ip_address = []
                         for line in ipal:
                             line = line.strip()
-                            self.logger.debug("ip.split len:" + str(len(line.split())))
+                            self.logger.debug("ip.split len:%s", str(len(line.split())))
                             if len(line.split()) > 3:
                                 ip_address.append(
                                     f"{line.split()[2]}/{IPv4.netmask_to_len(line.split()[3])}"

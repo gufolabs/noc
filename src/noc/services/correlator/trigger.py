@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alarm trigger
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ class Trigger:
         if not self.match(alarm):
             return
         print(self.resource_group)
-        logger.info(f"Calling trigger '{self.name}'")
+        logger.info("Calling trigger '%s'", self.name)
         # Notify if necessary
         if self.notification_group and self.template:
             self.notification_group.notify(

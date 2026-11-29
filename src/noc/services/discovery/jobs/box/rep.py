@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # REP check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ class REPCheck(TopologyDiscoveryCheck):
                 continue  # Not found
             elif len(o) != 2:
                 # Something strange. REP Topology is ring, more 2 neighbors is strange...
-                self.logger.error(f"Invalid REP discovery result: {topology!r}")
+                self.logger.error("Invalid REP discovery result: %r", topology)
                 continue
             elif len(o) == 2:
                 # Left and right ports

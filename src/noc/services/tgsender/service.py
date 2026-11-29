@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # tgsender service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -144,7 +144,7 @@ class TgSenderService(BaseService):
             return
         proxy = None
         if config.tgsender.use_proxy and config.tgsender.proxy_address:
-            self.logger.info(f"USE PROXY {config.tgsender.proxy_address}")
+            self.logger.info("USE PROXY %s", config.tgsender.proxy_address)
             proxy = [Proxy(config.tgsender.proxy_address)]
         client = HttpClient(
             max_redirects=None,
@@ -165,7 +165,7 @@ class TgSenderService(BaseService):
                 self.logger.info("Send Message")
             code, _headers, data = client.post(url, body, files=files, headers=h)
             if code == 200:
-                self.logger.info(f"Send: {data}\n")
+                self.logger.info("Send: %s\n", data)
                 metrics["telegram_send_ok"] += 1
                 continue
             if code == ERR_TIMEOUT:

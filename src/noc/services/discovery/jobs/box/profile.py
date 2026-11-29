@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Profile check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -86,5 +86,5 @@ class ProfileCheck(DiscoveryCheck):
             message=checker.get_error(),
             fatal=self.object.profile.id == Profile.get_generic_profile_id(),
         )
-        self.logger.debug(f"Result {self.job.problems}")
+        self.logger.debug("Result %s", self.job.problems)
         return None

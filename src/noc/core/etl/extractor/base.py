@@ -366,11 +366,11 @@ class BaseExtractor:
             self.logger.warning("Line num\tType\tProblem string")
             for p in self.fatal_problems:
                 self.logger.warning(
-                    f"Fatal problem, line was rejected: {p.line}\t{p.p_class}\t{p.message}"
+                    "Fatal problem, line was rejected: %s\t%s\t%s", p.line, p.p_class, p.message
                 )
             for p in self.quality_problems:
                 self.logger.warning(
-                    f"Data quality problem in line:  {p.line}\t{p.p_class}\t{p.message}"
+                    "Data quality problem in line:  %s\t%s\t%s", p.line, p.p_class, p.message
                 )
             # Dump problem to file
             try:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Asyncio UDP server
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ class UDPServerProtocol(asyncio.DatagramProtocol):
         self._server.on_read(data, addr)
 
     def error_received(self, exc):
-        logger.error(f"UDP server received error {exc}")
+        logger.error("UDP server received error %s", exc)
 
 
 class UDPServer:

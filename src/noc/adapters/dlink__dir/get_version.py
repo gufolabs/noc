@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DIR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,14 +25,14 @@ class Script(BaseScript):
         req = "%;".join("%;".join((param[p], 'echo"')) for p in param)
 
         urlpath = baseURL + req + ";"
-        self.logger.debug(f"URL path is: {urlpath}")
+        self.logger.debug("URL path is: %s", urlpath)
         try:
             rr = self.http.get(urlpath)
         except HTTPError:
             return {"vendor": "DLink", "version": "", "platform": ""}
         rr = rr.splitlines()
 
-        self.logger.debug(f"Result: {rr} ")
+        self.logger.debug("Result: %s ", rr)
         if rr:
             r = {
                 "vendor": "DLink",

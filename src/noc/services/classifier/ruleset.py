@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  RuleSet
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -138,7 +138,7 @@ class RuleSet:
                     r[vv.lower()] = k
             self.enumerations[e.name] = r
             n += 1
-        logger.info(f"{int(n)} enumerations loaded")
+        logger.info("%s enumerations loaded", int(n))
 
     def find_rule(
         self,

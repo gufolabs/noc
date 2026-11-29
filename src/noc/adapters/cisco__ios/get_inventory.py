@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ class Script(BaseScript):
             for match in self.rx_item.finditer(v):
                 vendor, serial = "", ""
                 if match.group("name") in self.IGNORED_NAMES:
-                    self.logger.debug(f"Part {match.group('name')} in ignored name. Skipping")
+                    self.logger.debug("Part %s in ignored name. Skipping", match.group("name"))
                     continue
                 self.logger.debug(
                     "Get type: %s, %s, %s",

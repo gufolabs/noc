@@ -142,7 +142,7 @@ class PingService(BaseService):
     def find_probe_by_address(self, p_id: str, address: str | None = None) -> ProbeSetting | None:
         """Find probe by address"""
         if p_id not in self.probes:
-            self.logger.warn("[%s] Probe id not in probes list", id)
+            self.logger.warning("[%s] Probe id not in probes list", id)
             return None
         for ps in self.probes[p_id]:
             if ps.address == address:
@@ -152,7 +152,7 @@ class PingService(BaseService):
     async def delete_probe(self, p_id: str):
         """Delete probe Id"""
         if p_id not in self.probes:
-            self.logger.warn("[%s] Probe id not in probes list", p_id)
+            self.logger.warning("[%s] Probe id not in probes list", p_id)
             return
         self.logger.info("Delete object: %s", p_id)
         for ps in self.probes[p_id]:

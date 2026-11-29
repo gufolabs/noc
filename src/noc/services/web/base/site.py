@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Site implementation
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -257,11 +257,11 @@ class Site:
                             stmt = q["sql"].strip().split(" ", 1)[0].upper()
                             sc[stmt] += 1
                             tsc += 1
-                            app_logger.debug("SQL {sql} {time}s".format(**q))
+                            app_logger.debug("SQL %s %ss", q["sql"], q["time"])
                     x = ", ".join(f"{k}: {int(cv)}" for k, cv in sc.items())
                     if x:
                         x = f" ({x})"
-                    app_logger.debug(f"SQL statements: {int(tsc)}{x}")
+                    app_logger.debug("SQL statements: %s%s", int(tsc), x)
             except PermissionDenied as e:
                 return HttpResponseForbidden(e)
             except Http404 as e:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.ASA.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -98,7 +98,7 @@ class Script(BaseScript):
                     if vlan != "none":
                         sub["vlan_ids"] = [vlan]
                     else:
-                        self.logger.error(f"Not configured VlanId on subinterfaces {ifname}")
+                        self.logger.error("Not configured VlanId on subinterfaces %s", ifname)
                 match = self.rx_snmp_int.search(s)
                 if match:
                     ifindex = match.group("ifindex")

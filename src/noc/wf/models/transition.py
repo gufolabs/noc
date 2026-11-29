@@ -227,7 +227,7 @@ class Transition(Document):
                 try:
                     h = get_handler(str(hn))
                 except ImportError as e:
-                    logger.error(f"Error import handler: {e}")
+                    logger.error("Error import handler: %s", e)
                     h = None
                 if h:
                     logger.debug("[%s|%s|%s] Running %s", obj, obj.state.name, self.label, hn)

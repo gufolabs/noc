@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -43,7 +43,7 @@ class Script(BaseScript):
                 if not port:
                     continue
                 if port["Port state"] == "Offline":
-                    self.logger.info(f"Port {port['Port state']} is offline mode")
+                    self.logger.info("Port %s is offline mode", port["Port state"])
                     continue
                 r.append(
                     {

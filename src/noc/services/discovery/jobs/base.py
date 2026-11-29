@@ -593,7 +593,7 @@ class DiscoveryCheck:
         :type msg: str
         """
         if changes:
-            self.logger.info(f"{msg}: {', '.join(f'{k} = {v}' for k, v in changes)}")
+            self.logger.info("%s: %s", msg, ", ".join(f"{k} = {v}" for k, v in changes))
 
     def get_interface_by_name(self, name, mo=None):
         """
@@ -759,7 +759,7 @@ class DiscoveryCheck:
             return
         keys = [f"mo-neighbors-{x}-{obj.id}" for x in obj.segment.profile.get_topology_methods()]
         if keys:
-            self.logger.info(f"Invalidating neighor cache: {', '.join(keys)}")
+            self.logger.info("Invalidating neighor cache: %s", ", ".join(keys))
             cache.delete_many(keys, TopologyDiscoveryCheck.NEIGHBOR_CACHE_VERSION)
 
     def get_confdb(self):
@@ -878,7 +878,7 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
             for li, ro_id, ri in remote_neighbors:
                 ro = self.get_neighbor(ro_id)
                 if not ro or ro.id != self.object.id:
-                    self.logger.debug(f"Candidates check {li} {ro_id} {ro} {ri}")
+                    self.logger.debug("Candidates check %s %s %s %s", li, ro_id, ro, ri)
                     continue  # To other objects
                 remote_interface = self.get_remote_interface(self.object, ri)
                 if remote_interface:
@@ -1260,13 +1260,13 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
                 try:
                     li.unlink()
                 except ValueError as e:
-                    self.logger.info(f"Failed to unlink {llink}: {e}")
+                    self.logger.info("Failed to unlink %s: %s", llink, e)
                     return
             if rlink:
                 try:
                     ri.unlink()
                 except ValueError as e:
-                    self.logger.info(f"Failed to unlink {llink}: {e}")
+                    self.logger.info("Failed to unlink %s: %s", llink, e)
                     return
             self.logger.info(
                 "Linking: %s:%s -- %s:%s",

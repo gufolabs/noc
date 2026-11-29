@@ -496,7 +496,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             if isinstance(handler, str):
                 handler = getattr(self, handler, None)
             if handler is None:
-                self.logger.debug(f"No '{m}' handler. Passing to next method")
+                self.logger.debug("No '%s' handler. Passing to next method", m)
                 continue
             # Call handler
             try:

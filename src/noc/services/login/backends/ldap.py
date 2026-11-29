@@ -181,7 +181,7 @@ class LdapBackend(BaseAuthBackend):
             if not connect.bind():
                 raise self.LoginError(f"Failed to bind to LDAP: {connect.result}")
         except (LDAPCommunicationError, LDAPServerPoolExhaustedError) as e:
-            self.logger.error(f"Failed to bind to LDAP: connect failed by {e}")
+            self.logger.error("Failed to bind to LDAP: connect failed by %s", e)
             raise self.LoginError(f"Failed to bind to LDAP: connect failed by {e}")
         return connect
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.ADX.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -99,7 +99,7 @@ class Script(BaseScript):
             elif port.find("n") > 0:
                 ift = "tunnel"
             else:
-                self.logger.debug(f"NOT FOUND: {port}\n")
+                self.logger.debug("NOT FOUND: %s\n", port)
                 continue
             i = {
                 "name": port,
@@ -123,7 +123,7 @@ class Script(BaseScript):
                 ip_address = []
                 for line in ipal:
                     line = line.strip()
-                    self.logger.debug("ip.split len:" + str(len(line.split())))
+                    self.logger.debug("ip.split len:%s", str(len(line.split())))
                     if len(line.split()) > 3:
                         ip_address.append(
                             f"{line.split()[2]}/{IPv4.netmask_to_len(line.split()[3])}"

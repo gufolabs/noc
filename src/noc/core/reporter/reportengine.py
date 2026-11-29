@@ -243,7 +243,7 @@ class ReportEngine:
                 continue
             r = root.find_band_recursively(b.parent)
             if not r:
-                self.logger.warning(f"Unknown parent '{b.parent}'")
+                self.logger.warning("Unknown parent '%s'", b.parent)
                 deferred.append((b.parent, band))
                 continue
             r.add_child(band)

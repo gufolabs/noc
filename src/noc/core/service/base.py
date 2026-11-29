@@ -241,7 +241,7 @@ class BaseService:
 
     def log_separator(self, symbol: str = "*", length: int = 72) -> None:
         """Log a separator string to visually split log"""
-        self.logger.warning(symbol * length)
+        self.logger.warning("%s", symbol * length)
         if config.features.forensic:
             self.logger.warning("[noc.core.forensic] [=Process restarted]")
 
@@ -1061,7 +1061,7 @@ class BaseService:
                             return len(meta.metadata[stream])
                         break
                 # Cluster election in progress or cluster is misconfigured
-                self.logger.info(f"Stream '{stream}' has no active partitions. Waiting")
+                self.logger.info("Stream '%s' has no active partitions. Waiting", stream)
                 await asyncio.sleep(1)
 
     @staticmethod

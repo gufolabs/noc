@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -95,7 +95,7 @@ class Script(BaseScript):
                     xcvr["mfg_date"] = d["mfg_date"].strftime("%Y-%m-%d")
                 except ValueError:
                     self.logger.error(
-                        f"Unconverted format manufactured date: {d['mfg_date']}, on port: {port}"
+                        "Unconverted format manufactured date: %s, on port: %s", d["mfg_date"], port
                     )
             r.append(xcvr)
             port = None
