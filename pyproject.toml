@@ -223,6 +223,7 @@ select = [
   "RET", # flake8-return
   "RUF", # ruff specific
   "SIM", # flake8-simplify
+  "T10", # flake8-debugger
   "TC", # flake8-type-checking
   "UP", # pyupgrade
   "W", # Pycodestyle Warning
