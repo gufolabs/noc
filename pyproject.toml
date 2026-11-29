@@ -209,6 +209,7 @@ select = [
   "G", # flake8-logging-format
   "I", # isort
   "ICN", # flake8-import-conventions
+  "INT", # flake8-gettext
   "ISC", # flake8-implicit-str-concat
   "LOG", # flake8-logging
   "PIE", # flake8-pie
@@ -233,6 +234,9 @@ unfixable = [
   "F811", # Redefinition of unused `ReportBand` from line 66
   "PLR1711", # Useless `return` statement at end of function  # "F811", # Redefinition of unused `ReportBand` from line 66
 ]
+
+[tool.ruff.lint.flake8-gettext]
+extend-function-names = ["t"]
 
 [tool.ruff.lint.flake8-import-conventions.aliases]
 datetime = "dt"
