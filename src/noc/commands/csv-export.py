@@ -17,7 +17,7 @@ from noc.core.csvutils import csv_export
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.models import load_models
-from noc.sa.models.managedobject import ManagedObject  # noqa
+from noc.sa.models.managedobject import ManagedObject  # noqa: F401
 
 
 class Command(BaseCommand):

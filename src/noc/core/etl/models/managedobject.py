@@ -31,7 +31,7 @@ class SourceType(StrEnum):
     m = "m"  # Management Address
     s = "s"  # Specify address
     # Loopback address
-    l = "l"  # noqa
+    l = "l"
     a = "a"  # All interface addresses
 
 

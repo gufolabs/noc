@@ -603,7 +603,7 @@ class NetworkSegment(Document):
                     "summary": {"$sum": "$summary.summary"},
                 }
             },
-        ]  # noqa
+        ]
         try:
             for doc in NetworkSegment._get_collection().aggregate(pipeline):
                 profile = doc["_id"]["profile"]

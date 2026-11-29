@@ -15,7 +15,7 @@ Attributes:
 """
 
 # Activate custom module loaders
-import noc.core.importer  # noqa
+import noc.core.importer  # noqa: I001, F401
 
 __version__: str = "26-dev"
 

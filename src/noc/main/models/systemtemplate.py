@@ -50,7 +50,7 @@ class SystemTemplate(NOCModel):
         """
         # Find system template by name
         try:
-            t = cls.objects.get(name=name)  # noqa
+            t = cls.objects.get(name=name)  # noqa: F841
         except cls.DoesNotExist:
             return
         # Fix users
@@ -67,6 +67,6 @@ class SystemTemplate(NOCModel):
                 case User():
                     u_list.append(u)
         # Left only active users
-        u_list = [u for u in u_list if u.is_active]  # noqa
+        u_list = [u for u in u_list if u.is_active]
         # Send notifications
         # @todo: Really send notification

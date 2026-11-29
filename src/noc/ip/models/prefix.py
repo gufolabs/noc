@@ -248,7 +248,7 @@ class Prefix(NOCModel):
             return bool(self.ipv6_transition)
         try:
             # pylint: disable=pointless-statement
-            self.ipv4_transition  # noqa
+            self.ipv4_transition
             return True
         except Prefix.DoesNotExist:
             return False
@@ -482,7 +482,7 @@ class Prefix(NOCModel):
         Check the user has bookmark on prefix
         :return:
         """
-        from .prefixbookmark import PrefixBookmark  # noqa
+        from .prefixbookmark import PrefixBookmark
 
         return bool(PrefixBookmark.objects.filter(user=user, prefix=self).first())
 
@@ -491,7 +491,7 @@ class Prefix(NOCModel):
         Toggle user bookmark. Returns new bookmark state
         :return:
         """
-        from .prefixbookmark import PrefixBookmark  # noqa
+        from .prefixbookmark import PrefixBookmark
 
         b, created = PrefixBookmark.objects.get_or_create(user=user, prefix=self)
         if created:

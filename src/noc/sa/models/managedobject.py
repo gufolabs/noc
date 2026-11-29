@@ -1423,7 +1423,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
             return default
         try:
             return int(v)
-        except:  # noqa
+        except:
             return default
 
     def set_attr(self, name, value):

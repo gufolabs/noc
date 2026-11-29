@@ -94,7 +94,7 @@ class Command(BaseCommand):
         if not current_path.exists():
             return  # Return on incomplete pages
         with current_path.open() as f:
-            current = f.read().split()  # noqa
+            current = f.read().split()  # noqa: F841
         # Write all revisions
         kbe = None
         revisions = sorted(p.name for p in (root / "revisions").iterdir())

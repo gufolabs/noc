@@ -32,9 +32,9 @@ class SuggestCLICheck(DiscoveryCheck):
             result, message = self.check_login(user, password, super_password)
             if result:
                 if self.object._suggest_snmp:
-                    ro, rw, version = self.object._suggest_snmp  # noqa
+                    ro, rw, version = self.object._suggest_snmp
                 else:
-                    ro, rw, version = None, None, None  # noqa
+                    ro, rw, version = None, None, None  # noqa: F841
                 self.set_credentials(
                     user=user,
                     password=password,

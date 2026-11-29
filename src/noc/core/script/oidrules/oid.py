@@ -88,7 +88,7 @@ class OIDRule:
     @classmethod
     def _build_scale_locals(cls):
         """Build locals for scale evaluation"""
-        import noc.core.script.metrics  # noqa
+        import noc.core.script.metrics  # noqa: I001, F401
 
         m = sys.modules["noc.core.script.metrics"]
         lv = {}
