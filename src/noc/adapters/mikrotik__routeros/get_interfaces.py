@@ -95,7 +95,7 @@ class Script(BaseScript):
         for n, f, r in a:
             if r["type"] in self.ignored_types or r["type"] not in self.type_map:
                 continue
-            if not r["type"] in "vlan":  # TODO: Check other types
+            if r["type"] not in "vlan":  # TODO: Check other types
                 ifaces[r["name"]] = {
                     "name": r["name"],
                     "type": self.type_map[r["type"]],

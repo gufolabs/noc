@@ -107,7 +107,7 @@ class Script(BaseScript):
                         "part_no": [v[1]],
                         "serial": v[2],
                     }
-                    if type != "CHASSIS":
+                    if types != "CHASSIS":
                         num = v[5]
                         p["number"] = num[-1]
                     if v[3].isdigit():

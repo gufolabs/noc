@@ -139,8 +139,12 @@ INSTALLED_APPS = [
 
 FORCE_SCRIPT_NAME = ""
 
+
 # Available languages
-_ = lambda s: s
+def _(s):
+    return s
+
+
 LANGUAGES = [("en", _("English")), ("ru", _("Russian")), ("pt_BR", _("Portuguese (BRAZIL)"))]
 
 LOCALE_PATHS = ["locale"]

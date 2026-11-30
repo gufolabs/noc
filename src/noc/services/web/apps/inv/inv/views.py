@@ -112,11 +112,15 @@ class InvApplication(ExtApplication):
                     return self.response_not_found()
                 if parent.is_container:
                     # Sort by alnum key
-                    sort_key = lambda x: alnum_key(x.name or "")
+                    def sort_key(x):
+                        return alnum_key(x.name or "")
                 else:
                     # Sort by parent's model
                     conn_rank = {conn.name: n for n, conn in enumerate(parent.model.connections)}
-                    sort_key = lambda x: conn_rank.get(x.parent_connection, 999)
+
+                    def sort_key(x):
+                        return conn_rank.get(x.parent_connection, 999)
+
                 children = [
                     (
                         (

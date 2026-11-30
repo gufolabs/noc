@@ -514,7 +514,7 @@ class Command(BaseCommand):
                 break
             if a in self.hosts_enable:
                 community = [self.mo[a]["snmp_ro"]]
-            if not community[0] is None:
+            if community[0] is not None:
                 for c in community:
                     for ver in version:
                         try:

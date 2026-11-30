@@ -154,17 +154,31 @@ ignore = [
   "A002", # A002 Argument `{name}` is shadowing a python builtin
   "A003", # Class attribute `{name}` is shadowing a python builtin"
   "A004", # Import `sum` is shadowing a Python builtin
+  "D107",
   "D203",
   "D212",
-  "D107",
-  "PLR0912", # Too many branches
+  "E402", # Module level import not at top of file - standard Django pattern after django.setup()
+  "E501", # Line too long - conflicts with `ruff format`
+  "E741", # Ambiguous variable name - 187 names `l`/`O`/`I`, to be addressed separately
+  "PIE804", # @todo: After porting of reports! Unnecessary `dict` kwargs
+  "PIE810", # @todo: Enable after porting of reports! Call `startswith` once with a `tuple`
+  "PLC0206", # @todo: Manual work! Extracting value from dictionary without calling `.items()`
+  "PLC0415", # @todo: Not possible! `import` should be at the top-level of a file
   "PLR0911", # Too many return statements
+  "PLR0912", # Too many branches
   "PLR0913", # Too many arguments to function call
   "PLR0915", # Too many statements
   "PLR0917", # Too many positional arguments (6 > 5)
-  "PLR2004", # Magic value used in comparison, consider replacing {v} with a constant variable
   "PLR1704", # @todo: Manual work! Redefining argument with the local name `name`
+  "PLR2004", # Magic value used in comparison, consider replacing {v} with a constant variable
+  "PLW0603", # 15 -  Using the global statement to update `_stats` is discouraged
+  "PLW1641", # 18 - Object does not implement `__hash__` method
+  "PLW2901", # 691 - `for` loop variable `app` overwritten by assignment target
   "RET503", # @todo: Manual work! Missing explicit `return` at the end of function able to return non-`None` value
+  "RUF001", # @todo: Occured in reports! String contains ambiguous `Т` (CYRILLIC CAPITAL LETTER TE). Did you mean `T` (LATIN CAPITAL LETTER T)?
+  "RUF009", # @todo: Manual work! Do not perform function call `Layout` in dataclass defaults
+  "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
+  "RUF100", # Unused blanket `noqa` directive
   "SIM102", # @todo: Investigate necessity of adding parenthesis! Use a single `if` statement instead of nested `if` statements
   "SIM105", # @todo: After porting of the reports! Use `contextlib.suppress(KeyError)` instead of `try`-`except`-`pass`
   "SIM108", # @todo: Controversal! Use ternary operator `mib_name = name[0].split("::", 1)[0] if isinstance(name, tuple) else name.split("::", 1)[0]` instead of `if`-`else`-block
@@ -173,40 +187,29 @@ ignore = [
   "SIM114", # @todo: Controversal! Combine `if` branches using logical `or` operator
   "SIM115", # @todo: We have a functions which are return handlers! Use a context manager for opening files
   "SIM118", # @todo: Clashes with .keys() method! Use `key in dict` instead of `key in dict.keys()`
-  "PIE804", # @todo: After porting of reports! Unnecessary `dict` kwargs
-  "PIE810", # @todo: Enable after porting of reports! Call `startswith` once with a `tuple`
-  "PLC0206", # @todo: Manual work! Extracting value from dictionary without calling `.items()`
-  "PLC0415", # @todo: Not possible! `import` should be at the top-level of a file
-  "PLW0603", # 15 -  Using the global statement to update `_stats` is discouraged
-  "PLW1641", # 18 - Object does not implement `__hash__` method
-  "PLW2901", # 691 - `for` loop variable `app` overwritten by assignment target
-  "RUF001", # @todo: Occured in reports! String contains ambiguous `Т` (CYRILLIC CAPITAL LETTER TE). Did you mean `T` (LATIN CAPITAL LETTER T)?
-  "RUF009", # @todo: Manual work! Do not perform function call `Layout` in dataclass defaults
-  "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
-  "RUF100", # Unused blanket `noqa` directive
   "TC001", # Move application import `{x}` into a type-checking block - same as TC003
   "TC002", #  Move third-party import `{x}` into a type-checking block - same as TC002
   "TC003", # Move standard library import `{x}` into a type-checking block - migrate to lazy import with Py3.15
 ]
 # Enable checks. Keep commented first, sort other.
 select = [
-  # "E", # Pycodestyle Error
+  # "ANN", # flake8-annotations
+  # "B", # flake8-bugbear
+  # "BLE", # flake8-blind-except
   # "C90", # mccabe
   # "D", # Pydocstyle
   # "DTZ", # flake8-datetimez
-  # "ANN", # flake8-annotations
-  # "S", # flake8-bandit
-  # "BLE", # flake8-blind-except
-  # "B", # flake8-bugbear
   # "EM", # flake8-errmsg
+  # "S", # flake8-bandit
   "A", # flake8-builtins
   "ASYNC", # flake8-async
   "C4", # flake8-comprehensions
+  "E", # Pycodestyle Error
   "EXE", # flake8-executable
   "F", # Pyflakes
   "FA", # flake8-future-annotations
-  "FLY", # flynt
   "FAST", # flake8-fastapi
+  "FLY", # flynt
   "FURB", # refurb
   "G", # flake8-logging-format
   "I", # isort

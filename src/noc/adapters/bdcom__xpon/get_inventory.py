@@ -93,7 +93,7 @@ class Script(BaseScript):
                     part_no = "SFP"
                 elif t == "10Giga-FX-SFP":
                     part_no = "SFP+"
-                elif not t in ["GPON", "Giga-PON"]:
+                elif t not in ["GPON", "Giga-PON"]:
                     # xPON interfaces do not display the absence of a transceiver
                     self.logger.info("%s - Unknown port type '%s'.", ifname, t)
             if not match:
