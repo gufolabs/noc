@@ -1260,7 +1260,7 @@ class Config(BaseConfig):
             return
         self._setup_logging()
         self._setup_timezone()
-        setattr(self, "_applied", True)
+        self._applied = True
 
     def _setup_logging(self) -> None:
         """

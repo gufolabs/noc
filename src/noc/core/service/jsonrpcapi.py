@@ -7,7 +7,7 @@
 
 # Python modules
 import asyncio
-from typing import Any, ClassVar, NamedTuple
+from typing import Annotated, Any, ClassVar, NamedTuple
 
 # Third-party modules
 import orjson
@@ -114,7 +114,7 @@ class JSONRPCAPI:
     async def api_endpoint(
         self,
         req: JSONRemoteProcedureCall,
-        remote_user: User | None = Depends(get_current_user),
+        remote_user: Annotated[User | None, Depends(get_current_user)],
         span_ctx: int = Header(0, alias="X-NOC-Span-Ctx"),
         span_id: int = Header(0, alias="X-NOC-Span"),
         calling_service: str = Header("unknown", alias=CALLING_SERVICE_HEADER),

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MAC Database
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ class MACDB(Document):
         try:
             super().save(*args, **kwargs)
         except Exception as e:
-            raise ValueError(f"{e.__doc__}: {e.message}")
+            raise ValueError(f"{e.__doc__}: {e.message}") from e
 
     @classmethod
     def submit(cls, mac, vc_domain, vlan, interface, timestamp=None):

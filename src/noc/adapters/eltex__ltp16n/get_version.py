@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -52,8 +52,8 @@ class Script(BaseScript):
         try:
             plat = self.cli("show system environment", cached=True)
 
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         match = self.rx_platform.search(plat)
         platform = match.group("platform")
         hardware = match.group("hardware")

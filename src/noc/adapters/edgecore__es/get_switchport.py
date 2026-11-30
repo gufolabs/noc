@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -87,7 +87,7 @@ class Script(BaseScript):
                 r.append(swport)
         elif self.is_platform_3510 or self.is_platform_46 or self.is_platform_ecs4100:
             cmd = self.cli("show interface switchport")
-            for block in cmd.rstrip("\n\n").split("\n\n"):
+            for block in cmd.rstrip("\n").split("\n\n"):
                 matchint = self.rx_interface_3526.search(block)
                 if not matchint:
                     continue

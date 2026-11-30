@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # bps to burst-rate conversion
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ class CalculatorForm(forms.Form):
             mp = 1
         try:
             value = int(value)
-        except ValueError:
-            raise forms.ValidationError(t("msg-integer-is-required"))
+        except ValueError as e:
+            raise forms.ValidationError(t("msg-integer-is-required")) from e
         return value * mp
 
 

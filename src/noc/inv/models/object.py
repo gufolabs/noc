@@ -167,6 +167,7 @@ class ObjectQuerySet(QuerySet):
             warnings.warn(
                 "Object.container is deprecated and will be removed in NOC 25.1",
                 RemovedInNOC2501Warning,
+                stacklevel=2,
             )
             for q in legacy:
                 query[f"parent{q[9:]}"] = query.pop(q)
@@ -830,6 +831,7 @@ class Object(Document):
                     "Object.get_p2p_connection for outer connections is deprecated "
                     "and will be removed in NOC 25.1",
                     RemovedInNOC2501Warning,
+                    stacklevel=2,
                 )
                 if not self.parent or not self.parent_connection:
                     return None, None, None
@@ -845,6 +847,7 @@ class Object(Document):
                     "Object.get_p2p_connection for inner connections is deprecated "
                     "and will be removed in NOC 25.1",
                     RemovedInNOC2501Warning,
+                    stacklevel=2,
                 )
                 child = Object.objects.filter(parent=self.id, parent_connection=name).first()
                 if child:
@@ -1614,6 +1617,7 @@ class Object(Document):
         warnings.warn(
             "Object.container is deprecated and will be removed in NOC 25.1",
             RemovedInNOC2501Warning,
+            stacklevel=2,
         )
         if self.parent_connection:
             return None
@@ -1623,6 +1627,7 @@ class Object(Document):
         warnings.warn(
             "Object.container is deprecated and will be removed in NOC 25.1",
             RemovedInNOC2501Warning,
+            stacklevel=2,
         )
         self.parent_connection = None
         self.parent = value

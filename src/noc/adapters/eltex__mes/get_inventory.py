@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2023 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -323,14 +323,14 @@ class Script(BaseScript):
             for unit in self.capabilities["Stack | Member Ids"].split(" | "):
                 try:
                     plat = self.cli(f"show system unit {unit}", cached=True)
-                except self.CLISyntaxError:
+                except self.CLISyntaxError as e:
                     # Found on MES1124M SW version 1.1.46
                     # Left for compatibility with other models
                     if unit == "1":
                         plat = self.cli("show system", cached=True)
                         has_unit_command = False
                     else:
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError() from e
                 if not self.is_has_image:
                     if has_unit_command:
                         try:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -57,8 +57,8 @@ class Script(BaseScript):
             for i in parse_table(v, line_wrapper=None):
                 if i[1] == "OK":
                     pon_ports_active += i[0].split()
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
 
         return pon_ports_active
 
@@ -68,8 +68,8 @@ class Script(BaseScript):
         for iface in active_pon_ports:
             try:
                 res_ont = self.cli(f"show interface ont {iface} state")
-            except self.CLISyntaxError:
-                raise NotImplementedError
+            except self.CLISyntaxError as e:
+                raise NotImplementedError from e
             ports = res_ont.split("\n\n")
             for port in ports:
                 if port:

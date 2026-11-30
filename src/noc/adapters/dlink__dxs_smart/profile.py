@@ -2,7 +2,7 @@
 # Vendor: D-Link
 # OS:     DxS_Smart
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -142,8 +142,8 @@ class Profile(BaseProfile):
                 c = script.cli((f"show ports {interface}"), cached=True)
             else:
                 c = script.cli("show ports", cached=True)
-        except script.CLISyntaxError:
-            raise script.NotSupportedError()
+        except script.CLISyntaxError as e:
+            raise script.NotSupportedError() from e
         objects.extend(
             {
                 "port": match.group("port"),

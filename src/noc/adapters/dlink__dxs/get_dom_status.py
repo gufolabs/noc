@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -37,8 +37,8 @@ class Script(BaseScript):
             cmd = f"show ddm ports {interface} status"
         try:
             ports = self.cli(cmd, obj_parser=self.parse_ports, cmd_next="n", cmd_stop="q")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
 
         r = []
         for i in ports:

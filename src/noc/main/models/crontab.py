@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cron schedules
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ class CronTab(Document):
         try:
             self.get_entry()
         except ValueError as e:
-            raise ValidationError(f"Invalid crontab expression: {e}")
+            raise ValidationError(f"Invalid crontab expression: {e}") from e
         if not self.get_handler():
             raise ValidationError("Invalid handler")
 

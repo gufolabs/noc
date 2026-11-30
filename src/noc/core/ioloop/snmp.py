@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP methods implementation
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -88,19 +88,19 @@ async def snmp_get(
             data, _addr = await asyncio.wait_for(
                 sock.send_and_receive(pdu, (address, port)), timeout
             )
-        except TimeoutError:
-            raise SNMPError(code=TIMED_OUT, oid=oids[0])
+        except TimeoutError as e:
+            raise SNMPError(code=TIMED_OUT, oid=oids[0]) from e
         except socket.gaierror as e:
             logger.debug("[%s] Cannot resolve address: %s", address, e)
-            raise SNMPError(code=UNREACHABLE, oid=oids[0])
+            raise SNMPError(code=UNREACHABLE, oid=oids[0]) from e
         except OSError as e:
             logger.debug("[%s] Socket error: %s", address, e)
-            raise SNMPError(code=UNREACHABLE, oid=oids[0])
+            raise SNMPError(code=UNREACHABLE, oid=oids[0]) from e
         try:
             resp = parser(data, display_hints)
-        except ValueError:
+        except ValueError as e:
             # Broken response
-            raise SNMPError(code=BER_ERROR, oid=oids[0])
+            raise SNMPError(code=BER_ERROR, oid=oids[0]) from e
         if resp.error_status == NO_ERROR:
             # Success
             if oid_map:
@@ -213,19 +213,19 @@ async def snmp_count(
                 data, _addr = await asyncio.wait_for(
                     sock.send_and_receive(pdu, (address, port)), timeout
                 )
-            except TimeoutError:
-                raise SNMPError(code=TIMED_OUT, oid=oid)
+            except TimeoutError as e:
+                raise SNMPError(code=TIMED_OUT, oid=oid) from e
             except socket.gaierror as e:
                 logger.debug("[%s] Cannot resolve address: %s", address, e)
-                raise SNMPError(code=UNREACHABLE, oid=oid)
+                raise SNMPError(code=UNREACHABLE, oid=oid) from e
             except OSError as e:
                 logger.debug("[%s] Socket error: %s", address, e)
-                raise SNMPError(code=UNREACHABLE, oid=oid)
+                raise SNMPError(code=UNREACHABLE, oid=oid) from e
             # Parse response
             try:
                 resp = parse_get_response(data)
-            except ValueError:
-                raise SNMPError(code=BER_ERROR, oid=oid)
+            except ValueError as e:
+                raise SNMPError(code=BER_ERROR, oid=oid) from e
             if resp.error_status == NO_SUCH_NAME:
                 # NULL result
                 break
@@ -298,22 +298,22 @@ async def snmp_getnext(
                 data, _addr = await asyncio.wait_for(
                     sock.send_and_receive(pdu, (address, port)), timeout
                 )
-            except TimeoutError:
+            except TimeoutError as e:
                 if not max_retries:
-                    raise SNMPError(code=TIMED_OUT, oid=oid)
+                    raise SNMPError(code=TIMED_OUT, oid=oid) from e
                 max_retries -= 1
                 continue
             except socket.gaierror as e:
                 logger.debug("[%s] Cannot resolve address: %s", address, e)
-                raise SNMPError(code=UNREACHABLE, oid=oid)
+                raise SNMPError(code=UNREACHABLE, oid=oid) from e
             except OSError as e:
                 logger.debug("[%s] Socket error: %s", address, e)
-                raise SNMPError(code=UNREACHABLE, oid=oid)
+                raise SNMPError(code=UNREACHABLE, oid=oid) from e
             # Parse response
             try:
                 resp = parser(data, display_hints)
-            except ValueError:
-                raise SNMPError(code=BER_ERROR, oid=oid)
+            except ValueError as e:
+                raise SNMPError(code=BER_ERROR, oid=oid) from e
             if resp.error_status == NO_SUCH_NAME:
                 # NULL result
                 break
@@ -379,18 +379,18 @@ async def snmp_set(
             data, _addr = await asyncio.wait_for(
                 sock.send_and_receive(pdu, (address, port)), timeout
             )
-        except TimeoutError:
-            raise SNMPError(code=TIMED_OUT, oid=varbinds[0][0])
+        except TimeoutError as e:
+            raise SNMPError(code=TIMED_OUT, oid=varbinds[0][0]) from e
         except socket.gaierror as e:
             logger.debug("[%s] Cannot resolve address: %s", address, e)
-            raise SNMPError(code=UNREACHABLE, oid=varbinds[0][0])
+            raise SNMPError(code=UNREACHABLE, oid=varbinds[0][0]) from e
         except OSError as e:
             logger.debug("[%s] Socket error: %s", address, e)
-            raise SNMPError(code=UNREACHABLE, oid=varbinds[0][0])
+            raise SNMPError(code=UNREACHABLE, oid=varbinds[0][0]) from e
         try:
             resp = parse_get_response(data)
-        except ValueError:
-            raise SNMPError(code=BER_ERROR, oid=varbinds[0][0])
+        except ValueError as e:
+            raise SNMPError(code=BER_ERROR, oid=varbinds[0][0]) from e
         if resp.error_status != NO_ERROR:
             oid = None
             if resp.error_index and resp.varbinds:

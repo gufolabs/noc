@@ -83,8 +83,8 @@ class RackPosition:
         try:
             side, pos = s.split("-")
             return cls(side=RackSide.from_str(side), position=int(pos))
-        except ValueError:
-            raise ValueError("invalid format")
+        except ValueError as e:
+            raise ValueError("invalid format") from e
 
 
 def iter_occupied(obj: Object) -> Iterable[RackPosition]:

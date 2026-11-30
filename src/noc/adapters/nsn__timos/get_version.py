@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,8 +42,8 @@ class Script(BaseScript):
     def execute_snmp(self):
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
-            raise NotImplementedError()
+        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+            raise NotImplementedError() from e
         if "TiMOS" in v:
             match = self.re_search(self.rx_ver_snmp, v)
             version = match.group("version")

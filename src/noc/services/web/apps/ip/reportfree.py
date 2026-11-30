@@ -39,8 +39,8 @@ class ReportForm(forms.Form):
             check_ipv6_prefix(prefix)
         try:
             return Prefix.objects.get(vrf=vrf, afi=afi, prefix=prefix)
-        except Prefix.DoesNotExist:
-            raise ValidationError(t("msg-prefix-not-found"))
+        except Prefix.DoesNotExist as e:
+            raise ValidationError(t("msg-prefix-not-found")) from e
 
 
 class FreeBlocksReport(SimpleReport):

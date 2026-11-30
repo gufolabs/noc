@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # msgstream command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,9 +33,9 @@ class Command(BaseCommand):
     def valid_date(s):
         try:
             return int(parse(s).timestamp())
-        except ValueError:
+        except ValueError as e:
             msg = f"Not a valid date: '{s}'."
-            raise argparse.ArgumentTypeError(msg)
+            raise argparse.ArgumentTypeError(msg) from e
 
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         subparsers = parser.add_subparsers(dest="cmd", required=True)

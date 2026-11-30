@@ -440,7 +440,7 @@ class BaseLoader:
             find_query = {"remote_system": v.get("remote_system"), "remote_id": v.get("remote_id")}
         try:
             return self.model.objects.get(**find_query)
-        except self.model.MultipleObjectsReturned:
+        except self.model.MultipleObjectsReturned as e:
             if self.unique_field or self.unique_index:
                 if self.unique_field:
                     find_query[self.unique_field] = v.get(self.unique_field)
@@ -453,7 +453,7 @@ class BaseLoader:
                         **{"remote_system": v.get("remote_system"), "remote_id": v.get("remote_id")}
                     )
                 return list(r)[-1]
-            raise self.model.MultipleObjectsReturned
+            raise self.model.MultipleObjectsReturned from e
         except self.model.DoesNotExist:
             self.logger.debug("Object not found")
             return None
@@ -814,9 +814,9 @@ class BaseLoader:
         if value:
             try:
                 value = mappings[value]
-            except KeyError:
+            except KeyError as e:
                 self.logger.warning("Deferred. Unknown map value: %s", value)
-                raise self.Deferred()
+                raise self.Deferred() from e
         return value
 
     @classmethod
@@ -861,9 +861,9 @@ class BaseLoader:
         # @todo: Get proper mappings
         try:
             value = mappings[value]
-        except KeyError:
+        except KeyError as e:
             self.logger.info("Deferred. Unknown value %s:%s", r_model, value)
-            raise self.Deferred()
+            raise self.Deferred() from e
         return self.chain.cache[r_model, value]
 
     def clean_int_reference(
@@ -881,9 +881,9 @@ class BaseLoader:
         # @todo: Get proper mappings
         try:
             value = int(mappings[value])
-        except KeyError:
+        except KeyError as e:
             self.logger.info("Deferred. Unknown value %s:%s", r_model, value)
-            raise self.Deferred()
+            raise self.Deferred() from e
         return self.chain.cache[r_model, value]
 
     def clean_wf_state(self, workflow, state: str):
@@ -891,9 +891,11 @@ class BaseLoader:
             return None
         try:
             return self.wf_state_mappings[(str(workflow.id), state)]
-        except KeyError:
+        except KeyError as e:
             self.logger.error("Unknown Workflow state value %s:%s", workflow, state)
-            raise ValueError(f"Unknown Workflow state value {workflow}:{state}", workflow, state)
+            raise ValueError(
+                f"Unknown Workflow state value {workflow}:{state}", workflow, state
+            ) from e
 
     def set_mappings(self, rv, lv):
         self.logger.debug("Set mapping remote: %s, local: %s", rv, lv)

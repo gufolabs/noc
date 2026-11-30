@@ -154,7 +154,7 @@ class Script(BaseScript):
                 if part_no in self.GBIC_MODULES or "GBIC ETHERNET" in match.group("descr").upper():
                     # Need get transceivers from idprom
                     objects += self.get_transceivers("sh int " + "status module " + str(number))
-        except self.CLISyntaxError:
+        except self.CLISyntaxError as e:
             c = self.cli("show version", cached=True)
             match = self.rx_ver.search(c)
             if match:
@@ -179,7 +179,7 @@ class Script(BaseScript):
                         "builtin": False,
                     }
                 ]
-            raise self.NotSupportedError()
+            raise self.NotSupportedError() from e
         return objects
 
     def get_transceivers(self, cmd):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ class Script(BaseScript):
             match_re_list = [self.rx_ver1, self.rx_ver2]
             try:
                 rx = self.find_re(match_re_list, v)
-            except self.UnexpectedResultError:
-                raise NotImplementedError
+            except self.UnexpectedResultError as e:
+                raise NotImplementedError from e
             match = rx.search(v)
             r = {
                 "vendor": "H3C",

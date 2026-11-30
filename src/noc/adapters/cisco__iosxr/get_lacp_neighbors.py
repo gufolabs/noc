@@ -38,8 +38,8 @@ class Script(BaseScript):
 
         try:
             v = self.cli("show bundle")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         port = {}
         for block in self.split_group_re.split(v):
             table = False
@@ -56,8 +56,8 @@ class Script(BaseScript):
 
         try:
             v = self.cli("show lacp io")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for cn_block, block in enumerate(self.split_group2_re.split(v)[1:], start=1):
             if cn_block % 2:
                 chan_num = block

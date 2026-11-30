@@ -20,7 +20,7 @@ class Script(BaseScript):
         if "::" in oid:
             oid = mib[oid]
         r = {}
-        for oid, v in self.snmp.getnext(oid, max_repetitions=8):
+        for oid, v in self.snmp.getnext(oid, max_repetitions=8):  # noqa: B020 - Loop variable intentionally shadows the start OID
             if oid.endswith(".0"):
                 ifindex = int(oid.split(".")[-2])
             else:

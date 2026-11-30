@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Opticin.OS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ class Script(BaseScript):
     def execute(self):
         try:
             s = self.cli("show version", cached=True)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         return self.get_version(s, None)
 
     # 35xx

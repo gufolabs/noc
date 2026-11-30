@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_lacp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -22,8 +22,8 @@ class Script(BaseScript):
             for port in lag["members"]:
                 try:
                     v = self.cli(f"show linkagg port {port}")
-                except self.CLISyntaxError:
-                    raise self.NotSupportedError()
+                except self.CLISyntaxError as e:
+                    raise self.NotSupportedError() from e
                 d = {
                     l.split(":", 1)[0].strip(): l.split(":", 1)[1].strip()
                     for l in v.splitlines()

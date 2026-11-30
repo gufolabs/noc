@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ class Script(BaseScript):
             for k, v in results.items():
                 yield int(k.split(".")[-1]), v
         else:
-            for oid, v in self.snmp.getnext(
+            for oid, v in self.snmp.getnext(  # noqa: B020 - Loop variable intentionally shadows the start OID
                 oid,
                 timeout=self.get_snmp_ifstatus_get_timeout(),
                 max_repetitions=self.get_max_repetitions(),

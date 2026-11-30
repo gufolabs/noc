@@ -82,8 +82,10 @@ class Script(BaseScript):
             ifname = self.profile.convert_interface_name(match.group("interface"))
             try:
                 ift = self.types[ifname.lower()[:2]]
-            except KeyError:
-                raise self.UnexpectedResultError(f"Cannot determine interface type for: '{ifname}'")
+            except KeyError as e:
+                raise self.UnexpectedResultError(
+                    f"Cannot determine interface type for: '{ifname}'"
+                ) from e
             admin_status = match.group("admin_status").lower() == "up"
             oper_status = match.group("oper_status").lower() in ("up", "not present")
             iface = {

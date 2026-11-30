@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Change tracking policy
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -206,7 +206,8 @@ class BaseChangeTrackerPolicy(metaclass=ABCMeta):
     Base class for change tracker policies
     """
 
-    def __init__(self) -> None: ...
+    def __init__(self) -> None:  # noqa: B027 - Intentional default implementation
+        ...
 
     @abstractmethod
     def register(self, item: ChangeItem, audit: bool = False) -> None: ...

@@ -37,8 +37,8 @@ class Script(BaseScript):
         self.cli("environment inhibit-alarms mode batch", ignore_errors=True)
         try:
             v = self.cli("show equipment slot", cached=True)
-        except self.CLIOperationError:
-            raise NotImplementedError("Internal processing error")
+        except self.CLIOperationError as e:
+            raise NotImplementedError("Internal processing error") from e
         slots = self.rx_slots.search(v)
         platform = self.port_map[int(slots.group("slot_count"))]
         try:

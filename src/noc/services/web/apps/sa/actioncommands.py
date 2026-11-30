@@ -28,5 +28,5 @@ class ActionCommandsApplication(ExtDocApplication):
         try:
             jinja2.Template(data["commands"])
         except Exception as e:
-            raise ValueError("Invalid template: %s", e)
+            raise ValueError("Invalid template: %s", e) from e
         return data

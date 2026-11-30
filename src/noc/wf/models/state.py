@@ -370,8 +370,8 @@ class State(Document):
         for mid in self.workflow.allowed_models:
             try:
                 get_model(mid)
-            except AssertionError:
-                raise ValueError(f"Unknown model_id: {mid}")
+            except AssertionError as e:
+                raise ValueError(f"Unknown model_id: {mid}") from e
         for ia in self.interaction_settings:
             ia = Interaction(ia)
             if self.workflow.allowed_models and ia.config.models:

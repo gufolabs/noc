@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -77,8 +77,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show lldp neighbor-information")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_port.finditer(v):
             i = {"local_interface": match.group("port"), "neighbors": []}
             for m in self.rx_entity.finditer(match.group("entities")):

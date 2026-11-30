@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.RG.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,6 +17,6 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         try:
             config = self.cli("tail -n +1 /tmp/etc/config/cert/* /tmp/etc/config/*")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError("Permission denied")
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError("Permission denied") from e
         return self.cleaned_config(config)

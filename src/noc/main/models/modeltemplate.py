@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Model Template
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -49,8 +49,8 @@ id_lock = threading.Lock()
 def check_model(model_name: str):
     try:
         get_model(model_name)
-    except AssertionError:
-        raise ValidationError
+    except AssertionError as e:
+        raise ValidationError from e
 
 
 class TemplateField(BaseModel):

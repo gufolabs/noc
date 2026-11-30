@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ericsson.SEOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,8 +32,8 @@ class Script(BaseScript):
         try:
             v = self.cli("show hardware")
             media = self.cli("show port trans")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError("Not supported on")
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError("Not supported on") from e
         for l in v.splitlines():
             if "backplane" in l:
                 objects.append(

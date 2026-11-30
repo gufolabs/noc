@@ -46,8 +46,8 @@ class Script(BaseScript):
                     "HW version": hw_ver.strip("\x00"),
                 },
             }
-        except self.snmp.TimeOutError:
-            raise self.NotSupportedError
+        except self.snmp.TimeOutError as e:
+            raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs):
         cmd = self.cli("1", cached=True)

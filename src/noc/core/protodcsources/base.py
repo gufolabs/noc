@@ -34,12 +34,12 @@ class BaseDiscriminatorSource(ABC):
         self.protocol = protocol
         self.data = data
 
-    def __iter__(self) -> Iterator[str]:
+    def __iter__(self) -> Iterator[str]:  # noqa: B027 - Intentional default implementation
         """
         Iterate over Discriminator code
         """
 
-    def __contains__(self, item) -> bool:
+    def __contains__(self, item) -> bool:  # noqa: B027 - Intentional default implementation
         """
         Check discriminator code exists
         """
@@ -58,7 +58,7 @@ class BaseDiscriminatorSource(ABC):
         """
         ...
 
-    def get_discriminator_instance(self, code: str):
+    def get_discriminator_instance(self, code: str):  # noqa: B027 - Intentional default implementation
         """
         Getting Discriminator Instance by Code
         Returns:

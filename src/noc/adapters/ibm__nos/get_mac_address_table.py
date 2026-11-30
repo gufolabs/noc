@@ -31,8 +31,8 @@ class Script(BaseScript):
             cmd += f" vlan {vlan}"
         try:
             v = self.cli(cmd)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         return [
             {
                 "vlan_id": match.group("vlan_id"),

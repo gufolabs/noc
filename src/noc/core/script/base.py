@@ -512,11 +512,11 @@ class BaseScript(metaclass=BaseScriptMetaclass):
                     )
                 else:
                     return r
-            except self.snmp.TimeOutError:
+            except self.snmp.TimeOutError as e:
                 self.logger.info("SNMP timeout. Passing to next method")
                 if access_preference == "S*":
                     self.logger.info("Last S method break by timeout.")
-                    raise self.snmp.TimeOutError
+                    raise self.snmp.TimeOutError from e
             except NotImplementedError:
                 self.logger.debug(
                     "Access method '%s' is not implemented. Passing to next method", m

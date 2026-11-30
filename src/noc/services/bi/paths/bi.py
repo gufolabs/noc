@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BI JSON-RPC API endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -537,7 +537,7 @@ class BIAPI(JSONRPCAPI):
         except ValueError as e:
             self.logger.error("Validation items with rights: %s", e)
             metrics["error", ("type", "validation")] += 1
-            raise APIError(f"Validation error {e}")
+            raise APIError(f"Validation error {e}") from e
         for i in items:
             da = DashboardAccess(level=i.get("level", -1))
             if i.get("user"):

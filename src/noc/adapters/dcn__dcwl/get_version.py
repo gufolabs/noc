@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DCN.DCWL.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ class Script(BaseScript):
         }
         try:
             r = self.snmp.get(oids)
-        except Exception:
-            raise NotImplementedError
+        except Exception as e:
+            raise NotImplementedError from e
         return {
             "vendor": "DCN",
             "platform": r["platform"],

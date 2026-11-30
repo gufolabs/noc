@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -146,8 +146,8 @@ class Script(GetMetricsScript):
                             type="gauge",
                             units=mc.units,
                         )
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
 
     @metrics(
         [
@@ -184,8 +184,8 @@ class Script(GetMetricsScript):
                                         type="gauge",
                                         units=mc.units,
                                     )
-                except self.CLISyntaxError:
-                    raise NotImplementedError
+                except self.CLISyntaxError as e:
+                    raise NotImplementedError from e
 
     @metrics(
         [

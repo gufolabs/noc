@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS_EE.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -43,8 +43,8 @@ class Script(BaseScript):
         # Fallback to CLI
         try:
             s = self.cli("sys sw portstatus")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_link.finditer(s):
             if interface is None:
                 r.append(

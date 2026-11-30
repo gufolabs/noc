@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -45,8 +45,8 @@ class Script(BaseScript):
             platform = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.3.0", cached=True)
             serial = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.4.0", cached=True)
             version = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.13.0")
-        except Exception:
-            raise NotImplementedError
+        except Exception as e:
+            raise NotImplementedError from e
         if not platform:
             # if device output
             # SNMPv2-SMI::enterprises.27142.1.1.1.2.2.1.0 = "" (on device SNMPv2-SMI::enterprises.4413)

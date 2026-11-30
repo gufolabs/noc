@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # pyRule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -36,6 +36,6 @@ class PyRule(Document):
         try:
             compile(str(self.source), "<string>", "exec")
         except SyntaxError as e:
-            raise ValidationError(f"Cannot compile pyRule: {e}")
+            raise ValidationError(f"Cannot compile pyRule: {e}") from e
         # Update last_changed
         self.last_changed = dt.datetime.now()

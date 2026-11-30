@@ -106,7 +106,7 @@ class HTTP:
                 try:
                     result = orjson.loads(result)
                 except ValueError as e:
-                    raise HTTPError(f"Failed to decode JSON: {e}")
+                    raise HTTPError(f"Failed to decode JSON: {e}") from e
             elif not raw_result:
                 result = result.decode(errors="ignore")
             self.logger.debug("Result: %r", result)
@@ -172,7 +172,7 @@ class HTTP:
                 try:
                     return orjson.loads(result)
                 except ValueError as e:
-                    raise HTTPError(msg=f"Failed to decode JSON: {e}")
+                    raise HTTPError(msg=f"Failed to decode JSON: {e}") from e
             elif not raw_result:
                 result = result.decode(errors="ignore")
             self.logger.debug("Result: %r", result)

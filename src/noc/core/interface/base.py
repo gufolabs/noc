@@ -82,7 +82,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
                     else:
                         out[k] = param.clean(value)
                 except InterfaceTypeError as e:
-                    raise InterfaceTypeError(f"Invalid value for '{k}': {e}")
+                    raise InterfaceTypeError(f"Invalid value for '{k}': {e}") from e
             elif k != "__profile":
                 # Not found, pass as-is
                 out[k] = kwargs[k]

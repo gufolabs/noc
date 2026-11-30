@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Opticin.OS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -55,7 +55,7 @@ class Script(BaseScript):
     def execute_cli(self, interface=None):
         r = []
         cmd = "sh port state"
-        buf = self.cli(cmd).lstrip("\n\n")
+        buf = self.cli(cmd).lstrip("\n")
         for l in buf.split("\n"):
             match = self.rx_interface.search(l)
             if match:

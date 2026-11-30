@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP3.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         try:
             match = self.re_search(self.rx_mac, self.cli("show atmlan mac-address"))
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

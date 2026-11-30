@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # DocumentResource API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
         except Exception as e:
             raise HTTPException(
                 status_code=HTTPStatus.UNPROCESSABLE_ENTITY, detail=f"Failed to save: {e}"
-            )
+            ) from e
 
     def update_item(self, id: str, user: User, **kwargs) -> None:
         item = self.get_item(id=id, user=user)
@@ -110,7 +110,7 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
         except Exception as e:
             raise HTTPException(
                 status_code=HTTPStatus.UNPROCESSABLE_ENTITY, detail=f"Failed to save: {e}"
-            )
+            ) from e
 
     def delete_item(self, id: str, user: User) -> bool:
         item = self.get_item(id=id, user=user)

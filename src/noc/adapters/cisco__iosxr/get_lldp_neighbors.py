@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,8 +32,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show lldp neighbors")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         if v.startswith("%"):
             # % LLDP is not enabled
             return []
@@ -54,11 +54,11 @@ class Script(BaseScript):
             # Get neighbors details
             try:
                 v = self.cli(f"show lldp neighbors {local_if} detail")
-            except self.CLISyntaxError:
+            except self.CLISyntaxError as e:
                 # Found strange CLI syntax on Catalyst 4900
                 # Allow ONLY interface name or "detail"
                 # Need testing...
-                raise self.NotSupportedError()
+                raise self.NotSupportedError() from e
             # Get remote port
             match = self.re_search(self.rx_remote_port, v)
             remote_port = match.group("remote_if")

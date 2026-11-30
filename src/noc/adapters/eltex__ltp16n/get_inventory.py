@@ -165,8 +165,8 @@ class Script(BaseScript):
         count_ports = self.get_count_ports()
         try:
             v = self.cli("show system environment", cached=True)
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         match = self.rx_platform.search(v)
         platform = match.group("part_no")
         serial = match.group("serial")
@@ -208,8 +208,8 @@ class Script(BaseScript):
                 for i in parse_table(v, line_wrapper=None)
                 if i[2] != "-"
             )
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
 
         # SFP for 16 x PON-port
         try:
@@ -224,8 +224,8 @@ class Script(BaseScript):
                 for i in parse_table(v, line_wrapper=None)
                 if i[5] != "-"
             )
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
 
         for res in r:
             if res["type"] == "CHASSIS" and self.has_snmp():

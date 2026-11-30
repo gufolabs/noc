@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CloningRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -27,19 +27,19 @@ class CloningRule:
         try:
             self.re = re.compile(rule.re)
         except Exception as why:
-            raise InvalidPatternException(f"Error in '{rule.re}': {why}")
+            raise InvalidPatternException(f"Error in '{rule.re}': {why}") from why
         try:
             self.key_re = re.compile(rule.key_re)
         except Exception as why:
-            raise InvalidPatternException(f"Error in '{rule.key_re}': {why}")
+            raise InvalidPatternException(f"Error in '{rule.key_re}': {why}") from why
         try:
             self.value_re = re.compile(rule.value_re)
         except Exception as why:
-            raise InvalidPatternException(f"Error in '{rule.value_re}': {why}")
+            raise InvalidPatternException(f"Error in '{rule.value_re}': {why}") from why
         try:
             self.rewrite_from = re.compile(rule.rewrite_from)
         except Exception as why:
-            raise InvalidPatternException(f"Error in '{rule.rewrite_from}': {why}")
+            raise InvalidPatternException(f"Error in '{rule.rewrite_from}': {why}") from why
         self.rewrite_to = rule.rewrite_to
 
     def match(self, rule):

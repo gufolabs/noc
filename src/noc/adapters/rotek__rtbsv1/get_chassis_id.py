@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,8 +29,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             c = self.cli("show interface list")
-        except self.CLISyntaxError:
-            raise NotImplementedError("Not support getting information by CLI")
+        except self.CLISyntaxError as e:
+            raise NotImplementedError("Not support getting information by CLI") from e
         match = self.rx_iface.search(c)
         ifname = match.group("ifname")
         c = self.cli(f"show interface {ifname} mac")

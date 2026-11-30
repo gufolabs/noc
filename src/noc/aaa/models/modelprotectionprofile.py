@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ModelProtection Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -41,8 +41,8 @@ FIELD_PERMISSIONS = {
 def check_model(model_name):
     try:
         get_model(model_name)
-    except AssertionError:
-        raise ValidationError
+    except AssertionError as e:
+        raise ValidationError from e
 
 
 class FieldAccess(EmbeddedDocument):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -69,8 +69,8 @@ class Script(BaseScript):
             if revision:
                 r["attributes"]["revision"] = revision
             return r
-        except self.snmp.TimeOutError:
-            raise self.UnexpectedResultError
+        except self.snmp.TimeOutError as e:
+            raise self.UnexpectedResultError from e
 
     def execute_cli(self, **kwargs):
         try:

@@ -499,7 +499,7 @@ class DiscoveredObject(Document):
         if not o.is_dirty or rule:
             logger.debug("[%s|%s] Nothing updating data. Skipping", pool.name, address)
             return None
-        if not o.rule and getattr(o, "_created"):
+        if not o.rule and getattr(o, "_created", False):
             return None
         if dry_run:
             logger.debug(

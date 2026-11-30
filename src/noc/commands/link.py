@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Link management CLI interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -111,7 +111,7 @@ class Command(BaseCommand):
         try:
             i1.link_ptp(i2)
         except ValueError as why:
-            raise CommandError(str(why))
+            raise CommandError(str(why)) from why
 
     def handle_remove(self, *args, **options):
         """

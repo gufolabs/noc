@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # servicestatus API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -87,7 +87,7 @@ class ServiceStatusAPI(NBIAPI):
                 if svc:
                     ids.add(svc.id)
         except ValueError as e:
-            raise HTTPException(400, f"Bad request: {e}")
+            raise HTTPException(400, f"Bad request: {e}") from e
         if not ids:
             raise HTTPException(400, "Not requested service")
         statuses = []

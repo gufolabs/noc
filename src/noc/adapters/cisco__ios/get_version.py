@@ -184,7 +184,7 @@ class Script(BaseScript):
         c = ""
         try:
             platform, serial = self.execute_inventory_raw()
-        except self.CLISyntaxError:
+        except self.CLISyntaxError as e:
             c = self.cli("show version", cached=True)
             match = self.rx_ver.search(c)
             if match:
@@ -196,7 +196,7 @@ class Script(BaseScript):
                     platform = match.group("part_no")
                     serial = None
                 else:
-                    raise self.NotSupportedError()
+                    raise self.NotSupportedError() from e
         if c == "":
             c = self.cli("show version", cached=True)
         match = self.rx_version.search(c)

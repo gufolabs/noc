@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,8 +34,8 @@ class Script(BaseScript):
         i = {}
         try:
             lldp = self.cli("display lldp neighbor")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         while True:
             match = self.rx_ifc_line.search(lldp)
             if not match:

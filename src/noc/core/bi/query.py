@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Clickhouse query engine
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -153,7 +153,7 @@ def f_quantile(seq):
 
 def resolve_format(seq, model=None):
     if model and hasattr(model, "transform_field"):
-        tf = getattr(model, "transform_field")
+        tf = model.transform_field
         return f"{tf(seq[0])}"
     return f"{seq[0]}"
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -102,7 +102,7 @@ class Script(GetMetricsScript):
             except self.CLISyntaxError:
                 continue
             v = self.profile.parse_kv_out(v)
-            for m, v in v.items():
+            for m, v in v.items():  # noqa: B020 - Intentional shadowing
                 if v == "N/A" or v.startswith("No"):
                     # Not connected sensor
                     continue

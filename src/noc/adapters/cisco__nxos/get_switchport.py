@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -62,8 +62,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show interface switchport")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         v = "\n" + v
         v = self.rx_cont.sub(",", v)  # Unwind continuation lines
         # Get portchannel members

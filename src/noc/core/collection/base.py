@@ -302,7 +302,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
                 data = orjson.loads(f.read())
             except ValueError as e:
                 msg = f"Error load {path}: {e}"
-                raise ValueError(msg)
+                raise ValueError(msg) from e
         if not isinstance(data, dict):
             raise ValueError("must be dict")
         # Read items
@@ -412,7 +412,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
                 return o
         return None
 
-    def before_sync(self) -> None:
+    def before_sync(self) -> None:  # noqa: B027 - Intentional default implementation
         """
         Run pre-sync maintenance steps for the collection.
         """
@@ -588,7 +588,7 @@ class DocumentCollection(BaseCollection[type[Document]]):
     @classmethod
     def get_collection_name(cls, model: type[Document]) -> str:
         # _meta is a plain dict at runtime, TypedDict in stubs
-        return getattr(model, "_meta")["json_collection"]
+        return cast("dict[str, Any]", model._meta)["json_collection"]
 
     def __init__(self, model: type[Document], stdout: TextIO | None = None) -> None:
         super().__init__(model, stdout)
@@ -603,13 +603,13 @@ class DocumentCollection(BaseCollection[type[Document]]):
 
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
         # _meta is a plain dict at runtime, TypedDict in stubs
-        return getattr(self.model, "_meta").get("json_unique_fields", [])
+        return cast("dict[str, Any]", self.model._meta).get("json_unique_fields", [])
 
     def _find_name_field(self) -> str | None:
         if nf := super()._find_name_field():
             return nf
         # index_specs is declared per document, not visible on the base stubs
-        for spec in getattr(self.model, "_meta")["index_specs"]:
+        for spec in cast("dict[str, Any]", self.model._meta)["index_specs"]:
             if spec.get("unique") and len(spec["fields"]) == 1:
                 return spec["fields"][0][0]
         return None
@@ -666,7 +666,7 @@ class DocumentCollection(BaseCollection[type[Document]]):
                     v = [self.lookup(edoc, "name", x) for x in d[k]]
                 except ValueError as e:
                     self.partial_errors[d["uuid"]] = str(e)
-                    raise ValueError(f"Invalid lookup field: {k}")
+                    raise ValueError(f"Invalid lookup field: {k}") from e
             # Dereference binary field
             if isinstance(field, BinaryField):
                 v = b85decode(v)

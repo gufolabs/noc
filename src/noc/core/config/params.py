@@ -123,9 +123,9 @@ class TimeZoneParameter(BaseParameter[ZoneInfo]):
     def clean(self, v: Any) -> ZoneInfo:
         try:
             return ZoneInfo(str(v))
-        except ZoneInfoNotFoundError:
+        except ZoneInfoNotFoundError as e:
             msg = f"Invalid TimeZone value: {v}"
-            raise ValueError(msg)
+            raise ValueError(msg) from e
 
 
 class IntParameter(BaseParameter[int]):
@@ -175,9 +175,9 @@ class MapParameter[T](BaseParameter[T]):
     def clean(self, v: Any) -> T:
         try:
             return self.mappings[smart_text(v)]
-        except KeyError:
+        except KeyError as e:
             msg = f"Invalid value {v}"
-            raise ValueError(msg)
+            raise ValueError(msg) from e
 
     def dump_value(self) -> str:
         if not self.mappings:
@@ -227,9 +227,9 @@ class SecondsParameter(BaseParameter[int]):
             v = v[:-1]
         try:
             return int(v) * m
-        except ValueError:
+        except ValueError as e:
             msg = "Invalid value: {v}"
-            raise ValueError(msg)
+            raise ValueError(msg) from e
 
     def dump_value(self) -> str:
         if self.value <= 0:
@@ -267,9 +267,9 @@ class BytesSizeParameter(BaseParameter[int]):
             v = v[:-1]
         try:
             return int(v) * m
-        except ValueError:
+        except ValueError as e:
             msg = f"Invalid value: {v}"
-            raise ValueError(msg)
+            raise ValueError(msg) from e
 
     def dump_value(self) -> str:
         if not self.value > 0:

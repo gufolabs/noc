@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -60,8 +60,8 @@ class Script(BaseScript):
             return r
         try:
             v = self.cli("lcman svlan show", cached=True)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_vlan3.finditer(v):
             vid = int(match.group("vlan_id"))
             if vid == 1:

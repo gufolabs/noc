@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.snmp.ber tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -54,11 +54,10 @@ def test_decode_real(raw, value) -> None:
     assert decoder.parse_real(raw) == value
 
 
-@pytest.mark.parametrize(("raw", "value"), [(b"B", float("nan")), (b"C", float("-0"))])
-def test_decode_real_error(raw, value) -> None:
-    decoder = BERDecoder()
-    with pytest.raises(Exception):
-        assert decoder.parse_real(raw) == value
+@pytest.mark.parametrize("raw", [b"\x01\xff", b"\x01"])
+def test_decode_real_error(raw) -> None:
+    with pytest.raises(ValueError):
+        BERDecoder().parse_real(raw)
 
 
 @pytest.mark.parametrize(("raw", "value"), [(b"\x00\xff\x84", b"000000001111111110000100")])

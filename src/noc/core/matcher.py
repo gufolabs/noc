@@ -103,8 +103,8 @@ def match_or(c_iter: tuple[Callable, ...], ctx: dict[str, Any]) -> bool:
                 return True
         except KeyError:
             return False
-        except TypeError:
-            raise AssertionError(f"Not supported operation for field: {c}")
+        except TypeError as e:
+            raise AssertionError(f"Not supported operation for field: {c}") from e
     return False
 
 
@@ -115,8 +115,8 @@ def match_and(c_iter: tuple[Callable, ...], ctx: dict[str, Any]) -> bool:
                 return False
         except KeyError:
             return False
-        except TypeError:
-            raise AssertionError(f"Not supported operation for field: {c}")
+        except TypeError as e:
+            raise AssertionError(f"Not supported operation for field: {c}") from e
     return True
 
 

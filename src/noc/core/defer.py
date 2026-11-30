@@ -58,6 +58,7 @@ def call_later(
         warnings.warn(
             "defer should be used instead of call_later. Will be strict requirement in NOC 21.2",
             RemovedInNOC2102Warning,
+            stacklevel=2,
         )
         # @todo: Really pass to defer?
     scheduler = Scheduler(scheduler, pool=pool)

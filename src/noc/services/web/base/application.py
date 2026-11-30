@@ -397,10 +397,12 @@ class Application(metaclass=ApplicationBase):
         """
         return connection.cursor()
 
-    def execute(self, sql, args=[]):
+    def execute(self, sql, args=None):
         """
         Execute SQL query
         """
+        if args is None:
+            args = []
         cursor = self.cursor()
         cursor.execute(sql, args)
         return cursor.fetchall()

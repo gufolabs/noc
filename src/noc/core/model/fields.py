@@ -244,13 +244,13 @@ class DocumentReferenceDescriptor:
         try:
             # Try already resolved value
             return getattr(instance, self.cache_name)
-        except AttributeError:
+        except AttributeError as e:
             val = instance.__dict__.get(self.name) or None
             if val is None:
                 # If NULL is an allowed value, return it.
                 if self.field.null:
                     return None
-                raise self.document.DoesNotExist()
+                raise self.document.DoesNotExist() from e
             if not self.dereference:
                 self.set_dereference()
             rel_obj = self.dereference(val)
@@ -377,7 +377,7 @@ class PydanticField(models.JSONField):
             try:
                 self.schema.model_validate(value)
             except ValidationError as e:
-                raise ValueError(e)
+                raise ValueError(e) from e
         return super().get_db_prep_value(value, connection, prepared=prepared)
 
     def validate(self, value, model_instance):
@@ -386,4 +386,4 @@ class PydanticField(models.JSONField):
         try:
             self.schema.model_validate(value)
         except ValidationError as e:
-            raise DjangoValidationError(e)
+            raise DjangoValidationError(e) from e

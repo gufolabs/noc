@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_portchannel
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             v = self.cli("show lag")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         r = []
         for match in self.rx_lag.finditer(v):
             i = {"interface": f"lag-{match.group('number')}", "members": [], "type": "L"}

@@ -259,7 +259,7 @@ class AS(NOCModel):
             else:
                 peers[p.remote_asn] = p
         asn = f"AS{int(self.asn)}"
-        for subgraph, peers in [
+        for subgraph, peers in [  # noqa: B020 - Intentional shadowing
             ("uplinks", list(uplinks.values())),
             ("peers", list(peers.values())),
             ("downlinks", list(downlinks.values())),

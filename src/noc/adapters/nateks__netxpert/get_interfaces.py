@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.NetXpert.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ class Script(BaseScript):
     def get_iftable(self, oid, transform=True):
         if "::" in oid:
             oid = mib[oid]
-        for oid, v in self.snmp.getnext(
+        for oid, v in self.snmp.getnext(  # noqa: B020 - Loop variable intentionally shadows the start OID
             oid, max_repetitions=self.get_max_repetitions(), max_retries=self.get_getnext_retires()
         ):
             yield int(oid.rsplit(".", 1)[-1]) if transform else oid, v

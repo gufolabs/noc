@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -268,8 +268,8 @@ class Script(BaseScript):
         interfaces = {}
         try:
             v = self.cli("show interface port-list 1-28 description")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         for line in v.splitlines()[2:-1]:
             ifname = int(line[1:8])
 
@@ -315,8 +315,8 @@ class Script(BaseScript):
         mac = v[0]["first_chassis_mac"]
         try:
             v = self.cli("show interface ip")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         if v is not None:
             for line in v.splitlines()[2:]:
                 ifname, addr, mask, *_ = line.split()

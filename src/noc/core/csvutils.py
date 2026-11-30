@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CSV import/export utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -218,7 +218,7 @@ def csv_import(model, f, resolution=IR_FAIL, delimiter=","):
                 try:
                     variables[h] = int(v)
                 except ValueError as e:
-                    raise ValueError(f"Invalid integer: {e}")
+                    raise ValueError(f"Invalid integer: {e}") from e
             elif h in {
                 "tags",
                 "labels",

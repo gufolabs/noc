@@ -297,7 +297,7 @@ def _create_pg_db():
                 raise RuntimeError("database is not clean")
     except psycopg2.OperationalError as e:
         msg = f"Failed to connect to postgres database: {e}"
-        raise RuntimeError(msg)
+        raise RuntimeError(msg) from e
 
 
 @with_timing("create_mongo_db")

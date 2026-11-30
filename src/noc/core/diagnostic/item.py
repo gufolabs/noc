@@ -152,7 +152,7 @@ class DiagnosticItem(BaseModel):
             try:
                 self._handler = h(config=self.config, logger=logger)
             except TypeError as e:
-                raise AttributeError(str(e))
+                raise AttributeError(str(e)) from e
         return self._handler
 
     def iter_checks(

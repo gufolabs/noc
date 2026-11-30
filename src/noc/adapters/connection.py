@@ -65,7 +65,7 @@ def _create_connection(alias, **connection_settings):
     try:
         return SmartConnect(**connection_settings)
     except Exception as e:
-        raise ConnectionFailure(f"Cannot connect to VCenter {alias} :\n{e}")
+        raise ConnectionFailure(f"Cannot connect to VCenter {alias} :\n{e}") from e
 
 
 def connect(host=None, alias=DEFAULT_CONNECTION_NAME, **kwargs):

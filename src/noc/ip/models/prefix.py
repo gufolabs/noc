@@ -247,8 +247,7 @@ class Prefix(NOCModel):
         if self.is_ipv4:
             return bool(self.ipv6_transition)
         try:
-            # pylint: disable=pointless-statement
-            self.ipv4_transition
+            _ = self.ipv4_transition
             return True
         except Prefix.DoesNotExist:
             return False

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Planar.SDO3000.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,8 +25,8 @@ class Script(BaseScript):
             # PLANAR-sdo3002-MIB::macAddress
             mac = self.snmp.get("1.3.6.1.4.1.32108.1.7.1.4.0")
             return [{"first_chassis_mac": mac, "last_chassis_mac": mac}]
-        except self.snmp.TimeOutError:
-            raise self.NotSupportedError
+        except self.snmp.TimeOutError as e:
+            raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs):
         cmd = self.cli("1")  # Enter Identification menu

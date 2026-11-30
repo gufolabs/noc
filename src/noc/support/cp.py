@@ -129,7 +129,7 @@ class CPClient:
                 code, _, res = client.post(self.cp_url + service, r)
         except Exception as e:
             logger.error("JSON-RPC Error: %s", e)
-            raise self.Error(str(e))
+            raise self.Error(str(e)) from e
         if code != 200:
             err = f"Customer portal connection error: {code} {res.decode()}"
             logger.error(err)
@@ -139,7 +139,7 @@ class CPClient:
             logger.debug("JSON-RPC RESPONSE: %s", response)
         except ValueError as e:
             logger.error("Invalid JSON-RPC response: %s", e)
-            raise self.Error("Invalid response")
+            raise self.Error("Invalid response") from e
         if response.get("error"):
             logger.error("JSON-RPC error: %s", response["error"])
             raise self.Error(response["error"])
@@ -202,7 +202,7 @@ class CPClient:
             self.account_uuid = self.account_info()["uuid"]
         except CPClient.Error as e:
             logger.error("Error attaching account: %s", e)
-            raise self.Error(e)
+            raise self.Error(e) from e
         self.write_config()
         logger.info("Account %s has been attached", name)
 

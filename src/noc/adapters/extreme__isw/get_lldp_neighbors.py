@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.ISW.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,8 +35,8 @@ class Script(BaseScript):
         r = []
         try:
             lldp = self.cli("show lldp neighbors")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
 
         for block in lldp.split("\n\n"):
             neighbors = []

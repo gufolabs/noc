@@ -122,9 +122,9 @@ class CLI(BaseCLI):
         if not self.stream or not self.is_started:
             try:
                 await self.start_stream()
-            except ConnectionRefusedError:
+            except ConnectionRefusedError as e:
                 metrics["cli_connection_refused", ("proto", self.name)] += 1
-                raise CLIConnectionRefused("Connection refused")
+                raise CLIConnectionRefused("Connection refused") from e
             except CLIAuthFailed:
                 self.logger.info("CLI Authentication failed")
                 raise
@@ -183,13 +183,13 @@ class CLI(BaseCLI):
             try:
                 metrics["cli_reads", ("proto", self.name)] += 1
                 r = await self.stream.read(self.BUFFER_SIZE)
-            except TimeoutError:
+            except TimeoutError as e:
                 self.logger.warning("Timeout error")
                 metrics["cli_timeouts", ("proto", self.name)] += 1
                 # Stream must be closed to prevent hanging read callbacks
                 # @todo: Really? May be changed during migration to asyncio
                 self.close_stream()
-                raise self.timeout_exception_cls()
+                raise self.timeout_exception_cls() from e
             if not r:
                 self.logger.debug("Connection reset")
                 # For socket close on device we close it on system

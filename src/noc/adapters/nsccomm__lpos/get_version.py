@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSCComm.LPOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -40,8 +40,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             v = self.cli("stats", cached=True)
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         match = self.rx_ver.search(v)
         return {
             "vendor": "NSCComm",

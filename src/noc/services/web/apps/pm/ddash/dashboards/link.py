@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Link's dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,8 +18,8 @@ class LinkDashboard(JinjaDashboard):
     def resolve_object(self, object):
         try:
             return Link.objects.get(id=object)
-        except Link.DoesNotExist:
-            raise self.NotFound()
+        except Link.DoesNotExist as e:
+            raise self.NotFound() from e
 
     def get_context(self):
         mos = self.object

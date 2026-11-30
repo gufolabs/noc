@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Workflow model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -236,5 +236,5 @@ class Workflow(Document):
         for mid in self.allowed_models:
             try:
                 get_model(mid)
-            except AssertionError:
-                raise ValueError(f"Unknown model_id: {mid}")
+            except AssertionError as e:
+                raise ValueError(f"Unknown model_id: {mid}") from e

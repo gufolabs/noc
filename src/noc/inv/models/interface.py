@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Interface model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -238,7 +238,7 @@ class Interface(DocumentCapsMixin, Document):
         try:
             super().save(*args, **kwargs)
         except Exception as e:
-            raise ValueError(f"{e.__doc__}: {e!s}")
+            raise ValueError(f"{e.__doc__}: {e!s}") from e
 
     def on_delete(self):
         # NOC modules
@@ -413,8 +413,8 @@ class Interface(DocumentCapsMixin, Document):
         # Get managed object
         try:
             mo = ManagedObject.objects.get(name=o)
-        except ManagedObject.DoesNotExist:
-            raise ValueError(f"Invalid manged object: {o}")
+        except ManagedObject.DoesNotExist as e:
+            raise ValueError(f"Invalid manged object: {o}") from e
         # Normalize interface name
         i = mo.get_profile().convert_interface_name(i)
         # Look for interface

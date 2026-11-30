@@ -1,7 +1,7 @@
 # #----------------------------------------------------------------------
 # Cisco.NXOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,8 +30,8 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             try:
                 v = self.cli("show sprom backplane 1 | include MAC")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
         try:
             v += "\n" + self.cli("show sprom fex all | include MAC")
         except self.CLISyntaxError:

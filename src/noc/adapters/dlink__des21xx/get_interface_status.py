@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ class Script(BaseScript):
             interface = ""
         try:
             s = self.cli(f"show ports {interface}", cached=True)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
 
         return [
             {

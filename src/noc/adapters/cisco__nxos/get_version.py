@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ class Script(BaseScript):
                     r["platform"] = match.group("platform")
                     break
             return r
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
-            raise self.NotSupportedError
+        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+            raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs):
         r = {"vendor": "Cisco", "version": "Unsupported", "platform": "Unsupported"}

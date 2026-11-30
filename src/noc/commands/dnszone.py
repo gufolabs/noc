@@ -245,8 +245,8 @@ class Command(BaseCommand):
                 rrs = self.iter_bind_zone_rr(f)
                 try:
                     soa = next(rrs)
-                except StopIteration:
-                    raise CommandError(f"Unable to parse zone file from {path}")
+                except StopIteration as e:
+                    raise CommandError(f"Unable to parse zone file from {path}") from e
                 zone = self.from_idna(soa.zone)
                 z = self.dns_zone(zone, zone_profile, dry_run, clean)
                 # Populate zone

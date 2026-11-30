@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Raisecom.ROS.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,8 +29,8 @@ class Script(GetMetricsScript):
             if mac_count is not None:
                 mac_num = mac_count["mac_count"].strip()
                 self.set_metric(id=("Object | MAC | TotalUsed", None), value=int(mac_num))
-        except self.CLISyntaxError:
-            raise NotADirectoryError
+        except self.CLISyntaxError as e:
+            raise NotADirectoryError from e
 
     @metrics(
         [

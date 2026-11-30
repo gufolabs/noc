@@ -33,7 +33,9 @@ class InvPlugin:
     def set_app(self, app: InvApplication):
         pass
 
-    def add_view(self, name, func, url, method=["GET"], access="read", validate=None):
+    def add_view(self, name, func, url, method=None, access="read", validate=None):
+        if method is None:
+            method = ["GET"]
         self.app.add_view(name, func, url=url, method=method, access=access, validate=validate)
 
     def init_plugin(self):

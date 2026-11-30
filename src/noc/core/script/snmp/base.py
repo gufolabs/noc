@@ -149,8 +149,8 @@ class SNMP:
             self.socket = SnmpSession(**config)
             try:
                 await self.socket.refresh()
-            except TimeoutError:
-                raise self.SNMPError(code=TIMED_OUT)
+            except TimeoutError as e:
+                raise self.SNMPError(code=TIMED_OUT) from e
         return self.socket
 
     @property
@@ -241,21 +241,21 @@ class SNMP:
             session = await self.get_session(version)
             try:
                 data = await session.get_many(oids)
-            except TimeoutError:
+            except TimeoutError as e:
                 if self.timeouts_limit:
                     self.timeouts -= 1
                     if not self.timeouts:
-                        raise self.FatalTimeoutError()
-                raise self.TimeOutError()
-            except SnmpAuthError:
+                        raise self.FatalTimeoutError() from e
+                raise self.TimeOutError() from e
+            except SnmpAuthError as e:
                 self.logger.error("SNMPv3 Authentication error")
-                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED)
-            except NoSuchInstance:
+                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+            except NoSuchInstance as e:
                 self.logger.error("SNMP No Such Name")
-                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME)
+                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
             except GSNMPError as e:
                 self.logger.error("SNMP error code %s", e)
-                raise self.SNMPError(code=str(e))
+                raise self.SNMPError(code=str(e)) from e
             # Render data if it has display hint
             for k in data:
                 if isinstance(data[k], bytes):
@@ -327,17 +327,17 @@ class SNMP:
                 async for oid_, v in oids_iter:
                     if filter(oid_, v):
                         result += 1
-            except TimeoutError:
-                raise self.TimeOutError()
-            except SnmpAuthError:
+            except TimeoutError as e:
+                raise self.TimeOutError() from e
+            except SnmpAuthError as e:
                 self.logger.error("SNMPv3 Authentication error")
-                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED)
-            except NoSuchInstance:
+                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+            except NoSuchInstance as e:
                 self.logger.error("SNMP No Such Name")
-                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME)
+                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
             except GSNMPError as e:
                 self.logger.error("SNMP error code %s", str(e))
-                raise self.SNMPError(code=str(e))
+                raise self.SNMPError(code=str(e)) from e
             self.logger.debug("[%s] COUNT result: %s", address, result)
             return result
 
@@ -419,19 +419,19 @@ class SNMP:
                             break
                     self.logger.debug("[%s] GETNEXT result: %s", address, result)
                     return result
-                except TimeoutError:
+                except TimeoutError as e:
                     if not max_retries:
-                        raise self.TimeOutError()
+                        raise self.TimeOutError() from e
                     max_retries -= 1
-                except SnmpAuthError:
+                except SnmpAuthError as e:
                     self.logger.error("SNMPv3 Authentication error")
-                    raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED)
-                except NoSuchInstance:
+                    raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+                except NoSuchInstance as e:
                     self.logger.error("SNMP No Such Name")
-                    raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME)
+                    raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
                 except GSNMPError as e:
                     self.logger.error("SNMP error code %s", str(e))
-                    raise self.SNMPError(code=str(e))
+                    raise self.SNMPError(code=str(e)) from e
 
         if raw_varbinds:
             raise NotImplementedError(

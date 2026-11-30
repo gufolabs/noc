@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -65,9 +65,9 @@ class Script(BaseScript):
             cmd = cmd.replace("mac address-table", "mac-address-table")
             try:
                 macs = self.cli(cmd)
-            except self.CLISyntaxError:
+            except self.CLISyntaxError as e:
                 # Not supported at all
-                raise self.NotSupportedError()
+                raise self.NotSupportedError() from e
         r = []
         for line in macs.splitlines():
             if line.startswith("Multicast Entries"):

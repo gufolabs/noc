@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Spring layout class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -169,9 +169,9 @@ def _fruchterman_reingold(
     """
     try:
         nnodes, _ = A.shape
-    except AttributeError:
+    except AttributeError as e:
         msg = "fruchterman_reingold() takes an adjacency matrix as input"
-        raise nx.NetworkXError(msg)
+        raise nx.NetworkXError(msg) from e
 
     if pos is None:
         # random initial positions

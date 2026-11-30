@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.set_param
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,4 +50,6 @@ class Script(BaseScript):
             self.logger.warning(
                 "Error core %s received while set_param. Message is |%s|", e.code, e
             )
-            raise ScriptError(f"Error code {e.code} received while set_param. Message is |{e}|")
+            raise ScriptError(
+                f"Error code {e.code} received while set_param. Message is |{e}|"
+            ) from e

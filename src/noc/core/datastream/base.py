@@ -406,12 +406,12 @@ class DataStream:
                 ts = dateutil.parser.parse(change_id)
                 return bson.ObjectId.from_datetime(ts)
             except ValueError as e:
-                raise ValueError(str(e))
+                raise ValueError(str(e)) from e
         # ObjectId
         try:
             return bson.ObjectId(change_id)
         except (bson.errors.InvalidId, TypeError) as e:
-            raise ValueError(str(e))
+            raise ValueError(str(e)) from e
 
     @classmethod
     def is_moved(cls, meta: dict[str, list[Any]], meta_filters: dict[str, Any]) -> bool:

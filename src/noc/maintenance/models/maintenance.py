@@ -354,8 +354,8 @@ class Maintenance(Document):
             for elem in self.direct_segments:
                 try:
                     elem.segment = elem.segment
-                except Exception:
-                    raise ValidationError("Segment line is Empty")
+                except Exception as e:
+                    raise ValidationError("Segment line is Empty") from e
 
     def on_save(self):
         changed_fields = set()

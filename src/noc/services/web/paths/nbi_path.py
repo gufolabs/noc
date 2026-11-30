@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # path API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ class PathAPI(NBIAPI):
         except ValueError as e:
             raise HTTPException(
                 404, {"status": False, "error": f"Failed to find start of path: {e}"}
-            )
+            ) from e
         # Find end of path
         if hasattr(req.to, "level"):
             goal = ManagedObjectLevelGoal(req.to.level)
@@ -153,7 +153,7 @@ class PathAPI(NBIAPI):
             except ValueError as e:
                 raise HTTPException(
                     404, {"status": False, "error": f"Failed to find end of path: {e}"}
-                )
+                ) from e
         # Trace the path
         if hasattr(req, "config"):
             max_depth = req.config.max_depth
@@ -338,7 +338,7 @@ class PathAPI(NBIAPI):
         if not constraints:
             return None
         constraint = AnyConstraint()
-        if getattr(constraints, "upwards"):
+        if constraints.upwards:
             constraint &= UpwardsConstraint()
         if hasattr(constraints, "vlan"):
             vconst = constraints.vlan

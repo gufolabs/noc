@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Interface parameters
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ class BaseParameter:
         try:
             return self.clean(value)
         except InterfaceTypeError as e:
-            raise ValidationError(e)
+            raise ValidationError(e) from e
 
     def get_form_field(self, label=None):
         """

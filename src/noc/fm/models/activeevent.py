@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ActiveEvent model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ class ActiveEvent(Document):
 
     def set_hint(self, k: str, v: Any) -> None:
         if not hasattr(self, "_hints"):
-            setattr(self, "_hints", {})
+            self._hints = {}
         self._hints[k] = v
 
     def get_hint(self, k: str) -> Any | None:

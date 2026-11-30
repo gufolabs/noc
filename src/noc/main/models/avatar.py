@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Avatar model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ def validate_content_type(value: int) -> None:
     try:
         ct = ContentType(value)
     except ValueError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
     # Check content type is image
     if not ct.is_image:
         raise ValidationError("Image is required")

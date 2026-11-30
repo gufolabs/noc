@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -60,8 +60,8 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             try:
                 vlans = self.cli("show vlans dot1q")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
             r = []
             for match in self.rx_vlan_dot1q.finditer(vlans):
                 vlan_id = int(match.group("vlan_id"))
@@ -77,8 +77,8 @@ class Script(BaseScript):
         r = []
         try:
             vlans = self.cli("show vlans")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_5350_vlans.finditer(vlans):
             vlan_id = int(match.group("vlan_id"))
             r.append({"vlan_id": vlan_id})

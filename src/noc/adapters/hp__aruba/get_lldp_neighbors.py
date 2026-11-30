@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -108,8 +108,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             v = self.cli("show lldp neighbor-info detail")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         neighbors = defaultdict(list)  # Neighbor -> data map
         for li in self.rx_nei_splitter.split(v):
             port = parse_kv({"port": "local_interface", "neighbor entries": "neighbors_count"}, li)

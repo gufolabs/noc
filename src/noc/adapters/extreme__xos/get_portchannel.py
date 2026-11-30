@@ -31,8 +31,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             t = self.cli("show sharing")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         r = []
         if "Load Sharing Monitor" in t:
             # @todo LAG name is same on interface name
@@ -68,8 +68,8 @@ class Script(BaseScript):
                         mem = self.cli(
                             f"show port {match.group('trunk')} information detail | include Members"
                         )
-                    except self.CLISyntaxError:
-                        raise self.NotSupportedError()
+                    except self.CLISyntaxError as e:
+                        raise self.NotSupportedError() from e
                     memmatch = self.rx_sh_member.search(mem)
                     if memmatch:
                         tr_members = self.expand_interface_range(memmatch.group("members"))

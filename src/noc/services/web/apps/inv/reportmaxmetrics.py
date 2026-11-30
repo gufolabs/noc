@@ -362,7 +362,7 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
 
         for mo_bi in ifaces_metrics:
             mo_id = moss[int(mo_bi)]
-            mo_ids = getattr(mo_id, "object_id")
+            mo_ids = mo_id.object_id
 
             for i in ifaces_metrics[mo_bi]:
                 if not exclude_zero:
@@ -380,12 +380,12 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
 
                 row2 = [
                     mo_ids,
-                    getattr(mo_id, "object_name"),
-                    getattr(mo_id, "object_address"),
-                    getattr(mo_id, "object_platform"),
-                    getattr(mo_id, "object_adm_domain"),
-                    getattr(mo_id, "object_segment"),
-                    getattr(mo_id, "object_container"),
+                    mo_id.object_name,
+                    mo_id.object_address,
+                    mo_id.object_platform,
+                    mo_id.object_adm_domain,
+                    mo_id.object_segment,
+                    mo_id.object_container,
                     i,
                     ifaces_metrics[mo_bi][i]["description"],
                     ifaces_metrics[mo_bi][i]["bandwidth"],

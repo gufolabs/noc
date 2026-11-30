@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,8 +27,8 @@ class Script(BaseScript):
         try:
             mac = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.9.0")
             return {"first_chassis_mac": mac, "last_chassis_mac": mac}
-        except SNMPError:
-            raise NotImplementedError
+        except SNMPError as e:
+            raise NotImplementedError from e
 
     def execute_cli(self, **kwargs):
         match = self.rx_mac.search(self.cli("show network", cached=True))

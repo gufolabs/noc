@@ -18,6 +18,6 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         try:
             c = self.cli("display diagnostic-information")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         return smart_text(c, errors="ignore").encode()

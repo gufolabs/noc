@@ -85,18 +85,18 @@ class BaseCLI:
             metrics["cli_connection", ("proto", self.name)] += 1
             await self.stream.connect(address, self.script.credentials.get("cli_port"))
             metrics["cli_connection_success", ("proto", self.name)] += 1
-        except ConnectionRefusedError:
+        except ConnectionRefusedError as e:
             self.logger.debug("Connection refused")
             metrics["cli_connection_refused", ("proto", self.name)] += 1
             # Check connection by stream exist, that delete it
             self.stream = None
-            raise ConnectionRefusedError
-        except TimeoutError:
+            raise ConnectionRefusedError from e
+        except TimeoutError as e:
             self.logger.debug("Connection timeout")
             metrics["cli_connection_timeout", ("proto", self.name)] += 1
             # Check connection by stream exist, that delete it
             self.stream = None
-            raise ConnectionRefusedError("Connection timeout")
+            raise ConnectionRefusedError("Connection timeout") from e
         self.logger.debug("Connected")
         await self.stream.startup()
 
