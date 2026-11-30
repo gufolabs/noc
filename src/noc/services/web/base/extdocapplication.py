@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+import re
 import uuid
 from functools import reduce
 from pathlib import Path
@@ -43,7 +44,6 @@ from noc.core.mongo.fields import (
 )
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int, is_uuid
-from noc.main.models.doccategory import DocCategory
 from noc.main.models.label import Label
 from noc.models import get_model_id
 from noc.sa.interfaces.base import (
@@ -61,7 +61,89 @@ from noc.sa.interfaces.base import (
 from .api import api, view
 from .extapplication import ExtApplication
 
-__all__ = ["ExtDocApplication", "api", "view"]
+__all__ = ["CategoryTreeMixin", "ExtDocApplication", "api", "view"]
+
+CATEGORY_SEPARATOR = " | "
+
+
+def category_name(name: str) -> str:
+    """
+    Get direct category of a document by its name.
+
+    The category is everything up to the last " | " separator,
+    so "Network | LLDP" for "Network | LLDP | Vlan_Absent".
+    Names without a separator are their own category.
+
+    Args:
+        name: Document name
+
+    Returns:
+        Category path
+    """
+    return name.rsplit(CATEGORY_SEPARATOR, 1)[0] if CATEGORY_SEPARATOR in name else name
+
+
+def category_regex(category: str) -> str:
+    """
+    Build an anchored name regex matching a category.
+
+    Matches documents whose direct category is the given path:
+    the category itself and its direct children only.
+    "Network | LLDP" matches "Network | LLDP" and "Network | LLDP | X",
+    but not "Network | LLDP | X | Y".
+
+    Args:
+        category: Category path
+
+    Returns:
+        Regular expression for the ``name`` field
+    """
+    sep = re.escape(CATEGORY_SEPARATOR)
+    return rf"^{re.escape(category)}($|{sep}(?!.*{sep}).*)$"
+
+
+class CategoryTreeMixin:
+    """
+    Name-derived category tree for ExtDocApplication subclasses.
+
+    The category is a pure function of the document name, so no separate
+    category entity or field is required. Tree node id is the category
+    path itself; the ``category`` grid filter is translated into a name query.
+    """
+
+    def cleaned_query(self, q):
+        if "category" in q:
+            q["name__regex"] = category_regex(str(q["category"]))
+            del q["category"]
+        return super().cleaned_query(q)
+
+    @api.get(r"^tree_lookup/$", access="lookup")
+    def api_lookup_tree(self, request):
+        names = [d.name for d in self.model.objects.only("name") if d.name]
+        data = self.get_category_nodes(names, request.GET.get("parent"))
+        return {"total": len(data), "status": True, "data": data}
+
+    @staticmethod
+    def get_category_nodes(names: list[str], parent: str | None = None) -> list[dict]:
+        """
+        Compute category tree nodes for a level.
+
+        Args:
+            names: Document names
+            parent: Parent node path, or None for the root level
+
+        Returns:
+            List of {"id": category path, "label": node label} pairs
+        """
+        if parent is None:
+            nodes = {n.split(CATEGORY_SEPARATOR)[0] for n in names}
+            return [{"id": i, "label": i} for i in sorted(nodes)]
+        prefix = parent + CATEGORY_SEPARATOR
+        nodes = set()
+        for n in names:
+            if n.startswith(prefix):
+                nodes.add(prefix + n[len(prefix) :].split(CATEGORY_SEPARATOR)[0])
+        return [{"id": i, "label": i.rsplit(CATEGORY_SEPARATOR, 1)[-1]} for i in sorted(nodes)]
 
 
 class ExtDocApplication(ExtApplication):
@@ -449,8 +531,6 @@ class ExtDocApplication(ExtApplication):
             qs = {f"{self.parent_field}__exists": False}
         else:
             qs = {f"{self.parent_field}": parent}
-        if model == DocCategory:
-            qs["type"] = self.model._meta["collection"]
         data = model.objects.filter(**qs)
         ordering = self.default_ordering
         if ordering:

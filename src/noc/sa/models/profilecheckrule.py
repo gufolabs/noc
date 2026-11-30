@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ProfileCheckRule
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,7 +24,6 @@ from pymongo import ReadPreference
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.main.models.doccategory import CategoryMixin
 from noc.sa.models.profile import Profile
 
 rules_lock = Lock()
@@ -65,7 +64,7 @@ class SuggestProfile:
         return self.method, self.param, self.preference
 
 
-class ProfileCheckRule(CategoryMixin, Document):
+class ProfileCheckRule(Document):
     meta = {
         "collection": "noc.profilecheckrules",
         "strict": False,

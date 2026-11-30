@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MetricType model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -45,7 +45,6 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.inv.models.capability import Capability
-from noc.main.models.doccategory import CategoryMixin
 
 from .measurementunits import MeasurementUnits
 from .metricscope import MetricScope
@@ -109,7 +108,7 @@ class CollectorMappingItem(EmbeddedDocument):
         ("pm.MetricAction", "compose_metric_type"),
     ]
 )
-class MetricType(CategoryMixin, Document):
+class MetricType(Document):
     meta = {
         "collection": "noc.metrictypes",
         "strict": False,

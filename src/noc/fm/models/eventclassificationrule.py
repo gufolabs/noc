@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EventClassificationRule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -40,7 +40,6 @@ from noc.core.prettyjson import to_json
 from noc.core.profile.loader import loader as profile_loader
 from noc.fm.models.enumeration import Enumeration
 from noc.fm.models.mib import MIB
-from noc.main.models.doccategory import CategoryMixin
 from noc.sa.models.profile import GENERIC_PROFILE, Profile
 
 from .eventclass import EventClass
@@ -129,7 +128,7 @@ class EventClassificationTestCase(EmbeddedDocument):
 
 
 @change
-class EventClassificationRule(CategoryMixin, Document):
+class EventClassificationRule(Document):
     """
     Classification rules
     """

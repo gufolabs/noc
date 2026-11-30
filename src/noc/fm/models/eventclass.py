@@ -41,7 +41,6 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.models.valuetype import ValueType
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
-from noc.main.models.doccategory import CategoryMixin
 
 from .alarmclass import AlarmClass
 
@@ -175,7 +174,7 @@ class EventPlugin(EmbeddedDocument):
         ("fm.ActiveEvent", "event_class"),
     ]
 )
-class EventClass(CategoryMixin, Document):
+class EventClass(Document):
     """
     Event class
     """

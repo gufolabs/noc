@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ObjectModel model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -44,7 +44,6 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.main.models.doccategory import CategoryMixin
 from noc.main.models.glyph import Glyph
 from noc.main.models.label import Label
 from noc.pm.models.measurementunits import MeasurementUnits
@@ -474,7 +473,7 @@ class ObjectModelSensor(EmbeddedDocument):
 @change
 @on_delete_check(check=[("inv.ModelMapping", "model"), ("inv.Object", "model")])
 @on_save
-class ObjectModel(CategoryMixin, Document):
+class ObjectModel(Document):
     """
     Equipment vendor
     """
