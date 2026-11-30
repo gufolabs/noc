@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_vlans
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ class Script(BaseScript):
     name = "Cisco.SMB.get_vlans"
     interface = IGetVlans
 
-    rx_vlan_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+.*$", re.MULTILINE)
+    rx_vlan_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+", re.MULTILINE)
 
     def extract_vlans(self, data):
         return [

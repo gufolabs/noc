@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,11 +19,11 @@ class Script(BaseScript):
     interface = IGetARP
 
     rx_line = re.compile(
-        r"^(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<mac>\S+)\s+(?P<interface>\S+)\s*\n",
+        r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+(?P<interface>\S+)\s*\n",
         re.MULTILINE,
     )
     rx_line2 = re.compile(
-        r"^(?P<mac>\S+)\s+(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<interface>\S+)\s*\n",
+        r"^(?P<mac>\S+)\s+(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<interface>\S+)\s*\n",
         re.MULTILINE,
     )
 

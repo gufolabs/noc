@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # UTST.ONU.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Script(BaseScript):
     cache = True
     interface = IGetInterfaces
 
-    rx_int1 = re.compile(r"(?P<ifname>lan[0-9]|ge|uplink)", re.MULTILINE)
+    rx_int1 = re.compile(r"(?P<ifname>lan\d|ge|uplink)", re.MULTILINE)
 
     rx_int2 = re.compile(
         r"^(?P<ifname>\d+):\s+(?P<admin_status>\S+)\s+(?P<oper_status>\S+)?", re.MULTILINE

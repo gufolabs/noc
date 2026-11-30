@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.Linux.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,8 @@ class Script(BaseScript):
     interface = IPing
 
     rx_result = re.compile(
-        r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) (packets received|received),+( |\+\d+ errors, )+\d+% packet loss",
+        r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) (packets received|received)"
+        r", (?:\+\d+ errors, )?\d+% packet loss",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
     rx_stat = re.compile(

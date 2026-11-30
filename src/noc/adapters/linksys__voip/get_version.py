@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.VoIP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,10 +20,10 @@ class Script(BaseScript):
     interface = IGetVersion
 
     rx_platform = re.compile(
-        r"^Product Name:+(?P<platform>\S+)+Serial Number:+(?P<serial>\S+)$", re.MULTILINE
+        r"^Product Name:(?P<platform>\S+)Serial Number:(?P<serial>\S+)$", re.MULTILINE
     )
     rx_version = re.compile(
-        r"^Software Version:+(?P<version>\S+)+Hardware Version:+(?P<hardware>\S+)$",
+        r"^Software Version:(?P<version>\S+)Hardware Version:(?P<hardware>\S+)$",
         re.MULTILINE,
     )
 

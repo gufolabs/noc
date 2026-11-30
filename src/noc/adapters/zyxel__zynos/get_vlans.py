@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ class Script(BaseScript):
     name = "Zyxel.ZyNOS.get_vlans"
     interface = IGetVlans
 
-    rx_vlan = re.compile(r"^\s*\d+\s+(?P<vlan_id>\d+)\s+.*$", re.MULTILINE)
+    rx_vlan = re.compile(r"^\s*\d+\s+(?P<vlan_id>\d+)\s+", re.MULTILINE)
     rx_vlan_name = re.compile(r"^\s+Name\s+:(?P<name>.*)$", re.MULTILINE)
 
     def execute(self):

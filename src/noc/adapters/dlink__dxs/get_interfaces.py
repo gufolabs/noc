@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -145,7 +145,7 @@ class Script(BaseScript):
     rx_pim = re.compile(r"(?P<ipif>\S+)\s+\S+\s+\S+\s+\d+\s+\d+\s+\S+\s+Enabled\s+")
     rx_igmp = re.compile(r"(?P<ipif>\S+)\s+\S+\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+Enabled\s+")
     rx_dvmrp = re.compile(r"(?P<ipif>\S+)\s+\S+\s+\d+\s+\d+\s+\d+\s+Enabled\s+")
-    rx_gvrp = re.compile(r"^ (?P<port>\d+(?:[:/]\d+)?)\s+\d+\s+Enabled")
+    rx_gvrp = re.compile(r"^ (?P<port>\d+(?:[:/]\d+)?)\s+\d+\s+Enabled", re.MULTILINE)
     rx_stp = re.compile(
         r"Port Index\s+: (?P<port>\d+(?:[:/]\d+)?)\s+.+?"
         r"Port STP (: )?(?P<state>[Ee]nabled|[Dd]isabled)"

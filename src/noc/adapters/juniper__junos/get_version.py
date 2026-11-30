@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,15 +17,13 @@ class Script(BaseScript):
     cache = True
     interface = IGetVersion
 
-    rx_ver = re.compile(
-        r"^Model:\s+(?P<platform>\S+)\s*\n^Junos: (?P<version>\S+[0-9])", re.MULTILINE
-    )
+    rx_ver = re.compile(r"^Model:\s+(?P<platform>\S+)\s*\n^Junos: (?P<version>\S+\d)", re.MULTILINE)
     rx_ver2 = re.compile(
         r"^Model:\s+(?P<platform>\S+)\s*\n^JUNOS .*? \[(?P<version>\S+)\]", re.MULTILINE
     )
     # JUNOS .*? \[(?P<version>[^\]]+)\]",
     rx_snmp_ver = re.compile(
-        r"Juniper Networks, Inc.\s+(?P<platform>\S+).+?JUNOS\s+(?P<version>\S+[0-9])"
+        r"Juniper Networks, Inc.\s+(?P<platform>\S+).+?JUNOS\s+(?P<version>\S+\d)"
     )
     rx_serial = re.compile(r"Chassis\s+(?P<serial>\w+)\s", re.MULTILINE)
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ class Script(BaseScript):
     interface = IGetPortchannel
 
     # Member 0 : GigabitEthernet0/2 , Full-duplex, 1000Mb/s
-    rx_po2_members = re.compile(r"^\s+Member\s+\d+\s+:\s+(?P<interface>.+?)\s+.*$")
+    rx_po2_members = re.compile(r"^\s+Member\s+\d+\s+:\s+(?P<interface>.+?)\s+")
 
     def execute(self):
         r = []

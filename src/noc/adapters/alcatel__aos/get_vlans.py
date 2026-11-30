@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_vlans
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,9 +13,9 @@ from noc.core.script.base import BaseScript
 from noc.sa.interfaces.igetvlans import IGetVlans
 
 rx_vlan_line = re.compile(
-    r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+o(?:n|ff)\s+(?P<name>(\S+\s*)+?)\s*$"
+    r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+o(?:n|ff)\s+(?P<name>\S+(?:\s+\S+)*)\s*$"
 )
-rx_vlan1_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+(?P<name>(\S+\s*)+?)\s*$")
+rx_vlan1_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+(?P<name>\S+(?:\s+\S+)*)\s*$")
 
 
 class Script(BaseScript):

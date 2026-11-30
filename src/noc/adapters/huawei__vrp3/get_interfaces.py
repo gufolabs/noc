@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP3.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ class Script(BaseScript):
         r"^\s*IP address\s*:\s+(?P<ip>\S+)\s*\n^\s*Subnet mask\s*:\s+(?P<mask>\S+)\s*\n",
         re.MULTILINE,
     )
-    rx_vlan = re.compile(r"^\s+Inband VLAN is\s+(?P<vlanid>\d+)")
+    rx_vlan = re.compile(r"^\s+Inband VLAN is\s+(?P<vlanid>\d+)", re.MULTILINE)
     rx_pvc = re.compile(
         r"^\s*\d+\s+(?P<ifname>\S+\s+\d+/\d+/\d+)\s+(?P<vpi>\d+)\s+"
         r"(?P<vci>\d+)\s+LAN\s+0/0/(?P<vlan>\d+)(?:\(\S+\)|)\s+\S+\s+\S+\s+\d+\s+\d+\s*\n",
@@ -50,7 +50,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    rx_ma5103_mac = re.compile(r"^\s*Current MAC address of active mainboard:\s+(?P<mac>\S+)")
+    rx_ma5103_mac = re.compile(
+        r"^\s*Current MAC address of active mainboard:\s+(?P<mac>\S+)", re.MULTILINE
+    )
     rx_ma5103_ip = re.compile(r"^\s*\d+\s+Ethernet\s+(?P<ip>\S+)\s+(?P<mask>\S+)\s+", re.MULTILINE)
 
     def get_ma5103(self):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DFL.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ class Script(BaseScript):
     interface = IGetARP
     rx_iface = re.compile(r"^ARP cache of iface (?P<interface>\S+)")
     rx_line = re.compile(
-        r"^\s+\S+\s+(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+=\s+(?P<mac>\S+)\s+Expire=\d+$",
+        r"^\s+\S+\s+(?P<ip>\d+\.\d+\.\d+\.\d+)\s+=\s+(?P<mac>\S+)\s+Expire=\d+$",
         re.MULTILINE,
     )
 

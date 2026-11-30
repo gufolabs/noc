@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Fortinet.Fortigate.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,10 +18,8 @@ class Script(BaseScript):
     cache = True
     interface = IGetVersion
 
-    rx_ver = re.compile(
-        r"Version:\s+(?P<platform>\S+)+\ (?P<version>\S+)", re.MULTILINE | re.DOTALL
-    )
-    rx_snmp_ver = re.compile(r"(?P<platform>\S+)+\ (?P<version>\S+)")
+    rx_ver = re.compile(r"Version:\s+(?P<platform>\S+)\ (?P<version>\S+)", re.MULTILINE | re.DOTALL)
+    rx_snmp_ver = re.compile(r"(?P<platform>\S+)\ (?P<version>\S+)")
 
     def execute_snmp(self):
         try:

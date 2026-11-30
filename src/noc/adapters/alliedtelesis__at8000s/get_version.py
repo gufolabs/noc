@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
     rx_platform = re.compile(r"^\s*System Description:\s+(?P<platform>.+)\n", re.MULTILINE)
-    rx_serial = re.compile(r"^\s*Serial number : (?P<serial>\S+)")
+    rx_serial = re.compile(r"^\s*Serial number : (?P<serial>\S+)", re.MULTILINE)
 
     def execute(self):
         v = self.cli("show version", cached=True)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR_eNOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class Script(BaseScript):
         r"(^Vlan MAC \S+\s*\n)?"
         r"^Soft[Ww]are Version (?P<version>\S+)\s*\n"
         r"^BootRom Version (?P<bootprom>\S+).*\n"
-        r"^Hard[Ww]are Version (?P<hardware>\S+)*\n"
+        r"^Hard[Ww]are Version (?P<hardware>\S+)?\n"
         r"^CPLD Version.*\n"
         r"^Serial No.: (?P<serial>\S+)\s*\n",
         re.MULTILINE,

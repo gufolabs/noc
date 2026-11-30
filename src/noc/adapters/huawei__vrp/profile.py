@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei,VRP profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -207,7 +207,7 @@ class Profile(BaseProfile):
         "Global-VE": "SVI",
     }
 
-    rx_iftype = re.compile(r"^(\D+?|\d{2,3}\S+?)\d+.*$")
+    rx_iftype = re.compile(r"^(\D+?|\d{2,3}\S+?)\d+")
 
     @classmethod
     def get_interface_type(cls, name):

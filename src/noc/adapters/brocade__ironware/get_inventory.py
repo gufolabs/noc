@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,11 +46,6 @@ class Script(BaseScript):
         re.DOTALL | re.IGNORECASE | re.MULTILINE,
     )
     rx_media_old = re.compile(r"(?P<port>\d/\d+):(?P<media>\S+)")
-    rx_media_sx = re.compile(
-        r"Port\s*(\d+/\d+):\s*Type\s*:\s*([A-Za-z\(\)0-9\- +]*)\s*?\n"
-        r"(\s*\S+\s*)*?\n\s*Part\S\s*:\s*(\S+)\s*Serial\S\s*:\s*(\S+)",
-        re.DOTALL | re.IGNORECASE,
-    )
     rx_media_rx = re.compile(
         r"Port\s*(\d*/\d*):\s*Type\s*:\s*([ A-Za-z0-9\-/\(\)]+)\s*"
         r"Vendor:\s*\S+\s*,\s*"

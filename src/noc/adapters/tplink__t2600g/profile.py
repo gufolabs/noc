@@ -2,7 +2,7 @@
 # Vendor: TPLink
 # OS:     T2600G
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class Profile(BaseProfile):
     command_exit = "exit"
     command_save_config = "copy running-config startup-config\n"
     requires_netmask_conversion = True
-    rx_ifname = re.compile(r"^((?P<type>Gi|Te|.*)\d\/\d\/)*(?P<number>\d+).*$")
+    rx_ifname = re.compile(r"^((?P<type>Gi|Te|.*)\d\/\d\/)*(?P<number>\d+)")
     matchers = {"is_platform_T2600G": {"platform": {"$regex": r"T2600G.*"}}}
 
     config_tokenizer = "indent"

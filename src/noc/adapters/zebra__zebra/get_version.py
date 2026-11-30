@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zebra.Zebra.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ class Script(BaseScript):
     cache = True
     interface = IGetVersion
 
-    rx_ver = re.compile(r"^(?P<platfrom>\S+)\s+(?P<version>\S+)\s+.*$", re.MULTILINE)
+    rx_ver = re.compile(r"^(?P<platfrom>\S+)\s+(?P<version>\S+)\s+", re.MULTILINE)
 
     def execute(self):
         v = self.cli("show version", cached=True)

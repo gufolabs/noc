@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,9 +16,7 @@ from noc.sa.interfaces.igetarp import IGetARP
 class Script(BaseScript):
     name = "Zyxel.ZyNOS.get_arp"
     interface = IGetARP
-    rx_arp = re.compile(
-        r"^\s+\d+\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+(?P<interface>\d+).*$", re.MULTILINE
-    )
+    rx_arp = re.compile(r"^\s+\d+\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+(?P<interface>\d+)", re.MULTILINE)
 
     def execute(self):
         arp = self.cli("show ip arp")

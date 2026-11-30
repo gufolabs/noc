@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DVG.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ class Script(BaseScript):
     # Always try SNMP first
     always_prefer = "S"
 
-    rx_mac1 = re.compile(r"^WAN MAC \[+(?P<mac>\S+)+\]$", re.MULTILINE)
+    rx_mac1 = re.compile(r"^WAN MAC \[(?P<mac>\S+)\]$", re.MULTILINE)
     rx_mac2 = re.compile(r"Link encap:Ethernet\s+HWaddr (?P<mac>\S+)")
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 2]]}
 

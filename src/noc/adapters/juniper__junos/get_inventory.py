@@ -45,7 +45,7 @@ class Script(BaseScript):
         r"(?P<wave_length>n/a|\d+ nm)\s+.+\n",
         re.MULTILINE,
     )
-    rx_num = re.compile(r"(?P<num>[0-9]/[0-9*])/*")
+    rx_num = re.compile(r"(?P<num>\d/[0-9*])/*")
 
     TYPE_MAP = {
         "CHASSIS": "CHASSIS",

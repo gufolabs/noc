@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alentis.NetPing.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,9 +20,9 @@ class Script(BaseScript):
 
     rx_snmp = re.compile(r"^(?P<platform>\S+), FW v(?P<version>\S+)$")
 
-    rx_plat = re.compile(r"^var devname='+(?P<platform>.+)+';$", re.MULTILINE)
+    rx_plat = re.compile(r"^var devname='(?P<platform>.+)';$", re.MULTILINE)
 
-    rx_ver = re.compile(r"^var fwver='v+(?P<version>\S+)+';$", re.MULTILINE)
+    rx_ver = re.compile(r"^var fwver='v(?P<version>\S+)';$", re.MULTILINE)
 
     def execute(self):
         # Try SNMP first

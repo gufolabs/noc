@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,9 +16,7 @@ from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
 class Script(BaseScript):
     name = "Cisco.IOS.get_local_users"
     interface = IGetLocalUsers
-    rx_line = re.compile(
-        r"^username\s+(?P<username>\S+)(?:\s+.*privilege\s+(?P<privilege>\d+))?.*$"
-    )
+    rx_line = re.compile(r"^username\s+(?P<username>\S+)(?:\s+.*privilege\s+(?P<privilege>\d+))?")
 
     def execute(self):
         data = self.cli("show running-config | include ^username")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Script(BaseScript):
     interface = IGetPortchannel
 
     rx_trunk = re.compile(
-        r"^(?P<port>ch\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)+(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
+        r"^(?P<port>ch\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
         re.MULTILINE,
     )
 

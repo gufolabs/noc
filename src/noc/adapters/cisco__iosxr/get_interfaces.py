@@ -45,7 +45,7 @@ class Script(BaseScript):
     rx_hw = re.compile(r"^Hardware is (?P<hw>.+?)(?:, address is (?P<mac>\S+).*)?$")
 
     rx_vlan_id = re.compile(
-        r"^Encapsulation 802.1Q Virtual LAN, VLAN Id (?P<vlan>\d+),.*$", re.IGNORECASE
+        r"^Encapsulation 802.1Q Virtual LAN, VLAN Id (?P<vlan>\d+),", re.IGNORECASE
     )
 
     rx_bundle_member = re.compile(r"^(?P<name>\S+)\s+(?:Full|Half)-duplex\s+.+$", re.IGNORECASE)

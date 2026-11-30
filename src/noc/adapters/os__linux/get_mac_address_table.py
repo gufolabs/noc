@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.Linux.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ class Script(BaseScript):
 
     rx_vlan = re.compile(r"^(?P<interface>\S+)\s+\|+\s+(?P<vlan>\d+)\s+\|+\s+\S+$", re.MULTILINE)
     rx_bridge = re.compile(
-        r"^(?P<bridge>\S+)+(\s|\t)+\S+(\s|\t)+(no|yes)+(\s|\t)+(?P<interface>\S+)", re.MULTILINE
+        r"^(?P<bridge>\S+)(\s|\t)+\S+(\s|\t)+(no|yes)+(\s|\t)+(?P<interface>\S+)", re.MULTILINE
     )
     rx_bridge_int = re.compile(r"^\s+(?P<interface>\S+)", re.MULTILINE)
     rx_showmacs = re.compile(
