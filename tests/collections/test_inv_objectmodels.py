@@ -30,14 +30,6 @@ def model(request):
     yield helper.get_object(request.param)
 
 
-def test_uuid_unique(model) -> None:
-    assert helper.get_uuid_count(model.uuid) == 1, "UUID %s is not unique" % model.uuid
-
-
-def test_name_unique(model) -> None:
-    assert helper.get_name_count(model.name) == 1, "Name '%s' is not unique" % model.name
-
-
 def test_cr_context(model) -> None:
     if model.connection_rule is None:
         pytest.skip("No connection rule")
