@@ -89,9 +89,9 @@ jobs:
         # Set health checks to wait until postgres has started
         options: >-
           --health-cmd "pg_isready -U noc"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
           --mount type=tmpfs,dst=/var/lib/postgresql/data
         ports:
           - 5432:5432
