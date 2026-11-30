@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Annotated
+
 # Third-party modules
 from fastapi import APIRouter, Depends
 
@@ -20,7 +23,7 @@ router = APIRouter()
 
 
 @router.post("/api/login/revoke", tags=["login"])
-async def revoke(req: RevokeRequest, svc: LoginService = Depends(get_service)):
+async def revoke(req: RevokeRequest, svc: Annotated[LoginService, Depends(get_service)]):
     if req.access_token:
         try:
             get_user_from_jwt(req.access_token, audience="auth")

@@ -8,6 +8,7 @@
 # Python modules
 import asyncio
 import logging
+from typing import Annotated
 
 # Third-party modules
 import orjson
@@ -140,7 +141,7 @@ async def _iterdata(req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScri
 @router.post("/api/mrt/")
 async def api_mrt(
     req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScript],
-    current_user: User = Depends(get_current_user),
+    current_user: Annotated[User, Depends(get_current_user)],
 ):
     # Disable nginx proxy buffering
     headers = {"X-Accel-Buffering": "no"}

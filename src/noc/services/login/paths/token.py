@@ -8,6 +8,7 @@
 # Python modules
 import codecs
 from http import HTTPStatus
+from typing import Annotated
 
 # Third-party modules
 from fastapi import APIRouter, Depends, Header, Request
@@ -29,10 +30,10 @@ ta_TokenRequest = TypeAdapter(TokenRequest)
 @router.post("/api/login/token", response_model=TokenResponse, tags=["login"])
 async def token(
     request: Request,
+    svc: Annotated[LoginService, Depends(get_service)],
     # @todo: Find the way to pass req to openapi schema
     # req: TokenRequest,
-    authorization: str | None = Header(None, alias="Authorization"),
-    svc: LoginService = Depends(get_service),
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
 ):
     # NB: Some testing tools are dumb enough to support only application/x-www-form-urlencoded
     # kind of request. So we need this kind of
