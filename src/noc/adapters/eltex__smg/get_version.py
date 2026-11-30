@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.SMG.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ class Script(BaseScript):
             version = match.group("version")
             platform = "SMG-" + match.group("platform")
             return {"vendor": "Eltex", "platform": platform, "version": version}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError
 
     def execute_cli(self):
         self.cli("sh")

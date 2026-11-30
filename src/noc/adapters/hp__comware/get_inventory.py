@@ -59,5 +59,5 @@ class Script(BaseScript):
                     }
                 )
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return objects

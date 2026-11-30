@@ -831,7 +831,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
 
         Not implemented in Base Class
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     config_volatile = None
     """
@@ -999,7 +999,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         Returns:
             Login command
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_mml_command(self, cmd, **kwargs):
         """
@@ -1036,7 +1036,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         Returns:
             error code, error message
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def get_config_tokenizer(cls, object):

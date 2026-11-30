@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_copper_tdr_diag
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ class Script(BaseScript):
         elif status == "abnormal(unknown)":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         return {
             "pair": pair,
             "status": st,

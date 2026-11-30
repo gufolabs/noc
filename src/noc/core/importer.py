@@ -66,7 +66,7 @@ class NOCLoader(importlib.abc.Loader):
         Raises:
             ModuleNotFoundError: If module does not exist.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def is_package(self, fullname: str) -> bool:
         """

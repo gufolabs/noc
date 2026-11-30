@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -86,7 +86,7 @@ class Script(BaseScript):
                         r["attributes"] = {}
                     r["attributes"]["Serial Number"] = match.group("serial").strip()
                 return r
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = {
             "vendor": "ZyXEL",
             "platform": platform,

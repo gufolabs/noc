@@ -22,6 +22,6 @@ class Script(BaseScript):
                 config = self.cli("show running-config")
             except self.CLISyntaxError as e:
                 # MA5600 V100R011(MA5605) Version
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
             config = self.strip_first_lines(config, 3)
         return self.cleaned_config(config)

@@ -23,7 +23,7 @@ class Script(BaseScript):
                 try:
                     v = self.cli(f"show linkagg port {port}")
                 except self.CLISyntaxError as e:
-                    raise self.NotSupportedError() from e
+                    raise self.NotSupportedError from e
                 d = {
                     l.split(":", 1)[0].strip(): l.split(":", 1)[1].strip()
                     for l in v.splitlines()

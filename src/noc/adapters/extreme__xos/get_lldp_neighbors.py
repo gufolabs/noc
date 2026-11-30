@@ -70,7 +70,7 @@ class Script(BaseScript):
         try:
             lldp = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_lldp_nei.finditer(lldp):
             local_interface = match.group("interface")
             remote_chassis_id = match.group("chassis_id")

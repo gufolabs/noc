@@ -74,17 +74,17 @@ def test_decode_p_octetstring(raw: bytes, value: bytes) -> None:
 
 @pytest.mark.xfail
 def test_decode_p_t61_string() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_c_octetstring() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_c_t61_string() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.parametrize("raw", [b"\x00"])
@@ -109,27 +109,27 @@ def test_decode_p_oid(raw: bytes, value: str) -> None:
 
 @pytest.mark.xfail
 def test_decode_compressed_oid() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_sequence() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_implicit() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_set() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.xfail
 def test_decode_utctime() -> None:
-    raise NotImplementedError()
+    raise NotImplementedError
 
 
 @pytest.mark.parametrize(

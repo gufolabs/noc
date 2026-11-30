@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgevent
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ class CfgEventDataStream(DataStream):
         else:
             event_class = EventClass.get_by_id(oid)
         if not event_class:
-            raise KeyError()
+            raise KeyError
         r = EventClass.get_event_config(event_class)
         r["id"] = str(event_class.id)
         return r

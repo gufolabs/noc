@@ -80,7 +80,7 @@ class BaseCard:
                 return self.get_object(id)
             except self.model.DoesNotExist as e:
                 metrics["error", ("type", "no_such_object")] += 1
-                raise self.NotFoundError() from e
+                raise self.NotFoundError from e
         return None
 
     def get_data(self) -> dict[str, Any]:

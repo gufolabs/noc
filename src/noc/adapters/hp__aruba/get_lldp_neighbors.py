@@ -109,7 +109,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp neighbor-info detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         neighbors = defaultdict(list)  # Neighbor -> data map
         for li in self.rx_nei_splitter.split(v):
             port = parse_kv({"port": "local_interface", "neighbor entries": "neighbors_count"}, li)

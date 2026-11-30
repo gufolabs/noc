@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_copper_tdr_diag
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ class Script(BaseScript):
         elif status == "Not Support":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         if distance is not None:
             return {
                 "pair": pair,

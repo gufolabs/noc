@@ -229,7 +229,7 @@ class CfgTrapDataStream(DataStream):
             "object_profile__report_ping_attempts",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # dnszone DataStream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -43,7 +43,7 @@ class DNSZoneDataStream(DataStream):
     def get_object(cls, id):
         zone = DNSZone.objects.filter(id=id)[:1]
         if not zone:
-            raise KeyError()
+            raise KeyError
         zone = zone[0]
         return {
             "id": str(zone.id),

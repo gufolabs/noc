@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL98xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -59,4 +59,4 @@ class Script(BaseScript):
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")
         return r
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

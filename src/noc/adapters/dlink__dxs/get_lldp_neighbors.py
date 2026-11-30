@@ -188,7 +188,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote_ports mode normal")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_port.finditer(v):
             local_interface = match.group("port")
             i = {"local_interface": local_interface, "neighbors": []}

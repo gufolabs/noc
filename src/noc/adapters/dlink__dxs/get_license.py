@@ -25,6 +25,6 @@ class Script(BaseScript):
         try:
             c = self.cli("show dlms license")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         match = self.re_search(self.rx_lic, c)
         return {"license": match.group("license")}

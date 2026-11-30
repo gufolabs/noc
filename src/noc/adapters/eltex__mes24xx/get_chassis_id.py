@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Eltex.MES24xx.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -32,4 +32,4 @@ class Script(BaseScript):
         match = self.rx_mac2.search(v)
         if match and "This bridge is the root" in v:
             return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

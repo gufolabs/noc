@@ -196,7 +196,7 @@ class Script(BaseScript):
                     platform = match.group("part_no")
                     serial = None
                 else:
-                    raise self.NotSupportedError() from e
+                    raise self.NotSupportedError from e
         if c == "":
             c = self.cli("show version", cached=True)
         match = self.rx_version.search(c)

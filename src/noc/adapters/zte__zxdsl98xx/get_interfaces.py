@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL98xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -155,7 +155,7 @@ class Script(BaseScript):
                 }
                 interfaces.append(i)
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
         try:
             v = self.cli("show ip host")
             match = self.rx_ip_host.search(v)

@@ -109,7 +109,7 @@ class Profile(BaseProfile):
         r = self.platforms.get(v["platform"])
         if r:
             return r
-        raise NotSupportedError()
+        raise NotSupportedError
 
     rx_port = re.compile(
         r"^(?P<port>\d+)\s+"
@@ -143,7 +143,7 @@ class Profile(BaseProfile):
             else:
                 c = script.cli("show ports", cached=True)
         except script.CLISyntaxError as e:
-            raise script.NotSupportedError() from e
+            raise script.NotSupportedError from e
         objects.extend(
             {
                 "port": match.group("port"),

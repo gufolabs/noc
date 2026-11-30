@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgsyslog datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ class CfgSyslogDataStream(DataStream):
             "object_profile__syslog_archive_policy",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,

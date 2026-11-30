@@ -63,7 +63,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show interface switchport")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         v = "\n" + v
         v = self.rx_cont.sub(",", v)  # Unwind continuation lines
         # Get portchannel members

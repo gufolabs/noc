@@ -460,7 +460,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
                 if f._match(self, self.version):
                     return f(self, **kwargs)
                 # Raise error
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         # New SNMP/CLI API
         return self.call_method(
             cli_handler=self.execute_cli, snmp_handler=self.execute_snmp, **kwargs
@@ -718,7 +718,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             rx = re.compile(rx, flags)
         match = rx.search(s)
         if match is None:
-            raise UnexpectedResultError()
+            raise UnexpectedResultError
         return match
 
     def re_match(self, rx, s, flags=0):
@@ -731,7 +731,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             rx = re.compile(rx, flags)
         match = rx.match(s)
         if match is None:
-            raise UnexpectedResultError()
+            raise UnexpectedResultError
         return match
 
     _match_lines_cache = {}
@@ -765,7 +765,7 @@ class BaseScript(metaclass=BaseScriptMetaclass):
         for r in iter:
             if r.search(s):
                 return r
-        raise UnexpectedResultError()
+        raise UnexpectedResultError
 
     def hex_to_bin(self, s):
         """Convert hexadecimal string to boolean string.

@@ -46,7 +46,7 @@ class Script(BaseScript):
             # This is strange behavior, but it helps us
             v = self.blank_line.sub("", v)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for i in parse_table(
             v,
             allow_wrap=True,

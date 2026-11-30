@@ -25,7 +25,7 @@ class Script(BaseScript):
         try:
             t = self.cli("show link_aggregation")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return [
             {
                 "interface": f"T{match.group('trunk')}",

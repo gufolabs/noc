@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -137,7 +137,7 @@ class Script(BaseScript):
                 untagged = match.group("guntagged_vlan").strip()
                 tagged = match.group("gtagged_vlans").strip()
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             if not untagged:
                 untagged = 1
             if not tagged:

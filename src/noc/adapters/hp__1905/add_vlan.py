@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1905.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,4 +15,4 @@ class Script(BaseScript):
     interface = IAddVlan
 
     def execute(self, vlan_id, name, tagged_ports=None):
-        raise NotImplementedError()
+        raise NotImplementedError

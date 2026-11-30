@@ -37,7 +37,7 @@ class ServiceDataStream(DataStream):
     def get_object(cls, id):
         svc = Service.objects.filter(id=id).first()
         if not svc:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(svc.id),
             "$version": 1,

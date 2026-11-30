@@ -18,5 +18,5 @@ class Script(BaseScript):
         try:
             config = self.cli("show system config detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return self.cleaned_config(config)

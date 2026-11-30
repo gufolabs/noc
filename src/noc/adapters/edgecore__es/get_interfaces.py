@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ class Script(BaseScript):
 
         # Tested only ES3510MA, ES3510, ES3526XAv2, ES3528M, ES3552M, ES4612
         if self.is_platform_4626:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         # Get interface status
         for p in self.scripts.get_interface_status():

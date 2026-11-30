@@ -28,7 +28,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show sprom sup | include MAC")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         r = []
         for match in self.rx_mac.finditer(v):

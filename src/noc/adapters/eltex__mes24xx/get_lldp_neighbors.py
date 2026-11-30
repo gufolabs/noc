@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -87,7 +87,7 @@ class Script(BaseScript):
                     iface_name = names[int(port_num)]
             elif port_subtype == 3:
                 # Iface MAC address
-                raise NotImplementedError()
+                raise NotImplementedError
             elif port_subtype == 7 and port_id.isdigit():
                 # Iface local (ifindex)
                 iface_name = names[int(port_id)]
@@ -99,7 +99,7 @@ class Script(BaseScript):
             self.logger.warning(
                 "Not getting local LLDP port mappings. Check 1.0.8802.1.1.2.1.3.7 table"
             )
-            raise NotImplementedError()
+            raise NotImplementedError
         return r
 
     def execute_cli(self):

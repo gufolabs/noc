@@ -40,7 +40,7 @@ class Script(BaseScript):
         try:
             v = self.cli(cmd)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_port.finditer(v):
             i = {
                 "interface": match.group("port"),

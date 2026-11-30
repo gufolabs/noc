@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.TIMOS.ping
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -48,4 +48,4 @@ class Script(BaseScript):
         match = self.rx_result1.search(v)
         if match:
             return match.groupdict()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

@@ -73,7 +73,7 @@ class Script(BaseScript):
             try:
                 c = self.cli("show lldp ports")
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
             lldp.extend(match.group("ipif") for match in self.rx_lldp.finditer(c))
 
         descriptions = {}

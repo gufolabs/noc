@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # prefix datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class PrefixDataStream(DataStream):
     def get_object(cls, id):
         prefix = Prefix.objects.filter(id=id).first()
         if not prefix:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(prefix.id),
             "name": qs(prefix.name),

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Zhone.MXK.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ class Script(BaseScript):
         v = self.cli("list ether")
         match = self.rx_ether_count.search(v)
         if int(count_mac) != int(match.group("count")):
-            raise self.CLIOperationError()
+            raise self.CLIOperationError
         ifcount = 0
         v = self.cli("showlinestatus 1 a")
         for match in self.rx_ether_status.finditer(v):

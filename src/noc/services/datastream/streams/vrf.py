@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # vrf datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class VRFGroupDataStream(DataStream):
     def get_object(cls, id):
         vrf = VRF.objects.filter(id=id).first()
         if not vrf:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(vrf.id),
             "name": qs(vrf.name),

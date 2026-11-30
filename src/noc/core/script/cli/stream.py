@@ -136,7 +136,7 @@ class BaseStream:
                 sent = self.socket.send(data)
             except OSError as e:
                 self.logger.debug("Failed to write: %s", e)
-                raise TimeoutError() from e
+                raise TimeoutError from e
             data = data[sent:]
 
     def close(self):

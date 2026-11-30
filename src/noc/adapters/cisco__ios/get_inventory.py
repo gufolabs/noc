@@ -179,7 +179,7 @@ class Script(BaseScript):
                         "builtin": False,
                     }
                 ]
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return objects
 
     def get_transceivers(self, cmd):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgmetricscollector
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,5 +21,5 @@ class CfgMetricsCollectorDataStream(DataStream):
         mt = MetricType.get_by_id(id)
         cfg = MetricType.get_config(mt)
         if not mt:
-            raise KeyError()
+            raise KeyError
         return cfg

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ class Script(BaseScript):
 
         pmib = self.profile.get_pmib(self.scripts.get_version())
         if pmib is None:
-            raise NotImplementedError()
+            raise NotImplementedError
         for v in self.snmp.get_tables(
             [
                 pmib + ".8.1.3.1.1",

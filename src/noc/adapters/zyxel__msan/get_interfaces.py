@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -136,7 +136,7 @@ class Script(BaseScript):
                         if match1:
                             oper_status = match1.group("oper_status") != "down"
                         else:
-                            raise self.NotSupportedError()
+                            raise self.NotSupportedError
                     except self.CLISyntaxError:
                         has_enet = False
                         oper_status = admin_status

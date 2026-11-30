@@ -61,7 +61,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote-device all")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         v = v.replace("\n\n", "\n")
         for ll in parse_table(v, allow_extend=True):
             if not ll[0]:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # address datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class AddressDataStream(DataStream):
     def get_object(cls, id):
         address = Address.objects.filter(id=id).first()
         if not address:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(address.id),
             "name": qs(address.name),

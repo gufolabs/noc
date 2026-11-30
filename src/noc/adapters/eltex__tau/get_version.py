@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.TAU.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -104,4 +104,4 @@ class Script(BaseScript):
                 "version": version,
                 "attributes": {"Serial Number": serial},
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -253,7 +253,7 @@ class Script(BaseScript):
             elif ifname == "mgmt_eth":
                 iface["type"] = "management"
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             interfaces.append(iface)
 
         return [{"interfaces": interfaces}]

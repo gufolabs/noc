@@ -218,7 +218,7 @@ class DocumentReferenceDescriptor:
     def dereference_cached(self, value):
         obj = self.document.get_by_id(value)
         if not obj:
-            raise self.document.DoesNotExist()
+            raise self.document.DoesNotExist
         return obj
 
     def dereference_uncached(self, value):
@@ -250,7 +250,7 @@ class DocumentReferenceDescriptor:
                 # If NULL is an allowed value, return it.
                 if self.field.null:
                     return None
-                raise self.document.DoesNotExist() from e
+                raise self.document.DoesNotExist from e
             if not self.dereference:
                 self.set_dereference()
             rel_obj = self.dereference(val)

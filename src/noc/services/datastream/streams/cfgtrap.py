@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgtrap datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ class CfgTrapDataStream(DataStream):
             "object_profile__trapcollector_storm_threshold",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,

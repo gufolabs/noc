@@ -100,7 +100,7 @@ class Script(BaseScript):
             if r.search(s):
                 self.logger.debug("Match %d re", re_num)
                 return r
-        raise self.UnexpectedResultError()
+        raise self.UnexpectedResultError
 
     def fix_platform_name(self, platform):
         """
@@ -222,7 +222,7 @@ class Script(BaseScript):
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
-            raise NotImplementedError() from e
+            raise NotImplementedError from e
         platform, version, image = self.parse_version(v)
         if platform in self.BAD_PLATFORM:
             platform = self.snmp.get(

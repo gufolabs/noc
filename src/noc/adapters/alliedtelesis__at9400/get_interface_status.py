@@ -43,7 +43,7 @@ class Script(BaseScript):
         try:
             v = self.cli(f"show interface {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         r = []
         for s in self.rx_line.split(v)[1:]:

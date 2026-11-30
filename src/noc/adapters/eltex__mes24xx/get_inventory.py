@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ class Script(BaseScript):
                     elif code == "unknown":
                         part_no = "NoName | Transceiver | 1G | SFP"
                     else:
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
                 r["part_no"] = part_no
                 res.append(r)
         return res

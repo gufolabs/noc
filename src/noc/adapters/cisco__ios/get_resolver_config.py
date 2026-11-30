@@ -24,7 +24,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show running-config | include ip (name.server|domain.name|domain.list)")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = {"nameservers": []}
         for l in s.splitlines():
             match = self.rx_domain.search(l.strip())

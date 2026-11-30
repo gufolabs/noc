@@ -216,7 +216,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show interfaces")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         i = {"forwarding_instance": "default", "interfaces": [], "type": "physical"}
         switchports = {}
         for swp in self.scripts.get_switchport():

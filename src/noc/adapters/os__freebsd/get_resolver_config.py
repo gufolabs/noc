@@ -24,7 +24,7 @@ class Script(BaseScript):
         try:
             s = self.cli("cat /etc/resolv.conf")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = {"nameservers": []}
         for l in s.splitlines():
             match = self.rx_domain.search(l.strip())

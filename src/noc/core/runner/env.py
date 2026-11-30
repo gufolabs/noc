@@ -75,7 +75,7 @@ class Environment:
         """
         item = self.get(name)
         if item is None:
-            raise KeyError()
+            raise KeyError
         return item
 
     def __setitem__(self, name: str, value: str) -> None:

@@ -49,7 +49,7 @@ class Script(BaseScript):
         elif status == "Not Support":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         if distance is not None:
             return {
                 "pair": pair,
@@ -70,7 +70,7 @@ class Script(BaseScript):
         try:
             s = self.cli(f"cable_diag ports {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         test = s.splitlines()
         i = 0
         while i < len(test):

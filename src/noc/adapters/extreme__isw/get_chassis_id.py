@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.ISW.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,4 +26,4 @@ class Script(BaseScript):
             mac = match.group("mac").lower()
             return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

@@ -67,7 +67,7 @@ class Script(BaseScript):
                 if int(port_num) in names:
                     iface_name = names[int(port_num)]
                 else:
-                    raise NotImplementedError()
+                    raise NotImplementedError
             elif (
                 port_subtype == LLDP_PORT_SUBTYPE_LOCAL
                 and port_id.isdigit()
@@ -83,7 +83,7 @@ class Script(BaseScript):
             self.logger.warning(
                 "Not getting local LLDP port mappings. Check 1.0.8802.1.1.2.1.3.7 table"
             )
-            raise NotImplementedError()
+            raise NotImplementedError
         return r
 
     def get_snmp_remote_address(self) -> dict[str, IP]:

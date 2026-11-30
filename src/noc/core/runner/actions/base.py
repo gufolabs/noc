@@ -85,7 +85,7 @@ class BaseAction(metaclass=ActionMetaclass):
         Raises:
             ActionError
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @staticmethod
     def _clean_int(x: str) -> int:

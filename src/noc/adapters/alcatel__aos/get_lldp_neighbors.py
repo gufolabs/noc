@@ -43,7 +43,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote-system")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         v = "\n" + v
         # For each interface
         for s in self.rx_line.split(v)[1:]:

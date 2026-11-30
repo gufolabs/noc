@@ -28,7 +28,7 @@ class Script(BaseScript):
         try:
             data = self.cli("show ip dhcp snooping binding")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         now = dt.datetime.now()
         basetimestamp = int(time.mktime(now.timetuple()))
         r = []

@@ -34,7 +34,7 @@ class Script(BaseScript):
         try:
             macs = self.cli(cmd)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = []
         for ll in macs.splitlines():
             match = self.rx_line.match(ll.strip())

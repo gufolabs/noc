@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,4 +46,4 @@ class Script(BaseScript):
                 "version": match.group("version"),
                 "attributes": {"image": match.group("image")},
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

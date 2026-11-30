@@ -54,7 +54,7 @@ class Script(BaseScript):
         elif status == "Not Support":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         if distance is not None:
             return {
                 "pair": pair,
@@ -67,14 +67,14 @@ class Script(BaseScript):
     def execute(self, interface=None):
         r = []
         if self.match_version(DGS3100, version__lte="3.60.28"):
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         self.variance = 100
         if interface is None:
             interface = "all"
         try:
             s = self.cli(f"cable_diag ports {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         test = s.splitlines()
         i = 0
         while i < len(test):

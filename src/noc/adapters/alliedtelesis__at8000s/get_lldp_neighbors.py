@@ -30,7 +30,7 @@ class Script(BaseScript):
             # This is strange behavior, but it helps us
             v = self.blank_line.sub("", v)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         t = parse_table(v, allow_wrap=True, allow_extend=True)
         for i in t:
             chassis_id = i[1]

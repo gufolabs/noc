@@ -68,7 +68,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp-remote")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for section in v.split("\n\n"):
             if not section.strip():
                 continue

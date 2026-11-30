@@ -43,7 +43,7 @@ class Script(BaseScript):
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
-            raise NotImplementedError() from e
+            raise NotImplementedError from e
         if "TiMOS" in v:
             match = self.re_search(self.rx_ver_snmp, v)
             version = match.group("version")

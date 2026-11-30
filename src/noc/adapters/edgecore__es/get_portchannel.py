@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -59,4 +59,4 @@ class Script(BaseScript):
                     }
                 )
             return r
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

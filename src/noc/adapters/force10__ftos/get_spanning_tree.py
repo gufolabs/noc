@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -115,4 +115,4 @@ class Script(BaseScript):
         v = self.cli("show spanning-tree mst configuration")
         if v and not v.startswith("%"):
             return self.process_mstp()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

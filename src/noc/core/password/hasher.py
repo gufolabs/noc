@@ -142,12 +142,12 @@ class BaseHasher:
     @classmethod
     def encode(cls, password: str) -> str:
         """Encode password."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def verify(cls, password: str, encoded: str) -> bool:
         """Check password matches ecoded hash."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class UnsaltedMd5Hasher(BaseHasher):

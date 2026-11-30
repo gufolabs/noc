@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NSN.hiX56xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -196,7 +196,7 @@ class Script(BaseScript):
                 iface["type"] = "SVI"
                 sub["vlan_ids"] = [int(ifname[2:])]
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             if match.group("mac"):
                 iface["mac"] = match.group("mac")
                 sub["mac"] = match.group("mac")

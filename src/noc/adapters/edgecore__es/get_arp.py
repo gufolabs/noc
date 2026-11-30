@@ -40,4 +40,4 @@ class Script(BaseScript):
         try:
             return self.cli("show arp", list_re=self.rx_line)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e

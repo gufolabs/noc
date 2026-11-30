@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BDCOM.xPON.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,4 +26,4 @@ class Script(BaseScript):
         if match:
             mac = match.group("mac")
             return {"first_chassis_mac": mac, "last_chassis_mac": mac}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

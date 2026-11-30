@@ -40,7 +40,7 @@ class Script(BaseScript):
                 macs = self.cli(cmd)
             except self.CLISyntaxError as e:
                 # Not supported at all
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
         r = []
         for raw in macs.splitlines():
             raw = raw.strip()

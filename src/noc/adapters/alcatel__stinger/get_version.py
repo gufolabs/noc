@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.Stinger.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class Script(BaseScript):
         v = self.cli("version")
         match = self.rx_ver.search(v)
         if not match:
-            raise self.UnexpectedResultError()
+            raise self.UnexpectedResultError
         return {
             "vendor": "Alcatel",
             "version": match.group("version"),

@@ -49,7 +49,7 @@ class MODashboard(JinjaDashboard):
     def resolve_object(cls, object_id) -> ManagedObject:
         o = ManagedObject.objects.filter(Q(id=object_id) | Q(bi_id=object_id)).first()
         if not o:
-            raise cls.NotFound()
+            raise cls.NotFound
         return o
 
     def resolve_object_data(self, object):

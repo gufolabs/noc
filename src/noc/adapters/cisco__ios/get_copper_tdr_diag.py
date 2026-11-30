@@ -38,7 +38,7 @@ class Script(BaseScript):
         elif status == "Not Completed":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         p = {"A": 1, "B": 2, "C": 3, "D": 4}.get(pair)
         if variance is not None:
             return {
@@ -52,19 +52,19 @@ class Script(BaseScript):
     def execute(self, interface=None):
         r = []
         if interface is None:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         try:
             s = self.cli(f"test cable-diagnostics tdr interface {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         if s.startswith("% TDR test is not supported"):
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         time.sleep(5)
         try:
             s = self.cli(f"show cable-diagnostics tdr interface {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         test = s.splitlines()
         i = 0
@@ -74,7 +74,7 @@ class Script(BaseScript):
             if line.startswith("% TDR test was never run on") or line.startswith(
                 "% TDR test is not supported"
             ):
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
 
             match = self.rx_link.search(line)
             if not match:

@@ -28,7 +28,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote-device all")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         # For each interface
         for match in self.rx_line.finditer(v):
             i = {"local_interface": match.group("interface"), "neighbors": []}

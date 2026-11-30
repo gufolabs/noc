@@ -230,6 +230,7 @@ select = [
   "PTH", # flake8-use-pathlib
   "PYI", # flake8-pyi
   "RET", # flake8-return
+  "RSE", # flake8-raise
   "RUF", # ruff specific
   "SIM", # flake8-simplify
   "T10", # flake8-debugger

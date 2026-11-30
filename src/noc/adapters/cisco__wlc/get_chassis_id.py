@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.WLC.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,4 +33,4 @@ class Script(BaseScript):
     def execute_cli(self):
         if self.is_platform_5508:
             return self.execute_wlc5508()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

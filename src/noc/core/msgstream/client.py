@@ -321,4 +321,4 @@ class MessageStreamClient:
         Returns:
             Result of copy message from one topic to another.
         """
-        raise NotImplementedError()
+        raise NotImplementedError

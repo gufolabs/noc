@@ -188,7 +188,7 @@ class Command(BaseCommand):
             AFI = "IPv6"
             si_fields["ipv6_addresses"] = 1
         else:
-            raise NotImplementedError()
+            raise NotImplementedError
         for si in SubInterface._get_collection().find({"enabled_afi": AFI}, si_fields):
             if rd != self.get_rd(si["managed_object"], si.get("forwarding_instance")):
                 continue

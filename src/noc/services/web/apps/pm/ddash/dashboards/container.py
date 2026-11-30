@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Link's dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class ContainerDashboard(JinjaDashboard):
     def resolve_object(self, object):
         o = Object.get_by_id(object)
         if not o:
-            raise self.NotFound()
+            raise self.NotFound
         self.container = o
         return ManagedObject.objects.filter(container=o)
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Sumavision.EMR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class Script(BaseScript):
         data = self.http.get("/en/version_info.asp", use_basic=True)
         match = self.rx_ver.search(data)
         if not match:
-            raise self.UnexpectedResultError()
+            raise self.UnexpectedResultError
         version = match.group("ver")
         return {
             "vendor": "Sumavision",

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ class Script(BaseScript):
                     elif i[9] == "10GBase-ER":
                         r["part_no"] = "NoName | Transceiver | 10G | SFP+ ER"
                     else:
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
                 if i[8]:
                     r["revision"] = i[8]
                 res.append(r)

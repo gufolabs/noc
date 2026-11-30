@@ -133,5 +133,5 @@ class Script(BaseScript):
                 swport["tagged"] = tagged
                 r.append(swport)
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         return r

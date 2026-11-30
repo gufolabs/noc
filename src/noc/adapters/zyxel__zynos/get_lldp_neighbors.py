@@ -46,7 +46,7 @@ class Script(BaseScript):
         try:
             v = self.cli("sh lldp info remote")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         v = self.rx_summary_split.split(v)[1]
         lldp_interfaces = []
@@ -69,7 +69,7 @@ class Script(BaseScript):
             try:
                 v = self.cli(f"sh lldp info remote interface port-channel {local_if}")
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
 
             # Get remote port
             match = self.re_search(self.rx_remote_port, v)

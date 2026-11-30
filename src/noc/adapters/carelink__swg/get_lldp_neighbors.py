@@ -33,7 +33,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp info")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_line.finditer(v):
             chassis_id = match.group("chassis_id")
             if is_ipv4(chassis_id) or is_ipv6(chassis_id):

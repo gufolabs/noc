@@ -37,7 +37,7 @@ class AlarmCard(BaseCard):
         if set(self.get_user_domains()) & set(a.adm_path):
             return a
         metrics["error", ("type", "no_such_alarm")] += 1
-        raise self.NotFoundError()
+        raise self.NotFoundError
 
     def get_data(self):
         if not self.object:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # managedobject datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ class ManagedObjectDataStream(DataStream):
     def get_object(cls, id):
         mo: ManagedObject = ManagedObject.objects.filter(id=id).first()
         if not mo:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(id),
             "$version": 1,

@@ -56,7 +56,7 @@ class Script(BaseScript):
         try:
             v = self.cli("display eth-trunk")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         if "No valid trunk in the system" in v:
             return r
         pc_name = None

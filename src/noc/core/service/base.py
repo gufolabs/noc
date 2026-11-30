@@ -634,7 +634,7 @@ class BaseService:
                 self.watchdog_waiter = asyncio.Event()
                 self.loop.create_task(self.watchdog())
         else:
-            raise self.RegistrationError()
+            raise self.RegistrationError
 
     async def on_activate(self) -> None:
         """Called when service activated"""

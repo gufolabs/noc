@@ -32,7 +32,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote-device | begin LocalPort")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         if v:
             for match in self.rx_lldp.finditer(v):
                 local_port = match.group("local_port")

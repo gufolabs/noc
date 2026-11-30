@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BaseReportDatasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ class IsolatorClass:
         Last metthod
         :return:
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class AttributeIsolator(IsolatorClass):
@@ -158,7 +158,7 @@ class CapabilitiesIsolator(IsolatorClass):
         if hasattr(self, f"_{int(num)}_has"):
             a = getattr(self, f"_{int(num)}_has")
             return a(value)
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @staticmethod
     def f_has_links(num, value):
@@ -272,7 +272,7 @@ class StatusIsolator(IsolatorClass):
         if hasattr(self, f"_{int(num)}_is"):
             a = getattr(self, f"_{int(num)}_is")
             return a(value)
-        raise NotImplementedError()
+        raise NotImplementedError
 
     # @todo split to CLI porblem, SNMP (Access Problem) ... etc
     def is_p(self, num, value, inverse=False):

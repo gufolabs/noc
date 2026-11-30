@@ -404,7 +404,7 @@ class Action(Document):
     def execute_handler(self, obj, **kwargs):
         """Execute handler"""
         if not self.handler:
-            raise ValueError()
+            raise ValueError
         h = get_handler(self.handler)
         req: JobRequest | None = h(obj, **kwargs)
         req.submit()

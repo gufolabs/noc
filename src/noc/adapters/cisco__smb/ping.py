@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.ping
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class Script(BaseScript):
             cmd += f" size {int(size)}"
         if df:
             # no such option in CLI:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         pr = self.cli(cmd)
         match = self.rx_result.search(pr)
         return {

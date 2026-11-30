@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Access control
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Third-party modules
@@ -39,7 +39,7 @@ class Permission:
         For granular permissions obj=None
         means check user has application access
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def display(self, user):
         """

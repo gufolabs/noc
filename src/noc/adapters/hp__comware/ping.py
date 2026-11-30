@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -40,7 +40,7 @@ class Script(BaseScript):
         cmd = f"{cmd} {address}"
         match = self.rx_result.search(self.cli(cmd))
         if not match:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = {"success": int(match.group("success")), "count": int(match.group("count"))}
         if match.group("min"):
             r["min"] = match.group("min")

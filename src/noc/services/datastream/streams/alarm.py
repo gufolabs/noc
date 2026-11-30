@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # alarm datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class AlarmDataStream(DataStream):
     def get_object(cls, id):
         alarm = get_alarm(id)
         if not alarm:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(alarm.id),
             "$version": 1,

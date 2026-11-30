@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -66,4 +66,4 @@ class Script(BaseScript):
                     "Serial Number": match.group("serial"),
                 },
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

@@ -330,7 +330,7 @@ class Script(BaseScript):
                         plat = self.cli("show system", cached=True)
                         has_unit_command = False
                     else:
-                        raise self.NotSupportedError() from e
+                        raise self.NotSupportedError from e
                 if not self.is_has_image:
                     if has_unit_command:
                         try:

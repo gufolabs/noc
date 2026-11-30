@@ -33,7 +33,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lacp")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         system_mac = self.system_id.search(v).group(1)
         lags_table = self.profile.parse_table_struct(

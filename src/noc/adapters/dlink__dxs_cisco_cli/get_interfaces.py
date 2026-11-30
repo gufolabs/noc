@@ -116,7 +116,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show interfaces")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         switchports = {}  # interface -> (untagged, tagged)
         for swp in self.scripts.get_switchport():
             switchports[swp["interface"]] = (

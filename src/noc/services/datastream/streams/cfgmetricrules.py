@@ -20,5 +20,5 @@ class CfgMetricRuleDataStream(DataStream):
     def get_object(cls, id: str) -> dict[str, Any]:
         rule: MetricRule = MetricRule.objects.filter(id=id).first()
         if not rule or not rule.is_active or not rule.actions:
-            raise KeyError()
+            raise KeyError
         return MetricRule.get_config(rule)

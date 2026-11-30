@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # TT System with alarm groups
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023, The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -59,4 +59,4 @@ class BaseGroupTTSystem(BaseTTSystem):
             gtt_id: Group tt id, as returned by create_group_tt
             obj: Supported object's identifier
         """
-        raise NotImplementedError()
+        raise NotImplementedError

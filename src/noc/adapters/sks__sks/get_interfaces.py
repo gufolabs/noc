@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ class Script(BaseScript):
                                 sub["tagged_vlans"] = []
                     else:
                         # Need more examples
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
             if iface["type"] == "aggregated" and match.group("agg_list"):
                 for i in match.group("agg_list").split():
                     ifname = self.profile.convert_interface_name(i)

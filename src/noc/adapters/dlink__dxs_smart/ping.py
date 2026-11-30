@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,6 +27,6 @@ class Script(BaseScript):
             cmd = f"ping {address}"
             match = self.rx_result.search(self.cli(cmd))
             if not match:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             return {"success": match.group("success"), "count": match.group("count")}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

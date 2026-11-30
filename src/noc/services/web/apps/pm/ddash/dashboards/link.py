@@ -19,7 +19,7 @@ class LinkDashboard(JinjaDashboard):
         try:
             return Link.objects.get(id=object)
         except Link.DoesNotExist as e:
-            raise self.NotFound() from e
+            raise self.NotFound from e
 
     def get_context(self):
         mos = self.object
