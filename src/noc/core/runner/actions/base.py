@@ -49,13 +49,11 @@ class ActionMetaclass(type):
             if param.kind != param.KEYWORD_ONLY:
                 continue
             m.inputs[param.name] = (
-                not (param.default is param.empty)
-                or param.annotation == str | None
-                or param.annotation == str | None
+                param.default is not param.empty or param.annotation is str | None
             )
-            if param.annotation == int:
+            if param.annotation is int:
                 m.clean[param.name] = m._clean_int
-            elif param.annotation == bool:
+            elif param.annotation is bool:
                 m.clean[param.name] = m._clean_bool
         return m
 

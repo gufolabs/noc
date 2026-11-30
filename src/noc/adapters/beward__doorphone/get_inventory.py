@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ class Script(BaseScript):
         result = []
         for i in range(1, 4):
             oid = f"1.3.6.1.4.1.44490.1.5.2.{i}.0"
-            value = not self.snmp.get(oid) in (2, 3)  # 1 - "open", 2 - "close", 3 - "break"
+            value = self.snmp.get(oid) not in (2, 3)  # 1 - "open", 2 - "close", 3 - "break"
             name = door_sensor_map.get(int(oid.split(".")[-2]))
             sensor = {
                 "name": name,

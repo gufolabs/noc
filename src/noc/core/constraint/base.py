@@ -34,7 +34,7 @@ class BaseConstraint:
             True: if constraint satisfies condition.
             False: Otherwise.
         """
-        if type(self) != type(item):
+        if type(self) is not type(item):
             msg = f"Cannot satisfy {type(self)} over {type(item)}"
             raise ValueError(msg)
         return self == item

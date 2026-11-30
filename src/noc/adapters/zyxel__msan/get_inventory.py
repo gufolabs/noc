@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -60,7 +60,7 @@ class Script(BaseScript):
                 try:
                     cur_value = int(cur_value)
                     status = bool(cur_value)
-                except:
+                except Exception:
                     status = False
 
                 r.append(
@@ -85,7 +85,7 @@ class Script(BaseScript):
             try:
                 cur_value = int(cur_value)
                 status = bool(cur_value)
-            except:
+            except Exception:
                 status = False
             r.append(
                 {
@@ -110,7 +110,7 @@ class Script(BaseScript):
             try:
                 cur_value = int(cur_value)
                 status = bool(cur_value)
-            except:
+            except Exception:
                 status = False
             r.append(
                 {

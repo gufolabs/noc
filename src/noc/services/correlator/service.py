@@ -854,7 +854,7 @@ class CorrelatorService(BaseService):
             for t in self.triggers[a.alarm_class.id]:
                 try:
                     t.call(a)
-                except:
+                except Exception:
                     error_report()
 
     async def clear_alarm_from_rule(

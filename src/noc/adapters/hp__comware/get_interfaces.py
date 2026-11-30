@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -134,7 +134,7 @@ class Script(BaseScript):
             iftype = self.profile.get_interface_type(ifname)
             self.logger.info("Process interface: %s", ifname)
             o_status = r.get("oper_status", "").lower() == "up"
-            a_status = not "Administratively" in r.get("oper_status", "")
+            a_status = "Administratively" not in r.get("oper_status", "")
             name = ifname
             vlan_ids = 0
             if "." in ifname:
