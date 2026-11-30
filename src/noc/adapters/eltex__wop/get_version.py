@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.WOP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,8 +24,8 @@ class Script(BaseScript):
     def execute_snmp(self, **kwargs):
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
-        except self.snmp.SNMPError:
-            raise NotImplementedError
+        except self.snmp.SNMPError as e:
+            raise NotImplementedError from e
         match = self.rx_snmp_ver.search(v)
         if match:
             platform = match.group("platform")

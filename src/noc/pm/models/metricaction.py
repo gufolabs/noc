@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MetricAction model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -82,9 +82,9 @@ class MetricActionParam(EmbeddedDocument):
     def clean_value(self, value):
         validator = TYPE_MAP[self.type]
         if hasattr(validator, "min_value") and self.min_value:
-            setattr(validator, "min_value", self.min_value)
+            validator.min_value = self.min_value
         if hasattr(validator, "max_value") and self.max_value:
-            setattr(validator, "max_value", self.max_value)
+            validator.max_value = self.max_value
         return validator.clean(value)
 
 
@@ -212,14 +212,14 @@ class MetricAction(Document):
         try:
             get_fn(self.compose_expression)
         except SyntaxError as e:
-            raise ValidationError({"compose_expression": f"Syntax error {e}"})
+            raise ValidationError({"compose_expression": f"Syntax error {e}"}) from e
         except Exception as e:
-            raise ValidationError({"compose_expression": f"{e}"})
+            raise ValidationError({"compose_expression": f"{e}"}) from e
 
         try:
             metric_fields = get_vars(self.compose_expression)
         except Exception as e:
-            raise ValidationError({"compose_expression": str(e)})
+            raise ValidationError({"compose_expression": str(e)}) from e
         inputs = [mi.metric_type for mi in self.compose_inputs]
         for m_f in metric_fields:
             mt = MetricType.get_by_field_name(m_f, scope)

@@ -143,10 +143,10 @@ def get_user_from_jwt(token: str, audience: str | None = None) -> str:
         if not user:
             raise ValueError("Malformed token")
         return user
-    except ExpiredSignatureError:
-        raise ValueError("Expired token")
+    except ExpiredSignatureError as e:
+        raise ValueError("Expired token") from e
     except InvalidTokenError as e:
-        raise ValueError(str(e))
+        raise ValueError(str(e)) from e
 
 
 def get_exp_from_jwt(token: str, audience: str | None = None) -> int:
@@ -176,10 +176,10 @@ def get_exp_from_jwt(token: str, audience: str | None = None) -> int:
         if not exp:
             raise ValueError("Malformed token")
         return exp
-    except ExpiredSignatureError:
-        raise ValueError("Expired token")
+    except ExpiredSignatureError as e:
+        raise ValueError("Expired token") from e
     except InvalidTokenError as e:
-        raise ValueError(str(e))
+        raise ValueError(str(e)) from e
 
 
 def set_jwt_cookie(response: Response, user: str, /, expire: int | None = None) -> None:

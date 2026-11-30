@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ./noc wipe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -68,8 +68,8 @@ class Command(BaseCommand):
                 with self.log(f"Wiping '{o}':", True):
                     try:
                         wiper(o)
-                    except KeyboardInterrupt:
-                        raise CommandError("Interrupted. Wiping is not complete")
+                    except KeyboardInterrupt as e:
+                        raise CommandError("Interrupted. Wiping is not complete") from e
                     except Exception:
                         error_report()
 
@@ -118,8 +118,8 @@ class Command(BaseCommand):
                 with self.log(f"Wiping '{o}':", True):
                     try:
                         wiper(o)
-                    except KeyboardInterrupt:
-                        raise CommandError("Interrupted. Wiping is not complete")
+                    except KeyboardInterrupt as e:
+                        raise CommandError("Interrupted. Wiping is not complete") from e
                     except Exception:
                         error_report()
 

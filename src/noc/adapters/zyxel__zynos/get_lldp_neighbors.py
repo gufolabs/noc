@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -45,8 +45,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("sh lldp info remote")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
 
         v = self.rx_summary_split.split(v)[1]
         lldp_interfaces = []
@@ -68,8 +68,8 @@ class Script(BaseScript):
             # Get neighbor details
             try:
                 v = self.cli(f"sh lldp info remote interface port-channel {local_if}")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
 
             # Get remote port
             match = self.re_search(self.rx_remote_port, v)

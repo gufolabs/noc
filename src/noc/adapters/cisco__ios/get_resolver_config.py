@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_resolver_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ class Script(BaseScript):
     def execute(self):
         try:
             s = self.cli("show running-config | include ip (name.server|domain.name|domain.list)")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         r = {"nameservers": []}
         for l in s.splitlines():
             match = self.rx_domain.search(l.strip())

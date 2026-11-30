@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ASN.1 BER utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -60,7 +60,7 @@ class BERDecoder:
         try:
             type_dec = self.DECODERS[decoder_id]
             return type_dec(self, value), rest
-        except KeyError:
+        except KeyError as e:
             pt = "constructed" if is_constructed else "primitive"
             if is_implicit:
                 pt = f"implicit {pt}"
@@ -69,7 +69,7 @@ class BERDecoder:
             raise ValueError(
                 f"Cannot find BER decoder for {pt} class {tag} (0x{tag:X}): "
                 f"{codecs.encode(value, 'hex').decode()}"
-            )
+            ) from e
 
     def parse_eoc(self, msg):
         return None
@@ -145,8 +145,8 @@ class BERDecoder:
                     return float(msg[1:])  # 4.56
                 if f & 0x3F == 0x03:  # ISO 6093 NR3 form
                     return float(msg[1:])  # 0123e456
-            except ValueError:
-                raise ValueError(f"Invalid REAL representation: {msg[1:]}")
+            except ValueError as e:
+                raise ValueError(f"Invalid REAL representation: {msg[1:]}") from e
         elif f & 0x40:  # infinitive, 8.5.8
             return float("-inf" if f & 0x01 else "inf")
         else:

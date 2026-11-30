@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vendor model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -150,13 +150,13 @@ class Vendor(Document):
             vendor = Vendor(name=code, full_name=code, code=[code], uuid=uuid.uuid4())
             vendor.save()
             return vendor
-        except NotUniqueError:
+        except NotUniqueError as e:
             # Already created by concurrent process,
             # reread cached version
             vendor = Vendor._get_by_code(code)
             if vendor:
                 return vendor
-            raise ValueError("Vendor without code")
+            raise ValueError("Vendor without code") from e
 
     @classmethod
     def iter_lazy_labels(cls, vendor: Vendor):

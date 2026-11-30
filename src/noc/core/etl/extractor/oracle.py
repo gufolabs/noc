@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ORACLE Data Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -66,7 +66,8 @@ class ORACLEExtractor(SQLExtractor):
                 )
             else:
                 self.connect = cx_Oracle.connect(dsn, threaded=is_threaded)
-            os.environ = old_env  # Restore environment
+            os.environ.clear()
+            os.environ.update(old_env)  # Restore environment
         cursor = self.connect.cursor()
         if self.config.get("ORACLE_ARRAYSIZE"):
             cursor.arraysize = int(self.config["ORACLE_ARRAYSIZE"])

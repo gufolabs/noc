@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Base card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -78,9 +78,9 @@ class BaseCard:
         if self.model and id != "ajax":
             try:
                 return self.get_object(id)
-            except self.model.DoesNotExist:
+            except self.model.DoesNotExist as e:
                 metrics["error", ("type", "no_such_object")] += 1
-                raise self.NotFoundError()
+                raise self.NotFoundError() from e
         return None
 
     def get_data(self) -> dict[str, Any]:

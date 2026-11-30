@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Activator API
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ class ActivatorAPI(JSONRPCAPI):
             result = script.run()
         except script.ScriptError as e:
             metrics["error", ("type", "script_error")] += 1
-            raise APIError(f"Script error: {e.__doc__}")
+            raise APIError(f"Script error: {e.__doc__}") from e
         if not streaming or not result:
             if return_metrics:
                 return {"metrics": script.apply_metrics({}), "result": result}

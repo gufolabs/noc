@@ -18,6 +18,6 @@ class Script(BaseScript):
     def execute(self):
         try:
             c = self.cli("show tech-support")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         return smart_text(c, errors="ignore").encode()

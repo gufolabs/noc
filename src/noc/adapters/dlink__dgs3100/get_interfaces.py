@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -72,8 +72,8 @@ class Script(BaseScript):
         if lldp_enable:
             try:
                 c = self.cli("show lldp ports")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
             lldp.extend(match.group("ipif") for match in self.rx_lldp.finditer(c))
 
         descriptions = {}

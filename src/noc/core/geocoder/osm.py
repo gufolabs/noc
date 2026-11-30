@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OSM Nominatim Geocoder
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,8 +29,8 @@ class OSMNominatimGeocoder(BaseGeocoder):
             raise GeoCoderError(f"{code}: {response}")
         try:
             r = orjson.loads(response)
-        except ValueError:
-            raise GeoCoderError("Cannot decode result")
+        except ValueError as e:
+            raise GeoCoderError("Cannot decode result") from e
         for x in r:
             osm_cls = x.get("class")
             yield GeoCoderResult(

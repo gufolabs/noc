@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,8 +35,8 @@ class Script(BaseScript):
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
             match = self.rx_snmp_ver.search(v)
             r["platform"] = match.group("platform")
-        except self.snmp.TimeOutError:
-            raise self.NotSupportedError()
+        except self.snmp.TimeOutError as e:
+            raise self.NotSupportedError() from e
         try:
             s = self.cli("show switch", cached=True)
             match = self.rx_ver.search(s)
@@ -51,5 +51,5 @@ class Script(BaseScript):
                 }
             )
             return r
-        except Exception:
-            raise self.NotSupportedError()
+        except Exception as e:
+            raise self.NotSupportedError() from e

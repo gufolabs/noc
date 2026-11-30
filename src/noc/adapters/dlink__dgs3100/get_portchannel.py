@@ -32,8 +32,8 @@ class Script(BaseScript):
     def execute(self):
         try:
             c = self.cli("show link_aggregation")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         r = [
             {
                 "interface": f"ch{match.group('trunk')}",

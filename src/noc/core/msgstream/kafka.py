@@ -447,7 +447,7 @@ class KafkaClient:
             metrics["bytes_sent", ("topic", stream)] += len(value)
         except KafkaTimeoutError as e:
             logger.error("Timeout when sending to topic: %s", stream)
-            raise MsgStreamError(str(e))
+            raise MsgStreamError(str(e)) from e
         except MessageSizeTooLargeError as e:
             metrics["messages_sent_error", ("topic", stream)] += 1
             logger.error("Failed to send to topic %s: %s", stream, str(e))
@@ -460,7 +460,7 @@ class KafkaClient:
                 self.producer = None
             elif e.retriable:
                 # Retry message
-                raise MsgStreamError(str(e))
+                raise MsgStreamError(str(e)) from e
             raise e  # Unknown error
 
     async def fetch_cursor(self, stream: str, partition: int, cursor_id: str) -> int:

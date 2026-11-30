@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class Script(BaseScript):
         if "::" in oid:
             oid = mib[oid]
         r = {}
-        for oid, v in self.snmp.getnext(oid, max_repetitions=40):
+        for oid, v in self.snmp.getnext(oid, max_repetitions=40):  # noqa: B020 - Loop variable intentionally shadows the start OID
             ifindex = int(oid.split(".")[-1])
             r[ifindex] = v
         return r

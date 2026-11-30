@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,8 +33,8 @@ class Script(BaseScript):
             cmd += f" vlan {vlan}"
         try:
             macs = self.cli(cmd)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         r = []
         for ll in macs.splitlines():
             match = self.rx_line.match(ll.strip())

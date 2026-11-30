@@ -113,7 +113,7 @@ class PrefixRewrite(BaseRewrite):
         new_key = f"{self.rewrite_to}{key[len(self.prefix) :]}"
         if self.deprecation:
             msg = f"`{key}` is deprecated and must be renamed to `{new_key}`"
-            warnings.warn(msg, self.deprecation)
+            warnings.warn(msg, self.deprecation, stacklevel=2)
         return new_key, value
 
     def reverse_rewrite(self, key: str) -> str | None:
@@ -137,7 +137,7 @@ class NameRewrite(BaseRewrite):
             return key, value
         if self.deprecation:
             msg = f"`{key}` is deprecated and must be renamed to `{self.rewrite_to}`"
-            warnings.warn(msg, self.deprecation)
+            warnings.warn(msg, self.deprecation, stacklevel=2)
         return self.rewrite_to, value
 
     def reverse_rewrite(self, key: str) -> str | None:
@@ -164,7 +164,7 @@ class ValueRewrite(BaseRewrite):
             return key, value
         if self.deprecation:
             msg = f"{key} = {value} is deprecated, use {self.new_value} instead"
-            warnings.warn(msg, self.deprecation)
+            warnings.warn(msg, self.deprecation, stacklevel=2)
         return self.key, self.new_value
 
 
@@ -177,7 +177,7 @@ class DeprecatedValue(BaseRewrite):
     def rewrite(self, key: str, value: Any) -> tuple[str, Any] | None:
         if key == self.key and self.value == str(value) and self.deprecation:
             msg = f"{key} = {value} is deprecated and will be removed"
-            warnings.warn(msg, self.deprecation)
+            warnings.warn(msg, self.deprecation, stacklevel=2)
         return key, value
 
 

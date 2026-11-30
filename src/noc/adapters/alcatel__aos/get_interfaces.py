@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -215,8 +215,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show interfaces")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         i = {"forwarding_instance": "default", "interfaces": [], "type": "physical"}
         switchports = {}
         for swp in self.scripts.get_switchport():

@@ -150,10 +150,10 @@ class WhoisCacheLoader:
             f = self.urlopen(url)
         except URLError as e:
             logger.error("Failed to download %s: %s", url, e)
-            raise self.DownloadError(f"Failed to download {url}: {e}")
+            raise self.DownloadError(f"Failed to download {url}: {e}") from e
         except OSError as e:
             logger.error("Failed to download %s: %s", url, e)
-            raise self.DownloadError(f"Failed to download {url}: {e}")
+            raise self.DownloadError(f"Failed to download {url}: {e}") from e
         logger.info("Parsing")
         for o in parser(f, [key_field, values_field]):
             if key_field in o and values_field in o:

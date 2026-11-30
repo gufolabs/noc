@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IBM.NOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,8 +31,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show lldp remote-device | begin LocalPort")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         if v:
             for match in self.rx_lldp.finditer(v):
                 local_port = match.group("local_port")

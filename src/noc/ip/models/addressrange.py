@@ -138,7 +138,7 @@ class AddressRange(NOCModel):
                     i = ip.address.split(".")
                     vars["ip"] = i  # ip.0 .. ip.3
                     # ip1, ip2, ip3, ip4 for backward compatibility
-                    for n, i in enumerate(i):
+                    for n, i in enumerate(i):  # noqa: B020 - Intentional shadowing
                         vars[f"ip{int(n + 1)}"] = i
                 elif self.afi == "6":
                     vars["ip"] = ip.digits  # ip.0 .. ip.31

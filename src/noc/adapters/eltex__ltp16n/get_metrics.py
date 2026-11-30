@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Eltex.LTP16N.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -544,8 +544,8 @@ class Script(GetMetricsScript):
                 c = self.cli(
                     f"show interface ont {port}/{list_to_ranges([int(x) for x in ont_ids])} laser"
                 )
-            except self.CLISyntaxError:
-                raise NotImplementedError
+            except self.CLISyntaxError as e:
+                raise NotImplementedError from e
             parts = self.splitter.split(c)
             parts = parts[1:]
             while len(parts) > 1:

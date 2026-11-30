@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ManagedObject DataSource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -276,11 +276,11 @@ class ManagedObjectDS(BaseDataSource):
         """
         if "detail_query" in kwargs:
             print("Detail Query execute", kwargs["detail_query"])
-            r = await super().query(fields=None, *args, **kwargs)
+            r = await super().query(*args, fields=None, **kwargs)
             sql = pl.SQLContext()
             sql.register("mo", r.lazy())
             return sql.execute(kwargs["detail_query"], eager=True).select(fields or [])
-        return await super().query(fields=fields, *args, **kwargs)
+        return await super().query(*args, fields=fields, **kwargs)
 
     @classmethod
     def iter_ds_fields(cls):

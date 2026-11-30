@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MXMessageBuffer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -73,7 +73,7 @@ class MBuffer:
                 yield msg
                 continue
             v = [msg.value, *self.buf.pop(group_key)]
-            for v in self._iter_chunks(v, math.ceil(len(orjson.dumps(v)) / self.max_size)):
+            for v in self._iter_chunks(v, math.ceil(len(orjson.dumps(v)) / self.max_size)):  # noqa: B020 - Intentional shadowing
                 msg.value = v
                 yield msg
 

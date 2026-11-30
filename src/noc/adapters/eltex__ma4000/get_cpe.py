@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -49,8 +49,8 @@ class Script(BaseScript):
                 continue
             try:
                 c = self.cli(f"show interface ont {slot['slot']} state")
-            except self.CLISyntaxError:
-                raise NotImplementedError
+            except self.CLISyntaxError as e:
+                raise NotImplementedError from e
             parts = self.splitter.split(c)[1:]
             while len(parts) > 1:
                 (header, body), parts = parts[:2], parts[2:]

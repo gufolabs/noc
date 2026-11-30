@@ -243,7 +243,7 @@ class MetricScriptBase(BaseScriptMetaclass):
         try:
             data = orjson.loads(data)
         except ValueError as e:
-            raise ValueError(f"Failed to parse file '{path}': {e}")
+            raise ValueError(f"Failed to parse file '{path}': {e}") from e
         if not isinstance(data, dict):
             raise ValueError(f"Error in file '{path}': Must be defined as object")
         if "$metric" not in data:

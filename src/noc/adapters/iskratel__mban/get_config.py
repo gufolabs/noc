@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,6 +17,6 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         try:
             config = self.cli("show system config detail")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         return self.cleaned_config(config)

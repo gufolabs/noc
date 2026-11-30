@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.timepattern unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -38,8 +38,8 @@ def test_timepattern(config, year: int, month: int, day: int, expected: bool) ->
 
 @pytest.mark.parametrize("config", ["zho"])
 def test_timepattern_error(config: str) -> None:
-    with pytest.raises(Exception):
-        assert TimePattern(config)
+    with pytest.raises(SyntaxError):
+        TimePattern(config)
 
 
 @pytest.mark.parametrize(

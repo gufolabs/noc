@@ -548,11 +548,11 @@ class ResolverBase(ABC):
             await asyncio.wait_for(
                 self.ready_event_async.wait(), timeout or config.dcs.resolution_timeout
             )
-        except TimeoutError:
+        except TimeoutError as e:
             metrics["errors", ("type", "dcs_resolver_timeout")] += 1
             if self.critical:
                 self.dcs.set_faulty_status(f"Failed to resolve {self.name}: Timeout")
-            raise ResolutionError()
+            raise ResolutionError() from e
 
     def _wait_for_services_sync(self, timeout: float | None) -> None:
         if not self.ready_event_sync.wait(timeout):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # GrafanaDS API endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import operator
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Any
+from typing import Annotated, Any
 
 # Third-party modules
 import orjson
@@ -109,7 +109,7 @@ class JsonDSAPI:
         return r
 
     async def api_grafanads_search(
-        self, req: dict[str, str], user: User = Depends(get_current_user)
+        self, req: dict[str, str], user: Annotated[User, Depends(get_current_user)]
     ):
         """
         Method for /search endpoint on datasource
@@ -119,7 +119,7 @@ class JsonDSAPI:
         return self.get_metrics_for_search()
 
     async def api_grafanads_metrics(
-        self, payload: MetricsPayloadRequest, user: User = Depends(get_current_user)
+        self, payload: MetricsPayloadRequest, user: Annotated[User, Depends(get_current_user)]
     ):
         """
         Method for /search endpoint on datasource
@@ -129,7 +129,7 @@ class JsonDSAPI:
         return self.get_metrics()
 
     async def api_grafanads_variable(
-        self, req: VariableRequest, user: User = Depends(get_current_user)
+        self, req: VariableRequest, user: Annotated[User, Depends(get_current_user)]
     ):
         """
         Method for /variable endpoint on datasource
@@ -146,7 +146,7 @@ class JsonDSAPI:
         return h(user)
 
     async def api_grafanads_annotations(
-        self, req: AnnotationRequest, user: User = Depends(get_current_user)
+        self, req: AnnotationRequest, user: Annotated[User, Depends(get_current_user)]
     ):
         """
         Method for /annotations endpoint on datasource
@@ -218,7 +218,9 @@ class JsonDSAPI:
             return f"{function}({field_name}, t)"
         return f"{function}({field_name})"
 
-    async def api_grafanads_query(self, req: QueryRequest, user: User = Depends(get_current_user)):
+    async def api_grafanads_query(
+        self, req: QueryRequest, user: Annotated[User, Depends(get_current_user)]
+    ):
         """
         Method for /query endpoint on datasource
 
@@ -264,7 +266,7 @@ class JsonDSAPI:
                 result = connect.execute(query, return_raw=True)
             except ClickhouseError as e:
                 self.logger.error("Clickhouse query error: %s", e)
-                raise HTTPException(status_code=500, detail=e)
+                raise HTTPException(status_code=500, detail=e) from e
             r.append((query_configs, orjson.loads(result)))
         return self.format_result(r, result_type=req.result_type)
 
@@ -411,7 +413,7 @@ class JsonDSAPI:
     async def api_metric_payload_options(
         self,
         req: MetricPayloadOptionsRequest,
-        user: User = Depends(get_current_user),
+        user: Annotated[User, Depends(get_current_user)],
     ):
         """
         Metric Payload Options API
@@ -511,7 +513,9 @@ class JsonDSAPI:
         # return payload.expr
         return " AND ".join(r)
 
-    async def api_grafanads_tag_keys(self, req: Any = None, user: User = Depends(get_current_user)):
+    async def api_grafanads_tag_keys(
+        self, user: Annotated[User, Depends(get_current_user)], req: Any = None
+    ):
         self.logger.info("Tag Key Request: %s", req)
         return self.get_tag_keys()
 
@@ -521,7 +525,7 @@ class JsonDSAPI:
         return self.variable_payload.get_variable_keys()
 
     async def api_grafanads_tag_values(
-        self, req: TagValueQuery, user: User = Depends(get_current_user)
+        self, req: TagValueQuery, user: Annotated[User, Depends(get_current_user)]
     ):
         self.logger.info("Tag Values Request: %s", req)
         return self.get_tag_values(req.key)

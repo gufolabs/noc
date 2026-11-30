@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -28,8 +28,8 @@ class Script(BaseScript):
         macs = [match.group("mac")]
         try:
             v = self.cli("show ip interface brief")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_vlan_int.finditer(v):
             vlan_id = match.group("vlan_id")
             c = f"show interface vlan {vlan_id} | include Hardware"

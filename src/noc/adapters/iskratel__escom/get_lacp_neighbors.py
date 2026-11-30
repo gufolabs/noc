@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -69,8 +69,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show aggregator-group detail")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         port_id_map = {
             x["interface"]: x["ifindex"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)

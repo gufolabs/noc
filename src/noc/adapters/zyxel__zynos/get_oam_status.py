@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_oam_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,8 +26,8 @@ class Script(BaseScript):
         r = []
         try:
             cmd = self.cli("show ethernet oam summary")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError from e
         for match in self.rx_line.finditer(cmd):
             iface = match.group("interface")
             mac = match.group("mac")

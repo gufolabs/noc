@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -55,8 +55,8 @@ class Script(BaseScript):
     def execute_cli(self):
         try:
             v = self.cli("walkMIB sysDescr", cached=True).replace("sysDescr.0 = ", "")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         match = self.rx_ver.search(v)
         if not match:
             match = self.rx_ver_new.search(v)

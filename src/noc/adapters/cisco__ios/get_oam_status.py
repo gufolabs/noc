@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_oam_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,8 +29,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show ethernet oam summary")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError from e
         for l in v.splitlines():
             match = self.rx_line.match(l)
             if match:

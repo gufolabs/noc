@@ -106,7 +106,7 @@ class SSHStream(BaseStream):
             self.session.set_blocking(False)
         except SSH2Error as e:
             self.logger.info("SSH Error: %s", e)
-            raise CLISSHProtocolError(f"SSH Error: {e}")
+            raise CLISSHProtocolError(f"SSH Error: {e}") from e
 
     async def read(self, n: int) -> bytes:
         while True:
@@ -132,7 +132,7 @@ class SSHStream(BaseStream):
                 metrics["ssh_errors", ("code", code)] += 1
                 raise CLISSHProtocolError(f"SSH Error code {code}")
             except SSH2Error as e:
-                raise CLISSHProtocolError(f"SSH Error: {e}")
+                raise CLISSHProtocolError(f"SSH Error: {e}") from e
 
     async def write(self, data: bytes):
         metrics["ssh_writes"] += 1
@@ -143,7 +143,7 @@ class SSHStream(BaseStream):
                 metrics["ssh_write_bytes"] += sent
                 data = data[sent:]
             except SSH2Error as e:
-                raise CLISSHProtocolError(f"SSH Error: {e}")
+                raise CLISSHProtocolError(f"SSH Error: {e}") from e
 
     def close(self, exc_info=False):
         if self.channel:

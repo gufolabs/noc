@@ -42,9 +42,9 @@ class Command(BaseCommand):
         print(s)
         try:
             return datetime.strptime(s, "%Y-%m-%d %H:%M")
-        except ValueError:
+        except ValueError as e:
             msg = f"Not a valid date: '{s}'."
-            raise argparse.ArgumentTypeError(msg)
+            raise argparse.ArgumentTypeError(msg) from e
 
     @staticmethod
     def scheduler(s):

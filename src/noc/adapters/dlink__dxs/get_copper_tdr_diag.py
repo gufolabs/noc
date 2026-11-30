@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_copper_tdr_diag
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -69,8 +69,8 @@ class Script(BaseScript):
             interface = "all"
         try:
             s = self.cli(f"cable_diag ports {interface}")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         test = s.splitlines()
         i = 0
         while i < len(test):

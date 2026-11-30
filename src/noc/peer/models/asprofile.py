@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ASProfile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -54,8 +54,10 @@ class MatchRule(EmbeddedDocument):
         if self.include_expression:
             try:
                 ranges_to_list(self.include_expression)
-            except SyntaxError, ValueError:
-                raise ValidationError(field_name="asn_ranges", message="Syntax Error on ASN Ranges")
+            except (SyntaxError, ValueError) as e:
+                raise ValidationError(
+                    field_name="asn_ranges", message="Syntax Error on ASN Ranges"
+                ) from e
         super().clean()
 
 

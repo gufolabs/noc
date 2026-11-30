@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_dhcp_binding
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,8 +27,8 @@ class Script(BaseScript):
     def execute(self):
         try:
             data = self.cli("show ip dhcp snooping binding")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         now = dt.datetime.now()
         basetimestamp = int(time.mktime(now.timetuple()))
         r = []

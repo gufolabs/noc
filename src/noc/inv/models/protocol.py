@@ -120,7 +120,7 @@ class ProtocolVariant:
             modes = [x.strip() for x in m.split(",")]
         else:
             modes = None
-        p_code, *vd_code = p_code.strip("::").split("::")
+        p_code, *vd_code = p_code.strip(":").split("::")
         # Detect Protocol Code
         if len(vd_code) > 1:
             raise ValueError(f"Unknown variant format: {code}")

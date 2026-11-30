@@ -224,7 +224,7 @@ class StreetExtractor(BaseExtractor):
         if not ls:
             ls = line.get_current_state()
         for o in line.iter_jsonl(ls):
-            id = getattr(o, "id")
+            id = o.id
             parent.add(id)
         return parent
 
@@ -350,7 +350,7 @@ class AddressExtractor(BaseExtractor):
         if not ls:
             ls = line.get_current_state()
         for o in line.iter_jsonl(ls):
-            id = getattr(o, "id")
+            id = o.id
             street.add(id)
         return street
 
@@ -362,7 +362,7 @@ class AddressExtractor(BaseExtractor):
         if not ls:
             ls = line.get_current_state()
         for o in line.iter_jsonl(ls):
-            id = getattr(o, "id")
+            id = o.id
             building.add(id)
         return building
 
@@ -426,7 +426,7 @@ class BuildingExtractor(BaseExtractor):
         if not ls:
             ls = line.get_current_state()
         for o in line.iter_jsonl(ls):
-            id = getattr(o, "id")
+            id = o.id
             div_data.add(id)
         return div_data
 

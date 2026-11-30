@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Vector.Lambda.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -43,8 +43,8 @@ class Script(BaseScript):
                 "version": version,
                 "attributes": {"Serial Number": serial},
             }
-        except self.snmp.TimeOutError:
-            raise NotImplementedError
+        except self.snmp.TimeOutError as e:
+            raise NotImplementedError from e
 
     def execute_cli(self, **kwargs):
         cmd = self.cli("sys", cached=True)

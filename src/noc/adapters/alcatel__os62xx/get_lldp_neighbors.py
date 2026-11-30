@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alcatel.OS62xx.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,8 +29,8 @@ class Script(BaseScript):
             v = self.cli("show lldp neighbors")
             # This is strange behavior, but it helps us
             v = self.blank_line.sub("", v)
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         t = parse_table(v, allow_wrap=True, allow_extend=True)
         for i in t:
             chassis_id = i[1]

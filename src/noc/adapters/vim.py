@@ -100,8 +100,8 @@ class VIM:
             self.refresh_session()
         try:
             return search_index.FindByUuid(None, oid, find_vm, None)
-        except vim.fault.NotAuthenticated:
-            raise VIMError("Not Authenticated")
+        except vim.fault.NotAuthenticated as e:
+            raise VIMError("Not Authenticated") from e
 
     def get_host_by_id(self, hid: str) -> vim.HostSystem:
         """Getting vCenter host by id, example: 'host-5260'"""
@@ -125,8 +125,8 @@ class VIM:
                 [o_type],
                 True,
             )
-        except vim.fault.NotAuthenticated:
-            raise VIMError("Not Authenticated")
+        except vim.fault.NotAuthenticated as e:
+            raise VIMError("Not Authenticated") from e
         return view
 
     def get_vm_by_name(self, name: str) -> vim.VirtualMachine | None:

@@ -243,11 +243,11 @@ class RuleSet:
             # Decode variable
             try:
                 v = ecv.type.clean_value(r_vars[ecv.name])
-            except InterfaceTypeError:
+            except InterfaceTypeError as e:
                 msg = (
                     f"Cannot decode variable '{ecv.name}'. Invalid {ecv.type}: '{r_vars[ecv.name]}'"
                 )
-                raise EventProcessingFailed(msg)
+                raise EventProcessingFailed(msg) from e
             r[ecv.name] = v
         return r, resources, error
 

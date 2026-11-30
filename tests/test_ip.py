@@ -58,7 +58,7 @@ def test_ipv4_in(p1: str | IPv4, p2: IPv4, result: bool) -> None:
 @pytest.mark.parametrize(("p1", "p2"), [("::1", "192.168.0.0/24")])
 def test_ipv4_in_value_error(p1: str, p2: str) -> None:
     with pytest.raises(ValueError):
-        p1 in IPv4(p2)
+        assert p1 in IPv4(p2)
 
 
 @pytest.mark.parametrize(

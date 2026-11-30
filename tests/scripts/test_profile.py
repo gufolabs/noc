@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SA Profile test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ def test_profile_type(sa_profile) -> None:
 
 def test_profile_name(sa_profile) -> None:
     profile = loader.get_profile(sa_profile)
-    assert getattr(profile, "name"), "Profile should has name"
+    assert profile.name, "Profile should has name"
     parts = profile.__module__.split(".")
     assert parts[-1] == "profile", "Profile must be in profile.py"
     assert profile.name == sa_profile

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Action
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -462,7 +462,7 @@ class Action(Document):
             req = self.get_job_request(mo, **ctx)
             jobs[mo].append(req)
         r = []
-        for mo, jobs in jobs.items():
+        for mo, jobs in jobs.items():  # noqa: B020 - Intentional shadowing
             r.append(
                 JobRequest(
                     name=f"run_action{self.name}_by_topology_{mo.id}",
@@ -683,13 +683,15 @@ class Action(Document):
                     tmpl = jinja2.Template(v)
                     v = tmpl.render(**kwargs)
                 except jinja2.exceptions.TemplateError as e:
-                    raise ValueError(f"Parameter '{p.name}', Render Error: {e}")
+                    raise ValueError(f"Parameter '{p.name}', Render Error: {e}") from e
             if p.type == ValueType.IFACE_NAME:
                 # Interface
                 try:
                     v = profile.get_profile().convert_interface_name(v)
-                except Exception:
-                    raise ValueError(f"Invalid interface name in parameter '{p.name}': '{v}'")
+                except Exception as e:
+                    raise ValueError(
+                        f"Invalid interface name in parameter '{p.name}': '{v}'"
+                    ) from e
             elif p.type == ValueType.IP_VRF:
                 v = p.type.clean_value(v)
                 if not v:

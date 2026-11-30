@@ -135,8 +135,8 @@ def percentile(window: Window, config: str, *args: Any, **kwargs: Any) -> float:
         raise ValueError("Cannot calculate percentile for empty window")
     try:
         q = int(config)
-    except ValueError:
-        raise ValueError("Percentile must be integer")
+    except ValueError as e:
+        raise ValueError("Percentile must be integer") from e
 
     if q < 0 or q > 100:
         raise ValueError("Percentile must be >0 and <100")
@@ -325,8 +325,8 @@ def exp_decay(
 
     try:
         neg_lambda = -float(config)
-    except ValueError:
-        raise ValueError("lambda must be float")
+    except ValueError as e:
+        raise ValueError("lambda must be float") from e
 
     t = current_time or int(time.time())
     return sum(value * math.exp(neg_lambda * (t - ts)) for ts, value in window)

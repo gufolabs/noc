@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ECI.HiFOCuS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -78,8 +78,8 @@ class Script(BaseScript):
         # boards = self.profile.get_boards(self)
         try:
             v = self.cli("ginv all", cached=True)
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         for line in self.rx_table_spliter.split(v):
             if not line.startswith("|"):
                 continue

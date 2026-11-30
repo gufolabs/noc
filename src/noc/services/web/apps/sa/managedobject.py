@@ -528,7 +528,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
                 enable = False
             elif name == "periodic":
                 enable = Interaction.BoxDiscovery in o.interactions and (
-                    getattr(o.object_profile, "enable_metrics")
+                    o.object_profile.enable_metrics
                     or getattr(o.object_profile, f"enable_{name}_discovery")
                 )
             else:
@@ -589,7 +589,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
                 continue
             if name == "periodic" and not (
                 getattr(o.object_profile, f"enable_{name}_discovery")
-                or getattr(o.object_profile, "enable_metrics")
+                or o.object_profile.enable_metrics
             ):
                 continue
             if not getattr(o.object_profile, f"enable_{name}_discovery", None):
@@ -612,7 +612,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
                 continue
             if name == "periodic" and not (
                 getattr(o.object_profile, f"enable_{name}_discovery")
-                or getattr(o.object_profile, "enable_metrics")
+                or o.object_profile.enable_metrics
             ):
                 continue
             if not getattr(o.object_profile, f"enable_{name}_discovery"):

@@ -195,8 +195,8 @@ class Script(BaseScript):
             return "S5600-HI", None, None
         try:
             rx = self.find_re(match_re_list, v)
-        except self.UnexpectedResultError:
-            raise NotImplementedError
+        except self.UnexpectedResultError as e:
+            raise NotImplementedError from e
         match = rx.search(v)
         image = None
         platform = platform or match.group("platform")
@@ -221,8 +221,8 @@ class Script(BaseScript):
     def execute_snmp(self, **kwargs):
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
-            raise NotImplementedError()
+        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+            raise NotImplementedError() from e
         platform, version, image = self.parse_version(v)
         if platform in self.BAD_PLATFORM:
             platform = self.snmp.get(
@@ -264,8 +264,8 @@ class Script(BaseScript):
             # Trying CLI
             try:
                 v = self.cli("display version", cached=True)
-            except self.CLISyntaxError:
-                raise NotImplementedError
+            except self.CLISyntaxError as e:
+                raise NotImplementedError from e
         platform, version, image = self.parse_version(v)
         r = {"vendor": "Huawei", "platform": platform, "version": version}
         attributes = {}

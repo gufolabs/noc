@@ -56,7 +56,7 @@ class Command(BaseCommand):
         try:
             out = Path(options["output"]).open("w")
         except OSError as e:
-            raise CommandError(str(e))
+            raise CommandError(str(e)) from e
         # Build
         self.build_prefix_list(out, expression, options["name"], profile)
         # Finalize

@@ -1397,6 +1397,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
             "Capability should be used instead of Attributes."
             " Will be strict requirement in NOC 23.1",
             RemovedInNOC2301Warning,
+            stacklevel=2,
         )
         try:
             return self.managedobjectattribute_set.get(key=name).value
@@ -1444,6 +1445,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
             "Capability should be used instead of Attributes."
             " Will be strict requirement in NOC 23.1",
             RemovedInNOC2301Warning,
+            stacklevel=2,
         )
         for k in attr:
             v = attr[k]

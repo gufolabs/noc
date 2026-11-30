@@ -49,7 +49,7 @@ class Script(BaseScript):
         "bond": "aggregated",
     }
 
-    ignored_types = {"mesh", "traffic-eng", "vpls", "vrrp", "wds", "lte", "cap", "vrrp", "vif"}
+    ignored_types = {"mesh", "traffic-eng", "vpls", "vrrp", "wds", "lte", "cap", "vif"}
     si = {}
     rx_discover_interfaces = re.compile(
         r"discover-interface-list: (?P<list>\S+)\s*\n", re.MULTILINE

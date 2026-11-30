@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,8 +35,8 @@ class Script(BaseScript):
         sys_id = sys_id.group("sys_id")
         try:
             v = self.cli("show lacp internal")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         port = {}
         for block in self.split_group_re.split(v):
             table = False
@@ -50,8 +50,8 @@ class Script(BaseScript):
                     table = True
         try:
             v = self.cli("show lacp neighbor detail")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         is_block = False
         for block in self.split_group2_re.split(v)[1:]:
             if not is_block:

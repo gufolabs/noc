@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ModelResource API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -57,10 +57,10 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
         """
         try:
             field = self.model._meta.get_field(field)
-        except FieldDoesNotExist:
+        except FieldDoesNotExist as e:
             raise HTTPException(
                 status_code=HTTPStatus.UNPROCESSABLE_ENTITY, detail=f"Unknown model field: {field}"
-            )
+            ) from e
         qs = self.queryset(user)
         if transforms:
             for tt in transforms:
@@ -98,7 +98,7 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
         except Exception as e:
             raise HTTPException(
                 status_code=HTTPStatus.UNPROCESSABLE_ENTITY, detail=f"Failed to save: {e}"
-            )
+            ) from e
 
     def update_item(self, id: str, user: User, **kwargs) -> None:
         item = self.get_item(id=id, user=user)
@@ -111,7 +111,7 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
         except Exception as e:
             raise HTTPException(
                 status_code=HTTPStatus.UNPROCESSABLE_ENTITY, detail=f"Failed to save: {e}"
-            )
+            ) from e
 
     def delete_item(self, id: str, user: User) -> bool:
         item = self.get_item(id=id, user=user)

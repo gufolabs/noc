@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MIB lookup utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ class MIBRegistry:
                 m = importlib.import_module(mn)
             except ModuleNotFoundError:
                 continue
-            self.mib.update(getattr(m, "MIB"))
+            self.mib.update(m.MIB)
             if hasattr(m, "DISPLAY_HINTS"):
                 self.hints.update(m.DISPLAY_HINTS)
             self.loaded_mibs.add(name)

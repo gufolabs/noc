@@ -546,7 +546,7 @@ class DictionaryBase(ModelBase):
         cls = cast("type[DictionaryModel]", type.__new__(mcs, name, bases, attrs))
         # Append _meta
         cls._meta = DictionaryMeta(
-            name=getattr(cls.Meta, "name"),
+            name=cls.Meta.name,
             engine=getattr(
                 cls.Meta,
                 "engine",

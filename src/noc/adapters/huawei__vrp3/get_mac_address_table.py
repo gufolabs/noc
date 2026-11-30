@@ -2,7 +2,7 @@
 # Huawei.VRP3.get_mac_address_table
 # sergey.sadovnikov@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -38,9 +38,9 @@ class Script(BaseScript):
             cmd = cmd + reset
             try:
                 macs = self.cli(cmd)
-            except self.CLISyntaxError:
+            except self.CLISyntaxError as e:
                 # Not supported at all
-                raise NotImplementedError
+                raise NotImplementedError from e
             return [
                 {
                     "vlan_id": match.group("vlan_id"),

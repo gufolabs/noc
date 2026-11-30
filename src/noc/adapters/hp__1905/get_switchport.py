@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -109,8 +109,8 @@ class Script(BaseScript):
                         "1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.2.2.1.2"
                     ):
                         port_descr.update({iface: description})
-                except self.snmp.TimeOutError:
-                    raise Exception("Not implemented")
+                except self.snmp.TimeOutError as e:
+                    raise Exception("Not implemented") from e
 
             try:
                 # Get switchport data and overall result

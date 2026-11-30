@@ -100,11 +100,11 @@ class Command(BaseCommand):
             try:
                 vrf = VRF.objects.get(name=options["vrf"])
                 rd = vrf.rd
-            except VRF.DoesNotExist:
+            except VRF.DoesNotExist as e:
                 if is_rd(options["vrf"]):
                     rd = options["vrf"]
                 else:
-                    raise CommandError(f"Invalid VRF: {options['vrf']}")
+                    raise CommandError(f"Invalid VRF: {options['vrf']}") from e
         self.mo_cache = {}
         self.fi_cache = {}
         self.rd_cache = {}

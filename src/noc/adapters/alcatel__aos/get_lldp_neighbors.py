@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_lldp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,8 +42,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show lldp remote-system")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         v = "\n" + v
         # For each interface
         for s in self.rx_line.split(v)[1:]:

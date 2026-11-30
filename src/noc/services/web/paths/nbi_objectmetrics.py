@@ -90,8 +90,8 @@ class ObjectMetricsAPI(NBIAPI):
             try:
                 mo_id = int(mc.object)
                 objects.add(mo_id)
-            except ValueError:
-                raise HTTPException(400, f"Invalid object id: {mc.object}")
+            except ValueError as e:
+                raise HTTPException(400, f"Invalid object id: {mc.object}") from e
         if not objects:
             return []
         # Map managed object id to bi_id
@@ -112,12 +112,12 @@ class ObjectMetricsAPI(NBIAPI):
                 ifaces = tuple(
                     sorted(profile.convert_interface_name(i) for i in getattr(mc, "interfaces", []))
                 )
-            except ValueError:
+            except ValueError as e:
                 raise HTTPException(
                     400,
                     f"Invalid interface name: {','.join(getattr(mc, 'interfaces', []))} "
                     f"for device: {mc.object}",
-                )
+                ) from e
             for mn in mc.metric_types:
                 mt = MetricType.get_by_name(mn)
                 if not mt:
@@ -166,7 +166,7 @@ class ObjectMetricsAPI(NBIAPI):
                 data = connect.execute(query)
             except ClickhouseError as e:
                 self.logger.error("SQL Error: %s", e)
-                raise HTTPException(500, f"SQL Error: {e}")
+                raise HTTPException(500, f"SQL Error: {e}") from e
             # Process result
             for row in data:
                 d = dict(zip(fields, row))

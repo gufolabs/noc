@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.TIMOS.get_lldp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -95,8 +95,8 @@ class Script(BaseScript):
     def get_port_info(self, port):
         try:
             v = self.cli(f"show port {port} ethernet lldp remote-info")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         else:
             match_obj = self.rx_remote_info.search(v)
             pri = match_obj.groupdict()
@@ -110,8 +110,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show system lldp neighbor")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for line in v.splitlines():
             match = self.rx_some.search(line)
             if not match:

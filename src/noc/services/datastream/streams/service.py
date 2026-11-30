@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # service datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ class ServiceDataStream(DataStream):
     @classmethod
     def _apply_dependencies(cls, svc: Service, r):
         dependencies = []
-        for svc, d_type in svc.iter_dependent_services():
+        for svc, d_type in svc.iter_dependent_services():  # noqa: B020 - Intentional shadowing
             if d_type in ["U", "D"]:
                 d_type = "vertical"
             else:

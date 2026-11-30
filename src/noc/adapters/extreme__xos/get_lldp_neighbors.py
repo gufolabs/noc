@@ -69,8 +69,8 @@ class Script(BaseScript):
         r = defaultdict(list)  # local_iface -> neighbors
         try:
             lldp = self.cli("show lldp neighbors")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for match in self.rx_lldp_nei.finditer(lldp):
             local_interface = match.group("interface")
             remote_chassis_id = match.group("chassis_id")

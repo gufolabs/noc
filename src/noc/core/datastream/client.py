@@ -125,7 +125,7 @@ class DataStreamClient:
                 data = orjson.loads(data)
             except ValueError as e:
                 logger.info("Cannot parse response: %s", e)
-                raise NOCError(code=ERR_DS_PARSE_ERROR, msg=f"Cannot parse response: {e}")
+                raise NOCError(code=ERR_DS_PARSE_ERROR, msg=f"Cannot parse response: {e}") from e
             # Process result
             for item in data:
                 if "$deleted" in item:

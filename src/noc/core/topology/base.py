@@ -273,7 +273,7 @@ class TopologyBase(ABC):
             edge_type="parent",
         )
 
-    def load(self):
+    def load(self):  # noqa: B027 - Intentional default implementation
         """Fill nodes and edges on graph."""
 
     def order_nodes(self, uplink, downlinks):

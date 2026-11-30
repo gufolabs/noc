@@ -12,7 +12,7 @@ from abc import ABCMeta, abstractmethod
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from http import HTTPStatus
-from typing import Any
+from typing import Annotated, Any
 
 # Third-party modules
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, Security
@@ -226,7 +226,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def add_cleaner(self, name: str, cleaner: Callable[[Any], Any]):
         self.cleaners[name].append(cleaner)
 
-    def setup_cleaners(self):
+    def setup_cleaners(self):  # noqa: B027 - Intentional default implementation
         """
         Install model cleaners
         :return:
@@ -270,11 +270,11 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
 
         def inner_list(
             response: Response,
+            ops: Annotated[dict, Depends(get_list_dep())],
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_read(view)])],
             limit: int = config.web.max_rest_limit,
             offset: int = 0,
             sort: str | None = None,
-            ops: dict = Depends(get_list_dep()),
-            user: User = Security(get_user_scope, scopes=[self.get_scope_read(view)]),
         ):
             total = self.get_total_items(
                 user, transforms=[list_ops_map[op].get_transform(v) for op, v in ops.items()]
@@ -298,10 +298,10 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         def inner_summary(
             response: Response,
             field: str,
+            ops: Annotated[dict, Depends(get_list_dep())],
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_read(view)])],
             limit: int = config.web.max_rest_limit,
             offset: int = 0,
-            ops: dict = Depends(get_list_dep()),
-            user: User = Security(get_user_scope, scopes=[self.get_scope_read(view)]),
         ):
             return self.get_summary_items(
                 user,
@@ -310,7 +310,8 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             )
 
         def inner_get(
-            id: str, user: User = Security(get_user_scope, scopes=[self.get_scope_read(view)])
+            id: str,
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_read(view)])],
         ):
             item = self.get_item(id=id, user=user)
             if not item:
@@ -378,7 +379,8 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         ITEM_MODEL = self.get_form_model()
 
         def inner_create(
-            item: ITEM_MODEL, user: User = Security(get_user_scope, scopes=[self.get_scope_write()])
+            item: ITEM_MODEL,
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_write()])],
         ):
             data = self.clean(item)
             self.create_item(user=user, **data)
@@ -387,7 +389,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         def inner_update(
             item: ITEM_MODEL,
             id: str,
-            user: User = Security(get_user_scope, scopes=[self.get_scope_write()]),
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_write()])],
         ):
             data = self.clean(item)
             self.update_item(id=id, user=user, **data)
@@ -423,7 +425,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
 
         def inner_delete(
             id: str,
-            user: User = Security(get_user_scope, scopes=[self.get_scope_delete()]),
+            user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_delete()])],
         ):
             deleted = self.delete_item(id=id, user=user)
             if not deleted:

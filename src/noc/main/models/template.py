@@ -37,7 +37,7 @@ def template_validator(value):
     try:
         jinja2.Template(value)
     except jinja2.exceptions.TemplateSyntaxError as e:
-        raise ValidationError(str(e))
+        raise ValidationError(str(e)) from e
 
 
 @on_delete_check(

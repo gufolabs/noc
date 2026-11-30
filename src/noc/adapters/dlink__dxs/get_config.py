@@ -80,7 +80,7 @@ class Script(BaseScript):
         # Last resort
         try:
             config = self.cli("show config current_config")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         config = self.strip_first_lines(config, 1)
         return self.cleaned_config(config)

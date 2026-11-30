@@ -63,12 +63,12 @@ class Migration(BaseMigration):
                     try:
                         doc_cat.insert_one(doc)
                         target = d["_id"]
-                    except DuplicateKeyError:
+                    except DuplicateKeyError as e:
                         existing = doc_cat.find_one({"type": type, "name": name})
                         if existing is None:
                             raise RuntimeError(
                                 f"Cannot resolve category {name!r} in {DOC_CATEGORIES}"
-                            )
+                            ) from e
                         target = existing["_id"]
                 targets[name] = target
                 id_map[d["_id"]] = target

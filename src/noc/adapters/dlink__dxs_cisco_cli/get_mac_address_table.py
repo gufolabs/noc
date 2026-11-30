@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,9 +32,9 @@ class Script(BaseScript):
             cmd += f" vlan {vlan}"
         try:
             macs = self.cli(cmd)
-        except self.CLISyntaxError:
+        except self.CLISyntaxError as e:
             # Not supported at all
-            raise self.NotSupportedError()
+            raise self.NotSupportedError() from e
         return [
             {
                 "vlan_id": match.group("vlan_id"),

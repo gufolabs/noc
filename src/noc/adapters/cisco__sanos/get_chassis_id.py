@@ -1,7 +1,7 @@
 # #----------------------------------------------------------------------
 # Cisco.SANOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,8 +27,8 @@ class Script(BaseScript):
     def execute(self):
         try:
             v = self.cli("show sprom sup | include MAC")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
 
         r = []
         for match in self.rx_mac.finditer(v):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,8 +48,8 @@ class Script(BaseScript):
                 v = self.cli("display device manuinfo")
                 match = self.rx_mac1.search(v)
                 mac = match.group("id")
-            except self.CLISyntaxError:
-                raise NotImplementedError
+            except self.CLISyntaxError as e:
+                raise NotImplementedError from e
         if shift:
             last_mac = str(MAC(mac).shift(shift))
         else:

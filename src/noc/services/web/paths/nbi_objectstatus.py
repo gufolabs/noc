@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # objectstatus API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -56,7 +56,7 @@ class ObjectStatusAPI(NBIAPI):
         try:
             objects = [int(o) for o in req.objects]
         except ValueError as e:
-            raise HTTPException(400, f"Bad request: {e}")
+            raise HTTPException(400, f"Bad request: {e}") from e
         statuses = ManagedObject.get_statuses(objects)
         return {"statuses": [{"id": str(o), "status": statuses.get(o, False)} for o in objects]}
 

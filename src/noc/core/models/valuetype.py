@@ -181,7 +181,7 @@ class ValueType(enum.Enum):
             HTTPURLModel.normalize(value)
             return value
         except ValidationError as e:
-            raise ValueError(str(e))
+            raise ValueError(str(e)) from e
 
     @staticmethod
     def decode_interface_name(value):
@@ -210,7 +210,7 @@ class ValueType(enum.Enum):
             HostNameModel.normalize(value)
             return value
         except ValidationError as e:
-            raise ValueError(str(e))
+            raise ValueError(str(e)) from e
         except ValueError as e:
             raise e
 

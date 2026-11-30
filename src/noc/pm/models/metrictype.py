@@ -208,7 +208,7 @@ class MetricType(Document):
             try:
                 metric_fields = get_vars(self.compose_expression)
             except Exception as e:
-                raise ValidationError({"compose_expression": str(e)})
+                raise ValidationError({"compose_expression": str(e)}) from e
             for m_f in metric_fields:
                 mt = MetricType.get_by_field_name(m_f)
                 if m_f == "time_delta":

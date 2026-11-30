@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_lacp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,13 +24,13 @@ class Script(BaseScript):
         for lag in self.scripts.get_portchannel():
             try:
                 v = self.cli(f"show {lag['interface'].replace('-', ' ')} lacp-partner")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
 
             try:
                 v_s = self.sys_id.findall(self.cli("show lag detail"))[0]
-            except self.CLISyntaxError:
-                raise self.NotSupportedError()
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError() from e
 
             m = {}
             is_table = False

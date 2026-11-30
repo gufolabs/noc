@@ -285,11 +285,11 @@ class AlarmClass(Document):
         try:
             jinja2.Template(self.subject_template)
         except jinja2.TemplateSyntaxError as e:
-            raise ValidationError(f"Subject template error {e}")
+            raise ValidationError(f"Subject template error {e}") from e
         try:
             jinja2.Template(self.body_template)
         except jinja2.TemplateSyntaxError as e:
-            raise ValidationError(f"Subject body error {e}")
+            raise ValidationError(f"Subject body error {e}") from e
         super().clean()
 
     @property

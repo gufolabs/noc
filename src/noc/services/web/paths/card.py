@@ -158,11 +158,11 @@ class CardAPI(BaseAPI):
                 data = card.render()
         except BaseCard.RedirectError as e:
             return RedirectResponse(e.args[0])
-        except BaseCard.NotFoundError:
-            raise HTTPException(404, "Not found")
-        except Exception:
+        except BaseCard.NotFoundError as e:
+            raise HTTPException(404, "Not found") from e
+        except Exception as e:
             error_report()
-            raise HTTPException(500, "Internal server error")
+            raise HTTPException(500, "Internal server error") from e
         if not data:
             raise HTTPException(404, "Not found")
 

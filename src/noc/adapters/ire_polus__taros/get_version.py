@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Taros.EAU.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,5 +36,5 @@ class Script(BaseScript):
                 "version": version,
                 "attributes": {"Serial Number": serial, "HW version": hw_ver},
             }
-        except self.snmp.TimeOutError:
-            raise self.NotSupportedError
+        except self.snmp.TimeOutError as e:
+            raise self.NotSupportedError from e

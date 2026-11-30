@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -370,7 +370,7 @@ class Script(BaseScript):
     @false_on_snmp_error
     def get_snmp_table_idx(self, oid) -> list[int]:
         r = []
-        for oid, value in self.snmp.getnext(oid):
+        for oid, value in self.snmp.getnext(oid):  # noqa: B020 - Loop variable intentionally shadows the start OID
             _, idx = oid.rsplit(".", 1)
             r.append(str(idx))
         return r

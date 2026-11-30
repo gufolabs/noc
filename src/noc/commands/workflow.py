@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Workflow maintenance
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ class Command(BaseCommand):
             if not getattr(c, "_has_expired", False):
                 self.die(f"Model {m} does not support expiration")
             self.print(f"Expiring {m}:")
-            for c in c.objects.filter(expired__lt=now):
+            for c in c.objects.filter(expired__lt=now):  # noqa: B020 - Intentional shadowing
                 if not c.state.ttl:
                     continue
                 self.print(f"  {c}")

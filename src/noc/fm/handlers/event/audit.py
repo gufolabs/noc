@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Audit handlers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,8 +33,8 @@ def get_seconds(section, option):
         m = 365 * 24 * 3600
     try:
         v = int(v)
-    except ValueError:
-        raise f"Invalid expiration option in {section}:{option}"
+    except ValueError as e:
+        raise f"Invalid expiration option in {section}:{option}" from e
     return v * m
 
 

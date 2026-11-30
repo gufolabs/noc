@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Yandex geocoder
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,8 +42,8 @@ class YandexGeocoder(BaseGeocoder):
             raise GeoCoderError(f"{code}: {response}")
         try:
             r = orjson.loads(response)
-        except ValueError:
-            raise GeoCoderError("Cannot decode result")
+        except ValueError as e:
+            raise GeoCoderError("Cannot decode result") from e
         results = self.get_path(r, "response.GeoObjectCollection.featureMember") or []
         for rr in results:
             path = []

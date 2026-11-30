@@ -68,11 +68,11 @@ class Script(BaseScript):
             # Get neighbors details
             try:
                 v = self.cli(f"show lldp neighbors {local_if} detail")
-            except self.CLISyntaxError:
+            except self.CLISyntaxError as e:
                 # Found strange CLI syntax on Catalyst 4900
                 # Allow ONLY interface name or "detail"
                 # Need testing...
-                raise self.NotSupportedError()
+                raise self.NotSupportedError() from e
             for neigbor in v.split("----------\n"):
                 # Get remote port
                 match = self.rx_remote_port.search(neigbor)

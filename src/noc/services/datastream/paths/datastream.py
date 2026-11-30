@@ -14,6 +14,7 @@ import time
 from collections.abc import Callable
 from http import HTTPStatus
 from queue import Empty, Queue
+from typing import Annotated
 
 # Third-party modules
 import cachetools
@@ -189,8 +190,8 @@ class DatastreamAPI:
     def get_datastream_handler(self, datastream: DataStream) -> Callable:
         async def inner_datastream(
             limit: int | None = datastream.DEFAULT_LIMIT,
-            ds_filter: list[str] | None = Query(None, alias="filter"),
-            ds_id: list[str] | None = Query(None, alias="id"),
+            ds_filter: Annotated[list[str] | None, Query(alias="filter")] = None,
+            ds_id: Annotated[list[str] | None, Query(alias="id")] = None,
             ds_format: str | None = Query(None, alias="format"),
             ds_from: str | None = Query(None, alias="from"),
             ds_filter_policy: str | None = Query(
@@ -224,7 +225,7 @@ class DatastreamAPI:
             while True:
                 r = []
                 try:
-                    async for item_id, change_id, data in datastream.iter_data_async(
+                    async for item_id, change_id, data in datastream.iter_data_async(  # noqa: B020 - Intentional shadowing
                         limit=limit,
                         filters=filters,
                         change_id=change_id,
@@ -238,8 +239,8 @@ class DatastreamAPI:
                         nr += 1
                         if nr == limit:
                             break  # Skip last additional item
-                except ValueError:
-                    raise HTTPException(status_code=HTTPStatus.BAD_REQUEST)
+                except ValueError as e:
+                    raise HTTPException(status_code=HTTPStatus.BAD_REQUEST) from e
                 if to_block and not r:
                     await self.wait(datastream.name)
                 else:

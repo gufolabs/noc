@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Test sa scripts
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ def test_script_type(sa_script) -> None:
 
 def test_script_name(sa_script) -> None:
     script = loader.get_script(sa_script)
-    assert getattr(script, "name"), "Script should has name"
+    assert script.name, "Script should has name"
     profile_name, sn = script.name.rsplit(".", 1)
     flat = mangle_profile_name(profile_name)
     expected = (

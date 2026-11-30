@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_oam_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -41,8 +41,8 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             try:
                 v = self.cli("show ethernet_oam ports all status")
-            except self.CLISyntaxError:
-                raise self.NotSupportedError
+            except self.CLISyntaxError as e:
+                raise self.NotSupportedError from e
         for s in self.rx_line.split(v)[1:]:
             match = self.rx_line1.search(s)
             if match:

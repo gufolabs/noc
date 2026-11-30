@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Mysql Data Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -49,7 +49,8 @@ class MySQLExtractor(SQLExtractor):
                 charset=str(self.config.get("MYSQL_CHARSET") or "utf8mb4"),
             )
 
-            os.environ = old_env  # Restore environment
+            os.environ.clear()
+            os.environ.update(old_env)  # Restore environment
         return self.connect.cursor()
 
     def iter_data(self, checkpoint=None, **kwargs):

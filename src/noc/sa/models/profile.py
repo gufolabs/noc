@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -100,8 +100,8 @@ class Profile(Document):
     def get_profile(self):
         try:
             return loader.get_profile(self.name)()
-        except TypeError:
-            raise SANoProfileError()
+        except TypeError as e:
+            raise SANoProfileError() from e
 
     @property
     def is_generic(self):

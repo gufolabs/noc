@@ -293,9 +293,9 @@ class Crossing(EmbeddedDocument):
 
     def update_params(self, input_discriminator: str, output_discriminator: str, gain_db):
         if self.input_discriminator != input_discriminator:
-            self.input_discriminator == input_discriminator
+            self.input_discriminator = input_discriminator
         if self.output_discriminator != output_discriminator:
-            self.output_discriminator = input_discriminator
+            self.output_discriminator = output_discriminator
         if self.gain_db != gain_db:
             self.gain_db = gain_db
         self.clean()

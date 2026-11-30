@@ -178,8 +178,8 @@ class WorkflowApplication(ExtDocApplication):
         for am in allowed_models:
             try:
                 get_model(am)
-            except ImportError:
-                raise ValueError(f"Bad Model: {am}")
+            except ImportError as e:
+                raise ValueError(f"Bad Model: {am}") from e
             wf.allowed_models.append(am)
         wf.save()
         # Get current state

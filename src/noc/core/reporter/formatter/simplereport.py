@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SimpleReport DataFormatter
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -52,7 +52,7 @@ class SimpleReportFormatter(DataFormatter):
             r = report.to_csv(delimiter=";")
             workbook = Workbook(self.output_stream)
             worksheet = workbook.add_worksheet()
-            for r, row in enumerate(r.splitlines()):
+            for r, row in enumerate(r.splitlines()):  # noqa: B020 - Intentional shadowing
                 for c, col in enumerate(row.split(";")):
                     worksheet.write(r, c, col)
             workbook.close()

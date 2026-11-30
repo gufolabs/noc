@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,9 +50,9 @@ class Script(BaseScript):
             cmd = cmd.replace("mac", "mac-address-table")
             try:
                 v = self.cli(cmd)
-            except self.CLISyntaxError:
+            except self.CLISyntaxError as e:
                 # Not supported at all
-                raise self.NotSupportedError()
+                raise self.NotSupportedError() from e
         for match in self.rx_line.finditer(v):
             interfaces = match.group("interfaces")
             if interfaces == "0" or interfaces.lower() == "cpu":

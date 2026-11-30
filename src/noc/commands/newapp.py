@@ -109,7 +109,7 @@ class Command(BaseCommand):
             self.print("done")
         except OSError as e:
             self.print("failed:", e)
-            raise CommandError("Failed to create directory")
+            raise CommandError("Failed to create directory") from e
 
     def create_file(self, path: Path, data: str) -> None:
         self.print(f"    Writing file {path} ...")
@@ -119,7 +119,7 @@ class Command(BaseCommand):
             self.print("done")
         except OSError as e:
             self.print("failed:", e)
-            raise CommandError("Failed to write file")
+            raise CommandError("Failed to write file") from e
 
     def to_js(self, data, indent=0):
         """

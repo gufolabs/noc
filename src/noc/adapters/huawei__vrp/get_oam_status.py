@@ -32,8 +32,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("display efm all")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError from e
         oams = self.oam_splitter.findall(v)
         if not oams:
             return []

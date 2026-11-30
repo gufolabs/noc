@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ECI.HiFOCuS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -88,8 +88,8 @@ class Script(BaseScript):
             c = self.cli("EXISTSH ALL")
             match = self.rx_platform.search(c)
             platform = match.group("platform")
-        except self.CLISyntaxError:
-            raise NotImplementedError
+        except self.CLISyntaxError as e:
+            raise NotImplementedError from e
         match = self.rx_ver.search(self.cli("ver"))
         version = match.group("version").strip()
         cardtype = match.group("cardtype").strip()

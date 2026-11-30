@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ class Script(BaseScript):
                         r[-1]["description"] = mdescr.group("descr")
         else:
             cmd = "show interface status"
-            buf = self.cli(cmd, cached=True).lstrip("\n\n")
+            buf = self.cli(cmd, cached=True).lstrip("\n")
             for l in buf.split("\n\n"):
                 match = self.rx_interface_status_3526.search(l + "\n")
                 if match:

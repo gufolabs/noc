@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # <describe module here>
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -72,8 +72,8 @@ class BaseStream:
             await asyncio.wait_for(
                 loop.sock_connect(self.socket, (address, port or self.default_port)), self._timeout
             )
-        except OSError:
-            raise ConnectionRefusedError
+        except OSError as e:
+            raise ConnectionRefusedError from e
 
     async def startup(self):
         """Setup connection after startup"""
@@ -120,9 +120,9 @@ class BaseStream:
         await self.wait_for_read()
         try:
             return self.socket.recv(n)
-        except ConnectionResetError:
+        except ConnectionResetError as e:
             self.logger.debug("Connection reset")
-            raise TimeoutError
+            raise TimeoutError from e
 
     async def write(self, data: bytes):
         """Write data to socket
@@ -136,7 +136,7 @@ class BaseStream:
                 sent = self.socket.send(data)
             except OSError as e:
                 self.logger.debug("Failed to write: %s", e)
-                raise TimeoutError()
+                raise TimeoutError() from e
             data = data[sent:]
 
     def close(self):

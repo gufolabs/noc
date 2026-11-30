@@ -30,8 +30,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show port-group detail")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         first = True
         pc_name = ""
         # for block in itertools.islice(self.split_re.split(v), 1, None, 4):

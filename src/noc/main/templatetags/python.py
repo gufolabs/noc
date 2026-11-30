@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # python and pyrule tags
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,10 +22,10 @@ def do_var(parser, token):
         t = token.split_contents()
         if len(t) < 3:
             raise ValueError
-    except ValueError:
+    except ValueError as e:
         raise template.TemplateSyntaxError(
             f"{token.contents.split()[0]} tag requires at least 3 arguments"
-        )
+        ) from e
     _tag, name, vartype = t[:3]
     if vartype not in VARTYPES:
         raise template.TemplateSyntaxError(
@@ -46,7 +46,7 @@ def do_python(parser, token):
     try:
         return PythonNode(nodelist)
     except SyntaxError as e:
-        raise template.TemplateSyntaxError(f"Python syntax error: {e}")
+        raise template.TemplateSyntaxError(f"Python syntax error: {e}") from e
 
 
 #

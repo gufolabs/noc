@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7302.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -107,8 +107,8 @@ class Script(BaseScript):
             v = self.cli("show bridge port")
         except self.CLISyntaxError:
             pass
-        except self.CLIOperationError:
-            raise NotImplementedError("Internal processing error")
+        except self.CLIOperationError as e:
+            raise NotImplementedError("Internal processing error") from e
         for match in self.rx_bridge_port.finditer(v):
             ifname = match.group("ifname")
             if ":" not in ifname:

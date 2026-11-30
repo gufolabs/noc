@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # getmappings API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import operator
+from typing import Annotated
 
 # Third-party modules
 from fastapi import APIRouter, Header, HTTPException, Query
@@ -90,9 +91,9 @@ class GetMappingsAPI(NBIAPI):
     async def handler_get(
         self,
         scope: str | None = None,
-        id: list[str] | None = Query(None),
+        id: Annotated[list[str] | None, Query()] = None,
         remote_system: str | None = None,
-        remote_id: list[str] | None = Query(None),
+        remote_id: Annotated[list[str] | None, Query()] = None,
         access_header: str = Header(..., alias=API_ACCESS_HEADER),
     ):
         if not self.access_granted(access_header):
@@ -105,7 +106,7 @@ class GetMappingsAPI(NBIAPI):
                 remote_id=remote_id,
             )
         except ValueError as e:
-            raise HTTPException(400, f"Bad request: {e}")
+            raise HTTPException(400, f"Bad request: {e}") from e
         return self.do_mapping(**req)
 
     async def handler_post(
@@ -121,7 +122,7 @@ class GetMappingsAPI(NBIAPI):
                 remote_id=request.remote_id,
             )
         except ValueError as e:
-            raise HTTPException(400, self.error_msg(f"Bad request: {e}"))
+            raise HTTPException(400, self.error_msg(f"Bad request: {e}")) from e
         return self.do_mapping(**req)
 
     @staticmethod

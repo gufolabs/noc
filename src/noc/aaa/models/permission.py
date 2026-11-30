@@ -105,8 +105,8 @@ class Permission(NOCModel):
         for p in perms - current:
             try:
                 Permission.objects.get(name=p).users.add(user)
-            except Permission.DoesNotExist:
-                raise Permission.DoesNotExist(f"Permission '{p}' does not exist")
+            except Permission.DoesNotExist as e:
+                raise Permission.DoesNotExist(f"Permission '{p}' does not exist") from e
         # Revoke permission
         for p in current - perms:
             Permission.objects.get(name=p).users.remove(user)

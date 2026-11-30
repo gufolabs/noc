@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_bfd_sessions
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -66,8 +66,8 @@ class Script(BaseScript):
         r = []
         try:
             s = self.cli("show bfd neighbors details")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         s = self.rx_nl.sub("\n", s)
         # if self.rx_session_sep2.match(s):
         if "IPv4 Sessions" in s:

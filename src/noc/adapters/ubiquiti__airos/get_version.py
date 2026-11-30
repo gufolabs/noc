@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.AirOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,8 +50,8 @@ class Script(BaseScript):
             )
             if serial:
                 _, serial = serial[0]
-        except self.snmp.TimeOutError:
-            raise self.UnexpectedResultError
+        except self.snmp.TimeOutError as e:
+            raise self.UnexpectedResultError from e
 
         v_match = self.rx_version.search(version)
         version = v_match.group("prefix") + "." + v_match.group("version")

@@ -633,10 +633,12 @@ class SimpleReport(ReportApplication):
         r.append_section(TableSection(columns=columns, data=data, enumerate=enumerate))
         return r
 
-    def from_query(self, title, columns, query, params=[], enumerate=False):
+    def from_query(self, title, columns, query, params=None, enumerate=False):
         """
         Shortcut to generate Report from SQL query
         """
+        if params is None:
+            params = []
         return self.from_dataset(
             title=title, columns=columns, data=self.execute(query, params), enumerate=enumerate
         )

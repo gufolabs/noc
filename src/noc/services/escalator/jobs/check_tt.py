@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Check TT Job
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ class CheckTTJob(Job):
         # Exists Alarm Job / Create from Alarm
         # a_jobs: Dict[str, AlarmJob] = {}
         self.logger.info("Processed changes: %s", changes)
-        for doc_id, changes in changes.items():
+        for doc_id, changes in changes.items():  # noqa: B020 - Intentional shadowing
             a_job = AlarmJob.get_by_id(waited_ids[doc_id])
             if not a_job:
                 self.logger.info(

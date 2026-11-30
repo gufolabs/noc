@@ -917,7 +917,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
     def add_script_method(script, name, method):
         f = functools.partial(method, script)
         if not hasattr(f, "__name__"):
-            setattr(f, "__name__", name)
+            f.__name__ = name
         setattr(script, name, f)
 
     @classmethod
@@ -1219,7 +1219,8 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
                 if isinstance(rc, str):
                     warnings.warn(
                         f"{cls.name}: 'rogue_char' {rc!r} pattern must be of binary type. "
-                        "Support for text values will be removed in NOC 20.2"
+                        "Support for text values will be removed in NOC 20.2",
+                        stacklevel=2,
                     )
                     chain.append(get_bytes_cleaner(smart_bytes(rc)))
                 elif isinstance(rc, bytes):
@@ -1229,13 +1230,15 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
                         # Recompile as binary re
                         warnings.warn(
                             f"{cls.name}: 'rogue_char' {rc.pattern!r} pattern must be of binary type. "
-                            "Support for text values will be removed in NOC 20.2"
+                            "Support for text values will be removed in NOC 20.2",
+                            stacklevel=2,
                         )
                         # Remove re.UNICODE flag
                         flags = rc.flags
                         if flags & re.UNICODE:
                             warnings.warn(
-                                f"{cls.name}: 'rogue_char' {rc.pattern!r} pattern cannot be compiled with re.UNICODE flag."
+                                f"{cls.name}: 'rogue_char' {rc.pattern!r} pattern cannot be compiled with re.UNICODE flag.",
+                                stacklevel=2,
                             )
                             flags &= ~re.UNICODE
                         rc = re.compile(smart_bytes(rc.pattern), flags)

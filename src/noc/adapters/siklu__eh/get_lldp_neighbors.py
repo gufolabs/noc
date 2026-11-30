@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Siklu.EH.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -67,8 +67,8 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("show lldp-remote")
-        except self.CLISyntaxError:
-            raise self.NotSupportedError()
+        except self.CLISyntaxError as e:
+            raise self.NotSupportedError() from e
         for section in v.split("\n\n"):
             if not section.strip():
                 continue
