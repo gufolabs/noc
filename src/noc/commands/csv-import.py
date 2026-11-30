@@ -31,20 +31,20 @@ class Command(BaseCommand):
         parser.add_argument("args", nargs=argparse.REMAINDER, help="List of extractor names")
 
     def _usage(self):
-        print("Usage:")
-        print(
+        self.print("Usage:")
+        self.print(
             f"{sys.argv[0]} csv-import [--resolve=action] [--delimiter=<char>] <model> <file1> .. <fileN>"
         )
-        print("<action> is one of:")
-        print("        fail - fail when record is already exists")
-        print("        skip - skip duplicated records")
-        print("        update - update duplicated records")
-        print("<model> is one of:")
+        self.print("<action> is one of:")
+        self.print("        fail - fail when record is already exists")
+        self.print("        skip - skip duplicated records")
+        self.print("        update - update duplicated records")
+        self.print("<model> is one of:")
         load_models()
         for m in apps.get_models():
             t = m._meta.db_table
             app, model = t.split("_", 1)
-            print(f"{app}.{model}")
+            self.print(f"{app}.{model}")
         sys.exit(1)
 
     def handle(self, *args, **options):
@@ -75,9 +75,9 @@ class Command(BaseCommand):
             raise CommandError(f"Invalid resolve option: {options['resolve']}") from e
         # Begin import
         for f in args[1:]:
-            print(f"Importing {f}")
+            self.print(f"Importing {f}")
             with Path(f).open() as f:
                 count, error = csv_import(m, f, resolution=resolve, delimiter=options["delimiter"])
                 if count is None:
                     raise CommandError(error)
-                print(f"... {int(count)} rows imported/updated")
+                self.print(f"... {int(count)} rows imported/updated")

@@ -53,7 +53,7 @@ class Command(BaseCommand):
                     self.print(f"Syncing {pool.name}")
                     changed = True
             else:
-                print(f"Creating {pool.name}")
+                self.print(f"Creating {pool.name}")
                 pv = Pool(name=pool.name)
                 if pool.description:
                     pv.description = pool.description
@@ -61,7 +61,7 @@ class Command(BaseCommand):
                     pv.discovery_reschedule_limit = pool.discovery_reschedule_limit
                 pv.save()
                 changed = True
-        print("CHANGED" if changed else "OK")
+        self.print("CHANGED" if changed else "OK")
 
     def get_pools(self) -> list[PoolConfig]:
         """Get pools from environment."""

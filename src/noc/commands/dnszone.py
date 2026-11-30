@@ -318,7 +318,7 @@ class Command(BaseCommand):
                     return
             else:
                 ip = nameserver
-            print(ip, transfer_zone)
+            self.print(ip, transfer_zone)
             data = self.load_axfr(ip, transfer_zone)
             if data is None:
                 self.print("No result")

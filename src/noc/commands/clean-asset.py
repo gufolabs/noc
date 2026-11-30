@@ -30,7 +30,7 @@ class Command(BaseCommand):
             self.clean_obj(o)
 
     def clean_obj(self, obj):
-        print(f"Cleaning {obj.model.name} {obj.name} ({obj.id})")
+        self.print(f"Cleaning {obj.model.name} {obj.name} ({obj.id})")
         # Clean children and inner connections
         for child in obj.iter_children():
             self.clean_obj(child)

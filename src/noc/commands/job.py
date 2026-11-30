@@ -39,7 +39,6 @@ class Command(BaseCommand):
 
     @staticmethod
     def valid_date(s):
-        print(s)
         try:
             return datetime.strptime(s, "%Y-%m-%d %H:%M")
         except ValueError as e:
@@ -253,7 +252,7 @@ class Command(BaseCommand):
             ):
                 tp = time_pattern[job["key"]]
                 if not tp.match(job["ts"]):
-                    print("Discovery job on TP", job["ts"], " ", job["key"])
+                    self.print("Discovery job on TP", job["ts"], " ", job["key"])
                     ts = job["ts"]
                     i = 0
                     while i < 100:
@@ -499,7 +498,6 @@ class Command(BaseCommand):
             buckets=buckets,
             min_duration=min_duration,
         )
-        print(max_slots)
         for num, bucket in enumerate(r):
             self.print("\n", "=" * 80)
             self.print(

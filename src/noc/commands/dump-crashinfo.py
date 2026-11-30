@@ -28,11 +28,11 @@ class Command(BaseCommand):
 
     def dump_crashinfo(self, path, data):
         ts = time.localtime(data.get("ts", 0))
-        print("=" * 72)
-        print("PATH      :", path)
-        print("COMPONENT :", data.get("component"))
-        print(
+        self.print("=" * 72)
+        self.print("PATH      :", path)
+        self.print("COMPONENT :", data.get("component"))
+        self.print(
             f"TIME      : {ts[0]:04d}-{ts[1]:02d}-{ts[2]:02d} {ts[3]:02d}:{ts[4]:02d}:{ts[5]:02d}"
         )
-        print("-" * 72)
-        print(data.get("traceback"))
+        self.print("-" * 72)
+        self.print(data.get("traceback"))

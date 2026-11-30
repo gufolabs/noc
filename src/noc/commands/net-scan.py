@@ -234,8 +234,6 @@ class Command(BaseCommand):
                 if not h or ICMP_DIAG in h.CHECKS:
                     continue
                 async for r in h.iter_result([c]):
-                    # print(f"[{c.name}] Result: {r}")
-                    # self.stdout.write(f"{addr} Port {r.port} is open\n")
                     if r.skipped:
                         continue
                     error, is_available, is_access = "", r.status, r.status
@@ -342,8 +340,7 @@ class Command(BaseCommand):
                 r.add(a)
         return [x.address for x in sorted(r)]
 
-    @classmethod
-    def iter_address_rule(cls, rule: str) -> Iterable[IP]:
+    def iter_address_rule(self, rule: str) -> Iterable[IP]:
         """Iterate over addresses set on rules"""
         # NOC modules
         from noc.sa.models.objectdiscoveryrule import ObjectDiscoveryRule
@@ -351,7 +348,7 @@ class Command(BaseCommand):
         connect()
         rule = ObjectDiscoveryRule.objects.get(name=rule)
         if not rule:
-            print(f"Unknown Object Discovery Rule: {rule}")
+            self.print(f"Unknown Object Discovery Rule: {rule}")
             return
         for p in rule.network_ranges:
             a = IP.prefix(p.network)

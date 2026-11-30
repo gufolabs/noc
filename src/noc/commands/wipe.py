@@ -47,7 +47,6 @@ class Command(BaseCommand):
         **options,
     ):
         """"""
-        print(model, state, args, ids)
         connect()
         if model[0] in self.models:
             wiper = getattr(self, f"wipe_{model[0]}")
@@ -94,7 +93,7 @@ class Command(BaseCommand):
 
     def handle_1(self, *args, **options):
         if len(args) < 1:
-            print(f"USAGE: {sys.argv[0]} <model> <object id> [.. <object id>]")
+            self.print(f"USAGE: {sys.argv[0]} <model> <object id> [.. <object id>]")
             sys.exit(1)
         m = args[0].replace("-", "_")
         connect()

@@ -207,13 +207,13 @@ class Command(BaseCommand):
             include_fields=include_fields,
         ):
             if o is None and n:
-                print("New:", n.id, n.name)
+                self.print("New:", n.id, n.name)
             elif o and n is None:
                 if deleted_filter and o.id in deleted_filter:
                     continue
-                print("Deleted:", o.id, o.name)
+                self.print("Deleted:", o.id, o.name)
             else:
-                print(
+                self.print(
                     "Changed:",
                     o.id,
                     o.name,
