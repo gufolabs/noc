@@ -161,7 +161,7 @@ class Script(BaseScript):
                 iface_name = self.get_interface_alias(port_id, port_descr)
             elif port_subtype == LLDP_PORT_SUBTYPE_MAC:
                 # Iface MAC address
-                raise NotImplementedError()
+                raise NotImplementedError
             elif port_subtype == LLDP_PORT_SUBTYPE_LOCAL:
                 # Iface local (ifindex)
                 iface_name = names[int(port_num)]
@@ -172,7 +172,7 @@ class Script(BaseScript):
             r[port_num] = {"local_interface": iface_name, "local_interface_subtype": port_subtype}
         if not r:
             self.logger.warning("Not getting local LLDP port mappings. Check lldp table")
-            raise NotImplementedError()
+            raise NotImplementedError
         return r
 
     def execute_snmp(self):

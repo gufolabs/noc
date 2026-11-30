@@ -27,7 +27,7 @@ class ResourceGroupDataStream(DataStream):
     def get_object(cls, id):
         rg = ResourceGroup.objects.filter(id=id).first()
         if not rg:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(rg.id),
             "name": qs(rg.name),

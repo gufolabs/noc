@@ -28,7 +28,7 @@ class AdmDomainDataStream(DataStream):
     def get_object(cls, id):
         ad = AdministrativeDomain.objects.filter(id=id)[:1]
         if not ad:
-            raise KeyError()
+            raise KeyError
         ad = ad[0]
         r = {"id": str(ad.id), "name": qs(ad.name)}
         if ad.parent:

@@ -28,7 +28,7 @@ class CfgEventRulesDataStream(DataStream):
         else:
             rule = EventClassificationRule.get_by_id(rule_type)
         if not rule:
-            raise KeyError()
+            raise KeyError
         if rule_type == DATASTREAM_RULE_PREFIX:
             r = IgnorePattern.get_rule_config(rule)
         else:

@@ -57,7 +57,7 @@ class BaseGeocoder:
         Returns:
             Result of get list of probable address candidates.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def iter_recursive_query(self, query: str, bounds=None) -> Iterator[GeoCoderResult]:
         """

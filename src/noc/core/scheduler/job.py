@@ -214,7 +214,7 @@ class Job:
         """
         Job handler, must be sublclassed
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_defererence_query(self):
         """

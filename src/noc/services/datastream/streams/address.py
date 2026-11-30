@@ -28,7 +28,7 @@ class AddressDataStream(DataStream):
     def get_object(cls, id):
         address = Address.objects.filter(id=id).first()
         if not address:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(address.id),
             "name": qs(address.name),

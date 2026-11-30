@@ -39,7 +39,7 @@ class Permission:
         For granular permissions obj=None
         means check user has application access
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def display(self, user):
         """

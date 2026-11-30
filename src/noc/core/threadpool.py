@@ -190,7 +190,7 @@ class ThreadPoolExecutor:
                         self.waiters.remove(e)
                     except ValueError:
                         pass
-                    raise IdleTimeout()
+                    raise IdleTimeout
                 delay = min(delay * 2, remaining, 0.05)
                 time.sleep(delay)
                 t = perf_counter()

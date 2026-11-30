@@ -15,4 +15,4 @@ class Script(BaseScript):
     interface = IAddVlan
 
     def execute(self, vlan_id, name, tagged_ports=None):
-        raise NotImplementedError()
+        raise NotImplementedError

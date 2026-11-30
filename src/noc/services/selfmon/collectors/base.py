@@ -68,7 +68,7 @@ class BaseCollector:
         self.logger.info("Done. %d metrics collected", n)
 
     def iter_metrics(self) -> Iterable[Metric]:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def pg_execute(self, sql, args=None):
         """

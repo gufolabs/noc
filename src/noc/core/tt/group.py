@@ -59,4 +59,4 @@ class BaseGroupTTSystem(BaseTTSystem):
             gtt_id: Group tt id, as returned by create_group_tt
             obj: Supported object's identifier
         """
-        raise NotImplementedError()
+        raise NotImplementedError

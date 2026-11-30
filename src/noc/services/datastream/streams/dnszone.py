@@ -43,7 +43,7 @@ class DNSZoneDataStream(DataStream):
     def get_object(cls, id):
         zone = DNSZone.objects.filter(id=id)[:1]
         if not zone:
-            raise KeyError()
+            raise KeyError
         zone = zone[0]
         return {
             "id": str(zone.id),

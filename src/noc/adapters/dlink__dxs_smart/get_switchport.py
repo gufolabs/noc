@@ -55,7 +55,7 @@ class Script(BaseScript):
         port_vlans = {}
         pmib = self.profile.get_pmib(self.scripts.get_version())
         if pmib is None:
-            raise NotImplementedError()
+            raise NotImplementedError
         oid1 = pmib + ".7.6.1.1"
         oid2 = pmib + ".7.6.1.2"
         oid3 = pmib + ".7.6.1.4"

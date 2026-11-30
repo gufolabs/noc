@@ -33,7 +33,7 @@ class AlarmDataStream(DataStream):
     def get_object(cls, id):
         alarm = get_alarm(id)
         if not alarm:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(alarm.id),
             "$version": 1,

@@ -145,7 +145,7 @@ class IntParameter(BaseParameter[int]):
         if self.min is not None:
             if r < self.min:
                 msg = f"Value is less than {self.min}"
-                raise ValueError()
+                raise ValueError
         if self.max is not None:
             if r > self.max:
                 msg = f"Value is greater than {self.max}"

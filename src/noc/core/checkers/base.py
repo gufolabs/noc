@@ -300,7 +300,7 @@ class BaseChecker:
         Args:
             checks: List checks param for run
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     async def run_in_executor[T](self, fn: Callable[[], T]) -> T:
         """Run function on executor."""

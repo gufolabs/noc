@@ -91,7 +91,7 @@ class Script(BaseScript):
             self.logger.warning(
                 "Not getting local LLDP port mappings. Check 1.0.8802.1.1.2.1.3.7 table"
             )
-            raise NotImplementedError()
+            raise NotImplementedError
         return r
 
     def execute_cli(self):

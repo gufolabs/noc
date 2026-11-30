@@ -39,7 +39,7 @@ class CfgPingDataStream(DataStream):
             "object_profile__report_ping_attempts",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,
@@ -67,7 +67,7 @@ class CfgPingDataStream(DataStream):
             or not ping_interval
             or ping_interval < 0
         ):
-            raise KeyError()
+            raise KeyError
         pool = str(Pool.get_by_id(pool).name)
         r = {
             "id": str(mo_id),

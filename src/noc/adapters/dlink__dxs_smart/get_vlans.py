@@ -19,7 +19,7 @@ class Script(BaseScript):
         r = []
         pmib = self.profile.get_pmib(self.scripts.get_version())
         if pmib is None:
-            raise NotImplementedError()
+            raise NotImplementedError
         # DXS-1210-10TS has different OID for vlans
         f_oid = pmib + ".7.6.1.1"
         if pmib == "1.3.6.1.4.1.171.10.139.2.1":

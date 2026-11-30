@@ -62,7 +62,7 @@ class Match(EmbeddedDocument):
 
     def clean(self):
         if not self.labels and not self.exclude_labels and not self.resource_groups:
-            raise ValueError()
+            raise ValueError
 
     def get_labels(self):
         return list(Label.objects.filter(name__in=self.labels))

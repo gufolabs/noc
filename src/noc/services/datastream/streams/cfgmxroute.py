@@ -31,5 +31,5 @@ class CfgMetricsCollectorDataStream(DataStream):
         else:
             route = MessageRoute.get_by_id(oid)
         if not route or not route.is_active:
-            raise KeyError()
+            raise KeyError
         return route.get_route_config()

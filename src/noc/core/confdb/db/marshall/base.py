@@ -27,7 +27,7 @@ class BaseMarshaller:
         Returns:
             Raw data
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def unmarshall(cls, data):
@@ -39,7 +39,7 @@ class BaseMarshaller:
         Returns:
             Node
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 marshaller_loader = Loader[type[BaseMarshaller]](

@@ -47,7 +47,7 @@ class CfgTrapDataStream(DataStream):
             "object_profile__trapcollector_storm_threshold",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,

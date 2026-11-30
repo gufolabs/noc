@@ -802,7 +802,7 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
     @classmethod
     def dump(cls, out):
         # @todo: !!!
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def extract(cls, item):

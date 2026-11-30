@@ -21,5 +21,5 @@ class CfgMetricsCollectorDataStream(DataStream):
         mt = MetricType.get_by_id(id)
         cfg = MetricType.get_config(mt)
         if not mt:
-            raise KeyError()
+            raise KeyError
         return cfg

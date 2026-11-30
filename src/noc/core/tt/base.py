@@ -102,7 +102,7 @@ class BaseTTSystem:
             TemporaryTTError: When escalation attempt may be retried.
             TTError: When escalation is failed.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_tt(self, tt_id: str) -> TTInfo | None:
         """
@@ -117,7 +117,7 @@ class BaseTTSystem:
         Raise:
             TTError: On TT system error.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_object_tts(self, obj: str) -> list[str]:
         """
@@ -129,7 +129,7 @@ class BaseTTSystem:
         Raise:
             TTError: On TT system error.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def close_tt(self, ctx: DeescalationContext) -> None:
         """
@@ -141,7 +141,7 @@ class BaseTTSystem:
         Raises:
             TTError: on deescalation error.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def comment(self, req: TTCommentRequest) -> None:
         """
@@ -153,7 +153,7 @@ class BaseTTSystem:
         Raises:
             TTError: On comment error.
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_updates(
         self,
@@ -172,7 +172,7 @@ class BaseTTSystem:
             login: Login for authenticate
 
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class TTSystemCtx:
@@ -324,7 +324,7 @@ class TTSystemCtx:
             last_run: date before getting update
             last_number:
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def __enter__(self):
         if not isinstance(self.tt_system, BaseTTSystem):

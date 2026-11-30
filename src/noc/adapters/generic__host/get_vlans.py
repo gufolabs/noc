@@ -46,4 +46,4 @@ class Script(BaseScript):
                 tmp_vlan.append(vlan_id)
         if result:
             return sorted(result, key=operator.itemgetter("vlan_id"))
-        raise NotImplementedError()
+        raise NotImplementedError

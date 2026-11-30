@@ -46,7 +46,7 @@ class CfgSyslogDataStream(DataStream):
             "object_profile__syslog_archive_policy",
         )[:1]
         if not mo:
-            raise KeyError()
+            raise KeyError
         (
             mo_id,
             name,

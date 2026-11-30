@@ -95,7 +95,7 @@ class ServiceInstanceConfig:
         name: str | None = None,
     ) -> list[ServiceInstanceConfig]:
         """Create Config from settings"""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def from_config(

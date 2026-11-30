@@ -28,7 +28,7 @@ class PrefixDataStream(DataStream):
     def get_object(cls, id):
         prefix = Prefix.objects.filter(id=id).first()
         if not prefix:
-            raise KeyError()
+            raise KeyError
         r = {
             "id": str(prefix.id),
             "name": qs(prefix.name),

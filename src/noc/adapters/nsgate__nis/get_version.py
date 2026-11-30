@@ -30,7 +30,7 @@ class Script(BaseScript):
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match_p = self.rx_platform.search(v)
         if not match_p:
-            raise NotImplementedError()
+            raise NotImplementedError
         match_v = self.rx_version.search(v)
         if match_v:
             version = match_v.group("version")

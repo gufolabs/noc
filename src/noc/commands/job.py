@@ -205,7 +205,7 @@ class Command(BaseCommand):
             format(j)
 
     def handle_set(self, scheduler, *args, **options):
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @staticmethod
     def get_next_timestamp(interval, offset=0.0, ts=None):

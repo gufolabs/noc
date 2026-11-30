@@ -552,14 +552,14 @@ class ResolverBase(ABC):
             metrics["errors", ("type", "dcs_resolver_timeout")] += 1
             if self.critical:
                 self.dcs.set_faulty_status(f"Failed to resolve {self.name}: Timeout")
-            raise ResolutionError() from e
+            raise ResolutionError from e
 
     def _wait_for_services_sync(self, timeout: float | None) -> None:
         if not self.ready_event_sync.wait(timeout):
             metrics["errors", ("type", "dcs_resolver_timeout")] += 1
             if self.critical:
                 self.dcs.set_faulty_status(f"Failed to resolve {self.name}: Timeout")
-            raise ResolutionError()
+            raise ResolutionError
 
     async def _wait_for_services(self, timeout: float | None = None) -> None:  # noqa: ASYNC109  # resolver readiness wait-timeout
         if self.is_same_thread():
@@ -582,7 +582,7 @@ class ResolverBase(ABC):
         if not wait and not self.is_ready:
             if self.critical:
                 self.dcs.set_faulty_status(f"Failed to resolve {self.name}: No active services")
-            raise ResolutionError()
+            raise ResolutionError
         with self.lock:
             if hint and hint in self.service_addresses:
                 location: str | list[str] = hint

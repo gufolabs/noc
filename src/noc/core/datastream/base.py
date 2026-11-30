@@ -123,7 +123,7 @@ class DataStream:
         Returns:
             dict containing object data
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @classmethod
     def get_meta(cls, data: dict[str, Any]) -> dict | None:
