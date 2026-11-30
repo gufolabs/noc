@@ -15,11 +15,10 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.i18n import t
 from noc.inv.models.capability import Capability
-from noc.main.models.doccategory import DocCategory
-from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 
-class CapabilityApplication(ExtDocApplication):
+class CapabilityApplication(CategoryTreeMixin, ExtDocApplication):
     """
     Capability application
     """
@@ -29,8 +28,6 @@ class CapabilityApplication(ExtDocApplication):
     model = Capability
     query_fields = ["name", "description"]
     query_condition = "icontains"
-    parent_model = DocCategory
-    parent_field = "parent"
 
     @api.get("^tree$", access="read")
     def get_tree(self, request: HttpRequest):

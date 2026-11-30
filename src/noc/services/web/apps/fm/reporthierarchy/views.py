@@ -13,7 +13,7 @@ from noc.core.i18n import t
 from noc.fm.models.alarmclass import AlarmClass
 from noc.fm.models.eventclass import EventClass
 from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.main.models.doccategory import DocCategory
+from noc.services.web.base.extdocapplication import category_name, category_regex
 from noc.services.web.base.reportapplication import ReportApplication
 
 
@@ -28,24 +28,22 @@ class HierarchyReportAppplication(ReportApplication):
         # Event classes
         ec = []
         ne = 0
-        for cc in DocCategory.objects.filter(type="noc.eventclasses").order_by("name"):
-            e = EventClass.objects.filter(category=cc.id).order_by("name")
+        for cc in self.get_categories(EventClass):
+            e = EventClass.objects.filter(name__regex=category_regex(cc)).order_by("name")
             if not e:
                 continue
-            p = cc.name.split(" | ")
-            ec.append((len(p) * 24, cc.name, None))
+            ec.append((len(cc.split(" | ")) * 24, cc, None))
             ec += [(-1, c, EventClassificationRule.objects.filter(event_class=c.id)) for c in e]
             ne += len(e)
         ncr = sum(len(r[2]) if r[2] else 0 for r in ec)
         # Alarm classes
         ac = []
         na = 0
-        for cc in DocCategory.objects.filter(type="noc.alarmclasses").order_by("name"):
-            a = AlarmClass.objects.filter(category=cc.id).order_by("name")
+        for cc in self.get_categories(AlarmClass):
+            a = AlarmClass.objects.filter(name__regex=category_regex(cc)).order_by("name")
             if not a:
                 continue
-            p = cc.name.split(" | ")
-            ac.append((len(p) * 24, cc.name))
+            ac.append((len(cc.split(" | ")) * 24, cc))
             ac += [(-1, c) for c in a]
             na += len(a)
         return (
@@ -53,3 +51,16 @@ class HierarchyReportAppplication(ReportApplication):
             .get_template("data.html.j2")
             .render(event_classes=ec, alarm_classes=ac, ne=ne, na=na, ncr=ncr)
         )
+
+    @staticmethod
+    def get_categories(model) -> list[str]:
+        """
+        Get unique category paths derived from document names
+
+        Args:
+            model: Model with name-derived categories
+
+        Returns:
+            Sorted list of category paths
+        """
+        return sorted({category_name(d.name) for d in model.objects.only("name") if d.name})

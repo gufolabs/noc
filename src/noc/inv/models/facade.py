@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Facade
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,6 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.svg import SVG
-from noc.main.models.doccategory import CategoryMixin
 
 id_lock = threading.Lock()
 
@@ -39,7 +38,7 @@ id_lock = threading.Lock()
         ("inv.ObjectModel", "rear_facade"),
     ]
 )
-class Facade(CategoryMixin, Document):
+class Facade(Document):
     meta = {
         "collection": "facades",
         "strict": False,

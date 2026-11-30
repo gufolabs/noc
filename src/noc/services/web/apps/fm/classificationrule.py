@@ -20,11 +20,10 @@ from noc.fm.models.eventclass import EventClass
 from noc.fm.models.eventclassificationrule import EventClassificationRule
 from noc.fm.models.mib import MIB
 from noc.fm.models.utils import get_event
-from noc.main.models.doccategory import DocCategory
-from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 
-class EventClassificationRuleApplication(ExtDocApplication):
+class EventClassificationRuleApplication(CategoryTreeMixin, ExtDocApplication):
     """
     EventClassificationRule application
     """
@@ -32,8 +31,6 @@ class EventClassificationRuleApplication(ExtDocApplication):
     title = t("app-title-classificationrule")
     menu = [t("app-group-setup"), t("nav-classificationrule")]
     model = EventClassificationRule
-    parent_model = DocCategory
-    parent_field = "parent"
     query_condition = "icontains"
 
     @api.post("^test/$", access="test")

@@ -19,12 +19,11 @@ from noc.core.prettyjson import to_json
 from noc.inv.models.modelinterface import ModelInterface
 from noc.inv.models.objectmodel import ContainerType, ObjectModel, ProtocolVariantItem
 from noc.inv.models.protocol import ProtocolVariant
-from noc.main.models.doccategory import DocCategory
 from noc.sa.interfaces.base import DocumentParameter, ListOfParameter
-from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 
-class ObjectModelApplication(ExtDocApplication):
+class ObjectModelApplication(CategoryTreeMixin, ExtDocApplication):
     """
     ObjectModel application
     """
@@ -32,8 +31,6 @@ class ObjectModelApplication(ExtDocApplication):
     title = t("app-title-objectmodel")
     menu = [t("app-group-setup"), t("nav-objectmodel")]
     model = ObjectModel
-    parent_model = DocCategory
-    parent_field = "parent"
     query_fields = [
         "name__icontains",
         "description__icontains",

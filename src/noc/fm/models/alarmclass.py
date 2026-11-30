@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmClass model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -40,7 +40,6 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.main.models.doccategory import CategoryMixin
 
 from .alarmplugin import AlarmPlugin
 from .alarmrootcausecondition import AlarmRootCauseCondition
@@ -139,7 +138,7 @@ class AlarmClassVar(EmbeddedDocument):
         ("fm.AlarmRule", "alarm_class"),
     ]
 )
-class AlarmClass(CategoryMixin, Document):
+class AlarmClass(Document):
     """
     Alarm class
     """

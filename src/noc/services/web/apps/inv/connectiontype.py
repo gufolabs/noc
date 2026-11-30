@@ -12,11 +12,10 @@ from django.http import HttpRequest
 from noc.core.i18n import t
 from noc.inv.models.connectiontype import ConnectionType
 from noc.inv.models.modelinterface import ModelInterface
-from noc.main.models.doccategory import DocCategory
-from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 
-class ConnectionTypeApplication(ExtDocApplication):
+class ConnectionTypeApplication(CategoryTreeMixin, ExtDocApplication):
     """
     ConnectionType application
     """
@@ -24,8 +23,6 @@ class ConnectionTypeApplication(ExtDocApplication):
     title = t("app-title-connectiontype")
     menu = [t("app-group-setup"), t("nav-connectiontype")]
     model = ConnectionType
-    parent_model = DocCategory
-    parent_field = "parent"
     query_fields = ["name__icontains", "description__icontains"]
 
     def clean(self, data):

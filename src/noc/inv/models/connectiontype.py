@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ConnectionType model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,7 +32,6 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.main.models.doccategory import CategoryMixin
 
 from .facade import Facade
 
@@ -75,7 +74,7 @@ class ModelAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])
-class ConnectionType(CategoryMixin, Document):
+class ConnectionType(Document):
     """
     Equipment vendor
     """
