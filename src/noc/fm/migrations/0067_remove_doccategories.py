@@ -17,12 +17,12 @@ DOC_CATEGORIES = "noc.doccategories"
 
 # Collections that had the category ObjectIdField
 CATEGORY_OWNERS = [
+    "facades",
     "noc.alarmclasses",
-    "noc.capabilities",
     "noc.connectiontypes",
     "noc.eventclasses",
     "noc.eventclassificationrules",
-    "noc.facades",
+    "noc.inv.capabilities",
     "noc.metrictypes",
     "noc.objectmodels",
     "noc.profilecheckrules",

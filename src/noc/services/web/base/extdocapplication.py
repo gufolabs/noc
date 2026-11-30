@@ -87,8 +87,10 @@ def category_regex(category: str) -> str:
     """
     Build an anchored name regex matching a category.
 
-    Matches the category itself and all its descendants:
-    "Network | LLDP" matches "Network | LLDP" and "Network | LLDP | ...".
+    Matches documents whose direct category is the given path:
+    the category itself and its direct children only.
+    "Network | LLDP" matches "Network | LLDP" and "Network | LLDP | X",
+    but not "Network | LLDP | X | Y".
 
     Args:
         category: Category path
@@ -96,7 +98,8 @@ def category_regex(category: str) -> str:
     Returns:
         Regular expression for the ``name`` field
     """
-    return rf"^{re.escape(category)}($|{re.escape(CATEGORY_SEPARATOR)}.*)$"
+    sep = re.escape(CATEGORY_SEPARATOR)
+    return rf"^{re.escape(category)}($|{sep}(?!.*{sep}).*)$"
 
 
 class CategoryTreeMixin:

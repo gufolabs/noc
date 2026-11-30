@@ -7,6 +7,7 @@
 
 # Third-party modules
 from django.http import HttpRequest
+from mongoengine.document import Document
 
 # NOC modules
 from noc.core.i18n import t
@@ -53,7 +54,7 @@ class HierarchyReportAppplication(ReportApplication):
         )
 
     @staticmethod
-    def get_categories(model) -> list[str]:
+    def get_categories(model: type[Document]) -> list[str]:
         """
         Get unique category paths derived from document names
 
@@ -63,4 +64,6 @@ class HierarchyReportAppplication(ReportApplication):
         Returns:
             Sorted list of category paths
         """
-        return sorted({category_name(d.name) for d in model.objects.only("name") if d.name})
+        return sorted(
+            {category_name(d.name) for d in model.objects.only("name") if d.name}  # type: ignore[attr-defined]
+        )

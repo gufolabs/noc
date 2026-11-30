@@ -1,6 +1,9 @@
-#
-# NOC tests for name-derived category tree helpers
-#
+# ----------------------------------------------------------------------
+# Test name-derived category tree helpers
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
 
 # Python modules
 import re
@@ -30,9 +33,11 @@ def test_category_name():
 def test_category_regex():
     # Exact match
     assert matches("Network | LLDP", "Network | LLDP")
-    # Descendant
+    # Direct child
     assert matches("Network | LLDP", "Network | LLDP | Vlan_Absent")
-    assert matches("Network | LLDP", "Network | LLDP | A | B")
+    # Not a deeper descendant (direct category only)
+    assert not matches("Network | LLDP", "Network | LLDP | A | B")
+    assert not matches("Network", "Network | LLDP | A | B")
     # Not a sibling
     assert not matches("Network | LLDP", "Network | LLDP2")
     # Not a parent
