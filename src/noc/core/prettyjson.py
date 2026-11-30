@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------------
 # Pretty JSON formatter
-# ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
-# ----------------------------------------------------------------------
+# ---------------------------------------------------------------------
 
 # Future imports
 from __future__ import annotations
@@ -14,7 +14,22 @@ from collections.abc import Collection
 
 # NOC modules
 from noc.core.escape import json_escape
-from noc.core.text import indent
+
+
+def _indent_at(text: str, prefix: str) -> str:
+    """
+    Indent each line of a text with a prefix.
+
+    Args:
+        text: Input text
+        prefix: Indentation prefix (empty string for level 0)
+
+    Returns:
+        The indented text
+    """
+    if not prefix:
+        return text
+    return prefix + text.replace("\n", "\n" + prefix)
 
 
 def _convert(
@@ -26,54 +41,66 @@ def _convert(
     Convert a Python object to a pretty-printed JSON fragment.
 
     Args:
-        value: Value to serialize.
-        level: Current indentation level.
-        order: Optional preferred ordering for dictionary keys.
+        value: Value to serialize
+        level: Current indentation level
+        order: Optional preferred ordering for dictionary keys
 
     Returns:
-        Pretty-printed JSON fragment.
+        Pretty-printed JSON fragment
     """
+    p = " " * level if level else ""
     match value:
         case None:
-            return indent("null", level)
+            return p + "null"
         case str():
-            return indent(f'"{json_escape(value)}"', level)
+            return p + f'"{json_escape(value)}"'
         case bool():
-            return indent("true" if value else "false", level)
+            return p + ("true" if value else "false")
         case int() | float():
-            return indent(str(value), level)
+            return p + str(value)
         case uuid.UUID():
-            return indent(f'"{value}"', level)
+            return p + f'"{value}"'
         case list():
             if not value:
-                return indent("[]", level)
-
+                return p + "[]"
             items = [_convert(item, 0, order) for item in value]
-            line_length = sum(map(len, items)) + level + (len(items) - 1) * 2
-
-            if line_length > 72:
-                body = ",\n".join(indent(item, level + 4) for item in items)
-                return "\n".join(
-                    (
-                        indent("[", level),
-                        body,
-                        indent("]", level),
-                    )
-                )
-
-            return indent(f"[{', '.join(items)}]", level)
+            limit = 72 - level - (len(items) - 1) * 2
+            total = 0
+            for item in items:
+                total += len(item)
+                if total > limit:
+                    break
+            if total > limit:
+                p4 = " " * (level + 4)
+                sep = "\n" + p4
+                parts: list[str] = []
+                for item in items:
+                    if parts:
+                        parts.append(",\n")
+                    parts.append(p4)
+                    parts.append(item.replace("\n", sep))
+                body = "".join(parts)
+                if p:
+                    return p + "[\n" + body + "\n" + p + "]"
+                return "[\n" + body + "\n]"
+            return _indent_at("[" + ", ".join(items) + "]", p)
         case dict():
             if not value:
-                return indent("{}", level)
-
+                return p + "{}"
             keys = sorted(value)
             if order:
                 keys = [k for k in order if k in value] + [k for k in keys if k not in order]
-
-            body = ",\n".join(
-                f"{_convert(key, 0, order)}: {_convert(value[key], 0, order)}" for key in keys
-            )
-            return indent(f"{{\n{indent(body, 4)}\n}}", level)
+            parts = []
+            for key in keys:
+                if parts:
+                    parts.append(",\n")
+                parts.append(_convert(key, 0, order))
+                parts.append(": ")
+                parts.append(_convert(value[key], 0, order))
+            body = "".join(parts)
+            s4 = "    "
+            t = "{\n" + s4 + body.replace("\n", "\n" + s4) + "\n}"
+            return _indent_at(t, p)
         case _:
             raise TypeError(f"Cannot encode {type(value).__name__}: {value!r}")
 
@@ -89,7 +116,7 @@ def to_json(
     ``uuid.UUID``, ``list``, and ``dict``.
 
     Args:
-        value: Value to serialize.
+        value: Value to serialize
         order: Optional preferred ordering for dictionary keys. Keys not
             listed here are appended in sorted order.
 

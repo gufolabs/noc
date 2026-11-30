@@ -25,6 +25,8 @@ def json_escape(s: str | bool | None) -> str:
         return "true" if s else "false"
     if s is None:
         return ""
+    if "\\" not in s and "\n" not in s and '"' not in s:
+        return s
     return s.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
 
 
