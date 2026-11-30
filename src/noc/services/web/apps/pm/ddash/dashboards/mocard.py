@@ -41,10 +41,11 @@ class MOCardDashboard(MODashboard):
             """
             Check interface profile has metrics
             """
-            metrics = []
-            for m in profile.metrics:
-                if m.metric_type.name.startswith("Radio"):
-                    metrics.append(m.metric_type.field_name)
+            metrics = [
+                m.metric_type.field_name
+                for m in profile.metrics
+                if m.metric_type.name.startswith("Radio")
+            ]
             if metrics:
                 return metrics
             return None
@@ -53,10 +54,11 @@ class MOCardDashboard(MODashboard):
             """
             Check interface profile has metrics
             """
-            metrics = []
-            for m in profile.metrics:
-                if "Interface | DOM |" in m.metric_type.name:
-                    metrics.append(m.metric_type.field_name)
+            metrics = [
+                m.metric_type.field_name
+                for m in profile.metrics
+                if "Interface | DOM |" in m.metric_type.name
+            ]
             if metrics:
                 return metrics
             return None

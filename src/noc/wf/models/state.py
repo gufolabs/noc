@@ -443,13 +443,12 @@ class State(Document):
                 # For DjangoModel, on DB save string ObjectId
                 state_id = str(self.id)
             removed, add_labels = [], []
-            for ll in Label.objects.filter(allow_models__all=["wf.State", model_id]):
-                # @todo more precisely
-                if ll.name not in self.labels:
-                    removed.append(ll.name)
-            for ll in self.labels:
-                if model.can_set_label(ll):
-                    add_labels.append(ll)
+            removed.extend(
+                ll.name
+                for ll in Label.objects.filter(allow_models__all=["wf.State", model_id])
+                if ll.name not in self.labels
+            )
+            add_labels.extend(ll for ll in self.labels if model.can_set_label(ll))
             if removed:
                 Label.remove_model_labels(model_id, removed, instance_filters=[("state", state_id)])
             if add_labels:

@@ -42,15 +42,15 @@ Static  35   ff:ff:ff:ff:ff:ff  GigabitEthernet 1/1-8 2.5GigabitEthernet 1/1-2 1
             cmd += f" interface {interface}"
         if vlan is not None:
             cmd += f" vlan {vlan}"
-        for match in self.rx_line.finditer(self.cli(cmd)):
-            r.append(
-                {
-                    "vlan_id": match.group("vlan_id"),
-                    "mac": match.group("mac"),
-                    "interfaces": [match.group("iface")],
-                    "type": {"dynamic": "D", "static": "S", "self": "C", "secure": "S"}[
-                        match.group("type").lower()
-                    ],
-                }
-            )
+        r.extend(
+            {
+                "vlan_id": match.group("vlan_id"),
+                "mac": match.group("mac"),
+                "interfaces": [match.group("iface")],
+                "type": {"dynamic": "D", "static": "S", "self": "C", "secure": "S"}[
+                    match.group("type").lower()
+                ],
+            }
+            for match in self.rx_line.finditer(self.cli(cmd))
+        )
         return r

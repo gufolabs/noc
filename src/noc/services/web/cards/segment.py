@@ -55,19 +55,18 @@ class SegmentCard(BaseCard):
             else:
                 o["status"] = "down"
         # Calculate children
-        children = []
-        for ns in NetworkSegment.objects.filter(parent=self.object.id):
-            children.append(
-                {
-                    "id": ns.id,
-                    "name": ns.name,
-                    "object": ns,
-                    "summary": {
-                        "service": SummaryItem.items_to_dict(ns.total_services),
-                        "subscriber": SummaryItem.items_to_dict(ns.total_subscribers),
-                    },
-                }
-            )
+        children = [
+            {
+                "id": ns.id,
+                "name": ns.name,
+                "object": ns,
+                "summary": {
+                    "service": SummaryItem.items_to_dict(ns.total_services),
+                    "subscriber": SummaryItem.items_to_dict(ns.total_subscribers),
+                },
+            }
+            for ns in NetworkSegment.objects.filter(parent=self.object.id)
+        ]
         # Calculate VLANs
         vlans = []
         return {

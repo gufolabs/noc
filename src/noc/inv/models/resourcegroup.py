@@ -382,41 +382,43 @@ class ResourceGroup(Document):
         if not model_id:
             return r
         # print(labels, model)
-        for rg in coll.aggregate(
-            [
-                {"$match": {"dynamic_service_labels.labels": {"$in": labels}}},
-                {
-                    "$lookup": {
-                        "from": "technologies",
-                        "localField": "technology",
-                        "foreignField": "_id",
-                        "as": "tech",
-                    }
-                },
-                {
-                    "$match": {
-                        "tech.service_model": model_id,
-                    }
-                },
-                {
-                    "$project": {
-                        "bool_f": {
-                            "$anyElementTrue": [
-                                {
-                                    "$map": {
-                                        "input": "$dynamic_service_labels.labels",
-                                        "as": "item",
-                                        "in": {"$setIsSubset": ["$$item", labels]},
-                                    }
-                                }
-                            ]
+        r.extend(
+            rg["_id"]
+            for rg in coll.aggregate(
+                [
+                    {"$match": {"dynamic_service_labels.labels": {"$in": labels}}},
+                    {
+                        "$lookup": {
+                            "from": "technologies",
+                            "localField": "technology",
+                            "foreignField": "_id",
+                            "as": "tech",
                         }
-                    }
-                },
-                {"$match": {"bool_f": True}},
-            ]
-        ):
-            r.append(rg["_id"])
+                    },
+                    {
+                        "$match": {
+                            "tech.service_model": model_id,
+                        }
+                    },
+                    {
+                        "$project": {
+                            "bool_f": {
+                                "$anyElementTrue": [
+                                    {
+                                        "$map": {
+                                            "input": "$dynamic_service_labels.labels",
+                                            "as": "item",
+                                            "in": {"$setIsSubset": ["$$item", labels]},
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {"$match": {"bool_f": True}},
+                ]
+            )
+        )
         return r
 
     @classmethod
@@ -428,41 +430,43 @@ class ResourceGroup(Document):
         r = []
         if not model_id:
             return r
-        for rg in coll.aggregate(
-            [
-                {"$match": {"dynamic_client_labels.labels": {"$in": labels}}},
-                {
-                    "$lookup": {
-                        "from": "technologies",
-                        "localField": "technology",
-                        "foreignField": "_id",
-                        "as": "tech",
-                    }
-                },
-                {
-                    "$match": {
-                        "tech.client_model": model_id,
-                    }
-                },
-                {
-                    "$project": {
-                        "bool_f": {
-                            "$anyElementTrue": [
-                                {
-                                    "$map": {
-                                        "input": "dynamic_client_labels.labels",
-                                        "as": "item",
-                                        "in": {"$setIsSubset": ["$$item", labels]},
-                                    }
-                                }
-                            ]
+        r.extend(
+            rg["_id"]
+            for rg in coll.aggregate(
+                [
+                    {"$match": {"dynamic_client_labels.labels": {"$in": labels}}},
+                    {
+                        "$lookup": {
+                            "from": "technologies",
+                            "localField": "technology",
+                            "foreignField": "_id",
+                            "as": "tech",
                         }
-                    }
-                },
-                {"$match": {"bool_f": True}},
-            ]
-        ):
-            rg.append(rg["_id"])
+                    },
+                    {
+                        "$match": {
+                            "tech.client_model": model_id,
+                        }
+                    },
+                    {
+                        "$project": {
+                            "bool_f": {
+                                "$anyElementTrue": [
+                                    {
+                                        "$map": {
+                                            "input": "dynamic_client_labels.labels",
+                                            "as": "item",
+                                            "in": {"$setIsSubset": ["$$item", labels]},
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {"$match": {"bool_f": True}},
+                ]
+            )
+        )
         return r
 
     @classmethod

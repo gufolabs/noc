@@ -44,9 +44,7 @@ class Migration(BaseMigration):
         mr_coll = self.mongo_db["messageroutes"]
         bulk = []
 
-        object_profile_map = {}
-        for op_id, op_name in self.db.execute("SELECT id,name FROM sa_managedobjectprofile"):
-            object_profile_map[op_id] = op_name
+        object_profile_map = dict(self.db.execute("SELECT id,name FROM sa_managedobjectprofile"))
 
         processed = set()
         for num, route in enumerate(mr_coll.aggregate([{"$unwind": "$action"}])):

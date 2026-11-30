@@ -24,6 +24,5 @@ class Script(BaseScript):
         v = self.cli("show vlan")
         match = self.rx_vlan.search(v)
         vlans = self.expand_rangelist(match.group("vlans"))
-        for i in vlans:
-            r.append({"vlan_id": int(i)})
+        r.extend({"vlan_id": int(i)} for i in vlans)
         return r

@@ -56,13 +56,11 @@ class PhoneNumberCard(BaseCard):
 
     @classmethod
     def search(cls, handler, query):
-        r = []
-        for p in PhoneNumber.objects.filter(number=query):
-            r.append(
-                {
-                    "scope": "phonenumber",
-                    "id": str(p.id),
-                    "label": f"{p.dialplan.name}: {p.number}",
-                }
-            )
-        return r
+        return [
+            {
+                "scope": "phonenumber",
+                "id": str(p.id),
+                "label": f"{p.dialplan.name}: {p.number}",
+            }
+            for p in PhoneNumber.objects.filter(number=query)
+        ]

@@ -31,7 +31,6 @@ class Script(BaseScript):
             port = int(match.group("port"))
             members = []
             data1 = self.cli(f"show interfaces AggregatePort {int(port)} | i Link Status:")
-            for match1 in self.rx_line1.finditer(data1):
-                members.append(match1.group("interface"))
+            members.extend(match1.group("interface") for match1 in self.rx_line1.finditer(data1))
             r.append({"interface": f"Ag {int(port)}", "members": members, "type": "L"})
         return r

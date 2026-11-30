@@ -49,15 +49,13 @@ class Command(BaseCommand):
         """"""
         print(model, state, args, ids)
         connect()
-        objects = []
         if model[0] in self.models:
             wiper = getattr(self, f"wipe_{model[0]}")
             model = self.models[model[0]]
         else:
             wiper = self.wipe_default
             model = model[0]
-        for o in self.iter_objects(model, ids, state):
-            objects.append(o)
+        objects = list(self.iter_objects(model, ids, state))
         if dry_run:
             self.print(f"Wiping {len(objects)} objects")
             return

@@ -23,6 +23,5 @@ class Script(BaseScript):
         else:
             cmd += " all"
         t = parse_table(self.cli(cmd))
-        for i in t:
-            r.append({"vlan_id": int(i[1]), "mac": i[2], "interfaces": [i[3]], "type": "D"})
+        r.extend({"vlan_id": int(i[1]), "mac": i[2], "interfaces": [i[3]], "type": "D"} for i in t)
         return r

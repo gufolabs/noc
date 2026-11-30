@@ -27,13 +27,13 @@ class Script(BaseScript):
         port_count = self.profile.get_port_count(self)
         for port in range(1, port_count + 1):
             v = self.cli(f"show mac-address-table l2-address port {port}")
-            for match1 in self.rx_line.finditer(v):
-                r.append(
-                    {
-                        "vlan_id": match1.group("vlan_id"),
-                        "mac": match1.group("mac"),
-                        "interfaces": [port],
-                        "type": "D",
-                    }
-                )
+            r.extend(
+                {
+                    "vlan_id": match1.group("vlan_id"),
+                    "mac": match1.group("mac"),
+                    "interfaces": [port],
+                    "type": "D",
+                }
+                for match1 in self.rx_line.finditer(v)
+            )
         return r

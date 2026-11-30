@@ -75,14 +75,13 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         device_id = self.scripts.get_fqdn()
         # Get neighbors
-        neighbors = []
-        for match in self.rx_entry.finditer(self.cli("show cdp neighbors detail")):
-            neighbors.append(
-                {
-                    "device_id": match.group("device_id"),
-                    "local_interface": match.group("local_interface"),
-                    "remote_interface": match.group("remote_interface"),
-                    "remote_ip": match.group("remote_ip"),
-                }
-            )
+        neighbors = [
+            {
+                "device_id": match.group("device_id"),
+                "local_interface": match.group("local_interface"),
+                "remote_interface": match.group("remote_interface"),
+                "remote_ip": match.group("remote_ip"),
+            }
+            for match in self.rx_entry.finditer(self.cli("show cdp neighbors detail"))
+        ]
         return {"device_id": device_id, "neighbors": neighbors}

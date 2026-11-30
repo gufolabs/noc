@@ -26,8 +26,7 @@ class Script(BaseScript):
         macs = []
         if self.is_support_mac_version:
             cmd = self.cli("show version", cached=True)
-            for match in self.rx_mac.finditer(cmd):
-                macs.append(match.group("mac"))
+            macs.extend(match.group("mac") for match in self.rx_mac.finditer(cmd))
         if not macs:
             # If not SystemID in version command
             cmd = self.cli("show mac-address-table static")

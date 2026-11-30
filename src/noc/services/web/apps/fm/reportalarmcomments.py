@@ -175,85 +175,85 @@ class ReportAlarmCommentsApplication(ExtApplication):
 
         # Active Alarms
         coll = ActiveAlarm._get_collection()
-        for aa in coll.aggregate(
-            [
-                {"$match": match},
-                {"$unwind": "$log"},
-                {"$match": {"log.source": {"$exists": True, "$ne": None}}},
-                {
-                    "$project": {
-                        "timestamp": 1,
-                        "managed_object": 1,
-                        "alarm_class": 1,
-                        "escalation_tt": 1,
-                        "adm_path": 1,
-                        "log": 1,
-                    }
-                },
-                {"$sort": {"_id": 1, "log.timestamp": 1}},
-            ]
-        ):
-            r.append(
-                translate_row(
-                    row(
-                        [
-                            smart_text(aa["_id"]),
-                            AlarmClass.get_by_id(aa["alarm_class"]).name,
-                            aa["timestamp"],
-                            "",
-                            aa.get("escalation_tt", ""),
-                            addr_map[aa["managed_object"]][0],
-                            addr_map[aa["managed_object"]][1],
-                            AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
-                            aa["log"]["timestamp"],
-                            aa["log"]["source"],
-                            aa["log"]["message"],
-                        ]
-                    ),
-                    cmap,
-                )
+        r.extend(
+            translate_row(
+                row(
+                    [
+                        smart_text(aa["_id"]),
+                        AlarmClass.get_by_id(aa["alarm_class"]).name,
+                        aa["timestamp"],
+                        "",
+                        aa.get("escalation_tt", ""),
+                        addr_map[aa["managed_object"]][0],
+                        addr_map[aa["managed_object"]][1],
+                        AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
+                        aa["log"]["timestamp"],
+                        aa["log"]["source"],
+                        aa["log"]["message"],
+                    ]
+                ),
+                cmap,
             )
+            for aa in coll.aggregate(
+                [
+                    {"$match": match},
+                    {"$unwind": "$log"},
+                    {"$match": {"log.source": {"$exists": True, "$ne": None}}},
+                    {
+                        "$project": {
+                            "timestamp": 1,
+                            "managed_object": 1,
+                            "alarm_class": 1,
+                            "escalation_tt": 1,
+                            "adm_path": 1,
+                            "log": 1,
+                        }
+                    },
+                    {"$sort": {"_id": 1, "log.timestamp": 1}},
+                ]
+            )
+        )
         # Active Alarms
         coll = ArchivedAlarm._get_collection()
-        for aa in coll.aggregate(
-            [
-                {"$match": match},
-                {"$unwind": "$log"},
-                {"$match": {"log.source": {"$exists": True}}},
-                {
-                    "$project": {
-                        "timestamp": 1,
-                        "clear_timestamp": 1,
-                        "managed_object": 1,
-                        "alarm_class": 1,
-                        "escalation_tt": 1,
-                        "adm_path": 1,
-                        "log": 1,
-                    }
-                },
-                {"$sort": {"_id": 1, "log.timestamp": 1}},
-            ]
-        ):
-            r.append(
-                translate_row(
-                    row(
-                        [
-                            smart_text(aa["_id"]),
-                            AlarmClass.get_by_id(aa["alarm_class"]).name,
-                            aa["timestamp"],
-                            aa["clear_timestamp"],
-                            aa.get("escalation_tt", ""),
-                            addr_map[aa["managed_object"]][0],
-                            addr_map[aa["managed_object"]][1],
-                            AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
-                            aa["log"]["timestamp"],
-                            aa["log"]["source"],
-                            aa["log"]["message"],
-                        ]
-                    ),
-                    cmap,
-                )
+        r.extend(
+            translate_row(
+                row(
+                    [
+                        smart_text(aa["_id"]),
+                        AlarmClass.get_by_id(aa["alarm_class"]).name,
+                        aa["timestamp"],
+                        aa["clear_timestamp"],
+                        aa.get("escalation_tt", ""),
+                        addr_map[aa["managed_object"]][0],
+                        addr_map[aa["managed_object"]][1],
+                        AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
+                        aa["log"]["timestamp"],
+                        aa["log"]["source"],
+                        aa["log"]["message"],
+                    ]
+                ),
+                cmap,
             )
+            for aa in coll.aggregate(
+                [
+                    {"$match": match},
+                    {"$unwind": "$log"},
+                    {"$match": {"log.source": {"$exists": True}}},
+                    {
+                        "$project": {
+                            "timestamp": 1,
+                            "clear_timestamp": 1,
+                            "managed_object": 1,
+                            "alarm_class": 1,
+                            "escalation_tt": 1,
+                            "adm_path": 1,
+                            "log": 1,
+                        }
+                    },
+                    {"$sort": {"_id": 1, "log.timestamp": 1}},
+                ]
+            )
+        )
         filename = "alarm_comments.csv"
         if o_format == "csv":
             response = HttpResponse(content_type="text/csv")

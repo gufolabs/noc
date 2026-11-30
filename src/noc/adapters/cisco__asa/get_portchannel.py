@@ -40,13 +40,10 @@ class Script(BaseScript):
             row = l.split()
             interface = dict(zip(headline[:-1], row[: len(headline) - 1]))
             interface["Ports"] = row[len(headline) - 1 :]
-            members = []
-            for m in interface["Ports"]:
-                members.append(m.split("(")[0])
+            members = [m.split("(")[0] for m in interface["Ports"]]
             if nextinterface:
                 """If Interfaces located in one row it insert add row"""
-                for m in row:
-                    members.append(m)
+                members.extend(m for m in row)
                 nextinterface = False
                 continue
 

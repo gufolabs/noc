@@ -83,16 +83,15 @@ class ObjectCard(BaseCard):
                 duration = now - current_start
 
             # Alarms detailed information
-            alarm_list = []
-            for alarm in alarms:
-                alarm_list.append(
-                    {
-                        "id": alarm.id,
-                        "timestamp": alarm.timestamp,
-                        "duration": now - alarm.timestamp,
-                        "subject": alarm.subject,
-                    }
-                )
+            alarm_list = [
+                {
+                    "id": alarm.id,
+                    "timestamp": alarm.timestamp,
+                    "duration": now - alarm.timestamp,
+                    "subject": alarm.subject,
+                }
+                for alarm in alarms
+            ]
             alarm_list = sorted(alarm_list, key=operator.itemgetter("timestamp"))
 
             # Metrics

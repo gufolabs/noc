@@ -28,12 +28,12 @@ class Script(BaseScript):
             c = self.cli("show port-channel all")
         except self.CLISyntaxError:
             return []
-        for match in self.rx_p.finditer(c):
-            r.append(
-                {
-                    "interface": match.group("iface"),
-                    "members": [match.group("port1"), match.group("port2")],
-                    "type": "S",
-                }
-            )
+        r.extend(
+            {
+                "interface": match.group("iface"),
+                "members": [match.group("port1"), match.group("port2")],
+                "type": "S",
+            }
+            for match in self.rx_p.finditer(c)
+        )
         return r

@@ -62,14 +62,14 @@ class Script(BaseScript):
             }
         ]
         v = self.cli("net show vrf")
-        for match in self.rx_vrf.finditer(v):
-            vrfs.append(
-                {
-                    "forwarding_instance": match.group("vrf"),
-                    "type": "VRF",
-                    "interfaces": [],
-                }
-            )
+        vrfs.extend(
+            {
+                "forwarding_instance": match.group("vrf"),
+                "type": "VRF",
+                "interfaces": [],
+            }
+            for match in self.rx_vrf.finditer(v)
+        )
         bridge_name = "bridge"  # default value
         v = self.cli("net show interface all")
         for line in parse_table(v):

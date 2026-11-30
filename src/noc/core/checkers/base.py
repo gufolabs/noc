@@ -220,9 +220,7 @@ class CheckResult:
 
     @classmethod
     def from_dict(cls: type[Self], v) -> Self:
-        data = []
-        for d in v.pop("data", None) or []:
-            data.append(DataItem(**d))
+        data = [DataItem(**d) for d in v.pop("data", None) or []]
         if v.get("error"):
             # if False ?
             v["error"] = CheckError(**v["error"])

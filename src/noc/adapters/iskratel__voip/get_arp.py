@@ -21,7 +21,4 @@ class Script(BaseScript):
     rx_line = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+\S+\s*\n", re.MULTILINE)
 
     def execute(self):
-        r = []
-        for match in self.rx_line.finditer(self.cli("show arp")):
-            r.append(match.groupdict())
-        return r
+        return [match.groupdict() for match in self.rx_line.finditer(self.cli("show arp"))]

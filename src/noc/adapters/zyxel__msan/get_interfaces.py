@@ -88,10 +88,7 @@ class Script(BaseScript):
             v = self.cli("switch port mstp show 0")
         except self.CLISyntaxError:
             return []
-        r = []
-        for match in self.rx_stp.finditer(v):
-            r.append(match.group("port"))
-        return r
+        return [match.group("port") for match in self.rx_stp.finditer(v)]
 
     def execute_cli(self):
         slots = self.profile.get_slots_n(self)
@@ -103,14 +100,14 @@ class Script(BaseScript):
         if slots > 1:
             try:
                 v = self.cli("vlan show")
-                for match in self.rx_vlan.finditer(v):
-                    vlans.append(
-                        {
-                            "vid": int(match.group("vlan_id")),
-                            "ports": match.group("ports"),
-                            "mode": match.group("mode"),
-                        }
-                    )
+                vlans.extend(
+                    {
+                        "vid": int(match.group("vlan_id")),
+                        "ports": match.group("ports"),
+                        "mode": match.group("mode"),
+                    }
+                    for match in self.rx_vlan.finditer(v)
+                )
             except self.CLISyntaxError:
                 for vlan in self.scripts.get_vlans():
                     v = self.cli(f"lcman svlan show {vlan['vlan_id']}")
@@ -241,8 +238,7 @@ class Script(BaseScript):
                             )
                             break
                 v = self.cli(f"lcman show {i}")
-                for match in self.rx_ipif_mac.finditer(v):
-                    iface_mac.append(match.groupdict())
+                iface_mac.extend(match.groupdict() for match in self.rx_ipif_mac.finditer(v))
         else:
             # We are not use `matchers`, because it not have `Boot PROM` field
             ver = self.scripts.get_version()
@@ -254,14 +250,14 @@ class Script(BaseScript):
 
             if ver["platform"] in ["IES-1248", "IES-612"] or new_syntax:
                 v = self.cli("switch vlan show *")
-                for match in self.rx_vlan2.finditer(v):
-                    vlans.append(
-                        {
-                            "vid": int(match.group("vlan_id")),
-                            "ports": f"{match.group('ports')}{match.group('eports')}",
-                            "mode": f"{match.group('mode')}{match.group('emode')}",
-                        }
-                    )
+                vlans.extend(
+                    {
+                        "vid": int(match.group("vlan_id")),
+                        "ports": f"{match.group('ports')}{match.group('eports')}",
+                        "mode": f"{match.group('mode')}{match.group('emode')}",
+                    }
+                    for match in self.rx_vlan2.finditer(v)
+                )
                 port_num = 0
                 v = self.cli("switch vlan portshow")
                 for match in self.rx_vlan3.finditer(v):

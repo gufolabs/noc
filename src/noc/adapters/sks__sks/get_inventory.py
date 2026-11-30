@@ -79,8 +79,7 @@ class Script(BaseScript):
             t = parse_table(v)
             for i in t:
                 stack[i[0]]["serial"] = i[1]
-            for i in stack:
-                r.append(stack[i])
+            r.extend(stack[i] for i in stack)
             return r
         v = self.scripts.get_version()
         r = [

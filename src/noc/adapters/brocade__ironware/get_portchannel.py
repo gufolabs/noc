@@ -25,6 +25,8 @@ class Script(BaseScript):
         r = []
         # Get trunks
         st = self.cli("show trunk")
-        for trunk in self.rx_trunk.findall(st):
-            r.append({"interface": trunk[0], "members": trunk[2].split(), "type": trunk[1]})
+        r.extend(
+            {"interface": trunk[0], "members": trunk[2].split(), "type": trunk[1]}
+            for trunk in self.rx_trunk.findall(st)
+        )
         return r

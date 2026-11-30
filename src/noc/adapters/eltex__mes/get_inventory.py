@@ -202,9 +202,13 @@ class Script(BaseScript):
         opt_ports = []
         try:
             v = self.cli("show fiber-ports optical-transceiver")
-            for i in parse_table(v, footer=r"Temp\s+- Internally measured transceiver temperature"):
-                if i[1] in ["OK", "N/S"] or is_int(i[1]):
-                    opt_ports.append(i[0])
+            opt_ports.extend(
+                i[0]
+                for i in parse_table(
+                    v, footer=r"Temp\s+- Internally measured transceiver temperature"
+                )
+                if i[1] in ["OK", "N/S"] or is_int(i[1])
+            )
         except self.CLISyntaxError:
             pass
         return opt_ports
@@ -345,8 +349,10 @@ class Script(BaseScript):
                 r = self.get_chassis(plat, ver, ser, unit=unit)
                 platform = r["part_no"][0]
                 res.append(r)
-                for match in self.rx_pwr.finditer(plat):
-                    res.append(self.get_pwr(match.group("type"), match.group("pwr_type"), platform))
+                res.extend(
+                    self.get_pwr(match.group("type"), match.group("pwr_type"), platform)
+                    for match in self.rx_pwr.finditer(plat)
+                )
                 for p in ports:
                     if p.startswith("gi") or p.startswith("te"):
                         if unit == p[2]:
@@ -361,10 +367,11 @@ class Script(BaseScript):
             r = self.get_chassis(plat, ver, ser)
             platform = r["part_no"][0]
             res = [r]
-            for match in self.rx_pwr.finditer(plat):
-                res.append(self.get_pwr(match.group("type"), match.group("pwr_type"), platform))
-            for p in ports:
-                res.append(self.get_trans(p))
+            res.extend(
+                self.get_pwr(match.group("type"), match.group("pwr_type"), platform)
+                for match in self.rx_pwr.finditer(plat)
+            )
+            res.extend(self.get_trans(p) for p in ports)
             for r in res:
                 if r["type"] == "CHASSIS" and self.has_snmp():
                     r.update({"sensors": self.get_chassis_sensors()})

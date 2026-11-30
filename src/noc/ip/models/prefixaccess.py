@@ -132,12 +132,12 @@ class PrefixAccess(NOCModel):
             return SQL("0 = 1")  # False
         stmt = []
         for vrf, afi in vaccess:
-            for p in vaccess[vrf, afi]:
-                stmt.append(
-                    f"({f'{table}.vrf_id' if table else 'vrf_id'} = {vrf} AND "
-                    f"{f'{table}.afi' if table else 'afi'} = '{afi}' AND "
-                    f"{f'{table}.{field}' if table else field} <<= '{p}')"
-                )
+            stmt.extend(
+                f"({f'{table}.vrf_id' if table else 'vrf_id'} = {vrf} AND "
+                f"{f'{table}.afi' if table else 'afi'} = '{afi}' AND "
+                f"{f'{table}.{field}' if table else field} <<= '{p}')"
+                for p in vaccess[vrf, afi]
+            )
         return SQL(reduce(lambda x, y: f"{x} OR {y}", stmt))
 
 

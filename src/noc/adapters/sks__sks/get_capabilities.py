@@ -46,9 +46,7 @@ class Script(BaseScript):
     def execute_platform_cli(self, caps):
         try:
             cmd = self.cli("show version", cached=True)
-            s = []
-            for match in self.rx_stack.finditer(cmd):
-                s.append(match.group("box_id"))
+            s = [match.group("box_id") for match in self.rx_stack.finditer(cmd)]
             if s:
                 caps["Stack | Members"] = len(s) if len(s) != 1 else 0
                 caps["Stack | Member Ids"] = " | ".join(s)

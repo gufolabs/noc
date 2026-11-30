@@ -259,10 +259,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     @api.get("^(?P<sid>[0-9a-f]{24})/instance/$", access="read")
     def api_get_instance(self, request: HttpRequest, sid: str):
         o = self.get_object_or_404(Service, id=sid)
-        r = []
-        for si in ServiceInstance.objects.filter(service=o):
-            r.append(self.instance_to_dict_si(si))
-        return r
+        return [self.instance_to_dict_si(si) for si in ServiceInstance.objects.filter(service=o)]
 
     @api.put(
         r"^(?P<sid>[0-9a-f]{24})/instance/(?P<iid>[0-9a-f]{24})/$",

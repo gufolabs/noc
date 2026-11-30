@@ -35,18 +35,16 @@ class ObjectValidationPolicyApplication(ExtDocApplication):
     @staticmethod
     def params_to_list(rule, params):
         params = params or {}
-        r = []
-        for p in rule.query.params:
-            r.append(
-                {
-                    "name": p.name,
-                    "type": p.type,
-                    "value": params.get(p.name) or "",
-                    "default": p.default,
-                    "description": p.description,
-                }
-            )
-        return r
+        return [
+            {
+                "name": p.name,
+                "type": p.type,
+                "value": params.get(p.name) or "",
+                "default": p.default,
+                "description": p.description,
+            }
+            for p in rule.query.params
+        ]
 
     @staticmethod
     def list_to_params(params):

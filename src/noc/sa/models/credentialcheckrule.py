@@ -115,46 +115,45 @@ class CredentialCheckRule(Document):
         return [Protocol[sp] for sp in self.suggest_protocols]
 
     def get_suggest_snmp(self) -> list[SNMPCredential]:
-        r = []
-        for ss in self.suggest_snmp:
-            r.append(
-                SNMPCredential(
-                    snmp_ro=ss.snmp_ro,
-                    snmp_rw=ss.snmp_rw,
-                    oids=list(self.suggest_snmp_oids) or None,
-                )
+        r = [
+            SNMPCredential(
+                snmp_ro=ss.snmp_ro,
+                snmp_rw=ss.snmp_rw,
+                oids=list(self.suggest_snmp_oids) or None,
             )
-        for au in self.suggest_auth_profile:
-            if au.auth_profile.snmp_ro and au.auth_profile.enable_suggest:
-                r.append(
-                    SNMPCredential(snmp_ro=au.auth_profile.snmp_ro, snmp_rw=au.auth_profile.snmp_rw)
-                )
+            for ss in self.suggest_snmp
+        ]
+        r.extend(
+            SNMPCredential(snmp_ro=au.auth_profile.snmp_ro, snmp_rw=au.auth_profile.snmp_rw)
+            for au in self.suggest_auth_profile
+            if au.auth_profile.snmp_ro and au.auth_profile.enable_suggest
+        )
         return r
 
     def get_suggest_cli(self, raise_privilege: bool = True) -> list[CLICredential]:
         r = []
         sp = tuple(p.value for p in self.get_suggest_proto() if p.config.is_cli)
         proto = sp or (1, 2)
-        for ss in self.suggest_credential:
-            r.append(
-                CLICredential(
-                    username=ss.user,
-                    password=ss.password,
-                    super_password=ss.super_password,
-                    enable_protocols=proto,
-                )
+        r.extend(
+            CLICredential(
+                username=ss.user,
+                password=ss.password,
+                super_password=ss.super_password,
+                enable_protocols=proto,
             )
-        for au in self.suggest_auth_profile:
-            if au.auth_profile.user and au.auth_profile.enable_suggest:
-                r.append(
-                    CLICredential(
-                        username=au.auth_profile.user,
-                        password=au.auth_profile.password,
-                        super_password=au.auth_profile.super_password,
-                        raise_privilege=raise_privilege,
-                        enable_protocols=proto,
-                    )
-                )
+            for ss in self.suggest_credential
+        )
+        r.extend(
+            CLICredential(
+                username=au.auth_profile.user,
+                password=au.auth_profile.password,
+                super_password=au.auth_profile.super_password,
+                raise_privilege=raise_privilege,
+                enable_protocols=proto,
+            )
+            for au in self.suggest_auth_profile
+            if au.auth_profile.user and au.auth_profile.enable_suggest
+        )
         return r
 
     @classmethod

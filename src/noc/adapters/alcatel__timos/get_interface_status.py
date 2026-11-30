@@ -31,18 +31,18 @@ class Script(BaseScript):
         cmd = "show port"
         if interface:
             cmd += f" {interface}"
-        for match in self.rx_port.finditer(self.cli(cmd)):
-            r.append(
-                {
-                    "interface": match.group("interface"),
-                    "status": match.group("oper_status") == "Yes",
-                }
-            )
-        for match in self.rx_lag.finditer(self.cli("show lag")):
-            r.append(
-                {
-                    "interface": "lag-" + match.group("number"),
-                    "status": match.group("oper_status") == "up",
-                }
-            )
+        r.extend(
+            {
+                "interface": match.group("interface"),
+                "status": match.group("oper_status") == "Yes",
+            }
+            for match in self.rx_port.finditer(self.cli(cmd))
+        )
+        r.extend(
+            {
+                "interface": "lag-" + match.group("number"),
+                "status": match.group("oper_status") == "up",
+            }
+            for match in self.rx_lag.finditer(self.cli("show lag"))
+        )
         return r

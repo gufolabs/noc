@@ -26,6 +26,5 @@ class Script(BaseScript):
             cmd = self.cli("switch show vlan table all", cached=True)
         except self.CLISyntaxError:
             cmd = self.cli("switch show vlan all")
-        for match in self.rx_vlan.finditer(cmd):
-            r.append({"vlan_id": match.group("vlan_id")})
+        r.extend({"vlan_id": match.group("vlan_id")} for match in self.rx_vlan.finditer(cmd))
         return r

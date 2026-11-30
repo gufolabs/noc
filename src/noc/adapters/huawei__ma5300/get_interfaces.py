@@ -81,8 +81,7 @@ class Script(BaseScript):
         """
         adsl_line = []
         v = self.cli("show adsl line config all")
-        for match in self.rx_adsl_line.finditer(v):
-            adsl_line.append(match.groupdict())
+        adsl_line.extend(match.groupdict() for match in self.rx_adsl_line.finditer(v))
         v = self.cli("show interface")
         for match in self.rx_iface.finditer(v):
             name = match.group("port")

@@ -18,7 +18,9 @@ class Script(BaseScript):
     def execute(self):
         r = []
         v = self.scripts.get_mac_address_table()
-        for i in v:
-            if i["type"] == "C":
-                r.append({"first_chassis_mac": i["mac"], "last_chassis_mac": i["mac"]})
+        r.extend(
+            {"first_chassis_mac": i["mac"], "last_chassis_mac": i["mac"]}
+            for i in v
+            if i["type"] == "C"
+        )
         return r

@@ -362,9 +362,7 @@ class EventClass(CategoryMixin, Document):
                 pd.append(f'            "name": "{p.name}"')
                 if p.config:
                     pd[-1] += ","
-                    pc = []
-                    for v in p.config:
-                        pc.append(f'                "{v}": "{p.config.vars[v]}"')
+                    pc = [f'                "{v}": "{p.config.vars[v]}"' for v in p.config]
                     pd.append('            "config": {')
                     pd.append(",\n".join(pc))
                     pd.append("            }")

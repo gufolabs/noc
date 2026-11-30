@@ -276,9 +276,7 @@ class ObjectDiagnosticConfig(Document):
     )
     def get_matcher(self) -> Callable:
         """"""
-        expr = []
-        for mr in self.match_rules:
-            expr.append(mr.get_match_expr())
+        expr = [mr.get_match_expr() for mr in self.match_rules]
         if len(expr) == 1:
             return build_matcher(expr[0])
         return build_matcher({"$or": expr})

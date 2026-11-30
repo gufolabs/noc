@@ -280,10 +280,7 @@ class DiagnosticHub:
             return
         self.logger.debug("[%s] Update depended diagnostic", d.diagnostic)
         d = self[self.__depended[d.diagnostic]]
-        states = []
-        for dd in d.config.dependent or []:
-            if dd in self:
-                states.append(self[dd].state)
+        states = [self[dd].state for dd in d.config.dependent or [] if dd in self]
         if d.config.state_policy == "ANY" and DiagnosticState.enabled not in states:
             self.set_state(d.diagnostic, DiagnosticState.failed)
         elif d.config.state_policy == "ALL" and DiagnosticState.failed in states:
@@ -543,25 +540,25 @@ class DiagnosticHub:
                     "$op": "clear",
                 }
         # Group Alarm
-        for d in groups:
-            messages.append(
-                {
-                    "$op": "ensure_group",
-                    "reference": f"dc:{d}:{o.id}",
-                    "alarm_class": alarm_config[d]["alarm_class"],
-                    "alarms": [
-                        {
-                            "reference": f"dc:{dd['diagnostic']}:{o.id}",
-                            "alarm_class": alarm_config[dd["diagnostic"]]["alarm_class"],
-                            "managed_object": str(o.id),
-                            "timestamp": now,
-                            "labels": alarm_config[dd["diagnostic"]]["alarm_labels"],
-                            "vars": {"reason": dd["reason"] or ""},
-                        }
-                        for dd in groups[d]
-                    ],
-                }
-            )
+        messages.extend(
+            {
+                "$op": "ensure_group",
+                "reference": f"dc:{d}:{o.id}",
+                "alarm_class": alarm_config[d]["alarm_class"],
+                "alarms": [
+                    {
+                        "reference": f"dc:{dd['diagnostic']}:{o.id}",
+                        "alarm_class": alarm_config[dd["diagnostic"]]["alarm_class"],
+                        "managed_object": str(o.id),
+                        "timestamp": now,
+                        "labels": alarm_config[dd["diagnostic"]]["alarm_labels"],
+                        "vars": {"reason": dd["reason"] or ""},
+                    }
+                    for dd in groups[d]
+                ],
+            }
+            for d in groups
+        )
         # Other
         for d in alarms:
             if d in processed:

@@ -57,10 +57,7 @@ class KafkaStreamCollector(BaseCollector):
         await client.bootstrap()
         # Get all partitions
         r = await client.fetch_all_metadata()
-        partitions = []
-        for topic_partitions in r._partitions.values():
-            for partition_meta in topic_partitions.values():
-                partitions.append(partition_meta)
+        partitions = [pm for tps in r._partitions.values() for pm in tps.values()]
         # Get offsets
         return [TopicPartition(p.topic, p.partition) for p in partitions]
 

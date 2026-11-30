@@ -61,15 +61,13 @@ class PhoneRangeCard(BaseCard):
 
     @classmethod
     def search(cls, handler, query):
-        r = []
-        for p in PhoneRange.objects.filter(from_number__lte=query, to_number__gte=query).order_by(
-            "-from_number", "to_number"
-        ):
-            r.append(
-                {
-                    "scope": "phonerange",
-                    "id": str(p.id),
-                    "label": f"{p.name} ({p.from_number} - {p.to_number})",
-                }
-            )
-        return r
+        return [
+            {
+                "scope": "phonerange",
+                "id": str(p.id),
+                "label": f"{p.name} ({p.from_number} - {p.to_number})",
+            }
+            for p in PhoneRange.objects.filter(
+                from_number__lte=query, to_number__gte=query
+            ).order_by("-from_number", "to_number")
+        ]

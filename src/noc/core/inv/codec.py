@@ -194,7 +194,7 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
         cables = {k: v for k, v in cables.items() if len(v) == 2}
         cable_connections: list[ConnectionItem] = []
         # get cable connections only with both objects in Objects group
-        for cable_id, cable_conns in cables.items():
+        for cable_conns in cables.values():
             obj1_oci: ObjectConnectionItem = cable_conns[0][1]
             obj2_oci: ObjectConnectionItem = cable_conns[1][1]
             if obj1_oci.object.id in object_ids and obj2_oci.object.id in object_ids:
@@ -218,9 +218,7 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
             objects.append(generate_object_item(obj, obj is root_object))
             object_ids.append(obj.id)
     info.found_objects = len(objects)
-    connections = []
-    for conn in get_connections(object_ids):
-        connections.append(conn)
+    connections = list(get_connections(object_ids))
     return (
         InvData(
             objects=objects,

@@ -24,6 +24,5 @@ class Script(BaseScript):
     def execute_cli(self, vrf=None):
         r = []
         v = self.cli("show arp")
-        for match in self.rx_line.finditer(v):
-            r.append(match.groupdict())
+        r.extend(match.groupdict() for match in self.rx_line.finditer(v))
         return r

@@ -141,7 +141,7 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
                 return get_model(remote)
             return remote
 
-        for name, field in self.model._fields.items():
+        for field in self.model._fields.values():
             match field:
                 case ForeignKeyField() | ReferenceField() | PlainReferenceField():
                     self.add_ref_cleaner(field.name, ensure_remote(field.document_type))

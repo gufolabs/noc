@@ -37,11 +37,10 @@ class Script(BaseScript):
             v = self.cli(f"show vrrp {router}")
             match = self.rx_iface.search(v)
             vrrp.append(match.group("iface"))
-        descriptions = {}
         c = self.cli("show interfaces description", cached=True)
-        for ifname, astate, lstate, descr in parse_table(c):
-            if descr != "--":
-                descriptions[ifname] = descr
+        descriptions = {
+            ifname: descr for ifname, astate, lstate, descr in parse_table(c) if descr != "--"
+        }
         ip_addresses = {}
         c = self.cli("show ip interfaces", cached=True)
         for line in parse_table(c):

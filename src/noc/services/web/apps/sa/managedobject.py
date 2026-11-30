@@ -472,30 +472,28 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             if not local_ifaces or not remote_ifaces:
                 continue  # Malformed link
             for li in local_ifaces:
-                for ri in remote_ifaces:
-                    result.append(
-                        {
-                            "link_id": str(link.id),
-                            "local_interface": str(li.id),
-                            "local_interface__label": li.name,
-                            "remote_object": ri.managed_object.id,
-                            "remote_object__label": ri.managed_object.name,
-                            "remote_platform": (
-                                ri.managed_object.platform.name
-                                if ri.managed_object.platform
-                                else ""
-                            ),
-                            "remote_interface": str(ri.id),
-                            "remote_interface__label": ri.name,
-                            "discovery_method": link.discovery_method,
-                            "local_description": li.description,
-                            "remote_description": ri.description,
-                            "first_discovered": (
-                                link.first_discovered.isoformat() if link.first_discovered else None
-                            ),
-                            "last_seen": link.last_seen.isoformat() if link.last_seen else None,
-                        }
-                    )
+                result.extend(
+                    {
+                        "link_id": str(link.id),
+                        "local_interface": str(li.id),
+                        "local_interface__label": li.name,
+                        "remote_object": ri.managed_object.id,
+                        "remote_object__label": ri.managed_object.name,
+                        "remote_platform": (
+                            ri.managed_object.platform.name if ri.managed_object.platform else ""
+                        ),
+                        "remote_interface": str(ri.id),
+                        "remote_interface__label": ri.name,
+                        "discovery_method": link.discovery_method,
+                        "local_description": li.description,
+                        "remote_description": ri.description,
+                        "first_discovered": (
+                            link.first_discovered.isoformat() if link.first_discovered else None
+                        ),
+                        "last_seen": link.last_seen.isoformat() if link.last_seen else None,
+                    }
+                    for ri in remote_ifaces
+                )
         return result
 
     @api.get(r"^(?P<id>\d+)/discovery/$", access="read")

@@ -36,14 +36,12 @@ class Script(BaseScript):
         else:
             v = self.cli("show fdb")
             rx_line = self.rx_line
-        r = []
-        for match in rx_line.finditer(v):
-            r.append(
-                {
-                    "vlan_id": match.group("vlan_id"),
-                    "mac": match.group("mac").replace(" ", ""),
-                    "interfaces": [match.group("interface")],
-                    "type": "D",
-                }
-            )
-        return r
+        return [
+            {
+                "vlan_id": match.group("vlan_id"),
+                "mac": match.group("mac").replace(" ", ""),
+                "interfaces": [match.group("interface")],
+                "type": "D",
+            }
+            for match in rx_line.finditer(v)
+        ]

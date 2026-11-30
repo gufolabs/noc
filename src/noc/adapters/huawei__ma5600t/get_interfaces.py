@@ -304,9 +304,11 @@ class Script(BaseScript):
         if m:
             if m.group("untagged") and m.group("untagged") != "-":
                 untagged = int(m.group("untagged"))
-            for t in self.rx_tagged.finditer(m.group("tagged")):
-                if int(t.group("tagged")) != untagged:
-                    tagged.append(int(t.group("tagged")))
+            tagged.extend(
+                int(t.group("tagged"))
+                for t in self.rx_tagged.finditer(m.group("tagged"))
+                if int(t.group("tagged")) != untagged
+            )
         return untagged, tagged
 
     def execute_cli(self, **kwargs):

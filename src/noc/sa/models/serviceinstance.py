@@ -407,12 +407,11 @@ class ServiceInstance(Document):
     @classmethod
     def get_alarm_addresses(cls, alarm: ActiveAlarm) -> list[str]:
         """Convert Active Alarm to addresses"""
-        r = []
-        # Alarm Class Vars ?
-        for vars_name in ["address", "peer"]:
-            if vars_name in alarm.vars and is_ipv4(alarm.vars[vars_name]):
-                r.append(IP.prefix(alarm.vars[vars_name]).address)
-        return r
+        return [
+            IP.prefix(alarm.vars[vars_name]).address
+            for vars_name in ["address", "peer"]
+            if vars_name in alarm.vars and is_ipv4(alarm.vars[vars_name])
+        ]
 
     @classmethod
     def get_instance_filter_by_alarm(
@@ -682,7 +681,6 @@ class ServiceInstance(Document):
         # Update instance status
         if not self.config.checks:
             return []
-        r = []
-        for name in self.config.checks:
-            r.append(Check(name=name, address=self.address, port=self.port))
-        return r
+        return [
+            Check(name=name, address=self.address, port=self.port) for name in self.config.checks
+        ]

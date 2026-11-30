@@ -186,9 +186,7 @@ class ManagedObjectDataStream(DataStream):
         cdata = mo.get_caps()
         if not cdata:
             return
-        caps = []
-        for cname in sorted(cdata):
-            caps.append({"name": cname, "value": str(cdata[cname])})
+        caps = [{"name": cname, "value": str(cdata[cname])} for cname in sorted(cdata)]
         r["capabilities"] = caps
 
     @staticmethod

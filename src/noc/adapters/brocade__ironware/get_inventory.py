@@ -318,18 +318,18 @@ class Script(BaseScript):
                         "vendor": "BROCADE",
                     }
                 )
-                for match2 in self.rx_media_old.findall(media):
-                    if match2[0].split("/")[0] == match1[0]:
-                        objects.append(
-                            {
-                                "builtin": False,
-                                "description": match2[1],
-                                "number": match2[0].split("/")[1],
-                                # "number": match2[0],
-                                "part_no": self.TRANS_MAP[match2[1]],
-                                "serial": "SNUNKNOWN",
-                                "type": "XCVR",
-                                "vendor": "NONAME",
-                            }
-                        )
+                objects.extend(
+                    {
+                        "builtin": False,
+                        "description": match2[1],
+                        "number": match2[0].split("/")[1],
+                        # "number": match2[0],
+                        "part_no": self.TRANS_MAP[match2[1]],
+                        "serial": "SNUNKNOWN",
+                        "type": "XCVR",
+                        "vendor": "NONAME",
+                    }
+                    for match2 in self.rx_media_old.findall(media)
+                    if match2[0].split("/")[0] == match1[0]
+                )
         return objects

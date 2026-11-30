@@ -155,9 +155,7 @@ class ConduitsPlugin(InvPlugin):
 
     def api_create_ducts(self, request: HttpRequest, id, ducts=None):
         o = self.app.get_object_or_404(Object, id=id)
-        conns = {}  # target -> conneciton
-        for c, t, _ in o.get_genderless_connections("ducts"):
-            conns[t] = c
+        conns = {t: c for c, t, _ in o.get_genderless_connections("ducts")}  # target -> conneciton
         conduits = defaultdict(list)  # target, conduits
         for c, t, _ in o.get_genderless_connections("conduits"):
             for cc, tt, _ in t.get_genderless_connections("conduits"):

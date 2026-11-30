@@ -248,13 +248,9 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
                 elif problems[mo_id][iface]["problem"] == "Not found iface on remote":
                     local_on_remote[(mo.name, mo.address)] += 1
         data.append(SectionRow(name="Summary information on u_object"))
-        for c in not_found:
-            if not_found[c] > 4:
-                data.append(c)
+        data.extend(c for c in not_found if not_found[c] > 4)
         data.append(SectionRow(name="Summary information on agg"))
-        for c in local_on_remote:
-            if local_on_remote[c] > 4:
-                data.append(c)
+        data.extend(c for c in local_on_remote if local_on_remote[c] > 4)
         return self.from_dataset(
             title=self.title,
             columns=[

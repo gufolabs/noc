@@ -107,8 +107,10 @@ class Script(BaseScript):
         for port, local_id in self.rx_localport.findall(self.cli("show lldp info local-device")):
             local_port_ids["Eth " + port] = MACAddressParameter().clean(local_id)
         v = self.cli("show lldp info remote-device")
-        for match in self.rx_neigh.finditer(v):
-            ifs.append({"local_interface": match.group("local_if"), "neighbors": []})
+        ifs.extend(
+            {"local_interface": match.group("local_if"), "neighbors": []}
+            for match in self.rx_neigh.finditer(v)
+        )
         for i in ifs:
             if i["local_interface"] in local_port_ids:
                 i["local_interface_id"] = local_port_ids[i["local_interface"]]

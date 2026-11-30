@@ -111,9 +111,7 @@ class TextArrayField(models.Field):
 
     def get_default(self):
         if self.has_default():
-            r = []
-            for v in self.default:
-                r.append('"{}"'.format(v.replace("\\", "\\\\").replace('"', '""')))
+            r = ['"{}"'.format(v.replace("\\", "\\\\").replace('"', '""')) for v in self.default]
             return f"{{{','.join(r)}}}"
         return ""
 

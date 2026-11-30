@@ -64,8 +64,10 @@ class Script(BaseScript):
                 if "-" in iface:
                     mas = iface.split("/")
                     R = mas[2].split("-")
-                    for i in range(int(R[0]), int(R[1]) + 1):
-                        memb.append(mas[0] + "/" + mas[1] + "/" + str(i))
+                    memb.extend(
+                        mas[0] + "/" + mas[1] + "/" + str(i)
+                        for i in range(int(R[0]), int(R[1]) + 1)
+                    )
                 else:
                     memb.append(iface)
             members2 = match.group("interfaces2")
@@ -75,8 +77,10 @@ class Script(BaseScript):
                     if "-" in iface:
                         mas = iface.split("/")
                         R = mas[2].split("-")
-                        for i in range(int(R[0]), int(R[1]) + 1):
-                            memb.append(mas[0] + "/" + mas[1] + "/" + str(i))
+                        memb.extend(
+                            mas[0] + "/" + mas[1] + "/" + str(i)
+                            for i in range(int(R[0]), int(R[1]) + 1)
+                        )
                     else:
                         memb.append(iface)
             d[ifname] = memb

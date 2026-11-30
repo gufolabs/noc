@@ -20,6 +20,5 @@ class Script(BaseScript):
         r = []
         v = self.cli("show vlan brief", cached=True)
         t = parse_table(v, allow_wrap=True)
-        for i in t:
-            r.append({"vlan_id": int(i[0]), "name": i[1]})
+        r.extend({"vlan_id": int(i[0]), "name": i[1]} for i in t)
         return r

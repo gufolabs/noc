@@ -475,8 +475,7 @@ class DictParameter(Parameter):
                 except InterfaceTypeError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
-        for k, v in in_value.items():
-            out_value[k] = v
+        out_value.update(in_value)
         return out_value
 
     def script_clean_result(self, profile, value):
@@ -497,8 +496,7 @@ class DictParameter(Parameter):
                 except InterfaceTypeError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
-        for k, v in in_value.items():
-            out_value[k] = v
+        out_value.update(in_value)
         return out_value
 
 

@@ -42,8 +42,7 @@ class ReportClassificationRules(SimpleReport):
                 continue
             data.append(SectionRow(f"{r.name} ({r.preference})"))
             data.append(["Event Class", r.event_class.name])
-            for p in r.patterns:
-                data.append([p.key_re, p.value_re])
+            data.extend([p.key_re, p.value_re] for p in r.patterns)
         return self.from_dataset(
             title=self.title, columns=[t("header-key-re"), t("header-value-re")], data=data
         )

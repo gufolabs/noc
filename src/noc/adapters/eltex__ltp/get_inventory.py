@@ -68,13 +68,13 @@ class Script(BaseScript):
             }
         ]
 
-        for match in self.rx_pwr.finditer(v):
-            r.append(
-                {
-                    "type": "PWR",
-                    "vendor": "ELTEX",
-                    "part_no": match.group("part_no"),
-                    "number": match.group("num"),
-                }
-            )
+        r.extend(
+            {
+                "type": "PWR",
+                "vendor": "ELTEX",
+                "part_no": match.group("part_no"),
+                "number": match.group("num"),
+            }
+            for match in self.rx_pwr.finditer(v)
+        )
         return r

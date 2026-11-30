@@ -34,18 +34,17 @@ class Script(BaseScript):
             c = self.cli("show link_aggregation")
         except self.CLISyntaxError:
             raise self.NotSupportedError()
-        r = []
-        for match in self.rx_trunk.finditer(c):
-            if match.group("status").lower() == "enable" and match.group("members") is not None:
-                r.append(
-                    {
-                        "interface": f"ch{match.group('trunk')}",
-                        "members": self.expand_interface_range(
-                            self.profile.open_brackets(match.group("members"))
-                        ),
-                        "type": "S",
-                    }
-                )
+        r = [
+            {
+                "interface": f"ch{match.group('trunk')}",
+                "members": self.expand_interface_range(
+                    self.profile.open_brackets(match.group("members"))
+                ),
+                "type": "S",
+            }
+            for match in self.rx_trunk.finditer(c)
+            if match.group("status").lower() == "enable" and match.group("members") is not None
+        ]
         if len(r) > 0:
             try:
                 t = self.cli("show config running")

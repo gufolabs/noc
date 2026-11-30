@@ -230,13 +230,13 @@ class Script(BaseScript):
                 "interfaces": self.get_ifaces("default"),
             }
         ]
-        for match in self.rx_vrfs.finditer(self.cli("show ip vrf")):
-            r.append(
-                {
-                    "forwarding_instance": match.group("vrf"),
-                    "type": "ip",
-                    "rd": match.group("rd"),
-                    "interfaces": self.get_ifaces(match.group("vrf")),
-                }
-            )
+        r.extend(
+            {
+                "forwarding_instance": match.group("vrf"),
+                "type": "ip",
+                "rd": match.group("rd"),
+                "interfaces": self.get_ifaces(match.group("vrf")),
+            }
+            for match in self.rx_vrfs.finditer(self.cli("show ip vrf"))
+        )
         return r

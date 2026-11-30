@@ -51,15 +51,6 @@ class ManagedObjectCard(BaseCard):
 
     # get data function
     def get_data(self):
-        def sortdict(dct):
-            kys = sorted(dct.keys())
-            res = {}
-            for x in kys:
-                for k, v in dct.items():
-                    if k == x:
-                        res[k] = v
-            return res
-
         def get_container_path(self):
             # Get container path
             if not self.object:
@@ -174,7 +165,7 @@ class ManagedObjectCard(BaseCard):
         # Object Metrics
         data = defaultdict(list)
         for v_scope in metric_proxy.iter_object_metrics():
-            for field, v in v_scope.items():
+            for v in v_scope.values():
                 data[v.value_type.name].append(
                     {
                         "name": v.humanize_meta or v.value_type.name,  # Metric Type + Meta
@@ -278,41 +269,40 @@ class ManagedObjectCard(BaseCard):
                 )
         # @todo: Administrative domain path
         # Alarms
-        alarm_list = []
-        for a in alarms:
-            alarm_list.append(
-                {
-                    "id": a.id,
-                    "root_id": self.get_root(alarms),
-                    "timestamp": a.timestamp,
-                    "duration": now - a.timestamp,
-                    "subject": a.subject,
-                    "managed_object": a.managed_object,
-                    "service_summary": {
-                        "service": SummaryItem.items_to_dict(a.total_services),
-                        "subscriber": SummaryItem.items_to_dict(a.total_subscribers),
-                    },
-                    "alarm_class": a.alarm_class,
-                }
-            )
+        alarm_list = [
+            {
+                "id": a.id,
+                "root_id": self.get_root(alarms),
+                "timestamp": a.timestamp,
+                "duration": now - a.timestamp,
+                "subject": a.subject,
+                "managed_object": a.managed_object,
+                "service_summary": {
+                    "service": SummaryItem.items_to_dict(a.total_services),
+                    "subscriber": SummaryItem.items_to_dict(a.total_subscribers),
+                },
+                "alarm_class": a.alarm_class,
+            }
+            for a in alarms
+        ]
         alarm_list = sorted(alarm_list, key=operator.itemgetter("timestamp"))
 
         # Maintenance
         maintenance = []
         m_id = list(self.object.affected_maintenances)
-        for m in Maintenance.objects.filter(
-            id__in=m_id, is_completed=False, start__lte=now + dt.timedelta(hours=1)
-        ):
-            maintenance.append(
-                {
-                    "maintenance": m,
-                    "id": m.id,
-                    "subject": m.subject,
-                    "start": m.start,
-                    "stop": m.stop,
-                    "in_progress": m.start <= now,
-                }
+        maintenance.extend(
+            {
+                "maintenance": m,
+                "id": m.id,
+                "subject": m.subject,
+                "start": m.start,
+                "stop": m.stop,
+                "in_progress": m.start <= now,
+            }
+            for m in Maintenance.objects.filter(
+                id__in=m_id, is_completed=False, start__lte=now + dt.timedelta(hours=1)
             )
+        )
         # Get Inventory
         inv = []
         for p in self.object.get_inventory():
@@ -330,9 +320,7 @@ class ManagedObjectCard(BaseCard):
         else:
             version = ""
         # Mappings
-        mappings = []
-        for m in self.object.iter_remote_mappings():
-            mappings.append(m.get_object_form(self.object))
+        mappings = [m.get_object_form(self.object) for m in self.object.iter_remote_mappings()]
         # Diagnostics
         diagnostics = [d.get_object_form() for d in self.object.iter_diagnostics(to_display=True)]
         mp = MetricProxy(managed_object=self.object.bi_id)
@@ -405,16 +393,14 @@ class ManagedObjectCard(BaseCard):
             q |= sq
         if not handler.current_user.is_superuser:
             q &= UserAccess.Q(handler.current_user)
-        r = []
-        for mo in ManagedObject.objects.filter(q):
-            r.append(
-                {
-                    "scope": "managedobject",
-                    "id": mo.id,
-                    "label": f"{mo.name} ({mo.address}) [{mo.platform}]",
-                }
-            )
-        return r
+        return [
+            {
+                "scope": "managedobject",
+                "id": mo.id,
+                "label": f"{mo.name} ({mo.address}) [{mo.platform}]",
+            }
+            for mo in ManagedObject.objects.filter(q)
+        ]
 
     def get_nested_inventory(self, o):
         rev = o.get_data("asset", "revision")

@@ -27,21 +27,21 @@ class Script(BaseScript):
         interfaces = []
         # Ethernet ports
         v = self.cli("show ethinfo")
-        for match in self.rx_iface.finditer(v):
-            interfaces.append(
-                {
-                    "name": match.group("name"),
-                    "type": "physical",
-                    "mac": match.group("mac"),
-                    "admin_status": match.group("admin_status").lower() == "up",
-                    "subinterfaces": [
-                        {
-                            "name": match.group("name"),
-                            "mac": match.group("mac"),
-                            "admin_status": match.group("admin_status").lower() == "up",
-                            "enabled_afi": ["BRIDGE"],
-                        }
-                    ],
-                }
-            )
+        interfaces.extend(
+            {
+                "name": match.group("name"),
+                "type": "physical",
+                "mac": match.group("mac"),
+                "admin_status": match.group("admin_status").lower() == "up",
+                "subinterfaces": [
+                    {
+                        "name": match.group("name"),
+                        "mac": match.group("mac"),
+                        "admin_status": match.group("admin_status").lower() == "up",
+                        "enabled_afi": ["BRIDGE"],
+                    }
+                ],
+            }
+            for match in self.rx_iface.finditer(v)
+        )
         return [{"interfaces": interfaces}]

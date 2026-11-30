@@ -135,12 +135,11 @@ class ReportAlarmDetailApplication(ExtApplication):
         enable_autowidth=False,
     ):
         d_filters = {}
-        out_columns = []
-        for cc in columns.split(","):
-            # if cc == "alarm_id":
-            #     # out_columns.append("alarm_id")
-            #     continue
-            out_columns.append(cc)
+        # To skip specific column:
+        # if cc == "alarm_id":
+        #     # out_columns.append("alarm_id")
+        #     continue
+        out_columns = list(columns.split(","))
 
         ads = []
         if administrative_domain:

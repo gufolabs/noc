@@ -26,6 +26,5 @@ class Script(BaseScript):
             return []
         r = []
         v = self.cli("show vlans brief")
-        for match in self.rx_vlan_line.finditer(v):
-            r.append(match.groupdict())
+        r.extend(match.groupdict() for match in self.rx_vlan_line.finditer(v))
         return r

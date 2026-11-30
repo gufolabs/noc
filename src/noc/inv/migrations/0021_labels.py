@@ -183,39 +183,39 @@ class Migration(BaseMigration):
                 upsert=True,
             )
         ]
-        for label in self.OBJECTMODEL_TAGS:
-            bulk.append(
-                InsertOne(
-                    {
-                        # "_id": bson.ObjectId(),
-                        "name": label,
-                        "description": self.OBJECTMODEL_TAGS[label],
-                        "bg_color1": 15965202,
-                        "fg_color1": 16777215,
-                        "bg_color2": 2719929,
-                        "fg_color2": 16777215,
-                        "is_protected": False,
-                        # Label scope
-                        "enable_agent": False,
-                        "enable_service": False,
-                        "enable_serviceprofile": False,
-                        "enable_managedobject": False,
-                        "enable_managedobjectprofile": False,
-                        "enable_administrativedomain": False,
-                        "enable_authprofile": False,
-                        "enable_commandsnippet": False,
-                        "enable_allocationgroup": False,
-                        "enable_networksegment": False,
-                        "enable_object": False,
-                        "enable_objectmodel": True,
-                        "enable_platform": False,
-                        "enable_resourcegroup": False,
-                        "enable_sensorprofile": False,
-                        # Exposition scope
-                        "expose_metric": False,
-                        "expose_datastream": False,
-                    }
-                )
+        bulk.extend(
+            InsertOne(
+                {
+                    # "_id": bson.ObjectId(),
+                    "name": label,
+                    "description": self.OBJECTMODEL_TAGS[label],
+                    "bg_color1": 15965202,
+                    "fg_color1": 16777215,
+                    "bg_color2": 2719929,
+                    "fg_color2": 16777215,
+                    "is_protected": False,
+                    # Label scope
+                    "enable_agent": False,
+                    "enable_service": False,
+                    "enable_serviceprofile": False,
+                    "enable_managedobject": False,
+                    "enable_managedobjectprofile": False,
+                    "enable_administrativedomain": False,
+                    "enable_authprofile": False,
+                    "enable_commandsnippet": False,
+                    "enable_allocationgroup": False,
+                    "enable_networksegment": False,
+                    "enable_object": False,
+                    "enable_objectmodel": True,
+                    "enable_platform": False,
+                    "enable_resourcegroup": False,
+                    "enable_sensorprofile": False,
+                    # Exposition scope
+                    "expose_metric": False,
+                    "expose_datastream": False,
+                }
             )
+            for label in self.OBJECTMODEL_TAGS
+        )
         if bulk:
             l_coll.bulk_write(bulk, ordered=True)

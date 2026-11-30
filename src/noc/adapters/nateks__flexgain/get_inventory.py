@@ -58,17 +58,17 @@ class Script(BaseScript):
                 "description": match.group("description").strip(),
             }
         )
-        for match in self.rx_slot.finditer(v):
-            r.append(
-                {
-                    "number": match.group("number"),
-                    "type": "LINECARD",
-                    "vendor": "Nateks",
-                    "part_no": [match.group("part_no").strip(), match.group("part_no1").strip()],
-                    "revision": match.group("revision").strip(),
-                    "serial": match.group("serial").strip(),
-                    "description": match.group("description").strip(),
-                }
-            )
+        r.extend(
+            {
+                "number": match.group("number"),
+                "type": "LINECARD",
+                "vendor": "Nateks",
+                "part_no": [match.group("part_no").strip(), match.group("part_no1").strip()],
+                "revision": match.group("revision").strip(),
+                "serial": match.group("serial").strip(),
+                "description": match.group("description").strip(),
+            }
+            for match in self.rx_slot.finditer(v)
+        )
 
         return r

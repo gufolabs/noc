@@ -140,14 +140,12 @@ class Script(GetMetricsScript):
             "oper-status": "Interface | Status | Oper",
         }
         c = self.cli("get interface all detail")
-        for block in c.split("\n\n"):
-            ifaces.append(
-                dict(
-                    line.split(None, 1)
-                    for line in block.splitlines()
-                    if len(line.split(None, 1)) == 2
-                )
+        ifaces.extend(
+            dict(
+                line.split(None, 1) for line in block.splitlines() if len(line.split(None, 1)) == 2
             )
+            for block in c.split("\n\n")
+        )
         self.get_beacon_iface(ifaces)
         for data in ifaces:
             if data.get("status", "up") == "down":

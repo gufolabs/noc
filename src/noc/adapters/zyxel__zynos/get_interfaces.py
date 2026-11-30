@@ -117,8 +117,7 @@ class Script(BaseScript):
         try:
             cmd = self.cli("show loopguard")
             if "LoopGuard Status: Enable" in cmd:
-                for match in self.rx_ctp.finditer(cmd):
-                    ctp.append(match.group("interface"))
+                ctp.extend(match.group("interface") for match in self.rx_ctp.finditer(cmd))
         except self.CLISyntaxError:
             pass
 
@@ -126,15 +125,13 @@ class Script(BaseScript):
         gvrp = []
         cmd = self.cli("show vlan1q gvrp")
         if "gvrpEnable = YES" in cmd:
-            for match in self.rx_gvrp.finditer(cmd):
-                gvrp.append(match.group("interface"))
+            gvrp.extend(match.group("interface") for match in self.rx_gvrp.finditer(cmd))
         # Get lldp
         lldp = []
         if self.has_capability("Network | LLDP"):
             try:
                 cmd = self.cli("show lldp config interface port-channel *")
-                for match in self.rx_lldp.finditer(cmd):
-                    lldp.append(match.group("interface"))
+                lldp.extend(match.group("interface") for match in self.rx_lldp.finditer(cmd))
             except self.CLISyntaxError:
                 pass
 

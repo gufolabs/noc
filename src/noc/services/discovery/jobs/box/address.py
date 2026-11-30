@@ -290,19 +290,19 @@ class AddressCheck(DiscoveryCheck):
         neighbors = self.object.scripts.get_ip_discovery()
         r = []
         for vpn in neighbors:
-            for a in vpn["addresses"]:
-                r.append(
-                    DiscoveredAddress(
-                        vpn_id=get_vpn_id(vpn.get("vpn_id")),
-                        address=a["ip"],
-                        profile=self.object.object_profile.address_profile_neighbor,
-                        source=SRC_NEIGHBOR,
-                        description=None,
-                        subinterface=None,
-                        mac=a.get("mac"),
-                        fqdn=None,
-                    )
+            r.extend(
+                DiscoveredAddress(
+                    vpn_id=get_vpn_id(vpn.get("vpn_id")),
+                    address=a["ip"],
+                    profile=self.object.object_profile.address_profile_neighbor,
+                    source=SRC_NEIGHBOR,
+                    description=None,
+                    subinterface=None,
+                    mac=a.get("mac"),
+                    fqdn=None,
                 )
+                for a in vpn["addresses"]
+            )
         return r
 
     @staticmethod

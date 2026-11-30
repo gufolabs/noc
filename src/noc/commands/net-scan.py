@@ -390,8 +390,10 @@ class Command(BaseCommand):
         """
         r = []
         if community:
-            for c in community.split(","):
-                r.append(((Protocol(6), Protocol(7)), SNMPCredential(snmp_ro=c, oids=OIDS)))
+            r.extend(
+                ((Protocol(6), Protocol(7)), SNMPCredential(snmp_ro=c, oids=OIDS))
+                for c in community.split(",")
+            )
         if not snmp_user:
             return r
         for c in (snmp_user or "").split(","):

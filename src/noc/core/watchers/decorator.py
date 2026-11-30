@@ -67,10 +67,7 @@ def iter_document_watchers(self) -> Iterable[WatchItem]:
 
 def get_wait_ts(self, timestamp: dt.datetime | None = None):
     """Return near watch time"""
-    wait_ts = []
-    for w in self.iter_watchers():
-        if w.after:
-            wait_ts.append(w.after)
+    wait_ts = [w.after for w in self.iter_watchers() if w.after]
     if timestamp:
         wait_ts.append(timestamp)
     if wait_ts:
@@ -221,8 +218,9 @@ def update_document_watchers(
         if update:
             w = WatchDocumentItem.from_item(update)
         updates.append(w)
-    for wi in up_w.values():
-        updates.append(WatchDocumentItem.from_item(wi, remote_system=wi.remote_system))
+    updates.extend(
+        WatchDocumentItem.from_item(wi, remote_system=wi.remote_system) for wi in up_w.values()
+    )
     self.watchers = updates
     wait_ts = self.get_wait_ts()
     if self.watcher_wait_ts != wait_ts:

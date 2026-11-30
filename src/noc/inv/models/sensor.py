@@ -68,8 +68,7 @@ logger = logging.getLogger(__name__)
 
 MODBUS_FORMAT = ["i16_be", "u16_be"]
 for data_type in ["i32", "u32", "f32"]:
-    for df in ["be", "le", "bs", "ls"]:
-        MODBUS_FORMAT.append(f"{data_type}_{df}")
+    MODBUS_FORMAT.extend(f"{data_type}_{df}" for df in ["be", "le", "bs", "ls"])
 
 NS = 1_000_000_000
 

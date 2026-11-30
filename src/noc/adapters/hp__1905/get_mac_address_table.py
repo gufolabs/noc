@@ -22,8 +22,9 @@ class Script(BaseScript):
         vlan_oid = []
         if mac is not None:
             mac = mac.lower()
-        for v in self.snmp.get_tables(["1.3.6.1.2.1.17.7.1.2.2.1.2"], bulk=True):
-            vlan_oid.append(v[0])
+        vlan_oid.extend(
+            v[0] for v in self.snmp.get_tables(["1.3.6.1.2.1.17.7.1.2.2.1.2"], bulk=True)
+        )
         # mac iface type
         for v in self.snmp.get_tables(
             ["1.3.6.1.2.1.17.4.3.1.1", "1.3.6.1.2.1.17.4.3.1.2", "1.3.6.1.2.1.17.4.3.1.3"],

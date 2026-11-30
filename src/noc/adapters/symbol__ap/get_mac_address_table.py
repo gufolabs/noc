@@ -24,13 +24,13 @@ class Script(BaseScript):
     def execute_cli(self, interface=None, vlan=None, mac=None):
         r = []
         c = self.cli("show mac-address-table")
-        for match in self.rx_mac.finditer(c):
-            r.append(
-                {
-                    "vlan_id": match.group("vlan_id"),
-                    "mac": match.group("mac"),
-                    "interfaces": [match.group("interface")],
-                    "type": "D",
-                }
-            )
+        r.extend(
+            {
+                "vlan_id": match.group("vlan_id"),
+                "mac": match.group("mac"),
+                "interfaces": [match.group("interface")],
+                "type": "D",
+            }
+            for match in self.rx_mac.finditer(c)
+        )
         return r

@@ -37,13 +37,13 @@ class Script(BaseScript):
                     c += f" vlan {i['name']}"
                     break
         v = self.cli(c, cached=True)
-        for match in self.rx_mac.finditer(v):
-            r.append(
-                {
-                    "vlan_id": vlans[match.group("vlan")],
-                    "mac": match.group("mac"),
-                    "interfaces": [match.group("port")],
-                    "type": "C" if match.group("port") == "CPU" else "D",
-                }
-            )
+        r.extend(
+            {
+                "vlan_id": vlans[match.group("vlan")],
+                "mac": match.group("mac"),
+                "interfaces": [match.group("port")],
+                "type": "C" if match.group("port") == "CPU" else "D",
+            }
+            for match in self.rx_mac.finditer(v)
+        )
         return r

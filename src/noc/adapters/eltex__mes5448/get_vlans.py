@@ -20,15 +20,16 @@ class Script(BaseScript):
         # Try snmp first
         if self.has_snmp():
             try:
-                for vlan, name in self.snmp.join_tables(
-                    "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
-                ):
-                    r.append({"vlan_id": vlan, "name": name})
+                r.extend(
+                    {"vlan_id": vlan, "name": name}
+                    for vlan, name in self.snmp.join_tables(
+                        "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
+                    )
+                )
                 return r
             except self.snmp.TimeOutError:
                 pass
 
         # Fallback to CLI
-        for i in parse_table(self.cli("show vlan")):
-            r.append({"vlan_id": int(i[0]), "name": i[1]})
+        r.extend({"vlan_id": int(i[0]), "name": i[1]} for i in parse_table(self.cli("show vlan")))
         return r

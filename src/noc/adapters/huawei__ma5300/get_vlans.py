@@ -28,6 +28,5 @@ class Script(BaseScript):
         r = []
         match = self.rx_vlan.search(self.cli("show vlan\n\n", cached=True))
         vlans = match.group("vlans").strip().replace("(default)", "")
-        for vlan_id in self.expand_rangelist(vlans):
-            r.append({"vlan_id": vlan_id})
+        r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(vlans))
         return r

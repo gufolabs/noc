@@ -259,10 +259,7 @@ class Script(BaseScript):
             v = self.cli("display ndp", cached=True)
         except self.CLISyntaxError:
             return []
-        ndp = []
-        for match in self.rx_ndp.finditer(v):
-            ndp.append(match.group("name"))
-        return ndp
+        return [match.group("name") for match in self.rx_ndp.finditer(v)]
 
     def get_ifindex(self):
         try:
@@ -295,10 +292,7 @@ class Script(BaseScript):
             v = self.cli("display lldp local", cached=True)
         except self.CLISyntaxError:
             return {}
-        lldp = []
-        for match in self.rx_lldp.finditer(v):
-            lldp.append(match.group("name"))
-        return lldp
+        return [match.group("name") for match in self.rx_lldp.finditer(v)]
 
     def get_mpls_vpn(self):
         imap = {}  # interface -> VRF

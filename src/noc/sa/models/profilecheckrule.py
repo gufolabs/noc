@@ -145,21 +145,17 @@ class ProfileCheckRule(CategoryMixin, Document):
     @classmethod
     @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
     def get_profile_check_rules(cls):
-        r = []
-        for rule in (
-            ProfileCheckRule.objects.all()
+        return [
+            SuggestProfile(
+                method=rule.method,
+                param=rule.param,
+                match=rule.match_method,
+                value=rule.value,
+                profile=rule.profile.name,
+                preference=rule.preference,
+                name=rule.name,
+            )
+            for rule in ProfileCheckRule.objects.all()
             .read_preference(ReadPreference.SECONDARY_PREFERRED)
             .order_by("preference")
-        ):
-            r.append(
-                SuggestProfile(
-                    method=rule.method,
-                    param=rule.param,
-                    match=rule.match_method,
-                    value=rule.value,
-                    profile=rule.profile.name,
-                    preference=rule.preference,
-                    name=rule.name,
-                )
-            )
-        return r
+        ]

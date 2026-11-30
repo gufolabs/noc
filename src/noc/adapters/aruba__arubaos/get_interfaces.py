@@ -35,13 +35,13 @@ class Script(BaseScript):
         interfaces = []
         # Ethernet ports
         v = self.cli("show interface")
-        for match in self.rx_iface.finditer(v):
-            interfaces.append(
-                {
-                    "name": match.group("name"),
-                    "type": "physical",
-                    "mac": match.group("mac"),
-                    "subinterfaces": [],
-                }
-            )
+        interfaces.extend(
+            {
+                "name": match.group("name"),
+                "type": "physical",
+                "mac": match.group("mac"),
+                "subinterfaces": [],
+            }
+            for match in self.rx_iface.finditer(v)
+        )
         return [{"interfaces": interfaces}]

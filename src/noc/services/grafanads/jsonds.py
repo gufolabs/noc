@@ -170,18 +170,19 @@ class JsonDSAPI:
         Return Available Metrics for datasource
         :return:
         """
-        r = []
-        for mt in MetricType.objects.filter():
-            r.append(
-                {
-                    "label": mt.name,
-                    "value": str(mt.id),
-                }
-            )
+        r = [
+            {
+                "label": mt.name,
+                "value": str(mt.id),
+            }
+            for mt in MetricType.objects.filter()
+        ]
         # Append Query Configs
-        for qc in cls.QUERY_CONFIGS or []:
-            if qc.alias:
-                r.append({"label": qc.description or qc.alias, "value": qc.alias})
+        r.extend(
+            {"label": qc.description or qc.alias, "value": qc.alias}
+            for qc in cls.QUERY_CONFIGS or []
+            if qc.alias
+        )
         return r
 
     @classmethod
@@ -190,18 +191,19 @@ class JsonDSAPI:
         Return Available Metrics for datasource
         :return:
         """
-        r = []
-        for mt in MetricType.objects.filter():
-            r.append(
-                {
-                    "text": mt.name,
-                    "value": str(mt.id),
-                }
-            )
+        r = [
+            {
+                "text": mt.name,
+                "value": str(mt.id),
+            }
+            for mt in MetricType.objects.filter()
+        ]
         # Append Query Configs
-        for qc in cls.QUERY_CONFIGS or []:
-            if qc.alias:
-                r.append({"text": qc.description or qc.alias, "value": qc.alias})
+        r.extend(
+            {"text": qc.description or qc.alias, "value": qc.alias}
+            for qc in cls.QUERY_CONFIGS or []
+            if qc.alias
+        )
         return r
 
     @staticmethod
@@ -338,8 +340,7 @@ class JsonDSAPI:
                     )
                     request_metrics.discard(field)
             # Add metrics without data
-            for rm_name in request_metrics:
-                result.append({"target": f"{rm_name}", "datapoints": []})
+            result.extend({"target": f"{rm_name}", "datapoints": []} for rm_name in request_metrics)
         return result
 
     @classmethod

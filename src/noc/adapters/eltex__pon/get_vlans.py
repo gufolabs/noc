@@ -24,16 +24,20 @@ class Script(BaseScript):
         # Try snmp first
         if self.has_snmp():
             try:
-                for vlan, name in self.snmp.join_tables(
-                    "1.3.6.1.2.1.17.7.1.4.3.1.5", "1.3.6.1.2.1.17.7.1.4.3.1.1"
-                ):
-                    r.append({"vlan_id": vlan, "name": name})
+                r.extend(
+                    {"vlan_id": vlan, "name": name}
+                    for vlan, name in self.snmp.join_tables(
+                        "1.3.6.1.2.1.17.7.1.4.3.1.5", "1.3.6.1.2.1.17.7.1.4.3.1.1"
+                    )
+                )
                 return r
             except self.snmp.TimeOutError:
                 pass
 
         # Fallback to CLI
         with self.profile.switch(self):
-            for match in self.rx_vlan.finditer(self.cli("show vlan\r")):
-                r.append({"vlan_id": int(match.group("vlan")), "name": match.group("name")})
+            r.extend(
+                {"vlan_id": int(match.group("vlan")), "name": match.group("name")}
+                for match in self.rx_vlan.finditer(self.cli("show vlan\r"))
+            )
         return r

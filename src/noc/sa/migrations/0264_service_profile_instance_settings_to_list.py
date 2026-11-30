@@ -17,16 +17,16 @@ class Migration(BaseMigration):
         bulk = []
         coll = self.mongo_db["noc.serviceprofiles"]
         # SLA Probes
-        for row in coll.find(
-            {"instance_policy_settings": {"$ne": None, "$exists": True}},
-            {"instance_policy_settings": 1},
-        ):
-            bulk.append(
-                UpdateOne(
-                    {"_id": row["_id"]},
-                    {"$set": {"instance_settings": [row["instance_policy_settings"]]}},
-                )
+        bulk.extend(
+            UpdateOne(
+                {"_id": row["_id"]},
+                {"$set": {"instance_settings": [row["instance_policy_settings"]]}},
             )
+            for row in coll.find(
+                {"instance_policy_settings": {"$ne": None, "$exists": True}},
+                {"instance_policy_settings": 1},
+            )
+        )
         if bulk:
             coll.bulk_write(bulk)
         # self.mongo_db["noc.sla_probes"].update_many({}, {"$unset": {"service": 1}})

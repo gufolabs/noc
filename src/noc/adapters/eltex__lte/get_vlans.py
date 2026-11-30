@@ -24,10 +24,8 @@ class Script(BaseScript):
         r = []
         with self.profile.switch(self):
             c = self.cli("show vlan", cached=True)
-            for match in self.rx_vlan.finditer(c):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_vlan.finditer(c))
             if not r:
                 t = parse_table(c, allow_wrap=True, footer="dummy footer")
-                for i in t:
-                    r.append({"vlan_id": i[0], "name": i[1]})
+                r.extend({"vlan_id": i[0], "name": i[1]} for i in t)
         return r

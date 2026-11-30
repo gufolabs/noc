@@ -29,6 +29,5 @@ class Script(BaseScript):
     def execute(self):
         r = []
         match = self.rx_vlan.search(self.scripts.get_config())
-        for vlan_id in self.expand_rangelist(match.group("vlans")):
-            r.append({"vlan_id": vlan_id})
+        r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(match.group("vlans")))
         return r

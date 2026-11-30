@@ -256,11 +256,10 @@ class Maintenance(Document):
 
     def update_remote_objects(self, objects: list[dict[str, Any]]):
         """Update remote Object"""
-        r = []
-        for o in objects:
-            r.append(
-                RemoteObject(model_id=o["model_id"], remote_id=o["remote_id"], name=o.get("name")),
-            )
+        r = [
+            RemoteObject(model_id=o["model_id"], remote_id=o["remote_id"], name=o.get("name"))
+            for o in objects
+        ]
         self.remote_objects = r
         self.save()
 

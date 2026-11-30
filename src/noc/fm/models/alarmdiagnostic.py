@@ -47,16 +47,14 @@ class AlarmDiagnostic(Document):
     def get_diagnostics(cls, alarm):
         if hasattr(alarm, "id"):
             alarm = alarm.id
-        r = []
-        for d in AlarmDiagnostic.objects.filter(alarm=alarm).order_by("timestamp"):
-            r.append(
-                {
-                    "timestamp": d.timestamp,
-                    "state": d.state,
-                    "data": zlib.decompress(d.data).decode(),
-                }
-            )
-        return r
+        return [
+            {
+                "timestamp": d.timestamp,
+                "state": d.state,
+                "data": zlib.decompress(d.data).decode(),
+            }
+            for d in AlarmDiagnostic.objects.filter(alarm=alarm).order_by("timestamp")
+        ]
 
     @classmethod
     def clear_diagnostics(cls, alarm):

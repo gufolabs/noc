@@ -16,27 +16,23 @@ class Script(BaseScript):
     interface = IGetCPEStatus
 
     def execute_cli(self, **kwargs):
-        r = []
-        for x in self.scripts.get_cpe():
-            r.append(
-                {
-                    "interface": x["interface"],
-                    "oper_status": x["status"] == "active",
-                    "local_id": x["id"],
-                    "global_id": x["global_id"],
-                }
-            )
-        return r
+        return [
+            {
+                "interface": x["interface"],
+                "oper_status": x["status"] == "active",
+                "local_id": x["id"],
+                "global_id": x["global_id"],
+            }
+            for x in self.scripts.get_cpe()
+        ]
 
     def execute_snmp(self, **kwargs):
-        r = []
-        for x in self.scripts.get_cpe():
-            r.append(
-                {
-                    "interface": x["interface"],
-                    "oper_status": x["status"] == "active",
-                    "local_id": x["id"],
-                    "global_id": x["global_id"],
-                }
-            )
-        return r
+        return [
+            {
+                "interface": x["interface"],
+                "oper_status": x["status"] == "active",
+                "local_id": x["id"],
+                "global_id": x["global_id"],
+            }
+            for x in self.scripts.get_cpe()
+        ]

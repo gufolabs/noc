@@ -24,7 +24,7 @@ class Script(BaseScript):
             cmd += f" vlan {vlan}"
         if mac is not None:
             cmd += f" {MAC(mac).to_cisco()}"
-        r = []
-        for i in parse_table(self.cli(cmd), expand_columns=True):
-            r.append({"vlan_id": i[0], "mac": i[1], "interfaces": [i[3]], "type": "D"})
-        return r
+        return [
+            {"vlan_id": i[0], "mac": i[1], "interfaces": [i[3]], "type": "D"}
+            for i in parse_table(self.cli(cmd), expand_columns=True)
+        ]

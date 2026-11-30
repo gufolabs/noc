@@ -27,15 +27,14 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         r = []
         v = self.cli("display arp all")
-        for match in self.rx_arp1.finditer(v):
-            r.append(
-                {
-                    "ip": match.group("ip"),
-                    "mac": match.group("mac"),
-                    "interface": match.group("interface").replace(" ", ""),
-                }
-            )
+        r.extend(
+            {
+                "ip": match.group("ip"),
+                "mac": match.group("mac"),
+                "interface": match.group("interface").replace(" ", ""),
+            }
+            for match in self.rx_arp1.finditer(v)
+        )
         if not r:
-            for match in self.rx_arp2.finditer(v):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_arp2.finditer(v))
         return r

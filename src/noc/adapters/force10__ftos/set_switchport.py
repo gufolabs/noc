@@ -100,24 +100,15 @@ class Script(BaseScript):
         )
         # Remove interfaces
         for v in vlans:
-            vc = []
-            for i in remove_untagged[v]:
-                if i not in add_untagged[v]:
-                    vc.append(f" no untagged {i}")
-            for i in remove_tagged[v]:
-                if i not in add_tagged[v]:
-                    vc.append(f" no tagged {i}")
+            vc = [f" no untagged {i}" for i in remove_untagged[v] if i not in add_untagged[v]]
+            vc.extend(f" no tagged {i}" for i in remove_tagged[v] if i not in add_tagged[v])
             if vc:
                 commands += [f"interface Vlan {int(v)}", *vc, " exit"]
         # Add interfaces
         for v in vlans:
             vc = []
-            for i in add_untagged[v]:
-                if i not in remove_untagged[v]:
-                    vc.append(f" untagged {i}")
-            for i in add_tagged[v]:
-                if i not in remove_tagged[v]:
-                    vc.append(f" tagged {i}")
+            vc.extend(f" untagged {i}" for i in add_untagged[v] if i not in remove_untagged[v])
+            vc.extend(f" tagged {i}" for i in add_tagged[v] if i not in remove_tagged[v])
             if vc:
                 commands += [f"interface Vlan {int(v)}", *vc, " exit"]
         # Apply commands

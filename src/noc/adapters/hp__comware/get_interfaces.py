@@ -35,8 +35,7 @@ class Script(BaseScript):
         r = []
         try:
             v = self.cli("display isis interface")
-            for match in self.rx_isis.finditer(v):
-                r.append(match.group("iface"))
+            r.extend(match.group("iface") for match in self.rx_isis.finditer(v))
         except self.CLISyntaxError:
             pass
         return r

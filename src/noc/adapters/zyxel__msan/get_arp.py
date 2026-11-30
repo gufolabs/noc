@@ -39,6 +39,5 @@ class Script(BaseScript):
                 continue
             r.append(match.groupdict())
         if not r:
-            for match in self.rx_arp2.finditer(v):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_arp2.finditer(v))
         return r

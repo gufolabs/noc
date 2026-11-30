@@ -39,16 +39,16 @@ class Script(BaseScript):
         v = self.xml_2_dict(root)
         users = v["UserList"]["User"]
 
-        for i in users:
-            r.append(
-                {
-                    "username": i["userName"][0]["_text"],
-                    "class": {
-                        "Administrator": "superuser",
-                        "Viewer": "operator",
-                        "Operator": "operator",
-                    }[i["userLevel"][0]["_text"]],
-                    "is_active": True,
-                }
-            )
+        r.extend(
+            {
+                "username": i["userName"][0]["_text"],
+                "class": {
+                    "Administrator": "superuser",
+                    "Viewer": "operator",
+                    "Operator": "operator",
+                }[i["userLevel"][0]["_text"]],
+                "is_active": True,
+            }
+            for i in users
+        )
         return r

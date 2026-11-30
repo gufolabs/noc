@@ -35,8 +35,7 @@ def ranges_to_list_str(s):
         f, t = [int(x) for x in match.groups()]
         if f >= t:
             raise SyntaxError
-        for i in range(f, t + 1):
-            r.append(str(i))
+        r.extend(str(i) for i in range(f, t + 1))
         #    return sorted(r)
     return r
 
@@ -112,8 +111,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip bgp interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_bgp.finditer(c_if):
-                bgp.append(match.group("ipif"))
+            bgp.extend(match.group("ipif") for match in self.rx_bgp.finditer(c_if))
 
         ospf = []
         ospf_enable = self.rx_ospf_gs.search(c) is not None
@@ -122,8 +120,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip ospf interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_ospf.finditer(c_if):
-                ospf.append(match.group("ipif"))
+            ospf.extend(match.group("ipif") for match in self.rx_ospf.finditer(c_if))
 
         ospf3 = []
         ospf3_enable = self.rx_ospf3_gs.search(c) is not None
@@ -132,8 +129,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip ospf3 interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_ospf3.finditer(c_if):
-                ospf3.append(match.group("ipif"))
+            ospf3.extend(match.group("ipif") for match in self.rx_ospf3.finditer(c_if))
 
         rip = []
         rip_enable = self.rx_rip_gs.search(c) is not None
@@ -142,8 +138,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip rip interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_rip.finditer(c_if):
-                rip.append(match.group("ipif"))
+            rip.extend(match.group("ipif") for match in self.rx_rip.finditer(c_if))
 
         ripng = []
         ripng_enable = self.rx_ripng_gs.search(c) is not None
@@ -152,8 +147,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip ripng interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_ripng.finditer(c_if):
-                ripng.append(match.group("ipif"))
+            ripng.extend(match.group("ipif") for match in self.rx_ripng.finditer(c_if))
 
         dvmrp = []
         dvmrp_enable = self.rx_dvmrp_gs.search(c) is not None
@@ -162,8 +156,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip dvmrp interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_dvmrp.finditer(c_if):
-                dvmrp.append(match.group("ipif"))
+            dvmrp.extend(match.group("ipif") for match in self.rx_dvmrp.finditer(c_if))
 
         pim = []
         pim_enable = self.rx_pim_gs.search(c) is not None
@@ -172,8 +165,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip pim interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_pim.finditer(c_if):
-                pim.append(match.group("ipif"))
+            pim.extend(match.group("ipif") for match in self.rx_pim.finditer(c_if))
 
         isis = []
         isis_enable = self.rx_isis_gs.search(c) is not None
@@ -182,8 +174,7 @@ class Script(BaseScript):
                 c_if = self.cli("show ip isis interface")
             except self.CLISyntaxError:
                 c_if = ""
-            for match in self.rx_isis.finditer(c_if):
-                isis.append(match.group("ipif"))
+            isis.extend(match.group("ipif") for match in self.rx_isis.finditer(c_if))
 
         lldp = []
         try:
@@ -201,8 +192,7 @@ class Script(BaseScript):
                     c = self.cli("show lldp config")
                 except self.CLISyntaxError:
                     c = ""
-                for match in self.rx_lldp.finditer(c):
-                    lldp.append(match.group("port"))
+                lldp.extend(match.group("port") for match in self.rx_lldp.finditer(c))
 
         udld = []
         try:
@@ -220,8 +210,7 @@ class Script(BaseScript):
                     c = self.cli("show udld status port")
                 except self.CLISyntaxError:
                     c = ""
-                for match in self.rx_udld.finditer(c):
-                    udld.append(match.group("port"))
+                udld.extend(match.group("port") for match in self.rx_udld.finditer(c))
 
         r = []
         try:

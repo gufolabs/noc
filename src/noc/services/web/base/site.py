@@ -392,9 +392,10 @@ class Site:
         self.urlpatterns = []
         for module in sorted(patterns):
             # Collect nested application routes
-            mod_includes = []
-            for app in sorted(patterns[module]):
-                mod_includes.append(path(f"{app}/", include((patterns[module][app], app))))
+            mod_includes = [
+                path(f"{app}/", include((patterns[module][app], app)))
+                for app in sorted(patterns[module])
+            ]
             # Install module routes
             self.urlpatterns.append(path(f"{module}/", include((mod_includes, module))))
 
@@ -598,8 +599,7 @@ class Site:
             if not app_perms:
                 continue
             title = str(getattr(app, "title", app_id))
-            for p in app_perms:
-                r.append(AppPermission(module=app.module_title, title=title, name=p))
+            r.extend(AppPermission(module=app.module_title, title=title, name=p) for p in app_perms)
         return r
 
 

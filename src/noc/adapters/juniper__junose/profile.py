@@ -96,8 +96,7 @@ class Profile(BaseProfile):
                 if match.group("name") == "10GE PR IOA":
                     r.append(f"TenGigabitEthernet{match.group('slot')}/0")
                 elif match.group("name") == "GE-4 IOA":
-                    for i in range(4):
-                        r.append(f"GigabitEthernet{match.group('slot')}/{i}")
+                    r.extend(f"GigabitEthernet{match.group('slot')}/{i}" for i in range(4))
                 elif match.group("name") == "SRP IOA":
                     r.append(f"FastEthernet{match.group('slot')}/0")
         return r

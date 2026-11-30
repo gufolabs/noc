@@ -26,7 +26,7 @@ class Script(BaseScript):
             assoc = self.cli("show dot11 associations")
         except self.CLISyntaxError:
             raise self.NotSupportedError()
-        r = []
-        for match in self.rx_assoc_line.findall(assoc):
-            r.append({"mac": match.group("mac"), "ip": match.group("ip")})
-        return r
+        return [
+            {"mac": match.group("mac"), "ip": match.group("ip")}
+            for match in self.rx_assoc_line.findall(assoc)
+        ]

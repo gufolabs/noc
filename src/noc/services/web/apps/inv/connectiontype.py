@@ -57,19 +57,18 @@ class ConnectionTypeApplication(ExtDocApplication):
             if "f" in o.genders:
                 rr.append(fn(o, "f", "Same type"))
             # Superclassess
-            for ct in o.get_superclasses():
-                rr.append(fn(ct, "f", f"Superclass {cp(o, ct)}"))
+            rr.extend(fn(ct, "f", f"Superclass {cp(o, ct)}") for ct in o.get_superclasses())
             # c_groups
             if o.c_group:
                 so = set(o.c_group)
-                for ct in o.get_by_c_group():
-                    rr.append(
-                        fn(
-                            ct,
-                            "f",
-                            f"Share common groups: {', '.join(so & set(ct.c_group))}",
-                        )
+                rr.extend(
+                    fn(
+                        ct,
+                        "f",
+                        f"Share common groups: {', '.join(so & set(ct.c_group))}",
                     )
+                    for ct in o.get_by_c_group()
+                )
             r.append({"gender": "m", "records": rr})
         if "f" in o.genders:
             # Type f
@@ -77,40 +76,37 @@ class ConnectionTypeApplication(ExtDocApplication):
             if "m" in o.genders:
                 rr.append(fn(o, "m", "Same type"))
             # Superclassess
-            for ct in o.get_subclasses():
-                rr.append(fn(ct, "m", f"Subclass {cp(ct, o)}"))
+            rr.extend(fn(ct, "m", f"Subclass {cp(ct, o)}") for ct in o.get_subclasses())
             # c_group
             if o.c_group:
                 so = set(o.c_group)
-                for ct in o.get_by_c_group():
-                    rr.append(
-                        fn(
-                            ct,
-                            "m",
-                            f"Share common groups: {', '.join(so & set(ct.c_group))}",
-                        )
+                rr.extend(
+                    fn(
+                        ct,
+                        "m",
+                        f"Share common groups: {', '.join(so & set(ct.c_group))}",
                     )
+                    for ct in o.get_by_c_group()
+                )
             r.append({"gender": "f", "records": rr})
         if "s" in o.genders:
             # Type s
             rr = [fn(o, "s", "Same type")]
             # Superclassess
-            for ct in o.get_superclasses():
-                rr.append(fn(ct, "s", f"Superclass {cp(o, ct)}"))
+            rr.extend(fn(ct, "s", f"Superclass {cp(o, ct)}") for ct in o.get_superclasses())
             # Subclasses
-            for ct in o.get_subclasses():
-                rr.append(fn(ct, "s", f"Subclass {cp(ct, o)}"))
+            rr.extend(fn(ct, "s", f"Subclass {cp(ct, o)}") for ct in o.get_subclasses())
             # c_group
             if o.c_group:
                 so = set(o.c_group)
-                for ct in o.get_by_c_group():
-                    rr.append(
-                        fn(
-                            ct,
-                            "s",
-                            f"Share common groups: {', '.join(so & set(ct.c_group))}",
-                        )
+                rr.extend(
+                    fn(
+                        ct,
+                        "s",
+                        f"Share common groups: {', '.join(so & set(ct.c_group))}",
                     )
+                    for ct in o.get_by_c_group()
+                )
 
             r.append({"gender": "s", "records": rr})
         return r

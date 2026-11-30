@@ -987,10 +987,7 @@ class Service(DocumentCapsMixin, Document):
         for svc in Service.objects.filter(dependency_services__service=self):
             yield svc
         # Groups
-        groups = []
-        for cfg in self.dependency_services:
-            if cfg.group and cfg.type == "S":
-                groups.append(cfg.group)
+        groups = [cfg.group for cfg in self.dependency_services if cfg.group and cfg.type == "S"]
         if groups:
             for svc in Service.objects.filter(effective_client_groups__in=groups):
                 yield svc

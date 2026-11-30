@@ -39,10 +39,10 @@ class Script(BaseScript):
         :return:
         """
         vlans = self.cli("show running-config | include cable dot1q-vc-map")
-        r = []
-        for match in self.rx_vlan_ubr.finditer(vlans):
-            r.append({"vlan_id": int(match.group("vlan_id")), "name": match.group("name")})
-        return r
+        return [
+            {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
+            for match in self.rx_vlan_ubr.finditer(vlans)
+        ]
 
     rx_vlan_dot1q = re.compile(
         r"^Total statistics for 802.1Q VLAN (?P<vlan_id>\d{1,4}):", re.MULTILINE

@@ -34,15 +34,14 @@ class Script(BaseScript):
         r = []
         v = self.cli("show arp")
         if not self.is_iscom2624g:
-            for match in self.rx_line.finditer(v):
-                r.append(
-                    {
-                        "ip": match.group("ip"),
-                        "mac": match.group("mac"),
-                        "interface": f"ip{match.group('interface')}",
-                    }
-                )
+            r.extend(
+                {
+                    "ip": match.group("ip"),
+                    "mac": match.group("mac"),
+                    "interface": f"ip{match.group('interface')}",
+                }
+                for match in self.rx_line.finditer(v)
+            )
         else:
-            for match in self.rx_line1.finditer(v):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_line1.finditer(v))
         return r

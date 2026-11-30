@@ -33,15 +33,13 @@ class Script(BaseScript):
             v = self.cli(cmd)
         except self.CLISyntaxError:
             raise self.NotSupportedError()
-        r = []
-        for match in self.rx_mac.finditer(v):
-            if match:
-                r.append(
-                    {
-                        "vlan_id": match.group("vlan_id"),
-                        "mac": match.group("mac"),
-                        "interfaces": [match.group("port")],
-                        "type": "D",
-                    }
-                )
-        return r
+        return [
+            {
+                "vlan_id": match.group("vlan_id"),
+                "mac": match.group("mac"),
+                "interfaces": [match.group("port")],
+                "type": "D",
+            }
+            for match in self.rx_mac.finditer(v)
+            if match
+        ]

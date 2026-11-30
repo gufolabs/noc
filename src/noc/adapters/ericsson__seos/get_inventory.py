@@ -83,19 +83,19 @@ class Script(BaseScript):
                         "type": "CARD",
                     }
                 )
-                for match in self.rx_trans.findall(media):
-                    if l.split()[0].strip() == match[0].split("/")[0]:
-                        objects.append(
-                            {
-                                "builtin": False,
-                                "description": match[1].strip() + " " + match[4].strip(),
-                                "number": match[0][2:],
-                                "part_no": match[1].strip(),
-                                "serial": match[3],
-                                "vendor": "NoName",
-                                "type": "XCVR",
-                            }
-                        )
+                objects.extend(
+                    {
+                        "builtin": False,
+                        "description": match[1].strip() + " " + match[4].strip(),
+                        "number": match[0][2:],
+                        "part_no": match[1].strip(),
+                        "serial": match[3],
+                        "vendor": "NoName",
+                        "type": "XCVR",
+                    }
+                    for match in self.rx_trans.findall(media)
+                    if l.split()[0].strip() == match[0].split("/")[0]
+                )
             elif "xcrp" in l:
                 objects.append(
                     {

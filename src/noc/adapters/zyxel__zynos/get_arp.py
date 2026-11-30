@@ -20,13 +20,11 @@ class Script(BaseScript):
 
     def execute(self):
         arp = self.cli("show ip arp")
-        r = []
-        for match in self.rx_arp.finditer(arp):
-            r.append(
-                {
-                    "ip": match.group("ip"),
-                    "mac": match.group("mac"),
-                    "interface": match.group("interface"),
-                }
-            )
-        return r
+        return [
+            {
+                "ip": match.group("ip"),
+                "mac": match.group("mac"),
+                "interface": match.group("interface"),
+            }
+            for match in self.rx_arp.finditer(arp)
+        ]

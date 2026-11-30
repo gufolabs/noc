@@ -174,9 +174,7 @@ class Script(BaseScript):
                         match = self.rx_tagged.search(ifaces[i])
                         tagged = match.group("tagged")
                         tagged = tagged.replace("(default vlan)", "")
-                        tagged_ = []
-                        for j in self.expand_rangelist(tagged):
-                            tagged_.append(int(j))
+                        tagged_ = [int(j) for j in self.expand_rangelist(tagged)]
                         iface["subinterfaces"][0]["tagged_vlans"] = tagged_
                     else:
                         match = self.rx_tag.search(ifaces[i])
