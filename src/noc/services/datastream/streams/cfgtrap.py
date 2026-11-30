@@ -80,7 +80,8 @@ class CfgTrapDataStream(DataStream):
             or str(event_processing_policy) == "D"
             or str(trap_source_type) == "d"
         ):
-            raise KeyError("Disabled by trap source ManagedObject")
+            msg = "Disabled by trap source ManagedObject"
+            raise KeyError(msg)
         # Process trap sources
         pool = str(Pool.get_by_id(pool).name)
         r = {
@@ -126,14 +127,17 @@ class CfgTrapDataStream(DataStream):
             # Loopback address
             r["addresses"] = cls._get_loopback_addresses(mo_id)
             if not r["addresses"]:
-                raise KeyError("No Loopback interface with address")
+                msg = "No Loopback interface with address"
+                raise KeyError(msg)
         elif trap_source_type == "a":
             # All interface addresses
             r["addresses"] = cls._get_all_addresses(mo_id)
             if not r["addresses"]:
-                raise KeyError("No interfaces with IP")
+                msg = "No interfaces with IP"
+                raise KeyError(msg)
         else:
-            raise KeyError(f"Unsupported Trap Source Type: {trap_source_type}")
+            msg = f"Unsupported Trap Source Type: {trap_source_type}"
+            raise KeyError(msg)
         return r
 
     @classmethod

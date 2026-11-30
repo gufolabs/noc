@@ -247,7 +247,8 @@ class OscDiscriminator:
 
     def __init__(self, value: str) -> None:
         if value != self.OUTBAND:
-            raise ValueError(f"Must be {self.OUTBAND}")
+            msg = f"Must be {self.OUTBAND}"
+            raise ValueError(msg)
 
     def __str__(self) -> str:
         return f"{self.scope}::{self.OUTBAND}"

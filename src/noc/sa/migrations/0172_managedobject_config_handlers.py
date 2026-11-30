@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Config filter handlers
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -77,7 +77,8 @@ class Migration(BaseMigration):
             return handler
         match = self.rx_fn.search(text)
         if not match:
-            raise ValueError(f"Cannot migrate pyrule {int(pyrule_id)}")
+            msg = f"Cannot migrate pyrule {int(pyrule_id)}"
+            raise ValueError(msg)
         new_text = self.rx_strip_decorator.sub("", text)
         fn = match.group(1)
         new_name = f"config.filter{int(pyrule_id)}"

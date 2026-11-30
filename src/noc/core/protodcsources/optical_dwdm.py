@@ -73,7 +73,8 @@ class OpticalDWDMDiscriminatorSource(BaseDiscriminatorSource):
                 r = list(self)
                 num = int((d.value * 1_000 - GRID_BASE) / GRID_STEP)
                 return r[num]
-        raise ValueError("Not found code for data")
+        msg = "Not found code for data"
+        raise ValueError(msg)
 
     def get_discriminator_instance(self, code):
         freq, _wl = self.get_data(code)

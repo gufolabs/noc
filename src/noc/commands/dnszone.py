@@ -246,7 +246,8 @@ class Command(BaseCommand):
                 try:
                     soa = next(rrs)
                 except StopIteration as e:
-                    raise CommandError(f"Unable to parse zone file from {path}") from e
+                    msg = f"Unable to parse zone file from {path}"
+                    raise CommandError(msg) from e
                 zone = self.from_idna(soa.zone)
                 z = self.dns_zone(zone, zone_profile, dry_run, clean)
                 # Populate zone
@@ -259,9 +260,11 @@ class Command(BaseCommand):
                     # Calculate prefix for reverse zone
                     zp = ".".join(reversed(zone[:-13].split("."))) + "."
                 elif z.is_reverse_ipv6:
-                    raise CommandError("IPv6 reverse import is not implemented")
+                    msg = "IPv6 reverse import is not implemented"
+                    raise CommandError(msg)
                 else:
-                    raise CommandError("Unknown zone type")
+                    msg = "Unknown zone type"
+                    raise CommandError(msg)
                 for rr in rrs:
                     name = rr.name
                     if name.endswith(zz):
@@ -328,7 +331,8 @@ class Command(BaseCommand):
             # Populate zone
             vrf = VRF.get_global()
             if not z.is_forward and not z.is_reverse_ipv4 and not z.is_reverse_ipv6:
-                raise CommandError("Unknown zone type")
+                msg = "Unknown zone type"
+                raise CommandError(msg)
             for row in data.splitlines():
                 row = row.strip().split()
                 if len(row) != 5 or row[3] not in ("A", "AAAA", "PTR"):
@@ -583,6 +587,7 @@ class Command(BaseCommand):
                 break
             m = cls.TIMES.get(mult.lower())
             if not m:
-                raise ValueError("Invalid TTL")
+                msg = "Invalid TTL"
+                raise ValueError(msg)
             v += t * m
         return v

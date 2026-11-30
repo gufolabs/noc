@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP SET PDU generator
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -22,7 +22,8 @@ def set_pdu(community, varbinds, request_id=None, version=SNMP_v2c):
         Result of generate snmp v2c set pdu.
     """
     if version not in (SNMP_v1, SNMP_v2c):
-        raise NotImplementedError("Unsupported SNMP version")
+        msg = "Unsupported SNMP version"
+        raise NotImplementedError(msg)
     e = BEREncoder()
     if not request_id:
         request_id = random.randint(0, 0x7FFFFFFF)
@@ -36,7 +37,8 @@ def set_pdu(community, varbinds, request_id=None, version=SNMP_v2c):
         elif isinstance(value, int):
             v = e.encode_int(value)
         else:
-            raise ValueError("Unknown varbind type")
+            msg = "Unknown varbind type"
+            raise ValueError(msg)
         vbs.append(e.encode_sequence([e.encode_oid(oid), v]))
     varbinds = e.encode_sequence(vbs)
     # Encode RFC-1905 SNMP SET PDU

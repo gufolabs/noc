@@ -133,7 +133,8 @@ class ROADM29Card(BaseCard):
             case "ComOut":
                 dir_suffix = "SetIn"
             case _:
-                raise ValueError("Invalid group")
+                msg = "Invalid group"
+                raise ValueError(msg)
         dir_suffix_len = len(dir_suffix)
         for item in iter:
             name: str | None = item.get("nam")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.OfficeConnect.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,8 @@ class Script(BaseScript):
         platform, version, _, hw, *_ = v.split(",")
         match = self.rx_platform.match(platform)
         if not match:
-            raise self.NotSupportedError(f"Not supported platform: {platform}")
+            msg = f"Not supported platform: {platform}"
+            raise self.NotSupportedError(msg)
         bootprom = hw.split()[1].strip()
         return {
             "vendor": "HP",

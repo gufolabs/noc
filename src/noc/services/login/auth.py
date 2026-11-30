@@ -139,12 +139,15 @@ def get_user_from_jwt(token: str, audience: str | None = None) -> str:
         if isinstance(token, dict):
             user = token.get("sub")
             if audience and token.get("aud") != audience:
-                raise ValueError("Invalid audience")
+                msg = "Invalid audience"
+                raise ValueError(msg)
         if not user:
-            raise ValueError("Malformed token")
+            msg = "Malformed token"
+            raise ValueError(msg)
         return user
     except ExpiredSignatureError as e:
-        raise ValueError("Expired token") from e
+        msg = "Expired token"
+        raise ValueError(msg) from e
     except InvalidTokenError as e:
         raise ValueError(str(e)) from e
 
@@ -174,10 +177,12 @@ def get_exp_from_jwt(token: str, audience: str | None = None) -> int:
         if isinstance(token, dict):
             exp = token.get("exp")
         if not exp:
-            raise ValueError("Malformed token")
+            msg = "Malformed token"
+            raise ValueError(msg)
         return exp
     except ExpiredSignatureError as e:
-        raise ValueError("Expired token") from e
+        msg = "Expired token"
+        raise ValueError(msg) from e
     except InvalidTokenError as e:
         raise ValueError(str(e)) from e
 

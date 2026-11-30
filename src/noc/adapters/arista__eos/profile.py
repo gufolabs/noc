@@ -2,7 +2,7 @@
 # Vendor: Arista
 # OS:     EOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,5 +31,6 @@ class Profile(BaseProfile):
     def convert_interface_name(self, s):
         match = self.rx_interface_name.match(s)
         if not match:
-            raise InterfaceTypeError(f"Invalid interface '{s}'")
+            msg = f"Invalid interface '{s}'"
+            raise InterfaceTypeError(msg)
         return f"{match.group('type')[:2]}{match.group('number')}"

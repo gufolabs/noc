@@ -60,8 +60,9 @@ def test_register_blocked_in_tripwire():
 
 
 def test_tripwire_released_on_exception():
+    msg = "boom"
     with pytest.raises(ValueError), DCSBase.tripwire():
-        raise ValueError("boom")
+        raise ValueError(msg)
     assert not DCSBase.in_tripwire()
 
 

@@ -71,7 +71,8 @@ class IP:
         if isinstance(other, str):
             other = IP.prefix(other)
         if self.afi != other.afi:
-            raise ValueError("Mismatched address families")
+            msg = "Mismatched address families"
+            raise ValueError(msg)
         return self.contains(other)
 
     @classmethod

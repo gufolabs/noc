@@ -29,11 +29,13 @@ class ImageStoreApplication(ExtDocApplication):
 
     def set_file(self, files, o: ImageStore, file_attrs=None):
         if "file" not in files:
-            raise ValueError("File is not set")
+            msg = "File is not set"
+            raise ValueError(msg)
         file_attrs = file_attrs or {}
         file = files["file"]
         if file.content_type not in _R_CONTENT_TYPE:
-            raise ValueError("Unknown ContentType")
+            msg = "Unknown ContentType"
+            raise ValueError(msg)
         ct = _R_CONTENT_TYPE[file.content_type]
         o.content_type = ct.value
         o.file.put(file.read(), content_type=file.content_type, filename=file_attrs.get("filename"))

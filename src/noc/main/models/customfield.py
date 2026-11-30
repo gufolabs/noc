@@ -177,7 +177,8 @@ class CustomField(NOCModel):
         elif self.type == "datetime":
             r = "TIMESTAMP"
         else:
-            raise ValueError(f"Invalid field type '{self.type}'")
+            msg = f"Invalid field type '{self.type}'"
+            raise ValueError(msg)
         return f'ALTER TABLE {self.table} ADD COLUMN "{self.db_column}" {r} NULL'
 
     @property
@@ -412,7 +413,8 @@ class CustomField(NOCModel):
                 f["format"] = "Y-m-d H:i:s"
                 f["altFormats"] = "Y-m-d\\TH:i:s"
         else:
-            raise ValueError(f"Invalid field type '{self.type}'")
+            msg = f"Invalid field type '{self.type}'"
+            raise ValueError(msg)
         return f
 
     def get_choices(self):

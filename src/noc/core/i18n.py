@@ -122,7 +122,8 @@ class MessageCatalog:
         yaml_path = path.with_suffix(".yml")
         if yaml_path.exists():
             return self._get_yaml_patterns(yaml_path)
-        raise RuntimeError(f"Unsupported language {language}")
+        msg = f"Unsupported language {language}"
+        raise RuntimeError(msg)
 
     @staticmethod
     def _get_json_patterns(path: Path) -> dict[str, str]:

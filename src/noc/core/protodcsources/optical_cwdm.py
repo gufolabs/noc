@@ -71,4 +71,5 @@ class ProtocolDiscriminatorSource(BaseDiscriminatorSource):
             if d.interface == "optical" and d.attr == "tx_wavelength":
                 c = CWDMChannel(d.value)
                 return str(c.value)
-        raise ValueError("Not found code for data")
+        msg = "Not found code for data"
+        raise ValueError(msg)

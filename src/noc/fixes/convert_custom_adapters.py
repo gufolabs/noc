@@ -53,7 +53,8 @@ def _ensure_profile_name(profile_py: Path, name: str) -> None:
         None,
     )
     if kls is None:
-        raise ValueError(f"{profile_py}: no BaseProfile subclass found")
+        msg = f"{profile_py}: no BaseProfile subclass found"
+        raise ValueError(msg)
     for stmt in kls.body:
         if isinstance(stmt, ast.Assign) and any(
             isinstance(t, ast.Name) and t.id == "name" for t in stmt.targets

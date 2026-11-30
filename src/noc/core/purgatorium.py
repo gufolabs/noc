@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Purgatorium utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -195,15 +195,18 @@ def register(
         "description": description or None,
     }
     if source == ETL_SOURCE and not remote_system:
-        raise ValueError("Source ETL required RemoteSystem set")
+        msg = "Source ETL required RemoteSystem set"
+        raise ValueError(msg)
     if source == ETL_SOURCE and not remote_id:
-        raise ValueError("With RemoteSystem, RemoteId must be set")
+        msg = "With RemoteSystem, RemoteId must be set"
+        raise ValueError(msg)
     if source == ETL_SOURCE:
         # Set for ETL
         data["remote_system"] = remote_system
         data["remote_id"] = remote_id
     elif source == "neighbors" and not border:
-        raise ValueError("Source Neighbors required Border must be set")
+        msg = "Source Neighbors required Border must be set"
+        raise ValueError(msg)
     elif source == "neighbors":
         data["border"] = border
     caps = {}

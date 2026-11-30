@@ -137,17 +137,20 @@ class L2DomainProfile(Document):
 
     def clean(self):
         if self.vlan_template and self.vlan_template.type != "l2domain":
-            raise ValidationError("Only l2domain VLAN Template type may be assign")
+            msg = "Only l2domain VLAN Template type may be assign"
+            raise ValidationError(msg)
         pools = [v.pool.id for v in self.pools]
         if len(pools) != len(set(pools)):
-            raise ValidationError("Resource Pools must by unique")
+            msg = "Resource Pools must by unique"
+            raise ValidationError(msg)
         vlan_filters = list(
             itertools.chain.from_iterable(
                 [v.vlan_filter.include_vlans for v in self.pools if v.vlan_filter]
             )
         )
         if vlan_filters and len(vlan_filters) != len(set(vlan_filters)):
-            raise ValidationError("VLAN Filter overlapped")
+            msg = "VLAN Filter overlapped"
+            raise ValidationError(msg)
 
     def get_css_class(self) -> str | None:
         return self.style.get_css_class() if self.style else None

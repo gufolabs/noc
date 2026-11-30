@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # IfDescPatterns
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -69,7 +69,8 @@ class IfDescPatterns(Document):
         for p in self.patterns:
             rx = self._get_re(p.pattern)
             if not rx:
-                raise ValidationError(f"Invalid regular expression: {p.pattern}")
+                msg = f"Invalid regular expression: {p.pattern}"
+                raise ValidationError(msg)
 
     def iter_match(self, s: str) -> Iterable[dict[str, str]]:
         """

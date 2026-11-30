@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # VPN Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -96,7 +96,8 @@ class VPNProfile(Document):
 
     def clean(self):
         if self.type == "vrf" and not self.default_prefix_profile:
-            raise ValidationError("default_prefix_profile must be set for vrf type")
+            msg = "default_prefix_profile must be set for vrf type"
+            raise ValidationError(msg)
 
     @classmethod
     def can_set_label(cls, label):

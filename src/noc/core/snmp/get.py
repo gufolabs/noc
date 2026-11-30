@@ -25,7 +25,8 @@ def _build_pdu(community: str, pdu_type: int, oids, request_id, version: int = S
         Result of generate snmp v2c get/getnext.
     """
     if version not in (SNMP_v1, SNMP_v2c):
-        raise NotImplementedError("Unsupported SNMP version")
+        msg = "Unsupported SNMP version"
+        raise NotImplementedError(msg)
     if not request_id:
         request_id = random.randint(0, 0x7FFFFFFF)
     # Encode variable bindings
@@ -76,7 +77,8 @@ def getbulk_pdu(
     Generate SNMP v2c GETBULK PDU
     """
     if version == SNMP_v1:
-        raise ValueError("SNMPv1 does not define GETBULK")
+        msg = "SNMPv1 does not define GETBULK"
+        raise ValueError(msg)
     if not request_id:
         request_id = random.randint(0, 0x7FFFFFFF)
     oids = [oid]
@@ -122,7 +124,8 @@ def parse_get_response(pdu: bytes, display_hints: _DisplayHints | None = None) -
     data = decoder.parse_sequence(pdu)[0]
     pdu = data[2]
     if pdu[0] != PDU_RESPONSE:
-        raise ValueError(f"Invalid response PDU type: {pdu[0]}")
+        msg = f"Invalid response PDU type: {pdu[0]}"
+        raise ValueError(msg)
     return GetResponse(
         community=data[1],
         request_id=pdu[1],
@@ -165,7 +168,8 @@ def parse_get_response_raw(pdu: bytes, display_hints: _DisplayHints | None = Non
     data = decoder.parse_sequence(pdu)[0]
     pdu = data[2]
     if pdu[0] != PDU_RESPONSE:
-        raise ValueError(f"Invalid response PDU type: {pdu[0]}")
+        msg_0 = f"Invalid response PDU type: {pdu[0]}"
+        raise ValueError(msg_0)
     return GetResponse(
         community=data[1],
         request_id=pdu[1],
@@ -191,7 +195,8 @@ def parse_get_response_strict(
     data = decoder.parse_sequence(pdu)[0]
     pdu = data[2]
     if pdu[0] != PDU_RESPONSE:
-        raise ValueError(f"Invalid response PDU type: {pdu[0]}")
+        msg = f"Invalid response PDU type: {pdu[0]}"
+        raise ValueError(msg)
     _, request_id, err_status, err_index, varbinds = pdu
     cleaned_varbinds = []
     for n, item in enumerate(varbinds):

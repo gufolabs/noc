@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # HiresRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,5 +33,6 @@ class HiresRule:
     def from_json(cls, data):
         for v in ("hires", "normal"):
             if v not in data:
-                raise ValueError(f"{v} is required")
+                msg = f"{v} is required"
+                raise ValueError(msg)
         return HiresRule(hires=load_rule(data["hires"]), normal=load_rule(data["normal"]))

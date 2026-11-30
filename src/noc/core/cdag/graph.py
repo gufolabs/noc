@@ -35,10 +35,12 @@ class CDAG:
         sticky: bool = False,
     ) -> BaseCDAGNode:
         if node_id in self.nodes:
-            raise ValueError(f"Node {node_id} is already configured")
+            msg = f"Node {node_id} is already configured"
+            raise ValueError(msg)
         node_cls = node_loader.get(node_type)
         if not node_cls:
-            raise ValueError(f"Invalid node type: {node_type}")
+            msg = f"Invalid node type: {node_type}"
+            raise ValueError(msg)
         config = config or {}
         if override_config:
             config = ConfigProxy(node_cls.config_cls(**config), override_config)

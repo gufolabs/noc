@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # L2Domain
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -171,7 +171,8 @@ class L2Domain(Document):
     def clean(self):
         pools = [pp.pool.id for pp in self.get_effective_pools()]
         if len(pools) != len(set(pools)):
-            raise ValidationError("Resource Pool must by unique")
+            msg = "Resource Pool must by unique"
+            raise ValidationError(msg)
         # Check VLAN Filter Overlaps
         vlan_filters = list(
             itertools.chain.from_iterable(
@@ -183,12 +184,14 @@ class L2Domain(Document):
             )
         )
         if len(vlan_filters) != len(set(vlan_filters)):
-            raise ValidationError("VLAN Filter overlapped")
+            msg = "VLAN Filter overlapped"
+            raise ValidationError(msg)
         # Check Unique Pools overlap
         # Check VLAN Template type
         vlan_template = self.get_effective_vlan_template()
         if vlan_template and vlan_template.type != "l2domain":
-            raise ValidationError("Only l2domain VLAN Template type may be assign")
+            msg = "Only l2domain VLAN Template type may be assign"
+            raise ValidationError(msg)
 
     def on_save(self):
         # NOC modules

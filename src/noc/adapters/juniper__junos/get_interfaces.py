@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -273,7 +273,8 @@ class Script(BaseScript):
                             si["tunnel"]["local_address"] = match.group("src")
                             si["tunnel"]["remote_address"] = match.group("dst")
                     else:
-                        raise self.NotSupportedError("Unknown tunnel type")
+                        msg = "Unknown tunnel type"
+                        raise self.NotSupportedError(msg)
                 # Append to subinterfaces list
                 subs.append(si)
             if not subs:

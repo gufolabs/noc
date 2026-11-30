@@ -24,7 +24,8 @@ def validate_content_type(value: int) -> None:
         raise ValidationError(str(e)) from e
     # Check content type image
     if not ct.is_image:
-        raise ValidationError("Image is required")
+        msg = "Image is required"
+        raise ValidationError(msg)
 
 
 @on_delete_check(check=[("inv.ConfiguredMap", "background_image")])

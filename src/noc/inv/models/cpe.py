@@ -60,7 +60,8 @@ logger = logging.getLogger(__name__)
 
 def check_address(value):
     if not is_ipv4(value):
-        raise ValidationError(f"Bad IPv4 Address: {value}")
+        msg = f"Bad IPv4 Address: {value}"
+        raise ValidationError(msg)
 
 
 class ControllerItem(EmbeddedDocument):

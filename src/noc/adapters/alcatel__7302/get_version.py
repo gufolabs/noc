@@ -38,7 +38,8 @@ class Script(BaseScript):
         try:
             v = self.cli("show equipment slot", cached=True)
         except self.CLIOperationError as e:
-            raise NotImplementedError("Internal processing error") from e
+            msg = "Internal processing error"
+            raise NotImplementedError(msg) from e
         slots = self.rx_slots.search(v)
         platform = self.port_map[int(slots.group("slot_count"))]
         try:

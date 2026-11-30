@@ -58,10 +58,12 @@ class URL:
             if isinstance(method, str):
                 method = [method]
             if not isinstance(method, (list, tuple)):
-                raise TypeError("Invalid type for 'method'")
+                msg = "Invalid type for 'method'"
+                raise TypeError(msg)
             for m in method:
                 if m not in HTTP_METHODS:
-                    raise ValueError(f"Invalid method '{m}'")
+                    msg = f"Invalid method '{m}'"
+                    raise ValueError(msg)
             self.method = set(method)
 
     def __repr__(self):
@@ -371,7 +373,8 @@ class Site:
                 elif isinstance(view.url, URL):
                     view_url = view.url
                 else:
-                    raise ValueError(f"Invalid URL object: {view.url}")
+                    msg = f"Invalid URL object: {view.url}"
+                    raise ValueError(msg)
                 app_url_map[view_url.url].append((view_url, view))
             # Install URLs
             for url in app_url_map:
@@ -408,7 +411,8 @@ class Site:
         """
         app_id = app_class.get_app_id()
         if app_id in self.apps:
-            raise Exception(f"Application {app_id} is already registered")
+            msg = f"Application {app_id} is already registered"
+            raise Exception(msg)
         self.pending_applications.append(app_class)
 
     def do_register(self, app_class):
@@ -420,7 +424,8 @@ class Site:
         # Register application
         app_id = app_class.get_app_id()
         if app_id in self.apps:
-            raise Exception(f"Application {app_id} is already registered")
+            msg = f"Application {app_id} is already registered"
+            raise Exception(msg)
         # Initialize application
         app = app_class(self)
         self.apps[app_id] = app
@@ -468,7 +473,8 @@ class Site:
         rel_name = mod_name[11:] if mod_name.startswith("noc.custom.") else mod_name[4:]
         # Strip `services.web.apps.`
         if not rel_name.startswith("services.web.apps."):
-            raise ValueError("invalid module name")
+            msg = "invalid module name"
+            raise ValueError(msg)
         rel_name = rel_name[18:]
         # Strip ending `.views`
         return rel_name.removesuffix(".views")

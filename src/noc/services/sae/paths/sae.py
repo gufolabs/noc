@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SAE API
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -119,15 +119,18 @@ class SAEAPI(JSONRPCAPI):
         pool = self.service.get_pool_name(data["pool_id"])
         if not pool:
             metrics["error", ("type", "pool_not_found")] += 1
-            raise APIError("Pool not found")
+            msg = "Pool not found"
+            raise APIError(msg)
         # Check script is exists
         script_name = f"{data['profile']}.{script}"
         if not loader.has_script(script_name):
             metrics["error", ("type", "invalid_scripts_request")] += 1
-            raise APIError("Invalid script")
+            msg = "Invalid script"
+            raise APIError(msg)
         url = await self.get_activator_url(pool)
         if not url:
-            raise APIError(f"No active activators for pool '{pool}'")
+            msg = f"No active activators for pool '{pool}'"
+            raise APIError(msg)
         return self.redirect(
             url,
             "script",
@@ -154,7 +157,8 @@ class SAEAPI(JSONRPCAPI):
         pool = self.service.get_pool_name(data["pool_id"])
         if not pool:
             metrics["error", ("type", "pool_not_found")] += 1
-            raise APIError("Pool not found")
+            msg = "Pool not found"
+            raise APIError(msg)
         data["pool"] = pool
         return data
 
@@ -171,7 +175,8 @@ class SAEAPI(JSONRPCAPI):
             data = cursor.fetchall()
         if not data:
             metrics["error", ("type", "object_not_found")] += 1
-            raise APIError("Object is not found")
+            msg = "Object is not found"
+            raise APIError(msg)
         # Get object credentials
         (
             name,
@@ -227,7 +232,8 @@ class SAEAPI(JSONRPCAPI):
         state = State.get_by_id(state)
         if not state.is_enabled_interaction(Interaction.ServiceActivation):
             metrics["error", ("type", "object_not_managed")] += 1
-            raise APIError("Object is not managed")
+            msg = "Object is not managed"
+            raise APIError(msg)
         # Build capabilities
         capabilities = {}
         if caps:

@@ -352,7 +352,8 @@ class StringListParameter(ListOfParameter):
 
     def clean(self, value):
         if self.strict and isinstance(value, str):
-            raise InterfaceTypeError("Must be List")
+            msg = "Must be List"
+            raise InterfaceTypeError(msg)
         return super().clean(value)
 
 
@@ -454,7 +455,8 @@ class DictParameter(Parameter):
                 out[k] = value[k]
         missed = self._required_input - set(out)
         if missed:
-            raise InterfaceTypeError(f"Parameter '{missed.pop()}' required")
+            msg = f"Parameter '{missed.pop()}' required"
+            raise InterfaceTypeError(msg)
         return out
 
     def script_clean_input(self, profile, value):

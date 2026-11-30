@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # PAM Authentication backend
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,5 +19,6 @@ class PAMBackend(BaseAuthBackend):
         p = pam.pam()
         r = p.authenticate(user, password, service=config.login.pam_service)
         if not r:
-            raise self.LoginError("PAM authentication failed")
+            msg = "PAM authentication failed"
+            raise self.LoginError(msg)
         return user

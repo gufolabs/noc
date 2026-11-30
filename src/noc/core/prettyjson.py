@@ -102,7 +102,8 @@ def _convert(
             t = "{\n" + s4 + body.replace("\n", "\n" + s4) + "\n}"
             return _indent_at(t, p)
         case _:
-            raise TypeError(f"Cannot encode {type(value).__name__}: {value!r}")
+            msg = f"Cannot encode {type(value).__name__}: {value!r}"
+            raise TypeError(msg)
 
 
 def to_json(

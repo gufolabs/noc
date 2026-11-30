@@ -94,7 +94,8 @@ class ActivatorAPI(JSONRPCAPI):
         script_class = loader.get_script(name)
         if not script_class:
             metrics["error", ("type", "invalid_script")] += 1
-            raise APIError(f"Invalid script: {name}")
+            msg = f"Invalid script: {name}"
+            raise APIError(msg)
         if streaming:
             streaming = StreamingConfig(**streaming)
         if controller:
@@ -116,7 +117,8 @@ class ActivatorAPI(JSONRPCAPI):
             result = script.run()
         except script.ScriptError as e:
             metrics["error", ("type", "script_error")] += 1
-            raise APIError(f"Script error: {e.__doc__}") from e
+            msg = f"Script error: {e.__doc__}"
+            raise APIError(msg) from e
         if not streaming or not result:
             if return_metrics:
                 return {"metrics": script.apply_metrics({}), "result": result}

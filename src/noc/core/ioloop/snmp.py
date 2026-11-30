@@ -76,7 +76,8 @@ async def snmp_get(
         oid_map = {oids[k]: k for k in oids}
         oids = list(oids.values())
     else:
-        raise ValueError("oids must be either string or dict")
+        msg = "oids must be either string or dict"
+        raise ValueError(msg)
     logger.debug("[%s] SNMP GET %s", address, oids)
     parser = _get_parser(response_parser, raw_varbinds)
     # Send GET PDU

@@ -57,7 +57,8 @@ class MACApplication(ExtApplication):
         elif cls.mac_search_re_inv.match(query):
             mac_query = f"MACNumToString(mac) like '%{query.upper()}'"
         else:
-            raise ValueError("Unknown query string")
+            msg = "Unknown query string"
+            raise ValueError(msg)
         return mac_query
 
     @classmethod

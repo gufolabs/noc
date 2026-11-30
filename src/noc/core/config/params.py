@@ -67,7 +67,8 @@ class StringParameter(BaseParameter[str]):
         r = smart_text(v)
         if self.choices:
             if r not in self.choices:
-                raise ValueError(f"Invalid value: {r}")
+                msg = f"Invalid value: {r}"
+                raise ValueError(msg)
         return r
 
 

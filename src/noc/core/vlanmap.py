@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # VLAN tag manipulation engine
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -62,9 +62,11 @@ def process_vlan_map(vlans: list[VLAN], rules: Sequence[VLANRule]) -> list[VLAN]
         elif op == "drop":
             stack.pop(0)
         elif op is None:
-            raise ValueError("Missed operation")
+            msg = "Missed operation"
+            raise ValueError(msg)
         else:
-            raise ValueError(f"Invalid operation: {op}")
+            msg = f"Invalid operation: {op}"
+            raise ValueError(msg)
     return result
 
 

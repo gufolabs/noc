@@ -86,7 +86,8 @@ class Script(BaseScript):
                 continue
             p = parse_kv(self.inv_property_map, match["properties"], sep="=")
             if "vendor" not in p and "type" not in p:
-                raise self.UnexpectedResultError("Partial parsed properties")
+                msg = "Partial parsed properties"
+                raise self.UnexpectedResultError(msg)
             if "vendor" not in p and p["type"].startswith("H"):
                 p["vendor"] = "Huawei"
             elif "vendor" not in p or not p["vendor"]:

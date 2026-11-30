@@ -243,11 +243,14 @@ class MetricScriptBase(BaseScriptMetaclass):
         try:
             data = orjson.loads(data)
         except ValueError as e:
-            raise ValueError(f"Failed to parse file '{path}': {e}") from e
+            msg = f"Failed to parse file '{path}': {e}"
+            raise ValueError(msg) from e
         if not isinstance(data, dict):
-            raise ValueError(f"Error in file '{path}': Must be defined as object")
+            msg = f"Error in file '{path}': Must be defined as object"
+            raise ValueError(msg)
         if "$metric" not in data:
-            raise ValueError("$metric key is required")
+            msg = "$metric key is required"
+            raise ValueError(msg)
         script._mt_map[data["$metric"]].append(
             mcs.get_snmp_handler(script, data["$metric"], load_rule(data))
         )
@@ -425,7 +428,8 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             sla_metrics = list(sm.values())
             # metrics: List[MetricConfig] = [MetricConfig(**m) for m in metrics]
         else:
-            raise ValueError("Parameter 'collected' or 'metrics' required")
+            msg = "Parameter 'collected' or 'metrics' required"
+            raise ValueError(msg)
         # Split by metric types
         self.metric_labels = {self.get_labels_hash(m.metric, m.labels): m for m in object_metrics}
         for m in object_metrics:

@@ -39,7 +39,8 @@ class Script(BaseScript):
             sfp = 1
             sfpo = 5
         if sfpo + sfp != prt:
-            raise self.UnexpectedResultError(f"prt={int(prt)} sfp={int(sfp)} sfpo={int(sfpo)}")
+            msg = f"prt={int(prt)} sfp={int(sfp)} sfpo={int(sfpo)}"
+            raise self.UnexpectedResultError(msg)
 
         BITS = {i: 2**i for i in range(self.PORT_RANGE)}
         oper_statuses = {i: bool(int(links["lnk"], 16) & BITS[i]) for i in range(self.PORT_RANGE)}

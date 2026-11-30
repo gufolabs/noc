@@ -47,7 +47,8 @@ class ConvertFrom(EmbeddedDocument):
         try:
             get_fn(self.expr)
         except SyntaxError as e:
-            raise ValidationError("Expression syntax error") from e
+            msg = "Expression syntax error"
+            raise ValidationError(msg) from e
 
     @property
     def json_data(self) -> dict[str, Any]:

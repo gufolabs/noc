@@ -142,7 +142,8 @@ class Command(BaseCommand):
             remote_system:
         """
         if not e.data and not e.message:
-            raise AttributeError("Unknown message data. Set data or message")
+            msg = "Unknown message data. Set data or message"
+            raise AttributeError(msg)
         severity = EventSeverity(int(e.severity)) if e.severity else EventSeverity.INDETERMINATE
         event = Event(
             ts=e.ts,

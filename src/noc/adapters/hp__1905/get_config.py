@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,4 +19,5 @@ class Script(BaseScript):
         #
         #
         # See bug NOC-291: http://bt.nocproject.org/browse/NOC-291
-        raise self.NotSupportedError("Not supported on")
+        msg = "Not supported on"
+        raise self.NotSupportedError(msg)

@@ -371,14 +371,14 @@ class State(Document):
             try:
                 get_model(mid)
             except AssertionError as e:
-                raise ValueError(f"Unknown model_id: {mid}") from e
+                msg = f"Unknown model_id: {mid}"
+                raise ValueError(msg) from e
         for ia in self.interaction_settings:
             ia = Interaction(ia)
             if self.workflow.allowed_models and ia.config.models:
                 if not ia.config.models.intersection(set(self.workflow.allowed_models)):
-                    raise ValueError(
-                        f"Interaction {ia} not allowed for models: {self.workflow.allowed_models}"
-                    )
+                    msg = f"Interaction {ia} not allowed for models: {self.workflow.allowed_models}"
+                    raise ValueError(msg)
 
     def is_enabled_interaction(self, interaction: str | Interaction) -> bool:
         """

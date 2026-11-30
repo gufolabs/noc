@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.commands
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -134,7 +134,8 @@ class Script(BaseScript):
                 delimiter = None
         # Check for unterminated continuation
         if continuation:
-            raise self.CLISyntaxError("Unterminated multiline string")
+            msg = "Unterminated multiline string"
+            raise self.CLISyntaxError(msg)
         return r
 
     def find_match(self, patterns, s):

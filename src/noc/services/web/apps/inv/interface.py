@@ -253,7 +253,8 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
             if len(interfaces) == 2:
                 interfaces[0].link_ptp(interfaces[1])
                 return {"status": True}
-            raise ValueError("Invalid interfaces length")
+            msg = "Invalid interfaces length"
+            raise ValueError(msg)
         return {"status": False}
 
     @api.post(r"^unlink/(?P<iface_id>[0-9a-f]{24})/$", access="link")

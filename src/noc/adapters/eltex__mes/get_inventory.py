@@ -119,7 +119,8 @@ class Script(BaseScript):
             elif pwr_type == "N/A":
                 part_no = "PM160-220/12"
             else:
-                raise self.NotSupportedError(f"Unknown PS type: {pwr_type}")
+                msg = f"Unknown PS type: {pwr_type}"
+                raise self.NotSupportedError(msg)
         elif platform in ["MES-5148", "MES-5248", "MES-5448", "MES-7048"]:
             if pwr_type == "AC":
                 part_no = "PM350-220/12"
@@ -128,13 +129,16 @@ class Script(BaseScript):
             elif pwr_type == "N/A":
                 part_no = "PM350-220/12"
             else:
-                raise self.NotSupportedError(f"Unknown PS type: {pwr_type}")
+                msg = f"Unknown PS type: {pwr_type}"
+                raise self.NotSupportedError(msg)
         elif platform == "MES-2348P":
             part_no = "PM950"
         else:
-            raise self.NotSupportedError(f"PS on unknown platform: {platform}")
+            msg = f"PS on unknown platform: {platform}"
+            raise self.NotSupportedError(msg)
         if type not in ["Main", "Redundant"]:
-            raise self.NotSupportedError(f"Unknown PS type: {type}")
+            msg = f"Unknown PS type: {type}"
+            raise self.NotSupportedError(msg)
         return {"type": "PWR", "vendor": "ELTEX", "part_no": part_no, "number": type}
 
     def get_trans(self, ifname):
@@ -194,7 +198,8 @@ class Script(BaseScript):
             elif code == "unknown":
                 part_no = "NoName | Transceiver | 1G | SFP"
             else:
-                raise self.NotSupportedError(f"Unknown Compliance code: {code}")
+                msg = f"Unknown Compliance code: {code}"
+                raise self.NotSupportedError(msg)
         r["part_no"] = part_no
         return r
 

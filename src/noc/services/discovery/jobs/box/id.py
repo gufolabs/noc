@@ -78,7 +78,8 @@ class IDCheck(DiscoveryCheck):
         if s > e:
             s, e = e, s  # Swap
         if not MAC.is_same_oui(s, e):
-            raise ValueError("not belongs to same OUI")
+            msg = "not belongs to same OUI"
+            raise ValueError(msg)
         if config.discovery.max_id_mac_range > 0:
             d = MAC.distance(s, e)
             if d > config.discovery.max_id_mac_range:

@@ -489,7 +489,8 @@ class Profile(BaseProfile):
 
     def cleaned_config(self, config):
         if "System locked by other session!" in config:
-            raise CLIOperationError("System locked by other session!")
+            msg = "System locked by other session!"
+            raise CLIOperationError(msg)
         return super().cleaned_config(config)
 
 

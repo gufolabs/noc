@@ -73,7 +73,8 @@ class ChangeItem:
             # Delete overrides any operation
             return replace(self, **{"op": op, "ts": timestamp, "changed_fields": None})
         if op == "create":
-            raise RuntimeError("create must be first update")
+            msg = "create must be first update"
+            raise RuntimeError(msg)
         # Update
         if self.op == "create":
             # Create + Update -> Create with merged fields
@@ -86,7 +87,8 @@ class ChangeItem:
                 self, **{"changed_fields": self.merge_fields(self.changed_fields, changed_fields)}
             )
         if self.op == "delete":
-            raise RuntimeError("Cannot update after delete")
+            msg = "Cannot update after delete"
+            raise RuntimeError(msg)
 
     @property
     def instance(self):

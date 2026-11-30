@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Label model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -413,13 +413,15 @@ class Label(Document):
         :return:
         """
         if hasattr(self, "_changed_fields") and "name" in self._changed_fields:
-            raise ValueError("Rename label is not allowed operation")
+            msg = "Rename label is not allowed operation"
+            raise ValueError(msg)
         if hasattr(self, "_changed_fields") and "allow_models" in self._changed_fields:
             am = set(Label.objects.filter(name=self.name).scalar("allow_models").first())
             for model_id in am - set(self.allow_models):
                 r = self.check_label(model_id, self.name)
                 if r:
-                    raise ValueError(f"Referred from model {model_id}: {r!r} (id={r.id})")
+                    msg = f"Referred from model {model_id}: {r!r} (id={r.id})"
+                    raise ValueError(msg)
         # Wildcard labels are protected
         if not self.is_wildcard and self.is_scoped:
             # Check propagate
@@ -452,9 +454,11 @@ class Label(Document):
         :return:
         """
         if self.is_wildcard and Label.objects.filter(name__startswith=self.name[:-1]).first():
-            raise ValueError("Cannot delete wildcard label with matched labels")
+            msg = "Cannot delete wildcard label with matched labels"
+            raise ValueError(msg)
         if self.is_builtin and not self.is_matched:
-            raise ValueError("Cannot delete builtin label")
+            msg = "Cannot delete builtin label"
+            raise ValueError(msg)
 
     @classmethod
     def check_label(cls, model, label_name):
@@ -844,11 +848,11 @@ class Label(Document):
         for label in set(instance.labels):
             if not can_set_label(label):
                 # Check can_set_label method
-                raise ValueError(f"Invalid label: {label}")
+                msg = f"Invalid label: {label}"
+                raise ValueError(msg)
             if label in match_labels:
-                raise ValueError(
-                    f"Label on MatchRules and Label at the same time is not allowed: {label}"
-                )
+                msg = f"Label on MatchRules and Label at the same time is not allowed: {label}"
+                raise ValueError(msg)
         # Build and clean up effective labels. Filter can_set_labels
         labels_iter = getattr(sender, "iter_effective_labels", default_iter_effective_labels)
         return {

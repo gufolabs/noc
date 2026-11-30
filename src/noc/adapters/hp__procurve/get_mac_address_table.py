@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,8 @@ class Script(BaseScript):
 
     def execute_cli(self, **kwargs):
         if self.is_old_cli:
-            raise NotImplementedError("Old CLI with SNMP only access")
+            msg = "Old CLI with SNMP only access"
+            raise NotImplementedError(msg)
         r = []
         v = self.cli("display mac-address")
         for row in v.split("\n\n")[0].splitlines()[1:]:

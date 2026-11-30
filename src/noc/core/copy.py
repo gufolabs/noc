@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Deep copy methods
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -47,7 +47,8 @@ def deep_merge(t: dict[Any, Any], d: dict[Any, Any]) -> dict[Any, Any]:
                 x[k] = v
 
     if not isinstance(t, dict) or not isinstance(d, dict):
-        raise ValueError("dict required")
+        msg = "dict required"
+        raise ValueError(msg)
     r = deep_copy(t)
     _merge(r, d)
     return r

@@ -349,13 +349,15 @@ class Maintenance(Document):
         """Validate dereference"""
         if self.direct_objects:
             if any(o_elem.object is None for o_elem in self.direct_objects):
-                raise ValidationError("Object line is Empty")
+                msg = "Object line is Empty"
+                raise ValidationError(msg)
         if self.direct_segments:
             for elem in self.direct_segments:
                 try:
                     elem.segment = elem.segment
                 except Exception as e:
-                    raise ValidationError("Segment line is Empty") from e
+                    msg = "Segment line is Empty"
+                    raise ValidationError(msg) from e
 
     def on_save(self):
         changed_fields = set()

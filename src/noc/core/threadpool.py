@@ -256,7 +256,8 @@ class ThreadPoolExecutor:
             RuntimeError: If the executor has started shutting down.
         """
         if self.to_shutdown:
-            raise RuntimeError("Cannot schedule new task after shutdown")
+            msg = "Cannot schedule new task after shutdown"
+            raise RuntimeError(msg)
         future: asyncio.Future[T] = asyncio.Future()
         span_ctx, span = get_current_span()
         # Fetch span label

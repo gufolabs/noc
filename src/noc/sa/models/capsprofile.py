@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CapsProfile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -58,9 +58,11 @@ class CapsSettings(EmbeddedDocument):
             self.capability.clean_value(self.default_value)
         if self.set_label:
             if not self.set_label.is_wildcard and not self.capability.type.is_logical:
-                raise ValueError("Only wildcard label may by set")
+                msg = "Only wildcard label may by set"
+                raise ValueError(msg)
             if self.capability.type.is_logical and self.set_label.is_scoped:
-                raise ValueError("On boolean type only not-scoped Set")
+                msg = "On boolean type only not-scoped Set"
+                raise ValueError(msg)
 
     def get_config(self, exposed_models: list[str] | None = None) -> CapsConfig:
         """"""

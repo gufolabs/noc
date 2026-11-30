@@ -106,7 +106,8 @@ class Permission(NOCModel):
             try:
                 Permission.objects.get(name=p).users.add(user)
             except Permission.DoesNotExist as e:
-                raise Permission.DoesNotExist(f"Permission '{p}' does not exist") from e
+                msg = f"Permission '{p}' does not exist"
+                raise Permission.DoesNotExist(msg) from e
         # Revoke permission
         for p in current - perms:
             Permission.objects.get(name=p).users.remove(user)
@@ -192,10 +193,12 @@ class Permission(NOCModel):
         # Check all implied permissions are present
         for p in implied_permissions:
             if p not in new_perms:
-                raise ValueError(f"Implied permission '{p}' is not found")
+                msg = f"Implied permission '{p}' is not found"
+                raise ValueError(msg)
             nf = [pp for pp in implied_permissions[p] if pp not in new_perms]
             if nf:
-                raise ValueError(f"Invalid implied permissions: {nf}")
+                msg = f"Invalid implied permissions: {nf}"
+                raise ValueError(msg)
         old_perms = set(Permission.objects.values_list("name", flat=True))
         # New permissions
         created_perms = {}  # name -> permission

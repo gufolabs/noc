@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service Profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -81,7 +81,8 @@ class DiagnosticSettings(EmbeddedDocument):
     def clean(self):
         super().clean()
         if self.handler and not self.handler.allow_diagnostics_checks:
-            raise ValueError("Only Diagnostic Checks handler allowed")
+            msg = "Only Diagnostic Checks handler allowed"
+            raise ValueError(msg)
         # Validate Ctx
         if self.ctx:
             for c in self.ctx:

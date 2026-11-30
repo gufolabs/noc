@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # PhoneRange model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -99,7 +99,8 @@ class PhoneNumber(Document):
         # Check number is valid integer
         self.number = clean_number(self.number or "")
         if not self.number:
-            raise ValidationError("Empty phone number")
+            msg = "Empty phone number"
+            raise ValidationError(msg)
         # Change parent
         self.phone_range = PhoneRange.get_closest_range(
             dialplan=self.dialplan, from_number=self.number
@@ -107,7 +108,8 @@ class PhoneNumber(Document):
         # Set profile when necessary
         if not self.profile:
             if not self.phone_range:
-                raise ValidationError("Either range or profile must be set")
+                msg = "Either range or profile must be set"
+                raise ValidationError(msg)
             self.profile = self.phone_range.profile.default_number_profile
 
     @property

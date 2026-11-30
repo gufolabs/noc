@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -49,7 +49,8 @@ class Script(BaseScript):
         serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.67108992", cached=True)
         if platform == "????":
             self.logger.warning("Unknown linksys platform: %s, Fallback to CLI")
-            raise NotImplementedError("Unknown linksys platform: %s, Fallback to CLI")
+            msg = "Unknown linksys platform: %s, Fallback to CLI"
+            raise NotImplementedError(msg)
         return {
             "vendor": "Linksys",
             "platform": platform,

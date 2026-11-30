@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # VPN
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -99,7 +99,8 @@ class VPN(Document):
     def clean(self):
         super().clean()
         if self.id and "parent" in self._changed_fields and self.has_loop:
-            raise ValidationError("Creating VPN loop")
+            msg = "Creating VPN loop"
+            raise ValidationError(msg)
 
     @property
     def has_loop(self):

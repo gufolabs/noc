@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -134,7 +134,8 @@ class Script(BaseScript):
     def parse_kv_version(cls, v):
         r = parse_kv(cls.kv_map, v)
         if not r:
-            raise NotImplementedError("Not supported platform output format")
+            msg = "Not supported platform output format"
+            raise NotImplementedError(msg)
         if "Gazelle" in r["platform"]:
             _, r["platform"] = r["platform"].split(None, 1)
         return r

@@ -101,13 +101,16 @@ class Command(BaseCommand):
         :return:
         """
         if len(args) != 2:
-            raise CommandError("Usage: ./noc link --add <iface1> <iface2>")
+            msg = "Usage: ./noc link --add <iface1> <iface2>"
+            raise CommandError(msg)
         i1 = Interface.get_interface(args[0])
         if not i1:
-            raise CommandError(f"Invalid interface: {args[0]}")
+            msg = f"Invalid interface: {args[0]}"
+            raise CommandError(msg)
         i2 = Interface.get_interface(args[1])
         if not i2:
-            raise CommandError(f"Invalid interface: {args[1]}")
+            msg = f"Invalid interface: {args[1]}"
+            raise CommandError(msg)
         try:
             i1.link_ptp(i2)
         except ValueError as why:

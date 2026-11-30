@@ -31,9 +31,11 @@ class OP:
 
     def to_sql(self, seq, model=None):
         if self.min and len(seq) < self.min:
-            raise ValueError(f"Missed argument: {seq}")
+            msg = f"Missed argument: {seq}"
+            raise ValueError(msg)
         if self.max and len(seq) > self.max:
-            raise ValueError(f"Too many arguments: {seq}")
+            msg = f"Too many arguments: {seq}"
+            raise ValueError(msg)
         if self.convert:
             return self.convert(seq, model)
         r = [f"({to_sql(x, model=model)})" for x in seq]
@@ -138,9 +140,11 @@ def f_selector(seq, model=None):
     expr, model_name, query = seq
     model = get_model(model_name)
     if not model:
-        raise ValueError("Invalid model")
+        msg = "Invalid model"
+        raise ValueError(msg)
     if not hasattr(model, "get_bi_selector"):
-        raise ValueError("Non-selectable model")
+        msg = "Non-selectable model"
+        raise ValueError(msg)
     ids = model.get_bi_selector(query)
     if ids:
         return f"({to_sql(expr)} IN ({','.join(str(i) for i in ids)}))"
@@ -255,7 +259,8 @@ def to_sql(expr, model=None):
             for k in expr:
                 op = OP_MAP.get(k)
                 if not op:
-                    raise ValueError(f"Invalid operator: {expr}")
+                    msg = f"Invalid operator: {expr}"
+                    raise ValueError(msg)
                 v = expr[k]
                 if not isinstance(v, list):
                     v = [v]

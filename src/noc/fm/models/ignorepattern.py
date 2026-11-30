@@ -2,7 +2,7 @@
 # IgnorePattern model
 # Propagated to collectors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -51,7 +51,8 @@ class IgnorePattern(Document):
     def get_rule_config(cls, pattern: IgnorePattern):
         """Return MetricConfig for Metrics service"""
         if not pattern.is_active:
-            raise KeyError("Rule not activated")
+            msg = "Rule not activated"
+            raise KeyError(msg)
         return {
             "id": f"{DATASTREAM_RULE_PREFIX}:{pattern.id}",
             "$type": DATASTREAM_RULE_PREFIX,

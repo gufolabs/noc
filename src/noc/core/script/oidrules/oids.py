@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OIDsRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -23,7 +23,9 @@ class OIDsRule:
     @classmethod
     def from_json(cls, data):
         if "oids" not in data:
-            raise ValueError("oids is required")
+            msg = "oids is required"
+            raise ValueError(msg)
         if not isinstance(data["oids"], list):
-            raise ValueError("oids must be list")
+            msg = "oids must be list"
+            raise ValueError(msg)
         return OIDsRule(oids=[OIDRule.from_json(d) for d in data["oids"]])

@@ -289,7 +289,8 @@ class Command(BaseCommand):
 
         p = Pool.get_by_name(pool)
         if not p:
-            raise ValueError(f"Unknown pool: {pool}")
+            msg = f"Unknown pool: {pool}"
+            raise ValueError(msg)
         return p.bi_id
 
     @staticmethod

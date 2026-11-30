@@ -91,7 +91,8 @@ class ObjectModelApplication(CategoryTreeMixin, ExtDocApplication):
             data["data"] = ModelInterface.clean_data(data["data"])
         # Check container.container is no longer used
         if has_data("container", "container"):
-            raise ValueError("container.container should no longer be set")
+            msg = "container.container should no longer be set"
+            raise ValueError(msg)
         # Check container_type
         if (
             data.get("cr_context", "") == "CHASSIS"

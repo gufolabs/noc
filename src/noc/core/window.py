@@ -132,14 +132,17 @@ def percentile(window: Window, config: str, *args: Any, **kwargs: Any) -> float:
         ValueError: If percentile value is invalid.
     """
     if not window:
-        raise ValueError("Cannot calculate percentile for empty window")
+        msg = "Cannot calculate percentile for empty window"
+        raise ValueError(msg)
     try:
         q = int(config)
     except ValueError as e:
-        raise ValueError("Percentile must be integer") from e
+        msg = "Percentile must be integer"
+        raise ValueError(msg) from e
 
     if q < 0 or q > 100:
-        raise ValueError("Percentile must be >0 and <100")
+        msg = "Percentile must be >0 and <100"
+        raise ValueError(msg)
 
     return _percentile(window, q)
 
@@ -290,7 +293,8 @@ def handler(
     """
     h = get_handler(config)
     if not h:
-        raise ValueError(f"Invalid handler {config}")
+        msg = f"Invalid handler {config}"
+        raise ValueError(msg)
     return h(window)
 
 
@@ -326,7 +330,8 @@ def exp_decay(
     try:
         neg_lambda = -float(config)
     except ValueError as e:
-        raise ValueError("lambda must be float") from e
+        msg = "lambda must be float"
+        raise ValueError(msg) from e
 
     t = current_time or int(time.time())
     return sum(value * math.exp(neg_lambda * (t - ts)) for ts, value in window)

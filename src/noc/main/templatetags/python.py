@@ -23,14 +23,12 @@ def do_var(parser, token):
         if len(t) < 3:
             raise ValueError
     except ValueError as e:
-        raise template.TemplateSyntaxError(
-            f"{token.contents.split()[0]} tag requires at least 3 arguments"
-        ) from e
+        msg = f"{token.contents.split()[0]} tag requires at least 3 arguments"
+        raise template.TemplateSyntaxError(msg) from e
     _tag, name, vartype = t[:3]
     if vartype not in VARTYPES:
-        raise template.TemplateSyntaxError(
-            f"Invalid var type '{vartype}'. Acceptable types are: {', '.join(VARTYPES)}"
-        )
+        msg = f"Invalid var type '{vartype}'. Acceptable types are: {', '.join(VARTYPES)}"
+        raise template.TemplateSyntaxError(msg)
     return VarNode(name, vartype)
 
 
@@ -46,7 +44,8 @@ def do_python(parser, token):
     try:
         return PythonNode(nodelist)
     except SyntaxError as e:
-        raise template.TemplateSyntaxError(f"Python syntax error: {e}") from e
+        msg = f"Python syntax error: {e}"
+        raise template.TemplateSyntaxError(msg) from e
 
 
 #

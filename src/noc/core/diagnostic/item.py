@@ -148,7 +148,8 @@ class DiagnosticItem(BaseModel):
         if not hasattr(self, "_handler"):
             h = get_handler(self.config.diagnostic_handler)
             if not h:
-                raise AttributeError("Unknown Diagnostic Handler")
+                msg = "Unknown Diagnostic Handler"
+                raise AttributeError(msg)
             try:
                 self._handler = h(config=self.config, logger=logger)
             except TypeError as e:

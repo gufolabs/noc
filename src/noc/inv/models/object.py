@@ -522,7 +522,8 @@ class Object(Document):
     def set_data(self, interface: str, key: str, value: Any, scope: str | None = None) -> None:
         attr = ModelInterface.get_interface_attr(interface, key)
         if attr.is_const:
-            raise ModelDataError("Cannot set read-only value")
+            msg = "Cannot set read-only value"
+            raise ModelDataError(msg)
         value = attr._clean(value)
         for item in self.data:
             if item.interface == interface and item.attr == key:
@@ -542,7 +543,8 @@ class Object(Document):
             kset = set(key)
         v = [ModelInterface.get_interface_attr(interface, k).is_const for k in kset]
         if any(v):
-            raise ModelDataError("Cannot reset read-only value")
+            msg = "Cannot reset read-only value"
+            raise ModelDataError(msg)
         self.data = [
             item
             for item in self.data
@@ -717,7 +719,8 @@ class Object(Document):
         """
         c = self.model.get_model_connection(name)
         if c is None:
-            raise ConnectionError(f"Local connection not found: {name}")
+            msg = f"Local connection not found: {name}"
+            raise ConnectionError(msg)
         return ConnectionData(
             c.name,
             protocols=[ProtocolVariant.get_by_code(p.code) for p in c.protocols],
@@ -947,11 +950,13 @@ class Object(Document):
 
         lc = self.model.get_model_connection(name)
         if lc is None:
-            raise ConnectionError(f"Local connection not found: {name}")
+            msg = f"Local connection not found: {name}"
+            raise ConnectionError(msg)
         name = lc.name
         rc = remote_object.model.get_model_connection(remote_name)
         if rc is None:
-            raise ConnectionError(f"Remote connection not found: {remote_name}")
+            msg = f"Remote connection not found: {remote_name}"
+            raise ConnectionError(msg)
         remote_name = rc.name
         valid, cause = self.model.check_connection(lc, rc)
         if not valid:
@@ -983,7 +988,8 @@ class Object(Document):
                             return
                         self.disconnect_p2p(name)
                     else:
-                        raise ConnectionError("Already connected")
+                        msg = "Already connected"
+                        raise ConnectionError(msg)
             # Create connection
             ObjectConnection(
                 connection=[
@@ -1010,16 +1016,20 @@ class Object(Document):
 
         lc = self.model.get_model_connection(name)
         if lc is None:
-            raise ConnectionError(f"Local connection not found: {name}")
+            msg = f"Local connection not found: {name}"
+            raise ConnectionError(msg)
         name = lc.name
         rc = remote_object.model.get_model_connection(remote_name)
         if rc is None:
-            raise ConnectionError(f"Remote connection not found: {remote_name}")
+            msg = f"Remote connection not found: {remote_name}"
+            raise ConnectionError(msg)
         remote_name = rc.name
         if lc.gender != "s":
-            raise ConnectionError(f"Local connection '{name}' must be genderless")
+            msg = f"Local connection '{name}' must be genderless"
+            raise ConnectionError(msg)
         if rc.gender != "s":
-            raise ConnectionError(f"Remote connection '{remote_name}' must be genderless")
+            msg = f"Remote connection '{remote_name}' must be genderless"
+            raise ConnectionError(msg)
         # Check for connection
         for c, ro, rname in self.get_genderless_connections(name):
             if ro.id == remote_object.id and rname == remote_name:
@@ -1046,7 +1056,8 @@ class Object(Document):
         Put object into container
         """
         if container and not container.is_container:
-            raise ValueError("Must be put into container")
+            msg = "Must be put into container"
+            raise ValueError(msg)
         # Connect to parent
         self.parent = container.id if container else None
         self.parent_connection = None
@@ -1095,7 +1106,8 @@ class Object(Document):
         # Check object is a module
         outer = self.model.get_outer()
         if not outer:
-            raise ConnectionError("Object is not a module")
+            msg = "Object is not a module"
+            raise ConnectionError(msg)
         # Check connection is exists
         cn = parent.model.get_model_connection(parent_connection)
         if not cn:
@@ -1116,7 +1128,8 @@ class Object(Document):
                 if parent.model.check_connection(cn, outer)
             ]
             if len(additional) != size - 1:
-                raise ConnectionError("Cannot be placed here")
+                msg_0 = "Cannot be placed here"
+                raise ConnectionError(msg_0)
         # Check if all slots is free
         used = set(parent.iter_used_connections())
         if used:
@@ -1555,7 +1568,8 @@ class Object(Document):
     def set_internal_connection(self, input: str, output: str, data: dict[str, str] | None = None):
         input = self.model.get_model_connection(input)
         if not input:
-            raise ValueError(f"Not found connection: {input}")
+            msg = f"Not found connection: {input}"
+            raise ValueError(msg)
         output = self.model.get_model_connection(output)
         for c in self.cross:
             if c.input != input.name:
@@ -1581,7 +1595,8 @@ class Object(Document):
         Remove internal crossing
         """
         if not self.model.has_connection(name):
-            raise ValueError("Unknown input")
+            msg = "Unknown input"
+            raise ValueError(msg)
         self.cross = [
             c
             for c in self.cross
@@ -1669,7 +1684,8 @@ class Object(Document):
             ValueError: on invalid scheme.
         """
         if not resource.startswith("o:"):
-            raise ValueError("Invalid scheme")
+            msg = "Invalid scheme"
+            raise ValueError(msg)
         parts = resource[2:].split(":", 2)
         obj = Object.get_by_id(parts[0])
         if not obj:
@@ -1720,7 +1736,8 @@ class Object(Document):
         if self.mode and self.mode == mode:
             return
         if not self.model.modes:
-            raise ValueError("Cannot set mode for model")
+            msg = "Cannot set mode for model"
+            raise ValueError(msg)
         for mi in self.model.modes:
             if mi.name == mode:
                 self.mode = mode

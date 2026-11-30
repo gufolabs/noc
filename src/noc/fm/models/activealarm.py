@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ActiveAlarm model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -728,7 +728,8 @@ class ActiveAlarm(Document):
             keep_args: Keep arguments for exist effect
         """
         if effect == Effect.CLEAR_ALARM and (clear_only or once):
-            raise ValueError("Not supported options")
+            msg = "Not supported options"
+            raise ValueError(msg)
         for w in self.watchers:
             if effect == w.effect and key == w.key:
                 w.after = after
@@ -1240,7 +1241,8 @@ class ActiveAlarm(Document):
         if self.root:
             return
         if self.id == root_alarm.id:
-            raise Exception("Cannot set self as root cause")
+            msg = "Cannot set self as root cause"
+            raise Exception(msg)
         # Set root
         self.root = root_alarm.id
         self.rca_type = rca_type

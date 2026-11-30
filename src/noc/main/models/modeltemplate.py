@@ -336,7 +336,8 @@ class ModelTemplate(Document):
         else:
             model_id = self.resource_model
         if not model_id:
-            raise ValueError("Unknown Resource for Template")
+            msg = "Unknown Resource for Template"
+            raise ValueError(msg)
         return get_model(model_id)
 
     def render(self, item: ResourceItem, dry_run: bool = False):
@@ -351,7 +352,8 @@ class ModelTemplate(Document):
         if dry_run:
             return None
         if not hasattr(self.model_instance, "from_template"):
-            raise ValueError(f"Resource '{self.model_instance}' does not supported Templating")
+            msg = f"Resource '{self.model_instance}' does not supported Templating"
+            raise ValueError(msg)
         o = self.model_instance.from_template(**env)
         o.full_clean()
         return o
@@ -359,7 +361,8 @@ class ModelTemplate(Document):
     def update_instance_data(self, o, item: ResourceItem, dry_run: bool = False) -> bool:
         env = self.get_env(item)
         if not hasattr(o, "update_template_data"):
-            raise ValueError(f"Resource '{self.model_instance}' does not supported Templating")
+            msg = f"Resource '{self.model_instance}' does not supported Templating"
+            raise ValueError(msg)
         changed = o.update_template_data(**env)
         if changed:
             o.full_clean()
@@ -399,7 +402,8 @@ class ModelTemplate(Document):
                 data.pop(p.name, None)
                 continue
             if p.name not in data and p.required:
-                raise ValueError(f"Parameter {p.name} is required")
+                msg = f"Parameter {p.name} is required"
+                raise ValueError(msg)
             if not is_new and not p.override_existing:
                 data.pop(p.name, None)
                 continue

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,6 +23,7 @@ class Script(BaseScript):
         else:
             config = self.cli("show running-config")
             if "System locked by other session" in config:
-                raise CLIOperationError("System locked by other session!")
+                msg = "System locked by other session!"
+                raise CLIOperationError(msg)
         config = self.strip_first_lines(config, 3)
         return self.cleaned_config(config)

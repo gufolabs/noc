@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Inventory path finder
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -85,7 +85,8 @@ def find_path(
 
     # Check object connection is exists
     if not obj.has_connection(connection):
-        raise KeyError("Invalid connection name")
+        msg = "Invalid connection name"
+        raise KeyError(msg)
     # First connection
     oc = ObjectConnection.objects.filter(
         __raw__={"connection": {"$elemMatch": {"object": obj.id, "name": connection}}}
@@ -135,7 +136,8 @@ def find_path(
                     break
             if not incoming:
                 # Object in wave, but we cannot remember how we'd reached here.
-                raise RuntimeError("Teleportation detected")
+                msg = "Teleportation detected"
+                raise RuntimeError(msg)
             # Process candidates
             for adj in neighbors[co]:
                 if adj.remote_object in seen:

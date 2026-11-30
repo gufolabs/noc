@@ -156,7 +156,8 @@ class Vendor(Document):
             vendor = Vendor._get_by_code(code)
             if vendor:
                 return vendor
-            raise ValueError("Vendor without code") from e
+            msg = "Vendor without code"
+            raise ValueError(msg) from e
 
     @classmethod
     def iter_lazy_labels(cls, vendor: Vendor):

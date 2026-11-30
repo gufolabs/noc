@@ -99,7 +99,8 @@ def encode_dns_name(remote: str) -> str:
     name = ".".join(labels) + DNS_SUFFIX
 
     if len(name) > MAX_DNS_NAME:
-        raise ValueError("Encoded DNS name exceeds the DNS length limit")
+        msg = "Encoded DNS name exceeds the DNS length limit"
+        raise ValueError(msg)
     return name
 
 

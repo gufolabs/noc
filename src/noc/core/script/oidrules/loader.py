@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OID Rule Loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,11 +36,14 @@ def load_rule(data):
     resolver = cv_oid_rule_resolver.get()
     assert resolver, "Should be calles within with_resolver context"
     if not isinstance(data, dict):
-        raise ValueError("object required")
+        msg = "object required"
+        raise ValueError(msg)
     if "$type" not in data:
-        raise ValueError("$type key is required")
+        msg = "$type key is required"
+        raise ValueError(msg)
     t = data["$type"]
     rule = resolver(t)
     if not rule:
-        raise ValueError(f"Invalid $type '{t}'")
+        msg = f"Invalid $type '{t}'"
+        raise ValueError(msg)
     return rule.from_json(data)

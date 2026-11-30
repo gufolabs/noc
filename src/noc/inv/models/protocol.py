@@ -123,7 +123,8 @@ class ProtocolVariant:
         p_code, *vd_code = p_code.strip(":").split("::")
         # Detect Protocol Code
         if len(vd_code) > 1:
-            raise ValueError(f"Unknown variant format: {code}")
+            msg = f"Unknown variant format: {code}"
+            raise ValueError(msg)
         if vd_code:
             vd_code = vd_code[0]
         protocol = Protocol.get_by_code(p_code)

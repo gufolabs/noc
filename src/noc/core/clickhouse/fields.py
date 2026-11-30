@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ClickHouse field types
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -367,7 +367,8 @@ class MapField(BaseField):
 
     def to_json(self, value):
         if not isinstance(value, dict):
-            raise ValueError("Value for Map Field Must be Dict")
+            msg = "Value for Map Field Must be Dict"
+            raise ValueError(msg)
         return value
 
     def get_db_type(self, name=None):

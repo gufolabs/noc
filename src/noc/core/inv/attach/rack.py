@@ -52,7 +52,8 @@ class RackSide(Enum):
             case "r":
                 return RackSide.REAR
             case _:
-                raise ValueError("invalid side")
+                msg = "invalid side"
+                raise ValueError(msg)
 
 
 @dataclass
@@ -84,7 +85,8 @@ class RackPosition:
             side, pos = s.split("-")
             return cls(side=RackSide.from_str(side), position=int(pos))
         except ValueError as e:
-            raise ValueError("invalid format") from e
+            msg = "invalid format"
+            raise ValueError(msg) from e
 
 
 def iter_occupied(obj: Object) -> Iterable[RackPosition]:

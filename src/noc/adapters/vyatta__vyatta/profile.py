@@ -2,7 +2,7 @@
 # Vendor: Vyatta
 # OS:     Vyatta
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,4 +30,5 @@ class Profile(BaseProfile):
             return "aggregated"
         if name.startswith("vtun"):
             return "tunnel"
-        raise Exception(f"Cannot detect interface type for {name}")
+        msg = f"Cannot detect interface type for {name}"
+        raise Exception(msg)

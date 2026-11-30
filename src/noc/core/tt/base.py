@@ -328,7 +328,8 @@ class TTSystemCtx:
 
     def __enter__(self):
         if not isinstance(self.tt_system, BaseTTSystem):
-            raise AttributeError("tt_system must be BaseTTSystem instance")
+            msg = "tt_system must be BaseTTSystem instance"
+            raise AttributeError(msg)
         if not self.tt_system:
             return None
         return self

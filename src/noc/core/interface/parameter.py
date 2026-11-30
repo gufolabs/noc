@@ -32,7 +32,8 @@ class BaseParameter:
         Raises:
             InterfaceTypeError: Raised when the operation fails.
         """
-        raise InterfaceTypeError(f"{self.__class__.__name__}: {value!r}. {msg}")
+        msg_0 = f"{self.__class__.__name__}: {value!r}. {msg}"
+        raise InterfaceTypeError(msg_0)
 
     def clean(self, value):
         """

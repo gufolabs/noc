@@ -73,7 +73,8 @@ class DCSBase(ABC):
             message: Error message describing the forbidden context.
         """
         if DCSBase._tripwire is not None:
-            raise RuntimeError("DCS tripwire is already active")
+            msg = "DCS tripwire is already active"
+            raise RuntimeError(msg)
         DCSBase._tripwire = message
 
     @classmethod
@@ -649,7 +650,8 @@ def _init_dcs() -> DCSBase:
             try:
                 dcs_cls = dcs_loader[DCS_NAME]
             except KeyError as e:
-                raise ValueError(f"Unknown DCS handler: {DCS_NAME}") from e
+                msg = f"Unknown DCS handler: {DCS_NAME}"
+                raise ValueError(msg) from e
             _dcs_instance = dcs_cls()
         return _dcs_instance
 
@@ -660,4 +662,5 @@ def __getattr__(name: str) -> Any:
     """
     if name == "dcs":
         return _init_dcs()
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

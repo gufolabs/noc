@@ -37,7 +37,8 @@ class Map:
         if layer:
             self.layers[name] = layer.id
             return self.layers[name]
-        raise Exception(f"Layer not found: {name}")
+        msg = f"Layer not found: {name}"
+        raise Exception(msg)
 
     @staticmethod
     def get_default_zoom(layer: str, object=None):

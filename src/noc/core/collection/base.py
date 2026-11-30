@@ -199,7 +199,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
             return self._name_field
         nf = self._find_name_field()
         if not nf:
-            raise ValueError("Cannot find name field")
+            msg = "Cannot find name field"
+            raise ValueError(msg)
         self._name_field = nf
         return nf
 
@@ -304,7 +305,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
                 msg = f"Error load {path}: {e}"
                 raise ValueError(msg) from e
         if not isinstance(data, dict):
-            raise ValueError("must be dict")
+            msg_0 = "must be dict"
+            raise ValueError(msg_0)
         # Read items
         if data.get("$type") == "bundle":
             yield from iter_bundle(data)
@@ -368,7 +370,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
             self.ref_cache[RefKey(ref, field, key)] = v
             return v
         coll = ref._meta["collection"]
-        raise ValueError(f"lookup for {coll}.{field} == '{key}' has been failed")
+        msg = f"lookup for {coll}.{field} == '{key}' has been failed"
+        raise ValueError(msg)
 
     # ------------------------------------------------------------------
     # Model handling, to be specialised by subclasses
@@ -522,9 +525,10 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
                 # Cannot resolve partials
                 for u in self.partial_errors:
                     self.stdout.write(f"[{self.name}|{u}] Error: {self.partial_errors[u]}\n")
-                raise ValueError(
+                msg = (
                     f"[{self.name}] Cannot resolve references for {', '.join(self.partial_errors)}"
                 )
+                raise ValueError(msg)
         # Deleted items
         for u in current_uuids - new_uuids:
             try:
@@ -552,7 +556,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         # Write
         path = Path(cls.PREFIX, c.name) / o.get_json_path()
         if "uuid" not in data:
-            raise ValueError("Invalid JSON: No UUID")
+            msg = "Invalid JSON: No UUID"
+            raise ValueError(msg)
         c.stdout.write("[{}|{}] Installing {}\n".format(c.name, data["uuid"], path))
         safe_rewrite(path, json_data, mode=0o644)
 
@@ -634,7 +639,8 @@ class DocumentCollection(BaseCollection[type[Document]]):
                 # Lookup
                 k, f = k.split("__")
                 if k not in fields:
-                    raise ValueError(f"Invalid lookup field: {k}")
+                    msg = f"Invalid lookup field: {k}"
+                    raise ValueError(msg)
                 ref = fields[k].document_type
                 v = self.lookup(ref, f, v)
             # Get field
@@ -666,7 +672,8 @@ class DocumentCollection(BaseCollection[type[Document]]):
                     v = [self.lookup(edoc, "name", x) for x in d[k]]
                 except ValueError as e:
                     self.partial_errors[d["uuid"]] = str(e)
-                    raise ValueError(f"Invalid lookup field: {k}") from e
+                    msg = f"Invalid lookup field: {k}"
+                    raise ValueError(msg) from e
             # Dereference binary field
             if isinstance(field, BinaryField):
                 v = b85decode(v)

@@ -215,7 +215,8 @@ class BaseLoader:
 
         rs = RemoteSystem.get_by_name(remote_system)
         if not rs:
-            raise ValueError(f"Unknown Remote System: {remote_system}")
+            msg = f"Unknown Remote System: {remote_system}"
+            raise ValueError(msg)
         ch = rs.get_loader_chain()
         loader = ch.get_loader(name)
         if not loader.mappings:
@@ -232,7 +233,8 @@ class BaseLoader:
             value: Resolve value
         """
         if scope not in cls.model_mappings:
-            raise ValueError(f"Unknown Scope: {scope}")
+            msg = f"Unknown Scope: {scope}"
+            raise ValueError(msg)
         model = cls.model_mappings[scope]
         if hasattr(model, "get_by_name"):
             o = model.get_by_name(value)
@@ -377,7 +379,8 @@ class BaseLoader:
                 except self.Deferred:
                     nd.append(row)
             if len(nd) == len(deferred_add):
-                raise Exception("Unable to defer references")
+                msg = "Unable to defer references"
+                raise Exception(msg)
             deferred_add = nd
             rn = self.c_add + self.c_change + self.c_delete
             if rn % self.REPORT_INTERVAL == 0:
@@ -391,7 +394,8 @@ class BaseLoader:
                 except self.Deferred:
                     nd.append((o, n))
             if len(nd) == len(deferred_change):
-                raise Exception("Unable to defer references")
+                msg = "Unable to defer references"
+                raise Exception(msg)
             deferred_change = nd
             rn = self.c_add + self.c_change + self.c_delete
             if rn % self.REPORT_INTERVAL == 0:
@@ -893,9 +897,8 @@ class BaseLoader:
             return self.wf_state_mappings[(str(workflow.id), state)]
         except KeyError as e:
             self.logger.error("Unknown Workflow state value %s:%s", workflow, state)
-            raise ValueError(
-                f"Unknown Workflow state value {workflow}:{state}", workflow, state
-            ) from e
+            msg = f"Unknown Workflow state value {workflow}:{state}"
+            raise ValueError(msg, workflow, state) from e
 
     def set_mappings(self, rv, lv):
         self.logger.debug("Set mapping remote: %s, local: %s", rv, lv)

@@ -399,7 +399,8 @@ class DataStream:
             return change_id
         # String with timestamp or ObjectId
         if not isinstance(change_id, str):
-            raise ValueError("Invalid change_id")
+            msg = "Invalid change_id"
+            raise ValueError(msg)
         if cls.rx_ts.search(change_id):
             # Timestamp
             try:
@@ -621,12 +622,15 @@ class DataStream:
             (name, arg1, argN)
         """
         if not isinstance(expr, str):
-            raise ValueError("Expression must be string")
+            msg = "Expression must be string"
+            raise ValueError(msg)
         i1 = expr.find("(")
         if i1 < 0:
-            raise ValueError("Missed opening bracket")
+            msg = "Missed opening bracket"
+            raise ValueError(msg)
         if not expr.endswith(")"):
-            raise ValueError("Missed closing bracket")
+            msg = "Missed closing bracket"
+            raise ValueError(msg)
         return [expr[:i1]] + [x.strip() for x in expr[i1 + 1 : -1].split(",")]
 
     @classmethod
@@ -640,13 +644,15 @@ class DataStream:
             dict with query
         """
         if not isinstance(exprs, list):
-            raise ValueError("expressions must be list of string")
+            msg = "expressions must be list of string"
+            raise ValueError(msg)
         q = {}
         for fx in exprs:
             pv = cls._parse_filter(fx)
             h = getattr(cls, f"filter_{pv[0]}", None)
             if not h:
-                raise ValueError(f"Invalid filter {pv[0]}")
+                msg = f"Invalid filter {pv[0]}"
+                raise ValueError(msg)
             q.update(h(*pv[1:]))
         return q
 
@@ -677,11 +683,14 @@ class DataStream:
         instance = int(instance)
         n_instances = int(n_instances)
         if n_instances < 1:
-            raise ValueError("Invalid number of instances")
+            msg = "Invalid number of instances"
+            raise ValueError(msg)
         if instance < 0:
-            raise ValueError("Invalid instance")
+            msg = "Invalid instance"
+            raise ValueError(msg)
         if instance >= n_instances:
-            raise ValueError("Invalid instance")
+            msg = "Invalid instance"
+            raise ValueError(msg)
         return {"_id": {"$mod": [n_instances, instance]}}
 
     @classmethod

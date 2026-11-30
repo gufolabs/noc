@@ -39,11 +39,13 @@ class YandexGeocoder(BaseGeocoder):
         if code == 429:
             raise GeoCoderLimitExceeded
         if code != 200:
-            raise GeoCoderError(f"{code}: {response}")
+            msg = f"{code}: {response}"
+            raise GeoCoderError(msg)
         try:
             r = orjson.loads(response)
         except ValueError as e:
-            raise GeoCoderError("Cannot decode result") from e
+            msg = "Cannot decode result"
+            raise GeoCoderError(msg) from e
         results = self.get_path(r, "response.GeoObjectCollection.featureMember") or []
         for rr in results:
             path = []

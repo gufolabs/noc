@@ -522,7 +522,8 @@ class BaseService:
             except asyncio.CancelledError:
                 pass
             await server_task
-            raise RuntimeError("Granian stopped before API startup completed")
+            msg = "Granian stopped before API startup completed"
+            raise RuntimeError(msg)
         await startup_task
         if server_task.done():
             await server_task
@@ -544,7 +545,8 @@ class BaseService:
         assert self.server is not None
         socket_holder = self.server._shd
         if socket_holder is None:
-            raise RuntimeError("No listening socket found")
+            msg = "No listening socket found"
+            raise RuntimeError(msg)
         family = socket.AF_INET6 if ":" in self.server.bind_addr else socket.AF_INET
         with socket.fromfd(socket_holder.get_fd(), family, socket.SOCK_STREAM) as listener:
             address, port = listener.getsockname()[:2]

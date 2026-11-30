@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # split object data
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -53,4 +53,5 @@ class Migration(BaseMigration):
             elif handler_class_name == "prefix-list":
                 self.db.execute("INSERT INTO cm_prefixlist(repo_path) VALUES(%s)", [repo_path])
             else:
-                raise Exception(f"Unsupported handler_class_name='{handler_class_name}'")
+                msg = f"Unsupported handler_class_name='{handler_class_name}'"
+                raise Exception(msg)

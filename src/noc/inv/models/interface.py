@@ -238,7 +238,8 @@ class Interface(DocumentCapsMixin, Document):
         try:
             super().save(*args, **kwargs)
         except Exception as e:
-            raise ValueError(f"{e.__doc__}: {e!s}") from e
+            msg = f"{e.__doc__}: {e!s}"
+            raise ValueError(msg) from e
 
     def on_delete(self):
         # NOC modules
@@ -325,7 +326,8 @@ class Interface(DocumentCapsMixin, Document):
         """
         link = self.link
         if link is None:
-            raise ValueError("Interface is not linked")
+            msg = "Interface is not linked"
+            raise ValueError(msg)
         if link.is_ptp or link.is_lag:
             link.delete()
         elif len(link.interfaces) == 2:
@@ -352,7 +354,8 @@ class Interface(DocumentCapsMixin, Document):
             """
             l_members = [i for i in agg.lag_members if i.oper_status]
             if len(l_members) > 1:
-                raise ValueError("More then one active interface in LAG")
+                msg = "More then one active interface in LAG"
+                raise ValueError(msg)
             link = Link(interfaces=[*l_members, phy], discovery_method=method)
             link.save()
             return link
@@ -362,9 +365,11 @@ class Interface(DocumentCapsMixin, Document):
         if el and other not in el.interfaces:
             el = None
         if (self.is_linked or other.is_linked) and not el:
-            raise ValueError("Already linked")
+            msg = "Already linked"
+            raise ValueError(msg)
         if self.id == other.id:
-            raise ValueError("Cannot link with self")
+            msg = "Cannot link with self"
+            raise ValueError(msg)
         if self.type in ("physical", "management", "virtual"):
             if other.type in ("physical", "management", "virtual"):
                 # Refine LAG
@@ -380,7 +385,8 @@ class Interface(DocumentCapsMixin, Document):
                 return link
             if other.type == "aggregated" and other.profile.allow_lag_mismatch:
                 return link_mismatched_lag(other, self)
-            raise ValueError(f"Cannot connect {self.type} interface to {other.type}")
+            msg = f"Cannot connect {self.type} interface to {other.type}"
+            raise ValueError(msg)
         if self.type == "aggregated":
             # LAG
             if other.type == "aggregated":
@@ -389,7 +395,8 @@ class Interface(DocumentCapsMixin, Document):
                 l_members = [i for i in self.lag_members if not i.is_linked]
                 r_members = [i for i in other.lag_members if not i.is_linked]
                 if len(l_members) != len(r_members):
-                    raise ValueError("LAG size mismatch")
+                    msg = "LAG size mismatch"
+                    raise ValueError(msg)
                 # Create link
                 if l_members:
                     link = Link(interfaces=l_members + r_members, discovery_method=method)
@@ -398,8 +405,10 @@ class Interface(DocumentCapsMixin, Document):
                 return None
             if self.profile.allow_lag_mismatch:
                 return link_mismatched_lag(self, other)
-            raise ValueError(f"Cannot connect {self.type} interface to {other.type}")
-        raise ValueError("Cannot link")
+            msg = f"Cannot connect {self.type} interface to {other.type}"
+            raise ValueError(msg)
+        msg = "Cannot link"
+        raise ValueError(msg)
 
     @classmethod
     def get_interface(cls, s):
@@ -408,13 +417,15 @@ class Interface(DocumentCapsMixin, Document):
         and return interface instance or None
         """
         if "@" not in s:
-            raise ValueError(f"Invalid interface: {s}")
+            msg = f"Invalid interface: {s}"
+            raise ValueError(msg)
         o, i = s.rsplit("@", 1)
         # Get managed object
         try:
             mo = ManagedObject.objects.get(name=o)
         except ManagedObject.DoesNotExist as e:
-            raise ValueError(f"Invalid manged object: {o}") from e
+            msg = f"Invalid manged object: {o}"
+            raise ValueError(msg) from e
         # Normalize interface name
         i = mo.get_profile().convert_interface_name(i)
         # Look for interface
@@ -429,7 +440,8 @@ class Interface(DocumentCapsMixin, Document):
     @property
     def lag_members(self):
         if self.type != "aggregated":
-            raise ValueError("Cannot net LAG members for not-aggregated interface")
+            msg = "Cannot net LAG members for not-aggregated interface"
+            raise ValueError(msg)
         return Interface.objects.filter(aggregated_interface=self.id)
 
     @property

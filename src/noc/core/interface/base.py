@@ -82,14 +82,16 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
                     else:
                         out[k] = param.clean(value)
                 except InterfaceTypeError as e:
-                    raise InterfaceTypeError(f"Invalid value for '{k}': {e}") from e
+                    msg = f"Invalid value for '{k}': {e}"
+                    raise InterfaceTypeError(msg) from e
             elif k != "__profile":
                 # Not found, pass as-is
                 out[k] = kwargs[k]
         # Check all required parameters present
         missed = self._REQUIRED_INPUT - set(out)
         if missed:
-            raise InterfaceTypeError(f"Parameter '{missed.pop()}' required")
+            msg = f"Parameter '{missed.pop()}' required"
+            raise InterfaceTypeError(msg)
         return out
 
     def clean_result(self, result):
@@ -132,4 +134,5 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
 
     def clean_check_result(self, check, result) -> CheckResult:
         """"""
-        raise NotImplementedError("Check not supported with script")
+        msg = "Check not supported with script"
+        raise NotImplementedError(msg)

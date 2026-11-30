@@ -18,5 +18,6 @@ class Script(BaseScript):
         try:
             config = self.cli("tail -n +1 /tmp/etc/config/cert/* /tmp/etc/config/*")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError("Permission denied") from e
+            msg = "Permission denied"
+            raise self.NotSupportedError(msg) from e
         return self.cleaned_config(config)

@@ -298,7 +298,8 @@ class Credentials:
                 password=credential.password,
                 super_password=credential.super_password,
             )
-        raise ValueError("Unknown Credential")
+        msg = "Unknown Credential"
+        raise ValueError(msg)
 
     def iter_credential(
         self,
@@ -2232,7 +2233,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
             return  # no tokenizer
         t_cls = tokenizer_loader.get(t_name)
         if not t_cls:
-            raise ValueError("Invalid tokenizer")
+            msg = "Invalid tokenizer"
+            raise ValueError(msg)
         tokenizer = t_cls(config, **t_config)
         yield from tokenizer
 
@@ -3625,7 +3627,8 @@ class ScriptsProxy:
         if name in self._cache:
             return self._cache[name]
         if not script_loader.has_script(f"{self._object.profile.name}.{name}"):
-            raise AttributeError(f"Invalid script {name}")
+            msg = f"Invalid script {name}"
+            raise AttributeError(msg)
         cw = self._caller(self._object, name)
         self._cache[name] = cw
         return cw

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Telindus.SHDSL.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,4 +31,5 @@ class Script(BaseScript):
             except self.snmp.TimeOutError:
                 pass
         # Fallback to CLI
-        raise Exception("Not implemented")
+        msg = "Not implemented"
+        raise Exception(msg)

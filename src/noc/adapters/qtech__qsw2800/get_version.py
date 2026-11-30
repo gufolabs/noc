@@ -120,7 +120,8 @@ class Script(BaseScript):
         platform = self.qtech_platforms.get(oid)
         if platform is None:
             self.logger.info("Unknown platform OID: %s", oid)
-            raise NotImplementedError(f"Unknown platform OID: {oid}")
+            msg = f"Unknown platform OID: {oid}"
+            raise NotImplementedError(msg)
         if oid == "1.3.6.1.4.1.27514.1.1.1.310":
             # Both QSW-3580-28T-AC and QSW-3470-28T-AC has same OID
             temp = self.snmp.get(mib["ENTITY-MIB::entPhysicalModelName", 1])
@@ -225,4 +226,5 @@ class Script(BaseScript):
         r = self.get_info()
         if r:
             return r
-        raise NotImplementedError("Unknown platform")
+        msg = "Unknown platform"
+        raise NotImplementedError(msg)

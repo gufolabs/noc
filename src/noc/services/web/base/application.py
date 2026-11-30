@@ -473,7 +473,8 @@ class Application(metaclass=ApplicationBase):
             elif f.type == "datetime":
                 ff = forms.DateTimeField(required=False, label=f.label)
             else:
-                raise ValueError(f"Invalid field type: '{f.type}'")
+                msg = f"Invalid field type: '{f.type}'"
+                raise ValueError(msg)
             fields.append((str(f.name), ff))
         form.base_fields.update(OrderedDict(fields))
         return form
@@ -523,7 +524,8 @@ class Application(metaclass=ApplicationBase):
             return None
         if isinstance(v, dt.datetime):
             return v.astimezone(self.TZ).isoformat()
-        raise Exception("Invalid to_json type")
+        msg = "Invalid to_json type"
+        raise Exception(msg)
 
     @api.get("^launch_info/$", access="launch")
     def api_launch_info(self, request):

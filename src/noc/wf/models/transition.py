@@ -202,9 +202,11 @@ class Transition(Document):
 
     def clean(self):
         if not self.from_state or not self.to_state:
-            raise ValueError("Missed state")
+            msg = "Missed state"
+            raise ValueError(msg)
         if self.from_state.workflow != self.to_state.workflow:
-            raise ValueError("Workflow mismatch")
+            msg = "Workflow mismatch"
+            raise ValueError(msg)
         self.workflow = self.from_state.workflow
 
     def is_allowed(self, labels: list[str]) -> bool:

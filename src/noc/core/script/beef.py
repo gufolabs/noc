@@ -89,14 +89,16 @@ class Beef:
         decoder = f"decode_v{version}"
         beef = Beef()
         if not hasattr(cls, decoder):
-            raise ValueError(f"Unknown beef version '{version}'")
+            msg = f"Unknown beef version '{version}'"
+            raise ValueError(msg)
         getattr(beef, decoder)(data)
         return beef
 
     @staticmethod
     def get_or_die(d, k):
         if k not in d:
-            raise ValueError(f"Missed '{k}' key")
+            msg = f"Missed '{k}' key"
+            raise ValueError(msg)
         return d[k]
 
     def decode_v1(self, data):
@@ -299,7 +301,8 @@ class Beef:
                 found = True
                 break
         if not found:
-            raise KeyError(b"Command not found")
+            msg = b"Command not found"
+            raise KeyError(msg)
 
     @staticmethod
     def mib_decode_base64(value: bytes) -> bytes:

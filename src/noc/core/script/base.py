@@ -366,7 +366,8 @@ class BaseScript(metaclass=BaseScriptMetaclass):
                 o = "exact"
                 # Check field name
             if f not in ("vendor", "platform", "version", "image"):
-                raise Exception(f"Invalid field '{f}'")
+                msg = f"Invalid field '{f}'"
+                raise Exception(msg)
                 # Compile lookup functions
             if o == "exact":
                 c.append(lambda self, x, f=f, v=v: x[f] == v)
@@ -404,9 +405,11 @@ class BaseScript(metaclass=BaseScriptMetaclass):
                 elif o == "gte":  # >=
                     c.append(lambda self, x, v=v: self.profile.cmp_version(x["version"], v) >= 0)
                 else:
-                    raise Exception(f"Invalid lookup operation: {o}")
+                    msg = f"Invalid lookup operation: {o}"
+                    raise Exception(msg)
             else:
-                raise Exception(f"Invalid lookup operation: {o}")
+                msg = f"Invalid lookup operation: {o}"
+                raise Exception(msg)
         # Combine expressions into single lambda
         return reduce(
             lambda x, y: lambda self, v, x=x, y=y: x(self, v) and y(self, v),  # pylint: disable=undefined-variable
@@ -492,7 +495,8 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             elif m == "*":
                 handler = fallback_handler
             else:
-                raise self.NotSupportedError(f"Invalid access method '{m}'")
+                msg = f"Invalid access method '{m}'"
+                raise self.NotSupportedError(msg)
             # Resolve handler when necessary
             if isinstance(handler, str):
                 handler = getattr(self, handler, None)
@@ -521,9 +525,8 @@ class BaseScript(metaclass=BaseScriptMetaclass):
                 self.logger.debug(
                     "Access method '%s' is not implemented. Passing to next method", m
                 )
-        raise self.NotSupportedError(
-            f"Access preference '{access_preference[:-1]}' is not supported"
-        )
+        msg = f"Access preference '{access_preference[:-1]}' is not supported"
+        raise self.NotSupportedError(msg)
 
     def execute_cli(self, **kwargs):
         """Process script using CLI
@@ -531,7 +534,8 @@ class BaseScript(metaclass=BaseScriptMetaclass):
         Args:
             **kwargs
         """
-        raise NotImplementedError("execute_cli() is not implemented")
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
 
     def execute_snmp(self, **kwargs):
         """Process script using SNMP
@@ -539,7 +543,8 @@ class BaseScript(metaclass=BaseScriptMetaclass):
         Args:
             **kwargs
         """
-        raise NotImplementedError("execute_snmp() is not implemented")
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     def cleaned_config(self, config):
         """Clean up config from all unnecessary trash"""

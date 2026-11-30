@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # @change decorator and worker
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -53,7 +53,8 @@ def change(model=None, *, audit=True):
         return partial(change, audit=audit)
 
     if not hasattr(model, "get_by_id"):
-        raise ValueError(f"[{get_model_id(model)}] Missed .get_by_id")
+        msg = f"[{get_model_id(model)}] Missed .get_by_id"
+        raise ValueError(msg)
     if audit and not hasattr(model, "_flag_audit"):
         model._flag_audit = audit
     if is_document(model):

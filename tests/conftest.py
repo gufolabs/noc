@@ -289,12 +289,14 @@ def _create_pg_db():
             # Check for database responds
             cursor.execute("SELECT 1")
             if not cursor.fetchone():
-                raise RuntimeError("postgres database is not operational")
+                msg = "postgres database is not operational"
+                raise RuntimeError(msg)
             # Check if database is clean to prevent data destruction
             cursor.execute("SELECT to_regclass('auth_user')")
             row = cursor.fetchone()  # Always returns one row
             if row[0] is not None:
-                raise RuntimeError("database is not clean")
+                msg = "database is not clean"
+                raise RuntimeError(msg)
     except psycopg2.OperationalError as e:
         msg = f"Failed to connect to postgres database: {e}"
         raise RuntimeError(msg) from e
@@ -322,28 +324,32 @@ def _create_mongo_db():
 def _migrate_db():
     r = command_loader["migrate"]().run_from_argv([])
     if r:
-        raise RuntimeError("Failed to migrate database")
+        msg = "Failed to migrate database"
+        raise RuntimeError(msg)
 
 
 @with_timing("migrate_kafka")
 def _migrate_kafka():
     r = command_loader["migrate-liftbridge"]().run_from_argv(["--slots", "1"])
     if r:
-        raise RuntimeError("Failed to create Kafka topics")
+        msg = "Failed to create Kafka topics"
+        raise RuntimeError(msg)
 
 
 @with_timing("migrate_clickhouse")
 def _migrate_clickhouse():
     r = command_loader["migrate-ch"]().run_from_argv([])
     if r:
-        raise RuntimeError("Failed to migrate ClickHouse database")
+        msg = "Failed to migrate ClickHouse database"
+        raise RuntimeError(msg)
 
 
 @with_timing("ensure_indexes")
 def _ensure_indexes():
     r = command_loader["ensure-indexes"]().run_from_argv([])
     if r:
-        raise RuntimeError("Failed to create indexes")
+        msg = "Failed to create indexes"
+        raise RuntimeError(msg)
 
 
 @with_timing("collection_sync")
@@ -358,7 +364,8 @@ def _load_collections():
 def _load_mibs():
     r = command_loader["sync-mibs"]().run_from_argv([])
     if r:
-        raise RuntimeError("Failed to load MIBs")
+        msg = "Failed to load MIBs"
+        raise RuntimeError(msg)
 
 
 @with_timing("load_fixtures")

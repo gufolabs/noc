@@ -185,4 +185,5 @@ class Profile(BaseProfile):
             return s
         if match:
             return f"{match.group('type').capitalize()} {match.group('number')}"
-        raise InterfaceTypeError(f"Invalid interface '{s}'")
+        msg = f"Invalid interface '{s}'"
+        raise InterfaceTypeError(msg)

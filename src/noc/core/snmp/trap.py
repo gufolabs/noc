@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP Trap PDU Parser
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,8 @@ def decode_trap(packet, raw=False):
     (version, community, pdu), raw_pdu, raw_varbinds = decode(packet, include_raw=raw)
     decoder = PDU_PARSERS.get(version)
     if decoder is None:
-        raise UnsupportedSNMPVersion(f"Unsupported SNMP version {version}")
+        msg = f"Unsupported SNMP version {version}"
+        raise UnsupportedSNMPVersion(msg)
     return community, decoder(pdu), raw_pdu, raw_varbinds
 
 

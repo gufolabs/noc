@@ -304,7 +304,8 @@ class Prefix(NOCModel):
             self.parent = Prefix.get_parent(self.vrf, self.afi, self.prefix)
         # Check root prefix have no parent
         if self.is_root and self.parent:
-            raise ValidationError("Root prefix cannot have parent")
+            msg = "Root prefix cannot have parent"
+            raise ValidationError(msg)
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_prefix:
@@ -348,7 +349,8 @@ class Prefix(NOCModel):
         Delete prefix
         """
         if self.is_root and not getattr(self, "_disable_delete_protection", False):
-            raise ValidationError("Cannot delete root prefix")
+            msg = "Cannot delete root prefix"
+            raise ValidationError(msg)
         # Reconnect children prefixes
         self.children_set.update(parent=self.parent)
         # Reconnect children addresses
@@ -565,11 +567,14 @@ class Prefix(NOCModel):
         nb = IP.prefix(new_prefix)
         # Validation
         if vrf == self.vrf and self.prefix == new_prefix:
-            raise ValueError("Cannot rebase to self")
+            msg = "Cannot rebase to self"
+            raise ValueError(msg)
         if b.afi != nb.afi:
-            raise ValueError("Cannot change address family during rebase")
+            msg = "Cannot change address family during rebase"
+            raise ValueError(msg)
         if b.mask < nb.mask:
-            raise ValueError("Cannot rebase to prefix of lesser size")
+            msg = "Cannot rebase to prefix of lesser size"
+            raise ValueError(msg)
         # Rebase prefix and all nested prefixes
         # Parents are left untouched
         for p in Prefix.objects.filter(vrf=self.vrf, afi=self.afi).extra(

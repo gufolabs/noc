@@ -34,7 +34,8 @@ class ActionCommands(BaseAction):
         mo = await asyncio.to_thread(ManagedObject.get_by_id, managed_object)
         if not mo:
             self.logger.info("Cannot find managed object: %s", managed_object)
-            raise ActionError("Cannot find managed object")
+            msg = "Cannot find managed object"
+            raise ActionError(msg)
         username = self.env.get("username")
         # Run script
         if dry_run:

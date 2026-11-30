@@ -110,7 +110,8 @@ class Script(BaseScript):
                     ):
                         port_descr.update({iface: description})
                 except self.snmp.TimeOutError as e:
-                    raise Exception("Not implemented") from e
+                    msg = "Not implemented"
+                    raise Exception(msg) from e
 
             try:
                 # Get switchport data and overall result
@@ -167,4 +168,5 @@ class Script(BaseScript):
                 pass
 
         # Fallback to CLI
-        raise Exception("Not implemented")
+        msg = "Not implemented"
+        raise Exception(msg)

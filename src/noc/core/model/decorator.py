@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Various model decorators
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -207,11 +207,13 @@ def on_delete_check(
         # Raise value error when referred
         for model, model_id, field in iter_models("check"):
             for ro in iter_related(instance, model, field):
-                raise ValueError(f"Referred from model {model_id}: {ro!s} (id={ro.id})")
+                msg = f"Referred from model {model_id}: {ro!s} (id={ro.id})"
+                raise ValueError(msg)
         # Raise if contains label
         for model, model_id, field in iter_models("check_labels"):
             for ro in iter_related_labels(instance, model, field):
-                raise ValueError(f"Referred from Labels {model_id}: {ro!s} (id={ro.id})")
+                msg = f"Referred from Labels {model_id}: {ro!s} (id={ro.id})"
+                raise ValueError(msg)
         # Clean related
         for model, model_id, field in iter_models("clean"):
             ids = [ro.id for ro in iter_related(instance, model, field)]
@@ -367,7 +369,8 @@ def tree(cls=None, *, field="parent"):
         while parent:
             parent_id = getattr(parent, "id", None)
             if parent_id in seen:
-                raise instance._ValidationError(f"[{instance}] Parent cycle link")
+                msg = f"[{instance}] Parent cycle link"
+                raise instance._ValidationError(msg)
             seen.add(parent_id)
             parent = getattr(parent, parent_field, None)
 

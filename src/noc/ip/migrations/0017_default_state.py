@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Set .state NOT NULL
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,8 @@ class Migration(BaseMigration):
         # Get default resource state id
         r = self.db.execute("SELECT id FROM main_resourcestate WHERE is_default = true")
         if len(r) != 1:
-            raise Exception("Cannot get default state")
+            msg = "Cannot get default state"
+            raise Exception(msg)
         ds = r[0][0]
         # Set up default state
         self.db.execute("UPDATE ip_vrf SET state_id = %s", [ds])

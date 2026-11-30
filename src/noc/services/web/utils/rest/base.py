@@ -62,9 +62,11 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             return x[0], x[1]
 
         if not getattr(self, "prefix", None):
-            raise ValueError("prefix is not set")
+            msg = "prefix is not set"
+            raise ValueError(msg)
         if not getattr(self, "model", None):
-            raise ValueError("model is not set")
+            msg = "model is not set"
+            raise ValueError(msg)
         self.router = router
         self.api_name = self.prefix.split("/")[-1]
         self.openapi_tags = ["ui", self.api_name]
@@ -148,7 +150,8 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         sig = inspect.signature(cls.item_to_form)
         form_model = sig.return_annotation
         if form_model is BaseModel:
-            raise ValueError("item_to_form has incorrect return type annotation")
+            msg = "item_to_form has incorrect return type annotation"
+            raise ValueError(msg)
         return form_model
 
     @abstractmethod
@@ -330,10 +333,12 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
 
         fmt = getattr(self, f"item_to_{view}", None)
         if not fmt:
-            raise ValueError(f"item_to_{view} is not defined")
+            msg = f"item_to_{view} is not defined"
+            raise ValueError(msg)
         sig = inspect.signature(fmt)
         if sig.return_annotation is BaseModel:
-            raise ValueError(f"item_to_{view} has incorrect return type annotation")
+            msg = f"item_to_{view} has incorrect return type annotation"
+            raise ValueError(msg)
         # Additional operations mappings
         list_ops_map: dict[str, ListOp] = {x.name: x for x in self.list_ops}
         # List

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Path tracing utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -48,7 +48,8 @@ def get_shortest_path(start: ManagedObject, goal: ManagedObject) -> list[Managed
     r: list[ManagedObject] = []
     path = finder.find_shortest_path()
     if not path:
-        raise ValueError("Path not found")
+        msg = "Path not found"
+        raise ValueError(msg)
     for pi in path:  # type: PathInfo
         r.append(pi.start)
     r.append(pi.end)
@@ -242,7 +243,8 @@ class KSPFinder:
                 came_from[neighbor] = current
                 g_score[neighbor] = tentative_g_score
                 f_score[neighbor] = tentative_g_score + self.goal.cost_estimate(neighbor, current)
-        raise ValueError("Path not found")
+        msg = "Path not found"
+        raise ValueError(msg)
 
     def iter_shortest_paths(self) -> Iterable[list[PathInfo]]:
         """

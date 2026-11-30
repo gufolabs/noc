@@ -218,7 +218,8 @@ def csv_import(model, f, resolution=IR_FAIL, delimiter=","):
                 try:
                     variables[h] = int(v)
                 except ValueError as e:
-                    raise ValueError(f"Invalid integer: {e}") from e
+                    msg = f"Invalid integer: {e}"
+                    raise ValueError(msg) from e
             elif h in {
                 "tags",
                 "labels",

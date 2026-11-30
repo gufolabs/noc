@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.ESXi.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -40,7 +40,8 @@ class Script(BaseScript):
         s = self.cli(cmd)
         match = self.rx_result.search(s)
         if not match:
-            raise self.UnexpectedResultError("Unknown ping utiliy")
+            msg = "Unknown ping utiliy"
+            raise self.UnexpectedResultError(msg)
         return {
             "success": match.group("success"),
             "count": match.group("count"),

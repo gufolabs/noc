@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Generic.Host.get_bgp_peer_status.py script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -26,7 +26,8 @@ class Script(BaseScript):
     def execute_snmp(self, peers, **kwargs):
         oids = []
         if not self.has_capability("SNMP | MIB | BGP4-MIB"):
-            raise NotImplementedError("BGP-MIB not supported on Device Capabilities")
+            msg = "BGP-MIB not supported on Device Capabilities"
+            raise NotImplementedError(msg)
         for p in peers:
             oids += [
                 mib["BGP4-MIB::bgpPeerState", p["peer"]],

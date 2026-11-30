@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Channel
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -207,7 +207,8 @@ class Channel(Document):
             ValueError: on invalid scheme.
         """
         if not resource.startswith("c:"):
-            raise ValueError("Invalid scheme")
+            msg = "Invalid scheme"
+            raise ValueError(msg)
         parts = resource[2:].split(":", 2)
         ch = Channel.get_by_id(parts[0])
         if not ch:

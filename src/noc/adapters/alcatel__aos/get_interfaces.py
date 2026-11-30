@@ -379,5 +379,6 @@ class Script(BaseScript):
             }
             r.append(iface)
         if not r:
-            raise self.UnexpectedResultError("Has not interfaces in output")
+            msg = "Has not interfaces in output"
+            raise self.UnexpectedResultError(msg)
         return [{"interfaces": r}]

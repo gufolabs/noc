@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Stub TT System
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,9 +42,11 @@ class StubTTSystem(BaseTTSystem):
             )
             match ctx.reason:
                 case "sc2":
-                    raise TemporaryTTError("Service temp unavailable")
+                    msg = "Service temp unavailable"
+                    raise TemporaryTTError(msg)
                 case "sc3":
-                    raise TTError("Service not found")
+                    msg = "Service not found"
+                    raise TTError(msg)
             if ctx.login:
                 return ctx.login
             return str(uuid.uuid4())

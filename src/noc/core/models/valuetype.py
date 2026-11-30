@@ -60,9 +60,11 @@ class HostNameModel(BaseModel):
     @field_validator("hostname")
     def validate_hostname(cls, v):
         if not all(c.isalnum() or c in {"-", "."} for c in v):
-            raise ValueError("Hostname contains invalid characters.")
+            msg = "Hostname contains invalid characters."
+            raise ValueError(msg)
         if v.startswith("-") or v.endswith("-"):
-            raise ValueError("Hostname cannot start or end with a hyphen.")
+            msg = "Hostname cannot start or end with a hyphen."
+            raise ValueError(msg)
         # Add more complex validation rules as needed
         return v
 
@@ -267,7 +269,8 @@ class ValueType(enum.Enum):
         """Getting resource instance"""
         m = self.resource_model
         if not m:
-            raise AttributeError("Not resource model")
+            msg = "Not resource model"
+            raise AttributeError(msg)
         m = get_model(m)
         # Get component?
         if is_document(m) or isinstance(self.value, int):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Dynamic Profile Classification
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -126,7 +126,8 @@ def dynamic_profile(
     def inner(m_cls):
         # Install profile set handlers
         if not hasattr(m_cls, "get_matcher_ctx"):
-            raise NotImplementedError("Method 'get_matcher_ctx' required")
+            msg = "Method 'get_matcher_ctx' required"
+            raise NotImplementedError(msg)
         if is_document(m_cls):
             # Third-party modules
             from mongoengine import signals as mongo_signals

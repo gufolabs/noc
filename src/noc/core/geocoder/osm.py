@@ -26,11 +26,13 @@ class OSMNominatimGeocoder(BaseGeocoder):
             url += "viewbox={},{}".format(*bounds)
         code, response = self.get("".join(url))
         if code != 200:
-            raise GeoCoderError(f"{code}: {response}")
+            msg = f"{code}: {response}"
+            raise GeoCoderError(msg)
         try:
             r = orjson.loads(response)
         except ValueError as e:
-            raise GeoCoderError("Cannot decode result") from e
+            msg = "Cannot decode result"
+            raise GeoCoderError(msg) from e
         for x in r:
             osm_cls = x.get("class")
             yield GeoCoderResult(

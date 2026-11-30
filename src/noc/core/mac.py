@@ -94,7 +94,8 @@ class MAC(str):
             case str():
                 value = mac.upper()
             case _:
-                raise ValueError(f"Invalid MAC: {mac}")
+                msg = f"Invalid MAC: {mac}"
+                raise ValueError(msg)
 
         match = rx_mac_address_solid.match(value)
         if match:
@@ -111,7 +112,8 @@ class MAC(str):
         value = value.replace("-", ":")
         match = rx_mac_address_sixblock.match(value)
         if not match:
-            raise ValueError(f"Invalid MAC: {mac}")
+            msg = f"Invalid MAC: {mac}"
+            raise ValueError(msg)
         r: list[str] = []
         for i in range(1, 7):
             v = match.group(i)

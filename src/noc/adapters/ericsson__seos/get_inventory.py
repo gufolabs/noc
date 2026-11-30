@@ -33,7 +33,8 @@ class Script(BaseScript):
             v = self.cli("show hardware")
             media = self.cli("show port trans")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError("Not supported on") from e
+            msg = "Not supported on"
+            raise self.NotSupportedError(msg) from e
         for l in v.splitlines():
             if "backplane" in l:
                 objects.append(

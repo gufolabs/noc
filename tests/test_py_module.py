@@ -42,7 +42,8 @@ def block_databases() -> Iterator[None]:
     """
 
     def blocked(*args, **kwargs):
-        raise DBBlockedError("Database access during module import")
+        msg = "Database access during module import"
+        raise DBBlockedError(msg)
 
     targets = [
         # MongoDB (mongoengine)
