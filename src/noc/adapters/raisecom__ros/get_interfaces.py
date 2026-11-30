@@ -173,19 +173,16 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             return r
         first_table_line = 2 if self.is_iscom2924g else 5
-        for line in v.splitlines()[first_table_line:]:
-            # r[int(line[:6])] = {
-            r.append(
-                {
-                    "name": int(line[1:6]) if self.is_iscom2924g else int(line[:6]),
-                    "admin_status": (
-                        "enable" in line[6:13] if self.is_iscom2924g else "enable" in line[7:14]
-                    ),
-                    "oper_status": (
-                        "up" in line[13:28] if self.is_iscom2924g else "up" in line[14:29]
-                    ),
-                }
-            )
+        r.extend(
+            {
+                "name": int(line[1:6]) if self.is_iscom2924g else int(line[:6]),
+                "admin_status": (
+                    "enable" in line[6:13] if self.is_iscom2924g else "enable" in line[7:14]
+                ),
+                "oper_status": ("up" in line[13:28] if self.is_iscom2924g else "up" in line[14:29]),
+            }
+            for line in v.splitlines()[first_table_line:]
+        )
         return r
 
     def get_iface_ip_description(self):
@@ -202,8 +199,7 @@ class Script(BaseScript):
         lldp_ifaces = []
         v = self.cli("show lldp local config")
         lldp_ifaces_raw = self.rx_lldp_iscom2624g.findall(v)
-        for iface in lldp_ifaces_raw:
-            lldp_ifaces.append(self.profile.convert_interface_name(iface))
+        lldp_ifaces.extend(self.profile.convert_interface_name(iface) for iface in lldp_ifaces_raw)
         ifaces = []
         v = self.cli("show interface")
         for iface in v.split("\n\n"):

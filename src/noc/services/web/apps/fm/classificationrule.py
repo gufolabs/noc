@@ -171,9 +171,9 @@ class EventClassificationRuleApplication(ExtDocApplication):
                 else:
                     vars[v["name"]] = v["value"]
         # Check required variables
-        for rvars in required_vars:
-            if rvars not in vars:
-                errors.append(f"Missed required variable: {rvars}")
+        errors.extend(
+            f"Missed required variable: {rvars}" for rvars in required_vars if rvars not in vars
+        )
         # Fill event class template
         if event_class:
             # lang = "en"

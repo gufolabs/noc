@@ -25,14 +25,15 @@ class Migration(BaseMigration):
         if not pf_doc:
             return  # Clean installation, nothing to migrate
         alarm_coll = self.mongo_db["noc.alarms.active"]
-        bulk = []
-        for doc in alarm_coll.find({"alarm_class": pf_doc["_id"]}, {"_id": 1, "managed_object": 1}):
-            bulk.append(
-                UpdateOne(
-                    {"_id": doc["_id"]},
-                    {"$set": {"reference": self.get_reference_hash(f"p:{doc['managed_object']}")}},
-                )
+        bulk = [
+            UpdateOne(
+                {"_id": doc["_id"]},
+                {"$set": {"reference": self.get_reference_hash(f"p:{doc['managed_object']}")}},
             )
+            for doc in alarm_coll.find(
+                {"alarm_class": pf_doc["_id"]}, {"_id": 1, "managed_object": 1}
+            )
+        ]
         if bulk:
             alarm_coll.bulk_write(bulk)
 

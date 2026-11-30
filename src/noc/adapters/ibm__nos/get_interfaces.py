@@ -36,10 +36,7 @@ class Script(BaseScript):
             v = self.cli("show interface status state up")
         except self.CLISyntaxError:
             return []
-        r = []
-        for match in self.rx_o_stat.finditer(v):
-            r.append(match.group("port"))
-        return r
+        return [match.group("port") for match in self.rx_o_stat.finditer(v)]
 
     def execute_cli(self):
         interfaces = []

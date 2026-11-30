@@ -75,8 +75,10 @@ class TGBotTTSystem(BaseTTSystem):
         r = []
         if not actions:
             return {}
-        for ctx in actions:
-            r.append({"text": ctx.label or ctx.action.name, "callback_data": ctx.action.value})
+        r.extend(
+            {"text": ctx.label or ctx.action.name, "callback_data": ctx.action.value}
+            for ctx in actions
+        )
         # if TTAction.ACK in actions:
         #     r.append({"text": "Ack", "callback_data": TTAction.ACK.value})
         # if TTAction.CLOSE in actions:

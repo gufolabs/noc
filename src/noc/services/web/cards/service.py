@@ -49,28 +49,26 @@ class ServiceCard(BaseCard):
                 errors.append("Half-Duplex")
             # Maintenance
             m_id = managed_object.get_active_maintenances()
-            for m in Maintenance.objects.filter(
-                id__in=m_id,
-                is_completed=False,
-                start__lte=now + dt.timedelta(hours=1),
-            ):
-                maintenance.append(
-                    {
-                        "maintenance": m,
-                        "id": m.id,
-                        "subject": m.subject,
-                        "start": m.start,
-                        "stop": m.stop,
-                        "in_progress": m.start <= now,
-                    }
+            maintenance.extend(
+                {
+                    "maintenance": m,
+                    "id": m.id,
+                    "subject": m.subject,
+                    "start": m.start,
+                    "stop": m.stop,
+                    "in_progress": m.start <= now,
+                }
+                for m in Maintenance.objects.filter(
+                    id__in=m_id,
+                    is_completed=False,
+                    start__lte=now + dt.timedelta(hours=1),
                 )
+            )
 
         # Build warnings
         # Build result
         # Mappings
-        mappings = []
-        for m in self.object.iter_remote_mappings():
-            mappings.append(m.get_object_form(self.object))
+        mappings = [m.get_object_form(self.object) for m in self.object.iter_remote_mappings()]
         # Diagnostics
         diagnostics = [d.get_object_form() for d in self.object.iter_diagnostics(to_display=True)]
         return {

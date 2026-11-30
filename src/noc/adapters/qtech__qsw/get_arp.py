@@ -55,14 +55,14 @@ class Script(BaseScript):
         # Fallback to CLI
         try:
             v = self.cli("show arp all", cached=True)
-            for match in self.rx_line.finditer(v):
-                r.append(
-                    {
-                        "ip": match.group("ip"),
-                        "mac": match.group("mac"),
-                        "interface": match.group("interface"),
-                    }
-                )
+            r.extend(
+                {
+                    "ip": match.group("ip"),
+                    "mac": match.group("mac"),
+                    "interface": match.group("interface"),
+                }
+                for match in self.rx_line.finditer(v)
+            )
         except self.CLISyntaxError:
             v = self.cli("show arp", cached=True)
             for match in self.rx_line1.finditer(v):

@@ -331,12 +331,32 @@ class Profile(BaseProfile):
                 c = script.cli(f"show ports {interface} description")
             else:
                 c = script.cli("show ports description")
-            for match in self.rx_port.finditer(c):
-                objects.append(
+            objects.extend(
+                {
+                    "port": match.group("port"),
+                    "media_type": match.group("media_type"),
+                    "admin_state": match.group("admin_state") == "Enabled",
+                    "admin_speed": match.group("admin_speed"),
+                    "admin_duplex": match.group("admin_duplex"),
+                    "admin_flowctrl": match.group("admin_flowctrl"),
+                    "status": match.group("status") is None,
+                    "speed": match.group("speed"),
+                    "duplex": match.group("duplex"),
+                    "flowctrl": match.group("flowctrl"),
+                    "address_learning": match.group("addr_learning").strip(),
+                    "mdix": match.group("mdix"),
+                    "trap_state": match.group("trap_state"),
+                    "desc": match.group("desc").strip(),
+                }
+                for match in self.rx_port.finditer(c)
+            )
+        else:
+            if script.match_version(DES1210, version__lt="6.00"):
+                c = script.cli("show ports")
+                ports.extend(
                     {
                         "port": match.group("port"),
-                        "media_type": match.group("media_type"),
-                        "admin_state": match.group("admin_state") == "Enabled",
+                        "admin_state": match.group("admin_state") in ["Enabled", "MDIX"],
                         "admin_speed": match.group("admin_speed"),
                         "admin_duplex": match.group("admin_duplex"),
                         "admin_flowctrl": match.group("admin_flowctrl"),
@@ -344,31 +364,11 @@ class Profile(BaseProfile):
                         "speed": match.group("speed"),
                         "duplex": match.group("duplex"),
                         "flowctrl": match.group("flowctrl"),
-                        "address_learning": match.group("addr_learning").strip(),
                         "mdix": match.group("mdix"),
-                        "trap_state": match.group("trap_state"),
-                        "desc": match.group("desc").strip(),
+                        "desc": "",
                     }
+                    for match in self.rx_port_old.finditer(c)
                 )
-        else:
-            if script.match_version(DES1210, version__lt="6.00"):
-                c = script.cli("show ports")
-                for match in self.rx_port_old.finditer(c):
-                    ports.append(
-                        {
-                            "port": match.group("port"),
-                            "admin_state": match.group("admin_state") in ["Enabled", "MDIX"],
-                            "admin_speed": match.group("admin_speed"),
-                            "admin_duplex": match.group("admin_duplex"),
-                            "admin_flowctrl": match.group("admin_flowctrl"),
-                            "status": match.group("status") is None,
-                            "speed": match.group("speed"),
-                            "duplex": match.group("duplex"),
-                            "flowctrl": match.group("flowctrl"),
-                            "mdix": match.group("mdix"),
-                            "desc": "",
-                        }
-                    )
                 c = script.cli("show ports description")
                 for match in self.rx_port_old_desc.finditer(c):
                     port = match.group("port")
@@ -447,9 +447,7 @@ class Profile(BaseProfile):
                 member_ports = script.expand_interface_range(match.group("member_ports"))
             if match.group("untagged_ports"):
                 untagged_ports = script.expand_interface_range(match.group("untagged_ports"))
-            for port in member_ports:
-                if port not in untagged_ports:
-                    tagged_ports.append(port)
+            tagged_ports.extend(port for port in member_ports if port not in untagged_ports)
             return {
                 "vlan_id": int(match.group("vlan_id")),
                 "vlan_name": match.group("vlan_name").strip(),

@@ -630,17 +630,17 @@ class BaseDataSource:
         """
         c = False  # Changed indicator
         # Get existing columns
-        existing = {}
-        for name, c_type in connect.execute(
-            f"""
-            SELECT name, type
-            FROM system.columns
-            WHERE
-              database='{config.clickhouse.db}'
-              AND table='{table_name}'
-            """,
-        ):
-            existing[name] = c_type
+        existing = dict(
+            connect.execute(
+                f"""
+                SELECT name, type
+                FROM system.columns
+                WHERE
+                  database='{config.clickhouse.db}'
+                  AND table='{table_name}'
+                """
+            )
+        )
         # Check
         after = None
         for field in cls.iter_create_sql():

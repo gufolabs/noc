@@ -27,20 +27,20 @@ class Script(BaseScript):
         for i in range(1, 19):
             try:
                 v = self.cli(f"lcman show {i}")
-                for match in self.rx_mac1.finditer(v):
-                    r.append(
-                        {
-                            "first_chassis_mac": match.group("mac"),
-                            "last_chassis_mac": match.group("mac"),
-                        }
-                    )
-                for match in self.rx_mac2.finditer(v):
-                    r.append(
-                        {
-                            "first_chassis_mac": match.group("mac"),
-                            "last_chassis_mac": match.group("mac"),
-                        }
-                    )
+                r.extend(
+                    {
+                        "first_chassis_mac": match.group("mac"),
+                        "last_chassis_mac": match.group("mac"),
+                    }
+                    for match in self.rx_mac1.finditer(v)
+                )
+                r.extend(
+                    {
+                        "first_chassis_mac": match.group("mac"),
+                        "last_chassis_mac": match.group("mac"),
+                    }
+                    for match in self.rx_mac2.finditer(v)
+                )
             except self.CLISyntaxError:
                 break
         if not r:

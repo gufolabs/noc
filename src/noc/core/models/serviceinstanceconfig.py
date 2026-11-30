@@ -133,10 +133,10 @@ class NetworkHostInstance(ServiceInstanceConfig):
         # NOC modules
         from noc.inv.models.resourcegroup import ResourceGroup
 
-        r = []
-        for o in ResourceGroup.get_objects_from_expression(group, "sa.ManagedObject"):
-            r.append(cls.from_config(o.name, managed_object=o))
-        return r
+        return [
+            cls.from_config(o.name, managed_object=o)
+            for o in ResourceGroup.get_objects_from_expression(group, "sa.ManagedObject")
+        ]
 
     @classmethod
     def from_settings(

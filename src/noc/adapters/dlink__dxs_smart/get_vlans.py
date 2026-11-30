@@ -24,13 +24,14 @@ class Script(BaseScript):
         f_oid = pmib + ".7.6.1.1"
         if pmib == "1.3.6.1.4.1.171.10.139.2.1":
             f_oid = pmib + ".4.2.2.1.1"
-        for oid, v in self.snmp.getnext(f_oid, bulk=True):  # dot1qVlanFdbId
-            r.append({"vlan_id": oid.split(".")[-1], "name": v})
+        r.extend(
+            {"vlan_id": oid.split(".")[-1], "name": v}
+            for oid, v in self.snmp.getnext(f_oid, bulk=True)
+        )
         return r
 
     def execute_cli(self):
         r = []
         vlans = self.profile.get_vlans(self)
-        for v in vlans:
-            r.append({"vlan_id": v["vlan_id"], "name": v["vlan_name"]})
+        r.extend({"vlan_id": v["vlan_id"], "name": v["vlan_name"]} for v in vlans)
         return r

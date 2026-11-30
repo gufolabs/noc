@@ -218,9 +218,10 @@ class PhoneRange(Document):
             ).values_list("number")
         )
         # Nested ranges
-        nrxc = []
-        for r in PhoneRange.objects.filter(parent=self.id):
-            nrxc.append(f"(x >= '{r.from_number}' and x <= '{r.to_number}')")
+        nrxc = [
+            f"(x >= '{r.from_number}' and x <= '{r.to_number}')"
+            for r in PhoneRange.objects.filter(parent=self.id)
+        ]
         if nrxc:
             nrx = compile(" or ".join(nrxc), "<string>", "eval")
         else:

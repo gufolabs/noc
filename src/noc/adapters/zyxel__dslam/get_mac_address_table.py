@@ -54,13 +54,13 @@ class Script(BaseScript):
             macs = self.cli("statistics mac")
             for match in self.rx_port.finditer(macs):
                 port = self.profile.convert_interface_name(match.group("interface"))
-                for match1 in self.rx_mac.finditer(match.group("macs")):
-                    r.append(
-                        {
-                            "vlan_id": match1.group("vlan_id"),
-                            "mac": match1.group("mac"),
-                            "interfaces": [port],
-                            "type": "D",
-                        }
-                    )
+                r.extend(
+                    {
+                        "vlan_id": match1.group("vlan_id"),
+                        "mac": match1.group("mac"),
+                        "interfaces": [port],
+                        "type": "D",
+                    }
+                    for match1 in self.rx_mac.finditer(match.group("macs"))
+                )
         return r

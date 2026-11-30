@@ -77,17 +77,16 @@ class Script(BaseScript):
                 # slave interface in bonding
                 if "SLAVE" in match.group("status"):
                     ifmaster = self.cli("ip link show " + match.group("name"), cached=True)
-                    for slaveif in self.rx_master.finditer(ifmaster):
-                        # print slaveif.group("master"), "ddddddddddddddddddd"
-                        interfaces.append(
-                            {
-                                "name": match.group("name"),
-                                "type": typeif,
-                                "mac": match.group("mac"),
-                                "subinterfaces": [],
-                                "aggregated_interface": slaveif.group("master"),
-                            }
-                        )
+                    interfaces.extend(
+                        {
+                            "name": match.group("name"),
+                            "type": typeif,
+                            "mac": match.group("mac"),
+                            "subinterfaces": [],
+                            "aggregated_interface": slaveif.group("master"),
+                        }
+                        for slaveif in self.rx_master.finditer(ifmaster)
+                    )
                 else:
                     interfaces.append(
                         {

@@ -46,14 +46,12 @@ class Script(BaseScript):
         vlans = self.cli("show vlan")
         # ES4626 = Cisco Style
         if self.is_platform_4626:
-            for match in self.rx_vlan_line_4626.finditer(vlans):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_vlan_line_4626.finditer(vlans))
             return r
 
         # ES4612 or 3526S
         if self.is_platform_4612 or self.is_platform_3526s:
-            for match in self.rx_vlan_line_4612.finditer(vlans):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_vlan_line_4612.finditer(vlans))
             return r
 
         # Other

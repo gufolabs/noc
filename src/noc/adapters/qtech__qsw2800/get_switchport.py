@@ -47,8 +47,7 @@ class Script(BaseScript):
 
         qinq_ports = []
         cmd = self.cli("show dot1q-tunnel")
-        for match in self.rx_qinq_port.finditer(cmd):
-            qinq_ports.append(match.group("interface"))
+        qinq_ports.extend(match.group("interface") for match in self.rx_qinq_port.finditer(cmd))
 
         # Get interfaces' status
         int_status = {}

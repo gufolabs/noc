@@ -190,8 +190,7 @@ class OduDiscriminator:
 
     def __str__(self) -> str:
         r = [self.odu[0][0]]
-        for n, idx in self.odu[1:]:
-            r.append(f"{n}-{idx}")
+        r.extend(f"{n}-{idx}" for n, idx in self.odu[1:])
         return f"{self.scope}::{'::'.join(r)}"
 
     def __contains__(self, other: OduDiscriminator) -> bool:
@@ -239,10 +238,7 @@ class OduDiscriminator:
             return []
         if limit == 1:
             return [f"{self.scope}::{self.odu[0][0]}"]
-        r = []
-        for n in range(1, limit + 1):
-            r.append(f"{self.scope}::{self.odu[0][0]}::{d.odu[0][0]}-{n}")
-        return r
+        return [f"{self.scope}::{self.odu[0][0]}::{d.odu[0][0]}-{n}" for n in range(1, limit + 1)]
 
 
 class OscDiscriminator:

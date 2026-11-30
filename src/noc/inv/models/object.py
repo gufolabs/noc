@@ -869,9 +869,7 @@ class Object(Document):
         for c in ObjectConnection.objects.filter(
             __raw__={"connection": {"$elemMatch": {"object": self.id, "name": name}}}
         ):
-            for x in c.connection:
-                if x.object.id != self.id:
-                    r.append([c, x.object, x.name])
+            r.extend([c, x.object, x.name] for x in c.connection if x.object.id != self.id)
         return r
 
     def get_container(self) -> Object | None:

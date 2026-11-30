@@ -30,10 +30,12 @@ class ResourceGroupCard(BaseCard):
             services = []
             s_model = get_model(self.object.technology.service_model)
             card = self.get_card_name(self.object.technology.service_model)
-            for i in s_model.objects.filter(
-                effective_service_groups__overlap=[str(self.object.id)]
-            ):
-                services.append({"id": i.id, "card": card, "label": str(i)})
+            services.extend(
+                {"id": i.id, "card": card, "label": str(i)}
+                for i in s_model.objects.filter(
+                    effective_service_groups__overlap=[str(self.object.id)]
+                )
+            )
         else:
             services = []
         # Clients
@@ -41,8 +43,12 @@ class ResourceGroupCard(BaseCard):
             clients = []
             c_model = get_model(self.object.technology.client_model)
             card = self.get_card_name(self.object.technology.client_model)
-            for i in c_model.objects.filter(effective_client_groups__overlap=[str(self.object.id)]):
-                clients.append({"id": i.id, "card": card, "label": str(i)})
+            clients.extend(
+                {"id": i.id, "card": card, "label": str(i)}
+                for i in c_model.objects.filter(
+                    effective_client_groups__overlap=[str(self.object.id)]
+                )
+            )
         else:
             clients = []
         # Data

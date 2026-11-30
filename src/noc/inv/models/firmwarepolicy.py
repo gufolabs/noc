@@ -172,9 +172,10 @@ class FirmwarePolicy(Document):
         fp = FirmwarePolicy.objects.filter(platform=platform.id, status=FS_RECOMMENDED).first()
         if fp:
             return fp.firmware
-        versions = []
-        for fp in FirmwarePolicy.objects.filter(platform=platform.id, status=FS_ACCEPTABLE):
-            versions.append(fp.firmware)
+        versions = [
+            fp.firmware
+            for fp in FirmwarePolicy.objects.filter(platform=platform.id, status=FS_ACCEPTABLE)
+        ]
         if versions:
             # Get latest acceptable version
             return max(versions, key=operator.attrgetter("version"))

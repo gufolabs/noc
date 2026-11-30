@@ -47,16 +47,16 @@ class MetricRuleApplication(ExtDocApplication):
         r = []
         if not action.metric_action:
             return r
-        for p in action.metric_action.params:
-            r.append(
-                {
-                    "name": p.name,
-                    "type": p.type,
-                    "value": params.get(p.name) or "",
-                    "default": p.default,
-                    "description": p.description,
-                }
-            )
+        r.extend(
+            {
+                "name": p.name,
+                "type": p.type,
+                "value": params.get(p.name) or "",
+                "default": p.default,
+                "description": p.description,
+            }
+            for p in action.metric_action.params
+        )
         return r
 
     @staticmethod

@@ -143,11 +143,12 @@ class CfgTrapDataStream(DataStream):
         from noc.inv.models.subinterface import SubInterface
 
         # Get all loopbacks
-        if_ids = []
-        for d in Interface._get_collection().find(
-            {"managed_object": int(mo_id), "type": "loopback"}, {"_id": 1}
-        ):
-            if_ids.append(d["_id"])
+        if_ids = [
+            d["_id"]
+            for d in Interface._get_collection().find(
+                {"managed_object": int(mo_id), "type": "loopback"}, {"_id": 1}
+            )
+        ]
         if not if_ids:
             return []
         # Get loopback's addresses
@@ -160,8 +161,7 @@ class CfgTrapDataStream(DataStream):
             },
             {"_id": 0, "ipv4_addresses": 1},
         ):
-            for a in d.get("ipv4_addresses", []):
-                r.append(str(a).split("/")[0])
+            r.extend(str(a).split("/")[0] for a in d.get("ipv4_addresses", []))
         return r
 
     @classmethod
@@ -173,8 +173,7 @@ class CfgTrapDataStream(DataStream):
         for d in SubInterface._get_collection().find(
             {"managed_object": int(mo_id), "ipv4_addresses": {"$exists": True}}, {"ipv4_addresses"}
         ):
-            for a in d.get("ipv4_addresses", []):
-                r.append(str(a).split("/")[0])
+            r.extend(str(a).split("/")[0] for a in d.get("ipv4_addresses", []))
         return r
 
     @classmethod

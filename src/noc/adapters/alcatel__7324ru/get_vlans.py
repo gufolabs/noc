@@ -28,8 +28,8 @@ class Script(BaseScript):
 
     def execute(self):
         v = self.cli("switch vlan show *")
-        r = []
-        for match in self.rx_vlan.finditer(v):
-            if match.group("vstatus") == "enabled":
-                r.append({"vlan_id": int(match.group("vid")), "name": match.group("vname")})
-        return r
+        return [
+            {"vlan_id": int(match.group("vid")), "name": match.group("vname")}
+            for match in self.rx_vlan.finditer(v)
+            if match.group("vstatus") == "enabled"
+        ]

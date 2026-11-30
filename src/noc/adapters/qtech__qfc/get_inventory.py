@@ -15,32 +15,29 @@ class Script(BaseScript):
     interface = IGetInventory
 
     def get_v2_rev_sensors(self):
-        r = []
-        # @todo Old version merge to one OID
-        # Optron input for 1 to 4
-        for i in range(1, 5):
-            r.append(
-                {
-                    "name": f"in{i}",
-                    "status": 1,
-                    "description": f"Цифровой вход номер {i}",
-                    "measurement": "StatusEnum",
-                    "labels": ["noc::sensor::placement::external"],
-                    "snmp_oid": f"1.3.6.1.4.1.27514.102.0.{4 + i}.0",
-                }
-            )
+        r = [
+            {
+                "name": f"in{i}",
+                "status": 1,
+                "description": f"Цифровой вход номер {i}",
+                "measurement": "StatusEnum",
+                "labels": ["noc::sensor::placement::external"],
+                "snmp_oid": f"1.3.6.1.4.1.27514.102.0.{4 + i}.0",
+            }
+            for i in range(1, 5)
+        ]
         # Relay output
-        for i in range(1, 3):
-            r.append(
-                {
-                    "name": f"relay{i}",
-                    "status": 1,
-                    "description": f"Реле {i}",
-                    "measurement": "StatusEnum",
-                    "labels": ["noc::sensor::placement::external", "noc::sensor::mode::relay"],
-                    "snmp_oid": f"1.3.6.1.4.1.27514.102.0.{8 + i}.0",
-                }
-            )
+        r.extend(
+            {
+                "name": f"relay{i}",
+                "status": 1,
+                "description": f"Реле {i}",
+                "measurement": "StatusEnum",
+                "labels": ["noc::sensor::placement::external", "noc::sensor::mode::relay"],
+                "snmp_oid": f"1.3.6.1.4.1.27514.102.0.{8 + i}.0",
+            }
+            for i in range(1, 3)
+        )
         r += [
             # V48 - Supply voltage
             {

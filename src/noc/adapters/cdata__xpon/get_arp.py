@@ -31,10 +31,8 @@ class Script(BaseScript):
         with self.configure():
             try:
                 v = self.cli("show arp all")
-                for match in self.rx_line.finditer(v):
-                    r.append(match.groupdict())
+                r.extend(match.groupdict() for match in self.rx_line.finditer(v))
             except self.CLISyntaxError:
                 v = self.cli("show arp entry all")
-                for match in self.rx_line2.finditer(v):
-                    r.append(match.groupdict())
+                r.extend(match.groupdict() for match in self.rx_line2.finditer(v))
         return r

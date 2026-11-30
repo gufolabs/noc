@@ -26,18 +26,16 @@ class Script(BaseScript):
 
     @BaseScript.match(version__startswith="3.70")
     def execute_370(self):
-        r = []
-        for match in self.rx_trunk_370.finditer(self.cli("show trunk")):
-            r.append(
-                {
-                    "interface": f"T{match.group('trunk')}",
-                    "type": "L",  # @todo: type detection is not implemented yet
-                    "members": self.expand_rangelist(
-                        self.rx_spaces.sub(",", match.group("ports").strip())
-                    ),
-                }
-            )
-        return r
+        return [
+            {
+                "interface": f"T{match.group('trunk')}",
+                "type": "L",  # @todo: type detection is not implemented yet
+                "members": self.expand_rangelist(
+                    self.rx_spaces.sub(",", match.group("ports").strip())
+                ),
+            }
+            for match in self.rx_trunk_370.finditer(self.cli("show trunk"))
+        ]
 
     # other versions
     rx_trunk = re.compile(
@@ -50,15 +48,13 @@ class Script(BaseScript):
 
     @BaseScript.match()
     def execute_other(self):
-        r = []
-        for match in self.rx_trunk.finditer(self.cli("show trunk")):
-            r.append(
-                {
-                    "interface": f"T{match.group('trunk')}",
-                    "type": "L" if match.group("lacp").lower() == "lacp" else "S",
-                    "members": self.expand_rangelist(
-                        self.rx_spaces.sub(",", match.group("ports").strip())
-                    ),
-                }
-            )
-        return r
+        return [
+            {
+                "interface": f"T{match.group('trunk')}",
+                "type": "L" if match.group("lacp").lower() == "lacp" else "S",
+                "members": self.expand_rangelist(
+                    self.rx_spaces.sub(",", match.group("ports").strip())
+                ),
+            }
+            for match in self.rx_trunk.finditer(self.cli("show trunk"))
+        ]

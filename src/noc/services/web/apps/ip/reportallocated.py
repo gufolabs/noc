@@ -71,8 +71,7 @@ class ReportAllocated(SimpleReport):
         cfn = {f.name: f for f in cf}
         # Prepare columns
         columns = [t("header-prefix"), t("header-state"), t("header-vlan-560367")]
-        for f in cf:
-            columns.append(f.label)
+        columns.extend(f.label for f in cf)
         columns += [t("header-description"), TableColumn(t("header-tags"), format="tags")]
         # Prepare query
         q = Q()

@@ -29,14 +29,14 @@ class Script(BaseScript):
         r = []
 
         cmd = self.cli("show port-group brief", cached=True)
-        for match in self.rx_portgroup.finditer(cmd):
-            r.append(
-                {
-                    "interface": f"Port-Channel{match.group('pc')}",
-                    "members": [],
-                    "type": "L" if match.group("mode").lower() != "on" else "S",
-                }
-            )
+        r.extend(
+            {
+                "interface": f"Port-Channel{match.group('pc')}",
+                "members": [],
+                "type": "L" if match.group("mode").lower() != "on" else "S",
+            }
+            for match in self.rx_portgroup.finditer(cmd)
+        )
 
         cmd = self.cli("show interface | include LAG", cached=True)
         for match in self.rx_interface.finditer(cmd):

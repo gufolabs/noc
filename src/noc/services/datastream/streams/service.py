@@ -86,9 +86,7 @@ class ServiceDataStream(DataStream):
         cdata = svc.get_caps()
         if not cdata:
             return
-        caps = []
-        for cname in sorted(cdata):
-            caps.append({"name": cname, "value": cdata[cname]})
+        caps = [{"name": cname, "value": cdata[cname]} for cname in sorted(cdata)]
         r["capabilities"] = caps
 
     @staticmethod

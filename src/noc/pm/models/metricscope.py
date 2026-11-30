@@ -292,10 +292,8 @@ class MetricScope(Document):
                 r.append("labels")
             if self.enable_timedelta:
                 r.append("time_delta")
-            for f in self.key_fields:
-                r.append(f"{f.field_name}")
-            for n, t, me, de in self.iter_metrics_fields():
-                r.append(f"nullIf({n}, {de}) AS {n}")
+            r.extend(f"{f.field_name}" for f in self.key_fields)
+            r.extend(f"nullIf({n}, {de}) AS {n}" for n, t, me, de in self.iter_metrics_fields())
             f_expr = ",".join(r)
         return (
             f"CREATE OR REPLACE VIEW {view} AS SELECT {v_path}{vc_expr}{f_expr or '*'} FROM {src}"

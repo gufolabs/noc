@@ -23,7 +23,9 @@ class Script(BaseScript):
     def execute(self):
         result = []
         v = self.cli("show CHASSIS")
-        for match in self.rx_id.findall(v):
-            result.append({"first_chassis_mac": match, "last_chassis_mac": match})
+        result.extend(
+            {"first_chassis_mac": match, "last_chassis_mac": match}
+            for match in self.rx_id.findall(v)
+        )
 
         return result

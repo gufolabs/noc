@@ -153,9 +153,8 @@ class SimpleReportFormatter(DataFormatter):
                 data.append(SectionRow(self.get_title(rb, bf.title_template)))
             if rb.has_children:
                 continue
-            for row in rb.iter_data_rows(fields):
-                # data.append([row.get(f, "") for f in fields])
-                data.append(row)
+            # data.append([row.get(f, "") for f in fields])
+            data.extend(rb.iter_data_rows(fields))
             # Table Section
             # tb = self.get_table_section(rb, header_columns)
             # if not tb:

@@ -72,16 +72,16 @@ class SensorControllerDashboard(MODashboard):
         # Get all interface profiles with configurable metrics
         sensors_status, sensors, ifaces = interface_profile_has_metrics(self.object.id)
         # Create charts for configured interface metrics
-        for sensor in sorted(sensors.keys()):
-            sensor_types.append(
-                {
-                    "name": sensor,
-                    "metrics": sensors[sensor].get("metrics"),
-                    "profile": sensors[sensor].get("profile"),
-                    "descr": sensors[sensor].get("descr"),
-                    "status": sensors[sensor].get("status"),
-                }
-            )
+        sensor_types.extend(
+            {
+                "name": sensor,
+                "metrics": sensors[sensor].get("metrics"),
+                "profile": sensors[sensor].get("profile"),
+                "descr": sensors[sensor].get("descr"),
+                "status": sensors[sensor].get("status"),
+            }
+            for sensor in sorted(sensors.keys())
+        )
         # Create charts for configured interface metrics
         for iface in sorted(ifaces.keys()):
             ports.append(

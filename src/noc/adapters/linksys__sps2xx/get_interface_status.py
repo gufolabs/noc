@@ -45,11 +45,11 @@ class Script(BaseScript):
             cmd = f"show interfaces status ethernet {interface}"
         else:
             cmd = "show interfaces status"
-        for match in self.rx_interface_status.finditer(self.cli(cmd)):
-            r.append(
-                {
-                    "interface": match.group("interface"),
-                    "status": match.group("status").lower() == "up",
-                }
-            )
+        r.extend(
+            {
+                "interface": match.group("interface"),
+                "status": match.group("status").lower() == "up",
+            }
+            for match in self.rx_interface_status.finditer(self.cli(cmd))
+        )
         return r

@@ -29,10 +29,10 @@ class Script(BaseScript):
         r.append({"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")})
         try:
             v = self.cli("show card detail")
-            for match in self.rx_id.finditer(v):
-                r.append(
-                    {"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")}
-                )
+            r.extend(
+                {"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")}
+                for match in self.rx_id.finditer(v)
+            )
         except self.CLISyntaxError:
             pass
         return r

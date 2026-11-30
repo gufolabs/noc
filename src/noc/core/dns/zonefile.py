@@ -91,8 +91,7 @@ $TTL {int(ttl)}
             if r[1] == "TXT":
                 content = self.split_txt(r[2])
                 z.append(f"{r[0]:<{l1}}{r[1]:<{l2}}{content.pop(0)}")
-                for c in content:
-                    z.append(f"{' ' * l1}{c}")
+                z.extend(f"{' ' * l1}{c}" for c in content)
             else:
                 z.append(f"{r[0]:<{l1}}{r[1]:<{l2}}{r[2]}")
         z.append(FOOTER)

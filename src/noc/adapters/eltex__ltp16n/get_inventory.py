@@ -185,45 +185,45 @@ class Script(BaseScript):
             }
         ]
 
-        for match in self.rx_pwr.finditer(v):
-            r.append(
-                {
-                    "type": "PSU",
-                    "vendor": "ELTEX",
-                    "part_no": match.group("part_no"),
-                    "number": match.group("num"),
-                }
-            )
+        r.extend(
+            {
+                "type": "PSU",
+                "vendor": "ELTEX",
+                "part_no": match.group("part_no"),
+                "number": match.group("num"),
+            }
+            for match in self.rx_pwr.finditer(v)
+        )
 
         # SFP for 8 x Fron-port (Uplinks)
         try:
             v = self.cli(f"show interface front-port 1-{count_ports[1]} sfp", cached=True)
-            for i in parse_table(v, line_wrapper=None):
-                if i[2] != "-":
-                    r.append(
-                        {
-                            "type": "XCVR",
-                            "number": i[0],
-                            "vendor": i[1],
-                            "part_no": i[2],
-                        }
-                    )
+            r.extend(
+                {
+                    "type": "XCVR",
+                    "number": i[0],
+                    "vendor": i[1],
+                    "part_no": i[2],
+                }
+                for i in parse_table(v, line_wrapper=None)
+                if i[2] != "-"
+            )
         except self.CLISyntaxError:
             raise NotImplementedError
 
         # SFP for 16 x PON-port
         try:
             v = self.cli(f"show interface pon-port 1-{count_ports[0]} state", cached=True)
-            for i in parse_table(v, line_wrapper=None):
-                if i[5] != "-":
-                    r.append(
-                        {
-                            "type": "XCVR",
-                            "number": str(int(i[0]) + count_ports[1]),
-                            "vendor": i[4],
-                            "part_no": i[5],
-                        }
-                    )
+            r.extend(
+                {
+                    "type": "XCVR",
+                    "number": str(int(i[0]) + count_ports[1]),
+                    "vendor": i[4],
+                    "part_no": i[5],
+                }
+                for i in parse_table(v, line_wrapper=None)
+                if i[5] != "-"
+            )
         except self.CLISyntaxError:
             raise NotImplementedError
 

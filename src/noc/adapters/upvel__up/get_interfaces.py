@@ -61,8 +61,10 @@ class Script(BaseScript):
         try:
             r = []
             v = self.cli("show spanning-tree", cached=True)
-            for match in self.rx_stp.finditer(v):
-                r.append(self.profile.convert_interface_name(match.group("port")))
+            r.extend(
+                self.profile.convert_interface_name(match.group("port"))
+                for match in self.rx_stp.finditer(v)
+            )
             return r
         except self.CLISyntaxError:
             return []
@@ -80,8 +82,10 @@ class Script(BaseScript):
         try:
             r = []
             v = self.cli("show link-oam", cached=True)
-            for match in self.rx_oam.finditer(v):
-                r.append(match.group("port") + " " + match.group("port_num"))
+            r.extend(
+                match.group("port") + " " + match.group("port_num")
+                for match in self.rx_oam.finditer(v)
+            )
             return r
         except self.CLISyntaxError:
             return []
@@ -95,14 +99,14 @@ class Script(BaseScript):
         oam = self.get_oam()
         snmp_indexes = []
         v = self.cli("show snmp mib ifmib ifIndex")
-        for row in parse_table(v, max_width=80):
-            snmp_indexes.append(
-                {
-                    "ifindex": int(row[0].strip()),
-                    "ifdescr": row[1].strip(),
-                    "ifname": row[2].strip(),
-                }
-            )
+        snmp_indexes.extend(
+            {
+                "ifindex": int(row[0].strip()),
+                "ifdescr": row[1].strip(),
+                "ifname": row[2].strip(),
+            }
+            for row in parse_table(v, max_width=80)
+        )
         v = self.cli("show interface * status", cached=True)
         for i in parse_table(v):
             ifname = i[0]

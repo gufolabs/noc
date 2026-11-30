@@ -24,9 +24,11 @@ class Script(BaseScript):
         interfaces = [interface] if interface else []
         if not interface:
             _, boards = self.profile.get_board(self)
-            for board in boards:
-                if board["type"] == "GPON" and board["status"] == "Normal":
-                    interfaces.append(f"0/{board['num']}/0")
+            interfaces.extend(
+                f"0/{board['num']}/0"
+                for board in boards
+                if board["type"] == "GPON" and board["status"] == "Normal"
+            )
         r = []
         for iface in interfaces:
             self.cli("config")

@@ -136,8 +136,7 @@ class Script(BaseScript):
             p["description"] = match.group("descr")
         if self.is_stack:
             s = self.cli("show stack_device")
-            for match in self.rx_stack.finditer(s):
-                stacks.append(match.groupdict())
+            stacks.extend(match.groupdict() for match in self.rx_stack.finditer(s))
         if not stacks:
             r.append(p)
         box_id = "0"

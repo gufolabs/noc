@@ -538,8 +538,10 @@ class AlarmJob:
             if aa.managed_object:
                 item.managed_object_id = aa.managed_object.id
             items.append(item)
-        for ii in items_map.values():
-            items.append(Item(alarm=ii.alarm, status=ItemStatus.REMOVED, to_processed=True))
+        items.extend(
+            Item(alarm=ii.alarm, status=ItemStatus.REMOVED, to_processed=True)
+            for ii in items_map.values()
+        )
         self.items = items
         svc_map = {ii.service.id: ii for ii in self.services}
         if services:
@@ -728,8 +730,7 @@ class AlarmJob:
             if not ii:
                 continue
             r.append(Item.from_alarm(alarm=aa))
-        for _ in items:
-            r.append(Item(alarm=None, status=ItemStatus.REMOVED))
+        r.extend(Item(alarm=None, status=ItemStatus.REMOVED) for _ in items)
         return r
 
     @classmethod

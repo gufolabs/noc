@@ -214,9 +214,7 @@ def on_delete_check(
                 raise ValueError(f"Referred from Labels {model_id}: {ro!s} (id={ro.id})")
         # Clean related
         for model, model_id, field in iter_models("clean"):
-            ids = []
-            for ro in iter_related(instance, model, field):
-                ids.append(ro.id)
+            ids = [ro.id for ro in iter_related(instance, model, field)]
             if not ids:
                 continue
             remove_id = instance.name if setup["is_label"] else instance.id

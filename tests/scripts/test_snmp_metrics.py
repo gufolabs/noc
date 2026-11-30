@@ -24,13 +24,13 @@ def get_json_paths():
     r = []
     metrics_dirs = []
     profiles_root = config.noc_base / "sa" / "profiles"
-    for root, dirs, files in profiles_root.walk():
-        if "snmp_metrics" in dirs:
-            metrics_dirs.append(root / "snmp_metrics")
+    metrics_dirs.extend(
+        root / "snmp_metrics"
+        for root, dirs, files in profiles_root.walk()
+        if "snmp_metrics" in dirs
+    )
     for root in metrics_dirs:
-        for f in root.iterdir():
-            if f.name.endswith(".json"):
-                r.append(f)
+        r.extend(f for f in root.iterdir() if f.name.endswith(".json"))
     return r
 
 

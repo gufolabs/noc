@@ -54,15 +54,15 @@ class Script(BaseScript):
 
         macs, ports = self.get_remote_devices_info()
 
-        for index in range(len(macs)):
-            neighbors.append(
-                {
-                    "remote_chassis_id_subtype": 4,
-                    "remote_chassis_id": macs[index],
-                    "remote_port_subtype": 5,
-                    "remote_port": ports[index],
-                }
-            )
+        neighbors.extend(
+            {
+                "remote_chassis_id_subtype": 4,
+                "remote_chassis_id": macs[index],
+                "remote_port_subtype": 5,
+                "remote_port": ports[index],
+            }
+            for index in range(len(macs))
+        )
 
         result["neighbors"] = neighbors
         return [result]

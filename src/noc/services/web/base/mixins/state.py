@@ -32,18 +32,16 @@ class StateMixin:
             o = self.queryset(request).get(**{self.pk: object_id})
         except self.model.DoesNotExist:
             return self.response_not_found()
-        r = []
-        for t in Transition.objects.filter(from_state=o.state, enable_manual=True):
-            r.append(
-                {
-                    "id": str(t.id),
-                    "label": str(t.label or ""),
-                    "description": str(t.description or ""),
-                    "to_state": str(t.to_state.id),
-                    "to_state__label": str(t.to_state.name),
-                }
-            )
-        return r
+        return [
+            {
+                "id": str(t.id),
+                "label": str(t.label or ""),
+                "description": str(t.description or ""),
+                "to_state": str(t.to_state.id),
+                "to_state__label": str(t.to_state.name),
+            }
+            for t in Transition.objects.filter(from_state=o.state, enable_manual=True)
+        ]
 
     @api.post(
         r"^(?P<object_id>[^/]+)/transitions/(?P<transition_id>[0-9a-f]{24})/$",

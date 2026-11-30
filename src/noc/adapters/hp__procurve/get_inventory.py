@@ -69,14 +69,14 @@ class Script(BaseScript):
             )
         v = self.cli("show system power-supply")
         t = parse_table(v, allow_wrap=True)
-        for i in t:
-            r.append(
-                {
-                    "type": "PSU",
-                    "number": i[0],
-                    "vendor": "HP",
-                    "part_no": i[1],
-                    "description": f"{i[3]} / {i[4]} Watt",
-                }
-            )
+        r.extend(
+            {
+                "type": "PSU",
+                "number": i[0],
+                "vendor": "HP",
+                "part_no": i[1],
+                "description": f"{i[3]} / {i[4]} Watt",
+            }
+            for i in t
+        )
         return r

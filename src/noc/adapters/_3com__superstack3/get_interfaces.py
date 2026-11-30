@@ -38,8 +38,10 @@ class Script(BaseScript):
         v = self.profile.get_hardware(self)
         mac = v["mac"]
         v = self.cli("bridge port summary all")
-        for match in self.rx_port.finditer(v):
-            ports.append({"name": match.group("port"), "status": match.group("status") == "Active"})
+        ports.extend(
+            {"name": match.group("port"), "status": match.group("status") == "Active"}
+            for match in self.rx_port.finditer(v)
+        )
         for p in ports:
             i = {
                 "name": p["name"],

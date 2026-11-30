@@ -51,17 +51,17 @@ class Script(BaseScript):
             cmd = f"display interface {interface}"
         else:
             cmd = "display interface"
-        for match in self.rx_interface_status.finditer(self.cli(cmd)):
-            r.append(
-                {"interface": match.group("interface"), "status": match.group("status") == "UP"}
-            )
+        r.extend(
+            {"interface": match.group("interface"), "status": match.group("status") == "UP"}
+            for match in self.rx_interface_status.finditer(self.cli(cmd))
+        )
         if not r:
             if interface:
                 cmd = f"display brief interface {interface}"
             else:
                 cmd = "display brief interface"
-            for match in self.rx_interface_status.finditer(self.cli(cmd)):
-                r.append(
-                    {"interface": match.group("interface"), "status": match.group("status") == "UP"}
-                )
+            r.extend(
+                {"interface": match.group("interface"), "status": match.group("status") == "UP"}
+                for match in self.rx_interface_status.finditer(self.cli(cmd))
+            )
         return r

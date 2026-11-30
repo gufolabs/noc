@@ -322,8 +322,7 @@ class ZabbixHostExtractor(ZabbixExtractor):
             ]:
                 continue
             labels = [t.tag for t in host.tags if t.tag != "mal"]
-            for hg in host.host_groups or []:
-                labels.append(f"zabbix::hg::{hg.hormalize_name}")
+            labels.extend(f"zabbix::hg::{hg.hormalize_name}" for hg in host.host_groups or [])
             yield ManagedObject(
                 id=str(host.host_id),
                 name=host.name,

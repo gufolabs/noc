@@ -61,24 +61,24 @@ class Script(BaseScript):
             s = self.cli("display bfd session all verbose")
         except self.CLISyntaxError:
             raise self.NotSupportedError()
-        for match in self.rx_neigh.finditer(s):
-            r.append(
-                {
-                    "remote_address": match.group("remote_address").strip(),
-                    "local_interface": match.group("local_interface").strip(),
-                    "local_discriminator": int(match.group("local_discriminator")),
-                    "remote_discriminator": int(match.group("remote_discriminator")),
-                    "state": match.group("state").upper(),
-                    "clients": [
-                        self.client_map[c]
-                        for c in match.group("clients").split()
-                        if c not in self.client_ignored
-                    ],
-                    # Convert microsecond
-                    "tx_interval": int(match.group("tx_interval")) * 1000,
-                    "multiplier": int(match.group("multiplier")),
-                    # Convert microsecond
-                    "detect_time": int(match.group("detect_time")) * 1000,
-                }
-            )
+        r.extend(
+            {
+                "remote_address": match.group("remote_address").strip(),
+                "local_interface": match.group("local_interface").strip(),
+                "local_discriminator": int(match.group("local_discriminator")),
+                "remote_discriminator": int(match.group("remote_discriminator")),
+                "state": match.group("state").upper(),
+                "clients": [
+                    self.client_map[c]
+                    for c in match.group("clients").split()
+                    if c not in self.client_ignored
+                ],
+                # Convert microsecond
+                "tx_interval": int(match.group("tx_interval")) * 1000,
+                "multiplier": int(match.group("multiplier")),
+                # Convert microsecond
+                "detect_time": int(match.group("detect_time")) * 1000,
+            }
+            for match in self.rx_neigh.finditer(s)
+        )
         return r

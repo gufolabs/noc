@@ -641,9 +641,7 @@ class ExtModelApplication(ExtApplication):
             try:
                 o.full_clean(exclude=list(self.ignored_fields))
             except ValidationError as e:
-                e_msg = []
-                for f in e.message_dict:
-                    e_msg.append(f"{f}: {'; '.join(e.message_dict[f])}")
+                e_msg = [f"{f}: {'; '.join(e.message_dict[f])}" for f in e.message_dict]
                 return self.render_json(
                     {"status": False, "message": f"Validation error: {' | '.join(e_msg)}"},
                     status=self.BAD_REQUEST,
@@ -729,9 +727,7 @@ class ExtModelApplication(ExtApplication):
         try:
             o.clean_fields()
         except ValidationError as e:
-            e_msg = []
-            for f in e.message_dict:
-                e_msg.append(f"{f}: {'; '.join(e.message_dict[f])}")
+            e_msg = [f"{f}: {'; '.join(e.message_dict[f])}" for f in e.message_dict]
             return self.render_json(
                 {"status": False, "message": f"Validation error: {' | '.join(e_msg)}"},
                 status=self.BAD_REQUEST,

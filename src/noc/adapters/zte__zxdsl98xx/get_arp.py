@@ -25,6 +25,8 @@ class Script(BaseScript):
     def execute_cli(self, interface=None):
         r = []
         v = self.cli("show arp")
-        for match in self.rx_line.finditer(v):
-            r.append({"ip": match.group("ip"), "mac": match.group("mac")})
+        r.extend(
+            {"ip": match.group("ip"), "mac": match.group("mac")}
+            for match in self.rx_line.finditer(v)
+        )
         return r

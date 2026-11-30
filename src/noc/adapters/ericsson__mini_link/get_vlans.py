@@ -20,7 +20,4 @@ class Script(BaseScript):
     rx_vlan = re.compile(r"^vlan (?P<vlan_id>\d+)\s*\n^ name (?P<name>\S+)\s*\n", re.MULTILINE)
 
     def execute(self):
-        r = []
-        for match in self.rx_vlan.finditer(self.cli_clean("show vlan")):
-            r.append(match.groupdict())
-        return r
+        return [match.groupdict() for match in self.rx_vlan.finditer(self.cli_clean("show vlan"))]

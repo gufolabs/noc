@@ -32,10 +32,10 @@ class Script(BaseScript):
         # untagged = defaultdict(list)
         va = self.cli("adsl pvc show")
         vl = self.cli("switch vlan show *")
-        r = []
-
-        for line in parse_table(va):
-            r.append({"interface": line[0], "untagged": line[3], "tagged": [], "members": []})
+        r = [
+            {"interface": line[0], "untagged": line[3], "tagged": [], "members": []}
+            for line in parse_table(va)
+        ]
         for match in self.rx_vlan.finditer(vl):
             up = 0
             if match.group("vstatus") == "enabled":
@@ -45,14 +45,14 @@ class Script(BaseScript):
                         tagged[up].append(match.group("vid"))
                     # if i == "U":
                     # untagged[up]+=[match.group("vid")]
-        for i in range(up):
-            r.append(
-                {
-                    "interface": "enet" + str(i + 1),
-                    "802.1Q Enabled": True,
-                    # "untagged": untagged[i+1],
-                    "tagged": tagged[i + 1],
-                    "members": [],
-                }
-            )
+        r.extend(
+            {
+                "interface": "enet" + str(i + 1),
+                "802.1Q Enabled": True,
+                # "untagged": untagged[i+1],
+                "tagged": tagged[i + 1],
+                "members": [],
+            }
+            for i in range(up)
+        )
         return r

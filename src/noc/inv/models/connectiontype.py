@@ -227,11 +227,7 @@ class ConnectionType(CategoryMixin, Document):
         c_group = self.c_group
         if not c_group:
             return []
-        r = []
-        for ct in ConnectionType.objects.filter(c_group__in=c_group):
-            if ct.id != self.id:
-                r.append(ct)
-        return r
+        return [ct for ct in ConnectionType.objects.filter(c_group__in=c_group) if ct.id != self.id]
 
     def get_compatible_types(self, gender):
         r = []
@@ -241,18 +237,12 @@ class ConnectionType(CategoryMixin, Document):
             r.append(self.id)
         if gender in ["m", "s"]:
             # Add superclasses
-            for c in self.get_superclasses():
-                if og in c.genders:
-                    r.append(c.id)
+            r.extend(c.id for c in self.get_superclasses() if og in c.genders)
         if gender in ["f", "s"]:
             # Add subclasses
-            for c in self.get_subclasses():
-                if og in c.genders:
-                    r.append(c.id)
+            r.extend(c.id for c in self.get_subclasses() if og in c.genders)
         if self.c_group:
-            for c in self.get_by_c_group():
-                if og in c.genders:
-                    r.append(c.id)
+            r.extend(c.id for c in self.get_by_c_group() if og in c.genders)
         return r
 
     def get_matched_scopes(self, protocols):

@@ -23,11 +23,9 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         macs = []
         cli = self.cli("get system mng")
-        for match in self.rx_mac.finditer(cli):
-            macs.append(match.group("mac"))
+        macs.extend(match.group("mac") for match in self.rx_mac.finditer(cli))
         cli = self.cli("get ethernet state")
-        for match in self.rx_mac.finditer(cli):
-            macs.append(match.group("mac"))
+        macs.extend(match.group("mac") for match in self.rx_mac.finditer(cli))
 
         return [
             {"first_chassis_mac": fmac, "last_chassis_mac": lmac}

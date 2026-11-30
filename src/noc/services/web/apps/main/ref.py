@@ -124,17 +124,19 @@ class RefAppplication(ExtApplication):
     def build_sound(self):
         r = [{"id": "", "label": "---"}]
         if Path(self.NOC_SOUND_PATH).is_dir():
-            for f in sorted(Path(self.NOC_SOUND_PATH).iterdir()):
-                if f.name.endswith(".mp3"):
-                    r.append({"id": f.name[:-4], "label": f.name[:-4]})
+            r.extend(
+                {"id": f.name[:-4], "label": f.name[:-4]}
+                for f in sorted(Path(self.NOC_SOUND_PATH).iterdir())
+                if f.name.endswith(".mp3")
+            )
         return r
 
     def build_unotificationmethod(self):
-        r = []
-        for s in USER_NOTIFICATION_METHOD_CHOICES:
-            r.append({"id": s[0], "label": s[1]})
-        for mx in MessageRoute.objects.filter(register_notification_method=True):
-            r.append({"id": str(mx.id), "label": str(mx.name)})
+        r = [{"id": s[0], "label": s[1]} for s in USER_NOTIFICATION_METHOD_CHOICES]
+        r.extend(
+            {"id": str(mx.id), "label": str(mx.name)}
+            for mx in MessageRoute.objects.filter(register_notification_method=True)
+        )
         return sorted(r, key=lambda x: x["label"])
 
     def build_windowfunction(self):

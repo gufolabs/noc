@@ -447,9 +447,7 @@ class InvApplication(ExtApplication):
         :return:
         """
         c = self.get_object_or_404(Object, id=container)
-        o = []
-        for r in objects:
-            o.append(self.get_object_or_404(Object, id=r))
+        o = [self.get_object_or_404(Object, id=r) for r in objects]
         if position == "append":
             for x in o:
                 x.put_into(c)
@@ -705,15 +703,15 @@ class InvApplication(ExtApplication):
                 "args": ["objectcontainer", str(o.id), str(o.id)],
             }
         ]
-        for cm in ConfiguredMap.objects.filter(nodes__object_filter__container=oid):
-            r.append(
-                {
-                    "id": str(cm.id),
-                    "label": t("label-configured-map-container", name=o.name or ""),
-                    "is_default": False,
-                    "args": ["configured", str(cm.id)],
-                }
-            )
+        r.extend(
+            {
+                "id": str(cm.id),
+                "label": t("label-configured-map-container", name=o.name or ""),
+                "is_default": False,
+                "args": ["configured", str(cm.id)],
+            }
+            for cm in ConfiguredMap.objects.filter(nodes__object_filter__container=oid)
+        )
         return r
 
     @api.post(

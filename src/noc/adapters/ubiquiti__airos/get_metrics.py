@@ -82,9 +82,7 @@ class Script(GetMetricsScript):
             ("errors_out", 20),
         ]
         base_oid = "1.3.6.1.2.1.2.2.1"
-        iface_list = []
-        for iface in self.snmp.getnext(mib["IF-MIB::ifDescr"]):
-            iface_list.append(iface[1])
+        iface_list = [iface[1] for iface in self.snmp.getnext(mib["IF-MIB::ifDescr"])]
         for metric in metrics:
             oids = {name: f"{base_oid}.{metrics_index}" for name, metrics_index in metrics_indexes}
 

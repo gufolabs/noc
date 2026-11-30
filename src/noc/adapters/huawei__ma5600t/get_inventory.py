@@ -348,20 +348,18 @@ class Script(BaseScript):
         Slot part_no is not full (ex. ADFE)
         :return:
         """
-        r = []
-        # Chassis
-        for oid, frame_descr in self.snmp.getnext(mib["HUAWEI-DEVICE-MIB::hwFrameDesc"]):
-            r.append(
-                {
-                    "type": "CHASSIS",
-                    "number": 0,
-                    "vendor": "Huawei",
-                    "part_no": frame_descr.split("_")[0],
-                    "serial": None,
-                    "description": "",
-                    "mnf_date": None,
-                }
-            )
+        r = [
+            {
+                "type": "CHASSIS",
+                "number": 0,
+                "vendor": "Huawei",
+                "part_no": frame_descr.split("_")[0],
+                "serial": None,
+                "description": "",
+                "mnf_date": None,
+            }
+            for oid, frame_descr in self.snmp.getnext(mib["HUAWEI-DEVICE-MIB::hwFrameDesc"])
+        ]
         subboard = self.get_ma5600_subboard()
         # Slots
         for (
@@ -411,21 +409,21 @@ class Script(BaseScript):
             _, slot_num = oid.rsplit(".", 1)
             serial[int(slot_num)] = phys_num
         _max_slot, boards = self.profile.get_board(self)
-        for board in boards:
-            r.append(
-                self.inventory_item(
-                    **{
-                        "name": "main_board",
-                        "num": int(board["num"] or 0),
-                        "parent": None,
-                        "description": "",
-                        "type": board["name"],
-                        "vendor": "Huawei",
-                        "barcode": serial[board["num"]],
-                        "mnf_date": None,
-                    }
-                )
+        r.extend(
+            self.inventory_item(
+                **{
+                    "name": "main_board",
+                    "num": int(board["num"] or 0),
+                    "parent": None,
+                    "description": "",
+                    "type": board["name"],
+                    "vendor": "Huawei",
+                    "barcode": serial[board["num"]],
+                    "mnf_date": None,
+                }
             )
+            for board in boards
+        )
         return r
 
     def execute_cli(self, **kwargs):

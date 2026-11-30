@@ -225,9 +225,7 @@ class MetricRule(Document):
 
     def get_matcher(self) -> Callable | None:
         """Build matcher structure"""
-        expr = []
-        for mr in self.iter_conditions():
-            expr.append(mr.get_match_expr())
+        expr = [mr.get_match_expr() for mr in self.iter_conditions()]
         if not expr:
             return None
         if len(expr) == 1:

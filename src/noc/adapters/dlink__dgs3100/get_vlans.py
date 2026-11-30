@@ -22,7 +22,7 @@ class Script(BaseScript):
     )
 
     def execute(self):
-        r = []
-        for match in self.rx_vlan.finditer(self.cli("show vlan")):
-            r.append({"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")})
-        return r
+        return [
+            {"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")}
+            for match in self.rx_vlan.finditer(self.cli("show vlan"))
+        ]

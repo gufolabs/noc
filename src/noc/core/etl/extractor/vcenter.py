@@ -204,9 +204,11 @@ class VCenterManagedObjectExtractor(VCenterExtractor):
             return obj.guest.ipAddress
         addresses = []
         for net in obj.guest.net:
-            for a in net.ipAddress:
-                if is_ipv4(a) and not a.startswith("10.0.0.") and not IP.prefix(a).is_link_local:
-                    addresses.append(a)
+            addresses.extend(
+                a
+                for a in net.ipAddress
+                if is_ipv4(a) and not a.startswith("10.0.0.") and not IP.prefix(a).is_link_local
+            )
         return addresses[0] if addresses else None
 
     def get_host_mgmt_address(self, obj: vim.HostSystem) -> str | None:
@@ -336,22 +338,20 @@ class VCenterManagedObjectExtractor(VCenterExtractor):
                 labels=self.get_labels(vm) or None,
             )
             names.add(name)
-            for d in vm.config.hardware.device:
-                if (
-                    self.has_internet_adapter(d)
-                    and hasattr(d.backing, "port")
-                    and d.backing.port.portKey
-                ):
-                    self.links.append(
-                        Link(
-                            id=f"{d.key}_{vm.runtime.host._moId}_{alnum_key(str(d.backing.port.portKey))}",
-                            source=self.system.remote_system.name,
-                            src_mo=vm._moId,
-                            src_interface=f"vmnic-{d.key}",
-                            dst_mo=vm.runtime.host._moId,
-                            dst_interface=f"vmnic-{d.backing.port.portKey}",
-                        )
-                    )
+            self.links.extend(
+                Link(
+                    id=f"{d.key}_{vm.runtime.host._moId}_{alnum_key(str(d.backing.port.portKey))}",
+                    source=self.system.remote_system.name,
+                    src_mo=vm._moId,
+                    src_interface=f"vmnic-{d.key}",
+                    dst_mo=vm.runtime.host._moId,
+                    dst_interface=f"vmnic-{d.backing.port.portKey}",
+                )
+                for d in vm.config.hardware.device
+                if self.has_internet_adapter(d)
+                and hasattr(d.backing, "port")
+                and d.backing.port.portKey
+            )
         Disconnect(self.connection)
 
     def extract(self, incremental: bool = False, **kwargs) -> None:

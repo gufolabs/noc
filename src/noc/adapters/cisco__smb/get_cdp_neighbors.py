@@ -29,13 +29,13 @@ class Script(BaseScript):
         # Get neighbors
         neighbors = []
         c = self.cli("show cdp neighbors detail")
-        for match in self.rx_entry.finditer(c):
-            neighbors.append(
-                {
-                    "device_id": match.group("device_id"),
-                    "local_interface": match.group("local_interface"),
-                    "remote_interface": match.group("remote_interface"),
-                    "remote_ip": match.group("remote_ip"),
-                }
-            )
+        neighbors.extend(
+            {
+                "device_id": match.group("device_id"),
+                "local_interface": match.group("local_interface"),
+                "remote_interface": match.group("remote_interface"),
+                "remote_ip": match.group("remote_ip"),
+            }
+            for match in self.rx_entry.finditer(c)
+        )
         return {"device_id": device_id, "neighbors": neighbors}

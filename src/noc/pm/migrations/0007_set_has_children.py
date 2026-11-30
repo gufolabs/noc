@@ -24,11 +24,10 @@ class Migration(BaseMigration):
                 parent = ".".join(m["name"].split(".")[:-1])
                 has_children[parent] = True
         if has_children:
-            bulk = []
-            for name in has_children:
-                bulk.append(
-                    UpdateOne({"name": name}, {"$set": {"has_children": has_children[name]}})
-                )
+            bulk = [
+                UpdateOne({"name": name}, {"$set": {"has_children": has_children[name]}})
+                for name in has_children
+            ]
             if bulk:
                 print("Commiting changes to database")
                 try:

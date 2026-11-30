@@ -31,10 +31,8 @@ class Script(BaseScript):
         r = []
         try:
             c = self.cli("show arp")
-            for match in self.rx_line.finditer(c):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_line.finditer(c))
         except self.CLISyntaxError:
             c = self.cli("show arp switch")
-            for match in self.rx_line2.finditer(c):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_line2.finditer(c))
         return r

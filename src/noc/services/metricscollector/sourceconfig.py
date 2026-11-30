@@ -94,12 +94,10 @@ class SourceConfig:
     @classmethod
     def from_data(cls: type[Self], data) -> Self:
         mappings, keys, sensors = [], [], []
-        for m in data.get("mapping_refs") or []:
-            mappings.append(m)
+        mappings.extend(m for m in data.get("mapping_refs") or [])
         if data.get("api_key"):
             keys.append(data["api_key"])
-        for s in data.get("sensors", []):
-            sensors.append(str(s["bi_id"]))
+        sensors.extend(str(s["bi_id"]) for s in data.get("sensors", []))
         mo = None
         if data["type"] == "managed_object":
             mo = data["bi_id"]

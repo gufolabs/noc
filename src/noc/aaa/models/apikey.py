@@ -106,9 +106,7 @@ class APIKey(Document):
                 return None, []
         # Process key access
         access = doc.get("access", [])
-        r = []
-        for a in access:
-            r.append((a.get("api"), a.get("role", "*")))
+        r = [(a.get("api"), a.get("role", "*")) for a in access]
         return doc["name"], r
 
     @classmethod

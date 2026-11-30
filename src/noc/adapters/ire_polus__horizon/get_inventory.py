@@ -248,19 +248,19 @@ class Script(BaseScript):
             #     labels.append(f"channel::{p.channel}")
             if p.module:
                 labels.append(f"noc::module::{p.module}")
-            for tp in c.cfg_thresholds:
-                if tp.name.startswith(p.name):
-                    cfg_thresholds.append(
-                        {
-                            "param": tp.threshold_param,
-                            "value": tp.value,
-                            "scopes": [{"scope": "Sensor", "value": p.name}],
-                            # "id": tp.name,
-                            # "value": tp.value,
-                            # "realtion": "<=" if tp.name.endswith("Min") else ">=",
-                            # "description": tp.description,
-                        }
-                    )
+            cfg_thresholds.extend(
+                {
+                    "param": tp.threshold_param,
+                    "value": tp.value,
+                    "scopes": [{"scope": "Sensor", "value": p.name}],
+                    # "id": tp.name,
+                    # "value": tp.value,
+                    # "realtion": "<=" if tp.name.endswith("Min") else ">=",
+                    # "description": tp.description,
+                }
+                for tp in c.cfg_thresholds
+                if tp.name.startswith(p.name)
+            )
             r.append(
                 {
                     "name": p.name,
@@ -756,7 +756,7 @@ class Script(BaseScript):
                         }
                     )
             r.append(card)
-            for c_name, c in components.items():
+            for c in components.values():
                 fru = self.get_fru(c)
                 if c.is_common:
                     continue

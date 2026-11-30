@@ -27,8 +27,8 @@ class Script(BaseScript):
             cmd += f" {interface}"
         else:
             cmd += " all"
-        for match in self.rx_port.finditer(self.cli(cmd)):
-            r.append(
-                {"interface": match.group("port"), "status": match.group("oper_status") != "Down"}
-            )
+        r.extend(
+            {"interface": match.group("port"), "status": match.group("oper_status") != "Down"}
+            for match in self.rx_port.finditer(self.cli(cmd))
+        )
         return r

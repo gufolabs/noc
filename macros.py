@@ -283,8 +283,7 @@ def define_env(env):
         if choices is not None:
             r.append("- **Possible values:**")
             r.append("")
-            for x in choices:
-                r.append(f"       - `{x}`")
+            r.extend(f"       - `{x}`" for x in choices)
             r.append("")
         # Paths
         r.append(f"- **YAML Path:** `{param}`")

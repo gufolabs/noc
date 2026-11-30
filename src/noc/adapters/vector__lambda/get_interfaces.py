@@ -123,16 +123,16 @@ class Script(BaseScript):
         ]
 
         dev = self.cli("dev dump")
-        for match in self.rx_port.finditer(dev):
-            iface.append(
-                {
-                    "name": f"Input {match.group('port')}",
-                    "admin_status": True,
-                    "oper_status": True,
-                    "type": "physical",
-                    "subinterfaces": [],
-                }
-            )
+        iface.extend(
+            {
+                "name": f"Input {match.group('port')}",
+                "admin_status": True,
+                "oper_status": True,
+                "type": "physical",
+                "subinterfaces": [],
+            }
+            for match in self.rx_port.finditer(dev)
+        )
         iface.append(
             {
                 "name": "Output",

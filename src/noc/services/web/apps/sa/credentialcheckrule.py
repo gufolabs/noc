@@ -127,10 +127,8 @@ class CredentialCheckRuleApplication(ExtDocApplication):
 
     def clean(self, data):
         suggest_snmp_oids, suggest_protocols = [], []
-        for f in data.get("suggest_snmp_oids", []):
-            suggest_snmp_oids.append(f["oid"])
-        for f in data.get("suggest_protocols", []):
-            suggest_protocols.append(f["protocol"])
+        suggest_snmp_oids.extend(f["oid"] for f in data.get("suggest_snmp_oids", []))
+        suggest_protocols.extend(f["protocol"] for f in data.get("suggest_protocols", []))
         data["suggest_snmp_oids"] = suggest_snmp_oids
         data["suggest_protocols"] = suggest_protocols
         return super().clean(data)

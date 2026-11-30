@@ -16,9 +16,7 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         mr_coll = self.mongo_db["messageroutes"]
         cfg_coll = self.mongo_db["ds_cfgmxroute"]
-        routes = []
-        for r in mr_coll.find({"type": "notification"}, {"_id": 1}):
-            routes.append(r["_id"])
+        routes = [r["_id"] for r in mr_coll.find({"type": "notification"}, {"_id": 1})]
         if routes:
             mr_coll.bulk_write([DeleteMany({"_id": {"$in": routes}})])
             cfg_coll.bulk_write([DeleteMany({"_id": {"$in": [str(r) for r in routes]}})])

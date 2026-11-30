@@ -36,9 +36,7 @@ def get_beef_tests() -> list[tuple[str, str]]:
     paths = config.tests.beef_paths or []
     for url in paths:
         with open_blob(url) as blob:
-            for key in blob.scan(""):
-                if rx_tc.match(key):
-                    r.append((url, key))
+            r.extend((url, key) for key in blob.scan("") if rx_tc.match(key))
     return r
 
 

@@ -55,8 +55,7 @@ class ReportClassificationRule(ReportSource):
             rb = Band(name="rule", data={"name": r.name, "preference": r.preference})
             # d2
             rows = [{"key_re": "Event Class", "value_re": r.event_class.name}]
-            for p in r.patterns:
-                rows.append({"key_re": p.key_re, "value_re": p.value_re})
+            rows.extend({"key_re": p.key_re, "value_re": p.value_re} for p in r.patterns)
             rb.add_dataset(DataSet(name="rule", rows=rows, data=None))
             data.append(rb)
         return data

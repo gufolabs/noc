@@ -19,6 +19,8 @@ class Script(BaseScript):
     def execute(self):
         r = []
         c = self.cli("show vlan", cached=True)
-        for i in parse_table(c, allow_wrap=True, n_row_delim=","):
-            r.append({"vlan_id": i[0], "name": i[2]})
+        r.extend(
+            {"vlan_id": i[0], "name": i[2]}
+            for i in parse_table(c, allow_wrap=True, n_row_delim=",")
+        )
         return r

@@ -34,12 +34,12 @@ class Script(BaseScript):
                 trunk_types[trunk] = type
             trunks[trunk].append(port)
         # Build result
-        for trunk in trunks:
-            r.append(
-                {
-                    "interface": trunk,
-                    "members": trunks[trunk],
-                    "type": "L" if trunk_types[trunk].lower() == "lacp" else "S",
-                }
-            )
+        r.extend(
+            {
+                "interface": trunk,
+                "members": trunks[trunk],
+                "type": "L" if trunk_types[trunk].lower() == "lacp" else "S",
+            }
+            for trunk in trunks
+        )
         return r

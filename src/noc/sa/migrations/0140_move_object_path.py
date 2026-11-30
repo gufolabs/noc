@@ -17,21 +17,20 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         uc = self.mongo_db["noc.cache.objectpaths"]
         dc = self.mongo_db["noc.objectdata"]
-        bulk = []
-        for d in uc.find():
-            bulk.append(
-                UpdateOne(
-                    {"_id": d["_id"]},
-                    {
-                        "$set": {
-                            "adm_path": d.get("adm_path", []),
-                            "segment_path": d.get("segment_path", []),
-                            "container_path": d.get("container_path", []),
-                        }
-                    },
-                    upsert=True,
-                )
+        bulk = [
+            UpdateOne(
+                {"_id": d["_id"]},
+                {
+                    "$set": {
+                        "adm_path": d.get("adm_path", []),
+                        "segment_path": d.get("segment_path", []),
+                        "container_path": d.get("container_path", []),
+                    }
+                },
+                upsert=True,
             )
+            for d in uc.find()
+        ]
         if bulk:
             print("Commiting changes to database")
             try:

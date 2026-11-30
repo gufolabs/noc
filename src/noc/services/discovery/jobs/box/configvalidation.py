@@ -22,10 +22,8 @@ class ConfigValidationCheck(DiscoveryCheck):
         self.logger.info("Running config validation")
         is_changed = self.get_artefact("config_changed") or False
         # New ConfDB path, problems are passed via alarms
-        problems = []
-        for problem in self.object.iter_validation_problems(is_changed):
-            problems.append(problem)
-            # self.set_problem(**problem)
+        problems = list(self.object.iter_validation_problems(is_changed))
+        # self.set_problem(**problem)
         if problems:
             self.logger.info("%d problem(s) detected", len(problems))
         else:

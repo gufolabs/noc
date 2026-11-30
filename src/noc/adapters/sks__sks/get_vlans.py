@@ -26,9 +26,7 @@ class Script(BaseScript):
         c = self.cli("show vlan")
         if bool(self.rx_status.search(c)):
             t = parse_table(c, allow_wrap=True)
-            for i in t:
-                r.append({"vlan_id": i[0], "name": i[2]})
+            r.extend({"vlan_id": i[0], "name": i[2]} for i in t)
         else:
-            for match in self.rx_vlan.finditer(c):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_vlan.finditer(c))
         return r

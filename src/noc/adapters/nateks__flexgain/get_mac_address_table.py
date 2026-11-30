@@ -31,14 +31,12 @@ class Script(BaseScript):
         if mac is not None:
             cmd += f" grep {mac}"
         macs = self.cli(cmd)
-        r = []
-        for match in self.rx_line.finditer(macs):
-            r.append(
-                {
-                    "vlan_id": int(match.group("vlan_id")),
-                    "mac": mac or match.group("mac"),
-                    "interfaces": [match.group("interface")],
-                    "type": {"DYNAMIC": "D", "STATIC": "S"}[match.group("type")],
-                }
-            )
-        return r
+        return [
+            {
+                "vlan_id": int(match.group("vlan_id")),
+                "mac": mac or match.group("mac"),
+                "interfaces": [match.group("interface")],
+                "type": {"DYNAMIC": "D", "STATIC": "S"}[match.group("type")],
+            }
+            for match in self.rx_line.finditer(macs)
+        ]

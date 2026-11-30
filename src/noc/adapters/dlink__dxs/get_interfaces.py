@@ -344,9 +344,7 @@ class Script(BaseScript):
                 c = self.cli(
                     "show loopdetect ports", obj_parser=self.parse_ctp, cmd_next="n", cmd_stop="q"
                 )
-            for i in c:
-                if i["status"] == "Enabled":
-                    ctp.append(i["port"])
+            ctp.extend(i["port"] for i in c if i["status"] == "Enabled")
 
         gvrp = []
         try:
@@ -365,8 +363,7 @@ class Script(BaseScript):
             c = self.cli(
                 "show stp ports", obj_parser=self.parse_stp, cmd_next="n", cmd_stop="q", cached=True
             )
-            for i in c:
-                stp.append(i["port"])
+            stp.extend(i["port"] for i in c)
 
         oam = []
         if self.has_capability("Network | OAM"):

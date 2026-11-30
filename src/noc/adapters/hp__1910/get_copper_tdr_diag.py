@@ -54,9 +54,7 @@ class Script(BaseScript):
                     if match:
                         status = match.group("status")
                         length = int(match.group("length")) * 100
-                        pairs = []
-                        for i in [1, 2, 3, 4]:
-                            pairs.append(self.parce_pair(i, status, length))
+                        pairs = [self.parce_pair(i, status, length) for i in [1, 2, 3, 4]]
                         r.append({"interface": iface["interface"], "pairs": pairs})
             else:
                 diag = self.cli(f"interface {interface.replace('Ge ', 'GigabitEthernet ')}")
@@ -66,7 +64,6 @@ class Script(BaseScript):
                     status = match.group("status")
                     length = int(match.group("length")) * 100
                     pairs = []
-                    for i in [1, 2, 3, 4]:
-                        pairs.append(self.parce_pair(i, status, length))
+                    pairs.extend(self.parce_pair(i, status, length) for i in [1, 2, 3, 4])
                     r.append({"interface": interface, "pairs": pairs})
         return r

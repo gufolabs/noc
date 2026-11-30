@@ -98,6 +98,5 @@ class Script(BaseScript):
             items = self.rx_sep.split(match.group(1))
             for i in range(sfp_count):
                 sfp[i]["revision"] = items[i].strip()
-            for i in range(sfp_count):
-                res.append(sfp[i])
+            res.extend(sfp[i] for i in range(sfp_count))
         return res

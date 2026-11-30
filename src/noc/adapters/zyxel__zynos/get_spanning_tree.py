@@ -69,8 +69,10 @@ class Script(BaseScript):
             config["MSTP"]["region"] = match.group("region")
             config["MSTP"]["revision"] = match.group("revision")
         # get instances and their vlans
-        for match in self.rx_inst_vlans.finditer(cmd):
-            instances.append({"id": match.group("id"), "vlans": match.group("vlans").rstrip(",")})
+        instances.extend(
+            {"id": match.group("id"), "vlans": match.group("vlans").rstrip(",")}
+            for match in self.rx_inst_vlans.finditer(cmd)
+        )
         # get instances' config and status
         for i in instances:
             cmd = self.cli(f"show mstp instance {i['id']}")

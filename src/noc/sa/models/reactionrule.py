@@ -417,9 +417,7 @@ class ReactionRule(Document):
     )
     def get_matcher(self) -> Callable | None:
         """Build matcher structure"""
-        expr = []
-        for mr in self.conditions or []:
-            expr.append(mr.get_match_expr())
+        expr = [mr.get_match_expr() for mr in self.conditions or []]
         # AND
         for mf in self.field_data or []:
             e = mf.get_match_expr()

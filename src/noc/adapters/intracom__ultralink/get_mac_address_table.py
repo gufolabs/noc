@@ -22,23 +22,23 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         fdb = []
         cli = self.cli("get fdb dynamic")
-        for match in self.rx_mac.finditer(cli):
-            fdb.append(
-                {
-                    "vlan_id": match.group("vlan"),
-                    "mac": match.group("mac"),
-                    "interfaces": [match.group("port")],
-                    "type": "D",
-                }
-            )
+        fdb.extend(
+            {
+                "vlan_id": match.group("vlan"),
+                "mac": match.group("mac"),
+                "interfaces": [match.group("port")],
+                "type": "D",
+            }
+            for match in self.rx_mac.finditer(cli)
+        )
         cli = self.cli("get fdb static")
-        for match in self.rx_mac.finditer(cli):
-            fdb.append(
-                {
-                    "vlan_id": match.group("vlan"),
-                    "mac": match.group("mac"),
-                    "interfaces": [match.group("port")],
-                    "type": "S",
-                }
-            )
+        fdb.extend(
+            {
+                "vlan_id": match.group("vlan"),
+                "mac": match.group("mac"),
+                "interfaces": [match.group("port")],
+                "type": "S",
+            }
+            for match in self.rx_mac.finditer(cli)
+        )
         return fdb

@@ -154,11 +154,11 @@ class Model(metaclass=ModelBase):
 
     @classmethod
     def get_materialized_columns(cls) -> list[str]:
-        r = []
-        for field in cls._meta.ordered_fields:
-            if isinstance(field, MaterializedField):
-                r.append(field.name)
-        return r
+        return [
+            field.name  # type: ignore[misc]
+            for field in cls._meta.ordered_fields
+            if isinstance(field, MaterializedField)
+        ]
 
     @classmethod
     def get_create_fields_sql(cls):
@@ -239,17 +239,17 @@ class Model(metaclass=ModelBase):
         """
         c = False  # Changed indicator
         # Get existing columns
-        existing = {}
-        for name, type in connect.execute(
-            f"""
-            SELECT name, type
-            FROM system.columns
-            WHERE
-              database='{config.clickhouse.db}'
-              AND table='{table_name}'
-            """,
-        ):
-            existing[name] = type
+        existing = dict(
+            connect.execute(
+                f"""
+                SELECT name, type
+                FROM system.columns
+                WHERE
+                  database='{config.clickhouse.db}'
+                  AND table='{table_name}'
+                """
+            )
+        )
         # Check
         after = None
         for field_name, db_type in cls.iter_create_sql():

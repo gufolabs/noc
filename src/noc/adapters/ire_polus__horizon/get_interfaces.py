@@ -25,7 +25,7 @@ class Script(BaseScript):
             cached=True,
         )
         components = Component.from_params(cu_params["params"])
-        for c_name, c in components.items():
+        for c_name in components:
             if not c_name.startswith("Port"):
                 continue
             if c_name not in r:

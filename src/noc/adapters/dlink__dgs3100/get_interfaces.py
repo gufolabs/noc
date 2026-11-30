@@ -74,8 +74,7 @@ class Script(BaseScript):
                 c = self.cli("show lldp ports")
             except self.CLISyntaxError:
                 raise self.NotSupportedError()
-            for match in self.rx_lldp.finditer(c):
-                lldp.append(match.group("ipif"))
+            lldp.extend(match.group("ipif") for match in self.rx_lldp.finditer(c))
 
         descriptions = {}
         d = self.cli("show ports descr all")
@@ -93,9 +92,7 @@ class Script(BaseScript):
             untagged_ports = self.expand_interface_range(
                 self.profile.open_brackets(match.group("untagged_ports"))
             )
-            for p in members:
-                if p not in untagged_ports:
-                    tagged_ports.append(p)
+            tagged_ports.extend(p for p in members if p not in untagged_ports)
             vlans.append(
                 {
                     "vlan_id": int(match.group("vlan_id")),

@@ -16,14 +16,13 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     def migrate(self) -> None:
         db = self.mongo_db
-        bulk = []
-        for d in db.noc.fm.uptimes.find({}):
-            bulk.append(
-                UpdateOne(
-                    {"_id": d["_id"]},
-                    {"$set": {"last_value": float((d["last"] - d["start"]).total_seconds())}},
-                )
+        bulk = [
+            UpdateOne(
+                {"_id": d["_id"]},
+                {"$set": {"last_value": float((d["last"] - d["start"]).total_seconds())}},
             )
+            for d in db.noc.fm.uptimes.find({})
+        ]
         if bulk:
             print("Commiting changes to database")
             try:

@@ -35,6 +35,5 @@ class Script(BaseScript):
     def execute_cli(self):
         r = []
         vlans = self.cli("show vlan", cached=True)
-        for match in self.rx_vlan.finditer(vlans):
-            r.append(match.groupdict())
+        r.extend(match.groupdict() for match in self.rx_vlan.finditer(vlans))
         return r

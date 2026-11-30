@@ -22,10 +22,7 @@ class Migration(BaseMigration):
         setting_map = {v: k for k, v in LABEL_MODELS.items()}
         unset_s = dict.fromkeys(LABEL_MODELS.values(), 1)
         for ll in l_coll.find():
-            allow_models = []
-            for ff in setting_map:
-                if ll.get(ff):
-                    allow_models.append(setting_map[ff])
+            allow_models = [setting_map[ff] for ff in setting_map if ll.get(ff)]
             bulk.append(
                 UpdateOne(
                     {"_id": ll["_id"]}, {"$set": {"allow_models": allow_models}, "$unset": unset_s}

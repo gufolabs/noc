@@ -2003,9 +2003,7 @@ class CorrelatorService(BaseService):
             count = len(self.status_changes)
             if not count:
                 continue
-            r = []
-            for _ in range(count):
-                r.append(self.status_changes.popleft())
+            r = [self.status_changes.popleft() for _ in range(count)]
             self.logger.info("Updating %d statuses", len(r))
             try:
                 ManagedObjectStatus.update_status_bulk(r, update_jobs=True)

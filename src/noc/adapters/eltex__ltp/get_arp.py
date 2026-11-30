@@ -25,6 +25,5 @@ class Script(BaseScript):
         r = []
         with self.profile.switch(self):
             arp = self.cli("show ip arp table")
-            for match in self.rx_line.finditer(arp):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_line.finditer(arp))
         return r

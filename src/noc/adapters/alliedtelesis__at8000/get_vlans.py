@@ -18,6 +18,8 @@ class Script(BaseScript):
     def execute_cli(self):
         r = []
         v = self.cli("show vlan", cached=True)
-        for match in self.profile.rx_vlan.finditer(v):
-            r.append({"vlan_id": match.group("vlan_id"), "name": match.group("name")})
+        r.extend(
+            {"vlan_id": match.group("vlan_id"), "name": match.group("name")}
+            for match in self.profile.rx_vlan.finditer(v)
+        )
         return r

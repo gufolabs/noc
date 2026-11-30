@@ -259,9 +259,7 @@ class ReportMetricsDetailApplication(ExtApplication):
                 row["mac_counter"] = mac_counters.get(
                     (int(row["managed_object"]), row["iface_name"]), ""
                 )
-            res = []
-            for y in columns:
-                res.append(row.get(y, ""))
+            res = [row.get(y, "") for y in columns]
             r.append(res)
 
         filename = f"metrics_detail_report_{dt.datetime.now().strftime('%Y%m%d')}"

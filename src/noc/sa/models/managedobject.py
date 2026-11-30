@@ -1498,8 +1498,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                     """,
                     [chunk],
                 )
-                for o, status in cursor:
-                    s[o] = status
+                s.update(cursor)
         return s
 
     def get_inventory(self):
@@ -1568,13 +1567,12 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         """
         if isinstance(data, list):
             # Convert list to plain text
-            r = []
-            for d in sorted(data, key=operator.itemgetter("name")):
-                r.append(
-                    "==[ {} ]========================================\n{}".format(
-                        d["name"], d["config"]
-                    )
+            r = [
+                "==[ {} ]========================================\n{}".format(
+                    d["name"], d["config"]
                 )
+                for d in sorted(data, key=operator.itemgetter("name"))
+            ]
             data = "\n".join(r)
         # Wipe out unnecessary parts
         if self.config_filter_handler:
@@ -2786,8 +2784,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                 }
             )
         refs = [f"name:{mo.name.lower()}"]
-        for m in mo.iter_remote_mappings():
-            refs.append(RemoteSystem.clean_reference(m.remote_system, m.remote_id))
+        refs.extend(
+            RemoteSystem.clean_reference(m.remote_system, m.remote_id)
+            for m in mo.iter_remote_mappings()
+        )
         sensors = []
         for s in Sensor.objects.filter(managed_object=mo):
             cfg = Sensor.get_metric_config(s)
@@ -2977,9 +2977,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         # NOC modules
         from noc.core.scheduler.scheduler import Scheduler
 
-        updated = []
-        for w in to_watchers:
-            updated.append(ManagedObjectWatchers.from_item(self, w))
+        updated = [ManagedObjectWatchers.from_item(self, w) for w in to_watchers]
         if dry_run:
             return
         if updated:

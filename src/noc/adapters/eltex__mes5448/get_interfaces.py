@@ -54,33 +54,29 @@ class Script(BaseScript):
             for m in pc["members"]:
                 portchannel_members[m] = (i, t)
         # Get list of aggreged  interfaces
-        aggregated = []
-        for i in parse_table(self.cli("show port-channel all"), allow_wrap=True):
-            aggregated.append(i[0])
+        aggregated = [i[0] for i in parse_table(self.cli("show port-channel all"), allow_wrap=True)]
 
         # Get LLDP interfaces
-        lldp = []
-        for i in parse_table(self.cli("show lldp interface all")):
-            if i[2] == "Enabled" or i[3] == "Enabled":
-                lldp.append(i[0])
+        lldp = [
+            i[0]
+            for i in parse_table(self.cli("show lldp interface all"))
+            if i[2] == "Enabled" or i[3] == "Enabled"
+        ]
 
         # Get GVRP interfaces
-        gvrp = []
-        for i in parse_table(self.cli("show gvrp configuration all")):
-            if i[4] == "Enabled":
-                gvrp.append(i[0])
+        gvrp = [
+            i[0] for i in parse_table(self.cli("show gvrp configuration all")) if i[4] == "Enabled"
+        ]
 
         # Get STP interfaces
-        stp = []
-        for i in parse_table(self.cli("show spanning-tree active")):
-            if i[1] == "Enabled":
-                stp.append(i[0])
+        stp = [
+            i[0] for i in parse_table(self.cli("show spanning-tree active")) if i[1] == "Enabled"
+        ]
 
         # Get OSPF interfaces
-        ospf = []
-        for i in parse_table(self.cli("show ip ospf interface brief")):
-            if i[1] == "Enabled":
-                ospf.append(i[0])
+        ospf = [
+            i[0] for i in parse_table(self.cli("show ip ospf interface brief")) if i[1] == "Enabled"
+        ]
 
         interfaces = []
         # Get ifname and description

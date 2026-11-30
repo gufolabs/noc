@@ -20,7 +20,7 @@ class Script(BaseScript):
     rx_vlan = re.compile(r"vlan.\d+.id=(?P<vlan>\d+)", re.MULTILINE)
 
     def execute(self):
-        r = []
-        for match in self.rx_vlan.finditer(self.cli("cat /tmp/system.cfg")):
-            r.append({"vlan_id": int(match.group("vlan"))})
-        return r
+        return [
+            {"vlan_id": int(match.group("vlan"))}
+            for match in self.rx_vlan.finditer(self.cli("cat /tmp/system.cfg"))
+        ]

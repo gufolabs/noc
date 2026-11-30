@@ -96,15 +96,15 @@ class StaticMember(BaseModel):
             route = MessageRoute.get_by_id(method)
             if route:
                 method, route = "webhook", str(route.id)
-        for c in self.contact.split(","):
-            r.append(
-                NotificationContact(
-                    contact=c,
-                    method=method,
-                    time_pattern=self.time_pattern,
-                    route=route,
-                ),
+        r.extend(
+            NotificationContact(
+                contact=c,
+                method=method,
+                time_pattern=self.time_pattern,
+                route=route,
             )
+            for c in self.contact.split(",")
+        )
         return r
 
 
@@ -402,15 +402,15 @@ class NotificationGroup(NOCModel):
         ts = dt.datetime.now()
         # Collect other notifications
         for ngo in self.iter_static_members():
-            for c in ngo.contact.split(","):
-                if c not in contacts:
-                    contacts.append(
-                        NotificationContact(
-                            contact=c,
-                            method=ngo.notification_method,
-                            time_pattern=ngo.time_pattern,
-                        )
-                    )
+            contacts.extend(
+                NotificationContact(
+                    contact=c,
+                    method=ngo.notification_method,
+                    time_pattern=ngo.time_pattern,
+                )
+                for c in ngo.contact.split(",")
+                if c not in contacts
+            )
         if not self.subscription_settings:
             return contacts
         # Collect user notifications
@@ -626,9 +626,7 @@ class NotificationGroup(NOCModel):
         # get_contact
         n.watchers = [get_subscriber_id(w) for w in watchers]
         n.suppresses = [get_subscriber_id(w) for w in suppresses]
-        for x in n.suppresses:
-            if x not in n.watchers:
-                n.watchers.append(x)
+        n.watchers.extend(x for x in n.suppresses if x not in n.watchers)
         n.save()
         return n
 

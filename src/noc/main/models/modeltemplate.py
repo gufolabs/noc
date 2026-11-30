@@ -447,8 +447,7 @@ class ModelTemplate(Document):
                 continue
             if g not in r["static_service_groups"]:
                 r["static_service_groups"].append(g)
-        for k, v in data.items():
-            r[k] = v
+        r.update(data)
         if self.default_state:
             r["state"] = self.default_state
         if self.sticky:
@@ -480,10 +479,7 @@ class ModelTemplate(Document):
 
     def get_template_params(self) -> list[ParamItem]:
         """Get params defined on Template Form Setting"""
-        r = []
-        for p in self.params_form:
-            r.append(ParamItem(name=p.name, model_id=p.model_id))
-        return r
+        return [ParamItem(name=p.name, model_id=p.model_id) for p in self.params_form]
 
     @classmethod
     def normalize_value(cls, param: ParamItem, value: Any) -> Any:

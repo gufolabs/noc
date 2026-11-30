@@ -34,9 +34,7 @@ class Script(BaseScript):
             v = self.cli("ip arp show")
         except self.CLISyntaxError:
             v = self.cli("ip arp list")
-        for match in self.rx_arp1.finditer(v):
-            r.append(match.groupdict())
+        r.extend(match.groupdict() for match in self.rx_arp1.finditer(v))
         if not r:
-            for match in self.rx_arp2.finditer(v):
-                r.append(match.groupdict())
+            r.extend(match.groupdict() for match in self.rx_arp2.finditer(v))
         return r

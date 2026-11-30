@@ -102,9 +102,7 @@ class AuditTrailApplication(ExtApplication):
             return_raw=True,
         )
         data = orjson.loads(data)
-        out = []
-        for d in data["data"]:
-            out.append(self.instance_to_dict(d))
+        out = [self.instance_to_dict(d) for d in data["data"]]
         return self.response(
             {"total": cnt_data, "success": True, "data": out},
             status=self.OK,

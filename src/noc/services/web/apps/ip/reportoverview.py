@@ -177,8 +177,7 @@ class VRFNode(Node):
 
     def populate(self):
         root = Prefix.objects.get(vrf=self.vrf, prefix="0.0.0.0/0")
-        for p in root.children_set.order_by("prefix"):
-            self.children.append(PrefixNode(self.app, p))
+        self.children.extend(PrefixNode(self.app, p) for p in root.children_set.order_by("prefix"))
 
     def get_html(self):
         return f"<b>VRF {self.vrf.name}</b><br/>RD: {self.vrf.rd}"
@@ -206,8 +205,9 @@ class PrefixNode(Node):
     def populate(self):
         if not self.app.prefix_children.get(self.prefix.id):
             return
-        for p in self.prefix.children_set.order_by("prefix"):
-            self.children.append(PrefixNode(self.app, p))
+        self.children.extend(
+            PrefixNode(self.app, p) for p in self.prefix.children_set.order_by("prefix")
+        )
 
     def get_html(self):
         r = [f"<b><u>{self.prefix.prefix}</u></b>"]
@@ -331,8 +331,7 @@ class ReportOverviewApplication(ReportApplication):
                     # Optimization
                     nodes.append(VRFNode(self, vrfs[0]))
             else:
-                for vrf in vrf_group.vrf_set.order_by("name"):
-                    nodes.append(VRFNode(self, vrf))
+                nodes.extend(VRFNode(self, vrf) for vrf in vrf_group.vrf_set.order_by("name"))
         # Render tree
         max_level = max(n.get_depth() for n in nodes)
         r = [CSS, "<table>"]

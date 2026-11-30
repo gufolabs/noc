@@ -269,9 +269,7 @@ class AlarmRule(Document):
 
     def get_matcher(self) -> Callable:
         """"""
-        expr = []
-        for r in self.match:
-            expr.append(r.get_match_expr())
+        expr = [r.get_match_expr() for r in self.match]
         if len(expr) == 1:
             return build_matcher(expr[0])
         return build_matcher({"$or": expr})
@@ -284,11 +282,7 @@ class AlarmRule(Document):
 
     @classmethod
     def get_by_alarm(cls, alarm) -> list[AlarmRule]:
-        r = []
-        for ar in AlarmRule.objects.filter(is_active=True):
-            if ar.is_match(alarm):
-                r.append(ar)
-        return r
+        return [ar for ar in AlarmRule.objects.filter(is_active=True) if ar.is_match(alarm)]
 
     @classmethod
     def get_config(cls, rule: AlarmRule):

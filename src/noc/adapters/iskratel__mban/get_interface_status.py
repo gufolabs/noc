@@ -29,8 +29,8 @@ class Script(BaseScript):
         cmd = "show interface"
         if interface is not None:
             cmd += f" interface {interface}"
-        for match in self.rx_port.finditer(self.cli(cmd)):
-            r.append(
-                {"interface": match.group("port"), "status": match.group("oper_status") != "No"}
-            )
+        r.extend(
+            {"interface": match.group("port"), "status": match.group("oper_status") != "No"}
+            for match in self.rx_port.finditer(self.cli(cmd))
+        )
         return r

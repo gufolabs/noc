@@ -17,9 +17,7 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         uc = self.mongo_db["noc.objectuplinks"]
         dc = self.mongo_db["noc.objectdata"]
-        bulk = []
-        for d in uc.find():
-            bulk.append(InsertOne({"_id": d["_id"], "uplinks": d.get("uplinks", [])}))
+        bulk = [InsertOne({"_id": d["_id"], "uplinks": d.get("uplinks", [])}) for d in uc.find()]
         if bulk:
             print("Commiting changes to database")
             try:

@@ -85,37 +85,36 @@ class MaintenanceApplication(ExtDocApplication):
 
     @api.get("(?P<id>[0-9a-f]{24})/objects/", access="read")
     def api_test(self, request: HttpRequest, id):
-        r = []
-        for mo in (
-            ManagedObject.objects.filter(is_managed=True, affected_maintenances__has_key=id)
+        r = [
+            {
+                "id": mo["id"],
+                "name": mo["name"],
+                "is_managed": mo["is_managed"],
+                "profile": Profile.get_by_id(mo["profile"]).name,
+                "address": mo["address"],
+                "description": mo["description"],
+                "labels": [
+                    {
+                        "id": ll.name,
+                        "is_protected": ll.is_protected,
+                        "scope": ll.scope,
+                        "name": ll.name,
+                        "value": ll.value,
+                        "badges": ll.badges,
+                        "bg_color1": f"#{ll.bg_color1:06x}",
+                        "fg_color1": f"#{ll.fg_color1:06x}",
+                        "bg_color2": f"#{ll.bg_color2:06x}",
+                        "fg_color2": f"#{ll.fg_color2:06x}",
+                    }
+                    for ll in Label.objects.filter(name__in=mo["labels"])
+                ],
+            }
+            for mo in ManagedObject.objects.filter(
+                is_managed=True, affected_maintenances__has_key=id
+            )
             .values("id", "name", "is_managed", "profile", "address", "description", "labels")
             .distinct()
-        ):
-            r.append(
-                {
-                    "id": mo["id"],
-                    "name": mo["name"],
-                    "is_managed": mo["is_managed"],
-                    "profile": Profile.get_by_id(mo["profile"]).name,
-                    "address": mo["address"],
-                    "description": mo["description"],
-                    "labels": [
-                        {
-                            "id": ll.name,
-                            "is_protected": ll.is_protected,
-                            "scope": ll.scope,
-                            "name": ll.name,
-                            "value": ll.value,
-                            "badges": ll.badges,
-                            "bg_color1": f"#{ll.bg_color1:06x}",
-                            "fg_color1": f"#{ll.fg_color1:06x}",
-                            "bg_color2": f"#{ll.bg_color2:06x}",
-                            "fg_color2": f"#{ll.fg_color2:06x}",
-                        }
-                        for ll in Label.objects.filter(name__in=mo["labels"])
-                    ],
-                }
-            )
+        ]
 
         out = {"total": len(r), "success": True, "data": r}
         return self.response(out, status=self.OK)

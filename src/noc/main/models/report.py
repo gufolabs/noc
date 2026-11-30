@@ -354,18 +354,17 @@ class Report(Document):
         return self.get_config()
 
     def get_config(self, pref_lang: str | None = None) -> ReportConfig:
-        params = []
-        for p in self.parameters:
-            params.append(
-                Parameter(
-                    name=p.name,
-                    alias=p.label,
-                    type=p.type,
-                    required=p.required,
-                    default_value=p.default,
-                    model_id=p.model_id,
-                )
+        params = [
+            Parameter(
+                name=p.name,
+                alias=p.label,
+                type=p.type,
+                required=p.required,
+                default_value=p.default,
+                model_id=p.model_id,
             )
+            for p in self.parameters
+        ]
         b_format_cfg = {}
         for bf in self.bands_format:
             columns = []

@@ -89,9 +89,10 @@ class Script(BaseScript):
             else:
                 block = block[0]
             p = {}
-            ifaces = []
-            for iface in self.rx_l2vc_iface.finditer(block):
-                ifaces.append(self.profile.convert_interface_name(iface.group("iface_name")))
+            ifaces = [
+                self.profile.convert_interface_name(iface.group("iface_name"))
+                for iface in self.rx_l2vc_iface.finditer(block)
+            ]
             # vsi, pwsignal, iface = block.split("\n\n")
             # for b in block.split("\n\n"):
             p.update(parse_kv(self.vsi_instance_map, block))

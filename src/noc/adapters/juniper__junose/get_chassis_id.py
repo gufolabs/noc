@@ -31,8 +31,7 @@ class Script(BaseScript):
         macs = []
         slots = []
         v = self.cli("show hardware | begin Adapters")
-        for match in self.rx_slot.finditer(v):
-            slots.append(match.groupdict())
+        slots.extend(match.groupdict() for match in self.rx_slot.finditer(v))
         for match in self.rx_mac.finditer(v):
             slot = match.group("slot")
             for s in slots:

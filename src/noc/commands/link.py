@@ -73,9 +73,7 @@ class Command(BaseCommand):
         i = defaultdict(list)
         for li in link.interfaces:
             i[li.managed_object].append(li)
-        r = []
-        for mo in i:
-            r.append(", ".join(format_interface(li) for li in i[mo]))
+        r = [", ".join(format_interface(li) for li in i[mo]) for mo in i]
         rlink = " --- ".join(r)
         if show_method:
             rlink += f" [{link.discovery_method}]"

@@ -33,11 +33,12 @@ async def bulk_ping(req: PingRequest):
                 if not req.addresses:
                     break  # Done
                 address = req.addresses.pop(0)
-            rtt_list = []
-            async for rtt in ping.iter_rtt(
-                address, interval=config.bh.bulk_ping_interval, count=req.n
-            ):
-                rtt_list.append(rtt)
+            rtt_list = [
+                rtt
+                async for rtt in ping.iter_rtt(
+                    address, interval=config.bh.bulk_ping_interval, count=req.n
+                )
+            ]
             result.append({"address": address, "rtt": rtt_list})
 
     timeout = req.timeout or config.bh.bulk_ping_timeout

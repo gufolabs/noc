@@ -31,14 +31,17 @@ class Script(BaseScript):
             members = []
             if self.is_version_gte_6_3_4:
                 data1 = self.cli(f"show linkagg {int(port)} port")
-                for match1 in self.rx_line1.finditer(data1):
-                    members.append(match1.group("interface"))
+                members.extend(
+                    match1.group("interface") for match1 in self.rx_line1.finditer(data1)
+                )
             else:
                 if not data1:
                     data1 = self.cli("show linkagg port")
-                for match1 in self.rx_line2.finditer(data1):
-                    if int(match1.group("port")) == port:
-                        members.append(match1.group("interface"))
+                members.extend(
+                    match1.group("interface")
+                    for match1 in self.rx_line2.finditer(data1)
+                    if int(match1.group("port")) == port
+                )
             r.append(
                 {
                     "interface": f"{int(port)}",

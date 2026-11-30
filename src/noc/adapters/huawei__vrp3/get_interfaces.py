@@ -98,9 +98,7 @@ class Script(BaseScript):
         if self.is_ma5103:
             return self.get_ma5103()
 
-        vlans = []
-        for v in self.scripts.get_vlans():
-            vlans.append(v["vlan_id"])
+        vlans = [v["vlan_id"] for v in self.scripts.get_vlans()]
         iface = {
             "name": "FE:0/0/1",
             "hints": ["noc::topology::direction::nni"],

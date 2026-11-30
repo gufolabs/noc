@@ -38,8 +38,7 @@ class Migration(BaseMigration):
                 {"$set": {"state": bson.ObjectId("5a17f61b1bb6270001bd0328")}},
             ),
         ]
-        for s in s_map:
-            bulk.append(UpdateMany({"state": s}, {"$set": {"state": s_map[s]}}))
+        bulk.extend(UpdateMany({"state": s}, {"$set": {"state": s_map[s]}}) for s in s_map)
         # Missing state -> Free
         state = bson.ObjectId("5a17f61b1bb6270001bd0328")
         bulk.append(UpdateMany({"state": {"$exists": False}}, {"$set": {"state": state}}))

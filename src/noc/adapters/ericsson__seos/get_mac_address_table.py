@@ -26,14 +26,14 @@ class Script(BaseScript):
             cmd += f" vlan {vlan}"
         r = []
         t = parse_table(cmd, footer="^show mac-address-table")
-        for i in t:
-            if is_int(i[0]):
-                r.append(
-                    {
-                        "vlan_id": i[0],
-                        "mac": i[1],
-                        "interfaces": [self.profile.convert_interface_name(i[4])],
-                        "type": "D" if i[2] == "learned" else "S",
-                    }
-                )
+        r.extend(
+            {
+                "vlan_id": i[0],
+                "mac": i[1],
+                "interfaces": [self.profile.convert_interface_name(i[4])],
+                "type": "D" if i[2] == "learned" else "S",
+            }
+            for i in t
+            if is_int(i[0])
+        )
         return r

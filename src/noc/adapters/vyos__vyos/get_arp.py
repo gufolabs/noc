@@ -23,7 +23,5 @@ class Script(BaseScript):
         v = self.cli(cmd)
         r = []
         t = parse_table(v)
-        for i in t:
-            if i[2] != "":
-                r.append({"ip": i[0], "mac": i[2], "interface": i[1]})
+        r.extend({"ip": i[0], "mac": i[2], "interface": i[1]} for i in t if i[2] != "")
         return r

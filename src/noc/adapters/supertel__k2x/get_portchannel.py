@@ -80,8 +80,7 @@ class Script(BaseScript):
                         for iface in ifaces:
                             if "-" in iface:
                                 R = iface.split("-")
-                                for i in range(int(R[0]), int(R[1]) + 1):
-                                    memb.append("g" + str(i))
+                                memb.extend("g" + str(i) for i in range(int(R[0]), int(R[1]) + 1))
                             else:
                                 memb.append("g" + iface)
                     else:

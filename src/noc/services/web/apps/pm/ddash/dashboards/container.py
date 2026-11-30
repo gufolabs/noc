@@ -72,9 +72,7 @@ class ContainerDashboard(JinjaDashboard):
         return self.object_data
 
     def get_context(self):
-        bi_ids = []
-        for o in self.object:
-            bi_ids.append({"id": o.bi_id, "name": o.name})
+        bi_ids = [{"id": o.bi_id, "name": o.name} for o in self.object]
         return {
             "bi_ids": bi_ids,
             "container_path": self.object_data["container_path"],

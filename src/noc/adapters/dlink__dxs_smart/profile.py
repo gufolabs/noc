@@ -130,8 +130,10 @@ class Profile(BaseProfile):
         descr = []
         try:
             c = script.cli("show ports description", cached=True)
-            for match in self.rx_descr.finditer(c):
-                descr.append({"port": match.group("port"), "descr": match.group("descr").strip()})
+            descr.extend(
+                {"port": match.group("port"), "descr": match.group("descr").strip()}
+                for match in self.rx_descr.finditer(c)
+            )
         except script.CLISyntaxError:
             pass
         objects = []
@@ -142,21 +144,21 @@ class Profile(BaseProfile):
                 c = script.cli("show ports", cached=True)
         except script.CLISyntaxError:
             raise script.NotSupportedError()
-        for match in self.rx_port.finditer(c):
-            objects.append(
-                {
-                    "port": match.group("port"),
-                    "admin_state": match.group("admin_state") == "Enabled",
-                    "admin_speed": match.group("admin_speed"),
-                    "admin_duplex": match.group("admin_duplex"),
-                    "admin_flowctrl": match.group("admin_flowctrl"),
-                    "status": match.group("status") is None,
-                    "speed": match.group("speed"),
-                    "duplex": match.group("duplex"),
-                    "flowctrl": match.group("flowctrl"),
-                    "mdix": match.group("mdix"),
-                }
-            )
+        objects.extend(
+            {
+                "port": match.group("port"),
+                "admin_state": match.group("admin_state") == "Enabled",
+                "admin_speed": match.group("admin_speed"),
+                "admin_duplex": match.group("admin_duplex"),
+                "admin_flowctrl": match.group("admin_flowctrl"),
+                "status": match.group("status") is None,
+                "speed": match.group("speed"),
+                "duplex": match.group("duplex"),
+                "flowctrl": match.group("flowctrl"),
+                "mdix": match.group("mdix"),
+            }
+            for match in self.rx_port.finditer(c)
+        )
         prev_port = None
         ports = []
         for i in objects:
@@ -216,9 +218,7 @@ class Profile(BaseProfile):
                 tagged_ports = []
                 member_ports = script.expand_interface_range(match.group("member_ports"))
                 untagged_ports = script.expand_interface_range(match.group("untagged_ports"))
-                for port in member_ports:
-                    if port not in untagged_ports:
-                        tagged_ports.append(port)
+                tagged_ports.extend(port for port in member_ports if port not in untagged_ports)
                 vlans.append(
                     {
                         "vlan_id": int(match.group("vlan_id")),

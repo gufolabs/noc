@@ -1001,8 +1001,10 @@ class ModelConnectionsCache(Document):
         """
         nc = []
         for m in ObjectModel.objects.all():
-            for c in m.connections:
-                nc.append({"type": c.type.id, "gender": c.gender, "model": m.id, "name": c.name})
+            nc.extend(
+                {"type": c.type.id, "gender": c.gender, "model": m.id, "name": c.name}
+                for c in m.connections
+            )
         collection = ModelConnectionsCache._get_collection()
         collection.drop()
         if nc:

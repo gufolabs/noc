@@ -573,11 +573,8 @@ class Script(BaseScript):
         return fi
 
     def execute_cli(self):
-        result = []
-
         fi = self.get_forwarding_instance()
-        for forw_instance in fi:
-            result.append(forw_instance)
+        result = list(fi)
         fi = self.get_managment_router()
         result.append(fi)
 

@@ -159,13 +159,13 @@ class GrafanaJsonDS(JsonDSAPI):
     ) -> list[dict[str, str]]:
         r = []
         if name == "metric":
-            for mt in MetricType.objects.filter(scope=metric):
-                r.append(
-                    {
-                        "label": mt.name,
-                        "value": str(mt.id),
-                    }
-                )
+            r.extend(
+                {
+                    "label": mt.name,
+                    "value": str(mt.id),
+                }
+                for mt in MetricType.objects.filter(scope=metric)
+            )
         elif name == "managed_object":
             return [
                 {"label": mo[0], "value": mo[1]}

@@ -58,9 +58,7 @@ class ChangeItem:
         for x in f1 or []:
             r.append(x)
             processed.add(x.field)
-        for x in f2 or []:
-            if x.field not in processed:
-                r.append(x)
+        r.extend(x for x in f2 or [] if x.field not in processed)
         return r
 
     def change(self, op: str, changed_fields: list[ChangeField], timestamp: float | None = None):

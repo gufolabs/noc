@@ -29,15 +29,14 @@ class Script(BaseScript):
             interface_status[s["interface"]] = s["status"]
 
         # Get ports in vlans
-        vlan_ports = []
-        for match in self.rx_vlan_ports.finditer(self.cli("show vlan", cached=True)):
-            vlan_ports.append(
-                {
-                    "vid": match.group("vid"),
-                    "tagged": self.expand_rangelist(match.group("tagged").replace(" ", ",")),
-                    "untagged": self.expand_rangelist(match.group("untagged").replace(" ", ",")),
-                }
-            )
+        vlan_ports = [
+            {
+                "vid": match.group("vid"),
+                "tagged": self.expand_rangelist(match.group("tagged").replace(" ", ",")),
+                "untagged": self.expand_rangelist(match.group("untagged").replace(" ", ",")),
+            }
+            for match in self.rx_vlan_ports.finditer(self.cli("show vlan", cached=True))
+        ]
 
         # Make a list of tags for each port
         port_tags = {}

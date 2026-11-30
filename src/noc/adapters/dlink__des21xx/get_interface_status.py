@@ -51,12 +51,10 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             raise self.NotSupportedError()
 
-        r = []
-        for match in self.rx_link.finditer(s):
-            r.append(
-                {
-                    "interface": match.group("interface").lstrip("0"),
-                    "status": match.group("status").lower() != "down",
-                }
-            )
-        return r
+        return [
+            {
+                "interface": match.group("interface").lstrip("0"),
+                "status": match.group("status").lower() != "down",
+            }
+            for match in self.rx_link.finditer(s)
+        ]

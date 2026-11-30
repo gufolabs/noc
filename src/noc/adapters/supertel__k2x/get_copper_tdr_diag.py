@@ -44,15 +44,14 @@ class Script(BaseScript):
                 length = int(match.group("length")) * 100
             else:
                 length = 0
-            pairs = []
-            for pair in [1, 2, 3, 4]:
-                pairs.append(
-                    {
-                        "pair": pair,
-                        "status": status[status_],
-                        "distance_cm": int(length),
-                        "variance_cm": self.variance,
-                    }
-                )
+            pairs = [
+                {
+                    "pair": pair,
+                    "status": status[status_],
+                    "distance_cm": int(length),
+                    "variance_cm": self.variance,
+                }
+                for pair in [1, 2, 3, 4]
+            ]
             r.append({"interface": match.group("interface"), "pairs": pairs})
         return r

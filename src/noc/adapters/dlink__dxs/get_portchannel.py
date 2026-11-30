@@ -26,13 +26,11 @@ class Script(BaseScript):
             t = self.cli("show link_aggregation")
         except self.CLISyntaxError:
             raise self.NotSupportedError()
-        r = []
-        for match in self.rx_trunk.finditer(t):
-            r.append(
-                {
-                    "interface": f"T{match.group('trunk')}",
-                    "members": self.expand_interface_range(match.group("members")),
-                    "type": "L" if match.group("type").lower() == "lacp" else "S",
-                }
-            )
-        return r
+        return [
+            {
+                "interface": f"T{match.group('trunk')}",
+                "members": self.expand_interface_range(match.group("members")),
+                "type": "L" if match.group("type").lower() == "lacp" else "S",
+            }
+            for match in self.rx_trunk.finditer(t)
+        ]

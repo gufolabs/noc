@@ -96,8 +96,7 @@ class EventAlarmRule:
             vars_transform.append(VarTransformRule.from_item(t))
             if t.name in a_vars:
                 a_vars.pop(t.name)
-        for v in a_vars:
-            vars_transform.append(VarTransformRule(name=v))
+        vars_transform.extend(VarTransformRule(name=v) for v in a_vars)
         # ctx_transforms
         r = cls(
             name=rule.name,

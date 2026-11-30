@@ -51,12 +51,12 @@ class Script(BaseScript):
 
         # Fallback to CLI
         arp = self.cli("ip arp status")
-        for match in self.rx_arp.finditer(arp):
-            r.append(
-                {
-                    "ip": match.group("ip"),
-                    "mac": match.group("mac"),
-                    "interface": match.group("interface"),
-                }
-            )
+        r.extend(
+            {
+                "ip": match.group("ip"),
+                "mac": match.group("mac"),
+                "interface": match.group("interface"),
+            }
+            for match in self.rx_arp.finditer(arp)
+        )
         return r
