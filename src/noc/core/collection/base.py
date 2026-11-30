@@ -450,8 +450,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         self.stdout.write(
             "[{}|{}] Creating {}\n".format(self.name, data["uuid"], data.get(self.name_field))
         )
-        o = self.model()
-        set_attrs(o, d)
+        o = self.model(**d)
         try:
             o.save()
             return True
@@ -503,8 +502,17 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         current_uuids = set(cs)
         new_uuids = set(cdata)
         changed = False
-        for u in new_uuids - current_uuids:
-            self.update_item(cdata[u].data)
+        # New items
+        added = new_uuids - current_uuids
+        if added:
+            if self._is_clean:
+                # On a clean install all records are new: insert them in a
+                # single bulk database operation instead of per-record saves
+                self.stdout.write(f"[{self.name}] Creating {len(added)} objects\n")
+                self.bulk_insert(cdata[u].data for u in added)
+            else:
+                for u in added:
+                    self.update_item(cdata[u].data)
             changed = True
         # Changed items
         for u in new_uuids & current_uuids:
@@ -536,6 +544,38 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         if changed:
             state = {u: cdata[u].hash for u in sorted(cdata)}
             self.save_state(state)
+
+    def bulk_insert(self, data: Iterable[dict[str, Any]]) -> None:
+        """
+        Bulk insert items into an empty database collection.
+
+        Used on clean installs: all records are new, so per-record lookups,
+        unique-constraint repair and save side effects are not needed.
+        Items that fail dereferencing are left in partial_errors and are
+        resolved by the regular sync pass.
+
+        Args:
+            data: Raw collection item data.
+        """
+        objs: list[DB_MODEL_INSTANCE] = []
+        for d in data:
+            try:
+                values = self.dereference(d)
+            except ValueError as e:
+                self.partial_errors[d["uuid"]] = str(e)
+                continue
+            objs.append(self.model(**values))
+        if objs:
+            self.bulk_create_objects(objs)
+
+    @abstractmethod
+    def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
+        """
+        Perform the actual bulk database insert.
+
+        Args:
+            objs: Model instances to insert.
+        """
 
     # ------------------------------------------------------------------
     # Install / bulk sync
@@ -579,6 +619,9 @@ class ModelCollection(BaseCollection[type[NOCModel]]):
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
         return self.model._json_collection.get("json_unique_fields", [])
 
+    def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
+        self.objects.bulk_create(objs, batch_size=1000)
+
 
 class DocumentCollection(BaseCollection[type[Document]]):
     """
@@ -604,6 +647,9 @@ class DocumentCollection(BaseCollection[type[Document]]):
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
         # _meta is a plain dict at runtime, TypedDict in stubs
         return cast("dict[str, Any]", self.model._meta).get("json_unique_fields", [])
+
+    def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
+        self.objects.insert(objs, load_bulk=False)
 
     def _find_name_field(self) -> str | None:
         if nf := super()._find_name_field():
