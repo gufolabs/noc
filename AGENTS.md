@@ -20,6 +20,12 @@ The codebase follows a modular architecture similar to Django apps — each "app
 - **Python docstrings:** Use Google Style. Document attributes, arguments, and return values where applicable.
 - **FastAPI responses:** Use `JSONResponse(content=data)`, not deprecated `ORJSONResponse`.
 
+## Commits
+
+- When asked to commit, write a single-line commit title only. Do not write a long body description — a separate independent review produces the detailed PR description.
+- Write the title in the imperative mood, clear and concise. Aim to fit within 100 characters.
+- If the change concerns a single subsystem, prefix the title with it: `ruff: ...`, `web: ...`.
+
 ## Validation
 
 - Run all development tools strictly inside the devcontainer via `./scripts/run-dev`.
