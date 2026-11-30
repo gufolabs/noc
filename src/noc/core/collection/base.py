@@ -649,6 +649,9 @@ class DocumentCollection(BaseCollection[type[Document]]):
         return cast("dict[str, Any]", self.model._meta).get("json_unique_fields", [])
 
     def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
+        # Insert skips per-record save, apply model-level field computation (e.g. full_name)
+        for o in objs:
+            o.clean()
         self.objects.insert(objs, load_bulk=False)
 
     def _find_name_field(self) -> str | None:
