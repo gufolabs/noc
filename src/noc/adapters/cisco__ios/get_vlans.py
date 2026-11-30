@@ -61,7 +61,7 @@ class Script(BaseScript):
             try:
                 vlans = self.cli("show vlans dot1q")
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
             r = []
             for match in self.rx_vlan_dot1q.finditer(vlans):
                 vlan_id = int(match.group("vlan_id"))
@@ -78,7 +78,7 @@ class Script(BaseScript):
         try:
             vlans = self.cli("show vlans")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_5350_vlans.finditer(vlans):
             vlan_id = int(match.group("vlan_id"))
             r.append({"vlan_id": vlan_id})

@@ -203,7 +203,7 @@ class Script(BaseScript):
                                 match.group("vlans").replace(";", ",")
                             )
                         else:
-                            raise self.NotSupportedError()
+                            raise self.NotSupportedError
                         break
             return [{"interfaces": interfaces}]
 
@@ -259,7 +259,7 @@ class Script(BaseScript):
                             sub["untagged_vlan"] = int(match.group("native_vlan"))
                             sub["tagged_vlans"] = self.expand_rangelist(match.group("vlans"))
                         else:
-                            raise self.NotSupportedError()
+                            raise self.NotSupportedError
                         break
             mac = self.scripts.get_chassis_id()[0].get("first_chassis_mac")
             c = self.cli("show interface ip")
@@ -346,7 +346,7 @@ class Script(BaseScript):
                 sub["untagged_vlan"] = int(match1.group("native_vlan"))
                 sub["tagged_vlans"] = self.expand_rangelist(match1.group("vlans"))
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             iface["subinterfaces"].append(sub)
             interfaces.append(iface)
         mac = self.profile.get_version(self)["mac"]

@@ -53,7 +53,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         v = v.replace("\n\n", "\n")
         for row in parse_table(v):
             if not row[0]:

@@ -34,4 +34,4 @@ class Script(BaseScript):
             mac = match.group("id")
             return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

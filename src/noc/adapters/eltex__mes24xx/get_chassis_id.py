@@ -32,4 +32,4 @@ class Script(BaseScript):
         match = self.rx_mac2.search(v)
         if match and "This bridge is the root" in v:
             return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

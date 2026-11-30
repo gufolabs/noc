@@ -32,7 +32,7 @@ class Script(BaseScript):
         elif status == "abnormal(unknown)":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         return {
             "pair": pair,
             "status": st,

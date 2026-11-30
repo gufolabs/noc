@@ -66,4 +66,4 @@ class Script(BaseScript):
                     "Serial Number": match.group("serial"),
                 },
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

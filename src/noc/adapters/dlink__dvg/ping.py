@@ -41,7 +41,7 @@ class Script(BaseScript):
         if result:
             r = {"success": result.group("success"), "count": result.group("count")}
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         stat = self.rx_stat.search(ping)
         if stat:
             r.update({"min": stat.group("min"), "avg": stat.group("avg"), "max": stat.group("max")})

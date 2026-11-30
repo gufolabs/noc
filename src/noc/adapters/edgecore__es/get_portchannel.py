@@ -59,4 +59,4 @@ class Script(BaseScript):
                     }
                 )
             return r
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

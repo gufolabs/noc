@@ -43,7 +43,7 @@ class Script(BaseScript):
             match = self.rx_dgs3100_nr.search(self.cli(cmd))
             dgs3100_no_reply = True
         if not match:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = {
             "success": match.group("success") if not dgs3100_no_reply else "0",
             "count": match.group("count"),

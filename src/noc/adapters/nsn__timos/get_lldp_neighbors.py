@@ -81,7 +81,7 @@ class Script(BaseScript):
         try:
             v = self.cli(f"show port {port} ethernet lldp remote-info")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         else:
             match_obj = self.rx_remote_info.search(v)
             pri = match_obj.groupdict()
@@ -108,7 +108,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show system lldp neighbor")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for line in v.splitlines():
             match = self.rx_some.search(line)
             if not match:

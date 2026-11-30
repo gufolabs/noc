@@ -32,7 +32,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show rep topology detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = []
         if not s.strip():
             return r

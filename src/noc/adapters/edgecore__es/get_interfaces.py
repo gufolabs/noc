@@ -76,7 +76,7 @@ class Script(BaseScript):
 
         # Tested only ES3510MA, ES3510, ES3526XAv2, ES3528M, ES3552M, ES4612
         if self.is_platform_4626:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         # Get interface status
         for p in self.scripts.get_interface_status():

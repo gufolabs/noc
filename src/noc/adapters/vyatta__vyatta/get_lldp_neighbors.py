@@ -25,7 +25,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp neighbors detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for l in v.splitlines():
             if ":" not in l:
                 continue

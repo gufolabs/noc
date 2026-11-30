@@ -49,7 +49,7 @@ class Script(BaseScript):
         try:
             s = self.cli(f"show ports {interface}", cached=True)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         return [
             {

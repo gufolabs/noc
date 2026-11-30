@@ -72,7 +72,7 @@ class Script(BaseScript):
                 # Found strange CLI syntax on Catalyst 4900
                 # Allow ONLY interface name or "detail"
                 # Need testing...
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
             for neigbor in v.split("----------\n"):
                 # Get remote port
                 match = self.rx_remote_port.search(neigbor)

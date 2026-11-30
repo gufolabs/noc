@@ -47,4 +47,4 @@ class Script(BaseScript):
                 for f, t in self.macs_to_ranges(macs)
             ]
 
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

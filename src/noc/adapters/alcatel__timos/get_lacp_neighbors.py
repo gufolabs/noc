@@ -25,12 +25,12 @@ class Script(BaseScript):
             try:
                 v = self.cli(f"show {lag['interface'].replace('-', ' ')} lacp-partner")
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
 
             try:
                 v_s = self.sys_id.findall(self.cli("show lag detail"))[0]
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
 
             m = {}
             is_table = False

@@ -28,7 +28,7 @@ class Script(BaseScript):
         try:
             s = self.cli(f"show optical-transceiver {interface}")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         r = []
         for match in self.rx_line.finditer(s):

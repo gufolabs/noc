@@ -86,7 +86,7 @@ class Script(BaseScript):
                         r["attributes"] = {}
                     r["attributes"]["Serial Number"] = match.group("serial").strip()
                 return r
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = {
             "vendor": "ZyXEL",
             "platform": platform,

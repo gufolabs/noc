@@ -31,7 +31,7 @@ class Script(BaseScript):
             try:
                 v = self.cli("show sprom backplane 1 | include MAC")
             except self.CLISyntaxError as e:
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
         try:
             v += "\n" + self.cli("show sprom fex all | include MAC")
         except self.CLISyntaxError:

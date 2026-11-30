@@ -37,7 +37,7 @@ class YandexGeocoder(BaseGeocoder):
             url.append(f"&apikey={urllib_quote(self.apikey)}")
         code, response = self.get("".join(url))
         if code == 429:
-            raise GeoCoderLimitExceeded()
+            raise GeoCoderLimitExceeded
         if code != 200:
             raise GeoCoderError(f"{code}: {response}")
         try:

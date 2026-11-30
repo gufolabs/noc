@@ -115,4 +115,4 @@ class Script(BaseScript):
         v = self.cli("show spanning-tree mst configuration")
         if v and not v.startswith("%"):
             return self.process_mstp()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

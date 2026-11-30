@@ -50,7 +50,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         if v.startswith("%"):
             # % LLDP is not enabled
             return []
@@ -75,7 +75,7 @@ class Script(BaseScript):
                 # Found strange CLI syntax on Catalyst 4900
                 # Allow ONLY interface name or "detail"
                 # Need testing...
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
             # Get remote port
             match = self.rx_remote_port.search(v)
             remote_port = match.group("remote_if")

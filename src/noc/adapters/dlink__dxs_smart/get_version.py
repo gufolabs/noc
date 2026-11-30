@@ -36,7 +36,7 @@ class Script(BaseScript):
             match = self.rx_snmp_ver.search(v)
             r["platform"] = match.group("platform")
         except self.snmp.TimeOutError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         try:
             s = self.cli("show switch", cached=True)
             match = self.rx_ver.search(s)
@@ -52,4 +52,4 @@ class Script(BaseScript):
             )
             return r
         except Exception as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e

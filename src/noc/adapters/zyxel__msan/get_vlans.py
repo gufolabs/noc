@@ -61,7 +61,7 @@ class Script(BaseScript):
         try:
             v = self.cli("lcman svlan show", cached=True)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_vlan3.finditer(v):
             vid = int(match.group("vlan_id"))
             if vid == 1:

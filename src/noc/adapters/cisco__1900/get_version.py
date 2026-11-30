@@ -46,4 +46,4 @@ class Script(BaseScript):
                 "version": match.group("version"),
                 "attributes": {"image": match.group("image")},
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

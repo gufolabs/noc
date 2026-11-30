@@ -36,7 +36,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp remote-device all")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         t = parse_table(v, allow_wrap=True)
         for i in t:
             interface = i[0]

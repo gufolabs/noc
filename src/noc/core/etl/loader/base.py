@@ -816,7 +816,7 @@ class BaseLoader:
                 value = mappings[value]
             except KeyError as e:
                 self.logger.warning("Deferred. Unknown map value: %s", value)
-                raise self.Deferred() from e
+                raise self.Deferred from e
         return value
 
     @classmethod
@@ -863,7 +863,7 @@ class BaseLoader:
             value = mappings[value]
         except KeyError as e:
             self.logger.info("Deferred. Unknown value %s:%s", r_model, value)
-            raise self.Deferred() from e
+            raise self.Deferred from e
         return self.chain.cache[r_model, value]
 
     def clean_int_reference(
@@ -883,7 +883,7 @@ class BaseLoader:
             value = int(mappings[value])
         except KeyError as e:
             self.logger.info("Deferred. Unknown value %s:%s", r_model, value)
-            raise self.Deferred() from e
+            raise self.Deferred from e
         return self.chain.cache[r_model, value]
 
     def clean_wf_state(self, workflow, state: str):

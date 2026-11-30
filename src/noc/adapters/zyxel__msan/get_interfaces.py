@@ -136,7 +136,7 @@ class Script(BaseScript):
                         if match1:
                             oper_status = match1.group("oper_status") != "down"
                         else:
-                            raise self.NotSupportedError()
+                            raise self.NotSupportedError
                     except self.CLISyntaxError:
                         has_enet = False
                         oper_status = admin_status

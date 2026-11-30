@@ -36,7 +36,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lacp internal")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         port = {}
         for block in self.split_group_re.split(v):
             table = False
@@ -51,7 +51,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lacp neighbor detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         is_block = False
         for block in self.split_group2_re.split(v)[1:]:
             if not is_block:

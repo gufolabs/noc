@@ -34,7 +34,7 @@ class BaseAuthBackend:
         :return: User name
         :raises LoginError: Authentication error
         """
-        raise self.LoginError()
+        raise self.LoginError
 
     def change_credentials(self, **kwargs):
         """

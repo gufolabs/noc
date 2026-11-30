@@ -27,7 +27,7 @@ class Script(BaseScript):
         try:
             data = self.cli("show dhcp_binding")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = []
         for match in self.rx_line.finditer(data.lower()):
             d = match.group("expire")

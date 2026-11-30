@@ -29,7 +29,7 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         if self.is_old_version:
             # No lldp on 3.02 and older
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = []
         i = {}
         try:

@@ -19,5 +19,5 @@ class Script(BaseScript):
         try:
             c = self.cli("show tech_support")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return smart_text(c, errors="ignore").encode()

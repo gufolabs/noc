@@ -104,4 +104,4 @@ class Script(BaseScript):
                 "version": version,
                 "attributes": {"Serial Number": serial},
             }
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

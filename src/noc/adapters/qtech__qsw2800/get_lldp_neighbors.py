@@ -37,7 +37,7 @@ class Script(BaseScript):
         try:
             lldp = self.cli("show lldp neighbors interface")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         for match in self.rx_int.finditer(lldp):
             if match.group("count") == 0:

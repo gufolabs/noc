@@ -22,5 +22,5 @@ class Script(BaseScript):
             else:
                 config = self.cli("display current-configuration")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return self.cleaned_config(config)

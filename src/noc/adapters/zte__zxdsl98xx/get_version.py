@@ -59,4 +59,4 @@ class Script(BaseScript):
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")
         return r
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

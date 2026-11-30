@@ -54,7 +54,7 @@ class Script(BaseScript):
                     elif i[9] == "10GBase-ER":
                         r["part_no"] = "NoName | Transceiver | 10G | SFP+ ER"
                     else:
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
                 if i[8]:
                     r["revision"] = i[8]
                 res.append(r)

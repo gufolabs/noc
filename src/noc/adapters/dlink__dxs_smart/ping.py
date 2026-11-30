@@ -27,6 +27,6 @@ class Script(BaseScript):
             cmd = f"ping {address}"
             match = self.rx_result.search(self.cli(cmd))
             if not match:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             return {"success": match.group("success"), "count": match.group("count")}
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

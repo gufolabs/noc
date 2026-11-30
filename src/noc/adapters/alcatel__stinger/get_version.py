@@ -28,7 +28,7 @@ class Script(BaseScript):
         v = self.cli("version")
         match = self.rx_ver.search(v)
         if not match:
-            raise self.UnexpectedResultError()
+            raise self.UnexpectedResultError
         return {
             "vendor": "Alcatel",
             "version": match.group("version"),

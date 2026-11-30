@@ -70,7 +70,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show aggregator-group detail")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         port_id_map = {
             x["interface"]: x["ifindex"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)

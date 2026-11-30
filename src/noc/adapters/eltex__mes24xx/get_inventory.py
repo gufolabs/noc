@@ -88,7 +88,7 @@ class Script(BaseScript):
                     elif code == "unknown":
                         part_no = "NoName | Transceiver | 1G | SFP"
                     else:
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
                 r["part_no"] = part_no
                 res.append(r)
         return res

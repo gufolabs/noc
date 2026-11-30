@@ -44,7 +44,7 @@ class Script(BaseScript):
         try:
             s = self.cli("sys sw portstatus")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_link.finditer(s):
             if interface is None:
                 r.append(
@@ -55,5 +55,5 @@ class Script(BaseScript):
                 if interface == iface:
                     r = [{"interface": iface, "status": match.group("status") == "1"}]
         if not r:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         return r

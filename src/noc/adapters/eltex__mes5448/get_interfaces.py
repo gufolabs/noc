@@ -137,7 +137,7 @@ class Script(BaseScript):
                 untagged = match.group("guntagged_vlan").strip()
                 tagged = match.group("gtagged_vlans").strip()
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             if not untagged:
                 untagged = 1
             if not tagged:

@@ -52,7 +52,7 @@ class Script(BaseScript):
                 v = self.cli(cmd)
             except self.CLISyntaxError as e:
                 # Not supported at all
-                raise self.NotSupportedError() from e
+                raise self.NotSupportedError from e
         for match in self.rx_line.finditer(v):
             interfaces = match.group("interfaces")
             if interfaces == "0" or interfaces.lower() == "cpu":

@@ -33,7 +33,7 @@ class Script(BaseScript):
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         match = self.rx_snmp_ver.search(v)
         if match is None:
-            raise self.snmp.TimeOutError()
+            raise self.snmp.TimeOutError
         return {
             "vendor": "Juniper",
             "platform": match.group("platform"),

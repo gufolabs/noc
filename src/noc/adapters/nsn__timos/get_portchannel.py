@@ -24,7 +24,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lag")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = []
         for match in self.rx_lag.finditer(v):
             i = {"interface": f"lag-{match.group('number')}", "members": [], "type": "L"}

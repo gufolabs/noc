@@ -236,7 +236,7 @@ class Script(BaseScript):
                                 sub["tagged_vlans"] = []
                     else:
                         # Need more examples
-                        raise self.NotSupportedError()
+                        raise self.NotSupportedError
             if iface["type"] == "aggregated" and match.group("agg_list"):
                 for i in match.group("agg_list").split():
                     ifname = self.profile.convert_interface_name(i)

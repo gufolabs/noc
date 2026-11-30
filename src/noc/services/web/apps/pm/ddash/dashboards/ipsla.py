@@ -23,7 +23,7 @@ class IPSLADashboard(JinjaDashboard):
     def resolve_object(self, object):
         o = ManagedObject.objects.filter(Q(id=object) | Q(bi_id=object))[:1]
         if not o:
-            raise self.NotFound()
+            raise self.NotFound
         return o[0]
 
     def get_context(self):

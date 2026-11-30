@@ -29,7 +29,7 @@ class Script(BaseScript):
     def execute_cli(self, vrf=None):
         if vrf:
             # only one vrf supported
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         s = self.cli("show arp")
         reply = []
         for l in s.split("\n"):

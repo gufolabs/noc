@@ -45,7 +45,7 @@ class Script(BaseScript):
         #    cmd+=" df-bit"
         match = self.rx_result.search(self.cli(cmd))
         if not match:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         return {
             "success": int(match.group("success")),
             "count": int(match.group("count")),

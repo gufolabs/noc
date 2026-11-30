@@ -40,7 +40,7 @@ class Script(BaseScript):
         cmd = f"{cmd} {address}"
         match = self.rx_result.search(self.cli(cmd))
         if not match:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         r = {"success": int(match.group("success")), "count": int(match.group("count"))}
         if match.group("min"):
             r["min"] = match.group("min")

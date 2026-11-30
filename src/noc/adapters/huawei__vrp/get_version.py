@@ -100,7 +100,7 @@ class Script(BaseScript):
             if r.search(s):
                 self.logger.debug("Match %d re", re_num)
                 return r
-        raise self.UnexpectedResultError()
+        raise self.UnexpectedResultError
 
     def fix_platform_name(self, platform):
         """

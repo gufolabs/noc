@@ -154,7 +154,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         if self.is_escom_l:
             return self.execute_l(v)
         return self.execute_n(v)

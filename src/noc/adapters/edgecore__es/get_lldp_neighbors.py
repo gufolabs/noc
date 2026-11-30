@@ -97,7 +97,7 @@ class Script(BaseScript):
     def execute_cli(self):
         # No lldp on 46xx
         if self.is_platform_46:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         ifs = []
         r = []

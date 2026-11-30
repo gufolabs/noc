@@ -38,7 +38,7 @@ class Script(BaseScript):
         try:
             v = self.cli("show lacp interfaces")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = []
         ifaces = self.rx_ifname.findall(v)
         for i in ifaces:

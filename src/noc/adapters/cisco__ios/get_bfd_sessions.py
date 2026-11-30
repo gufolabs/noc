@@ -67,7 +67,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show bfd neighbors details")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         s = self.rx_nl.sub("\n", s)
         # if self.rx_session_sep2.match(s):
         if "IPv4 Sessions" in s:

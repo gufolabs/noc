@@ -24,7 +24,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show version", cached=True)
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         return self.get_version(s, None)
 
     # 35xx

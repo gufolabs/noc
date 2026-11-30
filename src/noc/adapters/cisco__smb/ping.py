@@ -33,7 +33,7 @@ class Script(BaseScript):
             cmd += f" size {int(size)}"
         if df:
             # no such option in CLI:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         pr = self.cli(cmd)
         match = self.rx_result.search(pr)
         return {

@@ -38,7 +38,7 @@ class Script(BaseScript):
         try:
             ports = self.cli(cmd, obj_parser=self.parse_ports, cmd_next="n", cmd_stop="q")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
 
         r = []
         for i in ports:

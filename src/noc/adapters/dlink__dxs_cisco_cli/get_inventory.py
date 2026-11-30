@@ -46,7 +46,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show slots")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         for match in self.rx_dev.finditer(s):
             number = match.group("number")
             part_no = match.group("part_no")

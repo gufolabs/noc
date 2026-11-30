@@ -27,7 +27,7 @@ class ContainerDashboard(JinjaDashboard):
     def resolve_object(self, object):
         o = Object.get_by_id(object)
         if not o:
-            raise self.NotFound()
+            raise self.NotFound
         self.container = o
         return ManagedObject.objects.filter(container=o)
 

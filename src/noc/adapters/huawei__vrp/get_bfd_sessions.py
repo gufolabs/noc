@@ -60,7 +60,7 @@ class Script(BaseScript):
         try:
             s = self.cli("display bfd session all verbose")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r.extend(
             {
                 "remote_address": match.group("remote_address").strip(),

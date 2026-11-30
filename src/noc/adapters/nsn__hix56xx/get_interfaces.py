@@ -196,7 +196,7 @@ class Script(BaseScript):
                 iface["type"] = "SVI"
                 sub["vlan_ids"] = [int(ifname[2:])]
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             if match.group("mac"):
                 iface["mac"] = match.group("mac")
                 sub["mac"] = match.group("mac")

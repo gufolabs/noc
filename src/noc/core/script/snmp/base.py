@@ -245,8 +245,8 @@ class SNMP:
                 if self.timeouts_limit:
                     self.timeouts -= 1
                     if not self.timeouts:
-                        raise self.FatalTimeoutError() from e
-                raise self.TimeOutError() from e
+                        raise self.FatalTimeoutError from e
+                raise self.TimeOutError from e
             except SnmpAuthError as e:
                 self.logger.error("SNMPv3 Authentication error")
                 raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
@@ -328,7 +328,7 @@ class SNMP:
                     if filter(oid_, v):
                         result += 1
             except TimeoutError as e:
-                raise self.TimeOutError() from e
+                raise self.TimeOutError from e
             except SnmpAuthError as e:
                 self.logger.error("SNMPv3 Authentication error")
                 raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
@@ -421,7 +421,7 @@ class SNMP:
                     return result
                 except TimeoutError as e:
                     if not max_retries:
-                        raise self.TimeOutError() from e
+                        raise self.TimeOutError from e
                     max_retries -= 1
                 except SnmpAuthError as e:
                     self.logger.error("SNMPv3 Authentication error")

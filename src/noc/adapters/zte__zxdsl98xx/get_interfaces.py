@@ -155,7 +155,7 @@ class Script(BaseScript):
                 }
                 interfaces.append(i)
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
         try:
             v = self.cli("show ip host")
             match = self.rx_ip_host.search(v)

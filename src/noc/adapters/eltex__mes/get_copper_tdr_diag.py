@@ -36,7 +36,7 @@ class Script(BaseScript):
         elif status == "Not Support":
             st = "N"
         else:
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
         if distance is not None:
             return {
                 "pair": pair,

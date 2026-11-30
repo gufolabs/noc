@@ -22,7 +22,7 @@ class Script(BaseScript):
         try:
             s = self.cli("show name_server")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         r = {"nameservers": []}
         for l in s.splitlines():
             match = self.rx_res.search(l.strip())

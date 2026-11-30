@@ -67,20 +67,20 @@ class Script(BaseScript):
 
         # DES-1210-28, DES-1210-52, DES-1210-28/ME/A1
         if self.rx_not_supported1.search(platform):
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         # DES-3226, DES-3226L, DES-3226S, DES-3250TG
         if self.rx_not_supported2.search(platform):
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         # DES-3326, DES-3326S, DES-3326SR, DES-3350SR, DES-3350TG, DES-3352SR
         if self.rx_not_supported3.search(platform):
-            raise self.NotSupportedError()
+            raise self.NotSupportedError
 
         # Last resort
         try:
             config = self.cli("show config current_config")
         except self.CLISyntaxError as e:
-            raise self.NotSupportedError() from e
+            raise self.NotSupportedError from e
         config = self.strip_first_lines(config, 1)
         return self.cleaned_config(config)

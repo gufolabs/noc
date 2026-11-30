@@ -48,4 +48,4 @@ class Script(BaseScript):
         match = self.rx_result1.search(v)
         if match:
             return match.groupdict()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

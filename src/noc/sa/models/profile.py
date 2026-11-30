@@ -101,7 +101,7 @@ class Profile(Document):
         try:
             return loader.get_profile(self.name)()
         except TypeError as e:
-            raise SANoProfileError() from e
+            raise SANoProfileError from e
 
     @property
     def is_generic(self):

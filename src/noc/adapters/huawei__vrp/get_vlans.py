@@ -53,7 +53,7 @@ class Script(BaseScript):
                 tmp_vlan.append(vlan_id)
         if result:
             return sorted(result, key=lambda x: x["vlan_id"])
-        raise self.NotSupportedError()
+        raise self.NotSupportedError
 
     def execute_cli(self):
         # Try CLI

@@ -33,4 +33,4 @@ class Script(BaseScript):
     def execute_cli(self):
         if self.is_platform_5508:
             return self.execute_wlc5508()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

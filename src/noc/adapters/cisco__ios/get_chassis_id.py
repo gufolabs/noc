@@ -144,4 +144,4 @@ class Script(BaseScript):
             return self.execute_cat4000()
         if self.is_small_cat or self.is_platform_me3x00x:
             return self.execute_small_cat()
-        raise self.NotSupportedError()
+        raise self.NotSupportedError

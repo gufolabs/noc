@@ -156,7 +156,7 @@ class Script(BaseScript):
                 if match2:
                     sub["untagged_vlan"] = int(match2.group("native_vlan"))
             else:
-                raise self.NotSupportedError()
+                raise self.NotSupportedError
             iface["subinterfaces"].append(sub)
             interfaces.append(iface)
         v = self.cli("show ip interface brief")
