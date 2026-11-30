@@ -7,6 +7,7 @@
 
 # Python modules
 from http import HTTPStatus
+from typing import Annotated
 
 # Third-party modules
 from fastapi import APIRouter, Header, HTTPException
@@ -20,7 +21,7 @@ router = APIRouter()
 
 
 @router.post("/api/metricscollector/send")
-async def send(req: SendRequest, x_noc_agent_key: str | None = Header(None)) -> None:
+async def send(req: SendRequest, x_noc_agent_key: Annotated[str | None, Header()] = None) -> None:
     if not x_noc_agent_key:
         raise HTTPException(status_code=HTTPStatus.FORBIDDEN)
     svc = get_service()

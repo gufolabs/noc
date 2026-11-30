@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Annotated
+
 # Third-party modules
 from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 
@@ -22,7 +25,7 @@ router = APIRouter()
 
 
 @router.get("/api/ui/avatar/{user_id}", tags=["ui", "avatar"])
-def get_avatar(user_id: str, _: User = Depends(get_current_user)):
+def get_avatar(user_id: str, _: Annotated[User, Depends(get_current_user)]):
     avatar = Avatar.objects.filter(user_id=str(user_id)).first()
     if not avatar:
         raise HTTPException(status_code=404)
@@ -33,7 +36,10 @@ def get_avatar(user_id: str, _: User = Depends(get_current_user)):
 
 
 @router.post("/api/ui/avatar", response_model=StatusResponse, tags=["ui", "avatar"])
-def save_avatar(user: User = Depends(get_current_user), image: UploadFile = File(...)):
+def save_avatar(
+    user: Annotated[User, Depends(get_current_user)],
+    image: Annotated[UploadFile, File()],
+):
     async def read_file() -> bytes:
         return await image.read(config.web.max_avatar_size + 1)
 
@@ -56,9 +62,7 @@ def save_avatar(user: User = Depends(get_current_user), image: UploadFile = File
 
 
 @router.delete("/api/ui/avatar", response_model=StatusResponse, tags=["ui", "avatar"])
-def delete_avatar(
-    user: User = Depends(get_current_user),
-):
+def delete_avatar(user: Annotated[User, Depends(get_current_user)]):
     avatar = Avatar.objects.filter(user_id=str(user.id)).first()
     if avatar:
         avatar.delete()

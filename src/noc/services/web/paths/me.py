@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Annotated
+
 # Third-party modules
 from fastapi import APIRouter, Depends
 
@@ -19,7 +22,7 @@ router = APIRouter()
 
 
 @router.get("/api/ui/me", response_model=MeResponse, tags=["ui"])
-def get_me(user: User = Depends(get_current_user)):
+def get_me(user: Annotated[User, Depends(get_current_user)]):
     label_bg = get_avatar_bg_color(user.id)
     return MeResponse(
         id=str(user.id),

@@ -8,6 +8,7 @@
 # Python modules
 import codecs
 import logging
+from typing import Annotated
 from urllib.parse import quote
 
 # Third-party modules
@@ -64,12 +65,12 @@ def encode_user(user: str) -> str:
 @router.trace("/api/auth/auth/", tags=["auth"])
 async def auth(
     request: Request,
-    jwt_cookie: str | None = Cookie(None, alias=config.login.jwt_cookie_name),
-    private_token: str | None = Header(None, alias="Private-Token"),
-    authorization: str | None = Header(None, alias="Authorization"),
-    original_uri: str | None = Header(None, alias="X-Original-URI"),
-    remote_cert_subj: str | None = Header(None, alias="X-Remote-Cert-Subject"),
-    svc: LoginService = Depends(get_service),
+    svc: Annotated[LoginService, Depends(get_service)],
+    jwt_cookie: Annotated[str | None, Cookie(alias=config.login.jwt_cookie_name)] = None,
+    private_token: Annotated[str | None, Header(alias="Private-Token")] = None,
+    authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+    original_uri: Annotated[str | None, Header(alias="X-Original-URI")] = None,
+    remote_cert_subj: Annotated[str | None, Header(alias="X-Remote-Cert-Subject")] = None,
 ):
     """
     Authenticate request. Called via nginx's auth_proxy

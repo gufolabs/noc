@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from typing import Annotated
 
 # Third-party modules
 import jwt
@@ -20,7 +21,9 @@ router = APIRouter()
 
 
 @router.get("/api/login/is_logged/", tags=["login", "ext-ui"])
-async def is_logged(jwt_cookie: str | None = Cookie(None, alias=config.login.jwt_cookie_name)):
+async def is_logged(
+    jwt_cookie: Annotated[str | None, Cookie(alias=config.login.jwt_cookie_name)] = None,
+):
     """
     Check if user is logged
     """
