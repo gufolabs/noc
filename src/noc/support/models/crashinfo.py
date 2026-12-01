@@ -76,7 +76,7 @@ class Crashinfo(Document):
             try:
                 with f.open() as fh:
                     ci = orjson.loads(fh.read())
-            except Exception as why:
+            except (OSError, ValueError) as why:
                 logger.error("Unable to load and decode crashinfo %s: %s", u, why)
                 continue
             c = Crashinfo(
@@ -100,7 +100,7 @@ class Crashinfo(Document):
             try:
                 with path.open() as f:
                     return orjson.loads(f.read())
-            except Exception as why:
+            except (OSError, ValueError) as why:
                 logger.error("Unable to load and decode crashinfo %s: %s", self.uuid, why)
         return None
 

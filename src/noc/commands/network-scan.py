@@ -544,7 +544,7 @@ class Command(BaseCommand):
     def get_domain_name(ip_address):
         try:
             result = socket.gethostbyaddr(ip_address)
-        except Exception:
+        except socket.gaierror, socket.herror:
             return None
         return next(iter(result))
 

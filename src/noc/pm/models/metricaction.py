@@ -213,12 +213,12 @@ class MetricAction(Document):
             get_fn(self.compose_expression)
         except SyntaxError as e:
             raise ValidationError({"compose_expression": f"Syntax error {e}"}) from e
-        except Exception as e:
+        except AttributeError as e:
             raise ValidationError({"compose_expression": f"{e}"}) from e
 
         try:
             metric_fields = get_vars(self.compose_expression)
-        except Exception as e:
+        except (SyntaxError, AttributeError) as e:
             raise ValidationError({"compose_expression": str(e)}) from e
         inputs = [mi.metric_type for mi in self.compose_inputs]
         for m_f in metric_fields:

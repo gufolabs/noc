@@ -286,7 +286,7 @@ class Site:
                         ),
                         content_type="text/json; charset=utf-8",
                     )
-                except Exception:
+                except TypeError, RecursionError:
                     error_report(logger=app_logger)
                     r = HttpResponse(error_report(), status=500)
             r["Pragma"] = "no-cache"

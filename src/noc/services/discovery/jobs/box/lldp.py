@@ -8,6 +8,9 @@
 # Python modules
 from contextlib import suppress
 
+# Third-party modules
+from pymongo.errors import PyMongoError
+
 # NOC modules
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -153,7 +156,7 @@ class LLDPCheck(TopologyDiscoveryCheck):
             if len(i) == 1:
                 return i[0]
             return None
-        except Exception:
+        except PyMongoError:
             return None
 
     def get_interface_by_ifindex(self, ifindex, object):

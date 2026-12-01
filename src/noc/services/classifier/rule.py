@@ -256,7 +256,7 @@ class Rule:
             try:
                 rx_key = re.compile(cls.unhex_re(key_re), re.MULTILINE | re.DOTALL)
                 rxs.append(key_re)
-            except Exception as e:
+            except re.error as e:
                 msg = f"Error in '{key_re}': {e}"
                 raise InvalidPatternException(msg) from e
         # Process value pattern
@@ -266,7 +266,7 @@ class Rule:
             try:
                 rx_value = re.compile(cls.unhex_re(value_re), re.MULTILINE | re.DOTALL)
                 rxs.append(value_re)
-            except Exception as e:
+            except re.error as e:
                 msg = f"Error in '{value_re}': {e}"
                 raise InvalidPatternException(msg) from e
         # Save patterns

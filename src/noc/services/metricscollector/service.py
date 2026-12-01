@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # metricscollector service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -500,7 +500,7 @@ class MetricsCollectorService(BaseService):
     async def update_remote_system(self, data):
         try:
             cfg = RemoteSystemConfig.from_data(data)
-        except Exception:
+        except KeyError, TypeError, ValueError:
             return
         self.remote_system_config[data["id"]] = cfg
         self.remote_system_map[cfg.api_key] = cfg.id
@@ -516,7 +516,7 @@ class MetricsCollectorService(BaseService):
             return await self.update_remote_system(data)
         try:
             s = SourceConfig.from_data(data)
-        except Exception as e:
+        except (KeyError, TypeError, ValueError) as e:
             print(f"{data['id']} Error when processed source: {e}")
             return False
         if s.sensors or (s.id in self.source_configs and self.source_configs[s.id].sensors):
