@@ -14,7 +14,7 @@ The codebase follows a modular architecture similar to Django apps — each "app
 ## Code Conventions
 
 - **Ruff:** Code must pass `ruff check` and be formatted with `ruff format`.
-- **Copyright year:** When modifying a module, update the copyright year in its header (e.g., `# Copyright (C) 2007-2026 The NOC Project`) to the current year, if it has not already been updated for this year.
+- **Copyright year:** When modifying a module, update the copyright year in its header (e.g., `# Copyright (C) 2007-2026 The NOC Project`) by running `./scripts/run-dev ./scripts/update-copyright-year.py` with the list of changed files. Without arguments it processes the git staging area.
 - **Mypy:** Prefer type annotations, but avoid mass changes solely to satisfy `mypy` unless explicitly requested.
 - **`__init__.py`:** Only `/noc/__init__.py` may contain code (module loader). All others must be empty or contain only `# type: ignore`.
 - **Language:** English only in code, comments, docstrings, logs, CLI output, and configuration files.
