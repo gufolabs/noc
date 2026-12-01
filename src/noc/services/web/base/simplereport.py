@@ -173,6 +173,8 @@ class SafeString(str):
     Do not perform HTML quoting
     """
 
+    __slots__ = ()
+
 
 class TableColumn(ReportNode):
     """

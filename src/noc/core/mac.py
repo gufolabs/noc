@@ -69,6 +69,8 @@ class MAC(str):
     'AA:BB:CC:DD:EE:FF -- 00:11:22:33:44:55'
     """
 
+    __slots__ = ()
+
     def __new__(cls, mac: INPUT_TYPES):
         if isinstance(mac, MAC):
             return mac
