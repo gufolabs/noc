@@ -217,6 +217,7 @@ select = [
   "I", # isort
   "ICN", # flake8-import-conventions
   "INT", # flake8-gettext
+  "INP", # flake8-implicit-namespace
   "ISC", # flake8-implicit-str-concat
   "LOG", # flake8-logging
   "PERF", # Perflint
@@ -291,6 +292,15 @@ max-complexity = 12
   "D102", # Missing docstring in public method
   "D103", # Missing docstring in public function
   "D104", # Missing docstring in public package
+]
+"docs/**" = [
+  "INP001", # Standalone scripts, not packages
+]
+"examples/**" = [
+  "INP001", # Standalone scripts, not packages
+]
+"scripts/**" = [
+  "INP001", # Standalone scripts, not packages
 ]
 "tests/*.py" = [
   "D100", # Missing docstring in public module
