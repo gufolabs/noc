@@ -2,7 +2,7 @@
 # Vendor: Upvel
 # OS:     UP
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -48,7 +48,6 @@ class Profile(BaseProfile):
     def get_interface_names(self, name):
         """
         LLDP port format is number: 1, 17 etc...
-        :return:
         """
 
         return [

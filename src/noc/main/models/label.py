@@ -409,7 +409,6 @@ class Label(Document):
     def clean(self):
         """
         Deny rename Labels
-        :return:
         """
         if hasattr(self, "_changed_fields") and "name" in self._changed_fields:
             msg = "Rename label is not allowed operation"
@@ -448,10 +447,7 @@ class Label(Document):
             coll.update_many({"name": re.compile(f"{self.scope}::[^*].+")}, {"$set": settings})
 
     def on_delete(self):
-        """
-
-        :return:
-        """
+        """ """
         if self.is_wildcard and Label.objects.filter(name__startswith=self.name[:-1]).first():
             msg = "Cannot delete wildcard label with matched labels"
             raise ValueError(msg)
@@ -518,8 +514,9 @@ class Label(Document):
     def get_effective_settings(cls, label: str, include_current: bool = False) -> dict[str, Any]:
         """
         Returns dict with effective settings
-        :param label: Checked label name
-        :param include_current: Include current label settings
+        Args:
+            label: Checked label name
+            include_current: Include current label settings
         """
         # es = {ff: False for ff in cls._fields if ff[:2] in {"en", "bg", "fg"}}
         wildcards = cls.get_wildcards(label)
@@ -571,10 +568,9 @@ class Label(Document):
     ) -> list[str]:
         """
         Merge sets of labels, processing the scopes.
-
-        :param iter_labels: Iterator yielding lists of labels
-        :param add_wildcard: Add wildcard scope label
-        :return:
+        Args:
+            iter_labels: Iterator yielding lists of labels
+            add_wildcard: Add wildcard scope label
         """
         seen_scopes: set[str] = set()
         seen: set[str] = set()
@@ -600,7 +596,6 @@ class Label(Document):
     def iter_scopes(self) -> Iterable[str]:
         """
         Yields all scopes
-        :return:
         """
         r = []
         for p in self.name.split("::")[:-1]:
@@ -634,7 +629,6 @@ class Label(Document):
     ) -> Label | None:
         """
         Ensure label is exists, create when necessary
-        :return:
         """
         # if Label.objects.filter(name=name).first():  # Do not use get_by_name. Cached None !
         #     return  # Exists
@@ -673,7 +667,6 @@ class Label(Document):
     ) -> list[str]:
         """
         Yields all scopes
-        :return:
         """
         for ll in labels:
             cls.ensure_label(
@@ -686,7 +679,6 @@ class Label(Document):
     def _ensure_wildcards(self):
         """
         Create all necessary wildcards for a scoped labels
-        :return:
         """
         for scope in self.iter_scopes():
             # Ensure wildcard
@@ -704,7 +696,6 @@ class Label(Document):
     def get_matched_labels(self) -> list[str]:
         """
         Get list of matched labels for wildcard label
-        :return:
         """
         label = self.name
         if label.endswith("::*"):
@@ -718,7 +709,6 @@ class Label(Document):
     def get_match_regex_rules(self) -> dict[tuple[str, str], list[str]]:
         """
         Yields all scopes
-        :return:
         """
         r = defaultdict(list)  # model, field -> Regex List
         for ri in self.match_regex:
@@ -731,7 +721,6 @@ class Label(Document):
     def _refresh_prefixfilter_labels(self):
         """
         Recalculate labels on model
-        :return:
         """
         c_map = {"all": " AND ", "any": " OR "}
         logger.info("[%s] Refresh Prefix Filter", self.name)
@@ -768,7 +757,6 @@ class Label(Document):
     def _refresh_regex_labels(self):
         """
         Recalculate labels on model
-        :return:
         """
         r = self.get_match_regex_rules()
         for model_id in {mid for mid, _ in r}:
@@ -881,9 +869,8 @@ class Label(Document):
         ```
         which may yield a list of effective labels from related objects to form
         `effective_labels` field.
-
-        :param m_cls: Target model class
-        :return:
+        Args:
+            m_cls: Target model class
         """
 
         def on_pre_save(sender, instance=None, document=None, *args, **kwargs):
@@ -1019,12 +1006,11 @@ class Label(Document):
         If set remove_labels - remove labels from effective_labels field where set that
         if set both - replace remove_labels to add_labels for instances where set remove_labels
         If not set both - set effective_labels to empty array
-
-        :param model_id: Model ID
-        :param add_labels: Labels for add to effective_labels
-        :param remove_labels: Labels for remove from effective_labels
-        :param effective_only: Apply only effective labels field
-        :return:
+        Args:
+            model_id: Model ID
+            add_labels: Labels for add to effective_labels
+            remove_labels: Labels for remove from effective_labels
+            effective_only: Apply only effective labels field
         """
         model = get_model(model_id)
         if not hasattr(model, "effective_labels"):
@@ -1084,12 +1070,11 @@ class Label(Document):
         If set remove_labels - remove labels from effective_labels field where set that
         if set both - replace remove_labels to add_labels for instances where set remove_labels
         If not set both - set effective_labels to empty array
-
-        :param model_id: Model ID
-        :param add_labels: Labels for add to effective_labels
-        :param remove_labels: Labels for remove from effective_labels
-        :param effective_only: Apply only effective labels field
-        :return:
+        Args:
+            model_id: Model ID
+            add_labels: Labels for add to effective_labels
+            remove_labels: Labels for remove from effective_labels
+            effective_only: Apply only effective labels field
         """
         model = get_model(model_id)
         if not hasattr(model, "effective_labels"):
@@ -1121,10 +1106,10 @@ class Label(Document):
     ):
         """
         Add Labels on models effective_labels field
-        :param model_id: Model ID
-        :param labels: Labels for remove from effective_labels
-        :param instance_filters: Model instance filters list
-        :return:
+        Args:
+            model_id: Model ID
+            labels: Labels for remove from effective_labels
+            instance_filters: Model instance filters list
         """
         model = get_model(model_id)
         if is_document(model):
@@ -1141,10 +1126,10 @@ class Label(Document):
     ):
         """
         Remove labels from effective_labels field on models
-        :param model_id: Model ID
-        :param labels: Labels for remove from effective_labels
-        :param instance_filters: Model instance filters list
-        :return:
+        Args:
+            model_id: Model ID
+            labels: Labels for remove from effective_labels
+            instance_filters: Model instance filters list
         """
         model = get_model(model_id)
         if is_document(model):
@@ -1164,8 +1149,8 @@ class Label(Document):
     ) -> str | None:
         """
         Return Profile ID for labels if it support Labels Classification
-        :param labels: Labels for profile classification
-        :return:
+        Args:
+            labels: Labels for profile classification
         """
         # effective_labels = labels or Label.merge_labels(instance.iter_effective_labels(instance))
         logger.debug("[%s] Getting profile by labels: %s", str(profile_model), labels)
@@ -1233,10 +1218,11 @@ class Label(Document):
         sync_labels: bool = True,
     ):
         """
-        :param profile_model_id: Profile Model, that assigned
-        :param profile_field: Model profile field
-        :param sync_profile: Assigned profile by match rules
-        :param sync_labels: Expose profile labels to reference instances
+        Args:
+            profile_model_id: Profile Model, that assigned
+            profile_field: Model profile field
+            sync_profile: Assigned profile by match rules
+            sync_labels: Expose profile labels to reference instances
         """
 
         def on_pre_save(
@@ -1248,10 +1234,7 @@ class Label(Document):
             *args,
             **kwargs,
         ):
-            """
-
-            :return:
-            """
+            """ """
             profile_model = get_model(profile_model_id)
             if not hasattr(profile_model, "match_rules"):
                 # Dynamic classification not suported
@@ -1334,7 +1317,6 @@ class Label(Document):
     def filter_labels(cls, labels: list[str], pred: Callable) -> list[str]:
         """
         Filter labels satisfying predicate
-        :return:
         """
         if not labels:
             return []
@@ -1361,8 +1343,9 @@ class Label(Document):
     @classmethod
     def get_effective_regex_labels(cls, scope: str, value: str) -> list[str]:
         """
-        :param: scope - check `enable_<scope>` for filter enable regex
-        :param: value - string value for check
+        Args:
+            scope: check `enable_<scope>` for filter enable regex
+            value: string value for check
         """
         labels = []
         for rx, label in cls.get_regex_labels(scope):
@@ -1372,10 +1355,7 @@ class Label(Document):
 
     @classmethod
     def get_effective_prefixfilter_labels(cls, scope: str, value: str) -> list[str]:
-        """
-
-        :return:
-        """
+        """ """
         mq = m_Q()
         for pt, condition in PrefixTable.iter_match_prefix(value):
             # condition = "any" if condition != "=" else "all"
@@ -1392,10 +1372,7 @@ class Label(Document):
 
     @classmethod
     def get_effective_vlanfilter_labels(cls, scope: str, value: int | list[int]) -> list[str]:
-        """
-
-        :return:
-        """
+        """ """
         mq = m_Q()
         for vf, condition in VLANFilter.iter_match_vlanfilter(value):
             condition = "any" if condition != "=" else "all"
@@ -1414,7 +1391,8 @@ class Label(Document):
     @cachetools.cachedmethod(operator.attrgetter("_rx_labels_cache"), lock=lambda _: rx_labels_lock)
     def get_regex_labels(cls, scope: str) -> tuple[re.Pattern, str]:
         """
-        :param: scope - check `enable_<scope>` for filter enable regex
+        Args:
+            scope: check `enable_<scope>` for filter enable regex
         """
         rxs = []
         for ll in Label.objects.filter(
@@ -1438,10 +1416,10 @@ class Label(Document):
     ):
         """
         Update profile by match rule
-        :param model_profile_id: Profile model
-        :param profile_field: Field name for profile assigned
-        :param query_filter: Optional filter by list (field, value)
-        :return:
+        Args:
+            model_profile_id: Profile model
+            profile_field: Field name for profile assigned
+            query_filter: Optional filter by list (field, value)
         """
         model = get_model(model_id)
         if not model:
@@ -1491,10 +1469,10 @@ class Label(Document):
     ) -> tuple[str, str, str | None]:
         """
         Sync profile by match rule
-        :param model_id: Instance model_id
-        :param model_profile_id: Profile model
-        :param query_filter: Optional filter by list (field, value)
-        :return:
+        Args:
+            model_id: Instance model_id
+            model_profile_id: Profile model
+            query_filter: Optional filter by list (field, value)
         """
         model = get_model(model_id)
         if not model:
@@ -1541,9 +1519,10 @@ class Label(Document):
     ) -> tuple[str, str, str | None]:
         """
         Iterate over instance profile
-        :param model_id: Instance model_id
-        :param model_profile_id: Profile model
-        :param query_filter: Optional filter by list (field, value)
+        Args:
+            model_id: Instance model_id
+            model_profile_id: Profile model
+            query_filter: Optional filter by list (field, value)
         """
         model = get_model(model_id)
         if not model:

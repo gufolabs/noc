@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Russian address formating and parsing utilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,8 @@ rx_div_end = re.compile("^(.+) (сельсовет|муниципальный р
 def normalize_division(s):
     """
     Normalize division and split short name
-    :returns: (short name, name)
+    Returns:
+        (short name, name)
     """
     if isinstance(s, str):
         s = smart_text(s)

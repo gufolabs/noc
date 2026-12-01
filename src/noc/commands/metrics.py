@@ -95,7 +95,6 @@ class Command(BaseCommand):
         iface:<MONAME>::<IFACE_NAME>,
         mo:<MONAME>
         sla:<SLAPROBE_ID>
-        :return:
         """
         # NOC modules
         from noc.core.mongo.connection import connect
@@ -165,10 +164,7 @@ class Command(BaseCommand):
         end: dt.datetime | None = None,
         register_metric: bool = False,
     ):
-        """
-
-        :return:
-        """
+        """ """
         # NOC modules
         from noc.core.clickhouse.connect import connection
         from noc.pm.models.metrictype import MetricType
@@ -253,7 +249,6 @@ class Command(BaseCommand):
     ):
         """
         Test configured action
-        :return:
         """
         if end:
             end = parse(end)

@@ -274,11 +274,11 @@ class MetricAction(Document):
     ) -> GraphConfig | None:
         """
         Getting Graph config from MetricAction
-        :param prefix: NodeID prefix
-        :param enable_dump: Include DumpNode to config
-        :param rule_id: Set if apply action to rule
-        :param thresholds: Thresholds params
-        :return:
+        Args:
+            prefix: NodeID prefix
+            enable_dump: Include DumpNode to config
+            rule_id: Set if apply action to rule
+            thresholds: Thresholds params
         """
         # Configs
         node_configs = defaultdict(dict)

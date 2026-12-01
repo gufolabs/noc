@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Script(BaseScript):
     def is_high_speed(self, data, speed):
         """
         Detect should we check ifHighSpeed
-        :param data: dict with
-        :return:
+        Args:
+            data: dict with
         """
         return data.get("oper_status") and speed == self.HIGH_SPEED

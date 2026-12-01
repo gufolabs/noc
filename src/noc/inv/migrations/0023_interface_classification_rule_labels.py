@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Migrate Interface Classification Rules to labels
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -37,7 +37,6 @@ class InterfaceClassifierLabels:
     def get_cursor(cls):
         """
         Get PostgreSQL cursor
-        :return:
         """
         if not hasattr(cls, "_cursor"):
             # Third-party modules
@@ -161,10 +160,7 @@ class InterfaceClassifierLabels:
     def get_labels(
         self, match_rules: list[dict[str, Any]], rule_name: str | None = None
     ) -> list[str]:
-        """
-
-        :return:
-        """
+        """ """
         r = []
         for rule in match_rules:
             self.duplicate_counter += 1

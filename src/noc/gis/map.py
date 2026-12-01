@@ -122,8 +122,9 @@ class Map:
     def find_nearest(self, point, layers):
         """
         Find and return nearest object
-        :param point: GeoJSON Point or tuple of (longitude, latitude)
-        :param layers: List of layer instances or layer names
+        Args:
+            point: GeoJSON Point or tuple of (longitude, latitude)
+            layers: List of layer instances or layer names
         """
         # Normalize point
         if isinstance(point, tuple):

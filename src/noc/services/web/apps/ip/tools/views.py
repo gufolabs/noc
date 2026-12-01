@@ -46,7 +46,6 @@ class ToolsAppplication(Application):
     def api_index(self, request: HttpRequest, vrf_id, afi, prefix):
         """
         An index of tools available for block
-        :return:
         """
         vrf = self.get_object_or_404(VRF, id=int(vrf_id))
         prefix = self.get_object_or_404(Prefix, vrf=vrf, afi=afi, prefix=prefix)
@@ -70,7 +69,6 @@ class ToolsAppplication(Application):
         """
         Download block's allocated IPs in CSV format
         Columns are: ip,fqdn,description,tt
-        :return:
         """
 
         def to_utf8(x):
@@ -112,7 +110,6 @@ class ToolsAppplication(Application):
     def api_upload_axfr(self, request: HttpRequest, vrf_id, afi, prefix):
         """
         Import via zone transfer
-        :return:
         """
 
         def upload_axfr(data, zone):

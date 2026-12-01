@@ -2,7 +2,7 @@
 # Vendor: Juniper
 # OS:     JUNOSe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -58,7 +58,6 @@ class Profile(BaseProfile):
         Common forms are:
             X.Y.Z release-A.B
             X.Y.Z patch-A.B
-        :return:
         """
 
         def convert(v):
@@ -69,9 +68,9 @@ class Profile(BaseProfile):
     def generate_prefix_list(self, name, pl):
         """
         Generate prefix list.
-        :param name: Prefix list name
-        :param pl: List of (prefix, min len, max len)
-        :return:
+        Args:
+            name: Prefix list name
+            pl: List of (prefix, min len, max len)
         """
         me = f"ip prefix-list {name} permit %s"
         mne = f"ip prefix-list {name} permit %s le %d"

@@ -312,7 +312,6 @@ class InterfaceProfile(Document):
     def get_with_status_discovery(cls):
         """
         Get list of interface profile ids with status_discovery = True
-        :return:
         """
         return [
             x["_id"]
@@ -327,7 +326,6 @@ class InterfaceProfile(Document):
     ) -> MetricConfig:
         """
         Returns MetricConfig from .metrics field
-        :return:
         """
         return MetricConfig(m.metric_type, m.is_stored, m.interval or profile_interval)
 
@@ -379,7 +377,6 @@ class InterfaceProfile(Document):
     ) -> bool:
         """
         Check metric collected policy by interface status
-        :return:
         """
         if self.status_discovery == "d" or self.metric_collected_policy == "e":
             return True

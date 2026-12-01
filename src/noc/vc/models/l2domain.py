@@ -220,7 +220,6 @@ class L2Domain(Document):
         * L2Domain
         * L2DomainProfile
         * Default
-        :return:
         """
         if self.default_vlan_profile:
             return self.default_vlan_profile

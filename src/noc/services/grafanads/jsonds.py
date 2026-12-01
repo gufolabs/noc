@@ -101,7 +101,6 @@ class JsonDSAPI:
     def load_query_config(cls):
         """
         Load Additional QueryConfig on API
-        :return:
         """
         r = {}
         for qc in cls.QUERY_CONFIGS or []:
@@ -113,7 +112,6 @@ class JsonDSAPI:
     ):
         """
         Method for /search endpoint on datasource
-        :return:
         """
         self.logger.info("Search Request: %s", req)
         return self.get_metrics_for_search()
@@ -123,7 +121,6 @@ class JsonDSAPI:
     ):
         """
         Method for /search endpoint on datasource
-        :return:
         """
         self.logger.info("Search Request: %s", payload)
         return self.get_metrics()
@@ -133,7 +130,6 @@ class JsonDSAPI:
     ):
         """
         Method for /variable endpoint on datasource
-        :return:
         """
         self.logger.info("Variable Request: %s", req)
         if not self.variable_payload:
@@ -150,7 +146,6 @@ class JsonDSAPI:
     ):
         """
         Method for /annotations endpoint on datasource
-        :return:
         """
         self.logger.debug("Annotation Request: %s", req)
         start, end = self.convert_ts_range(req)
@@ -168,7 +163,6 @@ class JsonDSAPI:
     def get_metrics(cls) -> list[dict[str, str]]:
         """
         Return Available Metrics for datasource
-        :return:
         """
         r = [
             {
@@ -189,7 +183,6 @@ class JsonDSAPI:
     def get_metrics_for_search(cls) -> list[dict[str, str]]:
         """
         Return Available Metrics for datasource
-        :return:
         """
         r = [
             {
@@ -210,7 +203,6 @@ class JsonDSAPI:
     def clean_func_expr(field_name, function: str | None = None) -> str:
         """
         Return function expression for field
-        :return:
         """
         if not function:
             return field_name
@@ -223,8 +215,6 @@ class JsonDSAPI:
     ):
         """
         Method for /query endpoint on datasource
-
-        :return:
         """
         self.logger.info("Query Request: %s", req)
         connect = connection()
@@ -295,8 +285,6 @@ class JsonDSAPI:
             GROUP BY target, t ORDER BY t ASC
         )
         GROUP BY target FORMAT JSON
-
-        :return:
         """
         # TS Filter
         timestamp_condition: str = self.get_ts_condition(req)
@@ -361,7 +349,6 @@ class JsonDSAPI:
     def get_target_expression(table_name: str | None = None) -> tuple[str, str | None]:
         """
         Getting Target name format for table
-        :return:
         """
         return "arrayStringConcat(labels,'/')", "target"
 
@@ -369,7 +356,6 @@ class JsonDSAPI:
     def convert_ts_range(req) -> tuple[dt.datetime, dt.datetime]:
         """
         Convert request range param to local datetime
-        :return:
         """
         start, end = req.range.from_, req.range.to
         if start > end:
@@ -387,7 +373,6 @@ class JsonDSAPI:
         Convert Range params to where expression
 
         date >= toDate(1650542193) AND ts >= toDateTime(1650542193)
-        :return:
         """
         start, end = cls.convert_ts_range(req)
         r = [
@@ -427,7 +412,6 @@ class JsonDSAPI:
     ) -> Any | None:
         """
         Resolve object in Query by Value
-        :return:
         """
         model = get_model(model_id)
         return model.objects.filter(name__contains=value).first()
@@ -436,8 +420,8 @@ class JsonDSAPI:
     def get_metric_scope_fields(cls, metric_scope) -> tuple[dict[str, str], set[str], set[str]]:
         """
         Get Metric Scope Config. Key Field -> Model map, Required Column, Columns
-        :param metric_scope: MetricScope Name
-        :return:
+        Args:
+            metric_scope: MetricScope Name
         """
         key_fields, required_columns, columns = {}, set(), set()
         for kf in metric_scope.key_fields:
@@ -460,7 +444,6 @@ class JsonDSAPI:
         """
         Convert payload target to where expression
         Processed requested Scope key fields
-        :return:
         """
         if not payload:
             return ""
@@ -533,7 +516,6 @@ class JsonDSAPI:
     def get_tag_values(self, key: str):
         """
         Get Values by Requested key
-        :return:
         """
         return []
 

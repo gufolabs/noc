@@ -19,8 +19,8 @@ class Script(BaseScript):
     def is_high_speed(self, data, speed) -> bool:
         """
         Detect should we check ifHighSpeed
-        :param data: dict with
-        :return:
+        Args:
+            data: dict with
         """
 
         return bool(self.rx_te.search(data["interface"]))

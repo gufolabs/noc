@@ -74,7 +74,6 @@ class MapApplication(ExtApplication):
     def api_data(self, request: HttpRequest, gen_type, gen_id):
         """
         Return data for render map
-        :return:
         """
         try:
             return MapSettings.get_map(
@@ -87,7 +86,6 @@ class MapApplication(ExtApplication):
     def api_save(self, request: HttpRequest, gen_type, gen_id):
         """
         Save Manual layout
-        :return:
         """
         data = self.deserialize(request.body)
         data["id"] = gen_id
@@ -155,7 +153,6 @@ class MapApplication(ExtApplication):
     def inspector_link(self, request: HttpRequest, id, link_id):
         """
         Link inpector
-        :return:
         """
         link = self.get_object_or_404(Link, id=link_id)
         r = {
@@ -253,10 +250,10 @@ class MapApplication(ExtApplication):
     def inspector(self, request: HttpRequest, inspector, gen_id, r_id):
         """
         API for map inspectors
-        :param inspector: Inspector name (node type)
-        :param gen_id: Generator Id
-        :param r_id: node_id
-        :return:
+        Args:
+            inspector: Inspector name (node type)
+            gen_id: Generator Id
+            r_id: node_id
         """
         if not hasattr(self, f"inspector_{inspector}"):
             self.logger.warning("Unknown inspector: %s", inspector)

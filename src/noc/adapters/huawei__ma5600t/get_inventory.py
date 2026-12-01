@@ -273,9 +273,8 @@ class Script(BaseScript):
     def parse_elabel(self, out):
         """
         Function parse 'display elabel'
-        :param out: 'display elabel output'
-        :type out: str
-        :return:
+        Args:
+            out: 'display elabel output'
         """
         r = []
         parent = None
@@ -348,7 +347,6 @@ class Script(BaseScript):
     def execute_snmp(self, **kwargs):
         """
         Slot part_no is not full (ex. ADFE)
-        :return:
         """
         r = [
             {
@@ -401,7 +399,6 @@ class Script(BaseScript):
     def execute_inventory_board(self, **kwargs):
         """
         Uses if display elabel command unsupported
-        :return:
         """
         r = []
         serial = {}

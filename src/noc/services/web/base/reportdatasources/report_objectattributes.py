@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectAttrubuteResolver datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,7 +18,8 @@ class ReportObjectAttributes(BaseReportColumn):
 
     def extract(self):
         """
-        :return: Dict tuple MO attributes mo_id -> (attrs_list)
+        Returns:
+            Dict tuple MO attributes mo_id -> (attrs_list)
         """
         attr_list = ["Serial Number", "HW version", "Boot PROM", "Patch Version"]
         cursor = connection.cursor()

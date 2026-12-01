@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,7 +31,6 @@ class Script(BaseScript):
     def get_bridge_ifindex_mappings(self) -> dict[int, int]:
         """
         Getting mappings for bridge port number -> ifindex
-        :return:
         """
         pid_ifindex_mappings = {}
         for oid, v in self.snmp.getnext(

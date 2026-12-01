@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Dahua.DH.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,7 +30,8 @@ class Script(BaseScript):
         {"HardwareVersion":"Unknow","ModuleName":"PTZ","SoftwareVersion":"3.01.35.RHNT","State":"Normal"},
         {"HardwareVersion":"Unknow","ModuleName":"Camera","SoftwareVersion":"Unknow","State":"Normal"}]},
         "result":true,"session":43241591}
-        :return: PTZ Driver Version
+        Returns:
+            PTZ Driver Version
         """
         r = self.http.post(
             "/RPC2", data={"method": "magicBox.getSubModules", "params": None}, json=True

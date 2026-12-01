@@ -89,7 +89,8 @@ class Profile(BaseProfile):
     def get_boards(self, script, shelf_num=0):
         """
         Parse board table and return active
-        :return: List boards
+        Returns:
+            List boards
         """
         v = script.cli(f"GETPOP {int(shelf_num)}", cached=True)
         r = []

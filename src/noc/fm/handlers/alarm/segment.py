@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Segment handlers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 def set_segment_redundancy(alarm):
     """
     Set lost_redundancy to segment when redundant object is down
-    :return:
     """
     if alarm.root:
         return  # Already changed by root cause
@@ -35,7 +34,6 @@ def check_segment_redundancy(alarm):
     """
     Reset lost_redundancy from segment when all redundant objects
     are up
-    :return:
     """
     mo = alarm.managed_object
     seg = mo.segment

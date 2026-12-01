@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # PhoneRange model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -94,7 +94,6 @@ class VLANTemplate(Document):
     def iter_vlans(self) -> Iterable[tuple[int, str, str, VLANProfile]]:
         """
         Iterate over template vlans
-        :return:
         """
         for vi in self.vlans:
             for vlan in ranges_to_list(vi.vlan):
@@ -106,10 +105,7 @@ class VLANTemplate(Document):
                 )
 
     def allocate_template(self, l2_domain: str):
-        """
-
-        :return:
-        """
+        """ """
         from .vlan import VLAN
 
         # @todo L2Domain pools filter ?

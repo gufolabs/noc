@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # WhoisCache
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -22,7 +22,6 @@ class WhoisCache:
     def has_asset_members(cls):
         """
         Returns True if cache contains asset.members
-        :return:
         """
         db = get_db()
         collection = db.noc.whois.asset.members
@@ -32,7 +31,6 @@ class WhoisCache:
     def has_origin_routes(cls):
         """
         Returns True if cache contains origin.routes
-        :return:
         """
         db = get_db()
         collection = db.noc.whois.origin.route
@@ -42,7 +40,6 @@ class WhoisCache:
     def has_asset(cls, as_set):
         """
         Returns true if as-set has members in cache
-        :return:
         """
         if is_asn(as_set[2:]):
             return True

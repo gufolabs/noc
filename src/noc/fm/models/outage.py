@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Outage report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -36,10 +36,10 @@ class Outage(Document):
     def register_outage(cls, object, status, ts=None):
         """
         Change current outage status
-        :param object: Managed Object
-        :param status: True - if object is down, False - otherwise
-        :param ts: Effective event timestamp. None for current time
-        :return:
+        Args:
+            object: Managed Object
+            status: True - if object is down, False - otherwise
+            ts: Effective event timestamp. None for current time
         """
         ts = ts or dt.datetime.now()
         col = Outage._get_collection()

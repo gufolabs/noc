@@ -33,7 +33,6 @@ class Script(BaseScript):
     def get_snmp_ifstatus_get_timeout(self) -> int:
         """
         Timeout for snmp GET request
-        :return:
         """
         return self.profile.snmp_ifstatus_get_timeout
 
@@ -41,14 +40,12 @@ class Script(BaseScript):
         """
         Aggregate up to *snmp_metrics_get_chunk* oids
         to one SNMP GET request
-        :return:
         """
         return self.profile.snmp_ifstatus_get_chunk
 
     def get_ifname_oid(self) -> str:
         """
         OID return interface name
-        :return:
         """
         return self.IFNAME_OID
 
@@ -58,8 +55,8 @@ class Script(BaseScript):
         """
         If ifindex - collect information on the given interfaces
         Else - collect information for all interfaces
-        :param oid: IfTable OID
-        :return:
+        Args:
+            oid: IfTable OID
         """
         if "::" in oid:
             oid = mib[oid]
@@ -92,8 +89,8 @@ class Script(BaseScript):
     ) -> Iterable[tuple[str, str]]:
         """
         Iterate over requested interfaces. Without requested - getting from iftable
-        :param interfaces: Requested interfaces
-        :return:
+        Args:
+            interfaces: Requested interfaces
         """
         for iface in interfaces or []:
             yield iface["ifindex"], iface["interface"]
@@ -162,8 +159,8 @@ class Script(BaseScript):
     def is_high_speed(self, data, speed) -> bool:
         """
         Detect should we check ifHighSpeed
-        :param data: dict with
-        :return:
+        Args:
+            data: dict with
         """
         return speed == self.HIGH_SPEED
 

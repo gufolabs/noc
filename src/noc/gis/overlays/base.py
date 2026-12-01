@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GIS Overlay Plugins
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,12 +12,12 @@ class OverlayHandler:
     def __init__(self, **config) -> None:
         """
         Overlay configuration will be passed
-        :return:
         """
 
     def handle(self, bbox=None, **kwargs):
         """
         Re
-        :return: GeoJSON data
+        Returns:
+            GeoJSON data
         """
         return []

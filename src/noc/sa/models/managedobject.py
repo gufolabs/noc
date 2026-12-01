@@ -1035,9 +1035,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_by_id(cls, oid: int) -> ManagedObject | None:
         """
         Get ManagedObject by id. Cache returned instance for future use.
-
-        :param oid: Managed Object's id
-        :return: ManagedObject instance
+        Args:
+            oid: Managed Object's id
+        Returns:
+            ManagedObject instance
         """
         return ManagedObject.objects.filter(id=oid).first()
 
@@ -1120,8 +1121,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def set_scripts_caller(self, caller):
         """
         Override default scripts caller
-        :param caller: callabler
-        :return:
+        Args:
+            caller: callabler
         """
         self._scripts_caller = caller
 
@@ -1149,21 +1150,19 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         self._matchers = None
 
     @classmethod
-    def user_objects(cls, user):
+    def user_objects(cls, user: User):
         """
         Get objects available to user
-
-        :param user: User
-        :type user: User instance
+        Args:
+            user: User
         """
         return cls.objects.filter(UserAccess.Q(user))
 
-    def has_access(self, user):
+    def has_access(self, user: User):
         """
         Check user has access to object
-
-        :param user: User
-        :type user: User instance
+        Args:
+            user: User
         """
         if user.is_superuser:
             return True
@@ -1385,7 +1384,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def is_router(self):
         """
         Returns True if Managed Object presents in more than one networks
-        :return:
         """
         # @todo: Rewrite
         return self.address_set.count() > 1
@@ -1393,7 +1391,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_attr(self, name, default=None):
         """
         Return attribute as string
-        :return:
         """
         warnings.warn(
             "Capability should be used instead of Attributes."
@@ -1409,7 +1406,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_attr_bool(self, name, default=False):
         """
         Return attribute as bool
-        :return:
         """
         v = self.get_attr(name)
         if v is None:
@@ -1419,7 +1415,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_attr_int(self, name, default=0):
         """
         Return attribute as integer
-        :return:
         """
         v = self.get_attr(name)
         if v is None:
@@ -1432,7 +1427,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def set_attr(self, name, value):
         """
         Set attribute
-        :return:
         """
         value = smart_text(value)
         try:
@@ -1475,9 +1469,11 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def set_status(self, status, ts=None):
         """
         Update managed object status
-        :param status: new status
-        :param ts: status change time
-        :return: False if out-of-order update, True otherwise
+        Args:
+            status: new status
+            ts: status change time
+        Returns:
+            False if out-of-order update, True otherwise
         """
         return ManagedObjectStatus.set_status(self, status, ts=ts)
 
@@ -1540,10 +1536,11 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def event(self, event_id: str, data: dict[str, Any] | None = None, delay=None, tag=None):
         """
         Process object-related event
-        :param event_id: ManagedObject.EV_*
-        :param data: Event context to render
-        :param delay: Notification delay in seconds
-        :param tag: Notification tag
+        Args:
+            event_id: ManagedObject.EV_*
+            data: Event context to render
+            delay: Notification delay in seconds
+            tag: Notification tag
         """
         logger.debug("[%s|%s] Sending object event message: %s", self.name, event_id, data)
         d = {"managed_object": self.get_message_context()}
@@ -1565,9 +1562,11 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def save_config(self, data, validate=True):
         """
         Save new configuration to GridVCS
-        :param data: config
-        :param validate: Run config validation
-        :return: True if config has been changed, False otherwise
+        Args:
+            data: config
+            validate: Run config validation
+        Returns:
+            True if config has been changed, False otherwise
         """
         if isinstance(data, list):
             # Convert list to plain text
@@ -1657,15 +1656,14 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def notify_config_changes(self, is_new, data, diff):
         """
         Notify about config changes
-        :return:
         """
         self.event(self.EV_CONFIG_CHANGED, {"is_new": is_new, "config": data, "diff": diff})
 
     def write_config(self, data):
         """
         Save config to GridVCS
-        :param data: Config data
-        :return:
+        Args:
+            data: Config data
         """
         logger.debug("[%s] Writing config", self.name)
         self.config.write(data)
@@ -1673,9 +1671,9 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def mirror_config(self, data, changed):
         """
         Save config to mirror
-        :param data: Config data
-        :param changed: True if config has been changed
-        :return:
+        Args:
+            data: Config data
+            changed: True if config has been changed
         """
         logger.debug("[%s] Mirroring config", self.name)
         policy = self.object_profile.config_mirror_policy
@@ -1726,9 +1724,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def to_validate(self, changed):
         """
         Check if config is to be validated
-
-        :param changed: True if config has been changed
-        :return: Boolean
+        Args:
+            changed: True if config has been changed
+        Returns:
+            Boolean
         """
         policy = self.object_profile.config_validation_policy
         # D - Disable
@@ -1744,9 +1743,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def iter_validation_problems(self, changed: bool) -> Iterable[ProblemItem]:
         """
         Yield validation problems
-
-        :param changed: True if config has been changed
-        :return:
+        Args:
+            changed: True if config has been changed
         """
         logger.debug("[%s] Validating config", self.name)
         if not self.to_validate(changed):
@@ -1848,7 +1846,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         Getting profile methods
         Exa:
          mo.get_profile().convert_interface_name(i)
-        :return:
         """
         profile = getattr(self, "_profile", None)
         if not profile:
@@ -1872,7 +1869,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_linecard(self, ifname):
         """
         Returns linecard number related to interface
-        :return:
         """
         return self.get_profile().get_linecard(ifname)
 
@@ -1936,8 +1932,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         #3 IPv4 query - if query is valid IPv4 address
         #4 IPv4 prefix - if query is valid prefix from /16 to /32 (192.168.0.0/16, 192.168.0.0/g, 192.168.0.0/-1)
         #5 Discovery ID query - Find on MAC Discovery ID
-        :param query: Query from __query request field
-        :return: Django Q filter (Use it: ManagedObject.objects.filter(q))
+        Args:
+            query: Query from __query request field
+        Returns:
+            Django Q filter (Use it: ManagedObject.objects.filter(q))
         """
         query = query.strip()
         if query:
@@ -1983,7 +1981,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def can_notify(self, depended=False):
         """
         Check alarm can be notified via escalation
-        :return:
         """
         if self.escalation_policy == "E":
             return True
@@ -2034,7 +2031,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def management_vlan(self):
         """
         Return management vlan settings
-        :return: Vlan id or None
+        Returns:
+            Vlan id or None
         """
         if self.segment.management_vlan_policy == "d":
             return None
@@ -2046,7 +2044,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def multicast_vlan(self):
         """
         Return multicast vlan settings
-        :return: Vlan id or None
+        Returns:
+            Vlan id or None
         """
         if self.segment.multicast_vlan_policy == "d":
             return None
@@ -2058,7 +2057,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def escalator_shard(self):
         """
         Returns escalator shard name
-        :return:
         """
         if self.tt_system:
             return self.tt_system.shard_name
@@ -2170,7 +2168,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def resolve_fqdn(self):
         """
         Resolve FQDN to address
-        :return:
         """
         fqdn = self.get_full_fqdn()
         if not fqdn:
@@ -2301,9 +2298,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def mock_object(cls, profile=None):
         """
         Return mock object for tests
-
-        :param profile: Profile name
-        :return:
+        Args:
+            profile: Profile name
         """
         mo = ManagedObject()
         if profile:
@@ -2323,7 +2319,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_effective_snmp_rate_limit(self) -> int:
         """
         Calculate effective SNMP rate limit
-        :return:
         """
         if self.snmp_rate_limit > 0:
             return self.snmp_rate_limit
@@ -2346,7 +2341,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def events_stream_and_partition(self) -> tuple[str, int]:
         """
         Return publish stream and partition for events
-        :return: stream name, partition
+        Returns:
+            stream name, partition
         """
         fm_pool = self.get_effective_fm_pool().name
         slots = config.get_slot_limits(f"classifier-{fm_pool}") or 1
@@ -2356,7 +2352,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def alarms_stream_and_partition(self) -> tuple[str, int]:
         """
         Return publish stream and partition for alarms
-        :return: stream name, partition
+        Returns:
+            stream name, partition
         """
         fm_pool = self.get_effective_fm_pool().name
         slots = config.get_slot_limits(f"correlator-{fm_pool}") or 1
@@ -2430,8 +2427,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def uplinks_for_objects(cls, objects: list[ManagedObject]) -> dict[int, list[int]]:
         """
         Returns uplinks for list of objects
-        :param objects: List of object
-        :return: dict of object id -> uplinks
+        Args:
+            objects: List of object
+        Returns:
+            dict of object id -> uplinks
         """
         o = []
         for obj in objects:
@@ -2447,8 +2446,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def update_uplinks(cls, iter_uplinks: Iterable[ObjectUplinks]) -> None:
         """
         Update ObjectUplinks in database
-        :param iter_uplinks: Iterable of ObjectUplinks
-        :return:
+        Args:
+            iter_uplinks: Iterable of ObjectUplinks
         """
         # Third-party modules
         from django.db import connection as pg_connection
@@ -2514,9 +2513,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         cls, linked_objects: list[int], exclude_link_ids: list[str] | None = None
     ) -> None:
         """
-
-        :param exclude_link_ids: Exclude link ID from update
-        :return:
+        Args:
+            exclude_link_ids: Exclude link ID from update
         """
         # Third-party modules
         from django.db import connection as pg_connection
@@ -2570,14 +2568,12 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def in_maintenance(self) -> bool:
         """
         Check device is under active maintenance
-        :return:
         """
         return any(self.get_active_maintenances())
 
     def get_active_maintenances(self, timestamp: dt.datetime | None = None) -> list[str]:
         """
         Getting device active maintenances ids
-        :return:
         """
         timestamp = timestamp or dt.datetime.now()
         r = []
@@ -2683,7 +2679,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def update_init(self):
         """
         Update initial_data field
-        :return:
         """
         self.initial_data = _get_field_snapshot(self.__class__, self)
 
@@ -2692,7 +2687,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     ) -> Iterable[MetricCollectorConfig]:
         """
         Return metrics setting for collected by box or periodic
-        :return:
         """
         if Interaction.ServiceActivation not in self.interactions:
             return
@@ -2733,7 +2727,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_metric_config(cls, mo: ManagedObject):
         """
         Return MetricConfig for Metrics service
-        :return:
         """
         # NOC modules
         from noc.core.checkers.base import NODATA
@@ -2902,7 +2895,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     def get_metric_discovery_interval(self) -> int:
         """
         Return Metric Discovery interval by MetricConfigs
-        :return:
         """
         # NOC modules
         from noc.inv.models.cpe import CPE
@@ -3360,8 +3352,10 @@ class ManagedObjectStatus(NOCModel):
     def get_last_status(cls, o) -> tuple[bool | None, dt.datetime | None]:
         """
         Returns last registered status and update time
-        :param o: Managed Object
-        :return: last status, last update or None
+        Args:
+            o: Managed Object
+        Returns:
+            last status, last update or None
         """
         # Third-party modules
         from django.db import connection as pg_connection
@@ -3384,10 +3378,12 @@ class ManagedObjectStatus(NOCModel):
     def set_status(cls, object, status, ts=None):
         """
         Update object status
-        :param object: Managed Object instance
-        :param status: New status
-        :param ts: Status change timestamp
-        :return: True, if status has been changed, False - out-of-order update
+        Args:
+            object: Managed Object instance
+            status: New status
+            ts: Status change timestamp
+        Returns:
+            True, if status has been changed, False - out-of-order update
         """
         cls.update_status_bulk([(object.id, status, ts)])
 

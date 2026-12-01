@@ -42,7 +42,6 @@ class ReportApplication(Application):
     def supported_formats(self):
         """
         Return a list of supported formats
-        :return:
         """
         return [f[7:] for f in dir(self) if f.startswith("report_")]
 
@@ -50,14 +49,13 @@ class ReportApplication(Application):
         """
         Return report results to render
         Overriden in subclasses
-        :return:
         """
 
     def report_html(self, request, result, query):
         """
         Returns render report as HTML
-        :param request: HTTP Request
-        :return:
+        Args:
+            request: HTTP Request
         """
 
     def get_menu(self):
@@ -67,7 +65,6 @@ class ReportApplication(Application):
     def view_report(self, request, format="html"):
         """
         Render report
-        :return:
         """
         query = {}
         # Check format is valid for application
@@ -142,7 +139,6 @@ class ReportByConfigApplication(Application):
     def get_report_config(cls):
         """
         Return Report Config by Report Id
-        :return:
         """
         # NOC modules
         from noc.main.models.report import Report

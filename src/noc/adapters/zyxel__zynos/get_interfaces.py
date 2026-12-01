@@ -60,7 +60,8 @@ class Script(BaseScript):
     def get_ospf_addresses(self):
         """
         Returns set of IP addresses of OSPF interfaces
-        :return: set of ip addresses
+        Returns:
+            set of ip addresses
         """
         try:
             v = self.cli("show ip ospf interface", cached=True)
@@ -71,7 +72,8 @@ class Script(BaseScript):
     def get_rip_addresses(self):
         """
         Returns set of IP addresses of RIP interfaces
-        :return: set of ip addresses
+        Returns:
+            set of ip addresses
         """
         try:
             v = self.cli("show router rip", cached=True)

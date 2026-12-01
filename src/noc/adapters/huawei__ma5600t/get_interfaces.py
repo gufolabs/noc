@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -140,7 +140,6 @@ class Script(BaseScript):
     def get_stp(self):
         """
         Getting stp status on port
-        :return:
         """
         try:
             v = self.cli("display stp")
@@ -194,8 +193,6 @@ class Script(BaseScript):
              1  Activating           6       1   Normal        Normal
              2  Activating           5       1   Normal        Normal
              3  Activating           5       1   Normal        Normal
-
-        :return:
         """
         ports = {}
         for match in self.rx_ports.finditer(v):
@@ -233,7 +230,6 @@ class Script(BaseScript):
     def get_svc(self, interfaces, slot_n):
         """
         service-port board command. Use on GPON board
-        :return:
         """
         try:
             v = self.cli(f"display service-port board 0/{int(slot_n)}")
@@ -262,7 +258,6 @@ class Script(BaseScript):
     def get_l3_interfaces(self, interfaces):
         """
         Getting L3 interfaces by "display interface" command
-        :return:
         """
         v = self.cli("display interface")
         rx = self.find_re([self.rx_if1, self.rx_if2], v)

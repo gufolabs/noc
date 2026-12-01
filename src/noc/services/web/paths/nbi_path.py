@@ -194,13 +194,13 @@ class PathAPI(NBIAPI):
     ) -> tuple[ManagedObject, Interface | None]:
         """
         Process from and to section of request and get object and interface
-
-        :param object: request.object
-        :param interface: request.interface
-        :param service: request.service
-
-        :return: ManagedObject Instance, Optional[Interface Instance]
-        :raises ValueError:
+        Args:
+            object: request.object
+            interface: request.interface
+            service: request.service
+        Returns:
+            ManagedObject Instance, Optional[Interface Instance]
+        Raises:
         """
         if object:
             if hasattr(object, "id"):
@@ -279,15 +279,14 @@ class PathAPI(NBIAPI):
     ) -> Iterable[dict]:
         """
         Iterate possible paths
-
-        :param start: Starting Managed Object
-        :param start_iface: Starting interface or None
-        :param goal: BaseGoal instance to match end of path
-        :param end_iface: Ending interface or None
-        :param constraints: Path constraints
-        :param max_depth: Max search depth
-        :param n_shortest: Restrict to `n_shortest` shortest paths
-        :return:
+        Args:
+            start: Starting Managed Object
+            start_iface: Starting interface or None
+            goal: BaseGoal instance to match end of path
+            end_iface: Ending interface or None
+            constraints: Path constraints
+            max_depth: Max search depth
+            n_shortest: Restrict to `n_shortest` shortest paths
         """
 
         def encode_link(interfaces: list[Interface]) -> dict:
@@ -339,10 +338,12 @@ class PathAPI(NBIAPI):
     ) -> BaseConstraint | None:
         """
         Calculate path constraints
-        :param start: Start of path
-        :param start_iface: Starting interface
-        :param constraints: request.constraints section
-        :return: BaseConstraint index
+        Args:
+            start: Start of path
+            start_iface: Starting interface
+            constraints: request.constraints section
+        Returns:
+            BaseConstraint index
         """
         if not constraints:
             return None

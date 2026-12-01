@@ -65,7 +65,8 @@ class BaseCard:
         """
         Redirect to another card.
         Can only be called within dereference method
-        :return:
+        Raises:
+            RedirectError: always
         """
         raise cls.RedirectError(url)
 
@@ -73,7 +74,8 @@ class BaseCard:
         """
         Resolve object by id.
         When redirect method called within, card will be redirected
-        :return:
+        Raises:
+            NotFoundError: if object is not found
         """
         if self.model and id != "ajax":
             try:

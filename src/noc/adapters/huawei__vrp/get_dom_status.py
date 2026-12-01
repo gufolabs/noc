@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -53,7 +53,6 @@ class Script(BaseScript):
         WaveLength: 1570nm, Transmission Distance: 140km
         Rx Power: -31.54dBm, Warning range: [-33.979,  -9.003]dBm
         Tx Power:   3.03dBm, Warning range: [1.999,  6.999]dBm
-        :return:
         """
         cmd = "display interface phy-option"
         if interface is not None:
@@ -115,7 +114,6 @@ class Script(BaseScript):
           User Set Tx Power High Threshold(dBM)    :6.99
           User Set Tx Power Low Threshold(dBM)     :2.00
         -------------------------------------------------------------
-        :return:
         """
         cmd = "dis transceiver verbose"
         if interface is not None:

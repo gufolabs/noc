@@ -111,7 +111,6 @@ class CustomField(NOCModel):
     def get_enums(self):
         """
         Return django-compatible choices or None
-        :return:
         """
         if self.enum_group:
             qs = CustomFieldEnumValue.objects.filter(

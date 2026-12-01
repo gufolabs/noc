@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Mikrotik.RouterOS profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -42,7 +42,6 @@ class Profile(BaseProfile):
         """
         Starting from v3.14 we can specify console options
         during login process
-        :return:
         """
         if script.parent is None:
             user = script.credentials.get("user", "") or ""
@@ -107,7 +106,6 @@ class Profile(BaseProfile):
     def cli_detail(self, script, cmd, cached=False):
         """
         Parse RouterOS .... print detail output
-        :return:
         """
         if cached:
             c = script.cli(cmd, cached=True)
@@ -132,9 +130,7 @@ class Profile(BaseProfile):
         return s
 
     def parse_detail(self, s):
-        """
-        :return:
-        """
+        """ """
         # Normalize
         ns = []
         flags = []

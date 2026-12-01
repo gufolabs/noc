@@ -92,9 +92,9 @@ class Permission(NOCModel):
     def set_user_permissions(cls, user: User, perms: set[str]) -> None:
         """
         Set user permissions
-
-        :param user: User
-        :param perms: Set of new permissions
+        Args:
+            user: User
+            perms: Set of new permissions
         """
         # Add implied permissions
         perms = set(perms)  # Copy

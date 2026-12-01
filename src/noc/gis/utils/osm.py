@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Various GIS helpers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,8 +12,10 @@ import xml.dom.minidom
 def parse_osm_bounds(tag):
     """
     Parse OSM <bounds> tag
-    :param tag: String containing full <bounds ... /> tag
-    :return: [minlon, minlat, maxlon, maxlat]
+    Args:
+        tag: String containing full <bounds ... /> tag
+    Returns:
+        [minlon, minlat, maxlon, maxlat]
 
     >>> parse_osm_bounds('<bounds minlat="56.0756000" minlon="43.4516000" maxlat="56.1294000" maxlon="43.5866000"/>')
     [43.4516000, 56.0756000, 43.5866000, 56.1294000]

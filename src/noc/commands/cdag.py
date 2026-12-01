@@ -74,7 +74,6 @@ class Command(BaseCommand):
     def get_source(self, name, iface: str | None = None):
         """
         Get source
-        :return:
         """
         # NOC modules
         from noc.core.mongo.connection import connect

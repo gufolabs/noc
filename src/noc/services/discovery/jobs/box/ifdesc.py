@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ifdesc check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -122,7 +122,6 @@ class IfDescCheck(TopologyDiscoveryCheck):
     def resolve_via_handler(self, hi: Handler, iface: Interface) -> Interface | None:
         """
         Try to resolve remote interface via handler
-        :return:
         """
         handler = hi.get_handler()
         return handler(self.object, iface)
@@ -265,8 +264,6 @@ class IfDescCheck(TopologyDiscoveryCheck):
     def maybe_create_interface(self, mo: ManagedObject, name: str) -> Interface | None:
         """
         Auto-create remote interface, if possible
-
-        :return:
         """
         if self.object.object_profile.ifdesc_symmetric:
             return None  # Meaningless for symmetric ifdesc

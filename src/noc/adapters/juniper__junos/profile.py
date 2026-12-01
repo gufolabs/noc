@@ -176,8 +176,10 @@ class Profile(BaseProfile):
     def clear_json(self, v, logger=None) -> dict:
         """
         Clear Juniper "display json" output
-        :param v: Juniper display json
-        :return: dict with converted data or empty if error or data is not present
+        Args:
+            v: Juniper display json
+        Returns:
+            dict with converted data or empty if error or data is not present
         """
         res = {}
         v = "\n".join(v.strip().split("\n"))

@@ -2,7 +2,7 @@
 # Vendor: Cisco
 # OS:     SMB
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -69,10 +69,8 @@ def SGSeries(v):
     return "SG" in v["platform"]
 
 
-def SFSeries(v):
+def SFSeries(v: dict):
     """
     SFxxx series selector
-    :type v: dict
-    :return:
     """
     return "SF" in v["platform"]

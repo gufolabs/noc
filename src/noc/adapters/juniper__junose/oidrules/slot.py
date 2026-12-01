@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.SlotRule
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,7 +20,6 @@ class SlotRule(OIDRule):
         6 for ERX-7xx models
         13 for ERX-14xx models
         16 for E320 models
-        :return:
         """
         juniSystemSlotLevel = [1]
         juniSystemSlotNumber = list(range(17))

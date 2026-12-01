@@ -120,11 +120,12 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def _case_order_expression(model, order_field: str, sql_field: str) -> str:
         """
         Build SQL CASE expression for ordering by related object field
-
-        :param model: Django model to enumerate
-        :param order_field: field to order by (with optional - prefix)
-        :param sql_field: SQL field name of the FK in the main table
-        :return: SQL CASE expression string
+        Args:
+            model: Django model to enumerate
+            order_field: field to order by (with optional - prefix)
+            sql_field: SQL field name of the FK in the main table
+        Returns:
+            SQL CASE expression string
         """
         pks = model.objects.filter().order_by(order_field).values_list("id")
         return "CASE {} END".format(
@@ -178,7 +179,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def bulk_field_interface_count(self, data):
         """
         Apply interface_count fields
-        :return:
         """
         mo_ids = [x["id"] for x in data]
         if not mo_ids:
@@ -199,7 +199,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def bulk_field_oper_state(self, data):
         """
         Apply oper_state field
-        :return:
         """
         # IsManaged check if lookup field. Possibly extract if for id
         # Or Disable Bulk for lookup
@@ -262,10 +261,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         return data
 
     def instance_to_dict_list(self, o: ManagedObject, fields=None):
-        """
-
-        :return:
-        """
+        """ """
         if not o.is_managed or not o.object_profile.enable_ping:
             ostate = "disabled"
             ostate_label = t("status-disable")
@@ -370,7 +366,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def get_caps_Q(self, nq: dict[str, Any]) -> tuple[d_Q, list[str]]:
         """
         Resolve caps on query to queryset
-        :return:
         """
         q, jp_clauses = d_Q(), []
         for cc in [part for part in nq if part.startswith("caps")]:
@@ -624,7 +619,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def api_interface(self, request: HttpRequest, id):
         """
         GET interfaces
-        :return:
         """
 
         def sorted_iname(s):
@@ -805,7 +799,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def api_delete(self, request: HttpRequest, id):
         """
         Override default method
-        :return:
         """
         try:
             o = self.queryset(request).get(id=int(id))
@@ -1172,7 +1165,6 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def api_cpe(self, request: HttpRequest, id):
         """
         GET CPEs
-        :return:
         """
 
         def sorted_iname(s):
@@ -1211,10 +1203,11 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def has_repo_config_access(self, user, obj):
         """
         Check user has access to object
-
-        :param user: User instance
-        :param obj: ManagedObject instance
-        :return: True if user has access, False otherwise
+        Args:
+            user: User instance
+            obj: ManagedObject instance
+        Returns:
+            True if user has access, False otherwise
         """
         if user.is_superuser:
             return True

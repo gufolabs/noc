@@ -23,7 +23,6 @@ class Script(BaseScript):
     def execute_wlc5508(self):
         """
         Cisco WLC 5508
-        :return:
         """
         v = self.cli("show sysinfo")
         match = self.re_search(self.rx_wlc5508, v)

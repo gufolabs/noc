@@ -126,8 +126,6 @@ class ResourcePool(Document):
                 for resource in allocator:
                     resource.
         return
-
-        :return:
         """
         owner = owner or get_api_code_default()
         # generate owner - request_id, BuildFunction

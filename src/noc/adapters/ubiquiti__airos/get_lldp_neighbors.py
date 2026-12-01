@@ -21,10 +21,10 @@ class Script(BaseScript):
         """
         get lldp data and return list
 
-        :params:
-            oid_children_index - index of the required OID branch,
-            is_mac - is the desired OID branch a MAC address
-        :return:
+        Args:
+            oid_children_index: index of the required OID branch
+            is_mac: is the desired OID branch a MAC address
+        Returns:
             list of data
         """
         result = []

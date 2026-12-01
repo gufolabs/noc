@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_capabilities_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -143,7 +143,6 @@ class Script(BaseScript):
     def has_lacp_cli(self):
         """
         Check LACP Status
-        :return:
         """
         return self.cli("show lacp counters")
 
@@ -151,7 +150,6 @@ class Script(BaseScript):
     def has_rep_cli(self):
         """
         Check REP status
-        :return:
         """
         r = self.cli("show rep topology")
         return bool(r)

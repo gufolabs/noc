@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # PrefixBookmark model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -43,7 +43,6 @@ class PrefixBookmark(NOCModel):
     def user_bookmarks(cls, user, vrf=None, afi=None):
         """
         Returns a prefixes bookmarked by user
-        :return:
         """
         q = Q(user=user)
         if vrf:

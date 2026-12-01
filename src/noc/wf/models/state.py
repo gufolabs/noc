@@ -267,7 +267,6 @@ class State(Document):
     def on_enter_state(self, obj):
         """
         Called when object enters state
-        :return:
         """
         # Process on enter handlers
         if self.on_enter_handlers:
@@ -307,7 +306,6 @@ class State(Document):
     def on_leave_state(self, obj):
         """
         Called when object leaves state
-        :return:
         """
         if self.on_leave_handlers:
             logger.debug("[%s|%s] Running on_leave_handlers", obj, self.name)
@@ -326,7 +324,6 @@ class State(Document):
     def fire_transition(self, transition, obj, bulk=None):
         """
         Process transition from state
-        :return:
         """
         assert obj.state == self
         assert transition.from_state == self
@@ -341,7 +338,6 @@ class State(Document):
     def fire_event(self, event, obj, bulk=None):
         """
         Fire transition by event name
-        :return:
         """
         from .transition import Transition
 
@@ -383,7 +379,6 @@ class State(Document):
     def is_enabled_interaction(self, interaction: str | Interaction) -> bool:
         """
         Check diagnostic state: on/off
-        :return:
         """
         if self.is_wiping or self.disable_all_interaction:
             return False
@@ -398,8 +393,8 @@ class State(Document):
     def iter_diagnostic_configs(self, o=None) -> Iterable[DiagnosticConfig]:
         """
         Iterate over object diagnostics
-        :param o: ManagedObject
-        :return:
+        Args:
+            o: ManagedObject
         """
         yield DiagnosticConfig(
             SA_DIAG,
@@ -431,7 +426,6 @@ class State(Document):
         Update labels on referred models
         * filter - state=state_id
         * sync resource_group
-        :return:
         """
         # NOC modules
         from noc.inv.models.resourcegroup import ResourceGroup

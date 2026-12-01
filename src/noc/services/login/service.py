@@ -44,7 +44,8 @@ class LoginService(BaseService):
     async def revoke_token(self, token: str, audience: str) -> None:
         """
         Mark token as revoked. Any futher use will be prohibited
-        :return: str
+        Returns:
+            str
         """
         ts = dt.datetime.utcnow()
         if token in self.revoked_tokens:
@@ -66,8 +67,10 @@ class LoginService(BaseService):
     def is_revoked(self, token: str) -> bool:
         """
         Check if token is revoked
-        :param token: encoded JWT token to check
-        :return: True if token is revoked
+        Args:
+            token: encoded JWT token to check
+        Returns:
+            True if token is revoked
         """
         return token in self.revoked_tokens
 

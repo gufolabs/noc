@@ -39,8 +39,8 @@ def fix():
 def iter_cleaned(g):
     """
     Clean rows from unreadable characters
-    :param g: Iterator yielding lines
-    :return:
+    Args:
+        g: Iterator yielding lines
     """
     for line in g:
         yield line.replace("\x00", "")

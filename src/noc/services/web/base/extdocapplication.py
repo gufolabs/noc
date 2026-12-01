@@ -326,12 +326,13 @@ class ExtDocApplication(ExtApplication):
             return self.model.objects.filter(self.get_Q(request, query))
         return self.model.objects.all()
 
-    def clean(self, data):
+    def clean(self, data: dict):
         """
         Clean up input data
-        :param data: dict of parameters
-        :type data: dict
-        :return: dict of cleaned parameters of raised InterfaceTypeError
+        Args:
+            data: dict of parameters
+        Returns:
+            dict of cleaned parameters of raised InterfaceTypeError
         """
         # Strip ignored fields and convert empty strings to None
         data = {
@@ -400,7 +401,6 @@ class ExtDocApplication(ExtApplication):
     def has_secret(self):
         """
         Check current user has *secret* permission on given app
-        :return:
         """
         perm_name = f"{self.get_app_id().replace('.', ':')}:secret"
         return perm_name in Permission.get_effective_permissions(get_user())
@@ -408,7 +408,6 @@ class ExtDocApplication(ExtApplication):
     def set_file(self, files, o, file_attrs=None):
         """
         Proccessed uploaded file
-        :return:
         """
         return True
 
@@ -686,7 +685,6 @@ class ExtDocApplication(ExtApplication):
     def _api_share_info(self, request, id):
         """
         Additional information for JSON sharing process
-        :return:
         """
         o = self.get_object_or_404(self.model, id=id)
         path = Path("collections", self.model._meta["json_collection"]) / o.get_json_path()
@@ -701,7 +699,6 @@ class ExtDocApplication(ExtApplication):
     def _bulk_field_is_builtin(self, data):
         """
         Apply is_builtin field
-        :return:
         """
         builtins = Collection.get_builtins(self.json_collection)
         for x in data:

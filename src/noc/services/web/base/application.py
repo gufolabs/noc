@@ -257,7 +257,6 @@ class Application(metaclass=ApplicationBase):
     def get_environment(self):
         """
         Returns jinja2 environment
-        :return:
         """
         if not self.j2_env:
             loaders = []
@@ -377,14 +376,12 @@ class Application(metaclass=ApplicationBase):
     def response_bad_request(self, text=None):
         """
         Render 400 Bad Request
-        :return:
         """
         return HttpResponse(text, status=400)
 
     def response_accepted(self, location=None):
         """
         Render 202 Accepted
-        :return:
         """
         r = HttpResponse("", status=202)
         if location:
@@ -482,10 +479,10 @@ class Application(metaclass=ApplicationBase):
     def apply_custom_fields(self, o, v, table):
         """
         Apply custom fields to form
-        :param o: Object
-        :param v: values dict
-        :param table: table
-        :return:
+        Args:
+            o: Object
+            v: values dict
+            table: table
         """
         # NOC modules
         from noc.main.models.customfield import CustomField
@@ -498,11 +495,10 @@ class Application(metaclass=ApplicationBase):
 
     def apply_custom_initial(self, o, v, table):
         """
-
-        :param o: Object
-        :param v: Initial data
-        :param table: table
-        :return:
+        Args:
+            o: Object
+            v: Initial data
+            table: table
         """
         # NOC modules
         from noc.main.models.customfield import CustomField
@@ -518,7 +514,6 @@ class Application(metaclass=ApplicationBase):
     def to_json(self, v):
         """
         Convert custom types to json string
-        :return:
         """
         if v is None:
             return None

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # UserAccess model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -46,7 +46,6 @@ class UserAccess(NOCModel):
     def Q(cls, user):
         """
         Returns Q object for user access
-        :return:
         """
         if user.is_superuser:
             return Q()  # All objects

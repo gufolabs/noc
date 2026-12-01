@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Segment discovery job
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,5 +33,4 @@ class SegmentDiscoveryJob(MODiscoveryJob):
     def update_alarms(self):
         """
         Disable umbrella alarms creation
-        :return:
         """

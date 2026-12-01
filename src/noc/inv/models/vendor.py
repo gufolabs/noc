@@ -90,7 +90,6 @@ class Vendor(Document):
     def _get_by_code(cls, code):
         """
         Uncached version of get_by_code
-        :return:
         """
         code = code.upper()
         return Vendor.objects.filter(code=code).first()
@@ -139,7 +138,6 @@ class Vendor(Document):
     def ensure_vendor(cls, code):
         """
         Get or create vendor by code
-        :return:
         """
         # Try to get cached version
         vendor = Vendor._get_by_code(code)

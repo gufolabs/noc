@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Metric collector
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -118,7 +118,6 @@ class MetricsCheck(DiscoveryCheck):
     def clean_result(self, result):
         """
         Clean result for send to Metrics Service
-        :return:
         """
         data = {}
         for rr in result:
@@ -150,8 +149,9 @@ class MetricsCheck(DiscoveryCheck):
     def convert_delta(self, m, r):
         """
         Calculate value from delta, gently handling overflows
-        :param m: MData
-        :param r: Old state (ts, value)
+        Args:
+            m: MData
+            r: Old state (ts, value)
         """
         if m.value < r[1]:
             # Counter decreased, either due wrap or stepback
@@ -178,8 +178,9 @@ class MetricsCheck(DiscoveryCheck):
     def convert_counter(self, m, r):
         """
         Calculate value from counter, gently handling overflows
-        :param m: MData
-        :param r: Old state (ts, value)
+        Args:
+            m: MData
+            r: Old state (ts, value)
         """
         dt = (float(m.ts) - float(r[0])) / NS
         delta = self.convert_delta(m, r)

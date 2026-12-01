@@ -37,7 +37,6 @@ class RCALock:
     def get_collection(cls) -> pymongo.collection:
         """
         Get pymongo collection instance
-        :return:
         """
         if cls._coll is None:
             cls._coll = get_db()[cls.COLL_NAME]
@@ -47,7 +46,6 @@ class RCALock:
     def create_indexes(cls) -> None:
         """
         Create necessary indexes
-        :return:
         """
         coll = cls.get_collection()
         coll.create_index([("items", pymongo.ASCENDING)], unique=True)

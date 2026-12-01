@@ -86,7 +86,6 @@ class Script(BaseScript):
     def get_oids_by_caps(self, oids_map):
         """
         Process caps -> [oid, ...] mappings
-        :return:
         """
         oids = set()
         for cap in oids_map:
@@ -98,7 +97,6 @@ class Script(BaseScript):
         """
         Get list of SNMP GET oids to request MAC addresses.
         Can be overriden
-        :return:
         """
         return self.get_oids_by_caps(self.SNMP_GET_OIDS)
 
@@ -106,14 +104,15 @@ class Script(BaseScript):
         """
         Get list of SNMP GET oids to request MAC addresses.
         Can be overriden
-        :return:
         """
         return self.get_oids_by_caps(self.SNMP_GETNEXT_OIDS)
 
     def is_ignored_mac(self, mac):
         """
         Check if MAC address should be ignored
-        :param mac: Normalized MAC address
-        :return: True if MAC should be ignored
+        Args:
+            mac: Normalized MAC address
+        Returns:
+            True if MAC should be ignored
         """
         return mac in self.IGNORED_MACS or mac.is_multicast

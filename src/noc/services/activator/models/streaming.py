@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Streaming model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,6 @@ class StreamingConfig:
         """
         Convert data format:
         {"meta.id": "123"} ->  {"meta": {"id": "123}}
-        :return:
         """
         r = {}
         if not self.data:

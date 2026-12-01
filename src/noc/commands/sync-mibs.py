@@ -52,7 +52,8 @@ class Command(BaseCommand):
     def get_bundled_mibs(self):
         """
         Generator returning bundled MIBs list
-        :returns: Yields (MIB Name, path)
+        Returns:
+            Yields (MIB Name, path)
         """
         for root, dirs, files in os.walk(self.PREFIX):
             for f in files:

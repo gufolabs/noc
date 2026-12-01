@@ -127,7 +127,8 @@ class ObjectConfigurationScope(EmbeddedDocument):
     def from_code(cls, code: str) -> list[ObjectConfigurationScope]:
         """
         Getting ObjectConfigurationScope from code.
-        :param code: Format @code1@code2...
+        Args:
+            code: Format @code1@code2...
         """
         r = []
         for s in code[1:].split("@"):
@@ -345,7 +346,6 @@ class Object(Document):
     def get_path(self) -> list[str]:
         """
         Returns list of parent segment ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]
@@ -355,7 +355,6 @@ class Object(Document):
     def level(self) -> int:
         """
         Return level
-        :return:
         """
         if not self.parent:
             return 0
@@ -409,7 +408,6 @@ class Object(Document):
     def get_nested_ids(self):
         """
         Return id of this and all nested object
-        :return:
         """
         # $graphLookup hits 100Mb memory limit. Do not use it
         seen = {self.id}
@@ -455,9 +453,8 @@ class Object(Document):
         """
         Get multiple keys from single interface. Returns dict with values for every given key.
         If key is missed, return None value
-
-        :param keys: Iterable contains key names
-        :return:
+        Args:
+            keys: Iterable contains key names
         """
         kset = set(keys)
         r = dict.fromkeys(kset)
@@ -473,9 +470,8 @@ class Object(Document):
         """
         Get multiple keys from single interface. Returns tuple with values for every given key.
         If key is missed, return None value
-
-        :param keys: List or tuple with key names
-        :return:
+        Args:
+            keys: List or tuple with key names
         """
         r = self.get_data_dict(interface, keys, scope)
         return tuple(r.get(k) for k in keys)
@@ -483,7 +479,6 @@ class Object(Document):
     def get_effective_data(self) -> list[ObjectAttr]:
         """
         Return effective object data, including the model's defaults
-        :return:
         """
         seen: set[tuple[str, str, str]] = set()  # (interface, attr, scope
         r: list[ObjectAttr] = []
@@ -585,11 +580,12 @@ class Object(Document):
         Set ConfigurationParam value, and check is_dirty for provisioning
         @todo check is_dirty provisioned, when reset (remove)?
         @todo Catch lock for protect when provisioned, is_dirty ?
-        :param param: Changed Configured Param
-        :param value: Param Value
-        :param scope: Param scope
-        :param is_conflicted: Param conflicted with current
-        :param is_dirty: Param is dirty and needed provisioned
+        Args:
+            param: Changed Configured Param
+            value: Param Value
+            scope: Param scope
+            is_conflicted: Param conflicted with current
+            is_dirty: Param is dirty and needed provisioned
         """
         scope = ConfigurationParam.clean_scope(param, scope)
         schema = param.get_schema(self)
@@ -615,8 +611,9 @@ class Object(Document):
     ):
         """
         Remove Configuration Data for param from scope
-        :param param: List param for reset
-        :param scope: Configuration Scope from removed
+        Args:
+            param: List param for reset
+            scope: Configuration Scope from removed
         """
         if not isinstance(param, list):
             param = [param]
@@ -631,7 +628,8 @@ class Object(Document):
     def reset_cfg_scopes(self, scopes: list[str]):
         """
         Remove all Configuration Param for scopes
-        :param: scopes list
+        Args:
+            scopes:
         """
         self.cfg_data = [cd for cd in self.cfg_data if cd.scope not in scopes]
 
@@ -715,7 +713,6 @@ class Object(Document):
     def get_effective_connection_data(self, name) -> ConnectionData:
         """
         Return effective connection data
-        :return:
         """
         c = self.model.get_model_connection(name)
         if c is None:
@@ -739,9 +736,9 @@ class Object(Document):
         * Getting discriminators
         * Iterable over compatible connections
         * Return connections and discriminators
-        :param name: Connection name
-        :param to_name: Other side connection
-        :return:
+        Args:
+            name: Connection name
+            to_name: Other side connection
         """
         lc = self.get_effective_connection_data(name)
         r = []
@@ -1255,7 +1252,8 @@ class Object(Document):
     def get_pop(self) -> Object | None:
         """
         Find enclosing PoP
-        :returns: PoP instance or None
+        Returns:
+            PoP instance or None
         """
         c = self.parent
         while c:
@@ -1268,7 +1266,8 @@ class Object(Document):
         """
         Get managed object's coordinates
         # @todo: Speedup?
-        :returns: x (lon), y (lat), zoom level
+        Returns:
+            x (lon), y (lat), zoom level
         """
         c = self
         while c:
@@ -1287,8 +1286,10 @@ class Object(Document):
     def get_managed(cls, mo) -> list[Object]:
         """
         Get Object managed by managed object
-        :param mo: Managed Object instance or id
-        :returns: Objects managed by managed object, or empty list
+        Args:
+            mo: Managed Object instance or id
+        Returns:
+            Objects managed by managed object, or empty list
         """
         if hasattr(mo, "id"):
             mo = mo.id
@@ -1352,9 +1353,11 @@ class Object(Document):
     def get_by_path(cls, path: list[str], hints=None) -> Object | None:
         """
         Get object by given path.
-        :param path: List of names following to path
-        :param hints: {name: object_id} dictionary for getting object in path
-        :returns: Object instance. None if not found
+        Args:
+            path: List of names following to path
+            hints: {name: object_id} dictionary for getting object in path
+        Returns:
+            Object instance. None if not found
         """
         current = None
         for p in path:
@@ -1373,7 +1376,8 @@ class Object(Document):
     def get_address_text(self) -> str | None:
         """
         Return first found address.text value upwards the path
-        :return: Address text or None
+        Returns:
+            Address text or None
         """
         current = self
         while current:
@@ -1389,8 +1393,8 @@ class Object(Document):
     def get_object_serials(self, chassis_only: bool = True) -> list[str]:
         """
         Getting object serialNumber
-        :param chassis_only: With serial numbers inner objects
-        :return:
+        Args:
+            chassis_only: With serial numbers inner objects
         """
         serials = [self.get_data("asset", "serial")]
         if not chassis_only:
@@ -1401,8 +1405,8 @@ class Object(Document):
     def iter_technology(self, technologies: list[Technology]) -> Iterable[PortItem]:
         """
         Iter object ports for technologies
-        :param technologies: List for connection technologies
-        :return:
+        Args:
+            technologies: List for connection technologies
         """
 
         def is_protocol_match(protocols) -> bool:
@@ -1440,7 +1444,6 @@ class Object(Document):
     def _sync_sensors(self):
         """
         Synchronize sensors
-        :return:
         """
         from .sensor import Sensor
 
@@ -1452,7 +1455,6 @@ class Object(Document):
     ) -> Iterable[Object]:
         """
         Get objects
-        :return:
         """
         q = {
             "interface": "address",
@@ -1476,8 +1478,10 @@ class Object(Document):
     def get_agent(cls, agent):
         """
         Get Object managed by managed object
-        :param agent: Agent instance or id
-        :returns: Objects managed by managed object, or empty list
+        Args:
+            agent: Agent instance or id
+        Returns:
+            Objects managed by managed object, or empty list
         """
         if hasattr(agent, "id"):
             agent = str(agent.id)

@@ -156,7 +156,6 @@ class Firmware(Document):
     def ensure_firmware(cls, profile, vendor, version) -> Firmware | None:
         """
         Get or create firmware by profile, vendor and version
-        :return:
         """
         while True:
             firmware = Firmware.objects.filter(
@@ -177,7 +176,6 @@ class Firmware(Document):
         Getting profile methods
         Exa:
          fw.get_profile().cmp_version(i)
-        :return:
         """
         profile = getattr(self, "_profile", None)
         if not profile:

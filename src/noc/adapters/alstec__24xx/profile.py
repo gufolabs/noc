@@ -2,7 +2,7 @@
 # Vendor: Alstec
 # OS:     24xx
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -85,8 +85,6 @@ class Profile(BaseProfile):
         """
         Some equal devices but different platform name:
          ALS-24100LVT, ALS24100LVT, ALS24110LVT, ALS-24110LVT
-        :type name: str
-        :return:
 
         >>> Profile().normalize_platform("ALS24100LVT")
         'ALS-24100LVT'

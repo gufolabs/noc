@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_spanning_tree
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,8 +21,8 @@ class Script(BaseScript):
     def get_ports_attrs(self, cli_stp, instance_sep):
         """
         Get port attributes (Link type and edge status)
-        :return: hash of instance_id -> port -> {link_type: , edge, role,
-            status}
+        Returns:
+            hash of instance_id -> port -> {link_type: , edge, role, status}
         """
         ports = {}  # instance -> port -> attributes
         for I in cli_stp.split(instance_sep)[1:]:

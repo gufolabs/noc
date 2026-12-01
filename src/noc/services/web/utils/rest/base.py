@@ -89,14 +89,12 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def item_to_default(cls, item: T) -> BaseModel:
         """
         Convert model item to response model for view `default`
-        :return:
         """
 
     @classmethod
     def item_to_label(cls, item: T) -> LabelItem:
         """
         Convert model item to response model for view `label`
-        :return:
         """
         return LabelItem(id=str(item.id), label=str(item))
 
@@ -108,35 +106,30 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def get_scope_read_default(self):
         """
         Returns scope for view access to default view
-        :return:
         """
         return f"{self.api_name}:read:default"
 
     def get_scope_read_label(self):
         """
         Returns scope for view access to label view
-        :return:
         """
         return f"{self.api_name}:read:default"
 
     def get_scope_read(self, view: str) -> str:
         """
         Get read scope for view
-        :return:
         """
         return getattr(self, f"get_scope_read_{view}", self.get_scope_read_default)()
 
     def get_scope_write(self) -> str:
         """
         Get write scope
-        :return:
         """
         return f"{self.api_name}:write"
 
     def get_scope_delete(self) -> str:
         """
         Get delete scope
-        :return:
         """
         return f"{self.api_name}:delete"
 
@@ -144,7 +137,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def get_form_model(cls) -> BaseModel:
         """
         Get pydantic model for form
-        :return:
         """
         # Get form model
         sig = inspect.signature(cls.item_to_form)
@@ -158,7 +150,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def get_total_items(self, user: User, transforms: list[Callable] | None = None) -> int:
         """
         Calculate total amount of items, satisfying criteria
-        :return:
         """
 
     @abstractmethod
@@ -167,7 +158,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     ) -> int:
         """
         Calculate total amount of items, satisfying criteria
-        :return:
         """
 
     @abstractmethod
@@ -181,43 +171,38 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     ) -> list[T]:
         """
         Get list of items, satisfying criteria
-        :return:
         """
 
     @abstractmethod
     def get_item(self, id: str, user: User) -> T | None:
         """
         Get item by id, if accessible to user
-        :return:
         """
 
     @abstractmethod
     def delete_item(self, id: str, user: User) -> bool:
         """
         Delete item if accessible by user. Returns True if item is deleted.
-        :return:
         """
 
     @abstractmethod
     def create_item(self, user: User, **kwargs) -> None:
         """
         Create item from given parameters
-        :return:
         """
 
     @abstractmethod
     def update_item(self, id: str, user: User, **kwargs) -> None:
         """
         Update item with given parameters
-        :return:
         """
 
     def clean(self, data: BaseModel, id: str | None = None) -> dict[str, Any]:
         """
         Process data to be stored, perform additional checks
-        :param data: Pydantic model with store request
-        :param id: Record id for update operations, None for create
-        :return:
+        Args:
+            data: Pydantic model with store request
+            id: Record id for update operations, None for create
         """
         r = {}
         for name, value in data.model_dump().items():
@@ -232,14 +217,12 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def setup_cleaners(self):  # noqa: B027 - Intentional default implementation
         """
         Install model cleaners
-        :return:
         """
 
     @property
     def has_summary(self) -> bool:
         """
         Returns True if defined delete_item
-        :return:
         """
         return "get_summary_items" not in self.__abstractmethods__
 
@@ -247,7 +230,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def has_delete(self) -> bool:
         """
         Returns True if defined delete_item
-        :return:
         """
         return "delete_item" not in self.__abstractmethods__
 
@@ -255,7 +237,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         def get_list_dep() -> Callable:
             """
             Generate dependencies for additional operations
-            :return:
             """
             args = []
             body = ["    r = {}"]
@@ -379,7 +360,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def setup_write(self):
         """
         Setup write endpoints
-        :return:
         """
         ITEM_MODEL = self.get_form_model()
 
@@ -425,7 +405,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def setup_delete(self):
         """
         Setup delete endpoint
-        :return:
         """
 
         def inner_delete(
@@ -451,8 +430,6 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         """
         Parse sort expression and convert to the iterable
         of order_by items
-
-        :return:
         """
 
         def format_op(s: str) -> str:

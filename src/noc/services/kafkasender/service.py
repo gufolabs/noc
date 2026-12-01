@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # kafkasender service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -52,8 +52,6 @@ class KafkaSenderService(BaseService):
         Process incoming message. Usually forwarded by `mx` service.
         Message MUST have `To` header, containing target Kafka topic.
         Optional parameter 'Kafka_partition' can be specified.
-
-        :return:
         """
         metrics["messages"] += 1
         self.logger.debug("[%d] Receiving message %s", msg.offset, msg.headers)
@@ -75,8 +73,6 @@ class KafkaSenderService(BaseService):
     ) -> None:
         """
         Send data to kafka topic
-
-        :return:
         """
         self.logger.debug("Sending to topic %s, partition: %s", topic, partition)
         producer = await self.get_producer()
@@ -102,7 +98,6 @@ class KafkaSenderService(BaseService):
     async def get_producer(self) -> AIOKafkaProducer:
         """
         Returns connected kafka producer
-        :return:
         """
         if self.producer:
             return self.producer

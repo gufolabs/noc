@@ -1385,8 +1385,10 @@ class Config(BaseConfig):
     def get_hist_config(self, name):
         """
         Get configuration for hist `name`. Returns list of times or None, if hist is disabled
-        :param name: Hist name
-        :return: List of hist config or None
+        Args:
+            name: Hist name
+        Returns:
+            List of hist config or None
         """
         # Check hist is enabled
         if not getattr(self.perfomance, f"enable_{name}_hist", False):
@@ -1401,7 +1403,8 @@ class Config(BaseConfig):
     def get_quantiles_config(self, name):
         """
         Check if quantile is enabled
-        :return: True if quantile is enabled
+        Returns:
+            True if quantile is enabled
         """
         # Check quantiles is enabled
         return getattr(self.perfomance, f"enable_{name}_quantiles", False)
@@ -1420,7 +1423,6 @@ class Config(BaseConfig):
     def get_slot_limits(slot_name):
         """
         Get slot count
-        :return:
         """
         # NOC modules
         from noc.core.dcs.base import dcs

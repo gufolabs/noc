@@ -59,7 +59,6 @@ class VLANFilterApplication(ExtDocApplication):
     def lookup_vc(self, q, name, value):
         """
         Resolve __vc lookups
-        :return:
         """
         value = IntParameter().clean(value)
         filters = [str(f.id) for f in VLANFilter.objects.filters(include_vlans__in=[value])]

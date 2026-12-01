@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     WOP
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -36,7 +36,6 @@ class Profile(BaseProfile):
     def table_parser(v):
         """
         Parse table
-        :return:
         """
         r = {}
         for line in v.splitlines():

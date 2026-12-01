@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -94,7 +94,6 @@ class Script(BaseScript):
     def has_stack(self):
         """
         Check stack members
-        :return:
         """
         r = self.cli("show slot")
         return [l.splitlines()[0].split(":")[1].strip("-") for l in r.split("\n----") if l]
@@ -103,7 +102,6 @@ class Script(BaseScript):
     def has_lacp_cli(self):
         """
         Check stack members
-        :return:
         """
         r = self.cli("show port-group brief")
         return "active" in r

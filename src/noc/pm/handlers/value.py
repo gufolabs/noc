@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Value handlers
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 def bw_percent(v, in_speed=None, out_speed=None, bandwidth=None, **kwargs):
     """
     Convert speed to speed to bandwidth percent ratio
-    :return:
     """
     value = v // 1000000
     if bandwidth:

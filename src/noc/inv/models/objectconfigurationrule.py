@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ConnectionRule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -152,7 +152,6 @@ class ObjectConfigurationRule(Document):
     def get_scope(self, param: ConfigurationParam, oc) -> ConfigurationScope | None:
         """
         Check ObjectModel Connection Match with Rule
-        :return:
         """
         protocols = set(oc.protocols)
         for rule in self.connection_rules:

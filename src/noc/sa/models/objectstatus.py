@@ -2,7 +2,7 @@
 # ObjectStatus
 # Updated by SAE according to ping check changes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -77,7 +77,8 @@ class ObjectStatus(Document):
     def is_failed(cls, oid: int) -> bool:
         """
         Check Object status is failed
-        :param oid: Object Id
+        Args:
+            oid: Object Id
         """
         return oid in cls.get_failed_objects()
 
@@ -85,8 +86,10 @@ class ObjectStatus(Document):
     def get_last_status(cls, object) -> tuple[bool | None, dt.datetime | None]:
         """
         Returns last registred status and update time
-        :param object: Managed Object id
-        :return: last status, last update or None
+        Args:
+            object: Managed Object id
+        Returns:
+            last status, last update or None
         """
         d = ObjectStatus._get_collection().find_one({"object": object.id})
         if d:
@@ -111,10 +114,12 @@ class ObjectStatus(Document):
     def set_status(cls, object, status, ts=None):
         """
         Update object status
-        :param object: Managed Object instance
-        :param status: New status
-        :param ts: Status change timestamp
-        :return: True, if status has been changed, False - out-of-order update
+        Args:
+            object: Managed Object instance
+            status: New status
+            ts: Status change timestamp
+        Returns:
+            True, if status has been changed, False - out-of-order update
         """
         ts = ts or dt.datetime.now()
         coll = ObjectStatus._get_collection()
@@ -142,7 +147,6 @@ class ObjectStatus(Document):
     def update_status_bulk(cls, statuses: list[tuple[int, bool, int | None]]):
         """
         Update statuses bulk
-        :return:
         """
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject

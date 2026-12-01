@@ -133,9 +133,8 @@ class Command(BaseCommand):
         Progress log wrapper. Usage:
         with self.log(message):
             do something
-
-        :param newline: Add newline
-        :return:
+        Args:
+            newline: Add newline
         """
         if newline:
             message += "\n"
@@ -150,8 +149,10 @@ class Command(BaseCommand):
     def get_managed_object(self, o_id: str | int) -> ManagedObject | None:
         """
         Get ManagedObject by id or name
-        :param o_id: Object's id or name
-        :return: ManagedObject
+        Args:
+            o_id: Object's id or name
+        Returns:
+            ManagedObject
         """
 
         # Try to get object by id
@@ -170,9 +171,8 @@ class Command(BaseCommand):
     def wipe_managed_object(self, o):
         """
         Wipe Managed Object
-        :param o: Managed Object
-        :type o: Managed Object
-        :return: None
+        Args:
+            o: Managed Object
         """
         # NOC modules
         from noc.sa.wipe.managedobject import wipe
@@ -182,8 +182,10 @@ class Command(BaseCommand):
     def get_user(self, u_id: str | int) -> User | None:
         """
         Get User by id or name
-        :param u_id: Object's id or name
-        :return: User
+        Args:
+            u_id: Object's id or name
+        Returns:
+            User
         """
 
         # Try to get object by id
@@ -208,9 +210,8 @@ class Command(BaseCommand):
     def wipe_user(self, o):
         """
         Wipe User
-        :param o: User
-        :type o: User
-        :return: None
+        Args:
+            o: User
         """
         # NOC modules
         from noc.aaa.models.permission import Permission

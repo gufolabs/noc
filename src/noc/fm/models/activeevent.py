@@ -242,7 +242,6 @@ class ActiveEvent(Document):
     def do_not_dispose(self):
         """
         Skip dispose
-        :return:
         """
         self._do_not_dispose = True
 

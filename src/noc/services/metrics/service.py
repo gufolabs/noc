@@ -290,7 +290,6 @@ class MetricsService(BaseService):
     def load_scopes(self) -> None:
         """
         Load ScopeInfo structures
-        :return:
         """
         units: dict[str, dict[str, str]] = defaultdict(dict)
         for mt in MetricType.objects.all():
@@ -375,7 +374,6 @@ class MetricsService(BaseService):
     def merge_labels(l1: list[str] | None, l2: list[str]) -> list[str]:
         """
         Merge labels list
-        :return:
         """
         if not l1:
             return l2
@@ -393,10 +391,9 @@ class MetricsService(BaseService):
     ) -> Card | None:
         """
         Generate part of computation graph and collect its viable inputs
-        :param k: (scope, ((key field, key value), ...), (key label, ...))
-        :param labels: List of all labels
-
-        :return:
+        Args:
+            k: (scope, ((key field, key value), ...), (key label, ...))
+            labels: List of all labels
         """
         card = self.cards.get(k)
         if card and not card.config and target:
@@ -431,7 +428,6 @@ class MetricsService(BaseService):
     def get_scope_cdag(self, k: MetricKey) -> CDAG | None:
         """
         Generate CDAG for a given metric key
-        :return:
         """
         # @todo: Still naive implementation based around the scope
         # @todo: Must be replaced by profile-based card stack generator
@@ -631,10 +627,10 @@ class MetricsService(BaseService):
     ):
         """
         Invalidate Cards on rules by identifiers
-        :param rules: List that invalidate rule
-        :param is_delete: Invalidate for remove rule (reset alarm node)
-        :param is_new: Invalidate for new rule (invalidate all nodes)
-        :return:
+        Args:
+            rules: List that invalidate rule
+            is_delete: Invalidate for remove rule (reset alarm node)
+            is_new: Invalidate for new rule (invalidate all nodes)
         """
         rules = set(rules)
         self.logger.info("Invalidate card for rules: %s", ";".join(rules))
@@ -691,8 +687,8 @@ class MetricsService(BaseService):
     async def delete_rules(self, r_id: str) -> None:
         """
         Remove rules for ID
-        :param r_id: RuleID
-        :return:
+        Args:
+            r_id: RuleID
         """
         invalidate_rules = set()
         for r in self.rules:

@@ -94,7 +94,6 @@ class PhoneRange(Document):
     def get_path(self):
         """
         Returns list of parent range ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]
@@ -104,7 +103,8 @@ class PhoneRange(Document):
     def get_closest_range(cls, dialplan, from_number, to_number=None, exclude_range=None):
         """
         Find closest range enclosing given range
-        :return: Phone range or None
+        Returns:
+            Phone range or None
         """
         to_number = to_number or from_number
         if to_number < from_number:

@@ -38,9 +38,8 @@ class CapsItem(EmbeddedDocument):
         Consolidate capabilities list and return resulting dict of
         caps name -> caps value. First appearance of capability
         overrides later ones.
-
-        :param scope: Scope Name
-        :return:
+        Args:
+            scope: Scope Name
         """
         r: dict[str, Any] = {}
         for caps in args:
@@ -72,8 +71,6 @@ class ModelCapsItem(BaseModel):
         Consolidate capabilities list and return resulting dict of
         caps name -> caps value. First appearance of capability
         overrides later ones.
-
-        :return:
         """
         r: dict[str, Any] = {}
         for caps in args:

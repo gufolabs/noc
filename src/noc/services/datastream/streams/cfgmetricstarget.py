@@ -42,7 +42,6 @@ class CfgMetricsTargetDataStream(DataStream):
     def get_deleted_object(cls, sid):
         """
         Generate item for deleted object
-        :return:
         """
         if "::" in sid:
             _, sid = sid.split("::")

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Grafana JsonDS API endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -195,7 +195,6 @@ class GrafanaJsonDS(JsonDSAPI):
     ) -> Any | None:
         """
         Resolve object in Query by Value
-        :return:
         """
         model = get_model(model_id)
         obj = model.objects.filter(name__contains=value).first()

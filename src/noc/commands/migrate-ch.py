@@ -60,14 +60,12 @@ class Command(BaseCommand):
     def ch_connect(self):
         """
         Connect to database
-        :return:
         """
         self.connect = connection(host=self.host, port=self.port, read_only=False)
 
     def ensure_db(self):
         """
         Ensure clickhouse database is exists
-        :return:
         """
         self.print("Ensuring database")
         self.connect.ensure_db()

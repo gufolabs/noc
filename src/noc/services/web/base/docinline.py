@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DocInline
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -181,16 +181,16 @@ class DocInline:
             return self.model.objects.filter(self.get_Q(request, query))
         return self.model.objects.all()
 
-    def clean(self, data, parent):
+    def clean(self, data: dict, parent):
         """
         Clean up input data
-        :param data: dict of parameters
-        :type data: dict
-        :return: dict of cleaned parameters of raised InterfaceTypeError
+        Args:
+            data: dict of parameters
+        Returns:
+            dict of cleaned parameters of raised InterfaceTypeError
         """
         # Delete id
-        if "id" in data:
-            del data["id"]
+        data.pop("id", None)
         # Forcefully set parent
         data[self.parent_rel] = parent.id
         # Clean up fields

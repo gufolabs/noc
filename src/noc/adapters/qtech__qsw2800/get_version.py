@@ -111,7 +111,6 @@ class Script(BaseScript):
     def fix_platform(self, platform: str) -> str:
         """
         For customize
-        :return:
         """
         return platform
 

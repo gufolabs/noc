@@ -103,14 +103,12 @@ class Report(ReportNode):
     def to_html(self, include_buttons=True, **kwargs):
         """
         Return HTML code for report
-        :return:
         """
         return "\n".join(s.to_html(include_buttons=include_buttons) for s in self.sections)
 
     def to_csv(self, delimiter=","):
         """
         Return CSV for report
-        :return:
         """
         return "\n".join(x for x in [s.to_csv(delimiter=delimiter) for s in self.sections] if x)
 
@@ -214,14 +212,12 @@ class TableColumn(ReportNode):
     def has_total(self):
         """
         Check column has total
-        :return:
         """
         return self.total
 
     def contribute_data(self, s):
         """
         Contribute data to totals
-        :return:
         """
         if self.total:
             self.total_data.append(s)
@@ -229,7 +225,6 @@ class TableColumn(ReportNode):
     def format_data(self, s):
         """
         Return formatted cell
-        :return:
         """
         if s is None or s == "":
             return ""
@@ -240,7 +235,6 @@ class TableColumn(ReportNode):
     def html_td_attrs(self):
         """
         Return quoted HTML TD attributes
-        :return:
         """
         attrs = {}
         if self.align:
@@ -255,7 +249,6 @@ class TableColumn(ReportNode):
     def format_html(self, s):
         """
         Render single cell
-        :return:
         """
         d = self.format_data(s)
         if not isinstance(d, SafeString):
@@ -265,7 +258,6 @@ class TableColumn(ReportNode):
     def format_html_total(self):
         """
         Render totals
-        :return:
         """
         if self.total:
             total = self.format_data(self.total(self.total_data))
@@ -278,7 +270,6 @@ class TableColumn(ReportNode):
     def format_html_subtotal(self, d):
         """
         Render subtotals
-        :return:
         """
         if self.total:
             total = self.format_data(self.total(d))
@@ -291,28 +282,24 @@ class TableColumn(ReportNode):
     def f_date(self, f):
         """
         Display date according to settings
-        :return:
         """
         return DateFormat(f).format(config.date_time_formats.date_format)
 
     def f_time(self, f):
         """
         Display time according to settings
-        :return:
         """
         return DateFormat(f).format(config.date_time_formats.time_format)
 
     def f_datetime(self, f):
         """
         Display date and time according to settings
-        :return:
         """
         return DateFormat(f).format(config.date_time_formats.datetime_format)
 
     def f_size(self, f):
         """
         Display pretty size
-        :return:
         """
         f = decimal.Decimal(f)
         for limit, divider, suffix in SIZE_DATA:
@@ -324,7 +311,6 @@ class TableColumn(ReportNode):
     def f_numeric(self, f):
         """
         Display pretty numeric
-        :return:
         """
         if not f:
             return "0"
@@ -453,7 +439,6 @@ class TableSection(ReportSection):
     def to_html(self, include_buttons=True):
         """
         Return HTML representation of table
-        :return:
         """
 
         def render_subtotals():
@@ -578,7 +563,6 @@ class TableSection(ReportSection):
     def to_csv(self, delimiter=","):
         """
         Return CSV representation of table
-        :return:
         """
         f = StringIO()
         writer = csv.writer(f, delimiter=delimiter)

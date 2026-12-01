@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmSeverity model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -106,7 +106,6 @@ class AlarmSeverity(Document):
     def get_ordered(cls) -> list[AlarmSeverity]:
         """
         Returns list of severities ordered in acvending order
-        :return:
         """
         return list(AlarmSeverity.objects.order_by("severity"))
 
@@ -115,7 +114,6 @@ class AlarmSeverity(Document):
     def get_weights(cls):
         """
         Returns list of (weight, alpha)
-        :return:
         """
         sevs = cls.get_ordered()
         weights = [(s.min_weight or 0) for s in sevs]
@@ -163,7 +161,8 @@ class AlarmSeverity(Document):
     def severity_for_weight(cls, w) -> int:
         """
         Calculate absolute severity for given weight *w*
-        :returns: severity as int
+        Returns:
+            severity as int
         """
 
         def find(weights, w):

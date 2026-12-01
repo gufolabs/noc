@@ -111,8 +111,8 @@ class MapSettings(Document):
     def get_generator_hints(self, **kwargs) -> dict[str, str]:
         """
         Return Hints settings for generator
-        :param kwargs: Additional hints
-        :return:
+        Args:
+            kwargs: Additional hints
         """
         node_hints, link_hints = {}, {}
         r = kwargs or {}
@@ -235,7 +235,6 @@ class MapSettings(Document):
     def ensure_settings(cls: type[Self], gen_type: str, gen_id, **kwargs) -> Self:
         """
         Ensure MapSettings Exists and create it if not
-        :return:
         """
         gen_id = str(gen_id)
         q = Q(gen_type=gen_type, gen_id=gen_id)
@@ -254,7 +253,6 @@ class MapSettings(Document):
     def is_change_layout(self, topology: TopologyBase) -> bool:
         """
         Check rebuild layout needed
-        :return:
         """
         if topology.meta.layout == Layout("FA"):
             # Always rebuild layout

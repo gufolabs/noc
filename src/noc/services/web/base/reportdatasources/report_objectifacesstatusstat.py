@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectIfacesTypeStat datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -35,7 +35,6 @@ class ReportObjectIfacesStatusStat(BaseReportColumn):
         { "_id" : { "oper_status" : false, "in_speed" : 1000000, "managed_object" : 6757 }, "count_in_speed" : 62 }
         { "_id" : { "oper_status" : true, "in_speed" : 10000000, "managed_object" : 6757 }, "count_in_speed" : 5 }
         { "_id" : { "oper_status" : false, "in_speed" : 100000, "managed_object" : 6757 }, "count_in_speed" : 1 }
-        :return:
         """
 
         def humanize_speed(speed):

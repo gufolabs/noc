@@ -51,11 +51,10 @@ class HandlerStub:
 
     def get_argument(self, name: str, default: str | None = None, strict: bool = True):
         """
-
-        :param name: Argument Name
-        :param default: default value
-        :param strict: Raise exception if not argument
-        :return:
+        Args:
+            name: Argument Name
+            default: default value
+            strict: Raise exception if not argument
         """
         if name not in self.arguments and strict:
             raise HTTPException(404, f"Query parameter '{name}' not specified")

@@ -112,7 +112,6 @@ class Script(BaseScript):
     def has_cli_help(self):
         """
         Check device CLI help.. command supported
-        :return:
         """
         self.cli("help")
         return True

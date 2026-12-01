@@ -151,9 +151,11 @@ class MAC(Model):
     def get_neighbors_by_mac(self, macs, mos=None):
         """
         Return list BI ID MO by interfaces. Filter mo by macs
-        :param macs: list(int)
-        :param mos: list(int)
-        :return: Dict {mo_a: {iface1: [mo1, mo2], iface2: [mo3, mo4], ...}, mo_b: ...}
+        Args:
+            macs: list(int)
+            mos: list(int)
+        Returns:
+            Dict {mo_a: {iface1: [mo1, mo2], iface2: [mo3, mo4], ...}, mo_b: ...}
         """
         if not macs and not mos:
             return None

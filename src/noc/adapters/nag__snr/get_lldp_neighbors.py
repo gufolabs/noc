@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -57,7 +57,6 @@ class Script(BaseScript):
     def get_lldp_foxgatecli(self):
         """
         For FoxGate Like CLI syntax
-        :return:
         """
         r = []
         cmd = self.cli("show lldp interface", cached=True)

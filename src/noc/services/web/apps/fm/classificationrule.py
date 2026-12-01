@@ -197,7 +197,6 @@ class EventClassificationRuleApplication(CategoryTreeMixin, ExtDocApplication):
     def api_from_event(self, request: HttpRequest, event_id):
         """
         Create classification rule from event
-        :return:
         """
         q = self.parse_request_query(request)
         source = EventSource(q["source"])

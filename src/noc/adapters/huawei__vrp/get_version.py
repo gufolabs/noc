@@ -106,7 +106,6 @@ class Script(BaseScript):
     def fix_platform_name(self, platform):
         """
         Extended detect platfrom name for old releases
-        :return:
         """
         with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
             r = self.snmp.getnext(

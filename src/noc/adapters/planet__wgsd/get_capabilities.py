@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -59,7 +59,6 @@ class Script(BaseScript):
     def has_stack(self):
         """
         Check stack members
-        :return:
         """
         r = self.cli("show version", cached=True)
         return [e[0] for e in parse_table(r)]

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ObjectValidationPolicy
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -67,9 +67,10 @@ class ObjectValidationPolicy(Document):
     def iter_problems(self, engine) -> Iterable[ProblemItem]:
         """
         Check rules against ConfDB engine
-
-        :param engine: ConfDB Engine instance
-        :return: List of problems
+        Args:
+            engine: ConfDB Engine instance
+        Returns:
+            List of problems
         """
         # Check filter query, if any
         if self.filter_query:

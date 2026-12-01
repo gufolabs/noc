@@ -37,7 +37,6 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
     def queryset(cls, user: User) -> QuerySet:
         """
         Get django's queryset adjusted to current user
-        :return:
         """
         return cls.model.objects.all()
 
@@ -53,7 +52,6 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
     ) -> list[SummaryItem]:
         """
         Calculate total amount of items, satisfying criteria
-        :return:
         """
         try:
             field = self.model._meta.get_field(field)

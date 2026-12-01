@@ -86,7 +86,6 @@ class SourceConfig:
         * condition - Diff labels
         * items - Diff items
         * metrics (additional Compose Metrics)
-        :return:
         """
         r = []
         if set(self.labels).difference(sc.labels):

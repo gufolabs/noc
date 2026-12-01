@@ -170,8 +170,6 @@ class ExtModelApplication(ExtApplication):
     def get_validator(self, field):
         """
         Returns Parameter instance or None to clean up field
-        :type field: Field
-        :return:
         """
         # NOC modules
         from noc.core.model.fields import TagsField, TextArrayField
@@ -255,12 +253,13 @@ class ExtModelApplication(ExtApplication):
             return self.model.objects.filter(self.get_Q(request, query))
         return self.model.objects.all()
 
-    def clean(self, data):
+    def clean(self, data: dict):
         """
         Clean up input data
-        :param data: dict of parameters
-        :type data: dict
-        :return: dict of cleaned parameters of raised InterfaceTypeError
+        Args:
+            data: dict of parameters
+        Returns:
+            dict of cleaned parameters of raised InterfaceTypeError
         """
         # Strip ignored fields and convert empty strings to None
         data = {
@@ -377,7 +376,6 @@ class ExtModelApplication(ExtApplication):
     def has_secret(self):
         """
         Check current user has *secret* permission on given app
-        :return:
         """
         perm_name = f"{self.get_app_id().replace('.', ':')}:secret"
         return perm_name in Permission.get_effective_permissions(get_user())
@@ -515,7 +513,6 @@ class ExtModelApplication(ExtApplication):
     def update_file(self, files, o, file_attrs=None):
         """
         Proccessed uploaded file
-        :return:
         """
         return True
 
@@ -558,8 +555,10 @@ class ExtModelApplication(ExtApplication):
         """
         Check user can create object. Used to additional
         restrictions after permissions check
-        :param obj: Object instance
-        :return: True if access granted
+        Args:
+            obj: Object instance
+        Returns:
+            True if access granted
         """
         return True
 
@@ -567,8 +566,10 @@ class ExtModelApplication(ExtApplication):
         """
         Check user can update object. Used to additional
         restrictions after permissions check
-        :param obj: Object instance
-        :return: True if access granted
+        Args:
+            obj: Object instance
+        Returns:
+            True if access granted
         """
         return True
 
@@ -576,8 +577,10 @@ class ExtModelApplication(ExtApplication):
         """
         Check user can delete object. Used to additional
         restrictions after permissions check
-        :param obj: Object instance
-        :return: True if access granted
+        Args:
+            obj: Object instance
+        Returns:
+            True if access granted
         """
         return True
 
@@ -791,7 +794,6 @@ class ExtModelApplication(ExtApplication):
     def _api_share_info(self, request, id):
         """
         Additional information for JSON sharing process
-        :return:
         """
         o = self.get_object_or_404(self.model, id=id)
         coll_name = self.model._json_collection["json_collection"]
@@ -805,7 +807,6 @@ class ExtModelApplication(ExtApplication):
     def _bulk_field_is_builtin(self, data):
         """
         Apply is_builtin field
-        :return:
         """
         builtins = Collection.get_builtins(self.json_collection)
         for x in data:

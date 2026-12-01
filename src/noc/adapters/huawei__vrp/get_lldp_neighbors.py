@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -75,7 +75,6 @@ class Script(BaseScript):
     def execute_cli(self, **kwargs):
         """
         VRP5 style
-        :return:
         """
         r = []
         if self.is_kernelgte_3:

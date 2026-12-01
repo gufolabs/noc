@@ -40,6 +40,5 @@ class Avatar(Document):
     def get_content_type(self) -> str:
         """
         Return content-type string
-        :return:
         """
         return ContentType(self.content_type).content_type

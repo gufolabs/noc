@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Workflow Migration model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -89,8 +89,8 @@ class WFMigration(Document):
     def get_translation_map(self, target_wf):
         """
         Returns from_state -> to_state translation
-        :param target_wf: Target workflow
-        :return:
+        Args:
+            target_wf: Target workflow
         """
         return {
             m.from_state: m.to_state

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NRI Topology check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -54,14 +54,12 @@ class NRICheck(TopologyDiscoveryCheck):
     def get_remote_interface(self, remote_object, remote_interface):
         """
         Real values are set by set_interface alias
-        :return:
         """
         return remote_interface
 
     def set_nri_aliases(self, mo):
         """
         Fill interface alias cache with nri names
-        :return:
         """
         if mo in self.seen_neighbors:
             return

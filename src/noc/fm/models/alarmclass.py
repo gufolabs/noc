@@ -417,7 +417,6 @@ class AlarmClass(Document):
     def get_labels_map(self):
         """
         Convert vars with default_labels to Map Label Scope -> Var Name
-        :return:
         """
         if hasattr(self, "_var_labels_map"):
             return self._var_labels_map
@@ -432,7 +431,6 @@ class AlarmClass(Document):
     def convert_labels_var(self, labels: list[str]) -> dict[str, str]:
         """
         Convert labels to dict
-        :return:
         """
         r = {}
         var_labels_map = self.get_labels_map()

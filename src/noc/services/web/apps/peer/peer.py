@@ -89,7 +89,6 @@ class PeerApplication(StateMixin, ExtModelApplication):
     def set_peer_status(self, request: HttpRequest, queryset, event, message):
         """
         Change peer status
-        :return:
         """
         count = 0
         for p in queryset:

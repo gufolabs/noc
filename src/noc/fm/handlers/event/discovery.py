@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Discovery handlers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,7 +35,6 @@ def schedule_discovery_config(event, managed_object):
 def on_system_start(event, managed_object):
     """
     Called when reboot detected
-    :return:
     """
     if managed_object.object_profile.box_discovery_on_system_start:
         managed_object.run_discovery(
@@ -46,7 +45,6 @@ def on_system_start(event, managed_object):
 def on_config_change(event, managed_object):
     """
     Called when config change detected
-    :return:
     """
     if managed_object.object_profile.box_discovery_on_config_changed:
         managed_object.run_discovery(

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # AbductDetector
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,9 +18,8 @@ class AbductDetector:
     def register_up(self, ts: int, interface: Interface):
         """
         Register link up
-
-        :param ts: Event timestamp
-        :return:
+        Args:
+            ts: Event timestamp
         """
         mo = interface.managed_object
         items = self.active.get(mo.id)
@@ -37,9 +36,10 @@ class AbductDetector:
     def register_down(self, ts: int, interface: Interface) -> bool:
         """
         Register link down
-
-        :param ts: Event timestamp
-        :return: True, if massive outage detected
+        Args:
+            ts: Event timestamp
+        Returns:
+            True, if massive outage detected
         """
         mo = interface.managed_object
         items = self.active.get(mo.id) or []

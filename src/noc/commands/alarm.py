@@ -133,7 +133,6 @@ class Command(BaseCommand):
     def resolve_object(self, managed_object: str) -> ManagedObject | None:
         """
         Resolve managed_object
-        :return:
         """
         if managed_object.isdigit():
             mo = ManagedObject.get_by_id(int(managed_object))
@@ -284,11 +283,12 @@ class Command(BaseCommand):
         ```
         e:<mo id>:<alarm class id>:<value1>:...:<value N>
         ```
-
-        :param managed_object: Managed Object instance
-        :param alarm_class: Alarm Class instance
-        :param vars: Variables
-        :returns: Reference string
+        Args:
+            managed_object: Managed Object instance
+            alarm_class: Alarm Class instance
+            vars: Variables
+        Returns:
+            Reference string
         """
         if not vars:
             return f"e:{managed_object.id}:{alarm_class.id}"

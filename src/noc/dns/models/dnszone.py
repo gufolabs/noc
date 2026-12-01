@@ -148,8 +148,8 @@ class DNSZone(NOCModel):
         * R4 - IPv4 reverse
         * R6 - IPv6 reverse
         * F - forward zone
-
-        :return: Zone type
+        Returns:
+            Zone type
         """
         nl = name.lower()
         if nl.endswith(".in-addr.arpa"):
@@ -164,8 +164,8 @@ class DNSZone(NOCModel):
     def reverse_prefix(self):
         """
         Appropriative prefix for reverse zone
-
-        :return: IPv4 or IPv6 prefix
+        Returns:
+            IPv4 or IPv6 prefix
         """
         if self.type == ZONE_REVERSE_IPV4:
             # Get IPv4 prefix covering reverse zone
@@ -206,8 +206,10 @@ class DNSZone(NOCModel):
     def get_reverse_for_address(cls, address):
         """
         Return reverse zone holding address
-        :param address: Address (as a string)
-        :return: DNSZone instance or None
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
         """
         if ":" in address:
             return cls._get_reverse_for_ipv6_address(address)
@@ -217,8 +219,10 @@ class DNSZone(NOCModel):
     def _get_reverse_for_ipv4_address(cls, address):
         """
         Get reverze zone holding IPv4 address
-        :param address: Address (as a string)
-        :return: DNSZone instance or None
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
         """
         parts = list(reversed(address.split(".")))[1:]
         while parts:
@@ -233,8 +237,10 @@ class DNSZone(NOCModel):
     def _get_reverse_for_ipv6_address(cls, address):
         """
         Get reverze zone holding IPv6 address
-        :param address: Address (as a string)
-        :return: DNSZone instance or None
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
         """
         # @todo: Impelement properly
         parts = [str(x) for x in reversed(IPv6(address).iter_bits())][1:]
@@ -252,8 +258,8 @@ class DNSZone(NOCModel):
         Next zone serial number. Next serial is greater
         than current one. Serial is built using current data
         to follow common practive.
-
-        :return: Zone serial number
+        Returns:
+            Zone serial number
         """
         T = time.gmtime()
         base = T[0] * 10000 + T[1] * 100 + T[2]
@@ -291,8 +297,8 @@ class DNSZone(NOCModel):
         """
         Sorted list of zone NSes. NSes are properly formatted and have '.'
         at the end.
-
-        :return: List of zone NSes
+        Returns:
+            List of zone NSes
         """
         return sorted(self.get_ns_name(ns) for ns in self.profile.authoritative_servers)
 
@@ -301,8 +307,8 @@ class DNSZone(NOCModel):
         """
         Sorted list of zone master NSes. NSes are properly formatted and have '.'
         at the end.
-
-        :return: List of zone master NSes
+        Returns:
+            List of zone master NSes
         """
         return sorted(self.get_ns_name(ns) for ns in self.profile.masters.all())
 
@@ -311,8 +317,8 @@ class DNSZone(NOCModel):
         """
         Sorted list of zone slave NSes. NSes are properly formatted and have '.'
         at the end.
-
-        :return: List of zone slave NSes
+        Returns:
+            List of zone slave NSes
         """
         return sorted(self.get_ns_name(ns) for ns in self.profile.slaves.all())
 
@@ -321,8 +327,8 @@ class DNSZone(NOCModel):
         """
         RPSL for reverse zone. RPSL contains domain: and nserver:
         attributes
-
-        :return: RPSL
+        Returns:
+            RPSL
         """
         if self.type == ZONE_FORWARD:
             return ""
@@ -342,7 +348,6 @@ class DNSZone(NOCModel):
     def get_zone(cls, name):
         """
         Resolve name to zone object
-        :return:
         """
 
         def get_closest(n):
@@ -374,7 +379,6 @@ class DNSZone(NOCModel):
         """
         Get a list of notification groups to notify
         about zone changes
-        :return:
         """
         if self.notification_group:
             return [self.notification_group]

@@ -333,14 +333,17 @@ class Script(BaseScript):
         """
         Get Vlan to port mappings for Juniper EX series.
         Returns two dicts: port -> untagged vlan, port -> tagged vlans
-        :return: tagged map, untagged map
+        Returns:
+            tagged map, untagged map
         """
 
         def clean_interface(s):
             """
             Clean interface name
-            :param s: Interface name
-            :returns: Cleaned interface name
+            Args:
+                s: Interface name
+            Returns:
+                Cleaned interface name
             """
             s = s.strip()
             s = s.removesuffix("*")

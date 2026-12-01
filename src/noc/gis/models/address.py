@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Address object
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -109,7 +109,8 @@ class Address(Document):
     def display_ru(self, levels=0, to_level=None, sep=", "):
         """
         Russian-style short display
-        :param levels: Number of division levels above street to show
+        Args:
+            levels: Number of division levels above street to show
         """
         # House number
         a = []

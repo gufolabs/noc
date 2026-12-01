@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Discovery id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -118,7 +118,7 @@ class DiscoveryID(Document):
 
         Args:
             ranges: List of MACRange
-            additionals: Additional MAC Addresses
+            additional: Additional MAC addresses
 
         Returns:
             List of MACs in integer form
@@ -331,7 +331,8 @@ class DiscoveryID(Document):
     def macs_for_object(cls, object):
         """
         Get MAC addresses for object
-        :return: list of (fist_mac, last_mac)
+        Returns:
+            list of (fist_mac, last_mac)
         """
         # Get discovered chassis id range
         o = DiscoveryID.objects.filter(object=object.id).first()
@@ -355,9 +356,10 @@ class DiscoveryID(Document):
     def macs_for_objects(cls, objects_ids):
         """
         Get MAC addresses for object
-        :param objects_ids: Lis IDs of Managed Object Instance
-        :type: list
-        :return: Dictionary mac: objects
+        Args:
+            objects_ids: List IDs of Managed Object Instance
+        Returns:
+            Dictionary mac: objects
         """
         if not objects_ids:
             return None
@@ -410,8 +412,10 @@ class DiscoveryID(Document):
     def find_objects(cls, macs):
         """
         Find objects for list of macs
-        :param macs: List of MAC addresses
-        :return: dict of MAC -> ManagedObject for resolved MACs
+        Args:
+            macs: List of MAC addresses
+        Returns:
+            dict of MAC -> ManagedObject for resolved MACs
         """
         r = {}
         if not macs:
@@ -445,7 +449,8 @@ class DiscoveryID(Document):
     def find_all_objects(cls, mac):
         """
         Find objects for mac
-        :return: dict of ManagedObjects ID for resolved MAC
+        Returns:
+            dict of ManagedObjects ID for resolved MAC
         """
         r = []
         if not mac:
@@ -463,9 +468,9 @@ class DiscoveryID(Document):
     def update_udld_id(cls, object, local_id):
         """
         Update UDLD id if necessary
-        :param object: Object for set
-        :param local_id: Local UDLD id
-        :return:
+        Args:
+            object: Object for set
+            local_id: Local UDLD id
         """
         DiscoveryID._get_collection().update_one(
             {"object": object.id}, {"$set": {"udld_id": local_id}}, upsert=True

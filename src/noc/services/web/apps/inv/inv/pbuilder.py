@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ConnectionProposalBuilder
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -355,7 +355,6 @@ class _SideBuilder:
     def get_remote_device(slot, protocols, o) -> PathItem | None:
         """
         Determing remote device with find_path method
-        :return:
         """
         for path in (
             find_path(
@@ -371,7 +370,6 @@ class _SideBuilder:
     def get_remote_slot(left_slot, lo, ro):
         """
         Determine right device's slot with find_path method
-        :return:
         """
         wire = None
         for path in (

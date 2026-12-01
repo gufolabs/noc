@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,6 @@ class Script(GetMetricsScript):
         slot id -> {
             rtt: RTT in seconds
         }
-        :return:
         """
         v = self.cli("show subscribers summary slot")
         v = v.splitlines()[:-2]

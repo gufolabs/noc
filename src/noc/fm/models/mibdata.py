@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MIBData model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -41,7 +41,6 @@ class MIBData(Document):
     def preload(cls):
         """
         Preload data and heat up cache
-        :return:
         """
         cls._name_syntax_cache = {
             d["oid"]: (d["name"], d["syntax"] or {})

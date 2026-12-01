@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -113,7 +113,6 @@ class Script(BaseScript):
     def get_lldp_interfaces(self):
         """
         Returns a set of normalized LLDP interface names
-        :return:
         """
         try:
             v = self.cli("show lldp interface")
@@ -130,7 +129,6 @@ class Script(BaseScript):
     def get_oam_interfaces(self):
         """
         Returns a set of normalized OAM interface names
-        :return:
         """
         try:
             v = self.cli("show ethernet oam summary")
@@ -146,7 +144,6 @@ class Script(BaseScript):
     def get_cdp_interfaces(self):
         """
         Returns a set of normalized CDP interface names
-        :return:
         """
         try:
             v = self.cli("show cdp interface")
@@ -165,7 +162,6 @@ class Script(BaseScript):
     def get_vtp_interfaces(self):
         """
         Returns a set of normalized VTP interface names
-        :return:
         """
         try:
             v = self.cli("show vtp status")

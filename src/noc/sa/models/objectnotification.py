@@ -24,7 +24,6 @@ _tpl_cache = {}  # name -> template instance
 def render_template(name, context=None):
     """
     Render template
-    :return:
     """
 
     def get_path(name):
@@ -54,7 +53,8 @@ def render_message(name, context=None):
     """
     Render template. Treat first Subject: line as a subject.
     Returns subject, body tuple
-    :return: subject, body tuple
+    Returns:
+        subject, body tuple
     """
 
     def strip_leading_newlines(lines):
@@ -117,7 +117,8 @@ class ObjectNotification(NOCModel):
     def render_message(cls, event_id, context):
         """
         Render template for event
-        :return: subject, body tuple
+        Returns:
+            subject, body tuple
         """
         # Render template
         template = f"object/{event_id}.html"

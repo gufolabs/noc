@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ThresholdProfile model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -62,7 +62,6 @@ class ThresholdConfig(EmbeddedDocument):
     def is_open_match(self, value):
         """
         Check if threshold profile is matched for open condition
-        :return:
         """
         return (
             (self.op == "<" and value < self.value)
@@ -74,7 +73,6 @@ class ThresholdConfig(EmbeddedDocument):
     def is_clear_match(self, value):
         """
         Check if threshold profile is matched for clear condition
-        :return:
         """
         return (
             (self.clear_op == "<" and value < self.clear_value)
@@ -162,15 +160,18 @@ class ThresholdProfile(Document):
     def get_window_function(self):
         """
         Returns window funciton or None if invalid name given
-        :returns: Callable or None
+        Returns:
+            Callable or None
         """
         return get_window_function(self.window_function)
 
     def find_threshold(self, name):
         """
         Find Threshold Config by name
-        :param name: Threshold name
-        :return: ThresholdConfig or None
+        Args:
+            name: Threshold name
+        Returns:
+            ThresholdConfig or None
         """
         for cfg in self.thresholds:
             if cfg.name == name:

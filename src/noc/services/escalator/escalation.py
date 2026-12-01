@@ -75,8 +75,9 @@ class BaseSequence(ABC):
     def retry_job(self, msg: str, delay: int | None = None) -> NoReturn:
         """
         Reschedule current job and stop escalation
-        :param msg: Retry
-        :param delay: In seconds
+        Args:
+            msg: Retry
+            delay: In seconds
         """
         global next_retry
 
@@ -95,6 +96,8 @@ class BaseSequence(ABC):
     def stop_sequence(self) -> NoReturn:
         """
         Stop sequence
+        Raises:
+            StopSequence: always
         """
         raise self.StopSequence
 
@@ -321,7 +324,6 @@ class EscalationSequence(BaseSequence):
     def has_unavailable_alarm(self) -> bool:
         """
         Return true if alarm is unavailable service
-        :return:
         """
         return self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
 
@@ -398,8 +400,8 @@ class EscalationSequence(BaseSequence):
         """
         Check if current alarm is covered by existing maintenance.
         Add maintenance details to alarm log when necessary.
-
-        :returns: True if object is under maintenance, False otherwise
+        Returns:
+            True if object is under maintenance, False otherwise
         """
         if not self.escalation_doc.leader.is_maintenance:
             return False
@@ -410,8 +412,8 @@ class EscalationSequence(BaseSequence):
         """
         Check if alarm is already escalated.
         Add escalation details to alarm log when necessary.
-
-        :returns: True if alarm is already escalated, False otherwise
+        Returns:
+            True if alarm is already escalated, False otherwise
         """
         if (
             not self.escalation_doc.leader.is_already_escalated
@@ -872,8 +874,8 @@ class DeescalationSequence(BaseSequence):
     def get_notification_group(self, notification_group_id: str | None) -> NotificationGroup | None:
         """
         Get notification group by id.
-
-        :returns: Notification group instance, if found, None otherwise
+        Returns:
+            Notification group instance, if found, None otherwise
         """
         if not notification_group_id:
             return None
@@ -991,7 +993,6 @@ class DeescalationSequence(BaseSequence):
     def has_unavailable_alarm(self) -> bool:
         """
         Return true if alarm is unavailable service
-        :return:
         """
         return self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
 

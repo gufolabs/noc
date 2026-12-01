@@ -25,7 +25,6 @@ class BaseMacro:
     def parse_args(cls, args):
         """
         Converts a string of html-like attributes to hash
-        :return:
         """
         if isinstance(args, dict):
             return args
@@ -35,7 +34,6 @@ class BaseMacro:
     def expand(cls, args, text):
         """
         Decodes args and calls handle method
-        :return:
         """
         return cls.handle(cls.parse_args(args), text)
 

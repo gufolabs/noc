@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -25,7 +25,6 @@ class Script(BaseScript):
     def has_lacp_cli(self):
         """
         Check LACP Status
-        :return:
         """
         return self.cli("show lacp counters")
 

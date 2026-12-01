@@ -127,8 +127,10 @@ class LdapBackend(BaseAuthBackend):
         Acceptable forms are
         DOMAIN\User
         User@DOMAIN
-        :param username: Username
-        :return: (domain, user)
+        Args:
+            user: Username
+        Returns:
+            (domain, user)
         """
         if "\\" in user:
             return user.split("\\", 1)
@@ -199,7 +201,6 @@ class LdapBackend(BaseAuthBackend):
     def get_connection_kwargs(self, ldap_domain: AuthLDAPDomain, user: str, password: str):
         """
         Return LDAP connection instance
-        :return:
         """
         if ldap_domain.type == "ad":
             if "\\" not in user and "@" not in user:

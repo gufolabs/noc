@@ -962,7 +962,6 @@ class ActiveAlarm(Document):
         """
         Recalculate all summaries for given alarm.
         Performs recursive descent
-        :return:
         """
 
         def update_dict(d1, d2):

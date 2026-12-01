@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # InterfaceValidationPolicy
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -71,10 +71,11 @@ class InterfaceValidationPolicy(Document):
     def iter_problems(self, engine, ifname: str) -> Iterable[ProblemItem]:
         """
         Check rules against ConfDB engine
-
-        :param engine: ConfDB Engine instance
-        :param ifname: Interface name
-        :return: List of problems
+        Args:
+            engine: ConfDB Engine instance
+            ifname: Interface name
+        Returns:
+            List of problems
         """
         # Check filter query, if any
         if self.filter_query:

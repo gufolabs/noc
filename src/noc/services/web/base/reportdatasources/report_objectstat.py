@@ -45,7 +45,6 @@ class IsolatorClass:
     def default(self, num, index):
         """
         Last metthod
-        :return:
         """
         raise NotImplementedError
 
@@ -74,9 +73,9 @@ class AttributeIsolator(IsolatorClass):
     def f_attribute(self, num, value):
         """
         Islated object by atribute number
-        :param num: Attribute number
-        :param value: Attribute value
-        :return:
+        Args:
+            num: Attribute number
+            value: Attribute value
         """
         # print "Attr a %s, %s" % (num, value)
         if "0" in num:
@@ -152,7 +151,6 @@ class CapabilitiesIsolator(IsolatorClass):
     def f_has(self, num, value):
         """
         Caps
-        :return:
         """
         # print("Has a %s, %s" % (num, value))
         if hasattr(self, f"_{int(num)}_has"):
@@ -264,10 +262,7 @@ class StatusIsolator(IsolatorClass):
             return d_Q(**{"is_managed": True}) & d_Q(object_profile__enable_box_discovery=False)
 
     def f_is(self, num, value):
-        """
-
-        :return:
-        """
+        """ """
         # print "Is a %s, %s" % (num, value)
         if hasattr(self, f"_{int(num)}_is"):
             a = getattr(self, f"_{int(num)}_is")
@@ -278,9 +273,10 @@ class StatusIsolator(IsolatorClass):
     def is_p(self, num, value, inverse=False):
         """
         Problem match
-        :param discovery: Discovery name
-        :param problem: Problem text
-        :return:
+        Args:
+            num: Problem number (1 - SNMP, 2 - CLI)
+            value: Problem value
+            inverse: Invert the match
         """
         match = {"problems": {"$exists": True}}
         if num == "1":

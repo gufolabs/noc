@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Agent
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -76,7 +76,6 @@ class AgentMAC(EmbeddedDocument):
 def gen_key() -> str:
     """
     Generate unique key
-    :return:
     """
     # Python modules
     import base64
@@ -205,7 +204,6 @@ class Agent(DocumentCapsMixin, Document):
     def auth_level(self) -> int:
         """
         Get current authorization level
-        :return:
         """
         if "noc::agent::auth::auth" in self.effective_labels:
             return 2

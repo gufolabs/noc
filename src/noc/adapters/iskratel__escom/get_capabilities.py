@@ -51,7 +51,6 @@ class Script(BaseScript):
     def has_lacp_cli(self):
         """
         Check stack members
-        :return:
         """
         if not self.is_escom_l:
             return False

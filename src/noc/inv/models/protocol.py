@@ -106,7 +106,6 @@ class ProtocolVariant:
         LLDP -> LLDP
         >LLDP > LLDP, >
         >::LLDP > LLDP, >
-        :return:
         """
         # d_code, *x = code.split("::")
         # vd_code = None  # Variant Discriminator Code
@@ -293,8 +292,8 @@ class Protocol(Document):
     def get_variant_by_code(cls, code: str) -> ProtocolVariant:
         """
         Return protocol variant by code
-
-        :param code: Protocol Variant code
+        Args:
+            code: Protocol Variant code
         """
         return ProtocolVariant.get_by_code(code)
 

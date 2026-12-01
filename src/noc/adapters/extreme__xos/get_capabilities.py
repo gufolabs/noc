@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -43,7 +43,6 @@ class Script(BaseScript):
         Check:
         LACP Up                             : Yes
         LACP Enabled                        : Yes
-        :return:
         """
         cmd = self.cli("show lacp")
         cmd = [

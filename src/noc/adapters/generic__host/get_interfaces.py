@@ -55,7 +55,6 @@ class Script(BaseScript):
     def get_bridge_ifindex_mappings(self) -> dict[int, int]:
         """
         Getting mappings for bridge port number -> ifindex
-        :return:
         """
         pid_ifindex_mappings = {}
         for oid, v in self.snmp.getnext(
@@ -223,7 +222,6 @@ class Script(BaseScript):
     def filter_interface(self, ifindex: int, name: str, oper_status: bool) -> bool:
         """
         Filter interface
-        :return:
         """
         return True
 
@@ -384,8 +382,6 @@ class Script(BaseScript):
     def merge_tables(self, *args: Iterable | None) -> dict[int, dict[str, int | bool | str]]:
         """
         Merge iterables into single table
-
-        :return:
         """
         r = {}
         for iter_table in args:
@@ -440,11 +436,10 @@ class Script(BaseScript):
     ) -> Iterable[tuple[str, str | int]]:
         """
         Collect part of IF-MIB table.
-
-        :param oid: Base oid, either in numeric or symbolic form
-        :param ifindexes: Collect information for single interface only, if set
-        :param clean: Cleaning function
-        :return:
+        Args:
+            oid: Base oid, either in numeric or symbolic form
+            ifindexes: Collect information for single interface only, if set
+            clean: Cleaning function
         """
         clean = clean or self.clean_default
         # Partial
@@ -483,7 +478,8 @@ class Script(BaseScript):
     def get_interface_ifindex(self, name: str) -> int:
         """
         Get ifindex for given interface
-        :return:
+        Raises:
+            KeyError: if interface name is not found
         """
         for r_oid, v in self.snmp.getnext(
             mib[self.SNMP_NAME_TABLE],
@@ -500,7 +496,9 @@ class Script(BaseScript):
     def is_ignored_mac(self, mac: MAC) -> bool:
         """
         Check if MAC address should be ignored
-        :param mac: Normalized MAC address
-        :return: True if MAC should be ignored
+        Args:
+            mac: Normalized MAC address
+        Returns:
+            True if MAC should be ignored
         """
         return mac in self.IGNORED_MACS or mac.is_multicast

@@ -126,20 +126,16 @@ class Command(BaseCommand):
     def to_js(self, data, indent=0):
         """
         Convert list of lists to JS list of dict
-        :return:
         """
 
-        def js_f(data):
+        def js_f(data: list):
             """
             Convert list of pairs to JS dict
-            :type data: list
-            :return:
             """
 
             def js_v(s):
                 """
                 Convert python value to js
-                :return:
                 """
                 if isinstance(s, str):
                     return f'"{s}"'

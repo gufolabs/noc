@@ -445,10 +445,10 @@ class InvApplication(ExtApplication):
     )
     def api_insert(self, request: HttpRequest, container, objects, position):
         """
-        :param container: ObjectID after/in that insert
-        :param objects: List ObjectID for insert
-        :param position: 'append', 'before', 'after'
-        :return:
+        Args:
+            container: ObjectID after/in that insert
+            objects: List ObjectID for insert
+            position: 'append', 'before', 'after'
         """
         c = self.get_object_or_404(Object, id=container)
         o = [self.get_object_or_404(Object, id=r) for r in objects]
@@ -498,13 +498,15 @@ class InvApplication(ExtApplication):
         Denied connections:
            * internal and external pin
            * Same pin
-        :param o1: From object
-        :param o2: To Object
-        :param left_filter: From object connection pin
-        :param right_filter: To object connection pin
-        :param cable_filter: Used cable for connection
-        :param internal: For internal connection (crossing)
-        :return: Connection and status:
+        Args:
+            o1: From object
+            o2: To Object
+            left_filter: From object connection pin
+            right_filter: To object connection pin
+            cable_filter: Used cable for connection
+            internal: For internal connection (crossing)
+        Returns:
+            Connection and status:
             * Free - pin with exists connection on pin
             * Valid - pin may be used for connection
         """

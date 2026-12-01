@@ -68,9 +68,8 @@ class Script(BaseScript):
     def parse_elabel(self, out):
         """
         Function parse 'display elabel'
-        :param out: 'display elabel output'
-        :type out: str
-        :return:
+        Args:
+            out: 'display elabel output'
         """
         r = []
         parent = None
@@ -117,7 +116,6 @@ class Script(BaseScript):
     def part_parse_s8500(self):
         """
         Parse S85XX inventory
-        :return:
         """
         self.logger.info("Use S85XX parse function")
         slot_num, slots = self.get_device_inventory()
@@ -167,7 +165,8 @@ class Script(BaseScript):
     def get_type(self, slot, sub=None, name=None, part_no=None, descr="", slot_hints=None):
         """
         Resolve inventory type
-        :return: type, number, part_no
+        Returns:
+            type, number, part_no
         """
         self.logger.debug(
             "Getting type. Slot: %s, Sub: %s, name: %s, part_no: %s, hints: %s",

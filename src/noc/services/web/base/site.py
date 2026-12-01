@@ -348,7 +348,6 @@ class Site:
     def setup_router(self):
         """
         Set up all applications urls
-        :return:
         """
         # Collect patterns
         patterns = {}  # module -> app -> pattern
@@ -406,8 +405,6 @@ class Site:
         """
         Schedule application class to be installed to the router.
         Scheduling is necessary to allow the class decorators to add custom views
-
-        :return:
         """
         app_id = app_class.get_app_id()
         if app_id in self.apps:
@@ -418,8 +415,6 @@ class Site:
     def do_register(self, app_class):
         """
         Actually register class
-
-        :return:
         """
         # Register application
         app_id = app_class.get_app_id()
@@ -447,7 +442,6 @@ class Site:
     def setup_reports(self):
         """
         Auto Load Report
-        :return:
         """
         # NOC modules
         from noc.main.models.report import Report
@@ -578,7 +572,6 @@ class Site:
     def is_json(cls, content_type: str) -> bool:
         """
         Check if content-type is JSON
-        :return:
         """
         if content_type in cls.JSON_CONTENT_TYPES:
             return True

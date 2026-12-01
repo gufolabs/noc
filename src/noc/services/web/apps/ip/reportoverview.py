@@ -289,7 +289,6 @@ class ReportOverviewApplication(ReportApplication):
     def get_ip_usage():
         """
         Returns dict of prefix_id -> ip address count
-        :return:
         """
         c = connection.cursor()
         c.execute(
@@ -305,7 +304,6 @@ class ReportOverviewApplication(ReportApplication):
     def get_prefix_children():
         """
         Returns dict of prefix_id -> count of nested prefixes
-        :return:
         """
         c = connection.cursor()
         c.execute(

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmDiagnosticConfig model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -88,7 +88,6 @@ class AlarmDiagnosticConfig(Document):
     def on_raise(cls, alarm):
         """
         Submit raise and periodic jobs
-        :return:
         """
         r_cfg = defaultdict(list)
         p_cfg = defaultdict(list)
@@ -156,7 +155,6 @@ class AlarmDiagnosticConfig(Document):
     def on_clear(cls, alarm):
         """
         Submit clear jobs
-        :return:
         """
         cfg = defaultdict(list)
         for c in cls.get_class_diagnostics(alarm.alarm_class):

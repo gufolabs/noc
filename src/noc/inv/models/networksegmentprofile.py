@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Network Segment Profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -145,7 +145,6 @@ class BioCollisionPolicy(EmbeddedDocument):
     def check_type(self, persistent: bool) -> bool:
         """
         Check for matching by type
-        :return:
         """
         if self.match_type == "p" and not persistent:
             return False
@@ -285,7 +284,6 @@ class NetworkSegmentProfile(Document):
     def iter_uplink_policy(self) -> Iterable[str]:
         """
         Yields all enabled uplinks policies in order of preference
-        :return:
         """
         n = 0
         for p in self.uplink_policy:

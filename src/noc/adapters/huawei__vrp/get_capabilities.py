@@ -128,7 +128,6 @@ class Script(BaseScript):
     def has_stack(self):
         """
         Check stack members
-        :return:
         """
         out = self.cli("display stack")
         if "device is not in stacking" in out:
@@ -178,7 +177,6 @@ class Script(BaseScript):
     def has_lacp_cli(self):
         """
         Check stack members
-        :return:
         """
         return self.cli("display lacp statistics eth-trunk")
 

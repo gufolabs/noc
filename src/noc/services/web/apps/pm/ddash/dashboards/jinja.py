@@ -28,7 +28,6 @@ class JinjaDashboard(BaseDashboard):
     def get_context(self):
         """
         Context for render template
-        :return:
         """
         return {}
 

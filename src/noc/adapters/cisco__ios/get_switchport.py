@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -56,9 +56,10 @@ class Script(BaseScript):
     @staticmethod
     def convert_vlan(vlans):
         """
-
-        :param vlans: Byte string FF 00 01 80 ....
-        :return: itera
+        Args:
+            vlans: Byte string FF 00 01 80 ....
+        Returns:
+            itera
         """
         for line in vlans.splitlines():
             for vlan_pack in line.split()[0]:

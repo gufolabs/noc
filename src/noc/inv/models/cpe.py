@@ -293,9 +293,9 @@ class CPE(DocumentCapsMixin, Document):
     ) -> Iterable[MetricCollectorConfig]:
         """
         Return metrics setting for collected
-        :param mo: MangedObject that run job
-        :param run: Number of job run
-        :return:
+        Args:
+            mo: MangedObject that run job
+            run: Number of job run
         """
         caps = mo.get_caps()
         cpe_count = caps.get("DB | CPEs")
@@ -371,7 +371,6 @@ class CPE(DocumentCapsMixin, Document):
     def has_configured_metrics(self) -> bool:
         """
         Check configured collected metrics
-        :return:
         """
         if not self.profile.metrics:
             return False
@@ -395,9 +394,9 @@ class CPE(DocumentCapsMixin, Document):
     ):
         """
         Set oper CPE status
-        :param bulk: List for append bulk op
-        :param change_ts: Status change Timestamp
-        :return:
+        Args:
+            bulk: List for append bulk op
+            change_ts: Status change Timestamp
         """
         now = dt.datetime.now()
         change_ts = change_ts or now

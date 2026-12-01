@@ -208,7 +208,8 @@ class Address(NOCModel):
     def get_collision(cls, vrf: VRF, address: str) -> Address | None:
         """
         Check VRFGroup restrictions
-        :return: VRF already containing address or None
+        Returns:
+            VRF already containing address or None
         """
         if not vrf.vrf_group or vrf.vrf_group.address_constraint != "G":
             return None
@@ -224,7 +225,6 @@ class Address(NOCModel):
         """
         Override default save() method to set AFI,
         parent prefix, and check VRF group restrictions
-        :return:
         """
         self.clean()
         super().save(*args, **kwargs)
@@ -232,7 +232,6 @@ class Address(NOCModel):
     def clean(self):
         """
         Field validation
-        :return:
         """
 
         # Get proper AFI

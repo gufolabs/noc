@@ -91,9 +91,10 @@ class PatternSet:
     def find_ignore_rule(self, event: Event):
         """
         Find first matching ignore pattern
-        :param event: Event instance
-        :type event: Event
-        :returns: True if matching pattern
+        Args:
+            event: Event instance
+        Returns:
+            True if matching pattern
         """
         ignore_mask = self.find_ignore_masks(event.type.source.value)
         if ignore_mask:

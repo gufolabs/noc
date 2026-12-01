@@ -44,7 +44,6 @@ class ImageStore(Document):
     def get_content_type(self) -> str:
         """
         Return content-type string
-        :return:
         """
         if not self.content_type:
             return ""

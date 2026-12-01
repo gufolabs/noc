@@ -87,7 +87,6 @@ class CSVApplication(Application):
     def view_import(self, request: HttpRequest, model):
         """
         Import from CSV file
-        :return:
         """
         app, model = model.split(".", 1)
         m = d_apps.get_model(app, model)

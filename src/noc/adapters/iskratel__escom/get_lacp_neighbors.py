@@ -63,8 +63,8 @@ class Script(BaseScript):
             Mx SM:    Aggregated
             Tx SM:    NTT       Count     Interval(ms)
                       FALSE     1         750
-
-        :return:
+        Raises:
+            NotSupportedError: if LACP neighbors command is not available
         """
         r = []
         try:

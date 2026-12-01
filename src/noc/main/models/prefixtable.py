@@ -43,12 +43,11 @@ class PrefixTable(NOCModel):
     def __str__(self):
         return self.name
 
-    def match(self, prefix):
+    def match(self, prefix: str):
         """
         Check the prefix is inside Prefix Table
-
-        :param prefix: Prefix
-        :type prefix: str
+        Args:
+            prefix: Prefix
         """
         p = IP.prefix(prefix)
         return (

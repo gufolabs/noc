@@ -174,7 +174,6 @@ class ResourceGroup(Document):
     def get_path(self):
         """
         Returns list of parent segment ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]
@@ -193,9 +192,9 @@ class ResourceGroup(Document):
     def get_nested_ids(cls, resource_group, convert_oid=False):
         """
         Return id of this and all nested segments
-        :param resource_group: ResourceGroup id or instance
-        :param convert_oid: Convert ObjectId to str, for Model checks
-        :return:
+        Args:
+            resource_group: ResourceGroup id or instance
+            convert_oid: Convert ObjectId to str, for Model checks
         """
         if hasattr(resource_group, "id"):
             resource_group = resource_group.id
@@ -258,7 +257,6 @@ class ResourceGroup(Document):
     ) -> list[int | str]:
         """
         Getting model instance ids that setting ResourceGroup
-        :return:
         """
         model = get_model(model_id)
         query = f"effective_{'client' if is_client else 'service'}_groups"
@@ -277,11 +275,10 @@ class ResourceGroup(Document):
         is_client: bool = False,
     ):
         """
-
-        :param model_id: System model_id
-        :param group_id: ResourceGroup ID
-        :param is_client: Add to Client Groups
-        :return:
+        Args:
+            model_id: System model_id
+            group_id: ResourceGroup ID
+            is_client: Add to Client Groups
         """
         if isinstance(group_id, str):
             group_id = bson.ObjectId(group_id)
@@ -314,12 +311,11 @@ class ResourceGroup(Document):
         is_client: bool = False,
     ):
         """
-
-        :param model_id: System model_id
-        :param group_id: ResourceGroup ID
-        :param labels: Match Labels
-        :param is_client: Add to Client Groups
-        :return:
+        Args:
+            model_id: System model_id
+            group_id: ResourceGroup ID
+            labels: Match Labels
+            is_client: Add to Client Groups
         """
         if isinstance(group_id, str):
             group_id = bson.ObjectId(group_id)
@@ -348,7 +344,6 @@ class ResourceGroup(Document):
     def unset_service_group(self, model_id: str, changed_ids: list[str] | None = None):
         """
         Remove ServiceGroup from model
-        :return:
         """
         if changed_ids is not None:
             changed_ids += self.get_model_instance_ids(model_id, self.id)
@@ -536,7 +531,6 @@ class ResourceGroup(Document):
 
         Raises ManagedObject.DoesNotExists if object is not found.
         Raises ResourceGroup.DoesNotExists if resource group is not found
-        :return:
         """
         # NOC modules
         from noc.core.validators import is_int, is_objectid
@@ -590,7 +584,6 @@ class ResourceGroup(Document):
     def get_topology_node(self) -> TopologyNode:
         """
         Return TopologyNode for ResourceGroup
-        :return:
         """
         return TopologyNode(
             id=str(self.id),
@@ -658,7 +651,6 @@ class ResourceGroup(Document):
     def sync_model_groups(cls, model_id: str, table_filter: list[tuple[str, str]] | None = None):
         """
         Sync Groups on records by filter
-        :return:
         """
         model = get_model(model_id)
         if not model:
@@ -716,7 +708,6 @@ class ResourceGroup(Document):
     def resource_count(self) -> int:
         """
         Calculate number of resources associated to group
-        :return:
         """
         return len(self.get_model_instance_ids(self.technology.service_model, self.id))
 
@@ -724,7 +715,6 @@ class ResourceGroup(Document):
 def invalidate_instance_cache(model_id: str, ids: list[int]):
     """
     Defer task for invalidate instance with __reset_caches
-    :return:
     """
     if not model_id:
         return

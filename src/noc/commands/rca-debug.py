@@ -112,7 +112,6 @@ class Command(BaseCommand):
         def can_correlate(a1, a2):
             """
             Check if alarms can be correlated together (within corellation window)
-            :return:
             """
             return (
                 not config.correlator.topology_rca_window
@@ -123,7 +122,6 @@ class Command(BaseCommand):
         def all_uplinks_failed(a1):
             """
             Check if all uplinks for alarm is failed
-            :return:
             """
             if not a1.uplinks:
                 return False
@@ -135,8 +133,6 @@ class Command(BaseCommand):
             Considering all uplinks are failed.
             Uplinks are ordered according to path length.
             Return first applicable
-
-            :return:
             """
             for u in a1.uplinks:
                 na = alarms[u]
@@ -147,7 +143,6 @@ class Command(BaseCommand):
         def iter_downlink_alarms(a1):
             """
             Yield all downlink alarms
-            :return:
             """
             imo = a1.managed_object.id
             for ina in alarms.values():
@@ -157,7 +152,6 @@ class Command(BaseCommand):
         def correlate(a1):
             """
             Correlate with uplink alarms if all uplinks are faulty.
-            :return:
             """
             if not all_uplinks_failed(a1):
                 return

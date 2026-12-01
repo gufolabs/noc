@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Migrate ThresholdProfiles to MetricAction
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -55,7 +55,8 @@ class ThresholdProfile:
     def get_activate(self) -> tuple[float, float | None, bool]:
         """
         Convert clear value to activation_level
-        :return: activation_level, deactivation_level, inverse
+        Returns:
+            activation_level, deactivation_level, inverse
         """
         inverse = False
         if self.condition in ["<", "<="]:

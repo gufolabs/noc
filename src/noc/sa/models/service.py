@@ -1282,7 +1282,6 @@ class Service(DocumentCapsMixin, Document):
     def get_path(self):
         """
         Returns list of parent segment ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]

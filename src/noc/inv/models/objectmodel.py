@@ -573,11 +573,11 @@ class ObjectModel(Document):
     ) -> Any:
         """
         Context ?
-        :param interface: Model Interface name for data
-        :param key: Data key on Model Interface
-        :param connection: Data For connection
-        :param context: Data Configuration Context
-        :return:
+        Args:
+            interface: Model Interface name for data
+            key: Data key on Model Interface
+            connection: Data for connection
+            params: Data configuration context
         """
         # Getting default context from ObjectConfigurationRule
         if connection:
@@ -641,10 +641,7 @@ class ObjectModel(Document):
     def check_connection(
         cls, lc: ObjectModelConnection, rc: ObjectModelConnection
     ) -> tuple[bool, str]:
-        """
-
-        :return:
-        """
+        """ """
         # Check genders are compatible
         r_gender = ConnectionType.OPPOSITE_GENDER[rc.gender]
         if lc.gender != r_gender:
@@ -1014,8 +1011,8 @@ class ModelConnectionsCache(Document):
     def update_for_model(cls, model: ObjectModel):
         """
         Update connection cache for object model
-        :param model: ObjectModel instance
-        :return:
+        Args:
+            model: ObjectModel instance
         """
         cache = {}
         collection = ModelConnectionsCache._get_collection()

@@ -141,9 +141,10 @@ class ServiceSummary(Document):
     def build_summary_for_object(cls, managed_object):
         """
         Build active services summary for managed object
-        :param managed_object: Managed Object id
-        :return: dict of interface id -> {service: ..., subscriber: ....}
-            interface None means unbound or box-wise services
+        Args:
+            managed_object: Managed Object id
+        Returns:
+            dict of interface id -> {service: ..., subscriber: ....} interface None means unbound or box-wise services
         """
         # NOC modules
         from noc.wf.models.workflow import Workflow
@@ -399,9 +400,11 @@ class ServiceSummary(Document):
         """
         ! Method works on mongodb version 3.4 and greater
         Calculate direct services and profiles for a list of managed objects
-        :param managed_objects: List of managed object instances or ids
-        :param summary_all: Return summary for all services
-        :return: tuple of service and subscriber dicts
+        Args:
+            managed_objects: List of managed object instances or ids
+            summary_all: Return summary for all services
+        Returns:
+            tuple of service and subscriber dicts
         """
         services = {}
         subscribers = {}
