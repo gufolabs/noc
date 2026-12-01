@@ -66,10 +66,11 @@ class BERDecoder:
                 pt = f"implicit {pt}"
             if tag_class:
                 pt += f" application {tag_class}"
-            raise ValueError(
+            msg_0 = (
                 f"Cannot find BER decoder for {pt} class {tag} (0x{tag:X}): "
                 f"{codecs.encode(value, 'hex').decode()}"
-            ) from e
+            )
+            raise ValueError(msg_0) from e
 
     def parse_eoc(self, msg):
         return None
@@ -146,11 +147,13 @@ class BERDecoder:
                 if f & 0x3F == 0x03:  # ISO 6093 NR3 form
                     return float(msg[1:])  # 0123e456
             except ValueError as e:
-                raise ValueError(f"Invalid REAL representation: {msg[1:]}") from e
+                msg_0 = f"Invalid REAL representation: {msg[1:]}"
+                raise ValueError(msg_0) from e
         elif f & 0x40:  # infinitive, 8.5.8
             return float("-inf" if f & 0x01 else "inf")
         else:
-            raise ValueError(f"Unknown REAL encoding: {f}")
+            msg_0 = f"Unknown REAL encoding: {f}"
+            raise ValueError(msg_0)
 
     def parse_p_bitstring(self, msg: bytes) -> bytes:
         unused = msg[0]
@@ -186,7 +189,8 @@ class BERDecoder:
 
     def parse_a_ipaddress(self, msg: bytes) -> str:
         if not msg:
-            raise ValueError(f"Invalid IP Address: '{msg.encode('hex')}'")
+            msg_0 = f"Invalid IP Address: '{msg.encode('hex')}'"
+            raise ValueError(msg_0)
         return f"{int(msg[0])}.{int(msg[1])}.{int(msg[2])}.{int(msg[3])}"
 
     def parse_p_oid(self, msg: bytes) -> str:

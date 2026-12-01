@@ -512,11 +512,13 @@ class RemoteSystem(Document):
     @classmethod
     def from_reference(cls, reference: str) -> tuple[RemoteSystem, str]:
         if not reference.startswith(REFERENCE_CODE):
-            raise ValueError("Unknown Reference format")
+            msg = "Unknown Reference format"
+            raise ValueError(msg)
         _, name, remote_id = reference.split(":")
         rs = RemoteSystem.get_by_name(name)
         if not rs:
-            raise ValueError(f"Unknown Remote System by name {name}")
+            msg = f"Unknown Remote System by name {name}"
+            raise ValueError(msg)
         return rs, remote_id
 
     def reset_lock(self):

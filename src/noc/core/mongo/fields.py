@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Custom MongoEngine fields
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,10 +33,11 @@ class PlainReferenceField(BaseField):
     def __init__(self, document_type, *args, **kwargs) -> None:
         if not isinstance(document_type, str):
             if not issubclass(document_type, (Document, str)):
-                raise ValidationError(
+                msg = (
                     "Argument to PlainReferenceField constructor "
                     "must be a document class or a string"
                 )
+                raise ValidationError(msg)
         self.document_type_obj = document_type
         self.dereference = None
         super().__init__(*args, **kwargs)
@@ -81,7 +82,8 @@ class PlainReferenceField(BaseField):
             if v is not None:
                 instance._data[self.name] = v
                 return v
-            raise ValidationError(f"Unable to dereference {self.document_type}:{value}")
+            msg = f"Unable to dereference {self.document_type}:{value}"
+            raise ValidationError(msg)
         return value
 
     def to_mongo(self, document):
@@ -89,9 +91,8 @@ class PlainReferenceField(BaseField):
             # We need the id from the saved object to create the DBRef
             id_ = document.id
             if id_ is None:
-                raise ValidationError(
-                    "You can only reference documents once they have been saved to the database"
-                )
+                msg = "You can only reference documents once they have been saved to the database"
+                raise ValidationError(msg)
         elif document:
             id_ = document
         else:
@@ -121,7 +122,8 @@ class PlainReferenceListField(PlainReferenceField):
                     return self.document_type.get_by_id(ObjectId(value))
                 v = self.document_type.objects(id=value).first()
                 if v is None:
-                    raise ValidationError(f"Unable to dereference {self.document_type}:{v}")
+                    msg = f"Unable to dereference {self.document_type}:{v}"
+                    raise ValidationError(msg)
                 return v
             return value
 
@@ -141,9 +143,10 @@ class PlainReferenceListField(PlainReferenceField):
                 # We need the id from the saved object to create the DBRef
                 id = value.id
                 if id is None:
-                    raise ValidationError(
+                    msg = (
                         "You can only reference documents once they have been saved to the database"
                     )
+                    raise ValidationError(msg)
             else:
                 id = value
             return id_field.to_mongo(id)
@@ -168,7 +171,8 @@ class ForeignKeyField(BaseField):
 
     def __init__(self, model, **kwargs) -> None:
         if not issubclass(model, Model):
-            raise ValidationError("Argument to ForeignKeyField constructor must be a Model class")
+            msg = "Argument to ForeignKeyField constructor must be a Model class"
+            raise ValidationError(msg)
         self.document_type = model
         self.set_dereference()
         super().__init__(**kwargs)
@@ -202,7 +206,8 @@ class ForeignKeyField(BaseField):
             if v is not None:
                 instance._data[self.name] = v
                 return v
-            raise ValidationError(f"Unable to dereference {self.document_type}:{value}")
+            msg = f"Unable to dereference {self.document_type}:{value}"
+            raise ValidationError(msg)
         return value
 
     def __set__(self, instance, value):
@@ -217,9 +222,8 @@ class ForeignKeyField(BaseField):
             # We need the id from the saved object to create the DBRef
             id_ = document.pk
             if id_ is None:
-                raise ValidationError(
-                    "You can only reference models once they have been saved to the database"
-                )
+                msg = "You can only reference models once they have been saved to the database"
+                raise ValidationError(msg)
         else:
             id_ = document
         return id_
@@ -243,7 +247,8 @@ class ForeignKeyListField(ForeignKeyField):
                 if v is not None:
                     instance._data[self.name] = v
                     return v
-                raise ValidationError(f"Unable to dereference {self.document_type}:{value}")
+                msg = f"Unable to dereference {self.document_type}:{value}"
+                raise ValidationError(msg)
             return value
 
         if instance is None:
@@ -262,9 +267,8 @@ class ForeignKeyListField(ForeignKeyField):
                 # We need the id from the saved object to create the DBRef
                 id_ = value.pk
                 if id_ is None:
-                    raise ValidationError(
-                        "You can only reference models once they have been saved to the database"
-                    )
+                    msg = "You can only reference models once they have been saved to the database"
+                    raise ValidationError(msg)
                 return id_
             return value
 
@@ -298,7 +302,8 @@ ESC2 = "^^"  # Escape for '$'
 class RawDictField(DictField):
     def validate(self, value):
         if not isinstance(value, dict):
-            raise ValidationError("Only dictionaries may be used in a RawDictField")
+            msg = "Only dictionaries may be used in a RawDictField"
+            raise ValidationError(msg)
 
     def to_python(self, value):
         return {

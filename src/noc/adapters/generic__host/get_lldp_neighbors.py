@@ -204,4 +204,5 @@ def trim_str(v: bytes | str) -> str:
         return v.rstrip("\x00")
     if isinstance(v, bytes):
         return v.rstrip(b"\x00").decode()
-    raise ValueError("value must be bytes or str")
+    msg = "value must be bytes or str"
+    raise ValueError(msg)

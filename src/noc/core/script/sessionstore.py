@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SessionStore
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -97,6 +97,7 @@ class SessionStore:
 
         loop = get_service().get_event_loop()
         if not loop:
-            raise RuntimeError("Event Loop is not running")
+            msg = "Event Loop is not running"
+            raise RuntimeError(msg)
         if item.timer_task is not None or timer:
             loop.call_soon_threadsafe(_run_timer, item.session, timer)

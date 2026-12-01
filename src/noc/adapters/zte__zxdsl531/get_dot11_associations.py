@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL531.get_dot11_associations
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,8 @@ class Script(BaseScript):
             v = self.http.get("/wlclientview.cmd")
             v = strip_html_tags(v)
         else:
-            raise Exception("Unsupported access scheme")
+            msg = "Unsupported access scheme"
+            raise Exception(msg)
         r = []
         for l in v.split("\n"):
             m = rx_mac.search(l)

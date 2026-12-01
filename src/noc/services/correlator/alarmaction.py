@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alarm Action Base Class
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -102,7 +102,8 @@ class AlarmActionRunner:
                 self.log_alarm(message=ctx["subject"])
                 r = ActionResult(status=ActionStatus.SUCCESS)
             case _:
-                raise NotImplementedError(f"Action {action} not implemented")
+                msg = f"Action {action} not implemented"
+                raise NotImplementedError(msg)
         return r
 
     def check_escalated(self, tt_system: TTSystem) -> str | None:

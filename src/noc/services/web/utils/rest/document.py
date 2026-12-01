@@ -123,16 +123,17 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
             if not value:
                 return None
             if not isinstance(value, dict):
-                raise ValueError("Must be dict")
+                msg = "Must be dict"
+                raise ValueError(msg)
             item = remote.get_by_id(value["id"])
             if not item:
-                raise ValueError("Invalid reference")
+                msg = "Invalid reference"
+                raise ValueError(msg)
             return item
 
         if not hasattr(remote, "get_by_id"):
-            raise ValueError(
-                f"{self.model.__class__.__name__}.{name} references to {remote.__class__.__name__} without get_by_id() method"
-            )
+            msg = f"{self.model.__class__.__name__}.{name} references to {remote.__class__.__name__} without get_by_id() method"
+            raise ValueError(msg)
         self.add_cleaner(name, inner)
 
     def setup_cleaners(self):

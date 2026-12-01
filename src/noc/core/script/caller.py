@@ -63,7 +63,8 @@ class Session:
             svc = dcs.resolve_sync(f"activator-{self._pool}", hint=self._hints[0])
             self._hints[0] = svc
         except ResolutionError as e:
-            raise RPCNoService(f"activator-{self._pool}") from e
+            msg = f"activator-{self._pool}"
+            raise RPCNoService(msg) from e
 
     def __call__(self, name, args, timeout=None, streaming=None, return_metrics=False):
         # Call SAE for credentials

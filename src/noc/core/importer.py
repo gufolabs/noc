@@ -125,8 +125,9 @@ class NOCLoader(importlib.abc.Loader):
 
         source = self.get_source(fullname)
         if source is None:
+            msg = f"No module named '{fullname}'"
             raise ModuleNotFoundError(
-                f"No module named '{fullname}'",
+                msg,
                 name=fullname,
             )
 
@@ -228,8 +229,9 @@ class NOCPyruleLoader(NOCLoader):
             self.packages.add(fullname)
             return self.INIT_SOURCE
 
+        msg = f"No module named '{fullname}'"
         raise ModuleNotFoundError(
-            f"No module named '{fullname}'",
+            msg,
             name=fullname,
         )
 
@@ -266,8 +268,9 @@ class NOCCustomLoader(NOCLoader):
         if path.exists():
             return path.read_text(encoding="utf-8")
 
+        msg = f"No module named '{fullname}'"
         raise ModuleNotFoundError(
-            f"No module named '{fullname}'",
+            msg,
             name=fullname,
         )
 

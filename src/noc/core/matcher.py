@@ -30,7 +30,8 @@ def get_matcher(op: str, field: str, value: Any) -> Callable:
         op = op[:-3]
         inverse = True
     if op not in matchers:
-        raise ValueError(f"Unknown matcher: {op}")
+        msg = f"Unknown matcher: {op}"
+        raise ValueError(msg)
     if isinstance(value, str) and value.startswith("=="):
         return partial(match_ctx, value[2:], partial(matchers[op], field=field))
     # Clean Argument
@@ -75,7 +76,8 @@ def match_version(cv: str, op: str, ctx: dict[str, Any]) -> bool:
         case "$lte":
             return alnum_key(ctx["version"]) <= cv
         case _:
-            raise ValueError("Unknown operation")
+            msg = "Unknown operation"
+            raise ValueError(msg)
 
 
 def iter_matchers(expr: dict[str, Any]) -> Iterable[Callable]:
@@ -104,7 +106,8 @@ def match_or(c_iter: tuple[Callable, ...], ctx: dict[str, Any]) -> bool:
         except KeyError:
             return False
         except TypeError as e:
-            raise AssertionError(f"Not supported operation for field: {c}") from e
+            msg = f"Not supported operation for field: {c}"
+            raise AssertionError(msg) from e
     return False
 
 
@@ -116,7 +119,8 @@ def match_and(c_iter: tuple[Callable, ...], ctx: dict[str, Any]) -> bool:
         except KeyError:
             return False
         except TypeError as e:
-            raise AssertionError(f"Not supported operation for field: {c}") from e
+            msg = f"Not supported operation for field: {c}"
+            raise AssertionError(msg) from e
     return True
 
 

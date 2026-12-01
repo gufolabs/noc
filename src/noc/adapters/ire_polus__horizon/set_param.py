@@ -50,6 +50,5 @@ class Script(BaseScript):
             self.logger.warning(
                 "Error core %s received while set_param. Message is |%s|", e.code, e
             )
-            raise ScriptError(
-                f"Error code {e.code} received while set_param. Message is |{e}|"
-            ) from e
+            msg = f"Error code {e.code} received while set_param. Message is |{e}|"
+            raise ScriptError(msg) from e

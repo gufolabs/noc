@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,8 @@ class Script(BaseScript):
         else:
             config = self.cli("display current-configuration")
         if " command is supported only" in config:
-            raise self.NotSupportedError("Required permission")
+            msg = "Required permission"
+            raise self.NotSupportedError(msg)
         # config = self.cli("show config")
         config = self.strip_first_lines(config, 2)
         return self.cleaned_config(config)

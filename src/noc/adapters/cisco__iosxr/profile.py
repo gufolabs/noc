@@ -2,7 +2,7 @@
 # Vendor: Cisco
 # OS:     IOS XR
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -44,7 +44,8 @@ class Profile(BaseProfile):
         """
         match = self.rx_interface_name.match(s)
         if not match:
-            raise InterfaceTypeError(f"Invalid interface '{s}'")
+            msg = f"Invalid interface '{s}'"
+            raise InterfaceTypeError(msg)
         t = match.group(1)[:2]
         if t.lower() == "bu":
             t = "BE"

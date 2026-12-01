@@ -2,7 +2,7 @@
 # Vendor: Qtech
 # OS:     QFC
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,8 @@ def parse_get_response(pdu: bytes, display_hints=None) -> GetResponse:
     data = decoder.parse_sequence(pdu)[0]
     pdu = data[2]
     if pdu[0] != PDU_RESPONSE:
-        raise ValueError(f"Invalid response PDU type: {pdu[0]}")
+        msg = f"Invalid response PDU type: {pdu[0]}"
+        raise ValueError(msg)
     error_index = pdu[3]
     if pdu[2]:
         # Always get 1 OID on query. If error return bad value

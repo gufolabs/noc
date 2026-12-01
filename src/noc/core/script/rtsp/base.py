@@ -196,7 +196,8 @@ class RTSPBase(BaseCLI):
                 metrics["cli_timeouts", ("proto", self.name)] += 1
                 # IOStream must be closed to prevent hanging read callbacks
                 self.close_stream()
-                raise TimeoutError("Timeout") from e  # @todo: Uncaught
+                msg = "Timeout"
+                raise TimeoutError(msg) from e  # @todo: Uncaught
             self.logger.debug("Received: %r", r)
             self.buffer += r
             return r

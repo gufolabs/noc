@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MikroTik.SwOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,8 @@ class Script(BaseScript):
             sfp = 1
             sfpo = 5
         if sfpo + sfp != prt:
-            raise self.UnexpectedResultError(f"prt={int(prt)} sfp={int(sfp)} sfpo={int(sfpo)}")
+            msg = f"prt={int(prt)} sfp={int(sfp)} sfpo={int(sfpo)}"
+            raise self.UnexpectedResultError(msg)
         ports = []
         for port in range(1, prt + 1):
             if port <= sfpo:

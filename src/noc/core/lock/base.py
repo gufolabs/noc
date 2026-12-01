@@ -81,7 +81,8 @@ class Token:
 
     def __enter__(self):
         if locked_items.get() is not None:
-            raise RuntimeError("Attempting use of nested locks")
+            msg = "Attempting use of nested locks"
+            raise RuntimeError(msg)
         self.lock_id = self.lock.acquire_by_items(self.items, ttl=self.ttl)
         locked_items.set(set(self.items))
 
@@ -92,7 +93,8 @@ class Token:
 
     async def __aenter__(self):
         if locked_items.get() is not None:
-            raise RuntimeError("Attempting use of nested locks")
+            msg = "Attempting use of nested locks"
+            raise RuntimeError(msg)
         self.lock_id = await self.lock.acquire_by_items(self.items, ttl=self.ttl)
         locked_items.set(set(self.items))
 

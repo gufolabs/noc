@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # RepoInline
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -78,7 +78,8 @@ class RepoInline:
     def get_parent(self, user, parent):
         o = self.app.get_object_or_404(self.parent_model, id=self.clean_parent(parent))
         if self.check_access and not self.check_access(user, o):
-            raise Http404("Not found")
+            msg = "Not found"
+            raise Http404(msg)
         return o
 
     def get_field(self, user, parent):

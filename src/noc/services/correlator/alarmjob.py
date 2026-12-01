@@ -205,7 +205,8 @@ class AlarmJob:
     def leader_item(self) -> Item:
         """Return first item"""
         if self.items[0].status == ItemStatus.ARCHIVED:
-            raise ValueError("Not found Alarm Leader")
+            msg = "Not found Alarm Leader"
+            raise ValueError(msg)
         return self.items[0]
 
     @property
@@ -301,7 +302,8 @@ class AlarmJob:
 
         profile = EscalationProfile.get_by_id(pid)
         if not profile:
-            raise ValueError("Not found escalation profile by id")
+            msg = "Not found escalation profile by id"
+            raise ValueError(msg)
         job: Self | None = None
         for w in alarm.watchers:
             if w.effect == Effect.ESCALATION and w.key == str(profile.id) and w.job:
@@ -579,7 +581,8 @@ class AlarmJob:
         if not alarm and req.item:
             alarm = get_alarm(req.item.alarm)
         if not alarm:
-            raise ValueError("Not Found alarm by id: %s", req.item.alarm)
+            msg = "Not Found alarm by id: %s"
+            raise ValueError(msg, req.item.alarm)
         leader, groups = cls.get_leader(req.item_policy, alarm)
         start = req.start_at or dt.datetime.now()
         return cls(
@@ -795,7 +798,8 @@ class AlarmJob:
         else:
             items = AlarmJob.items_from_state(data["items"])
         if not items:
-            raise ValueError("Not Found alarm by id: %s", data["items"])
+            msg = "Not Found alarm by id: %s"
+            raise ValueError(msg, data["items"])
         if data.get("affected_services"):
             services = AlarmJob.services_from_state(data["affected_services"])
         else:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Message Stream Config
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -143,7 +143,9 @@ def get_stream(name: str) -> StreamItem:
         # Temp Stream
         return StreamItem(name=name, shard=shard, slot=None, config=StreamConfig(name))
     if not cfg:
-        raise ValueError(f"[{name}] Unknown stream")
+        msg = f"[{name}] Unknown stream"
+        raise ValueError(msg)
     if cfg[0].sharded and not shard:
-        raise ValueError(f"[{name}] Shard name required for sharded stream")
+        msg = f"[{name}] Shard name required for sharded stream"
+        raise ValueError(msg)
     return StreamItem(name=name, shard=shard, slot=cfg[0].slot, config=cfg[0])

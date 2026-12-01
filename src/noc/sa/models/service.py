@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -1414,7 +1414,8 @@ class Service(DocumentCapsMixin, Document):
         """
         if source == InputSource.DISCOVERY and not managed_object:
             # To Service Discovery ?
-            raise AttributeError("managed_object required for Discovery source")
+            msg = "managed_object required for Discovery source"
+            raise AttributeError(msg)
         cfg = ServiceInstanceConfig.get_type(type)
         cfg = cfg.from_config(name=name, fqdn=fqdn)
         if not cfg:
@@ -1597,7 +1598,8 @@ def refresh_exposed_caps(
             "service": {"$in": [ObjectId(x) for x in svc_ids]},
         }
     else:
-        raise ValueError("Nothing update")
+        msg = "Nothing update"
+        raise ValueError(msg)
 
     coll = ServiceInstance._get_collection()
     r = defaultdict(set)

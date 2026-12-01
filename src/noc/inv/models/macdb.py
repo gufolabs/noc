@@ -49,7 +49,8 @@ class MACDB(Document):
         try:
             super().save(*args, **kwargs)
         except Exception as e:
-            raise ValueError(f"{e.__doc__}: {e.message}") from e
+            msg = f"{e.__doc__}: {e.message}"
+            raise ValueError(msg) from e
 
     @classmethod
     def submit(cls, mac, vc_domain, vlan, interface, timestamp=None):

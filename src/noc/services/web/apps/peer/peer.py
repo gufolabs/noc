@@ -48,29 +48,29 @@ class PeerApplication(StateMixin, ExtModelApplication):
         data = super().clean(data)
         # Check address fields
         if not is_prefix(data["local_ip"]):
-            raise ValueError("Invalid 'Local IP Address', must be in x.x.x.x/x form or IPv6 prefix")
+            msg = "Invalid 'Local IP Address', must be in x.x.x.x/x form or IPv6 prefix"
+            raise ValueError(msg)
         if not is_prefix(data["remote_ip"]):
-            raise ValueError(
-                "Invalid 'Remote IP Address', must be in x.x.x.x/x form or IPv6 prefix"
-            )
+            msg = "Invalid 'Remote IP Address', must be in x.x.x.x/x form or IPv6 prefix"
+            raise ValueError(msg)
         if data.get("local_backup_ip"):
             if not is_prefix(data["local_backup_ip"]):
-                raise ValueError(
-                    "Invalid 'Local Backup IP Address', must be in x.x.x.x/x form or IPv6 prefix"
-                )
+                msg = "Invalid 'Local Backup IP Address', must be in x.x.x.x/x form or IPv6 prefix"
+                raise ValueError(msg)
         if data.get("remote_backup_ip"):
             if not is_prefix(data["remote_backup_ip"]):
-                raise ValueError(
-                    "Invalid 'Remote Backup IP Address', must be in x.x.x.x/x form or IPv6 prefix"
-                )
+                msg = "Invalid 'Remote Backup IP Address', must be in x.x.x.x/x form or IPv6 prefix"
+                raise ValueError(msg)
 
         # Check no or both backup addresses given
         has_local_backup = "local_backup_ip" in data and data["local_backup_ip"]
         has_remote_backup = "remote_backup_ip" in data and data["remote_backup_ip"]
         if has_local_backup and not has_remote_backup:
-            raise ValueError("One of backup addresses given. Set peer address")
+            msg = "One of backup addresses given. Set peer address"
+            raise ValueError(msg)
         if not has_local_backup and has_remote_backup:
-            raise ValueError("One of backup addresses given. Set peer address")
+            msg = "One of backup addresses given. Set peer address"
+            raise ValueError(msg)
         # Check all link addresses belongs to one AFI
         if (
             len(
@@ -82,7 +82,8 @@ class PeerApplication(StateMixin, ExtModelApplication):
             )
             > 1
         ):
-            raise ValueError("All neighboring addresses must have same address family")
+            msg = "All neighboring addresses must have same address family"
+            raise ValueError(msg)
         return data
 
     def set_peer_status(self, request: HttpRequest, queryset, event, message):

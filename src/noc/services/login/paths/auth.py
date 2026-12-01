@@ -107,7 +107,8 @@ async def auth_cookie(
     try:
         user = get_user_from_jwt(jwt_cookie, audience="auth")
         if pinned_user and user != pinned_user:
-            raise ValueError("User doesn't match certificate")
+            msg = "User doesn't match certificate"
+            raise ValueError(msg)
         return JSONResponse(
             {"status": True}, status_code=200, headers={"Remote-User": encode_user(user)}
         )
@@ -234,7 +235,8 @@ async def auth_authorization_bearer(
     try:
         user = get_user_from_jwt(data, audience="auth")
         if pinned_user and user != pinned_user:
-            raise ValueError("User doesn't match certificate")
+            msg = "User doesn't match certificate"
+            raise ValueError(msg)
     except ValueError:
         logger.error(
             "[Authorization|Bearer][%s] Denied: Authentication failed", request.client.host

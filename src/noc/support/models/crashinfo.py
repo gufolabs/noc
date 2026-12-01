@@ -124,10 +124,12 @@ class Crashinfo(Document):
     def report(self):
         logger.info("Reporting crashinfo %s", self.uuid)
         if self.status not in ("N", "r"):
-            raise CPClient.Error("Cannot share not-new crashinfo")
+            msg = "Cannot share not-new crashinfo"
+            raise CPClient.Error(msg)
         cp = CPClient()
         if not cp.has_system():
-            raise CPClient.Error("System is not registred")
+            msg = "System is not registred"
+            raise CPClient.Error(msg)
         ci = self.json
         ci["comment"] = self.comment
         ci["priority"] = self.priority

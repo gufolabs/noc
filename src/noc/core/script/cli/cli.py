@@ -124,7 +124,8 @@ class CLI(BaseCLI):
                 await self.start_stream()
             except ConnectionRefusedError as e:
                 metrics["cli_connection_refused", ("proto", self.name)] += 1
-                raise CLIConnectionRefused("Connection refused") from e
+                msg = "Connection refused"
+                raise CLIConnectionRefused(msg) from e
             except CLIAuthFailed:
                 self.logger.info("CLI Authentication failed")
                 raise
@@ -347,7 +348,8 @@ class CLI(BaseCLI):
                     if default_command:
                         await self.send(default_command)
                         return
-                    raise self.InvalidPagerCommand("Absent required None key")
+                    msg = "Absent required None key"
+                    raise self.InvalidPagerCommand(msg)
                 raise self.InvalidPagerCommand(c)
         raise self.InvalidPagerPattern(pg)
 

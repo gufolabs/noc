@@ -72,7 +72,8 @@ class Command(BaseCommand):
         try:
             resolve = {"fail": IR_FAIL, "skip": IR_SKIP, "update": IR_UPDATE}[options["resolve"]]
         except KeyError as e:
-            raise CommandError(f"Invalid resolve option: {options['resolve']}") from e
+            msg = f"Invalid resolve option: {options['resolve']}"
+            raise CommandError(msg) from e
         # Begin import
         for f in args[1:]:
             print(f"Importing {f}")

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ObjectGoal
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -115,4 +115,5 @@ class ManagedObjectGoal(BaseGoal):
             if can_up2:
                 p2.append(p2[-1].parent)
             elif not can_up2:
-                raise ValueError("Cannot find path")
+                msg = "Cannot find path"
+                raise ValueError(msg)

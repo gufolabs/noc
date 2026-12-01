@@ -237,4 +237,5 @@ class Workflow(Document):
             try:
                 get_model(mid)
             except AssertionError as e:
-                raise ValueError(f"Unknown model_id: {mid}") from e
+                msg = f"Unknown model_id: {mid}"
+                raise ValueError(msg) from e

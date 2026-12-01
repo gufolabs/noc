@@ -35,7 +35,8 @@ rules_lock = Lock()
 
 def check_model(oid):
     if not is_oid(oid):
-        raise ValidationError(f"Bad SNMP OID value: {oid}")
+        msg = f"Bad SNMP OID value: {oid}"
+        raise ValidationError(msg)
 
 
 @dataclass(frozen=True)

@@ -356,7 +356,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         # Check for valid input name
         in_type = self.get_input_type(name)
         if in_type == IN_INVALID:
-            raise KeyError(f"Invalid input {name}")
+            msg = f"Invalid input {name}"
+            raise KeyError(msg)
         # Get collected inputs
         inputs = tx.get_inputs(self)
         if inputs.get(name) is not None:
@@ -417,7 +418,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         """
         name = sys.intern(name)
         if self.get_input_type(name) == IN_INVALID:
-            raise KeyError(f"Invalid input {name}")
+            msg = f"Invalid input {name}"
+            raise KeyError(msg)
         if self.const_inputs is None:
             self.const_inputs = {}
         self.const_inputs[name] = value
@@ -438,7 +440,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
             Result of subscribe to node activation.
         """
         if node == self:
-            raise ValueError("Cannot subscribe to self")
+            msg = "Cannot subscribe to self"
+            raise ValueError(msg)
         name = sys.intern(name)
         if self.has_subscriber(node, name):
             return
@@ -472,7 +475,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
             Result of unsubscribe node.
         """
         if node == self:
-            raise ValueError("Cannot subscribe to self")
+            msg = "Cannot subscribe to self"
+            raise ValueError(msg)
         name = sys.intern(name)
         if not self.has_subscriber(node, name):
             return
@@ -552,7 +556,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
             Result of add new dynamic input.
         """
         if not self.allow_dynamic:
-            raise TypeError("Dynamic inputs are not allowed")
+            msg = "Dynamic inputs are not allowed"
+            raise TypeError(msg)
         name = sys.intern(name)
         if self.has_input(name):
             return

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CapabilityRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,9 @@ class CapabilityRule:
     @classmethod
     def from_json(cls, data):
         if "oids" not in data:
-            raise ValueError("oids is required")
+            msg = "oids is required"
+            raise ValueError(msg)
         if not isinstance(data["oids"], list):
-            raise ValueError("oids must be list")
+            msg = "oids must be list"
+            raise ValueError(msg)
         return CapabilityRule(oids=[(caps, load_rule(rule)) for caps, rule in data["oids"]])

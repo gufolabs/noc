@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -83,7 +83,8 @@ def render_tc_octetstring(value, format: bytes | str) -> str:
                     elif fmt == "o":
                         rr.append(f"{v:03o}")
                     else:
-                        raise ValueError(f"Unknown format: {fmt}")
+                        msg = f"Unknown format: {fmt}"
+                        raise ValueError(msg)
             # Join with repeat separator
             r += rt.join(rr)
             if value and dsep:

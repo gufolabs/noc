@@ -413,7 +413,8 @@ class AlarmApplication(ExtApplication):
         """
         status = self.get_request_status(request)
         if status not in self.model_map:
-            raise Exception("Invalid status")
+            msg = "Invalid status"
+            raise Exception(msg)
         model = self.model_map[status]
         if request.user.is_superuser:
             return model.objects.filter().read_preference(ReadPreference.SECONDARY_PREFERRED).all()

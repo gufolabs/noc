@@ -179,7 +179,8 @@ class EventAlarmRule:
             elif ctx and ctx.get(k.alias):
                 v = ctx[k.alias]
             elif k.required:
-                raise ValueError(f"Not exists required var: {k.name}")
+                msg = f"Not exists required var: {k.name}"
+                raise ValueError(msg)
             else:
                 continue
             if k.value_type:

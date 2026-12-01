@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Migrate audit trail
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -103,7 +103,8 @@ class Migration(BaseMigration):
                             continue
                         changes.append({"field": k, "old": None, "new": v})
                 else:
-                    raise ValueError(f"Invalid op '{op}'")
+                    msg = f"Invalid op '{op}'"
+                    raise ValueError(msg)
                 o["changes"] = changes
                 bulk.append(InsertOne(o))
                 last_id = a_id

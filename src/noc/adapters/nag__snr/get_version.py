@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -94,7 +94,8 @@ class Script(BaseScript):
                 "version": f"{match.group('version')}({match.group('build')})",
                 "attributes": {"Serial Number": match_serial.group("serial")},
             }
-        raise self.NotSupportedError("Unknown platform")
+        msg = "Unknown platform"
+        raise self.NotSupportedError(msg)
         # match = self.rx_ver_snmp.search(v)
         # if match:
         #     # Device do not support .1.3.6.1.2.1.47.x SNMP table
@@ -111,7 +112,8 @@ class Script(BaseScript):
             match = self.rx_ver_snmp.search(v)
         vendor = "NAG"
         if not match:
-            raise NotImplementedError("Not matched CLI")
+            msg = "Not matched CLI"
+            raise NotImplementedError(msg)
         if match.group("vendor"):
             vendor = "FoxGate"
         return {

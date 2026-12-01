@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # PM Utils
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -81,7 +81,8 @@ class MetricValue:
     def __getattr__(self, item):
         if item in self.meta:
             return self.meta[item]
-        raise AttributeError("Unknown Attribute")
+        msg = "Unknown Attribute"
+        raise AttributeError(msg)
 
     def humanize(self, with_units: bool = False) -> str:
         """Convert metric value to human output"""
@@ -176,7 +177,8 @@ class QueryField:
         #    ...
         mt = MetricType.get_by_field_name(name, scope=table_name or None)
         if not mt:
-            raise AttributeError(f"Unknown Field Name: {name}")
+            msg = f"Unknown Field Name: {name}"
+            raise AttributeError(msg)
         return cls(
             field=mt.field_name,
             scale=mt.scale,
@@ -546,7 +548,8 @@ class MetricProxy:
             return self._scopes[item]
         scope = MetricScope.get_by_table_name(item)
         if not scope:
-            raise AttributeError(f"Unknown scope: {item}")
+            msg = f"Unknown scope: {item}"
+            raise AttributeError(msg)
         msp = MetricScopeProxy(scope)
         if self._conditions:
             msp.add_conditions(self._conditions)

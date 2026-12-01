@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Discovery Problem Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -127,7 +127,8 @@ class DiscoveryProblemDS(BaseDataSource):
             user: Requested user
         """
         if not pool:
-            raise ValueError("'pool' parameter is required")
+            msg = "'pool' parameter is required"
+            raise ValueError(msg)
         if resource_group:
             mos = ManagedObject.objects.filter(
                 effective_service_groups__overlap=ResourceGroup.get_nested_ids(resource_group)

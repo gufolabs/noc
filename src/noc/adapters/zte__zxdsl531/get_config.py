@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,5 +19,6 @@ class Script(BaseScript):
         elif self.access_profile.scheme == self.HTTP:
             config = self.http.post("/psiBackupInfo.cgi")
         else:
-            raise Exception("Unsupported access scheme")
+            msg = "Unsupported access scheme"
+            raise Exception(msg)
         return self.cleaned_config(config)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Gis-related utilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -40,7 +40,8 @@ def _get_point(p: PointLike) -> GPoint:
         case {"coordinates": [x, y] | (x, y)}:
             return GPoint(y, x)
         case _:
-            raise TypeError(f"Unsupported point type: {type(p).__name__}")
+            msg = f"Unsupported point type: {type(p).__name__}"
+            raise TypeError(msg)
 
 
 def distance(p1: PointLike, p2: PointLike, ellipsoid: str = ELLIPSOID) -> float:
@@ -100,7 +101,8 @@ def get_bbox(x0: float, x1: float, y0: float, y1: float) -> geojson.Polygon:
     y1 = bound_y(y1)
 
     if x1 == x0 and y1 == y0:
-        raise ValueError("Coordinates are equal. Not build poligon")
+        msg = "Coordinates are equal. Not build poligon"
+        raise ValueError(msg)
     if x1 < x0:
         x0, x1 = x1, x0
     if y1 < y0:

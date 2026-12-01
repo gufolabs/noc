@@ -102,7 +102,8 @@ class ProfileCheckRule(Document):
     def clean(self):
         super().clean()
         if "snmp" in self.method and self.param.startswith("."):
-            raise ValidationError("SNMP Param must not be started with dot")
+            msg = "SNMP Param must not be started with dot"
+            raise ValidationError(msg)
 
     @property
     def json_data(self) -> dict[str, Any]:

@@ -80,7 +80,8 @@ class ParamSchema(BaseModel):
         if self.pattern:
             match = re.match(self.pattern, value)
             if match:
-                raise ValueError(f"Value is not match pattern: {value}")
+                msg = f"Value is not match pattern: {value}"
+                raise ValueError(msg)
         return value
 
     def merge(self, schema: ParamSchema) -> NoReturn: ...
@@ -140,7 +141,8 @@ class ScopeVariant:
         scope, *v = code.split("::")
         s = ConfigurationScope.get_by_name(scope.strip("@"))
         if not s:
-            raise ValueError(f"Unknown scope: {scope}")
+            msg = f"Unknown scope: {scope}"
+            raise ValueError(msg)
         # check value by helper
         return cls(s, v[0] if v else None)
 
@@ -331,7 +333,8 @@ class ConfigurationParam(Document):
         for s in scope.strip("@").split("@"):
             sv = ScopeVariant.from_code(s)
             if not param.has_scope(sv.scope.name):
-                raise ValueError(f"Not supported scope '{s}' on param: {param.code}")
+                msg = f"Not supported scope '{s}' on param: {param.code}"
+                raise ValueError(msg)
         if scope.startswith("@"):
             return scope
         return f"@{scope}"

@@ -69,7 +69,8 @@ class Command(BaseCommand):
                     try:
                         wiper(o)
                     except KeyboardInterrupt as e:
-                        raise CommandError("Interrupted. Wiping is not complete") from e
+                        msg = "Interrupted. Wiping is not complete"
+                        raise CommandError(msg) from e
                     except Exception:
                         error_report()
 
@@ -89,7 +90,8 @@ class Command(BaseCommand):
         for o_id in ids:
             o = g(o_id)
             if not o:  # Not found
-                raise CommandError(f"Object '{o_id}' is not found")
+                msg = f"Object '{o_id}' is not found"
+                raise CommandError(msg)
             yield o
 
     def handle_1(self, *args, **options):
@@ -99,7 +101,8 @@ class Command(BaseCommand):
         m = args[0].replace("-", "_")
         connect()
         if m not in self.models:
-            raise CommandError(f"Invalid model '{m}'. Valid models are: {', '.join(self.models)}")
+            msg = f"Invalid model '{m}'. Valid models are: {', '.join(self.models)}"
+            raise CommandError(msg)
         objects = []
         getter = getattr(self, f"get_{m}")
         wiper = getattr(self, f"wipe_{m}")
@@ -107,7 +110,8 @@ class Command(BaseCommand):
         for o_id in args[1:]:
             o = getter(o_id)
             if not o:  # Not found
-                raise CommandError(f"Object '{o_id}' is not found")
+                msg = f"Object '{o_id}' is not found"
+                raise CommandError(msg)
             objects.append(o)
         # Wipe objects
         # NOC modules
@@ -119,7 +123,8 @@ class Command(BaseCommand):
                     try:
                         wiper(o)
                     except KeyboardInterrupt as e:
-                        raise CommandError("Interrupted. Wiping is not complete") from e
+                        msg = "Interrupted. Wiping is not complete"
+                        raise CommandError(msg) from e
                     except Exception:
                         error_report()
 

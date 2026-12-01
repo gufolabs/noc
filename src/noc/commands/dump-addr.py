@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Dump address database
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -71,7 +71,8 @@ class Command(BaseCommand):
         # Check countries
         for c in ctr:
             if c not in self.HEADERS or c not in self.DATA:
-                raise CommandError(f"Unsupported country: {c}")
+                msg = f"Unsupported country: {c}"
+                raise CommandError(msg)
         header = [f"LEVEL{int(d)}" for d in range(self.LEVELS)]
         header += [
             "STREET",

@@ -116,9 +116,8 @@ class CardAPI(BaseAPI):
         actions = {}
         for card_name, card_class in card_loader.items():
             if card_class.name != card_name:
-                raise ValueError(
-                    f"Card module name '{card_name}' does not match card name '{card_class.name}'"
-                )
+                msg = f"Card module name '{card_name}' does not match card name '{card_class.name}'"
+                raise ValueError(msg)
             for action in card_class.actions or []:
                 actions[action] = getattr(card_class, action)
         for action, endpoint in actions.items():

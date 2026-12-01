@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     MES24xx
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -104,4 +104,5 @@ class Profile(BaseProfile):
             return s
         if match:
             return f"{match.group('type').capitalize()} {match.group('number')}"
-        raise InterfaceTypeError(f"Invalid interface '{s}'")
+        msg = f"Invalid interface '{s}'"
+        raise InterfaceTypeError(msg)

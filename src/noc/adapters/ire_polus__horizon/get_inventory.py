@@ -103,7 +103,8 @@ class Script(BaseScript):
             return f"CLIENT{n}"
         if t == "Ln":
             return f"LINE{n}"
-        raise ValueError(f"Invalid port {n}")
+        msg = f"Invalid port {n}"
+        raise ValueError(msg)
 
     @staticmethod
     def get_raw_port(n: str) -> str:
@@ -132,7 +133,8 @@ class Script(BaseScript):
 
         if datatype in OTU_MAP:
             return OTU_MAP[datatype]
-        raise ValueError(f"datatype {datatype} is not in map")
+        msg = f"datatype {datatype} is not in map"
+        raise ValueError(msg)
 
     @staticmethod
     def get_default_datatype(mode: str, port: str) -> str:
@@ -171,8 +173,10 @@ class Script(BaseScript):
         if mode in DEFAULT_DATATYPE_MAP:
             if port in DEFAULT_DATATYPE_MAP[mode]:
                 return DEFAULT_DATATYPE_MAP[mode][port]
-            raise ValueError(f"Unknown port {port} in mode {mode}")
-        raise ValueError(f"Unknown mode {mode}")
+            msg = f"Unknown port {port} in mode {mode}"
+            raise ValueError(msg)
+        msg = f"Unknown mode {mode}"
+        raise ValueError(msg)
 
     @staticmethod
     def get_outer_odu(card_mode: str, dst_port: str, dst_datatype: str) -> str:

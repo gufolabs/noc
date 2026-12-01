@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generate facade for rack
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -281,7 +281,8 @@ def get_svg_for_rack(obj: Object, name: str = "front") -> SVG:
             near_side = "r"
             far_side = "f"
         case _:
-            raise ValueError("invalid side")
+            msg = "invalid side"
+            raise ValueError(msg)
 
     svg = get_rack_svg(obj.get_data("rack", "units"), title=obj.name)
     # Draw far side

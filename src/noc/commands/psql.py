@@ -19,5 +19,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> int:
         user = os.environ.get("NOC_USER")
         if not user:
-            raise CommandError("NOC_USER is not set")
+            msg = "NOC_USER is not set"
+            raise CommandError(msg)
         return subprocess.call(["su", "-", user, "-c", "psql"])

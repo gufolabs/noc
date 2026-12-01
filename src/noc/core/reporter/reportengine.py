@@ -169,7 +169,8 @@ class ReportEngine:
             name = p.name
             value = params.get(name)
             if not value and p.required:
-                raise ValueError(f"Required parameter {name} not found")
+                msg = f"Required parameter {name} not found"
+                raise ValueError(msg)
             if not value and p.default_value:
                 value = p.default_value
             elif not value:
@@ -250,7 +251,8 @@ class ReportEngine:
         for parent, band in deferred:
             r = root.find_band_recursively(parent)
             if not r:
-                raise ValueError("Unknown parent: %s", parent)
+                msg = "Unknown parent: %s"
+                raise ValueError(msg, parent)
             r.add_child(band)
         return root
 
@@ -314,7 +316,8 @@ class ReportEngine:
         """
         ds: BaseDataSource = data_source_loader.get(query.datasource)
         if not ds:
-            raise ValueError(f"Unknown DataSource: {query.datasource}")
+            msg = f"Unknown DataSource: {query.datasource}"
+            raise ValueError(msg)
         if fields:
             fields += ds.join_fields()
         row = ds.query_sync(fields=fields, **ctx)

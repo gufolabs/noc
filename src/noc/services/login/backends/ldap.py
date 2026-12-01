@@ -29,27 +29,32 @@ class LdapBackend(BaseAuthBackend):
         # Validate username
         if not self.check_user(user):
             self.logger.error("Invalid username: %s", user)
-            raise self.LoginError("Invalid username")
+            msg = "Invalid username"
+            raise self.LoginError(msg)
         # Get domain
         domain, user = self.split_user_domain(user)
         if domain:
             ldap_domain = AuthLDAPDomain.get_by_name(domain)
             if not ldap_domain:
                 self.logger.error("LDAP Auth domain '%s' is not configured", domain)
-                raise self.LoginError(f"Invalid LDAP domain '{domain}'")
+                msg = f"Invalid LDAP domain '{domain}'"
+                raise self.LoginError(msg)
         else:
             ldap_domain = AuthLDAPDomain.get_default_domain()
             if not ldap_domain:
                 self.logger.error("Default LDAP Auth domain is not configured")
-                raise self.LoginError("Default LDAP domain is not configured")
+                msg = "Default LDAP domain is not configured"
+                raise self.LoginError(msg)
         if not ldap_domain.is_active:
             self.logger.error("LDAP Auth domain '%s' is disabled", domain)
-            raise self.LoginError(f"LDAP Auth domain '{domain}' is disabled")
+            msg = f"LDAP Auth domain '{domain}' is disabled"
+            raise self.LoginError(msg)
         # Get servers
         server_pool = self.get_server_pool(ldap_domain)
         if not server_pool:
             self.logger.error("No active servers configured for domain '%s'", domain)
-            raise self.LoginError(f"No active servers configured for domain '{domain}'")
+            msg = f"No active servers configured for domain '{domain}'"
+            raise self.LoginError(msg)
         # Get user information
         if ldap_domain.type == "ad":
             # Auth and get user_info
@@ -72,7 +77,8 @@ class LdapBackend(BaseAuthBackend):
         user_groups = {g.lower() for g in self.get_user_groups(connect, ldap_domain, user_info)}
         if ldap_domain.require_any_group and not user_groups:
             self.logger.error("User %s in not a member of any mapped groups. Deny access", user)
-            raise self.LoginError("No groups")
+            msg = "No groups"
+            raise self.LoginError(msg)
         if ldap_domain.require_group and ldap_domain.require_group.lower() not in user_groups:
             self.logger.error(
                 "User %s is not a member of required group %s but member of %s",
@@ -80,7 +86,8 @@ class LdapBackend(BaseAuthBackend):
                 ldap_domain.require_group,
                 user_groups,
             )
-            raise self.LoginError("Login is not permitted")
+            msg = "Login is not permitted"
+            raise self.LoginError(msg)
         if ldap_domain.deny_group and ldap_domain.deny_group.lower() in user_groups:
             self.logger.error("User %s is a member of deny group %s", user, ldap_domain.deny_group)
             user_info["is_active"] = False
@@ -101,7 +108,8 @@ class LdapBackend(BaseAuthBackend):
                 self.deny_group(u, group)
         # Final check
         if not user_info["is_active"]:
-            raise self.LoginError("Access denied")
+            msg = "Access denied"
+            raise self.LoginError(msg)
         self.logger.info("Authenticated as %s. Groups: %s", u.username, ", ".join(ug))
         return u.username
 
@@ -165,7 +173,8 @@ class LdapBackend(BaseAuthBackend):
     ) -> ldap3.Connection:
         # Connect and bind
         if not user and not ldap_domain.bind_user:
-            raise self.LoginError("Failed to bind to LDAP: Bind User is not set")
+            msg = "Failed to bind to LDAP: Bind User is not set"
+            raise self.LoginError(msg)
         if not user:
             self.logger.debug("Use Bind User credential for connect")
             connect_kwargs = {"user": ldap_domain.bind_user, "password": ldap_domain.bind_password}
@@ -179,10 +188,12 @@ class LdapBackend(BaseAuthBackend):
         try:
             self.logger.debug("Bind to ldap")
             if not connect.bind():
-                raise self.LoginError(f"Failed to bind to LDAP: {connect.result}")
+                msg = f"Failed to bind to LDAP: {connect.result}"
+                raise self.LoginError(msg)
         except (LDAPCommunicationError, LDAPServerPoolExhaustedError) as e:
             self.logger.error("Failed to bind to LDAP: connect failed by %s", e)
-            raise self.LoginError(f"Failed to bind to LDAP: connect failed by {e}") from e
+            msg = f"Failed to bind to LDAP: connect failed by {e}"
+            raise self.LoginError(msg) from e
         return connect
 
     def get_connection_kwargs(self, ldap_domain: AuthLDAPDomain, user: str, password: str):

@@ -513,7 +513,8 @@ class KafkaClient:
         elif isinstance(partitions, int):
             partitions = {p: p for p in range(partitions)}
         elif not isinstance(partitions, dict):
-            raise AttributeError("Partitions must be Int or Dict")
+            msg = "Partitions must be Int or Dict"
+            raise AttributeError(msg)
         consumer = AIOKafkaConsumer(
             loop=self.loop,
             bootstrap_servers=self.bootstrap,

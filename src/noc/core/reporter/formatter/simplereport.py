@@ -58,7 +58,8 @@ class SimpleReportFormatter(DataFormatter):
             workbook.close()
             return
         else:
-            raise NotImplementedError(f"Output Type {self.output_type} not supported")
+            msg = f"Output Type {self.output_type} not supported"
+            raise NotImplementedError(msg)
         self.output_stream.write(r.encode("utf8"))
 
     def get_report_title(self) -> str:
@@ -140,7 +141,8 @@ class SimpleReportFormatter(DataFormatter):
     def render_sections(self):
         columns = self.get_report_columns()
         if not columns:
-            raise ValueError("Not setting column for Report")
+            msg = "Not setting column for Report"
+            raise ValueError(msg)
         data = []
         fields = [c.name.rsplit(".", maxsplit=1)[-1] for c in columns]
         for rb in self.root_band.iter_report_bands():

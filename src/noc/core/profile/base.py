@@ -33,18 +33,21 @@ class BaseProfileMetaclass(type):
     ) -> type[BaseProfile]:
         n = cast("type[BaseProfile]", type.__new__(mcs, name, bases, attrs))
         if bases and n.name is None:
-            raise RuntimeError(f"{n.__module__}.{name}: 'name' is required")
+            msg = f"{n.__module__}.{name}: 'name' is required"
+            raise RuntimeError(msg)
         n.rogue_char_cleaners = n._get_rogue_chars_cleaners()
         if "command_more" in attrs:
-            raise RuntimeError(
+            msg = (
                 f"{n.name}: 'command_more' is no longer supported; "
                 "use 'pattern_more = [(pattern, command)]' instead"
             )
+            raise RuntimeError(msg)
         if isinstance(n.pattern_more, (str, bytes)):
-            raise RuntimeError(
+            msg = (
                 f"{n.name}: scalar 'pattern_more' is no longer supported; "
                 "use 'pattern_more = [(pattern, command)]' instead"
             )
+            raise RuntimeError(msg)
         # Build patterns
         n.patterns = n._get_patterns()
         # Build effective snmp_display_hints for subclasses
@@ -642,7 +645,8 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         match = self.rx_cisco_interface_name.match(s)
         if not match:
-            raise InterfaceTypeError(f"Invalid interface '{s}'")
+            msg = f"Invalid interface '{s}'"
+            raise InterfaceTypeError(msg)
         return f"{match.group('type').capitalize()} {match.group('number')}"
 
     def root_interface(self, name):
@@ -1244,7 +1248,8 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
                         rc = re.compile(smart_bytes(rc.pattern), flags)
                     chain.append(get_re_cleaner(rc))
                 else:
-                    raise ValueError(f"Invalid rogue char expression: {rc!r}")
+                    msg = f"Invalid rogue char expression: {rc!r}"
+                    raise ValueError(msg)
         return chain
 
     def get_snmp_rate_limit(self, script) -> float | None:

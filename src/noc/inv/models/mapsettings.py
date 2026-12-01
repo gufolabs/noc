@@ -281,10 +281,12 @@ class MapSettings(Document):
         gen: TopologyBase = t_loader[gen_type]
         if not gen:
             logger.warning("Unknown generator: %s", gen_type)
-            raise ValueError(f"Unknown Map Type: {gen_type}")
+            msg = f"Unknown Map Type: {gen_type}"
+            raise ValueError(msg)
         params = {k: v for k, v in kwargs.items() if k in gen.PARAMS}
         if gen.PARAMS and not params and not gen_id:
-            raise ValueError(f"Generator {gen_type} required params: {gen.PARAMS}")
+            msg = f"Generator {gen_type} required params: {gen.PARAMS}"
+            raise ValueError(msg)
         # Getting Map settings
         settings = cls.ensure_settings(gen_type, gen_id, **params)
         # Getting hints

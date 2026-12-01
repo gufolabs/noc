@@ -211,7 +211,8 @@ class StreetExtractor(BaseExtractor):
             with ZipFile(self.zip_path, "r") as f:
                 f.extract(self.dbf_file, self.cache_path)
         else:
-            raise Exception("zipfile not found!")
+            msg = "zipfile not found!"
+            raise Exception(msg)
 
     def extract(self, incremental: bool = False, **kwargs) -> None:
         super().extract(incremental=incremental)
@@ -337,7 +338,8 @@ class AddressExtractor(BaseExtractor):
             with ZipFile(self.zip_path, "r") as f:
                 f.extract(self.dbf_file, self.cache_path)
         else:
-            raise Exception("zipfile not found!")
+            msg = "zipfile not found!"
+            raise Exception(msg)
 
     def extract(self, incremental: bool = False, **kwargs) -> None:
         super().extract(incremental=incremental)
@@ -445,7 +447,8 @@ class BuildingExtractor(BaseExtractor):
                 f.extract(self.dbf_file_house, self.cache_path)
                 f.extract(self.dbf_file_address, self.cache_path)
         else:
-            raise Exception("zipfile not found!")
+            msg = "zipfile not found!"
+            raise Exception(msg)
 
     def extract(self, incremental: bool = False, **kwargs) -> None:
         super().extract(incremental=incremental)

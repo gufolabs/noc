@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Container loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,7 +21,8 @@ LOST_AND_FOUND_UUID = "b0fae773-b214-4edf-be35-3468b53b03f2"
 def clean_model(name):
     r = ObjectModel.get_by_name(name)
     if not r:
-        raise ValueError(f"Model {name} not found")
+        msg = f"Model {name} not found"
+        raise ValueError(msg)
     return r
 
 

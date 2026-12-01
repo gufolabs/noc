@@ -80,7 +80,8 @@ class Command(BaseCommand):
         elif afi.startswith("ip"):
             afi = afi[2:]
         if afi not in ("4", "6"):
-            raise CommandError("Invalid AFI: Must be one of 4, 6")
+            msg = "Invalid AFI: Must be one of 4, 6"
+            raise CommandError(msg)
         # Check graphviz options
         ext = None
         if options["output"]:
@@ -89,9 +90,11 @@ class Command(BaseCommand):
                 # @todo: Check graphvis
                 pass
             elif ext not in ".dot":
-                raise CommandError("Unknown output format")
+                msg = "Unknown output format"
+                raise CommandError(msg)
         if options["layout"] not in self.LAYOUT:
-            raise CommandError(f"Invalid layout: {options['layout']}")
+            msg = f"Invalid layout: {options['layout']}"
+            raise CommandError(msg)
         connect()
         exclude = options["exclude"] or []
         # Check VRF
@@ -104,7 +107,8 @@ class Command(BaseCommand):
                 if is_rd(options["vrf"]):
                     rd = options["vrf"]
                 else:
-                    raise CommandError(f"Invalid VRF: {options['vrf']}") from e
+                    msg = f"Invalid VRF: {options['vrf']}"
+                    raise CommandError(msg) from e
         self.mo_cache = {}
         self.fi_cache = {}
         self.rd_cache = {}

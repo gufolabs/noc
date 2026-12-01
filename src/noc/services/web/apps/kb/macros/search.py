@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # "now"search"" macro
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,7 +46,8 @@ class SearchMacro(BaseMacro):
         # Apply ordering
         if "order_by" in args:
             if args["order_by"] not in ["subject", "-subject", "id", "-id"]:
-                raise Exception("Invalid order_by value")
+                msg = "Invalid order_by value"
+                raise Exception(msg)
             q = q.order_by(args["order_by"])
         # Apply limition
         if "limit" in args:
@@ -57,7 +58,8 @@ class SearchMacro(BaseMacro):
             for f in args["display_list"].split(","):
                 f = f.strip()
                 if f not in ("id", "subject"):
-                    raise Exception(f"Invalid field {f}")
+                    msg = f"Invalid field {f}"
+                    raise Exception(msg)
                 display_list.append(f)
         else:
             display_list = ["id", "subject"]

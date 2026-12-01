@@ -88,7 +88,8 @@ class RPCProxy:
                     if code == 307:
                         # Process redirect
                         if not limit:
-                            raise RPCException("Redirects limit exceeded")
+                            msg_0 = "Redirects limit exceeded"
+                            raise RPCException(msg_0)
                         url = headers.get("location")
                         self._logger.debug("Redirecting to %s", url)
                         return await make_call(url.decode(), data, limit - 1)
@@ -97,7 +98,8 @@ class RPCProxy:
                         self._logger.debug("Timed out")
                         return None
                     span.set_error(code)
-                    raise RPCHTTPError(f"HTTP Error {code}: {body}")
+                    msg_0 = f"HTTP Error {code}: {body}"
+                    raise RPCHTTPError(msg_0)
 
             t0 = perf_counter()
             self._logger.debug(
@@ -135,17 +137,20 @@ class RPCProxy:
                         with _orjson_crash_lock:
                             result = orjson.loads(response)
                     except ValueError as e:
-                        raise RPCHTTPError(f"Cannot decode json: {e}") from e
+                        msg_0 = f"Cannot decode json: {e}"
+                        raise RPCHTTPError(msg_0) from e
                     if result.get("error"):
                         self._logger.error("RPC call failed: %s", result["error"])
+                        msg_0 = f"RPC call failed: {result['error']['message']}"
                         raise RPCRemoteError(
-                            f"RPC call failed: {result['error']['message']}",
+                            msg_0,
                             remote_code=result["error"].get("code", None),
                         )
                     return result["result"]
                 # Notifications return None
                 return None
-            raise RPCNoService(f"No active service {self._service_name} found")
+            msg_0 = f"No active service {self._service_name} found"
+            raise RPCNoService(msg_0)
 
         async def async_wrapper(*args, **kwargs):
             return await _call(item, *args, **kwargs)

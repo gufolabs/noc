@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ResourcePool model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -112,7 +112,8 @@ class ResourcePool(Document):
         elif self.type == "ip":
             model = get_model("ip.Prefix")
         else:
-            raise NotImplementedError("IP Allocation is not Implemented yet")
+            msg = "IP Allocation is not Implemented yet"
+            raise NotImplementedError(msg)
         return model.get_by_resource_pool(self)
 
     @classmethod
@@ -140,12 +141,15 @@ class ResourcePool(Document):
         """Return ResourceAllocator method"""
         li = get_locked_items()
         if self.get_lock_name() not in li:
-            raise RuntimeError("Trying to allocate from non-locked pool")
+            msg = "Trying to allocate from non-locked pool"
+            raise RuntimeError(msg)
         if self.type not in TYPE_RESOURCE_MAP:
-            raise NotImplementedError(f"Allocator for type {self.type} is NotImplemented")
+            msg = f"Allocator for type {self.type} is NotImplemented"
+            raise NotImplementedError(msg)
         model = self.resource_model
         if not hasattr(model, "get_resource_keys"):
-            raise NotImplementedError(f"Allocator interface on model {model} NotImplementer")
+            msg = f"Allocator interface on model {model} NotImplementer"
+            raise NotImplementedError(msg)
         return self.allocate
 
     @classmethod

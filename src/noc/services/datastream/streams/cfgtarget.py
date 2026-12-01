@@ -271,12 +271,14 @@ class CfgTrapDataStream(DataStream):
             _report_ping_attempts,
         ) = mo[0]
         if not state:
-            raise KeyError("Not set default state")
+            msg = "Not set default state"
+            raise KeyError(msg)
         # Process event policy
         state = State.get_by_id(state)
         # Check if object capable to receive syslog events
         if not state.is_enabled_interaction("EVENT"):
-            raise KeyError("Disabled by processed event by State")
+            msg = "Disabled by processed event by State"
+            raise KeyError(msg)
         target = Target(*mo[0])
         # Process sources
         pool = str(Pool.get_by_id(pool).name)
@@ -298,7 +300,8 @@ class CfgTrapDataStream(DataStream):
         if time_pattern:
             r["time_expr"] = TimePattern.get_code(time_pattern)
         if not bool(r["ping"] or bool(r["syslog"]) or bool(r["trap"])):
-            raise KeyError("Not enable collectors")
+            msg = "Not enable collectors"
+            raise KeyError(msg)
         addresses = {}
         # Process sources
         if address and (
@@ -353,7 +356,8 @@ class CfgTrapDataStream(DataStream):
                 addresses[target.trap_source_ip]["trap_source"] = True
 
         if not addresses:
-            raise KeyError(f"Unsupported Trap Source Type: {trap_source_type}")
+            msg = f"Unsupported Trap Source Type: {trap_source_type}"
+            raise KeyError(msg)
         r |= {
             "addresses": list(addresses.values()),
             "mapping_refs": [f"name:{name.lower()}"],

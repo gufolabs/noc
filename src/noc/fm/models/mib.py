@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MIB model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -307,7 +307,8 @@ class MIB(Document):
                     if am not in prefs:
                         p = MIBPreference(mib=am).first()
                         if p is None:
-                            raise Exception(f"No preference for {am}")
+                            msg = f"No preference for {am}"
+                            raise Exception(msg)
                         prefs[am] = p.preference
                     p = prefs[am]
                     if lp is None or p < lp:

@@ -133,7 +133,8 @@ class MMLBase(BaseCLI):
                 metrics["mml_timeouts", ("proto", self.name)] += 1
                 # Stream must be closed to prevent hanging read callbacks
                 self.close_stream()
-                raise TimeoutError("Timeout") from e  # @todo: Uncaught
+                msg = "Timeout"
+                raise TimeoutError(msg) from e  # @todo: Uncaught
             self.logger.debug("Received: %r", r)
             self.buffer += r
             offset = max(0, len(self.buffer) - self.MATCH_TAIL)

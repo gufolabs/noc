@@ -209,26 +209,31 @@ class PathAPI(NBIAPI):
                 # object.remote_system/remote_id
                 rs = RemoteSystem.get_by_id(object.remote_system)
                 if not rs:
-                    raise ValueError("Remote System not found")
+                    msg = "Remote System not found"
+                    raise ValueError(msg)
                 mo = ManagedObject.objects.filter(
                     remote_system=rs.id, remote_id=object.remote_id
                 ).first()
             else:
-                raise ValueError("Neither id or remote system specified")
+                msg = "Neither id or remote system specified"
+                raise ValueError(msg)
             if not mo:
-                raise ValueError("Object not found")
+                msg = "Object not found"
+                raise ValueError(msg)
             if interface:
                 # Additional interface restriction
                 iface = mo.get_interface(interface.name)
                 if iface is None:
-                    raise ValueError("Interface not found")
+                    msg = "Interface not found"
+                    raise ValueError(msg)
                 return mo, iface
             # No interface restriction
             return mo, None
         if interface:
             iface = Interface.objects.filter(id=interface.id).first()
             if not iface:
-                raise ValueError("Interface not found")
+                msg = "Interface not found"
+                raise ValueError(msg)
             return iface.managed_object, iface
         if service:
             if hasattr(service, "id"):
@@ -242,19 +247,24 @@ class PathAPI(NBIAPI):
             elif hasattr(service, "remote_system"):
                 rs = RemoteSystem.get_by_id(service.remote_system)
                 if not rs:
-                    raise ValueError("Remote System not found")
+                    msg = "Remote System not found"
+                    raise ValueError(msg)
                 svc = Service.objects.filter(
                     remote_system=rs.id, remote_id=service.remote_id
                 ).first()
             else:
-                raise ValueError("Neither id or remote system specified")
+                msg = "Neither id or remote system specified"
+                raise ValueError(msg)
             if svc is None:
-                raise ValueError("Service not found")
+                msg = "Service not found"
+                raise ValueError(msg)
             iface = Interface.objects.filter(service=svc.id).first()
             if not iface:
-                raise ValueError("Interface not found")
+                msg = "Interface not found"
+                raise ValueError(msg)
             return iface.managed_object, iface
-        raise ValueError("Invalid search condition")
+        msg = "Invalid search condition"
+        raise ValueError(msg)
 
     def iter_paths(
         self,
@@ -346,7 +356,8 @@ class PathAPI(NBIAPI):
                 constraint &= VLANConstraint(vconst.vlan, strict=vconst.strict)
             elif getattr(vconst, "interface_untagged", None):
                 if start_iface is None:
-                    raise ValueError("No starting interface")
+                    msg = "No starting interface"
+                    raise ValueError(msg)
                 constraint &= self.get_interface_untagged_constraint(
                     start_iface, strict=vconst.strict
                 )
@@ -363,7 +374,8 @@ class PathAPI(NBIAPI):
                 continue
             if doc.get("untagged_vlan"):
                 return VLANConstraint(doc["untagged_vlan"], strict=strict)
-        raise ValueError("Cannot get untagged vlan from interface")
+        msg = "Cannot get untagged vlan from interface"
+        raise ValueError(msg)
 
 
 # Install router

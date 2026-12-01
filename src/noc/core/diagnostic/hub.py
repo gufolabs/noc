@@ -98,7 +98,8 @@ class DiagnosticHub:
         self.__registry: DiagnosticCheckRegister = DiagnosticCheckRegister(self.logger)
         self.__depended: dict[str, str] = {}  # Depended diagnostics
         if not hasattr(o, "diagnostics"):
-            raise NotImplementedError("Diagnostic Interface not supported")
+            msg = "Diagnostic Interface not supported"
+            raise NotImplementedError(msg)
         self.__object = o
         self.__data: dict[str, Any] = {}
         self.dry_run: bool = dry_run  # For test do not DB Sync
@@ -126,7 +127,8 @@ class DiagnosticHub:
     def __getattr__(self, name: str, default: Any | None = None) -> DiagnosticItem:
         v = self.get(name)
         if v is None:
-            raise AttributeError(f"Unknown diagnostic {name}")
+            msg = f"Unknown diagnostic {name}"
+            raise AttributeError(msg)
         return v
 
     def __contains__(self, name: str) -> bool:
@@ -359,7 +361,8 @@ class DiagnosticHub:
         * synchronize diagnostics config
         """
         if isinstance(diagnostics, str):
-            raise AttributeError("Diagnostics must be List")
+            msg = "Diagnostics must be List"
+            raise AttributeError(msg)
         self.logger.info("[%s] Reset diagnostics: %s", str(self.__object), diagnostics)
         for d in diagnostics:
             if d in self:

@@ -82,7 +82,8 @@ class SNMP:
     def _get_auth_key(self) -> Md5Key | Sha1Key:
         """Getting SNMPv3 Authenticate Key"""
         if not self.script.credentials["snmp_auth_key"]:
-            raise SNMPError("Unknown Authentication Key")
+            msg = "Unknown Authentication Key"
+            raise SNMPError(msg)
         passphrase = self.script.credentials["snmp_auth_key"].encode("utf-8")
         return AUTH_PROTO_MAP[self.script.credentials["snmp_auth_proto"]](
             passphrase, key_type=KeyType.Password
@@ -91,7 +92,8 @@ class SNMP:
     def _get_private_key(self) -> DesKey | Aes128Key:
         """Getting SNMPv3 Private Key"""
         if not self.script.credentials["snmp_priv_key"]:
-            raise SNMPError("Unknown Private Key")
+            msg = "Unknown Private Key"
+            raise SNMPError(msg)
         passphrase = self.script.credentials["snmp_priv_key"].encode("utf-8")
         return PRIV_PROTO_MAP[self.script.credentials["snmp_priv_proto"]](
             passphrase, key_type=KeyType.Password
@@ -209,7 +211,8 @@ class SNMP:
             raise SNMPError(code=ERR_SNMP_BAD_COMMUNITY)
         if version < SNMP_v3:
             return str(self.script.credentials["snmp_ro"]), version
-        raise NotImplementedError("Native SNMP backend is not supported v3")
+        msg = "Native SNMP backend is not supported v3"
+        raise NotImplementedError(msg)
 
     def get(
         self,
@@ -279,9 +282,8 @@ class SNMP:
             return result
 
         if raw_varbinds:
-            raise NotImplementedError(
-                "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
-            )
+            msg = "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
+            raise NotImplementedError(msg)
 
         oid_map = {}
         if isinstance(oids, str):
@@ -290,7 +292,8 @@ class SNMP:
             oid_map = {oids[k]: k for k in oids}
             oids = list(oids.values())
         else:
-            raise ValueError("oids must be either string or dict")
+            msg = "oids must be either string or dict"
+            raise ValueError(msg)
         if display_hints is None:
             display_hints = self._get_display_hints()
         return run_sync(run())
@@ -301,9 +304,8 @@ class SNMP:
         Args:
             *args
         """
-        raise NotImplementedError(
-            "Method `set` is not yet implemented in gufo SNMP implementation."
-        )
+        msg = "Method `set` is not yet implemented in gufo SNMP implementation."
+        raise NotImplementedError(msg)
 
     def count(self, oid, filter=None, version=None, timeout: int = 10) -> int:
         """Iterate MIB subtree and count matching instances by gufo_snmp library
@@ -434,9 +436,8 @@ class SNMP:
                     raise self.SNMPError(code=str(e)) from e
 
         if raw_varbinds:
-            raise NotImplementedError(
-                "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
-            )
+            msg = "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
+            raise NotImplementedError(msg)
         bulk = self.script.has_snmp_bulk() if bulk is None else bulk
         if display_hints is None:
             display_hints = self._get_display_hints()

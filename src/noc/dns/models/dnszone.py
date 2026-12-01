@@ -184,7 +184,8 @@ class DNSZone(NOCModel):
             elif n.endswith(".ip6.arpa"):
                 n = n[:-9]
             else:
-                raise Exception("Invalid IPv6 zone suffix")
+                msg = "Invalid IPv6 zone suffix"
+                raise Exception(msg)
             p = n.split(".")
             p.reverse()
             length = len(p)

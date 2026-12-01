@@ -30,7 +30,8 @@ class Script(BaseScript):
         try:
             c = self.cli("show interface list")
         except self.CLISyntaxError as e:
-            raise NotImplementedError("Not support getting information by CLI") from e
+            msg = "Not support getting information by CLI"
+            raise NotImplementedError(msg) from e
         match = self.rx_iface.search(c)
         ifname = match.group("ifname")
         c = self.cli(f"show interface {ifname} mac")

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.debug tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,8 +21,9 @@ def test_error_report() -> None:
     logger = logging.Logger(__name__ + "::test_error_report")  # noqa: LOG001
     logger.setLevel(logging.DEBUG)
     logger.addHandler(logging.StreamHandler(stream))
+    msg = "Ошибка--@!@--"
     with pytest.raises(ValueError), ErrorReport(logger=logger):
-        raise ValueError("Ошибка--@!@--")
+        raise ValueError(msg)
     report = stream.getvalue()
     assert "@!@" in report
     assert "ValueError" in report

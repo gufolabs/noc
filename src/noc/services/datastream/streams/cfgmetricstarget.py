@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgmetricstarget datastream
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,12 +24,15 @@ class CfgMetricsTargetDataStream(DataStream):
         sid = int(sid)
         model = get_model(model)
         if not model:
-            raise KeyError(f"Unknown metric source: {model}")
+            msg = f"Unknown metric source: {model}"
+            raise KeyError(msg)
         source = model.objects.filter(bi_id=sid).first()
         if not source:
-            raise KeyError(f"Source {model} with id {sid} not found")
+            msg = f"Source {model} with id {sid} not found"
+            raise KeyError(msg)
         if not source.has_configured_metrics:
-            raise KeyError("Not Configured metrics")
+            msg = "Not Configured metrics"
+            raise KeyError(msg)
         config = source.get_metric_config(source)
         # Used bi_id as id
         config["id"] = str(sid)

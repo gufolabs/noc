@@ -144,7 +144,8 @@ class SubscriptionSettingItem(BaseModel):
     @model_validator(mode="after")
     def check_user_group_match(self):
         if not self.user and not self.group:
-            raise ValueError("User or Group must be set")
+            msg = "User or Group must be set"
+            raise ValueError(msg)
         return self
 
 

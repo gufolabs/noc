@@ -45,7 +45,8 @@ def get_vpn_id(vpn: dict[str, Any]) -> str:
     elif vpn.get("name"):
         identity = vpn["name"]
     else:
-        raise ValueError("Cannot calculate VPN id")
+        msg = "Cannot calculate VPN id"
+        raise ValueError(msg)
     identity = f"{T_MAP.get(vpn['type'], vpn['type'])}:{identity}"
     # RFC2685 declares VPN ID as <IEEE OUI (3 octets)>:<VPN number (4 octets)
     # Use reserved OUI range 00 00 00 - 00 00 FF to generate

@@ -90,23 +90,27 @@ class SSHStream(BaseStream):
                 metrics["ssh_auth_success", ("method", "none")] += 1
             elif auth_methods:
                 if not self.authenticate(user, auth_methods):
-                    raise CLIAuthFailed("Failed to log in")
+                    msg = "Failed to log in"
+                    raise CLIAuthFailed(msg)
             else:
                 self.logger.info("No supported authentication methods. Failed to log in")
-                raise CLIAuthFailed("No supported authentication methods. Failed to log in")
+                msg = "No supported authentication methods. Failed to log in"
+                raise CLIAuthFailed(msg)
             self.logger.debug("User is authenticated")
             self.logger.debug("Open channel")
             self.channel = self.session.open_session()
             if isinstance(self.channel, int):
                 # Return error code, see handle_error_codes on utils
-                raise SSH2Error(f"SSH Error code: {self.channel}")
+                msg = f"SSH Error code: {self.channel}"
+                raise SSH2Error(msg)
             self.channel.pty("xterm")
             self.channel.shell()
             self.session.keepalive_config(False, 60)
             self.session.set_blocking(False)
         except SSH2Error as e:
             self.logger.info("SSH Error: %s", e)
-            raise CLISSHProtocolError(f"SSH Error: {e}") from e
+            msg = f"SSH Error: {e}"
+            raise CLISSHProtocolError(msg) from e
 
     async def read(self, n: int) -> bytes:
         while True:
@@ -130,9 +134,11 @@ class SSHStream(BaseStream):
                     return data
 
                 metrics["ssh_errors", ("code", code)] += 1
-                raise CLISSHProtocolError(f"SSH Error code {code}")
+                msg = f"SSH Error code {code}"
+                raise CLISSHProtocolError(msg)
             except SSH2Error as e:
-                raise CLISSHProtocolError(f"SSH Error: {e}") from e
+                msg = f"SSH Error: {e}"
+                raise CLISSHProtocolError(msg) from e
 
     async def write(self, data: bytes):
         metrics["ssh_writes"] += 1
@@ -143,7 +149,8 @@ class SSHStream(BaseStream):
                 metrics["ssh_write_bytes"] += sent
                 data = data[sent:]
             except SSH2Error as e:
-                raise CLISSHProtocolError(f"SSH Error: {e}") from e
+                msg = f"SSH Error: {e}"
+                raise CLISSHProtocolError(msg) from e
 
     def close(self, exc_info=False):
         if self.channel:

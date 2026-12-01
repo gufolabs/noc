@@ -58,7 +58,8 @@ class MessageStreamClient:
         if c:
             return c()
         logger.error("Cannot load MsgStream client")
-        raise NotImplementedError("Cannot load MsgStream client")
+        msg = "Cannot load MsgStream client"
+        raise NotImplementedError(msg)
 
     async def __aenter__(self) -> Self:
         return self

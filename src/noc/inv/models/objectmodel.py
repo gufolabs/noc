@@ -404,11 +404,11 @@ class ObjectModelConnection(EmbeddedDocument):
         if self.type.name in {"Composed", "Combined"} and (
             self.direction != "s" or self.gender != "s"
         ):
-            raise ValidationError(
-                'Direction and gender fields on Composed or Combined connection type must be "s"'
-            )
+            msg = 'Direction and gender fields on Composed or Combined connection type must be "s"'
+            raise ValidationError(msg)
         if self.composite_pins and not rx_composite_pins_validate.match(self.composite_pins):
-            raise ValidationError("Composite pins not match format: N-N")
+            msg = "Composite pins not match format: N-N"
+            raise ValidationError(msg)
         super().clean()
 
     def get_protocols(self, context: str) -> list[ProtocolVariantItem]:
@@ -583,7 +583,8 @@ class ObjectModel(Document):
         if connection:
             c = self.get_model_connection(connection)
             if not c:
-                raise ValueError(f"Unknown connection: {c}")
+                msg = f"Unknown connection: {c}"
+                raise ValueError(msg)
             data = c.data
         else:
             data = self.data

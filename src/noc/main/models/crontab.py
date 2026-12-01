@@ -51,9 +51,11 @@ class CronTab(Document):
         try:
             self.get_entry()
         except ValueError as e:
-            raise ValidationError(f"Invalid crontab expression: {e}") from e
+            msg = f"Invalid crontab expression: {e}"
+            raise ValidationError(msg) from e
         if not self.get_handler():
-            raise ValidationError("Invalid handler")
+            msg = "Invalid handler"
+            raise ValidationError(msg)
 
     @property
     def crontab_expression(self):

@@ -21,7 +21,8 @@ class Script(BaseScript):
         )
         r = {}
         if "Permission denied" in res:
-            raise self.http.HTTPError("Permission denied")
+            msg = "Permission denied"
+            raise self.http.HTTPError(msg)
         for x in res.splitlines():
             if not x:
                 continue

@@ -100,7 +100,8 @@ class BaseReportColumn:
             # return {STREAM_NAME1: iterator1, ....}
             yield from merge(self.extract())
         elif self.multiple_series and not self.builtin_sorted:
-            raise NotImplementedError("Multiple series supported onl with builtin sorted")
+            msg = "Multiple series supported onl with builtin sorted"
+            raise NotImplementedError(msg)
         elif not self.builtin_sorted:
             # Unsupported builtin sorted.
             yield from sorted(self.extract())
@@ -375,14 +376,16 @@ class ReportDataSource:
         self.rows: int = rows
         self.groups: list[str] = groups or []
         if self.TIMEBASED and not start:
-            raise ValueError("Timebased Report required start param")
+            msg = "Timebased Report required start param"
+            raise ValueError(msg)
         self.end: dt.datetime = end or dt.datetime.now()
         self.end = self.end.replace(tzinfo=None)
         self.start: dt.datetime = start or self.end - dt.timedelta(days=1)
         self.start = self.start.replace(tzinfo=None)
         self.user = user
         if self.start and self.end and self.start >= self.end:
-            raise ValueError("End query timestamp must be more Start")
+            msg = "End query timestamp must be more Start"
+            raise ValueError(msg)
 
     @classmethod
     def get_fields_list(cls) -> list[ReportField]:
@@ -507,7 +510,8 @@ class ReportDataSource:
 
     def report(self, report_fmt: str):
         if not hasattr(self, f"report_{report_fmt}"):
-            raise NotImplementedError(f"Not supported format {report_fmt}")
+            msg = f"Not supported format {report_fmt}"
+            raise NotImplementedError(msg)
         return getattr(self, f"report_{report_fmt}")()
 
 
@@ -549,7 +553,8 @@ class CHTableReportDataSource(ReportDataSource):
             select.append(f"toStartOfInterval(ts, INTERVAL {minutes} minute) AS ts")
             group.append("ts")
         elif self.interval and self.interval not in self.group_intervals:
-            raise NotImplementedError("Not supported interval")
+            msg = "Not supported interval"
+            raise NotImplementedError(msg)
         elif self.interval in self.group_intervals:
             select.append(f"{self.group_intervals[self.interval]} as ts")
             group.append("ts")

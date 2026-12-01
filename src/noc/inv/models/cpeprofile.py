@@ -76,7 +76,8 @@ class MatchRule(EmbeddedDocument):
     def clean(self):
         super().clean()
         if not self.resource_groups and not self.labels and not self.type:
-            raise ValueError("One of condition must be set")
+            msg = "One of condition must be set"
+            raise ValueError(msg)
 
     def get_q(self):
         """Return instance queryset"""

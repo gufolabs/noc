@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BIND-compatible zonefile generator
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -28,10 +28,12 @@ class ZoneFile:
     def __init__(self, data) -> None:
         records = data.get("records", [])
         if not records:
-            raise ValueError("Zone must contain SOA record")
+            msg = "Zone must contain SOA record"
+            raise ValueError(msg)
         self.zone = data["name"]
         if RR(zone=self.zone, **records[0]).type != "SOA":
-            raise ValueError("First record must be SOA")
+            msg = "First record must be SOA"
+            raise ValueError(msg)
         self.records = [RR(zone=self.zone, **r) for r in records]
 
     def get_text(self):

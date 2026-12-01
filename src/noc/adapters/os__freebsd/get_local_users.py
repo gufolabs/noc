@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -37,5 +37,6 @@ class Script(BaseScript):
                     continue
                 r.append({"username": name, "class": user_class, "is_active": True})
         if not r:
-            raise Exception("Not implemented")
+            msg = "Not implemented"
+            raise Exception(msg)
         return r

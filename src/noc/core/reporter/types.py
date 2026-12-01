@@ -251,7 +251,8 @@ class ReportConfig(BaseModel):
         try:
             return self.templates[code]
         except KeyError as e:
-            raise ValueError(f"Report template not found for code [{code}]") from e
+            msg = f"Report template not found for code [{code}]"
+            raise ValueError(msg) from e
 
 
 class RunParams(BaseModel):

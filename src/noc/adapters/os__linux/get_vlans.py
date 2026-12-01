@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.Linux.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,5 +27,6 @@ class Script(BaseScript):
             if {"vlan_id": vlan_id} not in r:
                 r.append({"vlan_id": vlan_id})
         if not r:
-            raise Exception("Not implemented")
+            msg = "Not implemented"
+            raise Exception(msg)
         return r

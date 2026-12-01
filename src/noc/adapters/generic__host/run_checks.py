@@ -53,7 +53,8 @@ class Script(BaseScript):
             script = getattr(self.scripts, script)
             # interface: BaseInterface = script._interface
             if c["name"] != IPing.check:
-                raise ValueError(f"Unsupported script check: {c['name']}")
+                msg = f"Unsupported script check: {c['name']}"
+                raise ValueError(msg)
             interface = IPing
             params = interface().get_check_params(c)
             result = script(**params)

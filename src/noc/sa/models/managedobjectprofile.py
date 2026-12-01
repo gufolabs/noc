@@ -116,13 +116,15 @@ class MatchRule(BaseModel):
         for g in v:
             rg = ResourceGroup.get_by_id(g)
             if not rg:
-                raise ValueError(f"Unknown Group with id: {g}")
+                msg = f"Unknown Group with id: {g}"
+                raise ValueError(msg)
         return v
 
     @model_validator(mode="after")
     def check_any_conditions(self):
         if not self.labels and not self.resource_groups:
-            raise ValueError("One of condition must be set")
+            msg = "One of condition must be set"
+            raise ValueError(msg)
         return self
 
     def get_q(self):

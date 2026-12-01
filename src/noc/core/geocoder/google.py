@@ -44,11 +44,13 @@ class GoogleGeocoder(BaseGeocoder):
             url.append(f"&language={urllib_quote(self.language)}")
         code, response = self.get("".join(url))
         if code != 200:
-            raise GeoCoderError(f"{code}: {response}")
+            msg = f"{code}: {response}"
+            raise GeoCoderError(msg)
         try:
             r = orjson.loads(response)
         except ValueError as e:
-            raise GeoCoderError("Cannot decode result") from e
+            msg = "Cannot decode result"
+            raise GeoCoderError(msg) from e
         if r["status"] != "OK":
             return None
         for rr in r["results"]:

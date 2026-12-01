@@ -96,7 +96,8 @@ class BaseCLI:
             metrics["cli_connection_timeout", ("proto", self.name)] += 1
             # Check connection by stream exist, that delete it
             self.stream = None
-            raise ConnectionRefusedError("Connection timeout") from e
+            msg = "Connection timeout"
+            raise ConnectionRefusedError(msg) from e
         self.logger.debug("Connected")
         await self.stream.startup()
 

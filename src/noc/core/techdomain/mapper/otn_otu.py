@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OTNOTUMapper class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -84,7 +84,8 @@ class DWDMOTUMapper(BaseMapper):
             ep = Endpoint.from_resource(db_ep.resource)
             paths.append(list(controller.iter_path(ep)))
         if len(paths) != 2:
-            raise ValueError("Mismatched paths")
+            msg = "Mismatched paths"
+            raise ValueError(msg)
         forward, backward = paths
         # Starting node
         card = Endpoint(object=forward[0].object, name=forward[0].output)

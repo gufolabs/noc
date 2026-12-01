@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ModelInterface model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -99,7 +99,8 @@ class ModelInterfaceAttr(EmbeddedDocument):
         value = value.lower()
         if is_objectid(value):
             return value
-        raise ValueError(f"Value {value} is not ObjectID")
+        msg = f"Value {value} is not ObjectID"
+        raise ValueError(msg)
 
     def clean_strlist(self, value):
         if isinstance(value, str):
@@ -186,7 +187,8 @@ class ModelInterface(Document):
             interface = item["interface"]
             mi = ModelInterface.get_by_name(interface)
             if not mi:
-                raise ModelDataError(f"Unknown interface '{interface}'")
+                msg = f"Unknown interface '{interface}'"
+                raise ModelDataError(msg)
             a = mi.get_attr(item["attr"])
             vv = item["value"]
             if a.type == "strlist":
@@ -205,8 +207,10 @@ class ModelInterface(Document):
     def get_interface_attr(cls, interface: str, key: str) -> ModelInterfaceAttr:
         mi = ModelInterface.objects.filter(name=interface).first()
         if not mi:
-            raise ModelDataError(f"Invalid interface '{interface}'")
+            msg = f"Invalid interface '{interface}'"
+            raise ModelDataError(msg)
         attr = mi.get_attr(key)
         if not attr:
-            raise ModelDataError(f"Invalid attribute '{interface}.{key}'")
+            msg = f"Invalid attribute '{interface}.{key}'"
+            raise ModelDataError(msg)
         return attr

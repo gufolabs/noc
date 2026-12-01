@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL531.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,5 +31,6 @@ class Script(BaseScript):
             match = rx_html_ver.search(v)
             version = match.group("version")
         else:
-            raise Exception("Unsupported access scheme")
+            msg = "Unsupported access scheme"
+            raise Exception(msg)
         return {"vendor": "ZTE", "platform": "ZXDSL531", "version": version}

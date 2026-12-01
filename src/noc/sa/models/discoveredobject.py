@@ -853,7 +853,8 @@ class DiscoveredObject(Document):
             # Create New
             mo = template.render(ctx)
         elif not mo and not template:
-            raise AttributeError("Default object template is not Set")
+            msg = "Default object template is not Set"
+            raise AttributeError(msg)
         if dry_run:
             logger.info("[%s] Origin record: %s", self.address, origin)
             self.sync_object_data(ctx, managed_object=mo, dry_run=dry_run)
@@ -929,7 +930,8 @@ class DiscoveredObject(Document):
             is_delete: Flag if record deleted on source
         """
         if source == ETL_SOURCE and not remote_system:
-            raise AttributeError("remote_system param is required for 'etl' source")
+            msg = "remote_system param is required for 'etl' source"
+            raise AttributeError(msg)
         last_update = ts or dt.datetime.now().replace(microsecond=0)
         for d in self.data:
             if d.source != source:
@@ -970,7 +972,8 @@ class DiscoveredObject(Document):
 
     def get_data(self, source: str, remote_system: RemoteSystem | None = None) -> DataItem | None:
         if source == ETL_SOURCE and not remote_system:
-            raise AttributeError("")
+            msg = ""
+            raise AttributeError(msg)
         for item in self.data:
             if item.source != source and not remote_system:
                 return item

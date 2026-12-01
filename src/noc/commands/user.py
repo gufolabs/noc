@@ -50,24 +50,30 @@ class Command(BaseCommand):
 
     def handle_add(self, *args, **options):
         if "username" not in options:
-            raise CommandError("Username is not set")
+            msg = "Username is not set"
+            raise CommandError(msg)
         if "email" not in options:
-            raise CommandError("Email is not set")
+            msg = "Email is not set"
+            raise CommandError(msg)
         if "pwgen" in options:
             passwd = "".join(random.choice(self.pwset) for _ in range(self.PWLEN))
         else:
             passwd = None
         if not passwd:
-            raise CommandError("Password is not set")
+            msg = "Password is not set"
+            raise CommandError(msg)
         permissions = set()
         if not options.get("template"):
-            raise CommandError("template permission not set")
+            msg = "template permission not set"
+            raise CommandError(msg)
         for t in options["template"]:
             if t not in self.TEMPLATES:
-                raise CommandError(f"Invalid template '{t}'")
+                msg = f"Invalid template '{t}'"
+                raise CommandError(msg)
             permissions.update(self.TEMPLATES[t])
         if not permissions:
-            raise CommandError("No permissions set")
+            msg = "No permissions set"
+            raise CommandError(msg)
         # Create user
         u = User(username=options["username"], email=options["email"], is_active=True)
         try:

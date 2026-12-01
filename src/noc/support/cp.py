@@ -139,7 +139,8 @@ class CPClient:
             logger.debug("JSON-RPC RESPONSE: %s", response)
         except ValueError as e:
             logger.error("Invalid JSON-RPC response: %s", e)
-            raise self.Error("Invalid response") from e
+            msg = "Invalid response"
+            raise self.Error(msg) from e
         if response.get("error"):
             logger.error("JSON-RPC error: %s", response["error"])
             raise self.Error(response["error"])
@@ -149,7 +150,8 @@ class CPClient:
         self, name, email, password, country=None, org=None, industries=None, language=None
     ):
         if self.has_account():
-            raise self.Error("Account is already exists")
+            msg = "Account is already exists"
+            raise self.Error(msg)
         info = {}
         if country:
             info["country"] = country
@@ -170,7 +172,8 @@ class CPClient:
 
     def update_account(self, name, email, country=None, org=None, industries=None, language=None):
         if not self.has_account():
-            raise self.Error("Account is not registred")
+            msg = "Account is not registred"
+            raise self.Error(msg)
         info = {}
         if country:
             info["country"] = country
@@ -189,12 +192,14 @@ class CPClient:
 
     def account_info(self):
         if not self.has_account():
-            raise self.Error("Account is not registered")
+            msg = "Account is not registered"
+            raise self.Error(msg)
         return self.call(self.ACCOUNT_SERVICE, "info")
 
     def attach_account(self, name, password):
         if self.has_account():
-            raise self.Error("Account is already registred")
+            msg = "Account is already registred"
+            raise self.Error(msg)
         logger.info("Attaching account %s", name)
         self.account_name = name
         self.account_password = password
@@ -208,7 +213,8 @@ class CPClient:
 
     def change_password(self, new_password):
         if not self.has_account():
-            raise self.Error("Account is not registred")
+            msg = "Account is not registred"
+            raise self.Error(msg)
         logger.info("Changing password for %s", self.account_name)
         self.call(self.ACCOUNT_SERVICE, "change_password", new_password)
         self.account_password = new_password
@@ -216,7 +222,8 @@ class CPClient:
 
     def create_system(self, name, type, description=None):
         if not self.has_account():
-            raise self.Error("Account is not registred")
+            msg = "Account is not registred"
+            raise self.Error(msg)
         logger.info("Creating system %s for %s", name, self.account_name)
         info = {}
         if description:
@@ -230,9 +237,11 @@ class CPClient:
 
     def update_system(self, name, type, description=None, is_active=True):
         if not self.has_account():
-            raise self.Error("Account is not registred")
+            msg = "Account is not registred"
+            raise self.Error(msg)
         if not self.has_system():
-            raise self.Error("System is not registred")
+            msg = "System is not registred"
+            raise self.Error(msg)
         logger.info("Changing system %s for %s", name, self.account_name)
         info = {}
         if description:
@@ -241,12 +250,14 @@ class CPClient:
 
     def system_info(self):
         if not self.has_system():
-            raise self.Error("System is not registered")
+            msg = "System is not registered"
+            raise self.Error(msg)
         return self.call(self.SYSTEM_SERVICE, "info", self.system_uuid)
 
     def upgrade(self, status, log=""):
         if not self.has_system():
-            raise self.Error("System is not registred")
+            msg = "System is not registred"
+            raise self.Error(msg)
         return self.call(
             self.UPGRADE_SERVICE,
             "upgrade",
@@ -263,10 +274,12 @@ class CPClient:
 
     def report_crashinfo(self, crashinfo):
         if not self.has_system():
-            raise self.Error("System is not registred")
+            msg = "System is not registred"
+            raise self.Error(msg)
         return self.call(self.CRASHINFO_SERVICE, "report", self.system_uuid, crashinfo)
 
     def create_paste(self, subject=None, data=None, syntax=None, ttl=None, public=False):
         if not self.has_system():
-            raise self.Error("System is not registred")
+            msg = "System is not registred"
+            raise self.Error(msg)
         return self.call(self.PASTE_SERVICE, "create", subject, data, syntax, ttl, public)

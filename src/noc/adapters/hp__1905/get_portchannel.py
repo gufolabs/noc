@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -85,4 +85,5 @@ class Script(BaseScript):
                 pass
 
         # Fallback to CLI
-        raise Exception("Not implemented")
+        msg = "Not implemented"
+        raise Exception(msg)

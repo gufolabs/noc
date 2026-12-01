@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Object Event Reaction Rule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -194,7 +194,8 @@ class FieldData(EmbeddedDocument):
     def clean(self):
         super().clean()
         if not self.field and not self.capability:
-            raise ValueError("Field or Caps Must Be set")
+            msg = "Field or Caps Must Be set"
+            raise ValueError(msg)
 
     def get_match_expr(self) -> dict[str, Any]:
         """"""
@@ -230,7 +231,8 @@ class Match(EmbeddedDocument):
     def clean(self):
         super().clean()
         if not self.groups and not self.labels and not self.remote_system and not self.wf_states:
-            raise ValueError("One of condition must be set")
+            msg = "One of condition must be set"
+            raise ValueError(msg)
 
     def get_q(self):
         """Return instance queryset"""

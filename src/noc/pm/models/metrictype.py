@@ -302,7 +302,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < 0 or v > 255:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -312,7 +313,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < -127 or v > 127:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -322,7 +324,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < 0 or v > 65535:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -332,7 +335,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < -32767 or v > 32767:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -342,7 +346,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < 0 or v > 4294967295:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -352,7 +357,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < -2147483647 or v > 2147483647:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -362,7 +368,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < 0 or v > 18446744073709551615:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod
@@ -372,7 +379,8 @@ class MetricType(Document):
         except ValueError:
             raise
         if v < -9223372036854775807 or v > 9223372036854775807:
-            raise ValueError("Value out of range")
+            msg = "Value out of range"
+            raise ValueError(msg)
         return v
 
     @staticmethod

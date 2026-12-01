@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP Beef
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -35,7 +35,8 @@ class BeefSNMPSocket:
         self.script = snmp.script
         self.logger = snmp.logger
         if not self.script.request_beef():
-            raise ScriptError("Beef not found")
+            msg = "Beef not found"
+            raise ScriptError(msg)
 
     def close(self):
         self.script = None
@@ -60,7 +61,8 @@ class BeefSNMPSocket:
         elif pdu_type == PDU_GETBULK_REQUEST:
             err_status, err_index, data = self.snmp_getbulk_response(pdu)
         else:
-            raise ScriptError("Unknown PDU type")
+            msg = "Unknown PDU type"
+            raise ScriptError(msg)
         # Build response
         encoder = BEREncoder()
         response = encoder.encode_sequence(

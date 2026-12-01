@@ -138,7 +138,8 @@ class ReportObjectsSummary(SimpleReport):
             )
 
         else:
-            raise Exception(f"Invalid report type: {report_type}")
+            msg = f"Invalid report type: {report_type}"
+            raise Exception(msg)
         for r, rt in report_types:
             if r == report_type:
                 title = self.title + ": " + rt

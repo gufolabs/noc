@@ -73,7 +73,8 @@ class CfgSyslogDataStream(DataStream):
         state = State.get_by_id(state)
         # Check if object capable to receive syslog events
         if not state.is_enabled_interaction("EVENT") or str(syslog_source_type) == "d":
-            raise KeyError("Disabled by trap source ManagedObject")
+            msg = "Disabled by trap source ManagedObject"
+            raise KeyError(msg)
         # Get effective event processing policy
         event_processing_policy = str(event_processing_policy)
         mop_event_processing_policy = str(mop_event_processing_policy)
@@ -88,7 +89,8 @@ class CfgSyslogDataStream(DataStream):
         )
         # Check syslog events may be processed
         if not effective_epp and not effective_sap:
-            raise KeyError("No policy settings with Syslog")
+            msg = "No policy settings with Syslog"
+            raise KeyError(msg)
         # Process syslog sources
         pool = str(Pool.get_by_id(pool).name)
         r = {
@@ -135,14 +137,17 @@ class CfgSyslogDataStream(DataStream):
             # Loopback address
             r["addresses"] = cls._get_loopback_addresses(mo_id)
             if not r["addresses"]:
-                raise KeyError("No Loopback interface with address")
+                msg = "No Loopback interface with address"
+                raise KeyError(msg)
         elif syslog_source_type == "a":
             # All interface addresses
             r["addresses"] = cls._get_all_addresses(mo_id)
             if not r["addresses"]:
-                raise KeyError("No interfaces with IP")
+                msg = "No interfaces with IP"
+                raise KeyError(msg)
         else:
-            raise KeyError(f"Unsupported Trap Source Type: {syslog_source_type}")
+            msg = f"Unsupported Trap Source Type: {syslog_source_type}"
+            raise KeyError(msg)
         return r
 
     @classmethod

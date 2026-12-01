@@ -81,7 +81,8 @@ class BaseGeocoder:
             code, _headers, body = client.get(url)
             if 200 <= code <= 299:
                 return code, body
-            raise GeoCoderError(f"HTTP Error {code}")
+            msg = f"HTTP Error {code}"
+            raise GeoCoderError(msg)
 
     @staticmethod
     def get_path(data, path):

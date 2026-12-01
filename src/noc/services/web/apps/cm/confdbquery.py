@@ -28,5 +28,6 @@ class ConfDBQueryApplication(ExtDocApplication):
         try:
             Engine().compile(src)
         except SyntaxError as e:
-            raise ValueError("Syntax error: %s", e) from e
+            msg = "Syntax error: %s"
+            raise ValueError(msg, e) from e
         return data

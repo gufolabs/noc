@@ -43,9 +43,11 @@ class MatchRule(BaseModel):
             return v
         h = Handler.objects.filter(id=v).first()
         if not h:
-            raise ValueError(f"[{h}] Handler not found")
+            msg = f"[{h}] Handler not found"
+            raise ValueError(msg)
         if not h.allow_match_rule:
-            raise ValueError(f"[{h}] Handler must be set Allow Match Rule")
+            msg = f"[{h}] Handler must be set Allow Match Rule"
+            raise ValueError(msg)
         return str(h.id)
 
 

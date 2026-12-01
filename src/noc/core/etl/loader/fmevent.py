@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # FM Event Loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -37,7 +37,8 @@ class FMEventLoader(BaseLoader):
             e: timestamp
         """
         if not e.data and not e.message:
-            raise AttributeError("Unknown message data. Set data or message")
+            msg = "Unknown message data. Set data or message"
+            raise AttributeError(msg)
         if e.is_cleared:
             severity = EventSeverity.CLEARED
         elif e.severity:

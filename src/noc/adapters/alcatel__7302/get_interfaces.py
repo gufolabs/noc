@@ -108,7 +108,8 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             pass
         except self.CLIOperationError as e:
-            raise NotImplementedError("Internal processing error") from e
+            msg = "Internal processing error"
+            raise NotImplementedError(msg) from e
         for match in self.rx_bridge_port.finditer(v):
             ifname = match.group("ifname")
             if ":" not in ifname:

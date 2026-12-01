@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportDsAlarms datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -235,9 +235,8 @@ class ReportDsAlarms(BaseDataSource):
         match_duration = {}
         # Administrative domain filter
         if not admin_domain_ads and admin_domain_ads is not None:
-            raise ValueError(
-                "<html><body>Permission denied: Not have permission to selected Administrative Domain</html></body>"
-            )
+            msg = "<html><body>Permission denied: Not have permission to selected Administrative Domain</html></body>"
+            raise ValueError(msg)
         elif admin_domain_ads:
             match["adm_path"] = {"$in": list(admin_domain_ads)}
             mos_filter["administrative_domain__in"] = list(admin_domain_ads)
@@ -252,7 +251,8 @@ class ReportDsAlarms(BaseDataSource):
                 if "archived" in values or "both" in values:
                     alarm_collections.append(ArchivedAlarm)
                 if not alarm_collections:
-                    raise ValueError("alarm_collections must be not empty")
+                    msg = "alarm_collections must be not empty"
+                    raise ValueError(msg)
             elif name == "min_subscribers":
                 match_middle["total_subscribers_sum.sum"] = {"$gte": int(value)}
             elif name == "min_objects":
@@ -343,7 +343,8 @@ class ReportDsAlarms(BaseDataSource):
         cls, fields: Iterable[str] | None = None, *args, **kwargs
     ) -> AsyncIterable[tuple[str, str]]:
         if "start" not in kwargs:
-            raise ValueError("Start filter is required")
+            msg = "Start filter is required"
+            raise ValueError(msg)
         moss = {
             mo["id"]: mo
             for mo in ManagedObject.objects.filter().values(

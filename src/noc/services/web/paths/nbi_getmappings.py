@@ -55,13 +55,17 @@ class GetMappingsAPI(NBIAPI):
             return [str(s)]
 
         if not scope:
-            raise ValueError("scope must be set")
+            msg = "scope must be set"
+            raise ValueError(msg)
         if scope not in GetMappingsAPI.SCOPES:
-            raise ValueError(f"Invalid scope: {scope}")
+            msg = f"Invalid scope: {scope}"
+            raise ValueError(msg)
         if remote_id and not remote_system:
-            raise ValueError("remote_system must be set")
+            msg = "remote_system must be set"
+            raise ValueError(msg)
         if not id and not remote_id:
-            raise ValueError("At least one id or remote_id must be set")
+            msg = "At least one id or remote_id must be set"
+            raise ValueError(msg)
         return {
             "scope": scope,
             "local_ids": to_list(id),

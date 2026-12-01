@@ -36,7 +36,9 @@ class RADIUSBackend(BaseAuthBackend):
         try:
             reply = client.SendPacket(req)
         except Timeout as e:
-            raise self.LoginError("Timed out") from e
+            msg = "Timed out"
+            raise self.LoginError(msg) from e
         if reply.code != AccessAccept:
-            raise self.LoginError("RADIUS Authentication failed. Code=%s", reply.code)
+            msg = "RADIUS Authentication failed. Code=%s"
+            raise self.LoginError(msg, reply.code)
         return user

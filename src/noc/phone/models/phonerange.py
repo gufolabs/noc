@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # PhoneRange model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -117,10 +117,12 @@ class PhoneRange(Document):
     def clean(self):
         self.from_number = clean_number(self.from_number or "")
         if not self.from_number:
-            raise ValidationError("Empty from_number")
+            msg = "Empty from_number"
+            raise ValidationError(msg)
         self.to_number = clean_number(self.to_number or "")
         if not self.to_number:
-            raise ValidationError("Empty to_number")
+            msg = "Empty to_number"
+            raise ValidationError(msg)
         if self.to_number < self.from_number:
             self.from_number, self.to_number = self.to_number, self.from_number
         super().clean()
@@ -142,9 +144,8 @@ class PhoneRange(Document):
             q &= Q(id__ne=self.id)
         rr = PhoneRange.objects.filter(q).first()
         if rr:
-            raise ValidationError(
-                f"Overlapped ranges: {rr.from_number} - {rr.to_number} ({rr.name})"
-            )
+            msg = f"Overlapped ranges: {rr.from_number} - {rr.to_number} ({rr.name})"
+            raise ValidationError(msg)
         q = {
             "dialplan": self.dialplan,
             "from_number": self.from_number,

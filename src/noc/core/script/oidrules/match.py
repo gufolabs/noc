@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MatcherRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,9 +36,11 @@ class MatcherRule:
     @classmethod
     def from_json(cls, data):
         if "$match" not in data:
-            raise ValueError("Matcher is required")
+            msg = "Matcher is required"
+            raise ValueError(msg)
         if not isinstance(data["$match"], list):
-            raise ValueError("$match must be list")
+            msg = "$match must be list"
+            raise ValueError(msg)
         return MatcherRule(
             oids=[(d.get("$match"), load_rule(d)) for d in data["$match"]],
             matchers=data.get("$matchers", {}),

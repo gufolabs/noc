@@ -2,7 +2,7 @@
 # Vendor: ZTE
 # OS:     ZXR10
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,7 +50,8 @@ class Profile(BaseProfile):
             return "SVI"
         if name.startswith("null"):
             return "null"
-        raise Exception(f"Cannot detect interface type for {name}")
+        msg = f"Cannot detect interface type for {name}"
+        raise Exception(msg)
 
         return "other"
 

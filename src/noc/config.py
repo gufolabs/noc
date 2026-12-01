@@ -1230,7 +1230,8 @@ class Config(BaseConfig):
                 self._mongo_connection_args["replicaSet"] = self.mongo.rs
                 self._mongo_connection_args["readPreference"] = "secondaryPreferred"
             elif len(hosts) > 1:
-                raise ValueError("Replica set name must be set")
+                msg = "Replica set name must be set"
+                raise ValueError(msg)
             if self.mongo.max_idle_time:
                 self._mongo_connection_args["maxIdleTimeMS"] = self.mongo.max_idle_time * 1000
             url = ["mongodb://"]

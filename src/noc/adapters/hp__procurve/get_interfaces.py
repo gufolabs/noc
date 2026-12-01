@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -92,7 +92,8 @@ class Script(BaseScript):
 
     def execute_cli(self):
         if self.is_old_cli:
-            raise NotImplementedError("Old CLI with SNMP only access")
+            msg = "Old CLI with SNMP only access"
+            raise NotImplementedError(msg)
         interfaces = {}
         switchports, addresses = self.get_switchport_cli()
         v = self.cli("show trunks")

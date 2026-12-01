@@ -134,7 +134,8 @@ class Capability(Document):
         # if self.multi and not isinstance(v, str):
         #    raise ValueError("Value not convert to multiple")
         if not self.type:
-            raise ValueError(f"Invalid type: {self.type}")
+            msg = f"Invalid type: {self.type}"
+            raise ValueError(msg)
         return self.type.clean_value(v)
 
     def get_references(self, v: TCapsValue, scope: str | None = None) -> list[str]:
@@ -145,7 +146,8 @@ class Capability(Document):
                 if self.type.clean_reference(x, scope)
             ]
         if not self.type:
-            raise ValueError(f"Invalid type: {self.type}")
+            msg = f"Invalid type: {self.type}"
+            raise ValueError(msg)
         r = self.type.clean_reference(v, scope)
         if r:
             return [r]

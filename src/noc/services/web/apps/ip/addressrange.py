@@ -32,17 +32,22 @@ class AddressRangeApplication(ExtModelApplication):
         # Check AFI
         address_validator = is_ipv4 if afi == "4" else is_ipv6
         if not address_validator(from_address):
-            raise ValueError(f"Invalid IPv{afi} 'From Address'")
+            msg = f"Invalid IPv{afi} 'From Address'"
+            raise ValueError(msg)
         if not address_validator(to_address):
-            raise ValueError(f"Invalid IPv{afi} 'To Address'")
+            msg = f"Invalid IPv{afi} 'To Address'"
+            raise ValueError(msg)
         # Check from address not greater than to address
         if IP.prefix(from_address) > IP.prefix(to_address):
-            raise ValueError("'To Address' must be greater or equal than 'From Address'")
+            msg = "'To Address' must be greater or equal than 'From Address'"
+            raise ValueError(msg)
         # Check for valid "action" combination
         if "fqdn_template" in data and data["fqdn_template"] and data["action"] != "G":
-            raise ValueError("'FQDN Template' must be clean for selected 'Action'")
+            msg = "'FQDN Template' must be clean for selected 'Action'"
+            raise ValueError(msg)
         if "reverse_nses" in data and data["reverse_nses"] and data["action"] != "D":
-            raise ValueError("'Reverse NSes' must be clean for selected 'Action'")
+            msg = "'Reverse NSes' must be clean for selected 'Action'"
+            raise ValueError(msg)
         # Set range as locked for "G" and "D" actions
         if data["action"] != "N":
             data["is_locked"] = True
@@ -53,7 +58,8 @@ class AddressRangeApplication(ExtModelApplication):
             for ns in reverse_nses.split(","):
                 ns = ns.strip()
                 if not is_ipv4(ns) and not is_ipv6(ns) and not is_fqdn(ns):
-                    raise ValueError(f"{ns} is invalid nameserver")
+                    msg = f"{ns} is invalid nameserver"
+                    raise ValueError(msg)
         # Check no locked range overlaps another locked range
         if data["is_locked"]:
             r = [
@@ -64,7 +70,6 @@ class AddressRangeApplication(ExtModelApplication):
                 if r.is_locked is True and r.name != data["name"]
             ]
             if r:
-                raise ValueError(
-                    f"Locked range overlaps with ahother locked range: {smart_text(r[0])}"
-                )
+                msg = f"Locked range overlaps with ahother locked range: {smart_text(r[0])}"
+                raise ValueError(msg)
         return data

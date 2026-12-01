@@ -263,7 +263,8 @@ class DocumentReferenceDescriptor:
 
     def __set__(self, instance, value):
         if instance is None:
-            raise AttributeError(f"{self.field.name} must be accessed via instance")
+            msg = f"{self.field.name} must be accessed via instance"
+            raise AttributeError(msg)
         if not self.dereference:
             self.set_dereference()
         # If null=True, we can assign null here, but otherwise the value needs
@@ -271,9 +272,8 @@ class DocumentReferenceDescriptor:
         if value is None and self.field.has_default():
             value = self.field.get_default()
         if value is None and self.field.null is False:
-            raise ValueError(
-                f'Cannot assign None: "{instance._meta.object_name}.{self.field.name}" does not allow null values.'
-            )
+            msg = f'Cannot assign None: "{instance._meta.object_name}.{self.field.name}" does not allow null values.'
+            raise ValueError(msg)
         if value is None or isinstance(value, str):
             self._reset_cache(instance)
         elif isinstance(value, ObjectId):
@@ -284,9 +284,8 @@ class DocumentReferenceDescriptor:
             setattr(instance, self.cache_name, value)
             value = str(value.id)
         else:
-            raise ValueError(
-                f'Cannot assign "{value!r}": "{instance._meta.object_name}.{self.field.name}" must be a "{self.document}" instance.'
-            )
+            msg = f'Cannot assign "{value!r}": "{instance._meta.object_name}.{self.field.name}" must be a "{self.document}" instance.'
+            raise ValueError(msg)
         instance.__dict__[self.name] = value
 
 
@@ -362,7 +361,8 @@ class ObjectIDArrayField(ArrayField):
             value = [value]
         for v in value:
             if not is_objectid(v):
-                raise ValueError(f"Nont ObjectId value on {model_instance} ObjectIDArrayField")
+                msg = f"Nont ObjectId value on {model_instance} ObjectIDArrayField"
+                raise ValueError(msg)
 
 
 class PydanticField(models.JSONField):

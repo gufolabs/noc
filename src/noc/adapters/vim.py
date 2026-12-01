@@ -101,20 +101,23 @@ class VIM:
         try:
             return search_index.FindByUuid(None, oid, find_vm, None)
         except vim.fault.NotAuthenticated as e:
-            raise VIMError("Not Authenticated") from e
+            msg = "Not Authenticated"
+            raise VIMError(msg) from e
 
     def get_host_by_id(self, hid: str) -> vim.HostSystem:
         """Getting vCenter host by id, example: 'host-5260'"""
         h = self.find_by_uuid(hid, find_vm=False)
         if not h:
-            raise VIMError(f"Host with Id '{hid}' Not found")
+            msg = f"Host with Id '{hid}' Not found"
+            raise VIMError(msg)
         return h
 
     def get_vm_by_id(self, vid: str) -> vim.VirtualMachine | None:
         """Getting vMachine by id, example: 'vm-1030'"""
         vm = self.find_by_uuid(vid, find_vm=True)
         if not vm:
-            raise VIMError(f"Virtual Machine with Id '{vid}' Not found")
+            msg = f"Virtual Machine with Id '{vid}' Not found"
+            raise VIMError(msg)
         return vm
 
     def get_container_view(self, o_type) -> vim.view.ContainerView:
@@ -126,7 +129,8 @@ class VIM:
                 True,
             )
         except vim.fault.NotAuthenticated as e:
-            raise VIMError("Not Authenticated") from e
+            msg = "Not Authenticated"
+            raise VIMError(msg) from e
         return view
 
     def get_vm_by_name(self, name: str) -> vim.VirtualMachine | None:
@@ -135,7 +139,8 @@ class VIM:
         vm_view.Destroy()
         if vms:
             return vms[0]
-        raise VIMError(f"Host {name} Not found")
+        msg = f"Host {name} Not found"
+        raise VIMError(msg)
 
     @staticmethod
     def has_internet_adapter(item) -> bool:

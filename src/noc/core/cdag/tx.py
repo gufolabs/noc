@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Transaction
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,8 @@ class Transaction:
         # Find node
         n = self.cdag.get_node(node)
         if not n:
-            raise KeyError(f"Invalid node {node}")
+            msg = f"Invalid node {node}"
+            raise KeyError(msg)
         n.activate(self, name, value)
 
     def get_inputs(self, node) -> dict[str, ValueType]:

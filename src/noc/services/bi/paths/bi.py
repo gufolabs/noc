@@ -221,7 +221,8 @@ class BIAPI(JSONRPCAPI):
             if ds["name"] == name:
                 return ds
         metrics["error", ("type", "info_invalid_datasource")] += 1
-        raise APIError("Invalid datasource")
+        msg = "Invalid datasource"
+        raise APIError(msg)
 
     @executor("query")
     @api
@@ -235,11 +236,13 @@ class BIAPI(JSONRPCAPI):
         """
         if "datasource" not in query:
             metrics["error", ("type", "query_no_datasource")] += 1
-            raise APIError("No datasource")
+            msg = "No datasource"
+            raise APIError(msg)
         model = self.get_model(query["datasource"])
         if not model:
             metrics["error", ("type", "query_invalid_datasource")] += 1
-            raise APIError("Invalid datasource")
+            msg = "Invalid datasource"
+            raise APIError(msg)
         return model.query(query, self.current_user)
 
     @executor("query")
@@ -301,7 +304,8 @@ class BIAPI(JSONRPCAPI):
                 return d
         # No access
         metrics["error", ("type", "no_permission")] += 1
-        raise APIError("User have no permission to access dashboard")
+        msg = "User have no permission to access dashboard"
+        raise APIError(msg)
 
     @executor("query")
     @api
@@ -319,7 +323,8 @@ class BIAPI(JSONRPCAPI):
             config["description"] = d.description
             return config
         metrics["error", ("type", "dashboard_not_found")] += 1
-        raise APIError("Dashboard not found")
+        msg = "Dashboard not found"
+        raise APIError(msg)
 
     @executor("query")
     @api
@@ -332,12 +337,14 @@ class BIAPI(JSONRPCAPI):
             d = self._get_dashboard(config["id"], access_level=1)
             if not d:
                 metrics["error", ("type", "dashboard_not_found")] += 1
-                raise APIError("Dashboard not found")
+                msg = "Dashboard not found"
+                raise APIError(msg)
         else:
             d = Dashboard.objects.filter(title=config.get("title")).first()
             if d:
                 metrics["error", ("type", "bad_dashboard_name")] += 1
-                raise APIError("Dashboard name exists")
+                msg = "Dashboard name exists"
+                raise APIError(msg)
             d = Dashboard(id=str(bson.ObjectId()), owner=self.current_user)
         d.format = config.get("format", 1)
         config["id"] = str(d.id)
@@ -363,7 +370,8 @@ class BIAPI(JSONRPCAPI):
             d.delete()
             return True
         metrics["error", ("type", "dashboard_not_found")] += 1
-        raise APIError("Dashboard not found")
+        msg = "Dashboard not found"
+        raise APIError(msg)
 
     @executor("query")
     @api
@@ -395,17 +403,21 @@ class BIAPI(JSONRPCAPI):
 
         if "datasource" not in params:
             metrics["error", ("type", "get_hierarchy_no_datasource")] += 1
-            raise APIError("No datasource")
+            msg = "No datasource"
+            raise APIError(msg)
         if "dic_name" not in params:
             metrics["error", ("type", "get_hierarchy_no_dict_name")] += 1
-            raise APIError("No dictionary name")
+            msg = "No dictionary name"
+            raise APIError(msg)
         if "field_name" not in params:
             metrics["error", ("type", "get_hierarchy_no_field_name")] += 1
-            raise APIError("No field name")
+            msg = "No field name"
+            raise APIError(msg)
         model = loader[params["datasource"]]
         if not model:
             metrics["error", ("type", "get_hierarchy_invalid_datasource")] += 1
-            raise APIError("Invalid datasource")
+            msg = "Invalid datasource"
+            raise APIError(msg)
         query = {
             "fields": [
                 {"expr": {"$names": [params["dic_name"], params["field_name"]]}, "alias": "names"},
@@ -519,11 +531,13 @@ class BIAPI(JSONRPCAPI):
         if not d:
             self.logger.error("Dashboards not find %s", id)
             metrics["error", ("type", "dashboard_not_found")] += 1
-            raise APIError("Dashboard not found")
+            msg = "Dashboard not found"
+            raise APIError(msg)
         if d.get_user_access(self.current_user) < DAL_ADMIN:
             self.logger.error("Access for user Dashboards %s", self.current_user)
             metrics["error", ("type", "no_permissions_to_set_permissions")] += 1
-            raise APIError("User have no permission to set permissions")
+            msg = "User have no permission to set permissions"
+            raise APIError(msg)
         access = []
         if acc_limit == "user":
             access = [x for x in d.access if x.user]
@@ -537,7 +551,8 @@ class BIAPI(JSONRPCAPI):
         except ValueError as e:
             self.logger.error("Validation items with rights: %s", e)
             metrics["error", ("type", "validation")] += 1
-            raise APIError(f"Validation error {e}") from e
+            msg = f"Validation error {e}"
+            raise APIError(msg) from e
         for i in items:
             da = DashboardAccess(level=i.get("level", -1))
             if i.get("user"):
@@ -558,7 +573,8 @@ class BIAPI(JSONRPCAPI):
         """
         if not id.get("id"):
             metrics["error", ("type", "wrong_json")] += 1
-            raise APIError("Not id field in JSON")
+            msg = "Not id field in JSON"
+            raise APIError(msg)
         return self._set_dashboard_access(id.get("id"), items.get("items"))
 
     @executor("query")

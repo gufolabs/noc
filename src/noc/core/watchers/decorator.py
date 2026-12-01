@@ -99,7 +99,8 @@ def add_watch(
     """
     # is_supported
     if effect not in self.supported_watcher_effects:
-        raise ValueError("Not supported options")
+        msg = "Not supported options"
+        raise ValueError(msg)
     to_watchers, key = [], key or None
     # When save - skip maintenance
     for w in self.iter_watchers():

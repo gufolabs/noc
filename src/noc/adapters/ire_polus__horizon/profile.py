@@ -485,4 +485,5 @@ class Profile(BaseProfile):
             if "name" not in s or (not s["name"].lower().startswith("cu") and "my" in s):
                 continue
             return int(s["crateId"]), int(s["slotNumber"])
-        raise script.NotSupportedError("Unknown Control Unit")
+        msg = "Unknown Control Unit"
+        raise script.NotSupportedError(msg)

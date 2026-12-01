@@ -43,7 +43,8 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         # Check expression
         if len(args) != 1:
-            raise CommandError("No expression given")
+            msg = "No expression given"
+            raise CommandError(msg)
         connect()
         expression = args[0]
         # Process profile
@@ -51,7 +52,8 @@ class Command(BaseCommand):
         if options["profile"]:
             profile = Profile.get_by_name(options["profile"])
             if not profile:
-                raise CommandError(f"Invalid profile: {options['profile']}")
+                msg = f"Invalid profile: {options['profile']}"
+                raise CommandError(msg)
         # Create output
         try:
             out = Path(options["output"]).open("w")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rotek.BT.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -51,7 +51,8 @@ class Script(BaseScript):
                 _, platform = platform.split(",")
             platform = f"RT-{platform}"
         if not platform:
-            raise self.NotSupportedError("Not supported controller")
+            msg = "Not supported controller"
+            raise self.NotSupportedError(msg)
         return platform, version, hw_ver
 
     def execute_cli(self, **kwargs):

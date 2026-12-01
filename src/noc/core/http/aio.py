@@ -104,7 +104,8 @@ class HttpClient(GufoHttpClient):
             return url
         addr = await self.resolver(host)
         if not addr:
-            raise TimeoutError(f"Cannot resolve host: {host}")
+            msg = f"Cannot resolve host: {host}"
+            raise TimeoutError(msg)
         if isinstance(addr, tuple):
             host = "{}:{}".format(*addr)
         else:
@@ -121,7 +122,8 @@ class HttpClient(GufoHttpClient):
     ) -> tuple[int, dict[str, Any], bytes]:
         m = RequestMethod.get(method)
         if not m:
-            raise NotImplementedError("Not implementer method: %s", method)
+            msg = "Not implementer method: %s"
+            raise NotImplementedError(msg, method)
         metrics["httpclient_requests", ("method", method.lower())] += 1
         try:
             url = await self.resolve(url)

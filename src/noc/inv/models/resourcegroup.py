@@ -48,7 +48,8 @@ _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
 def check_rg_parent(parent: ResourceGroup):
     if not parent.technology.allow_children:
-        raise ValidationError(f"[{parent}] Parent technology is not allowed children")
+        msg = f"[{parent}] Parent technology is not allowed children"
+        raise ValidationError(msg)
 
 
 class MatchLabels(EmbeddedDocument):
@@ -544,7 +545,8 @@ class ResourceGroup(Document):
         if isinstance(s, (int, str)):
             s = [s]
         if not isinstance(s, list):
-            raise ValueError("list required")
+            msg = "list required"
+            raise ValueError(msg)
         objects = set()
         for so in s:
             if not isinstance(so, str):

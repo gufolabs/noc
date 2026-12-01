@@ -674,7 +674,8 @@ class Action(Document):
         for p in self.params:
             # is_multy, to iteration
             if p.name not in kwargs and p.is_required and not p.default:
-                raise ValueError(f"Required parameter '{p.name}' is missed")
+                msg = f"Required parameter '{p.name}' is missed"
+                raise ValueError(msg)
             v = kwargs.get(p.name, p.default)
             if v is None:
                 continue
@@ -683,19 +684,20 @@ class Action(Document):
                     tmpl = jinja2.Template(v)
                     v = tmpl.render(**kwargs)
                 except jinja2.exceptions.TemplateError as e:
-                    raise ValueError(f"Parameter '{p.name}', Render Error: {e}") from e
+                    msg = f"Parameter '{p.name}', Render Error: {e}"
+                    raise ValueError(msg) from e
             if p.type == ValueType.IFACE_NAME:
                 # Interface
                 try:
                     v = profile.get_profile().convert_interface_name(v)
                 except Exception as e:
-                    raise ValueError(
-                        f"Invalid interface name in parameter '{p.name}': '{v}'"
-                    ) from e
+                    msg = f"Invalid interface name in parameter '{p.name}': '{v}'"
+                    raise ValueError(msg) from e
             elif p.type == ValueType.IP_VRF:
                 v = p.type.clean_value(v)
                 if not v:
-                    raise ValueError(f"Unknown VRF in parameter '{p.name}': '{v}'")
+                    msg = f"Unknown VRF in parameter '{p.name}': '{v}'"
+                    raise ValueError(msg)
             elif isinstance(v, str) and v.startswith(ARRAY_ANNEX):
                 v = ValueType.convert_to_array(v[len(ARRAY_ANNEX) :])
             elif p.multi and isinstance(v, list):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Event Summary Report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -57,7 +57,8 @@ class ReportEventSummary(ReportSource):
         elif "profile" in report_type:
             obj_field = "dictGetString('noc_dict.managedobject','profile', managed_object)"
         else:
-            raise Exception(f"Invalid report type: {report_type}")
+            msg = f"Invalid report type: {report_type}"
+            raise Exception(msg)
         ch = connection()
         data = []
         r = ch.execute(SQL % obj_field, return_raw=True)

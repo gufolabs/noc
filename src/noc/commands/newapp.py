@@ -109,7 +109,8 @@ class Command(BaseCommand):
             self.print("done")
         except OSError as e:
             self.print("failed:", e)
-            raise CommandError("Failed to create directory") from e
+            msg = "Failed to create directory"
+            raise CommandError(msg) from e
 
     def create_file(self, path: Path, data: str) -> None:
         self.print(f"    Writing file {path} ...")
@@ -119,7 +120,8 @@ class Command(BaseCommand):
             self.print("done")
         except OSError as e:
             self.print("failed:", e)
-            raise CommandError("Failed to write file") from e
+            msg = "Failed to write file"
+            raise CommandError(msg) from e
 
     def to_js(self, data, indent=0):
         """
@@ -177,15 +179,18 @@ class Command(BaseCommand):
         # Check templateset
         ts_root = Path("templates") / "newapp" / templateset
         if not Path(ts_root).is_dir():
-            raise CommandError(f"Inconsistent template set {templateset}")
+            msg = f"Inconsistent template set {templateset}"
+            raise CommandError(msg)
         # Fill templates
         for app in args:
             self.print(f"Creating skeleton for {app}")
             m, a = app.split(".", 1)
             if "." in a:
-                raise CommandError("Application name must be in form <module>.<app>")
+                msg = "Application name must be in form <module>.<app>"
+                raise CommandError(msg)
             if not Path("services", "web", "apps", m).is_dir():
-                raise CommandError(f"Invalid module: {m}")
+                msg = f"Invalid module: {m}"
+                raise CommandError(msg)
             # Fill template variables
             tv = vars.copy()
             tv["module"] = m
@@ -282,7 +287,8 @@ class Command(BaseCommand):
             # Check applications is not exists
             app_root = Path("services") / "web" / "apps" / m / a
             if app_root.exists():
-                raise CommandError(f"Application {app} is already exists")
+                msg = f"Application {app} is already exists"
+                raise CommandError(msg)
             # Create apps/__init__.py if missed
             ui_root = Path("ui") / "web" / m / a
             # Create application directory

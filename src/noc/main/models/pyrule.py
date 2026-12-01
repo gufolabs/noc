@@ -36,6 +36,7 @@ class PyRule(Document):
         try:
             compile(str(self.source), "<string>", "exec")
         except SyntaxError as e:
-            raise ValidationError(f"Cannot compile pyRule: {e}") from e
+            msg = f"Cannot compile pyRule: {e}"
+            raise ValidationError(msg) from e
         # Update last_changed
         self.last_changed = dt.datetime.now()
