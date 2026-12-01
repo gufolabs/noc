@@ -7,6 +7,7 @@
 
 # Python modules
 import datetime as dt
+import enum
 import re
 from contextlib import suppress
 
@@ -52,6 +53,9 @@ class StringParameter(Parameter):
         super().__init__(required=required, default=default)
 
     def clean(self, value):
+        if isinstance(value, enum.Enum):
+            # Enum members are normalized to their string value
+            value = str(value)
         if not isinstance(value, str):
             if value is None and self.default is not None:
                 return self.default
@@ -112,19 +116,6 @@ class REParameter(StringParameter):
         try:
             re.compile(value)
         except re.error:
-            self.raise_error(value)
-        return value
-
-
-class PyExpParameter(StringParameter):
-    """
-    Check value is valid python expression
-    """
-
-    def clean(self, value):
-        try:
-            compile(value, "<string>", "eval")
-        except SyntaxError:
             self.raise_error(value)
         return value
 
@@ -541,37 +532,6 @@ class DateTimeParameter(StringParameter):
         self.raise_error(value)
 
 
-class DateTimeShiftParameter(StringParameter):
-    rx_datetime = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(\+\d{4})?$")
-
-    def clean(self, value):
-        if value is None and self.default is not None:
-            return self.default
-        if isinstance(value, dt.datetime):
-            return value.isoformat()
-        if value.lower() == "infinite":
-            return dt.datetime(year=dt.MAXYEAR, month=1, day=1)
-        if self.rx_datetime.match(value):
-            return value
-        self.raise_error(value)
-
-    def form_clean(self, value):
-        if value is None and self.default is not None:
-            value = self.default
-        if isinstance(value, str):
-            if "." in value:
-                dt_part, _, us = value.partition(".")
-                dt_part = dt.datetime.strptime(dt_part, "%Y-%m-%dT%H:%M:%S")
-                if "+" in us:
-                    us, _offset = us.split("+")
-                us = int(us.rstrip("Z"), 10)
-                return dt_part + dt.timedelta(microseconds=us)
-            return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
-        if isinstance(value, dt):
-            return value
-        self.raise_error(value)
-
-
 class IPv4Parameter(StringParameter):
     """
     Check value is IPv4 address
@@ -738,15 +698,6 @@ class IntEnumParameter(IntParameter):
             return value
         value = super().clean(value)
         return self.enum(value)
-
-
-class VLANIDListParameter(ListOfParameter):
-    """
-    Check value is a list of arbitrary vlans
-    """
-
-    def __init__(self, required=True, default=None) -> None:
-        super().__init__(element=VLANIDParameter(), required=required, default=default)
 
 
 class VLANIDMapParameter(StringParameter):

@@ -53,7 +53,7 @@ from noc.wf.models.state import State
 
 from .slaprofile import SLAProfile
 
-PROBE_TYPES = IGetSLAProbes.returns.element.attrs["type"].choices
+PROBE_TYPES = IGetSLAProbes.get_choices("type")
 
 id_lock = Lock()
 _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)

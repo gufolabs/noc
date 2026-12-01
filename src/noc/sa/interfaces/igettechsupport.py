@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, ListOfParameter, StringParameter
+
+class GetTechSupportItem(TypedDict):
+    name: Required[str]
+    section: Required[str]
 
 
 class IGetTechSupport(BaseInterface):
-    returns = (
-        ListOfParameter(
-            element=DictParameter(attrs={"name": StringParameter(), "section": StringParameter()})
-        )
-        | StringParameter()
-    )
+    returns = list[GetTechSupportItem] | str
     preview = "NOC.sa.managedobject.scripts.TextPreview"

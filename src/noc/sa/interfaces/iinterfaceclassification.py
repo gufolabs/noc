@@ -2,19 +2,18 @@
 # IInterfaceClassification --
 #     Interface classification pyRule
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import NoneParameter, Parameter, StringParameter
+from .base import Parameter
 
 
 class IInterfaceClassification(BaseInterface):
     # Interface instance
     interface = Parameter()
     # Interface profile name
-    returns = NoneParameter() | StringParameter()
+    returns = None | str

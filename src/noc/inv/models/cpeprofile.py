@@ -55,7 +55,7 @@ from noc.wf.models.workflow import Workflow
 id_lock = Lock()
 ips_lock = RLock()
 rule_lock = Lock()
-CPE_TYPES = IGetCPE.returns.element.attrs["type"].choices
+CPE_TYPES = IGetCPE.get_choices("type")
 
 
 @dataclass

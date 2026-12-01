@@ -1,15 +1,28 @@
 # ---------------------------------------------------------------------
 # IGetHuaweiNDPNeighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictListParameter, InterfaceNameParameter, MACAddressParameter, StringParameter
+from .types import MAC, IfName
+
+
+class GetHuaweiNDPNeighborsNeighbors(TypedDict):
+    chassis_mac: Required[MAC]
+    name: Required[str]
+    interface: Required[str]
+
+
+class GetHuaweiNDPNeighbors(TypedDict):
+    local_interface: Required[IfName]
+    neighbors: Required[list[GetHuaweiNDPNeighborsNeighbors]]
 
 
 class IGetHuaweiNDPNeighbors(BaseInterface):
@@ -17,15 +30,4 @@ class IGetHuaweiNDPNeighbors(BaseInterface):
     Huawei NDP neighbors interface
     """
 
-    returns = DictListParameter(
-        attrs={
-            "local_interface": InterfaceNameParameter(),
-            "neighbors": DictListParameter(
-                attrs={
-                    "chassis_mac": MACAddressParameter(),
-                    "name": StringParameter(),
-                    "interface": StringParameter(),
-                }
-            ),
-        }
-    )
+    returns = list[GetHuaweiNDPNeighbors]

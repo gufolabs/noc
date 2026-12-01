@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SubInterface model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,27 +33,11 @@ from .forwardinginstance import ForwardingInstance
 from .interface import Interface
 from .interfaceprofile import InterfaceProfile
 
-SUBINTERFACE_AFI = (
-    IGetInterfaces.returns.element.attrs["interfaces"]
-    .element.attrs["subinterfaces"]
-    .element.attrs["enabled_afi"]
-    .element.choices
-)
+SUBINTERFACE_AFI = IGetInterfaces.get_choices("interfaces.subinterfaces.enabled_afi")
 
-SUBINTERFACE_PROTOCOLS = (
-    IGetInterfaces.returns.element.attrs["interfaces"]
-    .element.attrs["subinterfaces"]
-    .element.attrs["enabled_protocols"]
-    .element.choices
-)
+SUBINTERFACE_PROTOCOLS = IGetInterfaces.get_choices("interfaces.subinterfaces.enabled_protocols")
 
-TUNNEL_TYPES = (
-    IGetInterfaces.returns.element.attrs["interfaces"]
-    .element.attrs["subinterfaces"]
-    .element.attrs["tunnel"]
-    .attrs["type"]
-    .choices
-)
+TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type")
 
 
 @on_delete

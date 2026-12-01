@@ -1,22 +1,18 @@
 # ---------------------------------------------------------------------
 # IGetSwitchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictParameter,
-    InterfaceNameParameter,
-    ListOfParameter,
-    StringParameter,
-    VLANIDParameter,
-)
-
+from .schema import defaults
+from .types import VLANID, IfName
 
 #
 # All L2 switched interfaces on box
@@ -26,26 +22,22 @@ from .base import (
 # For Q-in-Q tunneling both "802.1Q Enabled" and "802.1ad Tunnel"
 # must be set to True, while "untagged" must contain top label
 #
+
+GetSwitchportItem = TypedDict(
+    "GetSwitchportItem",
+    {
+        "interface": Required[IfName],
+        "status": Required[Annotated[bool, defaults(status=False)]],
+        "description": NotRequired[str],
+        "802.1Q Enabled": Required[Annotated[bool, defaults(**{"802.1Q Enabled": False})]],
+        "802.1ad Tunnel": Required[Annotated[bool, defaults(**{"802.1ad Tunnel": False})]],
+        "untagged": NotRequired[VLANID],
+        "tagged": Required[list[VLANID]],
+        "members": Required[list[IfName]],
+    },
+    total=False,
+)
+
+
 class IGetSwitchport(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                # Interface name
-                "interface": InterfaceNameParameter(),
-                # Operational status. True - Up, False - Down
-                "status": BooleanParameter(default=False),
-                # Optional interface description
-                "description": StringParameter(required=False),
-                # 802.1Q VLAN Tagging enabled
-                "802.1Q Enabled": BooleanParameter(default=False),
-                # Q-in-Q tunneling
-                "802.1ad Tunnel": BooleanParameter(default=False),
-                # Untagged VLAN if present
-                "untagged": VLANIDParameter(required=False),
-                # List of tagged vlans
-                "tagged": ListOfParameter(element=VLANIDParameter()),
-                # List of port-channel members, if applicable
-                "members": ListOfParameter(element=InterfaceNameParameter()),
-            }
-        )
-    )
+    returns = list[GetSwitchportItem]

@@ -1,38 +1,30 @@
 # ---------------------------------------------------------------------
 # IGetDiscoveryID
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Annotated, NotRequired, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictListParameter,
-    DictParameter,
-    IPParameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .schema import Convert
+from .types import IP, MAC
+
+
+class GetDiscoveryIDChassisMac(TypedDict, total=False):
+    first_chassis_mac: NotRequired[MAC]
+    last_chassis_mac: NotRequired[MAC]
+
+
+class GetDiscoveryID(TypedDict, total=False):
+    chassis_mac: NotRequired[Annotated[list[GetDiscoveryIDChassisMac], Convert()]]
+    hostname: NotRequired[str]
+    router_id: NotRequired[IP]
 
 
 class IGetDiscoveryID(BaseInterface):
-    returns = DictParameter(
-        attrs={
-            # Chassis MAC ranges
-            "chassis_mac": DictListParameter(
-                attrs={
-                    "first_chassis_mac": MACAddressParameter(required=False),
-                    "last_chassis_mac": MACAddressParameter(required=False),
-                },
-                convert=True,
-                required=False,
-            ),
-            # FQDN
-            "hostname": StringParameter(required=False),
-            # Router ID/Loopback address
-            "router_id": IPParameter(required=False),
-        }
-    )
+    returns = GetDiscoveryID

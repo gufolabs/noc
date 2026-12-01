@@ -1,21 +1,26 @@
 # ---------------------------------------------------------------------
 # IGetCPEStatus
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictListParameter,
-    InterfaceNameParameter,
-    IntParameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .base import DictListParameter, IntParameter, StringParameter
+from .schema import NoBin, defaults
+from .types import MAC, IfName
+
+
+class GetCPEStatus(TypedDict, total=False):
+    interface: NotRequired[IfName]
+    local_id: Required[str]
+    global_id: Required[Annotated[MAC, NoBin()] | str]
+    oper_status: Required[Annotated[bool, defaults(oper_status=False)]]
 
 
 class IGetCPEStatus(BaseInterface):
@@ -27,12 +32,4 @@ class IGetCPEStatus(BaseInterface):
         attrs={"local_id": StringParameter(required=True), "ifindex": IntParameter()},
         required=False,
     )
-    returns = DictListParameter(
-        attrs={
-            "interface": InterfaceNameParameter(required=False),
-            # Identifier over interface
-            "local_id": StringParameter(required=True),
-            "global_id": MACAddressParameter(accept_bin=False) | StringParameter(),
-            "oper_status": BooleanParameter(default=False),
-        }
-    )
+    returns = list[GetCPEStatus]

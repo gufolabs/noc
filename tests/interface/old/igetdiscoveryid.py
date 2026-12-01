@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------
+# IGetDiscoveryID
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2012 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# NOC Modules
+# NOC modules
+from noc.core.interface.base import BaseInterface
+
+from .base import (
+    DictListParameter,
+    DictParameter,
+    IPParameter,
+    MACAddressParameter,
+    StringParameter,
+)
+
+
+class IGetDiscoveryID(BaseInterface):
+    returns = DictParameter(
+        attrs={
+            # Chassis MAC ranges
+            "chassis_mac": DictListParameter(
+                attrs={
+                    "first_chassis_mac": MACAddressParameter(required=False),
+                    "last_chassis_mac": MACAddressParameter(required=False),
+                },
+                convert=True,
+                required=False,
+            ),
+            # FQDN
+            "hostname": StringParameter(required=False),
+            # Router ID/Loopback address
+            "router_id": IPParameter(required=False),
+        }
+    )

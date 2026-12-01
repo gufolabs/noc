@@ -2,20 +2,26 @@
 # IPingCheck
 # SAE service to check address availability
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import BooleanParameter, DictParameter, IPParameter, ListOfParameter, StringParameter
+from .base import IPParameter, ListOfParameter, StringParameter
+from .types import IP
+
+
+class PingCheckItem(TypedDict):
+    ip: Required[IP]
+    status: Required[bool]
 
 
 class IPingCheck(BaseInterface):
     activator_name = StringParameter()
     addresses = ListOfParameter(IPParameter())
-    returns = ListOfParameter(
-        DictParameter(attrs={"ip": IPParameter(), "status": BooleanParameter()})
-    )
+    returns = list[PingCheckItem]

@@ -1,7 +1,10 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from enum import StrEnum
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -9,9 +12,16 @@ from noc.core.interface.base import BaseInterface
 from .base import DictParameter, ListOfParameter, StringParameter
 
 
+class ConfigPolicy(StrEnum):
+    """Config retrieval policies"""
+
+    RUNNING = "r"  # Prefer running config
+    STARTUP = "s"  # Prefer startup config
+
+
 class IGetConfig(BaseInterface):
     policy = StringParameter(
-        choices=["r", "s"],  # Prefer running config  # Prefer startup config
+        choices=[c.value for c in ConfigPolicy],
         default="r",
         required=True,
     )

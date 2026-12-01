@@ -1,19 +1,22 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, ListOfParameter, StringParameter, VLANIDParameter
+from .types import VLANID
+
+
+class GetVlansItem(TypedDict, total=False):
+    vlan_id: Required[VLANID]
+    name: NotRequired[str]
 
 
 class IGetVlans(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={"vlan_id": VLANIDParameter(), "name": StringParameter(required=False)}
-        )
-    )
+    returns = list[GetVlansItem]
     preview = "NOC.sa.managedobject.scripts.ShowVLANs"

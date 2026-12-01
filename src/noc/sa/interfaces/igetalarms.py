@@ -1,23 +1,28 @@
 # ---------------------------------------------------------------------
 # IGetAlarms - interface to query alarm device table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 from datetime import datetime
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DateTimeParameter,
-    DictListParameter,
-    DictParameter,
-    StringListParameter,
-    StringParameter,
-)
+from .schema import defaults
+from .types import DateTime
+
+
+class GetAlarms(TypedDict, total=False):
+    ts: Required[Annotated[DateTime, defaults(ts=datetime.now())]]
+    id: Required[str]
+    path: NotRequired[list[str]]
+    vendor_code: Required[str]
+    message: Required[str]
+    attributes: NotRequired[dict[str, Any]]
 
 
 class IGetAlarms(BaseInterface):
@@ -35,19 +40,4 @@ class IGetAlarms(BaseInterface):
     * attributes - additional sctructured vars on alarm
     """
 
-    returns = DictListParameter(
-        attrs={
-            # Time message created
-            "ts": DateTimeParameter(default=datetime.now()),
-            # Message id
-            "id": StringParameter(),
-            # Component path to generated message (ex. chassis, slot, interface)
-            "path": StringListParameter(required=False),
-            # Message category (ex facility or tag for syslog)
-            "vendor_code": StringParameter(),
-            # Message full text
-            "message": StringParameter(),
-            # Additional attributes
-            "attributes": DictParameter(required=False),
-        }
-    )
+    returns = list[GetAlarms]

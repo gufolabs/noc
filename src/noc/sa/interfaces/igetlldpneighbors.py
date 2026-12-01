@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # IGetLLDPNeighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictListParameter,
-    InterfaceNameParameter,
-    IntParameter,
-    IPv4Parameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .base import MACAddressParameter
+from .schema import NoBin, defaults
+from .types import MAC, IfName, IPv4
 
+# MACAddressParameter is re-exported: imported by adapters
+__all__ = ["IGetLLDPNeighbors", "MACAddressParameter"]
 
 #
 # LLDP neighbor information
@@ -50,34 +49,25 @@ from .base import (
 #
 # For local(7) - convert to integer and return untouched
 #
+
+
+class GetLLDPNeighborsNeighbors(TypedDict, total=False):
+    remote_chassis_id_subtype: Required[Annotated[int, defaults(remote_chassis_id_subtype=4)]]
+    remote_chassis_id: Required[Annotated[MAC, NoBin()] | IPv4 | str]
+    remote_port_subtype: Required[Annotated[int, defaults(remote_port_subtype=5)]]
+    remote_port: Required[Annotated[MAC, NoBin()] | Annotated[IPv4, NoBin()] | str]
+    remote_port_description: NotRequired[str]
+    remote_system_name: NotRequired[str]
+    remote_system_description: NotRequired[str]
+    remote_mgmt_address: NotRequired[IPv4]
+    remote_capabilities: Required[Annotated[int, defaults(remote_capabilities=0)]]
+
+
+class GetLLDPNeighbors(TypedDict, total=False):
+    local_interface: Required[IfName]
+    local_interface_id: NotRequired[int | MAC | IPv4]
+    neighbors: Required[list[GetLLDPNeighborsNeighbors]]
+
+
 class IGetLLDPNeighbors(BaseInterface):
-    returns = DictListParameter(
-        attrs={
-            "local_interface": InterfaceNameParameter(),
-            # Should be set when platform advertises not LldpPortIdSubtype==5
-            "local_interface_id": IntParameter(required=False)
-            | MACAddressParameter(required=False)
-            | IPv4Parameter(required=False),
-            "neighbors": DictListParameter(
-                attrs={
-                    # LldpChassisIdSubtype TC, macAddress(4)
-                    "remote_chassis_id_subtype": IntParameter(default=4),
-                    # Remote chassis ID
-                    "remote_chassis_id": MACAddressParameter(accept_bin=False)
-                    | IPv4Parameter()
-                    | StringParameter(),
-                    # LldpPortIdSubtype TC, interfaceName(5)
-                    "remote_port_subtype": IntParameter(default=5),
-                    "remote_port": MACAddressParameter(accept_bin=False)
-                    | IPv4Parameter(accept_bin=False)
-                    | StringParameter(),
-                    "remote_port_description": StringParameter(required=False),
-                    "remote_system_name": StringParameter(required=False),
-                    "remote_system_description": StringParameter(required=False),
-                    "remote_mgmt_address": IPv4Parameter(required=False),
-                    # LldpSystemCapabilitiesMap TC bitmask
-                    "remote_capabilities": IntParameter(default=0),
-                }
-            ),
-        }
-    )
+    returns = list[GetLLDPNeighbors]

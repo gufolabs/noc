@@ -1,123 +1,74 @@
 # ---------------------------------------------------------------------
 # IGetInventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictListParameter,
-    DiscriminatorParameter,
-    FloatParameter,
-    LabelListParameter,
-    OIDParameter,
-    REStringParameter,
-    StringListParameter,
-    StringParameter,
-)
+from .schema import Convert, Labels, Re, defaults
+from .types import OID, Discriminator
+
+
+class GetInventoryCrossing(TypedDict, total=False):
+    input: Required[str]
+    input_discriminator: NotRequired[Discriminator]
+    output: Required[str]
+    output_discriminator: NotRequired[Discriminator]
+    gain: Required[Annotated[float, defaults(gain=1)]]
+
+
+class GetInventorySensors(TypedDict, total=False):
+    name: Required[str]
+    status: Required[Annotated[bool, defaults(status=True)]]
+    description: NotRequired[str]
+    labels: NotRequired[Annotated[list[str], Labels()]]
+    measurement: Required[Annotated[str, defaults(measurement="Scalar")]]
+    snmp_oid: NotRequired[OID]
+    ipmi_id: NotRequired[str]
+
+
+class GetInventoryData(TypedDict, total=False):
+    interface: Required[str]
+    attr: Required[str]
+    value: Required[str]
+    slot: NotRequired[str]
+
+
+class GetInventoryParamDataScopes(TypedDict, total=False):
+    scope: Required[str]
+    value: NotRequired[str]
+
+
+class GetInventoryParamData(TypedDict, total=False):
+    param: Required[str]
+    value: Required[str]
+    scopes: Required[list[GetInventoryParamDataScopes]]
+    measurement: NotRequired[str]
+
+
+class GetInventory(TypedDict, total=False):
+    type: NotRequired[str]
+    number: NotRequired[str]
+    builtin: Required[Annotated[bool, defaults(builtin=False)]]
+    vendor: Required[str]
+    part_no: Required[Annotated[list[str], Convert()]]
+    revision: NotRequired[str]
+    serial: NotRequired[str]
+    mfg_date: NotRequired[Annotated[str, Re("^\\d{4}-\\d{2}-\\d{2}$")]]
+    description: NotRequired[str]
+    mode: NotRequired[str]
+    crossing: NotRequired[list[GetInventoryCrossing]]
+    sensors: NotRequired[list[GetInventorySensors]]
+    data: NotRequired[list[GetInventoryData]]
+    param_data: NotRequired[list[GetInventoryParamData]]
 
 
 class IGetInventory(BaseInterface):
-    returns = DictListParameter(
-        attrs={
-            # Object type, used in ConnectionRule
-            "type": StringParameter(required=False),
-            # Object number as reported by script
-            "number": StringParameter(required=False),
-            # Builtin modules apply ConnectionRule scopes
-            # But does not submitted into database
-            "builtin": BooleanParameter(default=False),
-            # Object vendor. Must match Vendor.code
-            "vendor": StringParameter(),
-            # List of part numbers
-            # May contain
-            # * NOC model name
-            # * asset.part_no* value (Part numbers)
-            # * asset.order_part_no* value (FRU numbers)
-            "part_no": StringListParameter(convert=True),
-            # Optional revision
-            "revision": StringParameter(required=False),
-            # Serial number
-            "serial": StringParameter(required=False),
-            "mfg_date": REStringParameter(r"^\d{4}-\d{2}-\d{2}$", required=False),
-            # Optional description
-            "description": StringParameter(required=False),
-            # Optional mode
-            "mode": StringParameter(required=False),
-            # Optional internal crossing
-            "crossing": DictListParameter(
-                attrs={
-                    # Input connection name, according to model
-                    "input": StringParameter(),
-                    # Input filter
-                    "input_discriminator": DiscriminatorParameter(required=False),
-                    # Output connection name, according to model
-                    "output": StringParameter(),
-                    # Output signal mapping
-                    "output_discriminator": DiscriminatorParameter(required=False),
-                    # Power gain, in dB
-                    "gain": FloatParameter(default=1),
-                },
-                required=False,
-            ),
-            # Optional Sensors
-            "sensors": DictListParameter(
-                attrs={
-                    # Sensor number inside object, for deduplicate
-                    # "number": StringParameter(),
-                    # Sensor name. Must be unique
-                    "name": StringParameter(required=True),
-                    # Sensor operational status
-                    # True - ok (agent can obtain the sensor value)
-                    # False - nonoperational (agent believes the sensor is broken)
-                    "status": BooleanParameter(default=True),
-                    # Optional description
-                    "description": StringParameter(required=False),
-                    "labels": LabelListParameter(required=False),
-                    # MeasurementUnit Name
-                    "measurement": StringParameter(default="Scalar"),
-                    # Collected hints
-                    # OID for collecting by SNMP
-                    "snmp_oid": OIDParameter(required=False),
-                    # ID for IPMI collected
-                    "ipmi_id": StringParameter(required=False),
-                },
-                required=False,
-            ),
-            # Optional data
-            "data": DictListParameter(
-                attrs={
-                    # Model Interface name
-                    "interface": StringParameter(required=True),
-                    # Attribute
-                    "attr": StringParameter(required=True),
-                    # Value
-                    "value": StringParameter(required=True),
-                    # Slot name (if data for slot)
-                    "slot": StringParameter(required=False),
-                },
-                required=False,
-            ),
-            # Configured Param
-            "param_data": DictListParameter(
-                attrs={
-                    "param": StringParameter(required=True),
-                    "value": StringParameter(),
-                    "scopes": DictListParameter(
-                        attrs={
-                            "scope": StringParameter(required=True),
-                            "value": StringParameter(required=False),
-                        }
-                    ),
-                    "measurement": StringParameter(required=False),
-                },
-                required=False,
-            ),
-        },
-    )
+    returns = list[GetInventory]
     preview = "NOC.sa.managedobject.scripts.ShowInventory"

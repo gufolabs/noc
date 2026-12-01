@@ -1,36 +1,37 @@
 # ---------------------------------------------------------------------
 # IGetActivatorInfo
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictListParameter, IntParameter, StringParameter
+
+class GetActivatorInfoScripts(TypedDict):
+    script: Required[str]
+    object_name: Required[str]
+    address: Required[str]
+    start_time: Required[int]
+    timeout: Required[int]
+
+
+class GetActivatorInfo(TypedDict):
+    timestamp: Required[int]
+    pool: Required[str]
+    instance: Required[str]
+    state: Required[str]
+    last_state_change: Required[int]
+    max_scripts: Required[int]
+    current_scripts: Required[int]
+    scripts_processed: Required[int]
+    scripts_failed: Required[int]
+    scripts: Required[list[GetActivatorInfoScripts]]
 
 
 class IGetActivatorInfo(BaseInterface):
-    returns = DictListParameter(
-        attrs={
-            "timestamp": IntParameter(),
-            "pool": StringParameter(),
-            "instance": StringParameter(),
-            "state": StringParameter(),
-            "last_state_change": IntParameter(),
-            "max_scripts": IntParameter(),
-            "current_scripts": IntParameter(),
-            "scripts_processed": IntParameter(),
-            "scripts_failed": IntParameter(),
-            "scripts": DictListParameter(
-                attrs={
-                    "script": StringParameter(),
-                    "object_name": StringParameter(),
-                    "address": StringParameter(),
-                    "start_time": IntParameter(),
-                    "timeout": IntParameter(),
-                }
-            ),
-        }
-    )
+    returns = list[GetActivatorInfo]

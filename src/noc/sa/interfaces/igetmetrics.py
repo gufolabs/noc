@@ -1,22 +1,45 @@
 # ---------------------------------------------------------------------
 # IGetMetrics interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from enum import StrEnum
+from typing import Annotated, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
 from .base import (
     DictListParameter,
-    FloatParameter,
     IntParameter,
     OIDParameter,
     StringListParameter,
     StringParameter,
 )
+from .schema import defaults
+
+
+class MetricType(StrEnum):
+    """Metric value types"""
+
+    GAUGE = "gauge"
+    COUNTER = "counter"
+    BOOL = "bool"
+    DELTA = "delta"
+
+
+class GetMetrics(TypedDict, total=False):
+    id: Required[int]
+    ts: Required[int]
+    metric: Required[str]
+    labels: NotRequired[list[str]]
+    value: Required[float]
+    type: Required[MetricType]
+    scale: Required[Annotated[int, defaults(scale=1)]]
+    units: NotRequired[str]
 
 
 class IGetMetrics(BaseInterface):
@@ -59,23 +82,4 @@ class IGetMetrics(BaseInterface):
         },
         required=False,
     )
-    returns = DictListParameter(
-        attrs={
-            # Opaque id as in input
-            "id": IntParameter(),
-            # Measurement timestamp
-            "ts": IntParameter(),
-            # Metric name, as *metric* in *metrics* input
-            "metric": StringParameter(),
-            # Metric path as *labels* in *metrics* input
-            "labels": StringListParameter(required=False),
-            # Measured value
-            "value": FloatParameter(),
-            # Measurement type
-            "type": StringParameter(choices=["gauge", "counter", "bool", "delta"]),
-            # Measurement scale
-            "scale": IntParameter(default=1),
-            # Measurement units
-            "units": StringParameter(required=False),
-        }
-    )
+    returns = list[GetMetrics]

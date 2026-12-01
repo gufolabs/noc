@@ -1,22 +1,29 @@
 # ---------------------------------------------------------------------
 # IGetBGPPeerStatus interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.bgp import BGPState
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictListParameter,
-    IntEnumParameter,
-    IntParameter,
-    IPParameter,
-    StringParameter,
-)
+from .base import DictListParameter, IPParameter
+from .schema import Enum, defaults
+from .types import IP
+
+
+class GetBGPPeerStatus(TypedDict, total=False):
+    neighbor: Required[IP]
+    admin_status: Required[Annotated[bool, defaults(admin_status=True)]]
+    status: Required[Annotated[int, Enum(BGPState)]]
+    table_version: NotRequired[int]
+    status_duration: NotRequired[int]
+    last_error: NotRequired[str]
 
 
 class IGetBGPPeerStatus(BaseInterface):
@@ -41,13 +48,4 @@ class IGetBGPPeerStatus(BaseInterface):
         attrs={"peer": IPParameter(required=True)},
         required=False,
     )
-    returns = DictListParameter(
-        attrs={
-            "neighbor": IPParameter(required=True),
-            "admin_status": BooleanParameter(default=True),
-            "status": IntEnumParameter(enum=BGPState, required=True),
-            "table_version": IntParameter(required=False),
-            "status_duration": IntParameter(required=False),
-            "last_error": StringParameter(required=False),
-        }
-    )
+    returns = list[GetBGPPeerStatus]

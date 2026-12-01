@@ -1,22 +1,15 @@
 # ---------------------------------------------------------------------
 # IGetSNMPGetNext
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    IntParameter,
-    ListOfParameter,
-    NoneParameter,
-    OIDParameter,
-    StringParameter,
-)
+from .base import BooleanParameter, IntParameter, OIDParameter, StringParameter
+from .types import OID
 
 
 class IGetSNMPGetNext(BaseInterface):
@@ -26,4 +19,4 @@ class IGetSNMPGetNext(BaseInterface):
     min_index = IntParameter(required=False)
     max_index = IntParameter(required=False)
 
-    returns = NoneParameter() | ListOfParameter(element=[OIDParameter(), StringParameter()])
+    returns = None | list[tuple[OID, str]]

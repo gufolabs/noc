@@ -25,6 +25,14 @@ class BaseInterfaceMetaclass(type):
         attrs: dict[str, Any],
     ) -> type[BaseInterface]:
         n = cast("type[BaseInterface]", type.__new__(mcs, name, bases, attrs))
+        r = attrs.get("returns")
+        if r is not None and not isinstance(r, Parameter):
+            # Typed contract (TypedDict / Annotated) - lower to Parameter tree
+            # Local import: sa layer registers the lowering for its parameter types
+            # NOC modules
+            from noc.sa.interfaces.schema import from_annotation
+
+            n.returns = from_annotation(r)
         n._INPUT_PARAMS = []  # Populated by metaclass
         n._INPUT_MAP = {}  # name -> parameter, Populated by metaclass
         n._INPUT_DEFAULTS = {}  # name -> default, populated by metaclass
@@ -48,6 +56,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
     preview = None
     check = None
     check_script = None
+    returns: Parameter | type | None
     # _INPUT_PARAMS = []  # Populated by metaclass
     # _INPUT_MAP = {}  # name -> parameter, Populated by metaclass
     # _INPUT_DEFAULTS = {}  # name -> default, populated by metaclass
@@ -127,6 +136,51 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
         for n, p in self.gen_parameters():
             r.append(p.get_form_field(n))
         return r
+
+    @classmethod
+    def get_choices(cls, path: str) -> list[str] | set[str]:
+        """
+        Get the allowed values (choices) of a parameter in the returns
+        contract, addressed by a dot-separated path through nested
+        `attrs` fields. List containers are traversed through their
+        `element` automatically.
+
+        Args:
+            path: dot-separated parameter path, i.e. "type" or
+                "interfaces.subinterfaces.tunnel.type"
+
+        Returns:
+            The `choices` of the target parameter, unchanged
+
+        Examples:
+            ```python
+            IGetCPE.get_choices("type")
+            IGetInterfaces.get_choices("interfaces.type")
+            ```
+        """
+        p = cls.returns
+        if p is None or isinstance(p, type):
+            msg = f"{cls.__name__} has no returns contract"
+            raise ValueError(msg)
+        for part in path.split("."):
+            e = getattr(p, "element", None)
+            while isinstance(e, Parameter):
+                p = e
+                e = getattr(p, "element", None)
+            attrs = getattr(p, "attrs", None)
+            if not isinstance(attrs, dict) or part not in attrs:
+                msg = f"Cannot resolve '{part}' in {cls.__name__}:{path}"
+                raise ValueError(msg)
+            p = attrs[part]
+        e = getattr(p, "element", None)
+        while isinstance(e, Parameter):
+            p = e
+            e = getattr(p, "element", None)
+        choices = getattr(p, "choices", None)
+        if not choices:
+            msg = f"Parameter at {cls.__name__}:{path} has no choices"
+            raise ValueError(msg)
+        return choices
 
     def get_check_params(self, check) -> dict[str, Any]:
         """Convert check args to script param"""

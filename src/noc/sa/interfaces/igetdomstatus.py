@@ -1,21 +1,27 @@
 # ---------------------------------------------------------------------
 # IGetDOMStatus interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictParameter,
-    FloatParameter,
-    InterfaceNameParameter,
-    ListOfParameter,
-    NoneParameter,
-)
+from .base import InterfaceNameParameter
+from .types import IfName
+
+
+class GetDOMStatusItem(TypedDict, total=False):
+    interface: Required[IfName]
+    temp_c: NotRequired[float | None]
+    voltage_v: NotRequired[float | None]
+    current_ma: NotRequired[float | None]
+    optical_rx_dbm: NotRequired[float | None]
+    optical_tx_dbm: NotRequired[float | None]
 
 
 class IGetDOMStatus(BaseInterface):
@@ -29,16 +35,5 @@ class IGetDOMStatus(BaseInterface):
     """
 
     interface = InterfaceNameParameter(required=False)
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                "interface": InterfaceNameParameter(),
-                "temp_c": (NoneParameter(required=False) | FloatParameter(required=False)),
-                "voltage_v": (NoneParameter(required=False) | FloatParameter(required=False)),
-                "current_ma": (NoneParameter(required=False) | FloatParameter(required=False)),
-                "optical_rx_dbm": (NoneParameter(required=False) | FloatParameter(required=False)),
-                "optical_tx_dbm": (NoneParameter(required=False) | FloatParameter(required=False)),
-            }
-        )
-    )
+    returns = list[GetDOMStatusItem]
     preview = "NOC.sa.managedobject.scripts.ShowDomStatus"

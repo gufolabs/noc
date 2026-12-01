@@ -1,15 +1,14 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import BooleanParameter, VLANIDParameter
+from .base import VLANIDParameter
 
 
 class IHasVlan(BaseInterface):
     vlan_id = VLANIDParameter()
-    returns = BooleanParameter()
+    returns = bool

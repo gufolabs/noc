@@ -1,18 +1,21 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, IPv4Parameter, ListOfParameter, MACAddressParameter
+from .types import MAC, IPv4
+
+
+class GetDot11AssociationsItem(TypedDict, total=False):
+    mac: Required[MAC]
+    ip: NotRequired[IPv4]
 
 
 class IGetDot11Associations(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={"mac": MACAddressParameter(), "ip": IPv4Parameter(required=False)}
-        )
-    )
+    returns = list[GetDot11AssociationsItem]

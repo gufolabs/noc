@@ -1,11 +1,14 @@
 # ---------------------------------------------------------------------
 # IGetBGPPeer
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC Modules
+# Python modules
+from enum import StrEnum
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
@@ -20,6 +23,13 @@ from .base import (
 )
 
 
+class BgpPeerType(StrEnum):
+    """BGP peer session types"""
+
+    INTERNAL = "internal"
+    EXTERNAL = "external"
+
+
 class IGetBGPPeer(BaseInterface):
     returns = DictListParameter(
         attrs={
@@ -28,7 +38,9 @@ class IGetBGPPeer(BaseInterface):
             "router_id": RDParameter(required=False),
             "peers": DictListParameter(
                 attrs={
-                    "type": StringParameter(choices=["internal", "external"], default="internal"),
+                    "type": StringParameter(
+                        choices=[c.value for c in BgpPeerType], default="internal"
+                    ),
                     "local_as": ASNParameter(),
                     "remote_address": IPParameter(),
                     "remote_as": ASNParameter(required=False),

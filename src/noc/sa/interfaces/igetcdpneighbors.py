@@ -1,40 +1,30 @@
 # ---------------------------------------------------------------------
 # IGetCDPNeighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictParameter,
-    InterfaceNameParameter,
-    IPParameter,
-    ListOfParameter,
-    StringParameter,
-)
+from .types import IP, IfName
+
+
+class GetCDPNeighborsItem(TypedDict, total=False):
+    device_id: Required[str]
+    local_interface: Required[IfName]
+    remote_interface: Required[str]
+    remote_ip: NotRequired[IP]
+
+
+class GetCDPNeighbors(TypedDict):
+    device_id: Required[str]
+    neighbors: Required[list[GetCDPNeighborsItem]]
 
 
 class IGetCDPNeighbors(BaseInterface):
-    returns = DictParameter(
-        attrs={
-            # Local device id: FQDN or serial number
-            "device_id": StringParameter(),
-            "neighbors": ListOfParameter(
-                element=DictParameter(
-                    attrs={
-                        # Remote device id: FQDN or serial number
-                        "device_id": StringParameter(),
-                        # Local interface
-                        "local_interface": InterfaceNameParameter(),
-                        # Remote interface
-                        "remote_interface": StringParameter(),
-                        # Remote IP
-                        "remote_ip": IPParameter(required=False),
-                    }
-                )
-            ),
-        }
-    )
+    returns = GetCDPNeighbors

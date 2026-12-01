@@ -1,33 +1,29 @@
 # ---------------------------------------------------------------------
 # IGetFDPNeighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, InterfaceNameParameter, ListOfParameter, StringParameter
+from .types import IfName
+
+
+class GetFDPNeighborsItem(TypedDict):
+    device_id: Required[str]
+    local_interface: Required[IfName]
+    remote_interface: Required[str]
+
+
+class GetFDPNeighbors(TypedDict):
+    device_id: Required[str]
+    neighbors: Required[list[GetFDPNeighborsItem]]
 
 
 class IGetFDPNeighbors(BaseInterface):
-    returns = DictParameter(
-        attrs={
-            # Local device id: FQDN or serial number
-            "device_id": StringParameter(),
-            "neighbors": ListOfParameter(
-                element=DictParameter(
-                    attrs={
-                        # Remote device id: FQDN or serial number
-                        "device_id": StringParameter(),
-                        # Local interface
-                        "local_interface": InterfaceNameParameter(),
-                        # Remote interface
-                        "remote_interface": StringParameter(),
-                    }
-                )
-            ),
-        }
-    )
+    returns = GetFDPNeighbors

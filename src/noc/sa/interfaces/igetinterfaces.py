@@ -5,27 +5,245 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from enum import StrEnum
+from typing import Annotated, Any, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictListParameter,
-    DictParameter,
-    InterfaceNameParameter,
-    IntParameter,
-    IPParameter,
-    IPv4PrefixParameter,
-    IPv6PrefixParameter,
-    LabelListParameter,
-    ListOfParameter,
-    MACAddressParameter,
-    RDParameter,
-    StringListParameter,
-    StringParameter,
-    VLANIDParameter,
-    VLANStackParameter,
-)
+from .base import MACAddressParameter
+from .schema import Aliases, Ge, Labels, Le, VLANStack, defaults
+from .types import IP, MAC, RD, VLANID, IfName, IPv4Prefix, IPv6Prefix
+
+# MACAddressParameter is re-exported: imported by adapters
+__all__ = ["IGetInterfaces", "MACAddressParameter"]
+
+
+class RoutingProtocol(StrEnum):
+    """L3 routing protocols (per subinterface enabled_protocols)"""
+
+    ISIS = "ISIS"
+    OSPF = "OSPF"
+    RIP = "RIP"
+    EIGRP = "EIGRP"
+    OSPFV3 = "OSPFv3"
+    BGP = "BGP"
+    LDP = "LDP"
+    RSVP = "RSVP"
+    PIM = "PIM"
+    DVMRP = "DVMRP"
+    IGMP = "IGMP"
+    VRRP = "VRRP"
+    SRRP = "SRRP"
+    BFD = "BFD"
+
+
+class InterfaceProtocol(StrEnum):
+    """L2 interface protocols (per interface enabled_protocols)"""
+
+    LACP = "LACP"
+    LLDP = "LLDP"
+    CDP = "CDP"
+    UDLD = "UDLD"
+    CTP = "CTP"
+    GVRP = "GVRP"
+    VTP = "VTP"
+    STP = "STP"
+    BFD = "BFD"
+    OAM = "OAM"
+    NDP = "NDP"
+    DRY_NO = "DRY_NO"
+    DRY_NC = "DRY_NC"
+    DRY_PULSE = "DRY_PULSE"
+
+
+class Afi(StrEnum):
+    """Address families (enabled_afi)"""
+
+    IPV4 = "IPv4"
+    IPV6 = "IPv6"
+    ISO = "ISO"
+    MPLS = "MPLS"
+    BRIDGE = "BRIDGE"
+    ES = "ES"
+    ATM = "ATM"
+    ISCSI = "iSCSI"
+
+
+class VlanRewriteOp(StrEnum):
+    """VLAN rewrite operations (input/output vlan maps)"""
+
+    POP = "pop"
+    PUSH = "push"
+    SWAP = "swap"
+    DROP = "drop"
+
+
+class DynamicVlanService(StrEnum):
+    """Dynamic VLAN services"""
+
+    VOICE = "voice"
+    MVR = "mvr"
+
+
+class TunnelType(StrEnum):
+    """Tunnel types"""
+
+    GRE = "GRE"
+    IPIP = "IPIP"
+    IPSEC = "IPsec"
+    PPTP = "PPTP"
+    L2TP = "L2TP"
+    PPPOE = "PPPOE"
+    PPP = "PPP"
+    SSTP = "SSTP"
+    EOIP = "EOIP"
+    SLIP = "SLIP"
+    OVPN = "OVPN"
+    WG = "WG"
+    OTHER = "other"
+
+
+class InterfaceType(StrEnum):
+    """Interface types (IGetInterfaces)"""
+
+    PHYSICAL = "physical"
+    SVI = "SVI"
+    AGGREGATED = "aggregated"
+    LOOPBACK = "loopback"
+    MANAGEMENT = "management"
+    NULL = "null"
+    TUNNEL = "tunnel"
+    OTHER = "other"
+    TEMPLATE = "template"
+    DRY = "dry"
+    INTERNAL = "internal"
+    UNKNOWN = "unknown"
+    VIRTUAL = "virtual"
+
+
+class VpnType(StrEnum):
+    """Interface table (VRF) types"""
+
+    TABLE = "table"
+    BRIDGE = "bridge"
+    VRF = "vrf"
+    VLL = "vll"
+    VPLS = "vpls"
+    EVPN = "evpn"
+    VXLAN = "vxlan"
+
+
+class GetInterfacesInterfacesItemInputVlanMapRewrite(TypedDict, total=False):
+    op: Required[VlanRewriteOp]
+    vlan: NotRequired[VLANID]
+
+
+class GetInterfacesInterfacesItemInputVlanMap(TypedDict, total=False):
+    stack: Required[Annotated[Annotated[int, Ge(0), Le(2)], defaults(stack=0)]]
+    outer_vlans: NotRequired[list[VLANID]]
+    inner_vlans: NotRequired[list[VLANID]]
+    rewrite: NotRequired[list[GetInterfacesInterfacesItemInputVlanMapRewrite]]
+
+
+class GetInterfacesInterfacesItemOutputVlanMapRewrite(TypedDict, total=False):
+    op: Required[VlanRewriteOp]
+    vlan: NotRequired[VLANID]
+
+
+class GetInterfacesInterfacesItemOutputVlanMap(TypedDict, total=False):
+    stack: Required[Annotated[Annotated[int, Ge(0), Le(2)], defaults(stack=0)]]
+    outer_vlans: NotRequired[list[VLANID]]
+    inner_vlans: NotRequired[list[VLANID]]
+    rewrite: NotRequired[list[GetInterfacesInterfacesItemOutputVlanMapRewrite]]
+
+
+class GetInterfacesInterfacesItemDynamicVlans(TypedDict):
+    vlan: Required[VLANID]
+    service: Required[DynamicVlanService]
+
+
+class GetInterfacesInterfacesItemTunnel(TypedDict, total=False):
+    type: Required[TunnelType]
+    local_address: NotRequired[IP]
+    remote_address: NotRequired[IP]
+
+
+class GetInterfacesInterfacesItem(TypedDict, total=False):
+    name: Required[IfName]
+    admin_status: Required[Annotated[bool, defaults(admin_status=False)]]
+    oper_status: Required[Annotated[bool, defaults(oper_status=False)]]
+    mtu: NotRequired[int]
+    description: NotRequired[str]
+    mac: NotRequired[MAC]
+    vlan_ids: NotRequired[Annotated[list[int], VLANStack()]]
+    enabled_afi: NotRequired[list[Afi]]
+    ipv4_addresses: NotRequired[list[IPv4Prefix]]
+    ipv6_addresses: NotRequired[list[IPv6Prefix]]
+    iso_addresses: NotRequired[list[str]]
+    vpi: NotRequired[int]
+    vci: NotRequired[int]
+    enabled_protocols: NotRequired[list[RoutingProtocol]]
+    untagged_vlan: NotRequired[VLANID]
+    tagged_vlans: NotRequired[list[VLANID]]
+    input_vlan_map: NotRequired[list[GetInterfacesInterfacesItemInputVlanMap]]
+    output_vlan_map: NotRequired[list[GetInterfacesInterfacesItemOutputVlanMap]]
+    dynamic_vlans: NotRequired[list[GetInterfacesInterfacesItemDynamicVlans]]
+    ip_unnumbered_subinterface: NotRequired[IfName]
+    snmp_ifindex: NotRequired[int]
+    tunnel: NotRequired[GetInterfacesInterfacesItemTunnel]
+
+
+class GetInterfacesInterfaces(TypedDict, total=False):
+    name: Required[IfName]
+    default_name: NotRequired[str]
+    type: Required[InterfaceType]
+    admin_status: Required[Annotated[bool, defaults(admin_status=False)]]
+    oper_status: Required[Annotated[bool, defaults(oper_status=False)]]
+    aggregated_interface: NotRequired[IfName]
+    enabled_protocols: NotRequired[list[InterfaceProtocol]]
+    description: NotRequired[str]
+    mac: NotRequired[MAC]
+    snmp_ifindex: NotRequired[int]
+    hints: NotRequired[
+        Annotated[
+            list[str],
+            Labels(
+                default_scope="noc::interface::hints",
+                scopes=[
+                    "noc::topology::direction",
+                    "noc::interface::role",
+                    "noc::interface::hints",
+                    "noc::interface::port_group",
+                    "technology::pon",
+                    "technology::ethernet",
+                    "technology::dsl",
+                    "technology::radio",
+                ],
+            ),
+        ]
+    ]
+    caps: NotRequired[dict[str, Any]]
+    subinterfaces: Required[list[GetInterfacesInterfacesItem]]
+
+
+class GetInterfaces(TypedDict, total=False):
+    forwarding_instance: Required[Annotated[str, defaults(forwarding_instance="default")]]
+    virtual_router: NotRequired[str]
+    type: Required[
+        Annotated[
+            Annotated[
+                VpnType, Aliases(**{"ip": "table", "VRF": "vrf", "VPLS": "vpls", "VLL": "vll"})
+            ],
+            defaults(type="table"),
+        ]
+    ]
+    rd: NotRequired[RD]
+    rt_export: NotRequired[list[RD]]
+    rt_import: NotRequired[list[RD]]
+    vpn_id: NotRequired[str]
+    interfaces: Required[list[GetInterfacesInterfaces]]
 
 
 class IGetInterfaces(BaseInterface):
@@ -303,252 +521,4 @@ class IGetInterfaces(BaseInterface):
 
     """
 
-    returns = DictListParameter(
-        attrs={
-            # Name of the forwarding instance
-            "forwarding_instance": StringParameter(default="default"),
-            "virtual_router": StringParameter(required=False),
-            "type": StringParameter(
-                choices=["table", "bridge", "vrf", "vll", "vpls", "evpn", "vxlan"],
-                default="table",
-                aliases={"ip": "table", "VRF": "vrf", "VPLS": "vpls", "VLL": "vll"},
-            ),
-            "rd": RDParameter(required=False),
-            # Route-target export for VRF
-            "rt_export": ListOfParameter(element=RDParameter(), required=False),
-            # Route-target import for VRF
-            "rt_import": ListOfParameter(element=RDParameter(), required=False),
-            # Refer IGetMPLSVPN.vpn_id for details
-            "vpn_id": StringParameter(required=False),
-            "interfaces": DictListParameter(
-                attrs={
-                    "name": InterfaceNameParameter(),
-                    # Default interface name,
-                    # in case the `name` can be configured (i.e. RouterOS)
-                    "default_name": StringParameter(required=False),
-                    "type": StringParameter(
-                        choices=[
-                            "physical",
-                            "SVI",
-                            "aggregated",
-                            "loopback",
-                            "management",
-                            "null",
-                            "tunnel",
-                            "other",
-                            "template",
-                            "dry",  # Dry contact
-                            "internal",
-                            "unknown",
-                            "virtual",
-                        ]
-                    ),
-                    "admin_status": BooleanParameter(default=False),
-                    "oper_status": BooleanParameter(default=False),
-                    "aggregated_interface": InterfaceNameParameter(
-                        required=False
-                    ),  # Not empty for portchannel members
-                    # L2 protocols enabled on interface
-                    "enabled_protocols": StringListParameter(
-                        choices=[
-                            "LACP",
-                            "LLDP",
-                            "CDP",
-                            "UDLD",
-                            "CTP",
-                            "GVRP",
-                            "VTP",
-                            "STP",
-                            "BFD",
-                            "OAM",
-                            "NDP",
-                            "DRY_NO",  # Dry contact, Normal Open
-                            "DRY_NC",  # Dry contact, Normal Closed
-                            "DRY_PULSE",  # Dry contact, pulse mode
-                        ],
-                        required=False,
-                    ),
-                    "description": StringParameter(required=False),
-                    "mac": MACAddressParameter(required=False),
-                    "snmp_ifindex": IntParameter(required=False),
-                    # noc::interface::role::uni/nni
-                    # noc::topology::direction::uplink
-                    "hints": LabelListParameter(
-                        required=False,
-                        default_scope="noc::interface::hints",
-                        allowed_scopes=[
-                            "noc::topology::direction",
-                            "noc::interface::role",
-                            "noc::interface::hints",
-                            "noc::interface::port_group",
-                            "technology::pon",
-                            "technology::ethernet",
-                            "technology::dsl",
-                            "technology::radio",
-                        ],
-                    ),
-                    # Capabilities
-                    "caps": DictParameter(required=False),
-                    "subinterfaces": ListOfParameter(
-                        element=DictParameter(
-                            attrs={
-                                "name": InterfaceNameParameter(),
-                                "admin_status": BooleanParameter(default=False),
-                                "oper_status": BooleanParameter(default=False),
-                                "mtu": IntParameter(required=False),
-                                "description": StringParameter(required=False),
-                                "mac": MACAddressParameter(required=False),
-                                "vlan_ids": VLANStackParameter(required=False),
-                                # Enabled address families
-                                "enabled_afi": StringListParameter(
-                                    choices=[
-                                        "IPv4",
-                                        "IPv6",
-                                        "ISO",
-                                        "MPLS",
-                                        "BRIDGE",
-                                        "ES",
-                                        "ATM",
-                                        "iSCSI",
-                                    ],
-                                    required=False,
-                                ),  # @todo: make required
-                                "ipv4_addresses": ListOfParameter(
-                                    element=IPv4PrefixParameter(), required=False
-                                ),  # enabled_afi = [... IPv4 ...]
-                                "ipv6_addresses": ListOfParameter(
-                                    element=IPv6PrefixParameter(), required=False
-                                ),  # enabled_afi = [... IPv6 ...]
-                                "iso_addresses": StringListParameter(
-                                    required=False
-                                ),  # enabled_afi = [... ISO ...]
-                                "vpi": IntParameter(
-                                    required=False
-                                ),  # enabled afi = [ ... ATM ... ]
-                                "vci": IntParameter(
-                                    required=False
-                                ),  # enabled afi = [ ... ATM ... ]
-                                # Enabled L3 protocols
-                                "enabled_protocols": StringListParameter(
-                                    choices=[
-                                        "ISIS",
-                                        "OSPF",
-                                        "RIP",
-                                        "EIGRP",
-                                        "OSPFv3",
-                                        "BGP",
-                                        "LDP",
-                                        "RSVP",
-                                        "PIM",
-                                        "DVMRP",
-                                        "IGMP",
-                                        "VRRP",
-                                        "SRRP",
-                                        "BFD",
-                                    ],
-                                    required=False,
-                                ),
-                                "untagged_vlan": VLANIDParameter(
-                                    required=False
-                                ),  # enabled_afi = [BRIDGE]
-                                "tagged_vlans": ListOfParameter(
-                                    element=VLANIDParameter(), required=False
-                                ),  # enabled_afi = [BRIDGE]
-                                # Input VLAN tag processing, enabled_afi = [ES]
-                                "input_vlan_map": DictListParameter(
-                                    attrs={
-                                        # VLAN stack depth to match
-                                        "stack": IntParameter(min_value=0, max_value=2, default=0),
-                                        # outer VLAN list to match (stack == 2)
-                                        "outer_vlans": ListOfParameter(
-                                            element=VLANIDParameter(), required=False
-                                        ),
-                                        # inner VLAN list to match (stack in (1, 2))
-                                        "inner_vlans": ListOfParameter(
-                                            element=VLANIDParameter(), required=False
-                                        ),
-                                        # Tag rewrite operations list
-                                        "rewrite": DictListParameter(
-                                            attrs={
-                                                # refer to noc.core.vlanmap documentation
-                                                "op": StringParameter(
-                                                    choices=["pop", "push", "swap", "drop"]
-                                                ),
-                                                "vlan": VLANIDParameter(required=False),
-                                            },
-                                            required=False,
-                                        ),
-                                    },
-                                    required=False,
-                                ),
-                                # Output VLAN tag processing, enabled_afi = [ES]
-                                "output_vlan_map": DictListParameter(
-                                    attrs={
-                                        # VLAN stack depth to match
-                                        "stack": IntParameter(min_value=0, max_value=2, default=0),
-                                        # outer VLAN list to match (stack == 2)
-                                        "outer_vlans": ListOfParameter(
-                                            element=VLANIDParameter(), required=False
-                                        ),
-                                        # inner VLAN list to match (stack in (1, 2))
-                                        "inner_vlans": ListOfParameter(
-                                            element=VLANIDParameter(), required=False
-                                        ),
-                                        # Tag rewrite operations list
-                                        "rewrite": DictListParameter(
-                                            attrs={
-                                                # refer to noc.core.vlanmap documentation
-                                                "op": StringParameter(
-                                                    choices=["pop", "push", "swap", "drop"]
-                                                ),
-                                                "vlan": VLANIDParameter(required=False),
-                                            },
-                                            required=False,
-                                        ),
-                                    },
-                                    required=False,
-                                ),
-                                # Dynamic vlans, enabled_afi = [ES or BRIDGE]
-                                "dynamic_vlans": DictListParameter(
-                                    attrs={
-                                        "vlan": VLANIDParameter(),
-                                        "service": StringParameter(choices=["voice", "mvr"]),
-                                    },
-                                    required=False,
-                                ),
-                                "ip_unnumbered_subinterface": InterfaceNameParameter(
-                                    required=False
-                                ),
-                                "snmp_ifindex": IntParameter(required=False),
-                                # Tunnel services
-                                "tunnel": DictParameter(
-                                    required=False,
-                                    attrs={
-                                        "type": StringParameter(
-                                            choices=[
-                                                "GRE",
-                                                "IPIP",
-                                                "IPsec",
-                                                "PPTP",
-                                                "L2TP",
-                                                "PPPOE",
-                                                "PPP",
-                                                "SSTP",
-                                                "EOIP",
-                                                "SLIP",
-                                                "OVPN",  # OpenVPN
-                                                "WG",  # WireGuard
-                                                "other",
-                                            ]
-                                        ),
-                                        "local_address": IPParameter(required=False),
-                                        "remote_address": IPParameter(required=False),
-                                    },
-                                ),
-                            }
-                        )
-                    ),
-                }
-            ),
-        }
-    )
+    returns = list[GetInterfaces]

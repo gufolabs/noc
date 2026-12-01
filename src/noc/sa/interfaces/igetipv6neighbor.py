@@ -1,38 +1,38 @@
 # ---------------------------------------------------------------------
 # IGetIPv6Neighbor - interface to query IPv6 neighbor cache
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from enum import StrEnum
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictParameter,
-    InterfaceNameParameter,
-    IPv6Parameter,
-    ListOfParameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .base import StringParameter
+from .types import MAC, IfName, IPv6
+
+
+class NeighborState(StrEnum):
+    """IPv6 neighbor states"""
+
+    INCOMPLETE = "incomplete"
+    REACHABLE = "reachable"
+    STALE = "stale"
+    DELAY = "delay"
+    PROBE = "probe"
+
+
+class GetIPv6NeighborItem(TypedDict, total=False):
+    ip: Required[IPv6]
+    mac: NotRequired[MAC]
+    interface: NotRequired[IfName]
+    state: Required[NeighborState]
 
 
 class IGetIPv6Neighbor(BaseInterface):
     vrf = StringParameter(required=False)
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                "ip": IPv6Parameter(),
-                # NONE for incomplete entries
-                "mac": MACAddressParameter(required=False),
-                # NONE for incomplete entries
-                "interface": InterfaceNameParameter(required=False),
-                # Neighbor state as defined be RFC 2461
-                "state": StringParameter(
-                    choices=["incomplete", "reachable", "stale", "delay", "probe"]
-                ),
-            }
-        )
-    )
+    returns = list[GetIPv6NeighborItem]

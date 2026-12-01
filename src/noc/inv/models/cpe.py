@@ -55,7 +55,7 @@ from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 
 id_lock = Lock()
-CPE_TYPES = IGetCPE.returns.element.attrs["type"].choices
+CPE_TYPES = IGetCPE.get_choices("type")
 logger = logging.getLogger(__name__)
 
 
