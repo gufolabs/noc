@@ -28,6 +28,8 @@ INPUT_TYPES = int | bytes | str
 
 
 class MAC(str):
+    __slots__ = ()
+
     """
     MAC address validation and conversion class
 
