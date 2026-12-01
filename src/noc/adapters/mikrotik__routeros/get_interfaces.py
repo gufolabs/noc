@@ -8,6 +8,7 @@
 # Python modules
 import re
 import time
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -166,7 +167,7 @@ class Script(BaseScript):
         # process internal `switch` ports and vlans
         vlan_tags = {}
         # "RB532", "x86", CCR1009 not support internal switch port
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli_detail("/interface ethernet switch port print detail without-paging")
             for n, f, r in v:
                 if "vlan-mode" not in r:
@@ -180,11 +181,8 @@ class Script(BaseScript):
                     vlan_tags[r["name"]] = True
                 else:
                     vlan_tags[r["name"]] = False
-        except self.CLISyntaxError:
-            pass
         # "RB532", "x86", CCR1009 not support internal switch port
-        try:
-            # Attach subinterfaces with `BRIDGE` AFI to parent
+        with suppress(self.CLISyntaxError):
             v = self.cli_detail(
                 "/interface ethernet switch vlan print detail without-paging", cached=True
             )
@@ -228,10 +226,8 @@ class Script(BaseScript):
                                 found = True
                     if not found:
                         i["subinterfaces"].append(self.si)
-        except self.CLISyntaxError:
-            pass
         # Vlans on bridge
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli_detail("/interface bridge vlan print detail without-paging", cached=True)
             for n, f, d in v:
                 if "X" in f or "D" in f:
@@ -287,8 +283,6 @@ class Script(BaseScript):
                                 break
                         else:
                             i["subinterfaces"].append(self.si)
-        except self.CLISyntaxError:
-            pass
         # Refine ip addresses
         for n, f, r in self.cli_detail("/ip address print detail without-paging"):
             if "X" in f:
@@ -428,7 +422,7 @@ class Script(BaseScript):
                         if s in ifaces:
                             ifaces[s]["aggregated_interface"] = r["name"]
         # OSPF
-        try:
+        with suppress(self.CLISyntaxError):
             ospf_result = self.cli_detail("/routing ospf interface print detail without-paging")
             for n, f, r in ospf_result:
                 self.si = {}
@@ -448,10 +442,8 @@ class Script(BaseScript):
                         i["subinterfaces"].append(self.si)
                     else:
                         i["subinterfaces"][0]["enabled_protocols"].append("OSPF")
-        except self.CLISyntaxError:
-            pass
         # PIM IGMP
-        try:
+        with suppress(self.CLISyntaxError):
             cli_result = self.cli_detail("/routing pim interface print detail without-paging")
             for n, f, r in cli_result:
                 self.si = {}
@@ -477,8 +469,6 @@ class Script(BaseScript):
                                 if p not in si["enabled_protocols"]:
                                     si["enabled_protocols"].append(p)
                             break
-        except self.CLISyntaxError:
-            pass
 
         if self.has_capability("Network | BGP"):
             cli_result = self.cli_detail("/routing bgp instance print detail without-paging")

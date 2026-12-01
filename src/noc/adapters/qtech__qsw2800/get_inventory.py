@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 from datetime import datetime
 
 # NOC modules
@@ -58,11 +59,9 @@ class Script(BaseScript):
                     "serial": t.group("serial_number").strip(),
                     "description": "",
                 }
-                try:
+                with suppress(ValueError):
                     mfg_date = datetime.strptime(t.group("mfg_date"), "%b %d %Y")
                     data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
-                except ValueError:
-                    pass
                 trans_data.append(data)
         return trans_data
 
@@ -79,15 +78,13 @@ class Script(BaseScript):
         if revision:
             r["revision"] = revision
         if self.is_stackable:
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show member 1 slot 1")
                 match = self.rx_member.search(c)
                 if match:
                     r["serial"] = match.group("serial")
                     r["revision"] = match.group("revision")
                     r["mfg_date"] = match.group("mfg_date").replace("/", "-")
-            except self.CLISyntaxError:
-                pass
         r = [r]
         old_member = 1
 
@@ -115,15 +112,13 @@ class Script(BaseScript):
                             "vendor": "QTECH",
                             "part_no": r[0]["part_no"],
                         }
-                        try:
+                        with suppress(self.CLISyntaxError):
                             c = self.cli(f"show member {int(member)} slot 1")
                             match = self.rx_member.search(c)
                             if match:
                                 ch["serial"] = match.group("serial")
                                 ch["revision"] = match.group("revision")
                                 ch["mfg_date"] = match.group("mfg_date").replace("/", "-")
-                        except self.CLISyntaxError:
-                            pass
                         r.append(ch)
                         old_member = member
             for t in self.rx_trans.finditer(iface):
@@ -141,11 +136,9 @@ class Script(BaseScript):
                     "serial": t.group("serial_number").strip(),
                     "description": "",
                 }
-                try:
+                with suppress(ValueError):
                     mfg_date = datetime.strptime(t.group("mfg_date"), "%b %d %Y")
                     data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
-                except ValueError:
-                    pass
                 r.append(data)
 
         return r

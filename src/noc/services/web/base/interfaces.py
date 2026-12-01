@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # REST helper interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,9 +20,10 @@ class DateTimeParameter(StringParameter):
             return self.default
         if isinstance(value, dt.datetime):
             return value
+        # fmt: off
         try:
             parsed = dt.datetime.fromisoformat(value)
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             if not isinstance(value, str):
                 self.raise_error("Invalid DateTime")
             for fmt in self.formats:
@@ -33,6 +34,7 @@ class DateTimeParameter(StringParameter):
                     continue
             else:
                 self.raise_error("Invalid DateTime")
+        # fmt: on
         if parsed.tzinfo is not None:
             parsed = parsed.astimezone(dt.UTC).replace(tzinfo=None)
         return parsed

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -25,7 +26,7 @@ class Script(BaseScript):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for n, s in self.snmp.join_tables(
                     "1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"
                 ):  # IF-MIB
@@ -36,8 +37,6 @@ class Script(BaseScript):
                         else:
                             r.append({"interface": n, "status": int(s) == 1})
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         if interface:

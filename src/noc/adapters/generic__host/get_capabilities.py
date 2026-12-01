@@ -8,6 +8,7 @@
 # Python modules
 import functools
 import itertools
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -22,10 +23,12 @@ from noc.sa.interfaces.igetcapabilities import IGetCapabilities
 def false_on_cli_error(f):
     @functools.wraps(f)
     def wrapper(*args, **kwargs):
+        # fmt: off
         try:
             return f(*args, **kwargs)
-        except BaseScript.CLIOperationError, BaseScript.CLISyntaxError:
+        except (BaseScript.CLIOperationError, BaseScript.CLISyntaxError):
             return False
+        # fmt: on
 
     return wrapper
 
@@ -33,10 +36,12 @@ def false_on_cli_error(f):
 def false_on_snmp_error(f):
     @functools.wraps(f)
     def wrapper_snmp(*args, **kwargs):
+        # fmt: off
         try:
             return f(*args, **kwargs)
-        except SNMPError, SNMP.TimeOutError:
+        except (SNMPError, SNMP.TimeOutError):
             return False
+        # fmt: on
 
     return wrapper_snmp
 
@@ -77,25 +82,25 @@ class Script(BaseScript):
         """
         Check SNMP GET response to oid
         """
-        try:
+        with suppress(self.snmp.TimeOutError, SNMPError):
             r = self.snmp.get(oid, version=version)
             if r is not None and oid == mib["SNMPv2-MIB::sysObjectID", 0]:
                 # For EnterpriseID Caps
                 self._ent_id = r
             return r is not None
-        except self.snmp.TimeOutError, SNMPError:
-            pass
         return False
 
     def check_snmp_getnext(self, oid, bulk=False, only_first=True, version=None):
         """
         Check SNMP response to GETNEXT/BULK
         """
+        # fmt: off
         try:
             r = self.snmp.getnext(oid, bulk=bulk, only_first=only_first, version=version)
             return r and any(r)
-        except self.snmp.TimeOutError, SNMPError:
+        except (self.snmp.TimeOutError, SNMPError):
             return False
+        # fmt: on
 
     def has_snmp(self):
         """
@@ -325,7 +330,7 @@ class Script(BaseScript):
         :return:
         """
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError, SNMPError):
                 r = getattr(self, "_ent_id", None)
                 if r is None:
                     r = self.snmp.get(mib["SNMPv2-MIB::sysObjectID", 0], version=version)
@@ -337,8 +342,6 @@ class Script(BaseScript):
                     if r:
                         r = r[0][0]
                 return r
-            except self.snmp.TimeOutError, SNMPError:
-                pass
 
     @false_on_snmp_error
     def get_sysdescr(self, version=None):
@@ -531,11 +534,9 @@ class Script(BaseScript):
         :return: Index of first working command or None, if none working
         """
         for i, cmd in enumerate(commands):
-            try:
+            with suppress(BaseScript.CLIOperationError, BaseScript.CLISyntaxError):
                 self.cli(cmd)
                 return i
-            except BaseScript.CLIOperationError, BaseScript.CLISyntaxError:
-                pass
         return None
 
     def apply_capability(self, name, value):

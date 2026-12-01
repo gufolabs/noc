@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
@@ -92,15 +93,13 @@ class Script(BaseScript):
                 if remote_system_name:
                     n["remote_system_name"] = remote_system_name
 
-                try:
+                with suppress(Exception):
                     c = self.cli(f"show lldp neighbors interface {local_interface}")
                     match = self.rx_detail.search(c)
                     if match:
                         if match.group("port_descr").strip():
                             port_descr = match.group("port_descr").strip()
                             n["remote_port_description"] = port_descr
-                except Exception:
-                    pass
                 i["neighbors"].append(n)
                 r.append(i)
         return r

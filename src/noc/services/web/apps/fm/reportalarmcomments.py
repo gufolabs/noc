@@ -8,6 +8,7 @@
 # Python modules
 import csv
 import datetime as dt
+from contextlib import suppress
 from io import BytesIO, TextIOWrapper
 from tempfile import TemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -165,11 +166,8 @@ class ReportAlarmCommentsApplication(ExtApplication):
 
         # Working if Administrative domain set
         if ads:
-            try:
+            with suppress(bson.errors.InvalidId):
                 match["adm_path"] = {"$in": ads}
-                # @todo More 2 level hierarhy
-            except bson.errors.InvalidId:
-                pass
 
         addr_map = {mo[0]: (mo[1], mo[2]) for mo in mos.values_list("id", "name", "address")}
 

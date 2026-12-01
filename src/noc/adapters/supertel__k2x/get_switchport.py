@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -38,8 +39,7 @@ class Script(BaseScript):
 
         # Try snmp first
         if self.has_snmp():
-            try:
-                # Get switchport index, name and description
+            with suppress(self.snmp.TimeOutError):
                 iface_name = {}
                 iface_descr = {}
                 interface_status = {}
@@ -138,8 +138,6 @@ class Script(BaseScript):
                         r.append(swp)
                         write = False
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         # Get interafces status

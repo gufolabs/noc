@@ -9,6 +9,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
@@ -128,14 +129,12 @@ class Profile(BaseProfile):
 
     def get_ports(self, script, interface=None):
         descr = []
-        try:
+        with suppress(script.CLISyntaxError):
             c = script.cli("show ports description", cached=True)
             descr.extend(
                 {"port": match.group("port"), "descr": match.group("descr").strip()}
                 for match in self.rx_descr.finditer(c)
             )
-        except script.CLISyntaxError:
-            pass
         objects = []
         try:
             if interface is not None:

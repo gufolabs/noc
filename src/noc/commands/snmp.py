@@ -9,6 +9,7 @@
 import argparse
 import asyncio
 from collections.abc import Iterable
+from contextlib import suppress
 from pathlib import Path
 from time import perf_counter
 
@@ -271,10 +272,8 @@ class Command(BaseCommand):
                             mc = ""
                             break
                 if self.convert:
-                    try:
+                    with suppress(ValueError):
                         r = MACAddressParameter().clean(r)
-                    except ValueError:
-                        pass
                 self.stdout.write(f"[{name}] {a},{s},{dt},{mc},{r!r}\n")
             queue.task_done()
             if not a:

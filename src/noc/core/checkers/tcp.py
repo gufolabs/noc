@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # TCP Port checker
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,19 +31,21 @@ class TCPConnectChecker(BaseChecker):
                     skipped=True,
                 )
                 continue
+            # fmt: off
             try:
                 _reader, writer = await asyncio.wait_for(
                     asyncio.open_connection(c.address, c.port), self.SOCKET_TIMEOUT
                 )
                 writer.close()
                 await writer.wait_closed()
-            except TimeoutError, Exception:
+            except (TimeoutError, Exception):
                 # реагируем на ошибку соединения, пишем в лог или ещё что
                 avail = False
             else:
                 # break  # соединение принято
                 avail = True
                 self.logger.debug("[%s] Port %s is open", c.address, c.port)
+            # fmt: on
             yield CheckResult(
                 check=TCP_CHECK,
                 port=c.port,

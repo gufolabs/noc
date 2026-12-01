@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -205,7 +206,7 @@ class Script(BaseScript):
 
     def get_optical_ports(self):
         opt_ports = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show fiber-ports optical-transceiver")
             opt_ports.extend(
                 i[0]
@@ -214,8 +215,6 @@ class Script(BaseScript):
                 )
                 if i[1] in ["OK", "N/S"] or is_int(i[1])
             )
-        except self.CLISyntaxError:
-            pass
         return opt_ports
 
     # Get information from chassis about the physical structure

@@ -8,6 +8,7 @@
 # Python modules
 import weakref
 from collections.abc import Callable
+from contextlib import suppress
 from typing import Any
 
 # Third-party modules
@@ -461,10 +462,8 @@ class SNMP:
             oid2, community_suffix=community_suffix, cached=cached, display_hints=display_hints
         )
         for k1, v1 in t1.items():
-            try:
+            with suppress(KeyError):
                 yield v1, t2[k1]
-            except KeyError:
-                pass
 
     def get_tables(
         self,

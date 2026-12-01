@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
@@ -35,10 +36,8 @@ class Script(BaseScript):
         r = self.cli("ifconfig", cached=True)
         macs = set()
         for k in self.rx_mac2.findall(r):
-            try:
+            with suppress(ValueError):
                 macs.add(k)
-            except ValueError:
-                pass
         if macs:
             macs = list(macs)
             macs.sort()

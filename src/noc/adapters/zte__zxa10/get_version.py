@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 # re modules
@@ -48,12 +49,10 @@ class Script(BaseScript):
             "platform": match.group("platform"),
             "version": match.group("version"),
         }
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show backboard ")
             match = self.rx_serial.search(v)
             if match:
                 r["attributes"] = {}
                 r["attributes"]["Serial Number"] = match.group("serial")
-        except self.CLISyntaxError:
-            pass
         return r

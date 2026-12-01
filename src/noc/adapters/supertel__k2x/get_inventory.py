@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -26,7 +27,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
                 platform = self.profile.platforms[platform.split(".")[8]]
                 description = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
@@ -44,8 +45,6 @@ class Script(BaseScript):
                         "serial": serial,
                     }
                 ]
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         plat = self.cli("show system", cached=True)

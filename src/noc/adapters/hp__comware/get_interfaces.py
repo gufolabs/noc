@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -33,11 +34,9 @@ class Script(BaseScript):
 
     def get_isis_interfaces(self):
         r = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("display isis interface")
             r.extend(match.group("iface") for match in self.rx_isis.finditer(v))
-        except self.CLISyntaxError:
-            pass
         return r
 
     interface_map = {

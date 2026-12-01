@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import operator
+from contextlib import suppress
 from typing import Any
 
 # Third-party modules
@@ -582,11 +583,9 @@ class AlarmApplication(ExtApplication):
         for w in alarm.watchers:
             if w.effect != Effect.SUBSCRIPTION:
                 continue
-            try:
+            with suppress(User.DoesNotExist):
                 u = User.get_by_id(int(w.key))
                 subscribers.append({"id": u.id, "name": u.get_full_name(), "login": u.username})
-            except User.DoesNotExist:
-                pass
         return subscribers
 
     def get_nested_alarms(self, alarm, include_groups=True):

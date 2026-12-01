@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -26,7 +27,7 @@ class Script(BaseScript):
 
     def execute(self):
         r = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("vlan show", cached=True)
             for match in self.rx_vlan1.finditer(v):
                 vid = int(match.group("vlan_id"))
@@ -38,8 +39,6 @@ class Script(BaseScript):
                 else:
                     r.append({"vlan_id": vid})
             return r
-        except self.CLISyntaxError:
-            pass
         try:
             v = self.cli("switch vlan show *")
         except self.CLISyntaxError:

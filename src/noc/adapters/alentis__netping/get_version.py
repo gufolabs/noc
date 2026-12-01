@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -27,15 +28,13 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 ver = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 match = self.rx_snmp.search(ver)
                 if match:
                     platform = match.group("platform")
                     version = match.group("version")
                 return {"vendor": "Alentis", "platform": platform, "version": version}
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to HTTP
         data = self.http.get("/devname.cgi")

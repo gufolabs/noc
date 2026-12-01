@@ -3,9 +3,12 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_config
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -35,13 +38,11 @@ class Script(BaseScript):
         conf = {}
         conf["name"] = "li"
         # 7705 SAR-X dont have this command
-        try:
+        with suppress(self.CLISyntaxError):
             self.cli("configure li")
             conf["config"] = self.cli("info")
             conf["config"] = self.cleaned_config(conf["config"])
             self.cli("exit")
             configs.append(conf)
-        except self.CLISyntaxError:
-            pass
 
         return configs

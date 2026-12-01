@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import Script as BaseScript
@@ -102,23 +103,19 @@ class Script(BaseScript):
         cpu_oids.append("1.3.6.1.4.1.171.10.75.15.2.100.1.1.0")
 
         for oid in cpu_oids:
-            try:
+            with suppress(Exception):
                 r = self.snmp.get(oid)
                 if r:
                     return oid
-            except Exception:
-                pass
         return None
 
     def execute_platform_cli(self, caps):
-        try:
+        with suppress(self.CLISyntaxError):
             cmd = self.cli("show stack_device")
             s = [match.group("box_id") for match in self.rx_stack.finditer(cmd)]
             if s:
                 caps["Stack | Members"] = len(s) if len(s) != 1 else 0
                 caps["Stack | Member Ids"] = " | ".join(s)
-        except self.CLISyntaxError:
-            pass
         c = self.has_metric_cpu_usage_oid()
         if c:
             caps["Metrics | OID | CPU | Usage | Value"] = c

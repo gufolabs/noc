@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS_EE.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -25,11 +26,9 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 mac = self.snmp.get("1.3.6.1.2.1.17.1.1.0", cached=True)
                 return {"first_chassis_mac": mac, "last_chassis_mac": mac}
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         match = self.rx_ver.search(self.cli("sys mrd atsh", cached=True))

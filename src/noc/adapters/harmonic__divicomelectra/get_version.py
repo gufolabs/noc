@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Harmonic.DiviComElectra.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -21,13 +22,11 @@ class Script(BaseScript):
 
     def execute(self):
         version = ""
-        try:
+        with suppress(Exception):
             data = self.scripts.get_config()
             match = self.rx_version.search(data)
             if match:
                 version = match.group("ver")
-        except Exception:
-            pass
 
         return {
             "vendor": "Harmonic",

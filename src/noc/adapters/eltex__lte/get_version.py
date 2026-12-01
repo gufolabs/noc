@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -31,7 +32,7 @@ class Script(BaseScript):
         match = self.rx_version.search(v)
         version = match.group("version")
         r = {"vendor": "Eltex", "platform": "LTE", "version": version}
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show factory settings", cached=True)
             match = self.rx_hw.search(v)
             r["platform"] = match.group("platform")
@@ -39,7 +40,5 @@ class Script(BaseScript):
             r["attributes"]["Serial Number"] = match.group("serial")
             if match.group("hardware"):
                 r["attributes"]["HW version"] = match.group("hardware")
-        except self.CLISyntaxError:
-            pass
 
         return r

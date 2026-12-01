@@ -1,13 +1,14 @@
 # ----------------------------------------------------------------------
 # interfacepath card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import codecs
 import datetime as dt
+from contextlib import suppress
 
 #  Third-party modules
 from typing import Any
@@ -198,7 +199,7 @@ class InterfacePathCard(BaseCard):
         # Get data
         metrics: list[tuple[int, str, str, str, str, str]] = []
         ch = ch_connection()
-        try:
+        with suppress(ClickhouseError):
             for (
                 mo,
                 iface,
@@ -219,8 +220,6 @@ class InterfacePathCard(BaseCard):
                     (mo, if_hash, "errors_in", self.humanize_metric(errors_in)),
                     (mo, if_hash, "errors_out", self.humanize_metric(errors_out)),
                 ]
-        except ClickhouseError:
-            pass
         # Set defaults
         m_index: set[tuple[int, str]] = set()
         for mo_bi_id, iface, _, _ in metrics:

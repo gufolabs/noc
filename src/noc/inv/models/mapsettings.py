@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import logging
+from contextlib import suppress
 from typing import Any, Self
 
 # Third-party modules
@@ -226,11 +227,9 @@ class MapSettings(Document):
             if ll.vertices or ll.connector != LC_NORMAL
         ]
         # Finally save
-        try:
-            self.save()
-        except NotUniqueError:
+        with suppress(NotUniqueError):
             # Already saved settings
-            pass
+            self.save()
 
     @classmethod
     def ensure_settings(cls: type[Self], gen_type: str, gen_id, **kwargs) -> Self:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -75,10 +75,12 @@ class Script(BaseScript):
         """
         Check box has LLDP enabled
         """
+        # fmt: off
         try:
             r = self.snmp.get("1.3.6.1.4.1.2011.5.25.134.1.1.1.0")
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
+        except (self.snmp.TimeOutError, self.snmp.SNMPError):
             r = 0
+        # fmt: on
         return bool(r)
 
     @false_on_cli_error

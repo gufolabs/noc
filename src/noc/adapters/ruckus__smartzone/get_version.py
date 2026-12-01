@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # NOC modules
 from noc.core.script.base import BaseScript
 from noc.sa.interfaces.igetversion import IGetVersion
@@ -18,7 +21,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 serial = self.snmp.get("1.3.6.1.4.1.25053.1.4.1.1.1.15.13.0", cached=True)
                 return {
@@ -27,8 +30,6 @@ class Script(BaseScript):
                     "platform": platform,
                     "attributes": {"Serial Number": serial},
                 }
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         msg = "Not implemented"

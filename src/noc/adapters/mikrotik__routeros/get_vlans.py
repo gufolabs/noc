@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -22,7 +25,7 @@ class Script(BaseScript):
             r = [{"vlan_id": d["vlan-id"]} for n, f, d in v if not f]
         except self.CLISyntaxError:
             r = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli_detail("/interface bridge vlan print detail without-paging", cached=True)
             for n, f, d in v:
                 if "X" in f or "D" in f:
@@ -34,6 +37,4 @@ class Script(BaseScript):
                             break
                     else:
                         r.append({"vlan_id": vlan})
-        except self.CLISyntaxError:
-            pass
         return r

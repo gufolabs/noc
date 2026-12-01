@@ -1,13 +1,14 @@
 # ----------------------------------------------------------------------
 # Various VLAN manipulation utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import re
 from collections.abc import Iterator
+from contextlib import suppress
 
 # NOC modules
 from noc.core.validators import is_vlan
@@ -33,20 +34,16 @@ def has_vlan(vlan_filter: str, vlan: int | str) -> bool:
             # Range
             match = rx_range.match(p)
             if match:
-                try:
+                with suppress(ValueError):
                     f, t = [int(x) for x in match.groups()]
                     if f <= vlan <= t:
                         return True
-                except ValueError:
-                    pass
         else:
             # Single value
-            try:
+            with suppress(ValueError):
                 v = int(p)
                 if v == vlan:
                     return True
-            except ValueError:
-                pass
     return False
 
 

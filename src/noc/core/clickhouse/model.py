@@ -8,6 +8,7 @@
 # Python modules
 import operator
 import string
+from contextlib import suppress
 from random import choices
 from time import perf_counter
 from typing import Any, cast
@@ -270,10 +271,8 @@ class Model(metaclass=ModelBase):
                         connect.execute(query)
                     except ClickhouseError as e:
                         print(f"Error when alter Column type: {e};\n Run it Manually: '{query}'")
-                        try:
+                        with suppress(Exception):
                             cls.fix_column_type(connect, field_name)
-                        except Exception:
-                            pass
             else:
                 print(f"[{table_name}|{field_name}] Alter column")
                 query = (

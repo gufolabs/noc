@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -64,12 +65,10 @@ class Script(BaseScript):
             "platform": match.group("platform"),
             "version": match.group("version"),
         }
-        try:
+        with suppress(self.CLISyntaxError):
             s = self.cli("show chassis hardware", cached=True)
             match_ser = self.rx_serial.search(s)
             if match_ser:
                 r["attributes"] = {}
                 r["attributes"]["Serial Number"] = match_ser.group("serial")
-        except self.CLISyntaxError:
-            pass
         return r

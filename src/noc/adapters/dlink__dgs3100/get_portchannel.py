@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -46,14 +47,12 @@ class Script(BaseScript):
             if match.group("status").lower() == "enable" and match.group("members") is not None
         ]
         if len(r) > 0:
-            try:
+            with suppress(self.CLISyntaxError):
                 t = self.cli("show config running")
                 for match in self.rx_type.finditer(t):
                     if match.group("type") == "lacp":
                         for i in r:
                             if i["interface"] == "ch" + match.group("group_id"):
                                 i["type"] = "L"
-            except self.CLISyntaxError:
-                pass
 
         return r

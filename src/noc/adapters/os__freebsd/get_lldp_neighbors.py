@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.lldp import (
@@ -74,10 +75,8 @@ class Script(BaseScript):
         neighbors = []
 
         # Try lldpd first
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("lldpcli show neighbors")
-        except self.CLISyntaxError:
-            pass
         for match in self.rx_entry.finditer(v):
             entry = match.group("item")
             match1 = self.rx_item.search(entry)
@@ -145,10 +144,8 @@ class Script(BaseScript):
             return neighbors
 
         # Last resort
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("ladvdc -b -L")
-        except self.CLISyntaxError:
-            pass
 
         for match in self.rx_line.finditer(v):
             tlv = match.group(1)

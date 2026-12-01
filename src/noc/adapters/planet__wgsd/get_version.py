@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -32,7 +33,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
                 platform = platform.split(".")[-1]
                 platform = self.platforms.get(platform.split(")")[0])
@@ -50,8 +51,6 @@ class Script(BaseScript):
                         "Serial Number": serial,
                     },
                 }
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         stacked = False

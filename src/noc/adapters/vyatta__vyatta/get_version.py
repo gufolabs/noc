@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # Vyatta.Vyatta.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -26,12 +27,11 @@ class Script(BaseScript):
     def execute(self):
         version = None
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
+                # Fallback to CLI
                 v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
                 match = self.re_match(self.rx_snmp_ver, v)
                 version = match.group("version")
-            except self.snmp.TimeOutError:
-                pass  # Fallback to CLI
 
         if not version:
             v = self.cli("show version")

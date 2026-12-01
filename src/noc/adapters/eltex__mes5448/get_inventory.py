@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # NOC modules
 from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
@@ -30,7 +33,7 @@ class Script(BaseScript):
         revision = self.capabilities.get("Chassis | HW Version")
         if revision:
             res[-1]["revision"] = revision
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show fiber-ports optical-transceiver-info all")
             for i in parse_table(v, line_wrapper=None):
                 r = {
@@ -58,7 +61,5 @@ class Script(BaseScript):
                 if i[8]:
                     r["revision"] = i[8]
                 res.append(r)
-        except self.CLISyntaxError:
-            pass
 
         return res

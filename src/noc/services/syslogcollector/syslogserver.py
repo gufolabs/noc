@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # Syslog server
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import logging
 import time
+from contextlib import suppress
 
 # NOC modules
 from noc.config import config
@@ -42,10 +43,8 @@ class SyslogServer(UDPServer):
             idx = data.find(">")
             if idx == -1:
                 return
-            try:
+            with suppress(ValueError):
                 priority = int(data[1:idx])
-            except ValueError:
-                pass
             data = data[idx + 1 :].strip()
         # Get timestamp
         ts = int(time.time())

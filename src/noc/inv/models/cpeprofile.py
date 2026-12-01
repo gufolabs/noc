@@ -12,6 +12,7 @@ from __future__ import annotations
 import operator
 from collections import defaultdict
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from functools import partial
 from threading import Lock, RLock
@@ -224,10 +225,8 @@ class CPEProfile(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
 
     def iter_changed_datastream(self, changed_fields=None):
         # NOC modules

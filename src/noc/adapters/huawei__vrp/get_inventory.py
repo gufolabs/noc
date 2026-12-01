@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 from typing import NamedTuple
 
 # Third-party modules
@@ -540,12 +541,10 @@ class Script(BaseScript):
             if item.description and "Fixed Card" in item.description:
                 data["builtin"] = True
             if item.mnf_date:
-                try:
+                with suppress(ValueError):
                     mfg_date = parse_date(item.mnf_date)
                     if mfg_date.year > 1980:
                         # Check for "201�-��-�6" -> datetime.datetime(201, 6, 13, 0, 0)
                         data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
-                except ValueError:
-                    pass
             r.append(data)
         return r

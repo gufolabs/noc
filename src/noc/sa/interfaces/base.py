@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -161,10 +162,12 @@ class IntParameter(Parameter):
     def clean(self, value):
         if value is None and self.default is not None:
             return self.default
+        # fmt: off
         try:
             i = int(value)
-        except ValueError, TypeError:
+        except (ValueError, TypeError):
             self.raise_error(value)
+        # fmt: on
         if (self.min_value is not None and i < self.min_value) or (
             self.max_value is not None and i > self.max_value
         ):
@@ -242,11 +245,9 @@ class InstanceOfParameter(Parameter):
                 return self.default
             if not self.required:
                 return None
-        try:
+        with suppress(Exception):
             if self.is_valid(value):
                 return value
-        except Exception:
-            pass
         self.raise_error(value)
 
 
@@ -282,11 +283,9 @@ class SubclassOfParameter(Parameter):
                 return self.default
             if not self.required:
                 return None
-        try:
+        with suppress(Exception):
             if self.is_valid(value):
                 return value
-        except Exception:
-            pass
         self.raise_error(value)
 
 
@@ -585,11 +584,9 @@ class IPv4Parameter(StringParameter):
     def clean(self, value):
         if value is None and self.default is not None:
             return self.default
-        try:
+        with suppress(ValueError):
             int(value)
             return value
-        except ValueError:
-            pass
         if self.accept_bin:
             if len(value) == 4 and isinstance(value, bytes):
                 value = ".".join(str(c) for c in value)

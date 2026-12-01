@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_topology_data
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,10 +24,12 @@ class Script(BaseScript):
         vrfs = {"default": {"name": "default", "addresses": []}}
         vrf_iface_map = {}
         if "get_mpls_vpn" in self.scripts:
+            # fmt: off
             try:
                 r = self.scripts.get_mpls_vpn()
-            except self.CLISyntaxError, self.NotSupportedError:
+            except (self.CLISyntaxError, self.NotSupportedError):
                 r = []
+            # fmt: on
             for v in r:
                 if v["status"] and v["type"].lower() == "vrf":
                     vrf = {"name": v["name"], "addresses": [], "interfaces": []}
@@ -41,10 +43,12 @@ class Script(BaseScript):
                     vrfs[v["name"]] = vrf
         # Get IPv6 neighbors (global?)
         if "get_ipv6_neighbor" in self.scripts:
+            # fmt: off
             try:
                 r = self.scripts.get_ipv6_neighbor()
-            except self.CLISyntaxError, self.NotSupportedError:
+            except (self.CLISyntaxError, self.NotSupportedError):
                 r = []
+            # fmt: on
             if r:
                 for x in r:
                     if x["state"] != "reachable":

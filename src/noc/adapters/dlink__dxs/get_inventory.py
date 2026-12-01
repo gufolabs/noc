@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import datetime as dt
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_inventory import Script as BaseScript
@@ -112,12 +113,10 @@ class Script(BaseScript):
         match = cls.rx_mfg_date.search(mfg_date)
         if match:
             d = f"20{match.group('year')}-{match.group('month')}-{match.group('day')}"
-            try:
+            with suppress(ValueError):
                 valid_date = dt.date.fromisoformat(d)
                 if valid_date < dt.date.today():
                     i["mfg_date"] = d
-            except ValueError:
-                pass
         return i
 
     def execute_cli(self, **kwargs):
@@ -168,7 +167,7 @@ class Script(BaseScript):
             if match.group("descr"):
                 p["description"] = match.group("descr")
                 r.append(p)
-        try:
+        with suppress(self.CLISyntaxError):
             s = self.cli("show module_info")
             for line in s.splitlines():
                 match = self.rx_mod3.search(line)
@@ -181,9 +180,7 @@ class Script(BaseScript):
                         "description": [match.group("descr")],
                     }
                     r.append(p)
-        except self.CLISyntaxError:
-            pass
-        try:
+        with suppress(self.CLISyntaxError):
             c = self.cli("show ports media_type")
             found = False
             for match in self.rx_media_type.finditer(c):
@@ -209,8 +206,5 @@ class Script(BaseScript):
                 for match in self.rx_media_type1210.finditer(c):
                     i = self.build_xcvr(match)
                     r.append(i)
-
-        except self.CLISyntaxError:
-            pass
 
         return r

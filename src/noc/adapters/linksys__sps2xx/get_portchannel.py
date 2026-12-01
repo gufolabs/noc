@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -53,7 +54,7 @@ class Script(BaseScript):
                         p += bin[int(c[i], 16)]
                 return p
 
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.get_tables(
                     [
                         "1.2.840.10006.300.43.1.1.1.1.6",
@@ -89,8 +90,6 @@ class Script(BaseScript):
                         }
                     )
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         port_channel = self.cli("show interfaces port-channel")

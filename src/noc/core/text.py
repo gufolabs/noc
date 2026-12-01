@@ -9,6 +9,7 @@
 import re
 import string
 from collections.abc import Iterable, Iterator, Sequence
+from contextlib import suppress
 from itertools import pairwise, zip_longest
 from typing import Any, overload
 
@@ -275,11 +276,9 @@ def ranges_to_list(s: str, splitter: str = ",") -> list[int]:
         s = s.replace(" to ", "-")
     for p in s.split(splitter):
         p = p.strip()
-        try:
+        with suppress(ValueError):
             r.append(int(p))
             continue
-        except ValueError:
-            pass
         match = rx_range.match(p)
         if not match:
             raise SyntaxError

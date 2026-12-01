@@ -10,6 +10,7 @@ from __future__ import annotations
 
 # Python modules
 import operator
+from contextlib import suppress
 from threading import Lock
 
 # Third-party modules
@@ -187,10 +188,8 @@ class NetworkSegment(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):
@@ -604,7 +603,8 @@ class NetworkSegment(Document):
                 }
             },
         ]
-        try:
+        with suppress(OperationFailure):
+            # for Mongo less 3.4
             for doc in NetworkSegment._get_collection().aggregate(pipeline):
                 profile = doc["_id"]["profile"]
                 if doc["_id"]["type"] == "svc":
@@ -613,9 +613,6 @@ class NetworkSegment(Document):
                     subscribers[profile] = subscribers.get(profile, 0) + doc["summary"]
                 elif doc["_id"]["type"] == "obj":
                     objects[profile] = objects.get(profile, 0) + doc["summary"]
-        except OperationFailure:
-            # for Mongo less 3.4
-            pass
         return services, subscribers, objects
 
     def get_topology_node(self) -> TopologyNode:

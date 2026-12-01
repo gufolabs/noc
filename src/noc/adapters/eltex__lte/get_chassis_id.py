@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -23,16 +24,13 @@ class Script(BaseScript):
 
     def execute(self):
         macs = []
-        with self.profile.switch(self):
-            try:
-                cmd = self.cli("show version")
-                match = self.rx_mac1.search(cmd)
-                if match:
-                    macs.append(match.group("mac"))
-                cmd = self.cli("show interfaces mac-address")
-                macs += self.rx_mac2.findall(cmd)
-            except self.CLISyntaxError:
-                pass
+        with self.profile.switch(self), suppress(self.CLISyntaxError):
+            cmd = self.cli("show version")
+            match = self.rx_mac1.search(cmd)
+            if match:
+                macs.append(match.group("mac"))
+            cmd = self.cli("show interfaces mac-address")
+            macs += self.rx_mac2.findall(cmd)
         if not macs:
             mac_table = self.scripts.get_mac_address_table()
             for m in mac_table:

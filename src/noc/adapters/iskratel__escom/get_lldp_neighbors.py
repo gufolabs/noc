@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -139,11 +140,9 @@ class Script(BaseScript):
             }
             if i[3]:
                 neighbor["remote_system_name"] = i[3]
-            try:
+            with suppress(self.CLISyntaxError):
                 v = self.cli(f"show lldp neighbors {i[0]}")
                 match = self.rx_port.search(v)
-            except self.CLISyntaxError:
-                pass
             if match:
                 neighbor["remote_system_description"] = match.group("system_description").strip()
                 neighbor["remote_port_description"] = match.group("port_description").strip()

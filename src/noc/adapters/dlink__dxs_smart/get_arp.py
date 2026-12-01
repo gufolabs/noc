@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -31,7 +32,7 @@ class Script(BaseScript):
     def execute(self):
         r = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 mac_ip = {}
                 for mac, ip in self.snmp.join_tables(
                     "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3", cached=True
@@ -47,16 +48,12 @@ class Script(BaseScript):
                     interface = self.snmp.get(
                         "1.3.6.1.2.1.2.2.1.1." + str(i), cached=True
                     )  # IF-MIB
-                    try:
+                    with suppress(KeyError):
                         r.append({"ip": mac_ip[mac], "mac": mac, "interface": interface})
-                    except KeyError:
-                        pass
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         r = []
-        try:
+        with suppress(self.CLISyntaxError):
             s = self.cli("debug info")
             for match in self.rx_line.finditer(s):
                 r.append(
@@ -67,8 +64,6 @@ class Script(BaseScript):
                     }
                 )
             return r
-        except self.CLISyntaxError:
-            pass
         s = self.cli("show arpentry")
         for match in self.rx_line1.finditer(s):
             if match.group("mac") != "ff:ff:ff:ff:ff:ff":

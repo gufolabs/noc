@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # change eventarchivationrule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
@@ -12,7 +15,5 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     def migrate(self) -> None:
         self.db.create_index("fm_eventarchivationrule", ["event_class_id", "action"], unique=True)
-        try:
+        with suppress(Exception):
             self.db.create_index("fm_eventarchivationrule", ["event_class_id"], unique=True)
-        except Exception:
-            pass

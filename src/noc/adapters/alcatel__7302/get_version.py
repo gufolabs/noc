@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -63,14 +64,12 @@ class Script(BaseScript):
                     if match.group("platform") == "mlsa":
                         platform = platform + "FD"
             except self.CLISyntaxError:
-                try:
+                with suppress(self.CLISyntaxError):
                     v = self.cli("show equipment shelf")
                     match = self.shelf.search(v)
                     if match:
                         if match.group("platform") == "mlts-g":
                             platform = platform + "FD"
-                except self.CLISyntaxError:
-                    pass
 
         return {
             "vendor": "Alcatel",

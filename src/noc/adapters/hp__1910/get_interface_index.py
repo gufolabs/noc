@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_interface_index
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -21,7 +22,7 @@ class Script(BaseScript):
     def execute(self, interface):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 interface = interface.replace("Gi ", "GigabitEthernet")
                 interface = interface.replace("Vl ", "Vlan-interface")
                 for iface in self.snmp.get_tables(["1.3.6.1.2.1.31.1.1.1.1"], bulk=True):
@@ -29,8 +30,6 @@ class Script(BaseScript):
                         iface_index = iface[0]
                         break
                 return iface_index
-            except self.snmp.TimeOutError:
-                pass
 
         """
         try:

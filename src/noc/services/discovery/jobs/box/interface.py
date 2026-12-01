@@ -7,6 +7,7 @@
 
 # Python modules
 from collections import defaultdict
+from contextlib import suppress
 from typing import Any
 
 # Third-party modules
@@ -632,7 +633,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
                 r["virtual_router"] = d["vr"]
                 r["forwarding_instance"] = d["instance"]
                 if vrfs and (d["vr"], d["instance"]) in vrfs:
-                    try:
+                    with suppress(ValueError):
                         vrf = vrfs[d["vr"], d["instance"]]
                         r["type"] = vrf["type"]
                         if vrf.get("rd"):
@@ -655,8 +656,6 @@ class InterfaceCheck(PolicyDiscoveryCheck):
                                     ),
                                 }
                             )
-                    except ValueError:
-                        pass
             if "interfaces" not in r:
                 r["interfaces"] = {}
             if_name = d["if_name"]

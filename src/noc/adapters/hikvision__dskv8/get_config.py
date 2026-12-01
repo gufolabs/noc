@@ -1,11 +1,12 @@
 # ---------------------------------------------------------------------
 # Hikvision.DSKV8.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
+from contextlib import suppress
 from copy import copy
 from xml.etree import ElementTree as ET
 
@@ -96,7 +97,7 @@ class Script(BaseScript):
                 c += "    {} {}\n".format(key, value[0]["_text"])
             except KeyError:
                 continue
-        try:
+        with suppress(HTTPError):
             v = self.http.get("/ISAPI/System/Video/inputs/channels", use_basic=True)
             root = ET.fromstring(v)
             v = self.xml_2_dict(root)
@@ -137,9 +138,7 @@ class Script(BaseScript):
                         c += "    {} {}\n".format(key, value[0]["_text"])
                 if o == "channelNameOverlay":
                     c += "    {} {}\n".format("channelName", vname)
-        except HTTPError:
-            pass
-        try:
+        with suppress(HTTPError):
             v = self.http.get("/ISAPI/System/time", use_basic=True)
             v = v.replace("\n", "")
             root = ET.fromstring(v)
@@ -149,9 +148,7 @@ class Script(BaseScript):
                 if key == "_text" or isinstance(value, str) or key == "localTime":
                     continue
                 c += "  {} {}\n".format(key, value[0]["_text"])
-        except HTTPError:
-            pass
-        try:
+        with suppress(HTTPError):
             v = self.http.get("/ISAPI/System/time/ntpServers", use_basic=True)
             v = v.replace("\n", "")
             root = ET.fromstring(v)
@@ -164,10 +161,8 @@ class Script(BaseScript):
                 else:
                     text = o["ipAddress"][0]["_text"]
                 c += f"  NTPServer {int(i)} {text}\n"
-        except HTTPError:
-            pass
         v = self.http.get("/ISAPI/Security/users", json=False, cached=True, use_basic=True)
-        try:
+        with suppress(ET.ParseError):
             root = ET.fromstring(v)
             v = self.xml_2_dict(root)
             c += "Users\n"
@@ -177,6 +172,4 @@ class Script(BaseScript):
                     if key == "_text" or isinstance(value, str):
                         continue
                     c += "    {} {}\n".format(key, value[0]["_text"])
-        except ET.ParseError:
-            pass
         return c

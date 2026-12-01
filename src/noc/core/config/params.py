@@ -9,6 +9,7 @@
 import itertools
 import logging
 from collections.abc import Iterable
+from contextlib import suppress
 from enum import Enum
 from pathlib import Path
 from typing import Any
@@ -84,11 +85,13 @@ class EnumParameter[T: Enum](BaseParameter[T]):
     def clean(self, v: Any) -> T:
         if isinstance(v, self.enum):
             return v
+        # fmt: off
         try:
             return self.enum(v)
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             msg = f"Invalid value: {v}"
             raise ValueError(msg) from None
+        # fmt: on
 
 
 class SecretParameter(BaseParameter[str]):
@@ -385,7 +388,7 @@ class ServiceParameter(BaseParameter[list[ServiceItem]]):
                 if ServiceParameter.is_static(svc):
                     self.value = [ServiceItem(*svc.split(":"))]
                     break
-                try:
+                with suppress(ResolutionError):
                     items = await resolve_async(
                         svc,
                         wait=self.wait,
@@ -398,8 +401,6 @@ class ServiceParameter(BaseParameter[list[ServiceItem]]):
                         items = [items]
                     self.value = [ServiceItem(*i.rsplit(":", 1)) for i in items]
                     break
-                except ResolutionError:
-                    pass
             if not self.wait or self.value:
                 break
 

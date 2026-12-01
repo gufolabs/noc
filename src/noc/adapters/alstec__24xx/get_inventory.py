@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_inventory import Script as BaseScript
@@ -61,10 +64,8 @@ class Script(BaseScript):
         # PUM (control and monitoring module)
         # BP (battery pack module)
         v = None
-        try:
+        with suppress(self.snmp.SNMPError):
             v = self.snmp.get("1.3.6.1.4.1.27142.1.2.45.1.4.9.0")
-        except self.snmp.SNMPError:
-            pass
         if v:
             r += [
                 {
@@ -135,12 +136,10 @@ class Script(BaseScript):
         }
         if serial and len(serial) > 5:
             r["serial"] = serial
-        try:
+        with suppress(self.snmp.SNMPError):
             revision = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.14.0")
             if revision:
                 r["revision"] = revision
-        except self.snmp.SNMPError:
-            pass
         if self.is_builtin_controller:
             sensors = self.get_sensors()
             if sensors:

@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # CDP check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # Third-party modules
 from pymongo import ReadPreference
@@ -36,7 +39,7 @@ class CDPCheck(TopologyDiscoveryCheck):
 
     def get_remote_interface(self, remote_object, port_id: str):
         # Try interface name
-        try:
+        with suppress(InterfaceTypeError):
             n_port = remote_object.get_profile().convert_interface_name(port_id)
             i = (
                 Interface.objects.filter(managed_object=remote_object.id, name=n_port)
@@ -53,8 +56,6 @@ class CDPCheck(TopologyDiscoveryCheck):
                 )
                 if i:
                     return i.name
-        except InterfaceTypeError:
-            pass
         # Unable to decode
         self.logger.info("Unable to decode local subtype port id %s at %s", port_id, remote_object)
         return None

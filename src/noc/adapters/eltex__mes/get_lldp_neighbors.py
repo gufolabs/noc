@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
@@ -123,7 +124,7 @@ class Script(BaseScript):
                 i["neighbors"] = [n]
                 r.append(i)
                 continue
-            try:
+            with suppress(Exception):
                 c = self.cli(f"show lldp neighbors {local_interface}")
                 match = self.rx_detail.search(c)
                 if match:
@@ -146,8 +147,6 @@ class Script(BaseScript):
                     if match.group("port_descr").strip():
                         port_descr = match.group("port_descr").strip()
                         n["remote_port_description"] = port_descr
-            except Exception:
-                pass
             i["neighbors"].append(n)
             r.append(i)
         return r

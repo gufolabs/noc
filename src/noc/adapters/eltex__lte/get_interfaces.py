@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -204,15 +205,13 @@ class Script(BaseScript):
                             i["aggregated_interface"] = p["interface"]
                             i["enabled_protocols"] = ["LACP"]
                             break
-                try:
+                with suppress(self.CLISyntaxError):
                     c = self.cli(f"show interfaces status {i['name']}")
                     match = self.rx_status.search(c)
                     i["oper_status"] = match.group("oper_status") == "up"
                     i["subinterfaces"][0]["oper_status"] = match.group("oper_status") == "up"
                     i["admin_status"] = match.group("oper_status") != "off"
                     i["subinterfaces"][0]["admin_status"] = match.group("oper_status") != "off"
-                except self.CLISyntaxError:
-                    pass
             c = self.cli("exit")  # manually exit from `switch` context
         cmd = self.cli("show system information")
         match = self.rx_ip.search(cmd)

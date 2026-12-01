@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -56,10 +57,8 @@ class Script(BaseScript):
                 if ifname == "MGT1":
                     desc = match.group("desc")
                 else:
-                    try:
+                    with suppress(self.CLISyntaxError):
                         p = self.cli(f"show interface port {ifname}")
-                    except self.CLISyntaxError:
-                        pass
                     if p:
                         match1 = self.rx_desc.search(p)
                         match2 = self.rx_vlans.search(p)

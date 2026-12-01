@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Migrate CPE.controller to controllers threshold profiles
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # Third-party modules
 from pymongo import UpdateOne
@@ -18,10 +21,8 @@ class Migration(BaseMigration):
         db = self.mongo_db
         # Migrate profiles
         cpe_coll = db["cpes"]
-        try:
+        with suppress(OperationFailure):
             cpe_coll.drop_index("controller_1_local_id_1")
-        except OperationFailure:
-            pass
         bulk = []
         # DropIndex
         for cpe in cpe_coll.find({"controller": {"$exists": True}}):

@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # DLink.DxS.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
@@ -25,13 +28,11 @@ class Script(GetMetricsScript):
         # DLINK-AGENT-MIB::agentCPUutilizationIn5sec
         oid = self.capabilities.get("Metrics | OID | CPU | Usage | Value")
         if oid:
-            try:
+            with suppress(Exception):
                 cpu = self.snmp.get(oid)
                 self.logger.debug("[CPU OID %s] ", cpu)
                 if cpu is not None:
                     self.set_metric(id=("CPU | Usage", None), value=round(float(cpu)), units="%")
-            except Exception:
-                pass
 
     @metrics(["Interface | Speed"], volatile=False, access="S")
     def get_interface_speed(self, metrics):

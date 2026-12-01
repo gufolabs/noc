@@ -14,6 +14,7 @@ import logging
 import operator
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from hashlib import sha512
 from threading import Lock
 from typing import Any, Self
@@ -1458,11 +1459,9 @@ class Service(DocumentCapsMixin, Document):
         if service:
             return Service.get_by_id(service)
         if remote_ref:
-            try:
+            with suppress(ValueError):
                 rs, rid = RemoteSystem.from_reference(remote_ref)
                 return Service.get_by_mapping(rs, rid)
-            except ValueError:
-                pass
 
     def iter_diagnostic_configs(self) -> Iterable[DiagnosticConfig]:
         """Iterable diagnostic Config"""

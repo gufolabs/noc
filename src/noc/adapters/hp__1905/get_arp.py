@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # NOC modules
 from noc.core.script.base import BaseScript
 from noc.sa.interfaces.igetarp import IGetARP
@@ -19,7 +22,7 @@ class Script(BaseScript):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.get_tables(
                     ["1.3.6.1.2.1.4.22.1.1", "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3"],
                     bulk=True,
@@ -33,8 +36,6 @@ class Script(BaseScript):
                     ip = ".".join(str(int(c, 16)) for c in ip)
                     r.append({"ip": ip, "mac": mac, "interface": iface})
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         msg = "Not implemented"

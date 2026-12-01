@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -62,13 +63,11 @@ class Script(BaseScript):
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         if mode == "MSTP":
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show spanning-tree mst-configuration")
                 match = self.rx_mstp.search(c)
                 stp["configuration"] = {}
                 stp["configuration"]["MSTP"] = match.groupdict()
-            except self.CLISyntaxError:
-                pass
             for instanses in v.split("######"):
                 match = self.rx_inst.search(instanses)
                 if match:

@@ -1,11 +1,14 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mac import MAC
@@ -60,22 +63,16 @@ class Script(BaseScript):
             for k in r:
                 v = r[k]
                 if v:
-                    try:
+                    with suppress(ValueError):
                         macs.add(MAC(v))
-                    except ValueError:
-                        pass
         # Process SNMP GETNEXT requests
         oids = self.get_snmp_getnext_oids()
-        try:
+        with suppress(SNMPError):
             for oid in oids:
                 for k, v in self.snmp.getnext(oid):
                     if v:
-                        try:
+                        with suppress(ValueError):
                             macs.add(MAC(v))
-                        except ValueError:
-                            pass
-        except SNMPError:
-            pass
         # Filter and convert macs
         r = [
             {"first_chassis_mac": mac, "last_chassis_mac": mac}

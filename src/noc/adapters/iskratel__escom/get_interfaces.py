@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -225,15 +226,13 @@ class Script(BaseScript):
                     sub["untagged_vlan"] = int(vlan_id)
                 else:
                     sub["tagged_vlans"].append(int(vlan_id))
-            try:
+            with suppress(self.CLISyntaxError):
                 s = self.cli(f"show interfaces {ifname}")
                 match = self.rx_iface.search(s)
                 if match:
                     iface["mac"] = match.group("mac")
                     sub["mac"] = match.group("mac")
                     sub["mtu"] = match.group("mtu")
-            except self.CLISyntaxError:
-                pass
             iface["subinterfaces"].append(sub)
             interfaces.append(iface)
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]

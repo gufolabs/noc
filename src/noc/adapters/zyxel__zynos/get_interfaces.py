@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4
@@ -114,12 +115,10 @@ class Script(BaseScript):
 
         # Get loopguard
         ctp = []
-        try:
+        with suppress(self.CLISyntaxError):
             cmd = self.cli("show loopguard")
             if "LoopGuard Status: Enable" in cmd:
                 ctp.extend(match.group("interface") for match in self.rx_ctp.finditer(cmd))
-        except self.CLISyntaxError:
-            pass
 
         # Get gvrp
         gvrp = []
@@ -129,11 +128,9 @@ class Script(BaseScript):
         # Get lldp
         lldp = []
         if self.has_capability("Network | LLDP"):
-            try:
+            with suppress(self.CLISyntaxError):
                 cmd = self.cli("show lldp config interface port-channel *")
                 lldp.extend(match.group("interface") for match in self.rx_lldp.finditer(cmd))
-            except self.CLISyntaxError:
-                pass
 
         # Get mac
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
@@ -168,10 +165,8 @@ class Script(BaseScript):
             }
             if swp["tagged"]:
                 iface["subinterfaces"][0]["tagged_vlans"] = swp["tagged"]
-            try:
+            with suppress(KeyError):
                 iface["subinterfaces"][0]["untagged_vlan"] = swp["untagged"]
-            except KeyError:
-                pass
             if "description" in swp:
                 iface["description"] = swp["description"]
                 iface["subinterfaces"][0]["description"] = swp["description"]

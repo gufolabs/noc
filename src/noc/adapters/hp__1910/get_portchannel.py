@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -69,7 +70,7 @@ class Script(BaseScript):
     def execute_snmp(self):
         r = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.get_tables(
                     [
                         "1.2.840.10006.300.43.1.1.1.1.6",
@@ -97,5 +98,3 @@ class Script(BaseScript):
                         }
                     )
                 return r
-            except self.snmp.TimeOutError:
-                pass

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -26,7 +27,7 @@ class Script(BaseScript):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.get_tables(
                     ["1.3.6.1.2.1.4.22.1.1", "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3"]
                 ):
@@ -38,8 +39,6 @@ class Script(BaseScript):
                     ip = ".".join(str(int(c, 16)) for c in ip)
                     r.append({"ip": ip, "mac": mac, "interface": iface})
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         for match in self.rx_line.finditer(self.cli("show arp", cached=True)):

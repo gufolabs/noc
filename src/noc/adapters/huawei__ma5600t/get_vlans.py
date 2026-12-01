@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -34,12 +35,9 @@ class Script(BaseScript):
                 if int(match.group("vlanid")) == 1:
                     continue
                 r.append({"vlan_id": int(match.group("vlanid"))})
-            try:
-                with self.configure():
-                    c = self.cli("show nms")
-                    match = self.rx_vlan3.search(c)
-                    if match:
-                        r.append({"vlan_id": int(match.group("vlanid"))})
-            except self.CLISyntaxError:
-                pass
+            with suppress(self.CLISyntaxError), self.configure():
+                c = self.cli("show nms")
+                match = self.rx_vlan3.search(c)
+                if match:
+                    r.append({"vlan_id": int(match.group("vlanid"))})
         return r

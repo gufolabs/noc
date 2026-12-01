@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4, IPv6
@@ -23,12 +24,10 @@ def ranges_to_list_str(s):
     r = []
     for p in s.split(","):
         p = p.strip()
-        try:
+        with suppress(ValueError):
             int(p)
             r.append(p)
             continue
-        except ValueError:
-            pass
         match = rx_range.match(p)
         if not match:
             raise SyntaxError

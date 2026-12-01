@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -69,8 +70,7 @@ class Script(BaseScript):
             or "Serial Number" not in attributes
         ):
             if self.has_snmp():
-                try:
-                    # Get platform from sys.Descr.0
+                with suppress(self.snmp.TimeOutError):
                     platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                     if r["platform"] == "Unsupported":
                         r["platform"] = platform
@@ -91,8 +91,6 @@ class Script(BaseScript):
                     else:
                         self.logger.error("Cannot find base OID for model '%s'", platform)
                         raise self.snmp.TimeOutError  # Fallback to CLI
-                except self.snmp.TimeOutError:
-                    pass
 
         if attributes:
             r["attributes"] = attributes

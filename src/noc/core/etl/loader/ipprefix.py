@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # IP VRF Loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.ip.models.prefix import Prefix
@@ -33,9 +36,8 @@ class IPPrefixLoader(BaseLoader):
         for r_id, msg in reversed(self.pending_deletes):
             self.logger.debug("Deactivating: %s", msg)
             self.c_delete += 1
-            try:
+            with suppress(self.model.DoesNotExist):
+                # Already deleted
                 obj = self.model.objects.get(pk=self.mappings[r_id])
                 obj.fire_event("expired")
-            except self.model.DoesNotExist:
-                pass  # Already deleted
         self.pending_deletes = []

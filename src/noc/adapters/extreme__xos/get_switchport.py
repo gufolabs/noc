@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -39,7 +40,7 @@ class Script(BaseScript):
     def get_description(self):
         r = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for pr in self.snmp.get_tables(
                     ["1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.31.1.1.1.18"]
                 ):  # 1.3.6.1.2.1.31.1.1.1.1
@@ -50,8 +51,6 @@ class Script(BaseScript):
                         intf = match.group("port")
                         r.append({"interface": intf, "description": pr[2]})
                 return r
-            except self.snmp.TimeOutError:
-                pass
         # Fallback to CLI
         r = []
         s = self.cli("show ports description", cached=True)

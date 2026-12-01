@@ -8,6 +8,7 @@
 # Python modules
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from time import perf_counter
 from typing import Any
 
@@ -295,13 +296,11 @@ class PathAPI(NBIAPI):
                 objects[iface.managed_object].append(iface.name)
             # Order objects
             order: list[ManagedObject] = list(objects)
-            try:
+            with suppress(ValueError):
                 idx = order.index(last["obj"])
                 o = order.pop(idx)
                 order.insert(0, o)
                 last["obj"] = order[-1]
-            except ValueError:
-                pass
             return {
                 "objects": [
                     {

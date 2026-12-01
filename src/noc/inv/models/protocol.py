@@ -12,6 +12,7 @@ from __future__ import annotations
 import operator
 import re
 from collections.abc import Iterable
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
@@ -250,10 +251,8 @@ class Protocol(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
 
     def get_data(self, interface: str, key: str, **kwargs) -> Any:
         for item in self.data:

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_fqdn import Script as BaseScript
@@ -25,13 +26,11 @@ class Script(BaseScript):
 
     def execute_cli(self):
         if self.has_capability("Network | LLDP"):
-            try:
+            with suppress(self.CLISyntaxError):
                 v2 = self.cli("display lldp local | include System name")
                 match = self.rx_hostname_lldp.search(v2)
                 if match:
                     return match.group("hostname")
-            except self.CLISyntaxError:
-                pass
 
         v = self.cli("display current-configuration | include sysname")
         fqdn = []

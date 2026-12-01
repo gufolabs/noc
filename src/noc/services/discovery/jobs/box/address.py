@@ -7,6 +7,7 @@
 
 # Python modules
 from collections import defaultdict
+from contextlib import suppress
 from typing import NamedTuple
 
 # NOC modules
@@ -227,10 +228,8 @@ class AddressCheck(DiscoveryCheck):
         """
 
         def get_vpn_id(ip):
-            try:
+            with suppress(KeyError):
                 return vpn_db[IP.prefix(ip)]
-            except KeyError:
-                pass
             if self.object.vrf:
                 return self.object.vrf.vpn_id
             return GLOBAL_VRF

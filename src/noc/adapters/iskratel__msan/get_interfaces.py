@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 # from noc.core.script.base import BaseScript
@@ -126,7 +127,7 @@ class Script(BaseScript):
             descr = match.group("descr").strip()
             if descr and not descr.startswith("Short ") and not descr.startswith("Long "):
                 i["description"] = descr
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli(f"show port description {ifname}")
                 match1 = self.rx_port2.search(c)
                 if match1:
@@ -136,8 +137,6 @@ class Script(BaseScript):
                     match1 = self.rx_port3.search(c)
                 if match1 and match1.group("descr"):
                     i["description"] = match1.group("descr")
-            except self.CLISyntaxError:
-                pass
             if pch:
                 for p in pch:
                     if ifname == p["interface"]:

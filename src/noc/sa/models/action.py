@@ -14,6 +14,7 @@ import re
 import threading
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -330,11 +331,9 @@ class Action(Document):
                 continue
             for scopes in a.action.iter_scopes(**ctx):
                 a_ctx = a.get_ctx(scopes, **kwargs)
-                try:
-                    a_ctx = a.action.clean_args(profile, **a_ctx)
-                except ValueType:
+                with suppress(ValueType):
                     # Break Action
-                    pass
+                    a_ctx = a.action.clean_args(profile, **a_ctx)
                 cfg = ac.get_config(scopes)
                 if a.execute == "S":
                     yield cfg, a_ctx, options

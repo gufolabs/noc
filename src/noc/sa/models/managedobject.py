@@ -17,6 +17,7 @@ import re
 import warnings
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from dataclasses import dataclass
 from itertools import chain
 from threading import Lock
@@ -1944,13 +1945,9 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                 return Q(address__regex=query.replace(".", "\\.").replace("*", "[0-9]+"))
             if set("+*[]()") & set(query):
                 # Maybe regular expression
-                try:
-                    # Check syntax
-                    # @todo: PostgreSQL syntax differs from python one
+                with suppress(re.error):
                     re.compile(query)
                     return Q(name__regex=query)
-                except re.error:
-                    pass
             elif is_ipv4(query):
                 # Exact match on IP address
                 return Q(address=query)
@@ -1959,7 +1956,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                 p = IP.prefix(query)
                 return SQL(f"address <<= '{p}'")
             else:
-                try:
+                with suppress(ValueError):
                     mac = MACAddressParameter().clean(query)
                     # NOC modules
                     from noc.inv.models.discoveryid import DiscoveryID
@@ -1967,8 +1964,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                     mo = DiscoveryID.find_all_objects(mac)
                     if mo:
                         return Q(id__in=mo)
-                except ValueError:
-                    pass
         return None
 
     def open_session(self, idle_timeout=None):
@@ -2288,10 +2283,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         if self.get_confdb_raw_policy() == "E":
             e.insert_bulk(("raw", *t) for t in self.iter_config_tokens(config))
         # Parse and normalize config
-        try:
+        with suppress(StopIteration):
             e.insert_bulk(self.iter_normalized_tokens(config, errors_policy=errors_policy))
-        except StopIteration:
-            pass
         # Apply applicators
         for applicator in profile.iter_config_applicators(self, e):
             applicator.apply()
@@ -2341,14 +2334,10 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
 
     @classmethod
     def _reset_caches(cls, mo_id: int, credential: bool = False):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[f"managedobject-id-{mo_id}"]
-        except KeyError:
-            pass
-        try:
+        with suppress(KeyError):
             del cls._e_labels_cache[mo_id]
-        except KeyError:
-            pass
         cache.delete(f"managedobject-id-{mo_id}", version=MANAGEDOBJECT_CACHE_VERSION)
         if credential:
             cache.delete(f"cred-{mo_id}", version=CREDENTIAL_CACHE_VERSION)

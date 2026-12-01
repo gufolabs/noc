@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -47,15 +48,13 @@ class Script(BaseScript):
 
         # Get 802.1ad status if supported
         vlan_stack_status = {}
-        try:
+        with suppress(self.CLISyntaxError):
             cmd = self.cli("show vlan-stacking")
             match = self.rx_vlan_stack_global.match(cmd)
             if match:
                 for match in self.rx_vlan_stack.finditer(cmd):
                     if match.group("role").lower() == "tunnel":
                         vlan_stack_status[int(match.group("interface"))] = True
-        except self.CLISyntaxError:
-            pass
 
         # Get ports in vlans
         vlan_ports = [

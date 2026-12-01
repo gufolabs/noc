@@ -60,6 +60,7 @@ class Script(BaseScript):
                     "Serial Number": match.group("serial"),
                 },
             }
+        # fmt: off
         try:
             vendor = self.snmp.get(mib["ENTITY-MIB::entPhysicalMfgName", 1])
             platform = v.split(" ")[0]
@@ -81,8 +82,9 @@ class Script(BaseScript):
                     "Serial Number": vv["serial"],
                 },
             }
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
+        except (self.snmp.TimeOutError, self.snmp.SNMPError):
             self.logger.info("ENTITY-MIB not supported. Try next")
+        # fmt: on
         match = self.rx_platform_ioss_v2.search(v)
         if match:
             platform = match.group("platform")

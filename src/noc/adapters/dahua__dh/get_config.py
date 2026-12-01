@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Dahua.DH.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -37,10 +40,8 @@ class Script(BaseScript):
         ptz = ""
         if not self.is_rvi:
             # Ptz check
-            try:
+            with suppress(self.http.HTTPError):
                 ptz = self.http.get("/cgi-bin/configManager.cgi?action=getConfig&name=Ptz")
-            except self.http.HTTPError:
-                pass
         users_info = self.http.get("/cgi-bin/userManager.cgi?action=getUserInfoAll")
 
         return res + ptz + users_info

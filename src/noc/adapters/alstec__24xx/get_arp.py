@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -51,9 +51,10 @@ class Script(BaseScript):
 
         try:
             macs = parse_table(self.cli("show mac-addr-table vlan 1"))
+            # fmt: off
             try:
                 mac_gw = MACAddressParameter().clean(macs[0][0])
-            except ValueError, IndexError:
+            except (ValueError, IndexError):
                 macs = parse_table(self.cli(f"show mac-addr-table vlan {gw_vlan[0]}"))
                 if len(macs[0]) == 3:
                     # Only mac, iface, type
@@ -64,6 +65,7 @@ class Script(BaseScript):
                     mac_gw = MACAddressParameter().clean(
                         next(m[0] for m in macs if m[3] == "Learned")
                     )
+            # fmt: on
         except self.CLISyntaxError:
             macs = parse_table(self.cli("show mac-addr-table"))
             f_mac_gw = [m[0] for m in macs if m[2] == "1"]

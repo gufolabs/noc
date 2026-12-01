@@ -10,6 +10,7 @@ import asyncio
 import logging
 import threading
 from collections.abc import Awaitable
+from contextlib import suppress
 
 logger = logging.getLogger(__name__)
 
@@ -67,10 +68,8 @@ def get_loop() -> asyncio.AbstractEventLoop:
     Returns:
         The event loop for the current context.
     """
-    try:
+    with suppress(RuntimeError):
         return asyncio.get_running_loop()
-    except RuntimeError:
-        pass
     loop = getattr(_loops, "_loop", None)
     if loop is None or loop.is_closed():
         loop = asyncio.new_event_loop()

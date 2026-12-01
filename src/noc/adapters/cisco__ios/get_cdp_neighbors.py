@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -42,7 +43,7 @@ class Script(BaseScript):
             f, j, jo = v[loid:].split(".")
             res.setdefault((vif[int(j)], jo), {})[f] = dv
         for ii in res:
-            try:
+            with suppress(self.CLISyntaxError):
                 r_device_id = smart_text(res[ii]["6"], errors="replace").strip("\x00 ")
                 # check if "()" in device_id and platform starts with "N", then clear out
                 if self.rx_serial_check.match(r_device_id) and res[ii]["8"].startswith("N"):
@@ -60,16 +61,12 @@ class Script(BaseScript):
                         "platform": res[ii]["8"],
                     }
                 )
-                try:
+                with suppress(IndexError, ValueError):
                     if res[ii]["4"]:
                         msg = res[ii]["4"]
                         neighbors[-1]["remote_ip"] = (
                             f"{ord(msg[0])}.{ord(msg[1])}.{ord(msg[2])}.{ord(msg[3])}"
                         )
-                except IndexError, ValueError:
-                    pass
-            except self.CLISyntaxError:
-                pass
         return {"device_id": device_id, "neighbors": neighbors}
 
     def execute_cli(self, **kwargs):

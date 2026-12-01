@@ -10,6 +10,7 @@ import codecs
 import datetime as dt
 import uuid
 from collections import OrderedDict
+from contextlib import suppress
 
 # NOC modules
 from noc.core.comp import smart_bytes, smart_text
@@ -77,10 +78,8 @@ class Script(BaseScript):
         for cmd in cmd_answers:
             self.logger.debug("Collecting command: %s", cmd)
             # Issue command
-            try:
+            with suppress(self.ScriptError):
                 self.cli(cmd)
-            except self.ScriptError:
-                pass
             # Append tracked data
             for rcmd, packets in self.iter_cli_tracking():
                 r.append(

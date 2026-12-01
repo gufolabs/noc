@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -23,7 +24,7 @@ class Script(BaseScript):
         r = []
         # Try snmp first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 r.extend(
                     {"vlan_id": vlan, "name": name}
                     for vlan, name in self.snmp.join_tables(
@@ -31,8 +32,6 @@ class Script(BaseScript):
                     )
                 )
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         r.extend(

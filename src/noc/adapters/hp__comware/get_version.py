@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -49,7 +50,7 @@ class Script(BaseScript):
             ver = match.group("ver")
             vendor = match.group("vendor") or "HP"
         if ver == "Comware":
-            try:
+            with suppress(self.CLISyntaxError):
                 v = self.cli("display device manuinfo", cached=True)
                 if vendor == "HP":
                     match = self.rx_devinfo_HP.search(v)
@@ -61,16 +62,12 @@ class Script(BaseScript):
                     if match:
                         platform = match.group("platform")
                         s = match.group("serial")
-            except self.CLISyntaxError:
-                pass
         r = {"vendor": vendor, "platform": platform.strip(), "version": version, "attributes": {}}
         if not s and self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 for oid, s in self.snmp.getnext(mib["ENTITY-MIB::entPhysicalSerialNum"]):
                     if s:
                         break
-            except self.snmp.TimeOutError, self.snmp.SNMPError:
-                pass
         if s:
             r["attributes"]["Serial Number"] = s
         return r

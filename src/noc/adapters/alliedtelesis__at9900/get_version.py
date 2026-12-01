@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT9900.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -48,7 +49,7 @@ class Script(BaseScript):
 
     def execute_cli(self):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 pl = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.6.1")
                 ver = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.5.1")
                 if pl and ver:
@@ -57,8 +58,6 @@ class Script(BaseScript):
                         "platform": pl,
                         "version": ver.lstrip("v"),
                     }
-            except self.snmp.TimeOutError:
-                pass
         v = self.cli("show system")
         match = self.re_search(self.rx_ver, v)
         platform = match.group("platform")

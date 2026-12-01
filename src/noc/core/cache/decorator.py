@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Decorators
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import functools
+from contextlib import suppress
 
 # NOC modules
 from noc.core.perf import metrics
@@ -52,12 +53,10 @@ def cachedmethod(cache=None, key="cache-%s", lock=None, ttl=None, version=0):
                         c = cache(self)
                         if c is not None:
                             # In-memory cache provided
-                            try:
+                            with suppress(KeyError):
                                 v = c[k]
                                 perf_key_l1_hits += 1
                                 return v
-                            except KeyError:
-                                pass
                 # Try external cache
                 v = x_cache.get(k, version=version)
                 if v:
@@ -66,10 +65,9 @@ def cachedmethod(cache=None, key="cache-%s", lock=None, ttl=None, version=0):
                         with lock(self):
                             perf_key_lock_acquires += 1
                             # Backfill in-memory cache
-                            try:
+                            with suppress(ValueError):
+                                # Value too large
                                 c[k] = v
-                            except ValueError:
-                                pass  # Value too large
                     return v
                 # Fallback to function
                 perf_key_misses += 1
@@ -78,10 +76,8 @@ def cachedmethod(cache=None, key="cache-%s", lock=None, ttl=None, version=0):
                     perf_key_lock_acquires += 1
                     if cache:
                         # Backfill in-memory cache
-                        try:
+                        with suppress(ValueError):
                             c[k] = v
-                        except ValueError:
-                            pass
                     # Backfill external cache
                     x_cache.set(k, v, ttl=ttl, version=version)
                 # Done
@@ -106,32 +102,27 @@ def cachedmethod(cache=None, key="cache-%s", lock=None, ttl=None, version=0):
                     c = cache(self)
                     if c is not None:
                         # In-memory cache provided
-                        try:
+                        with suppress(KeyError):
                             v = c[k]
                             perf_key_l1_hits += 1
                             return v
-                        except KeyError:
-                            pass
                 # Try external cache
                 v = x_cache.get(k, version=version)
                 if v:
                     perf_key_l2_hits += 1
                     if cache:
                         # Backfill in-memory cache
-                        try:
+                        with suppress(ValueError):
+                            # Value too large
                             c[k] = v
-                        except ValueError:
-                            pass  # Value too large
                     return v
                 # Fallback to function
                 perf_key_misses += 1
                 v = method(self, *args, **kwargs)
                 if cache:
                     # Backfill in-memory cache
-                    try:
+                    with suppress(ValueError):
                         c[k] = v
-                    except ValueError:
-                        pass
                 # Backfill external cache
                 x_cache.set(k, v, ttl=ttl, version=version)
                 # Done

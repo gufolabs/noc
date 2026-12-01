@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections.abc import Callable, Iterable
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DGS3120, DGS3420, DGS3620, DxS_L2
@@ -251,44 +252,34 @@ class Script(BaseScript):
             L2_Switch = False
 
             rip = []
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show rip")
                 if self.rx_rip_gs.search(c) is not None:
                     rip = self.rx_rip.findall(c)
-            except self.CLISyntaxError:
-                pass
 
             ospf = []
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show ospf")
                 if self.rx_ospf_gs.search(c) is not None:
                     ospf = self.rx_ospf.findall(c)
-            except self.CLISyntaxError:
-                pass
 
             ospfv3 = []
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show ospfv3")
                 if self.rx_ospfv3_gs.search(c) is not None:
                     ospfv3 = self.rx_ospfv3.findall(c)
-            except self.CLISyntaxError:
-                pass
 
             pim = []
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show pim")
                 if self.rx_pim_gs.search(c) is not None:
                     pim = self.rx_pim.findall(c)
-            except self.CLISyntaxError:
-                pass
 
             dvmrp = []
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show dvmrp")
                 if self.rx_dvmrp_gs.search(c) is not None:
                     dvmrp = self.rx_dvmrp.findall(c)
-            except self.CLISyntaxError:
-                pass
 
             try:
                 c = self.cli("show igmp")
@@ -298,30 +289,24 @@ class Script(BaseScript):
 
         lldp = []
         if self.has_capability("Network | LLDP"):
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show lldp ports")
                 lldp = self.rx_lldp.findall(c)
-            except self.CLISyntaxError:
-                pass
 
         macs = {}
-        try:
+        with suppress(self.CLISyntaxError):
             c = self.cli("show lldp local_ports mode brief")
             for match in self.rx_lldp1.finditer(c):
                 macs[match.group("port")] = match.group("mac")
-        except self.CLISyntaxError:
-            pass
 
         if len(macs) == 0:
             if self.match_version(DGS3620, version__gte="2.60.16") or self.match_version(
                 DGS3120, version__gte="4.00.00"
             ):
-                try:
+                with suppress(self.CLISyntaxError):
                     c = self.cli("show ports details")
                     for match in self.rx_pd.finditer(c):
                         macs[match.group("port")] = match.group("mac")
-                except self.CLISyntaxError:
-                    pass
 
         ctp = []
         try:
@@ -347,7 +332,7 @@ class Script(BaseScript):
             ctp.extend(i["port"] for i in c if i["status"] == "Enabled")
 
         gvrp = []
-        try:
+        with suppress(self.CLISyntaxError):
             c = self.cli("show gvrp")
             if self.rx_gvrp_gs.search(c) is not None:
                 try:
@@ -355,8 +340,6 @@ class Script(BaseScript):
                 except self.CLISyntaxError:
                     c1 = c
                     gvrp = self.rx_gvrp.findall(c1)
-        except self.CLISyntaxError:
-            pass
 
         stp = []
         if self.has_capability("Network | STP"):
@@ -367,11 +350,9 @@ class Script(BaseScript):
 
         oam = []
         if self.has_capability("Network | OAM"):
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli("show ethernet_oam ports configuration")
                 oam = self.rx_oam.findall(c)
-            except self.CLISyntaxError:
-                pass
 
         ports = self.profile.get_ports(self)
         vlans = self.profile.get_vlans(self)

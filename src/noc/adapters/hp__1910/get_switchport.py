@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -53,8 +54,7 @@ class Script(BaseScript):
 
         # Try snmp first
         if self.has_snmp():
-            try:
-                # Get interafces status
+            with suppress(self.snmp.TimeOutError):
                 interface_status = {}
                 for s in self.scripts.get_interface_status():
                     interface_status[s["interface"]] = s["status"]
@@ -164,8 +164,6 @@ class Script(BaseScript):
                         r.append(swp)
                         write = False
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         # Make a list of tags for each interface or portchannel

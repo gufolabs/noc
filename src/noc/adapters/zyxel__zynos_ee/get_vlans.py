@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS_EE.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -22,15 +23,13 @@ class Script(BaseScript):
 
     def execute(self):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 for vid, name in self.snmp.join_tables(
                     "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                 ):
                     r.append({"vlan_id": vid, "name": name})
                 return r
-            except self.snmp.TimeOutError:
-                pass
         r = []
         svlan = self.cli("sys sw vlan1q svlan list")
         for match in self.rx_vlan.finditer(svlan):

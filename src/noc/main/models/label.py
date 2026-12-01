@@ -14,6 +14,7 @@ import operator
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+from contextlib import suppress
 from functools import partial
 from itertools import accumulate
 from pathlib import Path
@@ -343,10 +344,8 @@ class Label(Document):
 
     @classmethod
     def _reset_caches(cls, name):
-        try:
+        with suppress(KeyError):
             del cls._name_cache[name,]  # Tuple
-        except KeyError:
-            pass
 
     @classmethod
     def from_names(self, labels: list[str]) -> list[Label]:

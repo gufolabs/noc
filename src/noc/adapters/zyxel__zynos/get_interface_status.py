@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -26,7 +27,7 @@ class Script(BaseScript):
 
     def execute(self, interface=None):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 if interface is None:
                     # Get all interfaces
@@ -45,8 +46,6 @@ class Script(BaseScript):
                     n = self.snmp.get(mib["IF-MIB::ifName", int(interface)])
                     s = self.snmp.get(mib["IF-MIB::ifOperStatus", int(interface)])
                     return [{"interface": n, "status": s == 1}]
-            except self.snmp.TimeOutError:
-                pass
         self.logger.info("Nothing get on SNMP, go to CLI")
         # Fallback to CLI
         if interface is None:

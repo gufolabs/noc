@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -37,7 +38,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 vendor = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.12.1", cached=True)
                 version = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
                 bootprom = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.9.1", cached=True)
@@ -59,8 +60,6 @@ class Script(BaseScript):
                             "Serial Number": serial,
                         },
                     }
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         plat = self.cli("display version", cached=True)

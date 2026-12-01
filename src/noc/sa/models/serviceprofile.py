@@ -13,6 +13,7 @@ import operator
 import re
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from functools import partial
 from threading import Lock
 
@@ -647,10 +648,8 @@ class ServiceProfile(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[id,]  # Tuple
-        except KeyError:
-            pass
 
     def iter_configured_instances(self) -> Iterable[ServiceInstanceConfig]:
         """Get configuration"""

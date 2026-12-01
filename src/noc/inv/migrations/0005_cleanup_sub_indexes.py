@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Cleanup SubInterface's is_* indexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
@@ -13,7 +16,5 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         c = self.mongo_db.noc.subinterfaces
         for i in ("is_ipv4_1", "is_ipv6_1", "is_bridge_1"):
-            try:
+            with suppress(Exception):
                 c.drop_index(i)
-            except Exception:
-                pass

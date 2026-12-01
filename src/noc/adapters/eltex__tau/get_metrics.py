@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Eltex.TAU.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
@@ -21,15 +24,13 @@ class Script(GetMetricsScript):
     def get_cpu_usage(self, metrics):
         cpu_usage = self.snmp.get("1.3.6.1.4.1.35265.1.9.8.0", cached=True)
         if cpu_usage:
-            try:
+            with suppress(ValueError):
                 self.set_metric(
                     id=("CPU | Usage", None),
                     value=int(cpu_usage.split(".")[0]),
                     multi=True,
                     units="%",
                 )
-            except ValueError:
-                pass
 
     @metrics(
         ["Memory | Usage"],

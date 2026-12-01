@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -131,12 +132,9 @@ class Script(BaseScript):
 
     def fix_hw_serial(self):
         serial, hw_ver = None, None
-        try:
-            # SNMPv2-MIB::sysDescr.0
+        with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
             serial = self.snmp.get(mib["1.3.6.1.4.1.27514.1.1.1.1.1.4.0"])
             hw_ver = self.snmp.get(mib["1.3.6.1.4.1.27514.1.1.1.1.1.6.0"])
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
-            pass
         return serial, hw_ver
 
     def execute_snmp(self, **kwargs):
@@ -204,14 +202,11 @@ class Script(BaseScript):
             hardware = match.group("hardware")
             serial = match.group("serial")
             if platform == "Switch":
-                try:
-                    # Hidden command !!!
+                with suppress(self.CLISyntaxError):
                     v = self.cli("show vendor")
                     match = self.rx_vendor.search(v)
                     if match:
                         platform = self.get_platform_by_sysoid(match.group("oid"))
-                except self.CLISyntaxError:
-                    pass
             return {
                 "vendor": "Qtech",
                 "platform": self.fix_platform(platform),

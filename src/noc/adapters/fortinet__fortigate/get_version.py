@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -22,7 +23,7 @@ class Script(BaseScript):
     rx_snmp_ver = re.compile(r"(?P<platform>\S+)\ (?P<version>\S+)")
 
     def execute_snmp(self):
-        try:
+        with suppress(self.snmp.TimeOutError):
             serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.1", cached=True)
             v = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
             match = self.re_search(self.rx_snmp_ver, v)
@@ -32,8 +33,6 @@ class Script(BaseScript):
                 "version": match.group("version"),
                 "attributes": {"Serial Number": serial},
             }
-        except self.snmp.TimeOutError:
-            pass
 
     def execute_cli(self):
         v = self.cli("get system status")

@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Planet.WGSD.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mac import MAC
@@ -26,7 +27,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 macs = set()
                 for v in self.snmp.getnext(mib["IF-MIB::ifPhysAddress"]):
                     macs.add(int(MAC(v[1])))
@@ -37,8 +38,6 @@ class Script(BaseScript):
                     else:
                         ranges[-1][1] = m
                 return [{"first_chassis_mac": r[0], "last_chassis_mac": r[1]} for r in ranges]
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         match = self.rx_mac.search(self.cli("show system", cached=True))

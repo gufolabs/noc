@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -27,7 +28,7 @@ class Script(BaseScript):
             return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
 
         macs = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show stack", cached=True)
             for i in parse_table(v, footer="Topology is "):
                 for m in macs:
@@ -35,8 +36,6 @@ class Script(BaseScript):
                         break
                 else:
                     macs.append(i[1])
-        except self.CLISyntaxError:
-            pass
 
         if macs:
             macs.sort()

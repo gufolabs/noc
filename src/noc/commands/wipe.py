@@ -8,7 +8,7 @@
 # Python modules
 import argparse
 import sys
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 # NOC modules
 from noc.aaa.models.user import User
@@ -156,10 +156,8 @@ class Command(BaseCommand):
 
         # Try to get object by id
         if is_int(o_id):
-            try:
+            with suppress(ManagedObject.DoesNotExist):
                 return ManagedObject.objects.get(id=int(o_id))
-            except ManagedObject.DoesNotExist:
-                pass
         # Try to get object by name
         try:
             return ManagedObject.objects.get(name=o_id)
@@ -190,10 +188,8 @@ class Command(BaseCommand):
 
         # Try to get object by id
         if is_int(u_id):
-            try:
+            with suppress(User.DoesNotExist):
                 return User.objects.get(id=int(u_id))
-            except User.DoesNotExist:
-                pass
         # Try to get object by name
         try:
             return User.objects.get(username=u_id)
