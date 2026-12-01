@@ -35,7 +35,7 @@ class AuditTrailApplication(ExtApplication):
             md = get_model(model_id)
             if md and hasattr(md, "name"):
                 return md
-        except Exception as e:
+        except (AssertionError, ImportError, AttributeError) as e:
             logger.info("No model: Error %s", e)
             return None
 

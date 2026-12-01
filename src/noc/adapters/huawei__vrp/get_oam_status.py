@@ -44,7 +44,7 @@ class Script(BaseScript):
                 mac = match.group("mac")
                 try:
                     mac = MACAddressParameter().clean(mac)
-                except Exception:
+                except ValueError:
                     continue
                 r.append({"interface": iface, "remote_mac": mac, "caps": ["L"]})
         return r

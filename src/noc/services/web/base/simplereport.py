@@ -394,7 +394,7 @@ class TableColumn(ReportNode):
         """
         try:
             return SafeString(tags_list(f))
-        except Exception:
+        except AttributeError:
             return ""
 
     def ft_sum(self, f):

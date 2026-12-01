@@ -26,22 +26,22 @@ class CloningRule:
         self.name = rule.name
         try:
             self.re = re.compile(rule.re)
-        except Exception as why:
+        except re.error as why:
             msg = f"Error in '{rule.re}': {why}"
             raise InvalidPatternException(msg) from why
         try:
             self.key_re = re.compile(rule.key_re)
-        except Exception as why:
+        except re.error as why:
             msg = f"Error in '{rule.key_re}': {why}"
             raise InvalidPatternException(msg) from why
         try:
             self.value_re = re.compile(rule.value_re)
-        except Exception as why:
+        except re.error as why:
             msg = f"Error in '{rule.value_re}': {why}"
             raise InvalidPatternException(msg) from why
         try:
             self.rewrite_from = re.compile(rule.rewrite_from)
-        except Exception as why:
+        except re.error as why:
             msg = f"Error in '{rule.rewrite_from}': {why}"
             raise InvalidPatternException(msg) from why
         self.rewrite_to = rule.rewrite_to

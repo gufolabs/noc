@@ -10,7 +10,7 @@ import datetime as dt
 import logging
 
 # Third-party modules
-from django.db import connection
+from django.db import DatabaseError, connection
 from django.db.backends.utils import names_digest, truncate_name
 from django.db.models import AutoField
 
@@ -100,7 +100,7 @@ class DB:
         cursor.execute(sql, params)
         try:
             return cursor.fetchall()
-        except Exception:
+        except DatabaseError:
             return []
 
     def create_index(self, table_name, column_names, unique=False):

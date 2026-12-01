@@ -119,7 +119,7 @@ def is_ipv4(v: str) -> bool:
         return False
     try:
         return len([x for x in X if 0 <= int(x) <= 255]) == 4 and bool(socket.inet_aton(v))
-    except Exception:
+    except ValueError, OSError:
         return False
 
 
@@ -216,7 +216,7 @@ def is_ipv4_prefix(v: str) -> bool:
         return False
     try:
         y = int(x[1])
-    except Exception:
+    except ValueError:
         return False
     return 0 <= y <= 32
 
@@ -248,7 +248,7 @@ def is_ipv6_prefix(v: str) -> bool:
         return False
     try:
         y = int(x[1])
-    except Exception:
+    except ValueError:
         return False
     return 0 <= y <= 128
 
@@ -374,7 +374,7 @@ def is_re(v: str) -> bool:
     try:
         re.compile(v)
         return True
-    except Exception:
+    except re.error:
         return False
 
 
