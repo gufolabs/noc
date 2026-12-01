@@ -497,7 +497,6 @@ class Profile(BaseProfile):
 def DES1210(v):
     """
     DES-1210-series
-    :return:
     """
     return v["platform"].startswith("DES-1210")
 
@@ -505,7 +504,6 @@ def DES1210(v):
 def DES30xx(v):
     """
     DES-30xx-series
-    :return:
     """
     return (
         v["platform"].startswith("DES-3010")
@@ -518,7 +516,6 @@ def DES30xx(v):
 def DES3028(v):
     """
     DES-3028-series
-    :return:
     """
     return v["platform"].startswith("DES-3028")
 
@@ -526,7 +523,6 @@ def DES3028(v):
 def DES3x2x(v):
     """
     DES-3x2x-series
-    :return:
     """
     return (
         v["platform"].startswith("DES-3226")
@@ -539,7 +535,6 @@ def DES3x2x(v):
 def DES3500(v):
     """
     DES-3500-series
-    :return:
     """
     return v["platform"].startswith("DES-35")
 
@@ -547,7 +542,6 @@ def DES3500(v):
 def DES3200(v):
     """
     DES-3200-series
-    :return:
     """
     return v["platform"].startswith("DES-3200")
 
@@ -555,7 +549,6 @@ def DES3200(v):
 def DGS3120(v):
     """
     DGS-3120-series
-    :return:
     """
     return v["platform"].startswith("DGS-3120")
 
@@ -563,7 +556,6 @@ def DGS3120(v):
 def DGS3400(v):
     """
     DGS-3400-series
-    :return:
     """
     return "DGS-3420" not in v["platform"] and v["platform"].startswith("DGS-34")
 
@@ -571,7 +563,6 @@ def DGS3400(v):
 def DGS3420(v):
     """
     DGS-3420-series
-    :return:
     """
     return v["platform"].startswith("DGS-3420")
 
@@ -579,7 +570,6 @@ def DGS3420(v):
 def DGS3600(v):
     """
     DGS-3600-series
-    :return:
     """
     return (
         "DGS-3610" not in v["platform"]
@@ -591,7 +581,6 @@ def DGS3600(v):
 def DGS3620(v):
     """
     DGS-3620-series
-    :return:
     """
     return v["platform"].startswith("DGS-3620")
 

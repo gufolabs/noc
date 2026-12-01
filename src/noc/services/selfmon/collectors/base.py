@@ -43,8 +43,8 @@ class BaseCollector:
     def can_run_at(self, t):
         """
         Check if collector can be run at time t
-        :param t: timestamp
-        :return:
+        Args:
+            t: timestamp
         """
         return self.next_run <= t
 
@@ -73,9 +73,9 @@ class BaseCollector:
     def pg_execute(self, sql, args=None):
         """
         Execute PostgreSQL query
-        :param sql: SQL statement
-        :param args: Additional args
-        :return:
+        Args:
+            sql: SQL statement
+            args: Additional args
         """
         cursor = connection.cursor()
         cursor.execute(sql, args)

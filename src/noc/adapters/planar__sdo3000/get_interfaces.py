@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Planar.SDO3000.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -25,7 +25,6 @@ class Script(BaseScript):
     def get_phys_ports(self):
         """
         Return optical and RF ports
-        :return:
         """
         ports = [
             {

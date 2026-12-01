@@ -76,7 +76,6 @@ class ManagedObjectSelectorLabels:
     def get_cursor(cls):
         """
         Get PostgreSQL cursor
-        :return:
         """
         if not hasattr(cls, "_cursor"):
             # Third-party modules

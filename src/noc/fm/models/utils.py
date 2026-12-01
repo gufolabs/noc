@@ -57,7 +57,8 @@ def get_alarm(alarm_id) -> ActiveAlarm | ArchivedAlarm:
 def get_severity(alarms):
     """
     Return severity CSS class name for the alarms
-    :param alarms: Single instance or list of alarms
+    Args:
+        alarms: Single instance or list of alarms
     """
 
     def f(a):

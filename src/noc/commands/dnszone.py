@@ -408,7 +408,6 @@ class Command(BaseCommand):
     def iter_tabify(cls, iter):
         """
         Replace tabs to spaces in non-quoted parts
-        :return:
         """
         for item in iter:
             if cls.has_unquoted(item, "\t"):
@@ -420,7 +419,6 @@ class Command(BaseCommand):
     def iter_strip_comments(cls, iter):
         """
         Cut comments to end of line
-        :return:
         """
         for item in iter:
             if cls.has_unquoted(item, ";"):
@@ -449,8 +447,8 @@ class Command(BaseCommand):
     def iter_zone_lines(cls, f):
         """
         Yields zone data line by line
-        :param f: File object
-        :return:
+        Args:
+            f: File object
         """
         enclosed_line = []
         for line in f:
@@ -491,7 +489,8 @@ class Command(BaseCommand):
     def iter_bind_zone_rr(self, data):
         """
         Parse bind-style zone and yields RRs
-        :param data: Zone text
+        Args:
+            data: Zone text
         """
         # ttl = None
         zone = None
@@ -577,7 +576,6 @@ class Command(BaseCommand):
     def parse_ttl(cls, line):
         """
         Parse RFC2308 TTL
-        :return:
         """
         parts = split_alnum(line.strip())
         v = 0

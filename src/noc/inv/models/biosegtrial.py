@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BioSegTrial model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -98,8 +98,6 @@ class BioSegTrial(Document):
     def _set_expires(self) -> None:
         """
         Set expires when necessary
-
-        :return:
         """
         if config.biosegmentation.processed_trials_ttl:
             self.expires = dt.datetime.now() + dt.timedelta(
@@ -109,8 +107,6 @@ class BioSegTrial(Document):
     def retry(self) -> None:
         """
         Restart trial
-
-        :return:
         """
         self.processed = None
         self.error = None

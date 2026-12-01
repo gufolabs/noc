@@ -293,9 +293,9 @@ class Command(BaseCommand):
     def update_spec(self, name, script, save=True):
         """
         Update named spec
-        :param name: Spec name
-        :param script: BaseScript instance
-        :return:
+        Args:
+            name: Spec name
+            script: BaseScript instance
         """
         # NOC modules
         from noc.dev.models.quiz import Quiz

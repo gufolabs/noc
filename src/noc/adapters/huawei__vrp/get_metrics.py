@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -250,7 +250,6 @@ class Script(GetMetricsScript):
     def get_interface_cbqos_metrics_snmp(self, metrics):
         """
         Use available SNMP Table for collecting value
-        :return:
         """
         if self.has_capability("Huawei | OID | hwCBQoSPolicyStatisticsClassifierTable"):
             self.get_interface_cbqos_metrics_policy_snmp(metrics)
@@ -383,7 +382,6 @@ class Script(GetMetricsScript):
         probe id -> {
             rtt: RTT in seconds
         }
-        :return:
         """
         oids = {}
         # stat_index = 250

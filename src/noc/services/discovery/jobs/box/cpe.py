@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # CPE check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -120,7 +120,6 @@ class CPECheck(DiscoveryCheck):
     def submit_managed_object(self, cpe: CPE):
         """
         Create ManagedObject for CPE instance
-        :return:
         """
         # Third-party modules
         from django.db.models.query_utils import Q
@@ -183,11 +182,11 @@ class CPECheck(DiscoveryCheck):
     ) -> CPE:
         """
         Ensure CPE exists and create it if not
-        :param local_id: CPE id on controller
-        :param global_id: CPE global_id (Serial or MAC)
-        :param c_type: cpe type
-        :param interface: Controller interface
-        :return:
+        Args:
+            local_id: CPE id on controller
+            global_id: CPE global_id (Serial or MAC)
+            c_type: cpe type
+            interface: Controller interface
         """
         cpe = CPE.objects.filter(
             m_Q(global_id=global_id)

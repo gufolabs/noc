@@ -93,7 +93,6 @@ class BaseReportColumn:
     def _extract(self):
         """
         Generate list of rows. Each row is a list of fields. ("id1", "row1", "row2", "row3", ...)
-        :return:
         """
         prev_id = 0
         if self.multiple_series and self.builtin_sorted:
@@ -116,7 +115,6 @@ class BaseReportColumn:
     def extract(self):
         """
         Generate list of rows. Each row is a list of fields. First value - is id
-        :return:
         """
         raise NotImplementedError
 
@@ -171,7 +169,6 @@ class BaseReportColumn:
     def get_dictionary(self, filter_unknown=False):
         """
         return Dictionary id: value
-        :return:
         """
         r = {}
         if not self._current_id:
@@ -259,8 +256,8 @@ class ReportModelFilter:
     def decode(self, formula):
         """
         Decode stat formula and return isolated set
-        :return: moss: Result Query for Object
-        :return: ids: Result id list for object
+        Returns:
+            moss: Result Query for Object ids: Result id list for object
         """
         ids = []
         moss = self.model.objects.filter()
@@ -280,9 +277,9 @@ class ReportModelFilter:
     def proccessed(self, column):
         """
         Intersect set for result
-        :param column: comma separated string stat formula.
-        Every next - intersection prev
-        :return:
+        Args:
+            column: comma separated string stat formula.
+                Every next - intersection prev
         """
         r = {}
         for c in column.split(","):
@@ -401,7 +398,6 @@ class ReportDataSource:
     def get_config(cls) -> ReportConfig:
         """
         Return ReportConfig
-        :return:
         """
         fields = cls.get_fields_list()
         return ReportConfig(
@@ -444,7 +440,6 @@ class ReportDataSource:
     def extract(self) -> Iterable[dict[str, int]]:
         """
         Generate list of rows. Each row is a list of fields. First value - is id
-        :return:
         """
         raise NotImplementedError
 
@@ -545,7 +540,6 @@ class CHTableReportDataSource(ReportDataSource):
     def get_group(self) -> tuple[list[str], list[str]]:
         """
         If set max_intervals - use variants interval
-        :return:
         """
         select, group = [], []
         if self.max_intervals:

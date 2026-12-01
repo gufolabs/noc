@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Segment MAC discovery
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -161,10 +161,12 @@ class MACDiscoveryCheck(TopologyDiscoveryCheck):
     ) -> int:
         """
         Check if if_fib belongs to uplink interface and return weght by method
-        :param mo: managed object instance
-        :param if_fib: set of managed object seen via interface
-        :param segments: Set of segment ids belonging to segment tree
-        :return: True, if uplink, False otherwise
+        Args:
+            mo: managed object instance
+            if_fib: set of managed object seen via interface
+            segments: Set of segment ids belonging to segment tree
+        Returns:
+            True, if uplink, False otherwise
         """
         for ro in if_fib:
             # Check if objects belong to same segment

@@ -45,8 +45,9 @@ class SystemTemplate(NOCModel):
     def notify_users(cls, name, users, **kwargs):
         """
         Send notifications via template to users
-        :param name: System template name
-        :param users: List of User instances or id's
+        Args:
+            name: System template name
+            users: List of User instances or id's
         """
         # Find system template by name
         try:

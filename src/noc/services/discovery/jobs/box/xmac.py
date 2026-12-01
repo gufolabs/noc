@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Extended MAC discovery
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -47,10 +47,10 @@ class XMACCheck(TopologyDiscoveryCheck):
         * Related Managed Object has exactly one `direct uplink` port
 
         Then connect given port to `direct uplink` port
-
-        :param iface: Interface instance
-        :param macs: List of MACs seen on interface
-        :param name: Optional method name
+        Args:
+            iface: Interface instance
+            macs: List of MACs seen on interface
+            name: Optional method name
         """
         name = name or "direct"
         if len(macs) != 1:
@@ -97,10 +97,10 @@ class XMACCheck(TopologyDiscoveryCheck):
         * Order objects by level in descendant order
         * Check all objects excluding last has exactly one `direct downlink` port
         * Connect all the chain by downlink-uplink
-
-        :param iface: Interface instance
-        :param macs: List of MACs seen on interface
-        :param name: Optional method name
+        Args:
+            iface: Interface instance
+            macs: List of MACs seen on interface
+            name: Optional method name
         """
         name = "chained"
         if len(macs) == 1:
@@ -179,10 +179,10 @@ class XMACCheck(TopologyDiscoveryCheck):
         * Exactly one `direct uplink` port for each object
 
         Then connect all of them to cloud
-
-        :param iface: Interface instance
-        :param macs: List of MACs seen on interface
-        :param name: Optional method name
+        Args:
+            iface: Interface instance
+            macs: List of MACs seen on interface
+            name: Optional method name
         """
         name = name or "cloud"
         # Get all downlink objects
@@ -237,9 +237,10 @@ class XMACCheck(TopologyDiscoveryCheck):
     def find_direct_uplinks(mo: ManagedObject) -> list[Interface]:
         """
         Find all `direct uplinks` interfaces for given object
-
-        :param mo: Managed Object instance
-        :returns: List of Interface instances
+        Args:
+            mo: Managed Object instance
+        Returns:
+            List of Interface instances
         """
         return [
             iface
@@ -253,9 +254,10 @@ class XMACCheck(TopologyDiscoveryCheck):
     ) -> dict[ManagedObject, tuple[list[Interface], list[Interface]]]:
         """
         For all given objects return all direct uplink/direct downlink ports
-
-        :param objects: List of Managed Objects
-        :returns: Dict of ManagedObject -> (List of direct uplinks, List of direct downlinks)
+        Args:
+            objects: List of Managed Objects
+        Returns:
+            Dict of ManagedObject -> (List of direct uplinks, List of direct downlinks)
         """
         r: dict[ManagedObject, tuple[list[Interface], list[Interface]]] = {}
         for iface in Interface.objects.filter(

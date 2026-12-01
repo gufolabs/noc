@@ -317,7 +317,8 @@ class CorrelatorService(BaseService):
     def set_root_cause(self, a: ActiveAlarm) -> bool:
         """
         Search for root cause and set, if found
-        :returns: Boolean. True, if root cause set
+        Returns:
+            Boolean. True, if root cause set
         """
         for rc in self.rca_forward[a.alarm_class.id]:
             # Check condition
@@ -337,7 +338,8 @@ class CorrelatorService(BaseService):
     def set_reverse_root_cause(self, a: ActiveAlarm) -> bool:
         """
         Set `a` as root cause for existing events
-        :return: True, if set as root
+        Returns:
+            True, if set as root
         """
         found = False
         for rc in self.rca_reverse[a.alarm_class.id]:
@@ -371,11 +373,12 @@ class CorrelatorService(BaseService):
         ```
         e:<mo id>:<alarm class id>:<value1>:...:<value N>
         ```
-
-        :param managed_object: Managed Object instance
-        :param alarm_class: Alarm Class instance
-        :param vars: Variables
-        :returns: Reference string
+        Args:
+            managed_object: Managed Object instance
+            alarm_class: Alarm Class instance
+            vars: Variables
+        Returns:
+            Reference string
         """
         if alarm_class.name == cls.AVAIL_CLS:
             return f"p:{managed_object.id}"
@@ -402,10 +405,11 @@ class CorrelatorService(BaseService):
     ) -> ActiveAlarm | None:
         """
         Try to reopen archived alarm
-
-        :param reference: Reference hash
-        :param timestamp: New alarm timestamp
-        :returns: Reopened alarm, when found, None otherwise
+        Args:
+            reference: Reference hash
+            timestamp: New alarm timestamp
+        Returns:
+            Reopened alarm, when found, None otherwise
         """
         arch = ArchivedAlarm.objects.filter(
             reference=reference,
@@ -1233,9 +1237,10 @@ class CorrelatorService(BaseService):
         """
         It takes a string ISO timestamp, converts it to a datetime object, then converts it to local timezone,
         then removes the timezone info, then returns the datetime object
-
-        :param iso_timestamp: The timestamp of the alarm in ISO format
-        :return: A datetime object
+        Args:
+            iso_timestamp: The timestamp of the alarm in ISO format
+        Returns:
+            A datetime object
         """
         if iso_timestamp:
             timestamp = parse_date(iso_timestamp)
@@ -1249,7 +1254,6 @@ class CorrelatorService(BaseService):
     def parse_object(self, oid) -> ManagedObject | None:
         """
         Resolve ManagedObject instance from message id
-        :return:
         """
         if oid.startswith("bi_id:"):
             managed_object = ManagedObject.get_by_bi_id(int(oid[6:]))
@@ -1635,13 +1639,11 @@ class CorrelatorService(BaseService):
     async def topology_rca(self, alarm: ActiveAlarm):
         """
         Topology-based RCA
-        :return:
         """
 
         def can_correlate(a1, a2):
             """
             Check if alarms can be correlated together (within corellation window)
-            :return:
             """
             return (
                 not config.correlator.topology_rca_window
@@ -1652,7 +1654,6 @@ class CorrelatorService(BaseService):
         def all_uplinks_failed(a1):
             """
             Check if all uplinks for alarm is failed
-            :return:
             """
             if not a1.uplinks:
                 return False
@@ -1664,8 +1665,6 @@ class CorrelatorService(BaseService):
             Considering all uplinks are failed.
             Uplinks are ordered according to path length.
             Return first applicable
-
-            :return:
             """
             for u in a1.uplinks:
                 na = neighbor_alarms[u]
@@ -1688,7 +1687,6 @@ class CorrelatorService(BaseService):
         def iter_downlink_alarms(a1):
             """
             Yield all downlink alarms
-            :return:
             """
             mo = a1.managed_object.id
             for na in neighbor_alarms.values():
@@ -1698,7 +1696,6 @@ class CorrelatorService(BaseService):
         def correlate_uplinks(ca: ActiveAlarm) -> bool:
             """
             Correlate with uplink alarms if all uplinks are faulty.
-            :return:
             """
             if not all_uplinks_failed(ca):
                 return False
@@ -1714,7 +1711,6 @@ class CorrelatorService(BaseService):
         def correlate_merge_downlinks(ca: ActiveAlarm) -> bool:
             """
             Donwlink merge correlation
-            :return:
             """
             if not ca.uplinks or not ca.rca_neighbors:
                 return False
@@ -1803,11 +1799,11 @@ class CorrelatorService(BaseService):
     ) -> tuple[list[ActiveAlarm], list[bytes]]:
         """
         Resolve all groups and create when necessary
-
-        :param alarm: Active Alarm to match groups
-        :param groups: Iterable of group configurations
-        :returns: Tuple of list of active group alarms
-                  and the list of the deferred group references
+        Args:
+            alarm: Active Alarm to match groups
+            groups: Iterable of group configurations
+        Returns:
+            Tuple of list of active group alarms and the list of the deferred group references
         """
         active: list[ActiveAlarm] = []
         deferred: list[bytes] = []
@@ -1867,9 +1863,9 @@ class CorrelatorService(BaseService):
         Clear group alarms from list when necessary
 
         @todo: Possible race when called from different processes
-
-        :param groups: List of group reference hashes
-        :param ts: Clear timestamp
+        Args:
+            groups: List of group reference hashes
+            ts: Clear timestamp
         """
         # Get groups summary
         r: dict[bytes, int] = {}
@@ -1913,8 +1909,8 @@ class CorrelatorService(BaseService):
     async def update_groups_summary(self, refs: Iterable[bytes]) -> None:
         """
         Recalculate summaries for all changed groups defined by references
-
-        :param refs: Iterable of group reference hashes
+        Args:
+            refs: Iterable of group reference hashes
         """
 
         def update_totals(totals, group_refs, summary):
@@ -1984,10 +1980,10 @@ class CorrelatorService(BaseService):
     def set_status(self, oid: int, status: bool, ts: dt.datetime | None = None) -> None:
         """
         Add status changes to
-        :param oid: ManagedObject Id for setting status
-        :param status: Status True/Flase
-        :param ts: Timestamp when change
-        :return:
+        Args:
+            oid: ManagedObject Id for setting status
+            status: Status True/Flase
+            ts: Timestamp when change
         """
         self.status_changes.append((oid, status, ts))
 

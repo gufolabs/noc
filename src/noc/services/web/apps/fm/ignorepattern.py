@@ -28,7 +28,6 @@ class IgnorePatternApplication(ExtDocApplication):
     def api_from_event(self, request: HttpRequest, event_id):
         """
         Create ignore pattern rule from event
-        :return:
         """
         req = self.parse_request_query(request)
         source = EventSource(req["source"])

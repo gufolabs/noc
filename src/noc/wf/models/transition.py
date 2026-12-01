@@ -212,7 +212,6 @@ class Transition(Document):
     def is_allowed(self, labels: list[str]) -> bool:
         """
         Check transition allowed
-        :return:
         """
         if not self.required_rules:
             return True
@@ -221,7 +220,6 @@ class Transition(Document):
     def on_transition(self, obj):
         """
         Called during transition
-        :return:
         """
         if self.handlers:
             logger.debug("[%s|%s|%s] Running transition handlers", obj, obj.state.name, self.label)

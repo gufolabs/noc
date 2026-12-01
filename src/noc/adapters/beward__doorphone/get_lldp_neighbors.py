@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,10 +19,10 @@ class Script(BaseScript):
     def check_timeticks(self, timetick_oid: str = "1.0.8802.1.1.2.1.2.1.0") -> int:
         """
         Get timeticks for collecting lldp.
-
-        :param timetick_oid: oid for collect timetick
-        :return: an integer value that is the number of
-        timeticks of the last access to the upstream device
+        Args:
+            timetick_oid: oid for collect timetick
+        Returns:
+            an integer value that is the number of timeticks of the last access to the upstream device
         """
         value = self.snmp.get(timetick_oid)
         return value or None

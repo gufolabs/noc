@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # AS discovery job
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -34,5 +34,4 @@ class ASDiscoveryJob(MODiscoveryJob):
     def update_alarms(self):
         """
         Disable umbrella alarms creation
-        :return:
         """

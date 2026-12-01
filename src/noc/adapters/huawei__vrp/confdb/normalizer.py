@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Huawei.VRP config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -80,7 +80,6 @@ class VRPNormalizer(BaseNormalizer):
     def normalize_vlan_id_batch(self, tokens):
         """
         vlan batch 3 99 102 401 to 448 501 to 549  format
-        :return:
         """
         r = []
         left = None

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,14 +20,12 @@ class Script(BaseScript):
         """
         For customizing. Return map sensor_name -> label.
         For sensor classification
-        :return:
         """
         return {}
 
     def get_chassis_sensors(self):
         """
         Return sensors on device chassis
-        :return:
         """
         return []
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,6 @@ class Script(GetMetricsScript):
     def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]):
         """
         Collect sensor metrics method. Configured by profile
-        :return:
         """
         # devices: Dict[int, Device] = {}  # slot -> device info
         sensor_map: dict[tuple[str, str], int] = {}

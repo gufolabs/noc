@@ -58,7 +58,6 @@ class DNSZoneDataStream(DataStream):
     def get_records(cls, zone: DNSZone):
         """
         Get zone records
-        :return:
         """
         zone_iters = [cls.iter_soa(zone)]
         if zone.type == ZONE_FORWARD:
@@ -73,7 +72,6 @@ class DNSZoneDataStream(DataStream):
     def iter_soa(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield SOA record
-        :return:
         """
 
         def dotted(s):
@@ -97,7 +95,6 @@ class DNSZoneDataStream(DataStream):
     def iter_ns(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield NS records
-        :return:
         """
         for ns in zone.ns_list:
             yield RR(zone=zone.name, name="", ttl=zone.profile.zone_ttl, type="NS", rdata=ns)
@@ -106,7 +103,6 @@ class DNSZoneDataStream(DataStream):
     def iter_forward(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield forward zone records
-        :return:
         """
         return chain(
             cls.iter_ns(zone),
@@ -120,7 +116,6 @@ class DNSZoneDataStream(DataStream):
     def iter_reverse_ipv4(cls, zone):
         """
         Yield IPv4 reverse zone
-        :return:
         """
         return chain(
             cls.iter_ns(zone),
@@ -133,7 +128,6 @@ class DNSZoneDataStream(DataStream):
     def iter_reverse_ipv6(cls, zone):
         """
         Yield IPv6 reverse zone
-        :return:
         """
         return chain(cls.iter_ns(zone), cls.iter_rr(zone), cls.iter_ipam_ptr6(zone))
 
@@ -141,7 +135,6 @@ class DNSZoneDataStream(DataStream):
     def iter_nested_ns(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield NS/A records for nested zones
-        :return:
         """
         suffix = f".{zone.name}."
         length = len(zone.name)
@@ -168,7 +161,6 @@ class DNSZoneDataStream(DataStream):
     def iter_rr(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield directly set RRs from database
-        :return:
         """
         for zr in DNSZoneRecord.objects.filter(zone=zone):
             if "/" in zr.name:
@@ -188,7 +180,8 @@ class DNSZoneDataStream(DataStream):
     def iter_ipam_a(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield A/AAAA records from IPAM
-        :return: (name, type, content, ttl, prio)
+        Returns:
+            (name, type, content, ttl, prio)
         """
         # @todo: Filter by VRF
         # @todo: Filter by profile
@@ -213,7 +206,6 @@ class DNSZoneDataStream(DataStream):
     def iter_ipam_ptr4(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield IPv4 PTR records from IPAM
-        :return:
         """
 
         def ptr(a):
@@ -242,8 +234,8 @@ class DNSZoneDataStream(DataStream):
     def iter_ipam_ptr6(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield IPv6 PTR records from IPAM
-        :return: (name, type, content, ttl, prio)
-        :return:
+        Returns:
+            (name, type, content, ttl, prio)
         """
         origin_length = (len(zone.name) - 8 + 1) // 2
         for a in Address.objects.filter(afi="6").extra(
@@ -261,7 +253,6 @@ class DNSZoneDataStream(DataStream):
     def iter_missed_ns_a(cls, zone: DNSZone) -> Iterable[RR]:
         """
         Yield missed A record for NS'es
-        :return:
         """
         suffix = f".{zone.name}."
         # Create missed A records for NSses from zone
@@ -288,7 +279,6 @@ class DNSZoneDataStream(DataStream):
     def iter_classless_delegation(cls, zone: DNSZone) -> RR:
         """
         Yield classless zone delegations
-        :return:
         """
         # Range delegations
         for r in AddressRange.objects.filter(action="D").extra(
@@ -347,8 +337,6 @@ class DNSZoneDataStream(DataStream):
     def on_change(cls, data):
         """
         DNS Zone changed, increase serial
-
-        :return:
         """
         zone = DNSZone.objects.filter(id=data["id"])[:1]
         if not zone:

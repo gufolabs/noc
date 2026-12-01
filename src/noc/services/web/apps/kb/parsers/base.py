@@ -48,8 +48,6 @@ class BaseParser:
         KB<n> - Link to Knowledge Base article <n>
         TT<n> - Link to Trouble Ticket <n>
         attach:<name> - Link to attachment <name>
-
-        :return:
         """
         if text is None:
             text = link

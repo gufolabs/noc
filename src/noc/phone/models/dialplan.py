@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DialPlan model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -46,7 +46,6 @@ class DialPlan(Document):
     def get_category(self, number):
         """
         Returns number category for a number
-        :return:
         """
         from .numbercategory import NumberCategory
 

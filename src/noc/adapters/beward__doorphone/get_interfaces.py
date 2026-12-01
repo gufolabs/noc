@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,11 +24,11 @@ class Script(BaseScript):
     def get_correct_result(self, mib: str, mapper: dict | None = None) -> dict:
         """
         Returns dict in the form {ifindex: value}
-
-        :params:
-            mib - oid to get the value
-            mapper - mapper for ifType data
-        :return: dict with data
+        Args:
+            mib: OID to get the value from
+            mapper: Mapper for ifType data
+        Returns:
+            dict with data
         """
 
         result = {}
@@ -43,10 +43,10 @@ class Script(BaseScript):
     def get_correct_mac(self, mib: str) -> dict:
         """
         Returns dict in the form {ifindex: mac}
-
-        :params:
-            mib - oid to get the mac
-        :return: dict with data
+        Args:
+            mib: OID to get the MAC address from
+        Returns:
+            dict with data
         """
 
         result = {}

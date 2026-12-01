@@ -75,9 +75,8 @@ class IfDescPatterns(Document):
     def iter_match(self, s: str) -> Iterable[dict[str, str]]:
         """
         Match patterns against string yield all matching groups
-
-        :param s: Input string
-        :return:
+        Args:
+            s: Input string
         """
         for rule in self.patterns:
             if not rule.is_active:

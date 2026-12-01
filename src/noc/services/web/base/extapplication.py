@@ -78,8 +78,10 @@ class ExtApplication(Application):
     def apply_bulk_fields(self, data):
         """
         Pass data through bulk_field_* handlers to enrich instance_to_dict result
-        :param data: dict or list of dicts
-        :return: dict or list of dicts
+        Args:
+            data: dict or list of dicts
+        Returns:
+            dict or list of dicts
         """
         if not self.bulk_fields:
             return data
@@ -175,10 +177,7 @@ class ExtApplication(Application):
         raise NotImplementedError
 
     def parse_request_query(self, request) -> dict[str, Any]:
-        """
-
-        :return:
-        """
+        """ """
         if request.method != "POST":
             q = {str(k): v[0] if len(v) == 1 else v for k, v in request.GET.lists()}
         elif self.site.is_json(request.META.get("CONTENT_TYPE")):
@@ -315,7 +314,6 @@ class ExtApplication(Application):
         """
         Finally process list_data result. Override to enrich with
         additional fields
-        :return:
         """
         return self.apply_bulk_fields(data)
 

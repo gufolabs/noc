@@ -377,8 +377,8 @@ class ClassifierService(BaseService):
         Args:
             event: Event to classify
             raw_vars: Resolved vars
-            mo: Target ManagedObject
-        :returns: Classification status (CR_*)
+        Returns:
+            Classification status (CR_*)
         """
         metrics[E_SRC_METRICS.get(event.type.source)] += 1
         # Get matched event class
@@ -529,8 +529,9 @@ class ClassifierService(BaseService):
         Args:
             event: Event Instance
             event_config: EventConfig Instance
-            event_vars:
-        Return: True, if event is duplication of existent one
+            event_vars: Resolved event vars
+        Returns:
+            True, if event is duplication of existent one
         """
         if "dedup" not in event_config.filters:
             return False

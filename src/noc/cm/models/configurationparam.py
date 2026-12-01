@@ -342,7 +342,8 @@ class ConfigurationParam(Document):
     def has_scope(self, name: str) -> bool:
         """
         Check Param has scope
-        :param name: Scope name
+        Args:
+            name: Scope name
         """
         if not self.has_required_scopes:
             return True

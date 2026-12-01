@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # WhoisOriginRoute model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,8 +34,10 @@ class WhoisOriginRoute(Document):
     def upload(cls, data):
         """
         Replace cache with the new data
-        :param data: List of {origin:, routes:}
-        :return: Number of inserted records
+        Args:
+            data: List of {origin:, routes:}
+        Returns:
+            Number of inserted records
         """
         c = cls._get_collection()
         c.drop()

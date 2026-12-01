@@ -210,8 +210,10 @@ class Command(BaseCommand):
     def get_next_timestamp(interval, offset=0.0, ts=None):
         """
         Calculate next timestamp
-        :param ts: current timestamp
-        :return: datetime object
+        Args:
+            ts: current timestamp
+        Returns:
+            datetime object
         """
         if not ts:
             ts = time.time()
@@ -295,7 +297,6 @@ class Command(BaseCommand):
     def get_task_count():
         """
         Calculate discovery tasks
-        :return:
         """
         # Third-party modules
         from django.db import connection
@@ -330,7 +331,6 @@ class Command(BaseCommand):
     def get_job_avg():
         """
         Calculate average time execute discovery job
-        :return:
         """
         job_map = {
             "noc.services.discovery.jobs.periodic.job.PeriodicDiscoveryJob": "periodic",
@@ -355,11 +355,10 @@ class Command(BaseCommand):
     ):
         """
         Calculate Resource needed job
-        :param device_count: Count active device
-        :param box_interval: Box discovery interval
-        :param periodic_interval: Periodic discovery interval
-        :param
-        :return:
+        Args:
+            device_count: Count active device
+            box_interval: Box discovery interval
+            periodic_interval: Periodic discovery interval
         """
 
         if device_count:

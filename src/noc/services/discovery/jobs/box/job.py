@@ -175,7 +175,6 @@ class BoxDiscoveryJob(MODiscoveryJob):
     def is_confdb_required(self):
         """
         Check if ConfDB is required by checks
-        :return:
         """
         mo = self.object
         mop = self.object.object_profile

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Object segmentation
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -44,7 +44,6 @@ class SegmentationCheck(DiscoveryCheck):
     def segmentation(self, if_map):
         """
         Perform segmentation of seen objects
-        :return:
         """
         sp = self.object.get_autosegmentation_policy()
         max_level = self.object.object_profile.autosegmentation_level_limit

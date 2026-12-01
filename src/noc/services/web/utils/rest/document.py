@@ -38,7 +38,6 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
     def queryset(cls, user: User) -> QuerySet:
         """
         Get django's queryset adjusted to current user
-        :return:
         """
         return cls.model.objects.all()
 
@@ -54,7 +53,6 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
     ) -> list[SummaryItem]:
         """
         Calculate total amount of items, satisfying criteria
-        :return:
         """
         if field not in self.model._fields:
             raise HTTPException(

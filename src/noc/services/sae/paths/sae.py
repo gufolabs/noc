@@ -106,12 +106,13 @@ class SAEAPI(JSONRPCAPI):
     ):
         """
         Execute SA script against ManagedObject
-        :param object_id: Managed Object id
-        :param script: Script name (Either with or without profile)
-        :param args: Dict with input arguments
-        :param timeout: Script timeout in seconds
-        :param streaming: Send script result to stream
-        :param return_metrics: Return execution metrics with result
+        Args:
+            object_id: Managed Object id
+            script: Script name (Either with or without profile)
+            args: Dict with input arguments
+            timeout: Script timeout in seconds
+            streaming: Send script result to stream
+            return_metrics: Return execution metrics with result
         """
         # Resolve object data
         data = self.get_object_data(object_id)

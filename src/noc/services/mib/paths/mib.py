@@ -48,8 +48,10 @@ class MIBAPI(JSONRPCAPI):
     def get_path(self, name):
         """
         Get Full file path for MIB name
-        :param name: MIB name
-        :return: path
+        Args:
+            name: MIB name
+        Returns:
+            path
         """
         return str(Path(config.path.mib_path) / f"{name}.mib")
 
@@ -57,8 +59,8 @@ class MIBAPI(JSONRPCAPI):
     def get_text(self, name):
         """
         Get MIB text
-        :param name: MIB name
-        :return:
+        Args:
+            name: MIB name
         """
         path = self.get_path(name)
         if Path(path).exists():
@@ -70,8 +72,8 @@ class MIBAPI(JSONRPCAPI):
     def compile(self, data):
         """
         Compile MIB, upload to database and store MIB file
-        :param data: MIB text
-        :return:
+        Args:
+            data: MIB text
         """
         if config.path.smilint and Path(config.path.smilint).exists():
             smilint_path = config.path.smilint
@@ -229,7 +231,6 @@ class MIBAPI(JSONRPCAPI):
     def lookup(self, oid):
         """
         Convert oid to symbolic name and vise versa
-        :return:
         """
         if self.rx_oid.match(oid):
             # oid -> name

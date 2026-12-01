@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MAC Check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -105,8 +105,10 @@ class MACCheck(DiscoveryCheck):
     def build_seen_objects(self, if_mac):
         """
         Build seen_objects artefact
-        :param if_mac: interface -> [macs]
-        :return: interface -> [managed objects]
+        Args:
+            if_mac: interface -> [macs]
+        Returns:
+            interface -> [managed objects]
         """
         # Resolve MACs
         all_macs = reduce(lambda x, y: x | y, if_mac.values())

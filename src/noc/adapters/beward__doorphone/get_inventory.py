@@ -18,8 +18,8 @@ class Script(BaseScript):
     def get_sensors(self) -> list:
         """
         Returns sensors for execute_snmp function
-
-        :return: list[dict] sensors
+        Returns:
+            list[dict] sensors
         """
 
         door_sensor_map = {

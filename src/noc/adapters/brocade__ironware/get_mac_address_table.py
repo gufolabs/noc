@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.IronWare.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,7 +22,6 @@ class Script(BaseScript):
     def parse_mac_table(self, s):
         """
         Parse MAC address table
-        :return:
         """
         r = []
         for line in s.splitlines():

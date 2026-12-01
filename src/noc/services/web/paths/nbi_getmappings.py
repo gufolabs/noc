@@ -136,11 +136,11 @@ class GetMappingsAPI(NBIAPI):
     def do_mapping(self, scope, local_ids=None, remote_system=None, remote_ids=None):
         """
         Perform mapping
-        :param scope: scope name
-        :param local_ids: List of Local id
-        :param remote_system: Remote system id
-        :param remote_ids: List of Id from remote system
-        :return:
+        Args:
+            scope: scope name
+            local_ids: List of Local id
+            remote_system: Remote system id
+            remote_ids: List of Id from remote system
         """
 
         def format_obj(o):

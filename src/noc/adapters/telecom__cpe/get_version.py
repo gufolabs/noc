@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Telecom.CPE.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -31,8 +31,8 @@ class Script(BaseScript):
         version: OpenWrt 21.02.7 r16847-f8282da11e
         attributes:
             kernel: 5.4.238
-
-        :return: platform, version, attributes
+        Returns:
+            platform, version, attributes
         """
         platform, version, attributes = None, None, {}
         match = self.rx_bt_param.match(oid)

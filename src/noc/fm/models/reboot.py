@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Uptime report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -44,9 +44,10 @@ class Reboot(Document):
         """
         Register reboot.
         Populated via Uptime.register(...)
-        :param managed_object: Managed object reference
-        :param ts: Recover time
-        :param last: Last seen time
+        Args:
+            managed_object: Managed object reference
+            ts: Recover time
+            last: Last seen time
         """
         oid = managed_object.id
         ts = ts or dt.datetime.now()

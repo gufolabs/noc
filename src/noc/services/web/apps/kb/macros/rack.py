@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # rack macro
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -205,7 +205,6 @@ class Allocation:
     def to_html(self):
         """
         Render allocation's cell
-        :return:
         """
         r = []
         if self.id:

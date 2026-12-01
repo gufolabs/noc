@@ -187,6 +187,5 @@ class ServiceStub:
     def get_slot_limits(slot_name):
         """
         Get slot count
-        :return:
         """
         return asyncio.run(dcs.get_slot_limit(slot_name))

@@ -445,8 +445,8 @@ class InterfaceCheck(PolicyDiscoveryCheck):
     def cleanup_forwarding_instances(self, fi: list[str]):
         """
         Delete hanging forwarding instances
-        :param fi: generator yielding instance names
-        :return:
+        Args:
+            fi: generator yielding instance names
         """
         db_fi: set[str] = {
             i["name"]
@@ -722,8 +722,6 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         """
         Collation is the process of binding between physical and logical inventory.
         I.e. assigning interface names to inventory slots.
-
-        :returns:
         """
 
         def path_to_str(p):

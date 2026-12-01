@@ -44,7 +44,6 @@ class Rule:
         Diff nodes config - update configs only
         Diff graph nodes or structure - rebuld Card Rules
         Diff condition - rebuild or remove Card Rules
-        :return:
         """
         r = []
         if {n.name for n in self.graph_config.nodes} != {n.name for n in rule.graph_config.nodes}:
@@ -59,7 +58,6 @@ class Rule:
     def update_config(self, configs: dict[str, dict[str, Any]]) -> set[str]:
         """
         Update node config, return changed node
-        :return:
         """
         update_configs = set()
         for node_id in configs:

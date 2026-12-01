@@ -3,7 +3,7 @@
 # OS:     MBAN
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -70,8 +70,6 @@ class Profile(BaseProfile):
         --------------------------------------------------------------- -----------------
         6     ADSL2+(SGN)   UTA6044AD   UTA6044AD09N  Z08092012G      In Service
         --------------------------------------------------------------------------------
-
-        :return:
         """
         c = self.rx_board.findall(script.cli("show board", cached=True))
         if c:

@@ -36,7 +36,6 @@ class Script(BaseScript):
     def execute_ubr(self):
         """
         Cisco uBR7100, uBR7200, uBR7200VXR, uBR10000 Series
-        :return:
         """
         vlans = self.cli("show running-config | include cable dot1q-vc-map")
         return [
@@ -52,8 +51,8 @@ class Script(BaseScript):
         """
         18xx/28xx/36xx/37xx/38xx/72xx/73xx/75xx/107xx with EtherSwitch module;
         C17xx, C18XX, C26xx, C29xx, C39xx, C8xx series
-
-        :return:
+        Raises:
+            NotSupportedError: if the device does not support vlan-switch commands
         """
         try:
             vlans = self.cli("show vlan-switch")

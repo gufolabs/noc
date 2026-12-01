@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Dashboard storage
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -145,8 +145,8 @@ class Dashboard(Document):
         """
         Clean access rights
         update2 = {"$push": {"access": {"$each": [{"user": i.user.id, "level": i.level} for i in items]}}}
-        :param item: All, user, group
-        :return:
+        Args:
+            item: All, user, group
         """
         match = {"_id": self.id}
         if item == "user":

@@ -148,7 +148,6 @@ class Events(Model):
     def check_old_schema(cls, connect: ClickhouseClient, table_name: str) -> bool:
         """
         Check syntax
-        :return:
         """
         c1 = super().check_old_schema(connect=connect, table_name=table_name)
         # Check repeat_hash column

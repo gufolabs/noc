@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Platform
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -172,9 +172,9 @@ class Platform(Document):
     def ensure_platform(cls, vendor, name, strict=False, labels=None):
         """
         Get or create platform by vendor and code
-        :param strict: Return None if platform is not found
-        :param labels: List of platform labels
-        :return:
+        Args:
+            strict: Return None if platform is not found
+            labels: List of platform labels
         """
         # Try to find platform
         q = Q(vendor=vendor.id, name=name) | Q(vendor=vendor.id, aliases=name)
@@ -212,7 +212,6 @@ class Platform(Document):
     def is_end_of_sale(self):
         """
         Check if platform reached end-of-sale mark
-        :return:
         """
         if not self.end_of_sale:
             return False
@@ -222,7 +221,6 @@ class Platform(Document):
     def is_end_of_support(self):
         """
         Check if platform reached end-of-support mark
-        :return:
         """
         deadline = []
         if self.end_of_support:
@@ -236,8 +234,8 @@ class Platform(Document):
     def merge_platform(self, alias):
         """
         Merge *alias* platform
-        :param alias: platform name
-        :return:
+        Args:
+            alias: platform name
         """
         ap = Platform.objects.filter(vendor=self.vendor.id, name=alias).first()
         if not ap:

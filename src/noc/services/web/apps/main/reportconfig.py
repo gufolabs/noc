@@ -91,7 +91,6 @@ class ReportConfigApplication(ExtDocApplication):
     ) -> list:
         """
         Get columns filter
-        :return:
         """
         r = []
         checked = checked or {}
@@ -274,10 +273,7 @@ class ReportConfigApplication(ExtDocApplication):
 
     @api.get(r"^(?P<report_id>\S+)/run/$", access="run")
     def api_report_run(self, request: HttpRequest, report_id: str):
-        """
-
-        :return:
-        """
+        """ """
         q = {str(k): v[0] if len(v) == 1 else v for k, v in request.GET.lists()}
         report: Report = self.get_object_or_404(Report, id=report_id)
         report_engine = ReportEngine(

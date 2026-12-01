@@ -129,11 +129,9 @@ class Profile(BaseProfile):
     @staticmethod
     def parse_table(block, part_name=None):
         """
-        :param part_name: If not None - part name not on block
-        :type part_name: str
-        :param block: Block with table
-        :type block: str
-        :return:
+        Args:
+            part_name: If not None - part name not on block
+            block: Block with table
         """
         r = {}
         is_table = False

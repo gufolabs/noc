@@ -59,7 +59,6 @@ class MonitorApplication(ObjectListApplication):
     def bulk_field_managed_object(self, data):
         """
         Apply managed objects field
-        :return:
         """
         mo_ids = [x["id"] for x in data]
         if not mo_ids:

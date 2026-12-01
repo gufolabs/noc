@@ -104,8 +104,8 @@ class ConfigParamCheck(DiscoveryCheck):
     def get_param_data_confdb(self, o: Object) -> list[ParamData]:
         """
         Getting Config Param Data from ConfDB
-        :param o: Chassis Object
-        :return:
+        Args:
+            o: Chassis Object
         """
         self.logger.debug("Getting ParamData from ConfDB")
         confdb = self.get_confdb()
@@ -117,8 +117,8 @@ class ConfigParamCheck(DiscoveryCheck):
     def get_param_data_artifact(self, o: Object) -> list[tuple[Object, list[ParamData]]]:
         """
         Getting Config Param Data from Artifacts
-        :param o: Chassis Object
-        :return:
+        Args:
+            o: Chassis Object
         """
         self.logger.debug("Getting ParamData from Artifacts")
         o_artifacts: dict[str, list[dict[str, Any]]] = self.get_artefact("object_param_artifacts")
@@ -136,8 +136,8 @@ class ConfigParamCheck(DiscoveryCheck):
     def get_param_data_script(self, o: Object) -> list[ParamData]:
         """
         Getting Config Param Data from script
-        :param o: Chassis Object
-        :return:
+        Args:
+            o: Chassis Object
         """
         self.logger.debug("Getting ParamData from script")
         if self.get_param_script not in self.object.scripts:

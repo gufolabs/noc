@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Uptime report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -50,9 +50,11 @@ class Uptime(Document):
     def register(cls, managed_object: ManagedObject, uptime: int) -> dt.datetime | None:
         """
         Register uptime
-        :param managed_object: Managed object reference
-        :param uptime: Registered uptime in seconds
-        :returns: Reboot timestamp if detected, None otherwise
+        Args:
+            managed_object: Managed object reference
+            uptime: Registered uptime in seconds
+        Returns:
+            Reboot timestamp if detected, None otherwise
         """
         if not uptime:
             return None

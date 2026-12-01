@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Full-text search index
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -61,7 +61,8 @@ class TextIndex(Document):
     def get_object(self):
         """
         Return object instance
-        :returns: Object instance or None
+        Returns:
+            Object instance or None
         """
         return get_object(self.model, self.object)
 

@@ -25,10 +25,6 @@ class ReportDiscoveryProblem:
     """Report for MO links detail"""
 
     def __init__(self, mos, avail_only=False, match=None) -> None:
-        """
-
-        :type mos: ManagedObject.objects.filter()
-        """
         self.mo_ids = list(mos.values_list("id", flat=True))
         if avail_only:
             status = ManagedObject.get_statuses(self.mo_ids)
@@ -39,12 +35,11 @@ class ReportDiscoveryProblem:
         self.pipelines = {}
         self.match = match
 
-    def pipeline(self, match=None):
+    def pipeline(self, match: dict | None = None):
         """
         Generate pipeline for request
-        :param match: Match filter
-        :type match: dict
-        :return:
+        Args:
+            match: Match filter
         """
         discovery = "noc.services.discovery.jobs.box.job.BoxDiscoveryJob"
         pipeline = [

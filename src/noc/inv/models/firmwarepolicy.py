@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Firmware Policy
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -163,9 +163,10 @@ class FirmwarePolicy(Document):
     def get_recommended_version(cls, platform):
         """
         Get recommended version for  platform
-
-        :param platform: Platform instance
-        :return: Version string or None
+        Args:
+            platform: Platform instance
+        Returns:
+            Version string or None
         """
         if not platform:
             return None
@@ -184,7 +185,6 @@ class FirmwarePolicy(Document):
     def is_fw_match(self, firmware: Firmware):
         """
         Check if firmware match Policy
-        :return:
         """
         if not firmware:
             return True
@@ -200,10 +200,7 @@ class FirmwarePolicy(Document):
     def get_effective_policies(
         cls, version: Firmware, platform: Platform | None = None
     ) -> list[FirmwarePolicy]:
-        """
-
-        :return:
-        """
+        """ """
         if not version:
             return []
         q = Q(platform__exists=False)

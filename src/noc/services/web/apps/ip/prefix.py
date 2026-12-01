@@ -60,7 +60,6 @@ class PrefixApplication(StateMixin, ExtModelApplication):
     def api_suggest_free(self, request: HttpRequest, prefix_id):
         """
         Suggest free blocks of different sizes
-        :return:
         """
         prefix = self.get_object_or_404(Prefix, id=int(prefix_id))
         suggestions = []

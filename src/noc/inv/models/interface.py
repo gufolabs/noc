@@ -270,7 +270,6 @@ class Interface(DocumentCapsMixin, Document):
     def link(self):
         """
         Return Link instance or None
-        :return:
         """
         if self.type == "aggregated":
             q = {"interfaces__in": [self.id] + [i.id for i in self.lag_members]}
@@ -282,7 +281,8 @@ class Interface(DocumentCapsMixin, Document):
     def is_linked(self):
         """
         Check interface is linked
-        :returns: True if interface is linked, False otherwise
+        Returns:
+            True if interface is linked, False otherwise
         """
         if self.type == "aggregated":
             # Speedup query for labels because self.lag_members very slow
@@ -341,16 +341,16 @@ class Interface(DocumentCapsMixin, Document):
         """
         Create p-t-p link with other interface
         Raise ValueError if either of interface already connected.
-        :param other: Other Iface for link
-        :param method: Linking method
-        :type other: Interface
-        :returns: Link instance
+        Args:
+            other: Other Iface for link
+            method: Linking method
+        Returns:
+            Link instance
         """
 
         def link_mismatched_lag(agg, phy):
             """
             Try to link LAG to physical interface
-            :return:
             """
             l_members = [i for i in agg.lag_members if i.oper_status]
             if len(l_members) > 1:
@@ -533,8 +533,10 @@ class Interface(DocumentCapsMixin, Document):
         #3 IPv4 query - if query is valid IPv4 address
         #4 IPv4 prefix - if query is valid prefix from /16 to /32 (192.168.0.0/16, 192.168.0.0/g, 192.168.0.0/-1)
         #5 Discovery ID query - Find on MAC Discovery ID
-        :param query: Query from __query request field
-        :return: Django Q filter (Use it: ManagedObject.objects.filter(q))
+        Args:
+            query: Query from __query request field
+        Returns:
+            Django Q filter (Use it: ManagedObject.objects.filter(q))
         """
         # NOC modules
         from noc.inv.models.subinterface import SubInterface
@@ -604,7 +606,6 @@ class Interface(DocumentCapsMixin, Document):
     ) -> Iterable[MetricCollectorConfig]:
         """
         Return metric settings
-        :return:
         """
         # NOC modules
         from noc.inv.models.subinterface import SubInterface

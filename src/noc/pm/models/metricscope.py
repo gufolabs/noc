@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MetricScope model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -224,7 +224,6 @@ class MetricScope(Document):
     def get_create_sql(self):
         """
         Get CREATE TABLE SQL statement
-        :return:
         """
         # Key Fields
         kf = [f.field_name for f in self.key_fields]
@@ -250,7 +249,6 @@ class MetricScope(Document):
     def get_create_distributed_sql(self):
         """
         Get CREATE TABLE for Distributed engine
-        :return:
         """
         return f"CREATE TABLE IF NOT EXISTS {self._get_distributed_db_table()} AS {self._get_raw_db_table()} ENGINE = Distributed({config.clickhouse.cluster}, {config.clickhouse.db}, {self._get_raw_db_table()})"
 
@@ -311,7 +309,8 @@ class MetricScope(Document):
     def ensure_table(self, connect=None, allow_type: bool = False):
         """
         Ensure table is exists
-        :return: True, if table has been changed
+        Returns:
+            True, if table has been changed
         """
         # NOC modules
         from noc.core.clickhouse.connect import connection
@@ -319,7 +318,6 @@ class MetricScope(Document):
         def ensure_column(table_name, column):
             """
             If path not exists on column - new schema
-            :return:
             """
             return bool(
                 ch.execute(
@@ -430,7 +428,6 @@ class MetricScope(Document):
     def _get_to_path_code(self) -> str:
         """
         Generate to_path() body
-        :return:
         """
         p_labels = [(label.label, label.is_required) for label in self.labels if label.is_path]
         r = ["def thunk(labels):"]
@@ -464,7 +461,6 @@ class MetricScope(Document):
     def _get_to_path(self) -> Callable[[list[str]], list[str]]:
         """
         Generate label -> path function for scope
-        :return:
         """
         fn = to_path_code.get(self.name)
         if not fn:

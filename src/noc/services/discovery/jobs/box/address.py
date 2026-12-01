@@ -64,7 +64,8 @@ class AddressCheck(DiscoveryCheck):
     def get_addresses(self):
         """
         Discover addresses
-        :return: dict of (vpn_id, address) => DiscoveredAddress
+        Returns:
+            dict of (vpn_id, address) => DiscoveredAddress
         """
         # vpn_id, address => DiscoveredAddress
         addresses = {}
@@ -85,7 +86,6 @@ class AddressCheck(DiscoveryCheck):
     def sync_addresses(self, addresses):
         """
         Apply addresses to database
-        :return:
         """
         # vpn_id -> [address, ]
         vrf_addresses = defaultdict(list)
@@ -135,9 +135,11 @@ class AddressCheck(DiscoveryCheck):
     ) -> dict[tuple[str, IP], DiscoveredAddress]:
         """
         Apply list of discovered addresses to addresses dict
-        :param addresses: dict of (vpn_id, address) => DiscoveredAddress
-        :param discovered_addresses: List of [DiscoveredAddress]
-        :returns: Resulted addresses
+        Args:
+            addresses: dict of (vpn_id, address) => DiscoveredAddress
+            discovered_addresses: List of [DiscoveredAddress]
+        Returns:
+            Resulted addresses
         """
         for address in discovered_addresses:
             norm_address = IP.expand(address.address)
@@ -160,7 +162,6 @@ class AddressCheck(DiscoveryCheck):
     def get_interface_addresses(self) -> list[DiscoveredAddress]:
         """
         Get addresses from interface discovery artifact
-        :return:
         """
 
         def get_vpn_id(vpn_id):
@@ -197,7 +198,6 @@ class AddressCheck(DiscoveryCheck):
     def get_management_addresses(self) -> list[DiscoveredAddress]:
         """
         Get addresses from ManagedObject management
-        :return:
         """
         if not self.object.object_profile.address_profile_management:
             self.logger.info(
@@ -224,7 +224,6 @@ class AddressCheck(DiscoveryCheck):
     def get_dhcp_addresses(self) -> list[DiscoveredAddress]:
         """
         Return addresses from DHCP leases
-        :return:
         """
 
         def get_vpn_id(ip):
@@ -310,15 +309,14 @@ class AddressCheck(DiscoveryCheck):
         Check which method is preferable
 
         Preference order: interface, management, neighbor
-        :return:
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
     def create_address(self, address: DiscoveredAddress):
         """
         Create new address
-        :param address: DiscoveredAddress instance
-        :return:
+        Args:
+            address: DiscoveredAddress instance
         """
         if self.is_ignored_address(address):
             return
@@ -362,9 +360,9 @@ class AddressCheck(DiscoveryCheck):
     def apply_address_changes(self, address: Address, discovered_address: DiscoveredAddress):
         """
         Apply address changes and send signals
-        :param address: Address instance
-        :param discovered_address: DiscoveredAddress instance
-        :return:
+        Args:
+            address: Address instance
+            discovered_address: DiscoveredAddress instance
         """
         if self.is_ignored_address(discovered_address):
             return
@@ -423,9 +421,9 @@ class AddressCheck(DiscoveryCheck):
     def has_address_permission(self, vrf: VRF, address: DiscoveredAddress) -> bool:
         """
         Check discovery has permission to manipulate address
-        :param vrf: VRF instance
-        :param address: DiscoveredAddress instance
-        :return:
+        Args:
+            vrf: VRF instance
+            address: DiscoveredAddress instance
         """
         parent = Prefix.get_parent(vrf, "6" if ":" in address.address else "4", address.address)
         if parent:
@@ -435,8 +433,10 @@ class AddressCheck(DiscoveryCheck):
     def get_address_name(self, address: DiscoveredAddress) -> str | None:
         """
         Render address name
-        :param address: DiscoveredAddress instance
-        :return: Rendered name
+        Args:
+            address: DiscoveredAddress instance
+        Returns:
+            Rendered name
         """
         if address.profile.name_template:
             name = address.profile.name_template.render_subject(
@@ -448,8 +448,10 @@ class AddressCheck(DiscoveryCheck):
     def get_address_fqdn(self, address: DiscoveredAddress) -> str | None:
         """
         Render address name
-        :param address: DiscoveredAddress instance
-        :return: Rendered name or None
+        Args:
+            address: DiscoveredAddress instance
+        Returns:
+            Rendered name or None
         """
         if address.profile.fqdn_template:
             fqdn = address.profile.fqdn_template.render_subject(
@@ -482,9 +484,9 @@ class AddressCheck(DiscoveryCheck):
     def ensure_afi(self, vrf, address):
         """
         Ensure VRF has appropriate AFI enabled
-        :param vrf: VRF instance
-        :param address: DiscoveredAddress instance
-        :return:
+        Args:
+            vrf: VRF instance
+            address: DiscoveredAddress instance
         """
         if ":" in address.address:
             # IPv6
@@ -500,8 +502,10 @@ class AddressCheck(DiscoveryCheck):
     def is_ignored_address(self, address: DiscoveredAddress):
         """
         Check address should be ignored
-        :param address: DiscoveredAddress instance
-        :return: boolean
+        Args:
+            address: DiscoveredAddress instance
+        Returns:
+            boolean
         """
         return (
             address.mac == "FF:FF:FF:FF:FF:FF"
@@ -514,7 +518,6 @@ class AddressCheck(DiscoveryCheck):
     def fire_seen(self, address: Address):
         """
         Fire `seen` event and process `seen_propagation_policy`
-        :return:
         """
         address.fire_event("seen")
         if address.profile.seen_propagation_policy == "D":
@@ -524,7 +527,6 @@ class AddressCheck(DiscoveryCheck):
     def propagate_seen(self, prefix):
         """
         Propagate `seen` through prefix hierarchy
-        :return:
         """
         if prefix.id in self.propagated_prefixes:
             return  # Already processed

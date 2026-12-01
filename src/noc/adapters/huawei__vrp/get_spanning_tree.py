@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,8 +20,8 @@ class Script(BaseScript):
     def get_ports_attrs(self):
         """
         Get port attributes (Link type and edge status)
-        :return: hash of instance_id -> port -> {link_type: , edge, role,
-            status}
+        Returns:
+            hash of instance_id -> port -> {link_type: , edge, role, status}
         """
         cli_stp = self.cli("display stp brief")
         if self.rx_stp_disabled.search(cli_stp):

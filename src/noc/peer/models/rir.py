@@ -50,8 +50,6 @@ class RIR(NOCModel):
     def update_rir_db(self, data, maintainer=None):
         """
         Update RIR's database API and returns report
-
-        :return:
         """
         rir = "RIPE" if self.name == "RIPE NCC" else self.name
         return getattr(self, f"update_rir_db_{rir}")(data, maintainer)
@@ -59,7 +57,6 @@ class RIR(NOCModel):
     def update_rir_db_RIPE(self, data, maintainer):
         """
         RIPE NCC Update API
-        :return:
         """
         data = [x for x in data.split("\n") if x]  # Strip empty lines
         if maintainer.password:

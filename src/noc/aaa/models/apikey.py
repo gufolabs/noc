@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # APIKey model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -80,9 +80,11 @@ class APIKey(Document):
     def get_name_and_access(cls, key, ip=None):
         """
         Return access settings for key and key name
-        :param key: API key
-        :param ip: IP address to check against ACL
-        :return: (Name, [(api, role), ...]. Name is None for denied permissions
+        Args:
+            key: API key
+            ip: IP address to check against ACL
+        Returns:
+            (Name, [(api, role), ...]. Name is None for denied permissions
         """
         # Find key
         doc = cls._get_collection().find_one({"key": key})
@@ -113,9 +115,11 @@ class APIKey(Document):
     def get_access(cls, key, ip=None):
         """
         Return access settings for key
-        :param key: API key
-        :param ip: IP address to check against ACL
-        :return: List of (api, role). Empty list for denied permissions
+        Args:
+            key: API key
+            ip: IP address to check against ACL
+        Returns:
+            List of (api, role). Empty list for denied permissions
         """
         return cls.get_name_and_access(key, ip)[1]
 
@@ -123,9 +127,11 @@ class APIKey(Document):
     def get_access_str(cls, key, ip=None):
         """
         Return access settings as string
-        :param key: API key
-        :param ip: IP address to check against ACL
-        :return: String of '<api>:<role>,<api>:<role>,...'
+        Args:
+            key: API key
+            ip: IP address to check against ACL
+        Returns:
+            String of '<api>:<role>,<api>:<role>,...'
         """
         return str(",".join("{}:{}".format(*a) for a in cls.get_name_and_access(key, ip)[1]))
 
@@ -133,9 +139,9 @@ class APIKey(Document):
     def get_name_and_access_str(cls, key, ip=None):
         """
         Return key name and access settings as string
-        :param key: API key
-        :param ip: IP address to check against ACL
-        :return:
+        Args:
+            key: API key
+            ip: IP address to check against ACL
         """
         name, permissions = cls.get_name_and_access(key, ip)
         if not name:

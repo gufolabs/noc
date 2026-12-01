@@ -98,7 +98,6 @@ class Command(BaseCommand):
     def handle_add(self, *args, **options):
         """
         Add link
-        :return:
         """
         if len(args) != 2:
             msg = "Usage: ./noc link --add <iface1> <iface2>"
@@ -119,7 +118,6 @@ class Command(BaseCommand):
     def handle_remove(self, *args, **options):
         """
         Remove link
-        :return:
         """
         for i in args:
             iface = Interface.get_interface(i)

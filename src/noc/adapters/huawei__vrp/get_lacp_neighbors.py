@@ -49,8 +49,8 @@ class Script(BaseScript):
         ActorPortName          SysPri   SystemID        PortPri PortNo PortKey PortState
         XGigabitEthernet10/0/4 65535    0011-bbbb-ddda  255     1      33      10111100
         XGigabitEthernet10/0/5 65535    0011-bbbb-ddda  255     2      33      10111100
-
-        :return:
+        Raises:
+            NotSupportedError: if LACP neighbors command is not available
         """
         r = []
         try:

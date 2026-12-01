@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,8 +21,10 @@ class Script(BaseScript):
         Normalized params in responce:
         'Beward IP Doorphone DKS, 66030, DKS850430_rev5.3.2.2.2, 3.5.0.0.1.25.46'
 
-        :param: responce
-        :return: (platform, version, image) without spaces
+        Args:
+            responce:
+        Returns:
+            (platform, version, image) without spaces
         """
         a, _, b, c = responce.split(",")
         a = (" ").join(a.split(" ")[:3]) + b.split("_")[0]

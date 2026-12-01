@@ -118,7 +118,6 @@ class AdministrativeDomain(NOCModel):
     def get_path(self):
         """
         Returns list of parent administrative domain ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]
@@ -134,7 +133,6 @@ class AdministrativeDomain(NOCModel):
     def get_nested(self):
         """
         Returns list of nested administrative domains
-        :return:
         """
         r = [self]
         for d in AdministrativeDomain.objects.filter(parent=self):
@@ -187,7 +185,6 @@ class AdministrativeDomain(NOCModel):
     def level(self) -> int:
         """
         Return level
-        :return:
         """
         if not self.parent:
             return 0

@@ -33,7 +33,6 @@ class Channel:
     async def feed(self, msg: Message):
         """
         Feed the message. Returns optional offset of last saved message.
-        :return:
         """
         # Wait until feed became possible
         await self.feed_ready.wait()
@@ -51,7 +50,6 @@ class Channel:
     def is_expired(self, ts: float) -> bool:
         """
         Check if channel is expired to given timestamp
-        :return:
         """
         return self.expired and self.expired < ts
 
@@ -73,7 +71,6 @@ class Channel:
     def flush_complete(self):
         """
         Called when data are safely flushed
-        :return:
         """
         self.data = []
         self.size = 0
@@ -84,7 +81,5 @@ class Channel:
     def get_data(self) -> bytes:
         """
         Get chunk of spooled data
-
-        :return:
         """
         return b"\n".join(self.data)

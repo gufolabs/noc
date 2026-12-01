@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Diagnostics check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -128,7 +128,6 @@ class DiagnosticCheck(DiscoveryCheck):
           noc::diagnostic::<name>
           noc::check::<name>
           arg0
-        :return:
         """
         r = {}
         now = dt.datetime.now()

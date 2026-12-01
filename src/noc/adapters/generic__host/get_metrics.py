@@ -121,19 +121,18 @@ def metrics(
     @metrics decorator maps requested and applicable metrics to global result
     Handler accepts *metrics* parameter containing list of MetricConfig
     applicable to its types
-
-    :param metrics: string or list of metric type names
-    :param has_script: Match only if object has script
-    :param has_capability: Match only if object has capability
-    :param matcher: Match only if object fits to matcher
-    :param access: Required access. Should be
-        * S - for SNMP-only
-        * C - for CLI-only
-        * None - always match
-    :param volatile: True - Function call results may be changed over time
-        False - Function call results are persistent.
-        Function may be called only once
-    :return: None
+    Args:
+        metrics: string or list of metric type names
+        has_script: Match only if object has script
+        has_capability: Match only if object has capability
+        matcher: Match only if object fits to matcher
+        access: Required access. Should be
+            * S - for SNMP-only
+            * C - for CLI-only
+            * None - always match
+        volatile: True - Function call results may be changed over time
+            False - Function call results are persistent.
+            Function may be called only once
     """
 
     def wrapper(f):
@@ -192,8 +191,8 @@ class MetricScriptBase(BaseScriptMetaclass):
     def apply_snmp_rules(mcs, script):
         """
         Initialize SNMP rules from JSON
-        :param script: Script class
-        :return:
+        Args:
+            script: Script class
         """
 
         pp = script.name.rsplit(".", 1)[0]
@@ -282,7 +281,6 @@ class MetricScriptBase(BaseScriptMetaclass):
     def get_snmp_handler_name(mcs, metric):
         """
         Generate python function name
-        :return:
         """
         return f"get_snmp_json_{mcs.rx_mt_name.sub('_', str(metric.lower()))}"
 
@@ -332,7 +330,6 @@ class Script(BaseScript, metaclass=MetricScriptBase):
     def get_snmp_metrics_get_timeout(self) -> int:
         """
         Timeout for snmp GET request
-        :return:
         """
         return self.profile.snmp_metrics_get_timeout
 
@@ -340,7 +337,6 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         """
         Aggregate up to *snmp_metrics_get_chunk* oids
         to one SNMP GET request
-        :return:
         """
         return self.profile.snmp_metrics_get_chunk
 
@@ -478,7 +474,6 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             "_units": {mt.field_name: units},
             "managed_object": mo.bi_id,
         }
-        :return:
         """
         data = {}
         s_data = self.streaming.get_data()
@@ -522,8 +517,10 @@ class Script(BaseScript, metaclass=MetricScriptBase):
     def iter_handlers(self, metric):
         """
         Generator yilding possible handlers for metrics collection in order of preference
-        :param metric: Metric type name
-        :return: callable accepting *metrics*
+        Args:
+            metric: Metric type name
+        Returns:
+            callable accepting *metrics*
         """
 
         def is_applicable(f):
@@ -560,10 +557,9 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         Schedule SNMP oid collection for given metrics.
         Used as partial function to build @metrics handler
         for JSON snmp rules
-
-        :param rule: OIDRule instance
-        :param metrics: List of MetricConfig instances
-        :return:
+        Args:
+            rule: OIDRule instance
+            metrics: List of MetricConfig instances
         """
         for m in self.metric_configs[metric]:
             for oid, vtype, scale, units, labels in rule.iter_oids(self, m):
@@ -682,27 +678,28 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             Opaque id, as in request.
             May be tuple of (metric, labels), then it will be resolved automatically
             and *metric* and *labels* parameters may be ommited
-        :param metric: Metric type as string.
-            When None, try to get metric type from id tuple
-        :param value: Measured value
-        :param ts: Timestamp (nanoseconds precision)
-        :param labels: labels. Either as requested, or refined.
-            When None, try to get from id tuple
-            Measure type. Possible values:
-            "gauge"
-            "counter"
-            "delta"
-            "bool"
-        :param scale: Metric scale (Multiplier to be applied after all processing).
-            When callable, function will be called, passing value as positional argument
-        :param units: Metric MeasurementUnit code. Default - Scalar
-            Possible values from menu: Performance Management -> Setup -> Measurement Unit
-        :param multi: True if single request can return several different labels.
-            When False - only first call with composite labels for same labels will be returned
-        :param sensor: Sensor Id
-        :param sla_probe: SLA Probe Id
-        :param cpe: CPE Id
-        :param service: Service Id
+        Args:
+            metric: Metric type as string.
+                When None, try to get metric type from id tuple
+            value: Measured value
+            ts: Timestamp (nanoseconds precision)
+            labels: labels. Either as requested, or refined.
+                When None, try to get from id tuple
+                Measure type. Possible values:
+                "gauge"
+                "counter"
+                "delta"
+                "bool"
+            scale: Metric scale (Multiplier to be applied after all processing).
+                When callable, function will be called, passing value as positional argument
+            units: Metric MeasurementUnit code. Default - Scalar
+                Possible values from menu: Performance Management -> Setup -> Measurement Unit
+            multi: True if single request can return several different labels.
+                When False - only first call with composite labels for same labels will be returned
+            sensor: Sensor Id
+            sla_probe: SLA Probe Id
+            cpe: CPE Id
+            service: Service Id
         """
         if value == SNMP_OVERLOAD_VALUE:
             self.logger.debug("SNMP Counter is full. Skipping value...")
@@ -760,8 +757,10 @@ class Script(BaseScript, metaclass=MetricScriptBase):
     def get_oid_rule(cls, name):
         """
         Returns OIDRule type by its name
-        :param name: oid rule type name
-        :return: OIDRule descendant or None
+        Args:
+            name: oid rule type name
+        Returns:
+            OIDRule descendant or None
         """
         return cls._oid_rules.get(name)
 
@@ -794,7 +793,6 @@ class Script(BaseScript, metaclass=MetricScriptBase):
     def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]):
         """
         Collect sensor metrics method. Configured by profile
-        :return:
         """
         for sensor in metrics:
             hints = sensor.get_hints()
@@ -818,13 +816,11 @@ class Script(BaseScript, metaclass=MetricScriptBase):
     def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]):
         """
         Collect for SLA metrics method. Replaced by profile
-        :return:
         """
 
     def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
         """
         Collect for CPE metrics method. Replaced by profile
-        :return:
         """
 
     # @metrics(

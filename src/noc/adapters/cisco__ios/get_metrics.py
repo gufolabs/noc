@@ -159,7 +159,6 @@ class Script(GetMetricsScript):
         probe id -> {
             rtt: RTT in seconds
         }
-        :return:
         """
         setup_metrics = {
             tuple(m.labels): m.id for m in metrics if m.metric in {"SLA | JITTER", "SLA | UDP RTT"}
@@ -214,7 +213,6 @@ class Script(GetMetricsScript):
         probe id -> {
             rtt: RTT in seconds
         }
-        :return:
         """
         setup_metrics = {
             tuple(m.labels): m.id
@@ -251,7 +249,6 @@ class Script(GetMetricsScript):
     def get_cbqos_config_snmp(self) -> dict[str, dict[str, str | int]]:
         """
         Return config for build metric index
-        :return:
         """
         class_map = {}
         for oid, name in self.snmp.getnext(mib["CISCO-CLASS-BASED-QOS-MIB::cbQosCMName"]):
@@ -393,7 +390,6 @@ class Script(GetMetricsScript):
     def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]):
         """
         Collect SLA metrics for Cisco
-        :return:
         """
         # SLA Metrics
         if not self.has_capability("Cisco | IP | SLA | Probes"):
@@ -470,7 +466,6 @@ class Script(GetMetricsScript):
         probe id -> {
             rtt: RTT in seconds
         }
-        :return:
         """
         oids = {}
         for probe in metrics:
@@ -509,7 +504,6 @@ class Script(GetMetricsScript):
     def get_active_ds0s(self, metrics):
         """
         Returns active DS0 channels
-        :return:
         """
         # CISCO-POP-MGMT-MIB::cpmDS1ActiveDS0s
         ds0_oid = "1.3.6.1.4.1.9.10.19.1.1.9.1.3"

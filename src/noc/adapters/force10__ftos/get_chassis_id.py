@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,6 @@ class Script(BaseScript):
     def execute_s(self):
         """
         S-series
-        :return:
         """
         v = self.cli("show system brief")
         match = self.re_search(self.rx_system_id, v)
@@ -42,7 +41,6 @@ class Script(BaseScript):
     def execute_other(self):
         """
         C/E-series
-        :return:
         """
         v = self.cli("show chassis brief")
         match = self.re_search(self.rx_chassis_id, v)

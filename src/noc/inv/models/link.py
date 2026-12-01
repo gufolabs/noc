@@ -106,7 +106,8 @@ class Link(Document):
     def contains(self, iface):
         """
         Check link contains interface
-        :return: boolean
+        Returns:
+            boolean
         """
         return iface in self.interfaces
 
@@ -114,7 +115,6 @@ class Link(Document):
     def is_ptp(self) -> bool:
         """
         Check link is point-to-point link
-        :return:
         """
         return self.type in ("p", "a")
 
@@ -122,7 +122,6 @@ class Link(Document):
     def is_lag(self) -> bool:
         """
         Check link is unresolved LAG
-        :return:
         """
         return self.type in ("p", "a")
 
@@ -130,7 +129,6 @@ class Link(Document):
     def is_broadcast(self) -> bool:
         """
         Check link is broadcast media
-        :return:
         """
         return not self.is_ptp and not self.is_lag
 
@@ -138,7 +136,6 @@ class Link(Document):
     def is_loop(self) -> bool:
         """
         Check link is looping to same object
-        :return:
         """
         return len(self.linked_objects) == 1
 
@@ -146,7 +143,6 @@ class Link(Document):
     def interface_ids(self):
         """
         Returns list of interface ids, avoiding dereference
-        :return:
         """
 
         def q(i):
@@ -159,14 +155,12 @@ class Link(Document):
     def other(self, interface):
         """
         Return other interfaces of the link
-        :return:
         """
         return [i for i in self.interfaces if i.id != interface.id]
 
     def other_ptp(self, interface):
         """
         Return other interface of ptp link
-        :return:
         """
         return self.other(interface)[0]
 
@@ -232,7 +226,6 @@ class Link(Document):
     def segments(self):
         """
         List of segments connected by link
-        :return:
         """
         # NOC modules
         from noc.inv.models.networksegment import NetworkSegment
@@ -246,7 +239,8 @@ class Link(Document):
     def get_type(self):
         """
         Detect link type
-        :return: Link type as value for .type
+        Returns:
+            Link type as value for .type
         """
         n_objects = len(self.linked_objects)
         n_interfaces = len(self.interfaces)

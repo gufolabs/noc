@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MetricsStream model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -87,7 +87,6 @@ class MetricStream(Document):
     def _get_transform(self) -> Callable[[dict[str, Any]], dict[str, Any]]:
         """
         Generate label -> path function for scope
-        :return:
         """
         fn = transform_code.get(self.scope.name)
         if not fn:

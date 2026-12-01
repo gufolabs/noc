@@ -44,7 +44,6 @@ class CapabilityApplication(CategoryTreeMixin, ExtDocApplication):
             { text: 'buy lottery tickets', leaf: true }
         ]
         }
-        :return:
         """
         root_c = {"text": "root", "children": []}
 

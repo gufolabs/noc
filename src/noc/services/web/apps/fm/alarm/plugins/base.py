@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmPlugin
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,9 +23,11 @@ class AlarmPlugin:
         Process alarm and return additional data
         to be added to the alarm data.
         Client-side configuration must be pushed as "config" key
-        :param event: *Event instance
-        :param config: Plugin config
-        :return: dict of additional data
+        Args:
+            alarm: *Alarm instance
+            config: Plugin config
+        Returns:
+            dict of additional data
         """
         return {}
 

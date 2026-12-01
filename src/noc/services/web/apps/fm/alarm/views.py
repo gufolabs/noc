@@ -254,10 +254,9 @@ class AlarmApplication(ExtApplication):
         field0=!ProfileID - Profile is not exists
         field0=ProfileID:true - Summary value equal True
         field0=ProfileID:2~50 - Summary value many then 2 and less then 50
-
-        :param field: Query Field name
-        :param params: Query params
-        :return:
+        Args:
+            field: Query Field name
+            params: Query params
         """
         q = {}
         c_in = []
@@ -591,8 +590,8 @@ class AlarmApplication(ExtApplication):
     def get_nested_alarms(self, alarm, include_groups=True):
         """
         Return nested alarms as a part of NodeInterface
-        :param include_groups
-        :return:
+        Args:
+            include_groups:
         """
         children = []
         processed = set()

@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # chwriter service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -73,7 +73,6 @@ class CHWriterService(BaseService):
     async def iter_ch_streams(self) -> AsyncIterable[str]:
         """
         Yields CH stream names
-        :return:
         """
         async with MessageStreamClient() as client:
             while True:
@@ -90,7 +89,6 @@ class CHWriterService(BaseService):
     async def subscribe_ch_streams(self) -> None:
         """
         Subscribe to all CH streams
-        :return:
         """
         if MessageStreamClient.has_bulk_mode():
             streams = [stream async for stream in self.iter_ch_streams()]
@@ -140,7 +138,6 @@ class CHWriterService(BaseService):
     async def flush_data(self):
         """
         Flush data
-        :return:
         """
         compression = None
         if config.clickhouse.encoding == "deflate":

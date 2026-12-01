@@ -57,9 +57,9 @@ class MACDB(Document):
         """
         Submit mac to database
         Returns True if database been changed
-        :param vc_domain
-        :param vlan
-        :return:
+        Args:
+            vc_domain:
+            vlan:
         """
         if not timestamp:
             timestamp = dt.datetime.now()

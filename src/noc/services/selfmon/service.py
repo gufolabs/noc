@@ -61,7 +61,6 @@ class SelfMonService(BaseService):
     def runner(self):
         """
         Runner thread worker
-        :return:
         """
         self.logger.info("Starting runner thread")
         while True:

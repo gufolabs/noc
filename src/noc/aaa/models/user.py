@@ -285,8 +285,8 @@ class User(NOCModel):
     def active_contacts(self) -> list[NotificationContact]:
         """
         Get list of currently active contacts
-
-        :returns: List of (method, params)
+        Returns:
+            List of (method, params)
         """
         now = dt.datetime.now()
         return [c for c in self.contacts if c.time_pattern.match(now)]
@@ -301,9 +301,8 @@ class User(NOCModel):
     def register_login(self, ts=None):
         """
         Register user login
-
-        :param ts: Login timestamp
-        :return:
+        Args:
+            ts: Login timestamp
         """
         ts = ts or dt.datetime.now()
         self.last_login = ts
@@ -313,7 +312,6 @@ class User(NOCModel):
     def avatar_url(self) -> str | None:
         """
         Get user's avatar URL
-        :return:
         """
         if not Avatar.objects.filter(user_id=str(self.id)).only("user_id").first():
             return None
@@ -323,7 +321,6 @@ class User(NOCModel):
     def avatar_label(self) -> str | None:
         """
         Get avatar's textual label
-        :return:
         """
         r = []
         if self.first_name:

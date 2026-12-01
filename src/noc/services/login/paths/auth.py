@@ -154,10 +154,9 @@ api_key_cache = cachetools.TTLCache(100, ttl=3)
 def get_api_access(key: str, ip: str) -> tuple[str, str]:
     """
     Cached API key data
-
-    :param key: API Key value
-    :param ip: Client IP
-    :return:
+    Args:
+        key: API Key value
+        ip: Client IP
     """
     return APIKey.get_name_and_access_str(key, ip)
 
@@ -228,7 +227,6 @@ async def auth_authorization_bearer(
 ) -> JSONResponse:
     """
     HTTP Bearer autorization handler
-    :return:
     """
     if svc.is_revoked(data):
         return JSONResponse({"status": False}, status_code=401)
@@ -250,7 +248,6 @@ async def auth_authorization_bearer(
 def is_pinhole(path: str) -> bool:
     """
     Check if path should be pinholed (allowed unconditionaly)
-    :return:
     """
     idx = path.find("?")
     if idx > 0:

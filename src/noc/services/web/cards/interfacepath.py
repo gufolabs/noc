@@ -112,9 +112,10 @@ class InterfacePathCard(BaseCard):
         # (str) -> str
         """
         Get tamper-protection signature
-
-        :param data: Input data
-        :return: Tamper-protection signature
+        Args:
+            data: Input data
+        Returns:
+            Tamper-protection signature
         """
         return smart_text(
             codecs.encode(hash_str(config.secret_key + data), "base64")[: cls.SIG_LEN]
@@ -141,9 +142,11 @@ class InterfacePathCard(BaseCard):
         """
         Split list of interfaces of the links to egress (belonging to `obj`)
         and ingress (leading out of object)
-        :param obj: Managed Object
-        :param interfaces:  List of link interfaces
-        :return: List of egress links, List of ingress links
+        Args:
+            obj: Managed Object
+            interfaces: List of link interfaces
+        Returns:
+            List of egress links, List of ingress links
         """
         ingress: list[Interface] = []
         egress: list[Interface] = []
@@ -277,7 +280,6 @@ class InterfacePathCard(BaseCard):
     def get_constraint(self) -> BaseConstraint | None:
         """
         Get optional path constraint
-        :return:
         """
         constraint = UpwardsConstraint()
         for doc in SubInterface._get_collection().find(

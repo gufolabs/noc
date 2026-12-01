@@ -2,7 +2,7 @@
 # Vendor: Huawei
 # OS:     MA5600T
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -123,7 +123,6 @@ class Profile(BaseProfile):
     def get_slots_n(self, script):
         """
         If slots 7 - MA5603, 14 - MA5600
-        :return:
         """
         i = -1
         v = script.cli("display board 0", cached=True)

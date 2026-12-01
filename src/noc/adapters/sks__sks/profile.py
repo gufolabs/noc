@@ -2,7 +2,7 @@
 # Vendor: SKS (SVYAZKOMPLEKTSERVICE, LLC. - https://www.nposkss.ru)
 # OS:     SKS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -78,7 +78,6 @@ class Profile(BaseProfile):
         tengigabitethernet1/1/2 - TenGigabitEthernet1/1/2
         Port-Channel1 - Po1
         1 - Vlan1
-        :return:
         """
         if not self.rx_iface_format.match(interface):
             return interface

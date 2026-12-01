@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  NSN.TIMOS.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -465,7 +465,6 @@ class Script(BaseScript):
     def get_base_router(self) -> dict[str, Any]:
         """
         Getting Router physical ifaces.
-        :return:
         """
         interfaces: dict[str, dict[str, Any]] = {}
         port_info = self.cli("show port")

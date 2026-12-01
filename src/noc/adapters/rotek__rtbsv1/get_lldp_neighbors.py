@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,12 +20,10 @@ class Script(BaseScript):
     def get_remote_ports_data(self, ports: dict | None = None) -> list[str]:
         """
         Get port description: Tx-packets, Rx-packets, signal and noise levels
-
-        :param ports: dict of ports;
-        :param base_oid_start: base oid start
-        :param base_oid_end: base oid end
-            between start and end needs oid index
-        :returns: a list of port description
+        Args:
+            ports: Dict of ports
+        Returns:
+            A list of port description
         """
 
         ent_oid = self.profile.get_ent_oid(self)
@@ -63,9 +61,8 @@ class Script(BaseScript):
     def get_remote_devices_info(self) -> tuple[list[str]]:
         """
         Get remote devices information: MAC-addresses and ports
-
-        :param base_oid: - the parent OID for the data request
-        :returns: a tuple containing lists of MAC addresses and ports
+        Returns:
+            A tuple containing lists of MAC addresses and ports
         """
         ent_oid = self.profile.get_ent_oid(self)
         base_oid = f"{ent_oid}.3.10.1.3.2.1"

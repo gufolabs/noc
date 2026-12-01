@@ -61,7 +61,6 @@ class PrefixAccess(NOCModel):
     def clean(self):
         """
         Field validation
-        :return:
         """
         super().clean()
         # Check prefix is of AFI type
@@ -74,7 +73,6 @@ class PrefixAccess(NOCModel):
     def user_can_view(cls, user, vrf, afi, prefix):
         """
         Check user has read access to prefix
-        :return:
         """
         if user.is_superuser:
             return True
@@ -97,7 +95,6 @@ class PrefixAccess(NOCModel):
     def user_can_change(cls, user, vrf, afi, prefix):
         """
         Check user has write access to prefix
-        :return:
         """
         if user.is_superuser:
             return True
@@ -121,7 +118,6 @@ class PrefixAccess(NOCModel):
         """
         Returns django Q with read restrictions.
         Q can be applied to prefix
-        :return:
         """
         if user.is_superuser:
             return Q()  # No restrictions

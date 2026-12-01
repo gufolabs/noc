@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ConfDBQuery model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -111,9 +111,9 @@ class ConfDBQuery(Document):
     def query(self, engine, **kwargs):
         """
         Run query against ConfDB engine
-        :param engine: ConfDB engine
-        :param kwargs: Optional arguments
-        :return:
+        Args:
+            engine: ConfDB engine
+            kwargs: Optional arguments
         """
         params = kwargs.copy()
         for p in self.params:
@@ -123,9 +123,11 @@ class ConfDBQuery(Document):
     def any(self, engine, **kwargs):
         """
         Run query agains ConfDB engine and return True if any result found
-        :param engine: ConfDB engine
-        :param kwargs: Optional arguments
-        :return: True if any result found
+        Args:
+            engine: ConfDB engine
+            kwargs: Optional arguments
+        Returns:
+            True if any result found
         """
         return engine.any(self.source, **kwargs)
 

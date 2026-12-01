@@ -128,12 +128,14 @@ class Profile(BaseProfile):
                such as the original VR version is V100R005, the new VR version V200R005.
           In the same R version, C version of XX from 00 to 1 units numbered. If the R version number change,
           the C version number of the XX began to re numbered 01, such as V100R001C01, V100R001C02, V100R002C01
-        :param x: [12358].x (VxxxRxxxCxxBxxx)
-        :param y: [12358].x (VxxxRxxxCxxBxxx)
-        :return: <0 , if v1<v2
-                  0 , if v1==v2
-                 >0 , if v1>v2
-               None , if v1 and v2 cannot be compared
+        Args:
+            x: [12358].x (VxxxRxxxCxxBxxx)
+            y: [12358].x (VxxxRxxxCxxBxxx)
+        Returns:
+            <0 , if v1<v2
+            0 , if v1==v2
+            >0 , if v1>v2
+            None , if v1 and v2 cannot be compared
 
         >>> Profile().cmp_version("5.30 (V100R005C02B236)", "5.30")
         0
@@ -288,11 +290,9 @@ class Profile(BaseProfile):
     @staticmethod
     def parse_table(block, part_name=None):
         """
-        :param part_name: If not None - part name not on block
-        :type part_name: str
-        :param block: Block with table
-        :type block: str
-        :return:
+        Args:
+            part_name: If not None - part name not on block
+            block: Block with table
         """
         # @todo migrate to parse_block
         r = {}
@@ -392,9 +392,10 @@ class Profile(BaseProfile):
         Parse header structured multiline format:
         Config    Current Agg     Min    Ld Share  Flags Ld Share  Agg Link  Link Up
         Master    Master  Control Active Algorithm       Group     Mbr State Transitions
-        :return: Dictionary {start column position: header}
-        {10: 'Config Master', 18: 'Current Master', 26: 'Agg Control', 33: 'Min Active',
-         43: 'Ld Share Algorithm', 49: 'Flags ', 59: 'Ld Share Group', 63: 'Agg Mbr', 69: 'Link State'}
+        Returns:
+            Dictionary {start column position: header}
+            {10: 'Config Master', 18: 'Current Master', 26: 'Agg Control', 33: 'Min Active',
+             43: 'Ld Share Algorithm', 49: 'Flags ', 59: 'Ld Share Group', 63: 'Agg Mbr', 69: 'Link State'}
         """
         head = []
         empty_header = None

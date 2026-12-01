@@ -67,13 +67,11 @@ class ReportDiscoveryResult(BaseReportColumn):
     # POOLS = [Pool.get_by_id(p) for p in set(mos.values_list("pool", flat=True))]
 
     @staticmethod
-    def pipeline(filter_ids, match=None):
+    def pipeline(filter_ids: list, match: dict | None = None):
         """
         Generate pipeline for request
-        :type filter_ids: list
-        :param match: Match filter
-        :type match: dict
-        :return:
+        Args:
+            match: Match filter
         """
         pipeline = [
             {

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Caps check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -103,7 +103,6 @@ class CapsCheck(PolicyDiscoveryCheck):
     def is_requested(self, section):
         """
         Check if section is requested
-        :return:
         """
         if self.sections:
             return section in self.sections

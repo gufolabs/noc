@@ -43,7 +43,6 @@ class VLANApplication(StateMixin, ExtDocApplication):
     def get_l2domain_interfaces_count(self, l2_domain: str) -> dict[int, int]:
         """
         Calculate VLAN Count by interface on ManagedObject list
-        :return:
         """
         mos = L2Domain.get_l2_domain_object_ids(l2_domain)
         coll = SubInterface._get_collection()
@@ -133,7 +132,6 @@ class VLANApplication(StateMixin, ExtDocApplication):
     def api_interfaces(self, request: HttpRequest, vlan_id: int):
         """
         Returns a dict of {untagged: ..., tagged: ...., l3: ...}
-        :return:
         """
         vlan = self.get_object_or_404(VLAN, id=vlan_id)
         # Managed objects in L2 Domain

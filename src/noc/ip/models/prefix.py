@@ -242,7 +242,6 @@ class Prefix(NOCModel):
     def has_transition(self) -> bool:
         """
         Check prefix has ipv4/ipv6 transition
-        :return:
         """
         if self.is_ipv4:
             return bool(self.ipv6_transition)
@@ -418,7 +417,6 @@ class Prefix(NOCModel):
     def short_description(self) -> str:
         """
         Returns first line of description
-        :return:
         """
         if self.description:
             return self.description.split("\n", 1)[0].strip()
@@ -428,7 +426,6 @@ class Prefix(NOCModel):
     def netmask(self) -> str | None:
         """
         returns Netmask for IPv4
-        :return:
         """
         if self.is_ipv4:
             return IPv4(self.prefix).netmask.address
@@ -438,7 +435,6 @@ class Prefix(NOCModel):
     def broadcast(self) -> str | None:
         """
         Returns Broadcast for IPv4
-        :return:
         """
         if self.is_ipv4:
             return IPv4(self.prefix).last.address
@@ -448,7 +444,6 @@ class Prefix(NOCModel):
     def wildcard(self) -> str | None:
         """
         Returns Cisco wildcard for IPv4
-        :return:
         """
         if self.is_ipv4:
             return IPv4(self.prefix).wildcard.address
@@ -458,7 +453,6 @@ class Prefix(NOCModel):
     def size(self) -> int | None:
         """
         Returns IPv4 prefix size
-        :return:
         """
         if self.is_ipv4:
             return IPv4(self.prefix).size
@@ -467,21 +461,18 @@ class Prefix(NOCModel):
     def can_view(self, user) -> bool:
         """
         Returns True if user has view access
-        :return:
         """
         return PrefixAccess.user_can_view(user, self.vrf, self.afi, self.prefix)
 
     def can_change(self, user) -> bool:
         """
         Returns True if user has change access
-        :return:
         """
         return PrefixAccess.user_can_change(user, self.vrf, self.afi, self.prefix)
 
     def has_bookmark(self, user) -> bool:
         """
         Check the user has bookmark on prefix
-        :return:
         """
         from .prefixbookmark import PrefixBookmark
 
@@ -490,7 +481,6 @@ class Prefix(NOCModel):
     def toggle_bookmark(self, user) -> bool:
         """
         Toggle user bookmark. Returns new bookmark state
-        :return:
         """
         from .prefixbookmark import PrefixBookmark
 
@@ -535,7 +525,6 @@ class Prefix(NOCModel):
     def address_ranges(self) -> list[AddressRange]:
         """
         All prefix-related address ranges
-        :return:
         """
         return list(
             AddressRange.objects.raw(
@@ -561,7 +550,6 @@ class Prefix(NOCModel):
     def rebase(self, vrf, new_prefix) -> Prefix | None:
         """
         Rebase prefix to a new location
-        :return:
         """
         b = IP.prefix(self.prefix)
         nb = IP.prefix(new_prefix)
@@ -640,7 +628,6 @@ class Prefix(NOCModel):
     def iter_free(self):
         """
         Generator returning all available free prefixes inside
-        :return:
         """
         for fp in IP.prefix(self.prefix).iter_free([p.prefix for p in self.children_set.all()]):
             yield str(fp)
@@ -695,8 +682,8 @@ class Prefix(NOCModel):
     def update_prefixes_usage(prefixes):
         """
         Bulk calculate and update prefixes usages
-        :param prefixes: List of Prefix instances
-        :return:
+        Args:
+            prefixes: List of Prefix instances
         """
         # Filter IPv4 only
         ipv4_prefixes = [p for p in prefixes if p.is_ipv4]
@@ -768,7 +755,6 @@ class Prefix(NOCModel):
         """
         Check prefix is empty and does not contain nested prefixes
         and addresses
-        :return:
         """
         if Prefix.objects.filter(parent=self).count() > 0:
             return False
@@ -777,14 +763,14 @@ class Prefix(NOCModel):
     def disable_delete_protection(self):
         """
         Disable root delete protection
-        :return:
         """
         self._disable_delete_protection = True
 
     def get_effective_as(self) -> AS | None:
         """
         Return effective AS (first found upwards)
-        :return: AS instance or None
+        Returns:
+            AS instance or None
         """
         if self.asn:
             return self.asn

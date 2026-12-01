@@ -57,7 +57,6 @@ class Profile(BaseProfile):
     def table_parser(v):
         """
         Parse table
-        :return:
         """
         r = {}
         for line in v.splitlines():

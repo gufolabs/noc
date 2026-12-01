@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Fix GridFS no chunk #0
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -48,10 +48,10 @@ def fix_object(vcs, object, corrupt):
 def find_corrupt(vcs, revs, corrupt):
     """
     Find first corrupt section and return its index
-    :param vcs: GridVCS instance
-    :param revs: List of Revision
-    :param corrupt: Corrupted index (zero-based) or None if not corrupted
-    :return:
+    Args:
+        vcs: GridVCS instance
+        revs: List of Revision
+        corrupt: Corrupted index (zero-based) or None if not corrupted
     """
     for n, rev in enumerate(revs):
         if rev.id in corrupt:
@@ -62,7 +62,6 @@ def find_corrupt(vcs, revs, corrupt):
 def cut_corrupt(vcs, revs, cidx):
     """
     Cut corrupted part of the history
-    :return:
     """
     # Start of slice
     s = cidx

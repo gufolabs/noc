@@ -121,7 +121,6 @@ class Script(BaseScript):
     def get_bridge_ifindex_mappings(self):
         """
         Getting mappings for bridge port number -> ifindex
-        :return:
         """
         pid_ifindex_mappings = {}
         for oid, v in self.snmp.getnext(

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Favorites model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,9 +29,9 @@ class Tag(Document):
     def register_tag(cls, tag, model):
         """
         Register new tag occurence
-        :param tag: Tag Name
-        :param model: Model for creating tag
-        :return:
+        Args:
+            tag: Tag Name
+            model: Model for creating tag
         """
         cls._get_collection().update_one(
             {"tag": tag}, {"$addToSet": {"models": model}, "$inc": {"count": 1}}, upsert=True
@@ -41,9 +41,9 @@ class Tag(Document):
     def unregister_tag(cls, tag, model):
         """
         Unregister tag occurence
-        :param tag: Tag Name
-        :param model: Model for creating tag
-        :return:
+        Args:
+            tag: Tag Name
+            model: Model for creating tag
         """
         cls._get_collection().update_one(
             {"tag": tag}, {"$addToSet": {"models": model}, "$inc": {"count": -1}}, upsert=True

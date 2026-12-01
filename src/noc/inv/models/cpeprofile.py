@@ -210,7 +210,6 @@ class CPEProfile(Document):
     def get_with_status_discovery(cls):
         """
         Get list of interface profile ids with status_discovery = True
-        :return:
         """
         return [
             x["_id"]

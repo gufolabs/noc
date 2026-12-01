@@ -226,7 +226,6 @@ class Command(BaseCommand):
     def handle_export(self, storage, path, export_path=None, *args, **options):
         """
         Export Beef to yaml file
-        :return:
         """
         st = self.get_storage(storage, beef=True)
         beef = self.beef_filter(st, path)
@@ -245,7 +244,6 @@ class Command(BaseCommand):
     def handle_import(self, storage, path=None, paths=None, *args, **options):
         """
         Importing yaml file to beef
-        :return:
         """
         for import_path in paths:
             self.print(f"Importing {import_path} ...")
@@ -520,9 +518,9 @@ class Command(BaseCommand):
     def get_beef(self, storage, path):
         """
         Get beef
-        :param storage: Storage instance
-        :param path: Beef path
-        :return:
+        Args:
+            storage: Storage instance
+            path: Beef path
         """
         try:
             return Beef.load(storage, path)
@@ -537,7 +535,6 @@ class Command(BaseCommand):
     def beef_filter(self, storage=None, path="/", uuids=None, profile=None, with_tests=False):
         """
         Get beef storage by name
-        :return:
         """
         test_config = {}
         with suppress(ValueError):

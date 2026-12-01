@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Domain Expiration tools
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -22,7 +22,6 @@ logger = logging.getLogger(__name__)
 def update():
     """
     Update domains expiration
-    :return:
     """
     for zone in DNSZone.objects.filter(type=ZONE_FORWARD):
         wdata = whois(zone.name, {"paid-till"})
@@ -43,7 +42,6 @@ def update():
 def notify():
     """
     Notify domain expiration
-    :return:
     """
 
     def get_table(data):

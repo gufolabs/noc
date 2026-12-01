@@ -92,7 +92,6 @@ class LabelApplication(ExtDocApplication):
     def api_ac_lookup(self, request: HttpRequest):
         """
         Legacy AutoCompleteTags widget support
-        :return:
         """
         q = {}
         query = request.GET.get("__query")

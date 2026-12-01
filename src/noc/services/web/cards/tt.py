@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # TT card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -72,7 +72,6 @@ class TTCard(BaseCard):
     def redirect_to_alarm(self, tt_id):
         """
         Find first alarm relative to URL
-        :return:
         """
         a = ActiveAlarm.objects.filter(escalation_tt=tt_id).order_by("timestamp").only("id").first()
         if not a:

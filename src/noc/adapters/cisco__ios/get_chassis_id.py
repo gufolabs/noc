@@ -30,7 +30,6 @@ class Script(BaseScript):
         Catalyst 3850 on IOS EX
         Catalyst 3500 on IOS WC
         Single chassis mac
-        :return:
         """
         v = self.cli("show version")
         match = self.re_search(self.rx_small_cat, v)
@@ -44,7 +43,6 @@ class Script(BaseScript):
     def execute_cat4000(self):
         """
         Cisco Catalyst 4000/4500/4500e Series
-        :return:
         """
         try:
             v = self.cli("show idprom chassis")
@@ -62,7 +60,6 @@ class Script(BaseScript):
     def execute_cat6000(self):
         """
         Cisco Catalyst 6500 Series or Cisco router 7600 Series
-        :return:
         """
         v = self.cli("show catalyst6000 chassis-mac-addresses")
         match = self.re_search(self.rx_cat6000, v)
@@ -77,7 +74,6 @@ class Script(BaseScript):
     def execute_IOSXE(self):
         """
         IOS XE
-        :return:
         """
         v = self.cli("show diag chassis eeprom detail")
         macs = []
@@ -100,7 +96,6 @@ class Script(BaseScript):
         """
         Cisco ISR series
         C3900, C2951
-        :return:
         """
         v = self.cli("show diag")
         macs = []
@@ -118,7 +113,6 @@ class Script(BaseScript):
     def execute_7200(self):
         """
         7200, 7301
-        :return:
         """
         v = self.cli(f"show c{self.version['platform'][:2]}00 | i MAC")
         macs = []

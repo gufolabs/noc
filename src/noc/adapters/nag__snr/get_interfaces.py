@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -123,7 +123,6 @@ class Script(BaseScript):
     def get_interfaces_foxgatecli(self):
         """
         For FoxGate Like CLI syntax
-        :return:
         """
         interfaces = []
         v = self.cli("show interface", cached=True)

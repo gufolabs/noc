@@ -36,9 +36,8 @@ class Script(BaseScript):
         # BT6037(V1) v1.16, ZAO "NPK RoTeK"
         # RT-Pwr-220-U,4250L 4.3.0-d883291  5312480
         # RT-Pwr,4250LSR 1.4.0-b32048bc  5331034
-
-        :return: Platform and Version
-
+        Returns:
+            Platform and Version
         """
         platform, version, hw_ver = None, None, None
         match = self.rx_bt_platform.match(oid)

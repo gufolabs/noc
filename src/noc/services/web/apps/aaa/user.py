@@ -101,7 +101,6 @@ class UserApplication(ExtModelApplication):
         """
         Finally process list_data result. Override to enrich with
         additional fields
-        :return:
         """
         r = super().apply_bulk_fields(data=data)
         for x in r:
@@ -147,7 +146,6 @@ class UserApplication(ExtModelApplication):
     def view_change_password(self, request: HttpRequest, object_id, password):
         """
         Change user's password
-        :return:
         """
         if not request.user.is_superuser:
             return self.response_forbidden("Permission denied")

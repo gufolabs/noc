@@ -141,7 +141,6 @@ class MIB(Document):
     def load_data(self, data):
         """
         Load mib data from list of {oid:, name:, description:, syntax:}
-        :return:
         """
         # Get MIB preference
         mp = MIBPreference.objects.filter(mib=self.name).first()
@@ -247,8 +246,10 @@ class MIB(Document):
     def get_name_and_syntax(cls, oid):
         """
         Resolve oid to name and syntax
-        :param oid: OID
-        :return: (name, syntax)
+        Args:
+            oid: OID
+        Returns:
+            (name, syntax)
         """
         oid = OIDAlias.rewrite(oid)
         l_oid = oid.split(".")
@@ -325,8 +326,6 @@ class MIB(Document):
     def resolve_vars(cls, vars: dict[str, bytes], include_raw: bool = False):
         """
         Resolve FM key -> value dict according to MIBs
-
-        :return:
         """
         r = {}
         if include_raw:
@@ -398,7 +397,6 @@ class MIB(Document):
     def guess_encoding(cls, s: bytes, encodings: list[str] | None = None) -> str:
         """
         Try to guess encoding
-        :return:
         """
         encodings = encodings or TRY_ENCODINGS
         exc = None

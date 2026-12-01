@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,17 +27,16 @@ class Script(BaseScript):
 
     def execute_cli(self):
         """
-            try:
-                trunk = self.cli("display link-aggregation summary", cached=True)
-            except self.CLISyntaxError:
-                return []
-            Need more examples
+        try:
+            trunk = self.cli("display link-aggregation summary", cached=True)
+        except self.CLISyntaxError:
+            return []
+        Need more examples
 
-            version 5.2 produce like this:
-            No link-aggregation group defined at present.
-            version 5.3 produce like this:
-            Error: No valid trunk in the system.
-        :return:
+        version 5.2 produce like this:
+        No link-aggregation group defined at present.
+        version 5.3 produce like this:
+        Error: No valid trunk in the system.
         """
         if self.is_kernel_3:
             self.logger.info("Huawei 3.XX not portchannel command")

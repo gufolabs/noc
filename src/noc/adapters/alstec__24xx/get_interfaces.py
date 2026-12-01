@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -65,7 +65,6 @@ class Script(BaseScript):
     def fix_last_port_description(self, interfaces):
         """
         For last N interfaces fill description and MAC
-        :return:
         """
         for ifname in sorted(interfaces, reverse=True, key=alnum_key)[:3]:
             try:

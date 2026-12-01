@@ -109,7 +109,6 @@ class Target(NamedTuple):
     def enable_syslog_source(self, source: str) -> bool:
         """
         Check syslog source is enabled
-        :return:
         """
         if source == "s" and not self.syslog_source_ip:
             return False
@@ -120,7 +119,6 @@ class Target(NamedTuple):
     def enable_snmptrap_source(self, source: str) -> bool:
         """
         Check SNMP Trap source is enabled
-        :return:
         """
         if source == "s" and not self.trap_source_ip:
             return False
@@ -373,7 +371,6 @@ class CfgTrapDataStream(DataStream):
     def _iter_addresses(cls, mo_id) -> Iterable[tuple[str, str | None, str]]:
         """
         Iterate over ManagedObject available addresses
-        :return:
         """
         # NOC modules
         from noc.inv.models.interface import Interface

@@ -26,10 +26,10 @@ from noc.core.model.fields import INETField
 class DNSServer(NOCModel):
     """
     DNS Server is an database object representing real DNS server.
-
-    :param name: Unique DNS server name (usually, FQDN)
-    :param ip: Server's IP address
-    :param description: Optional description
+    Args:
+        name: Unique DNS server name (usually, FQDN)
+        ip: Server's IP address
+        description: Optional description
 
     Attributes:
         name: Name

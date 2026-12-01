@@ -60,7 +60,6 @@ class Script(BaseScript):
     def get_cli_results(self, spec):
         """
         Returns "cli" section
-        :return:
         """
         r = []
         # Group by commands

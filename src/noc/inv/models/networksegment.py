@@ -195,7 +195,6 @@ class NetworkSegment(Document):
     def get_path(self):
         """
         Returns list of parent segment ids
-        :return:
         """
         if self.parent:
             return [*self.parent.get_path(), self.id]
@@ -278,7 +277,6 @@ class NetworkSegment(Document):
     def set_redundancy(self, status):
         """
         Change interface redundancy status
-        :return:
         """
         siblings = list(self.get_siblings())
         filter = {"status": {"$ne": status}}
@@ -340,7 +338,6 @@ class NetworkSegment(Document):
     def update_summary(cls, network_segment):
         """
         Update summaries
-        :return:
         """
         if not hasattr(network_segment, "id"):
             network_segment = NetworkSegment.get_by_id(network_segment)
@@ -395,7 +392,8 @@ class NetworkSegment(Document):
     def get_management_vlan(self):
         """
         Returns Management VLAN for segment
-        :return: vlan (integer) or None
+        Returns:
+            vlan (integer) or None
         """
         if self.management_vlan_policy == "e":
             return self.management_vlan or None
@@ -406,7 +404,8 @@ class NetworkSegment(Document):
     def get_multicast_vlan(self):
         """
         Returns Multicast VLAN for segment
-        :return: vlan (integer) or None
+        Returns:
+            vlan (integer) or None
         """
         if self.multicast_vlan_policy == "e":
             return self.multicast_vlan or None
@@ -417,7 +416,6 @@ class NetworkSegment(Document):
     def get_nested_ids(self):
         """
         Return id of this and all nested segments
-        :return:
         """
         # $graphLookup hits 100Mb memory limit. Do not use it
         seen = {self.id}
@@ -470,7 +468,6 @@ class NetworkSegment(Document):
     def get_border_segment(cls, segment):
         """
         Proceed up until vlan border
-        :return:
         """
         current = segment
         while current:
@@ -482,7 +479,6 @@ class NetworkSegment(Document):
     def iter_vlan_domain_segments(cls, segment):
         """
         Get all segments related to same VLAN domains
-        :return:
         """
 
         def iter_segments(ps):
@@ -504,7 +500,6 @@ class NetworkSegment(Document):
     def get_vlan_domain_segments(cls, segment):
         """
         Get list of all segments related to same VLAN domains
-        :return:
         """
         return list(cls.iter_vlan_domain_segments(segment))
 
@@ -514,7 +509,6 @@ class NetworkSegment(Document):
         """
         Get list of all managed object ids belonging to
         same VLAN domain
-        :return:
         """
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject
@@ -533,10 +527,9 @@ class NetworkSegment(Document):
 
     def get_total_summary(self, ids=None, parent_id=None):
         """
-
-        :param ids: Network segment ID list
-        :param parent_id: Parent ID filter value
-        :return:
+        Args:
+            ids: Network segment ID list
+            parent_id: Parent ID filter value
         """
         services = {}
         subscribers = {}

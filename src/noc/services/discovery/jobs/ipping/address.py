@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # IPPing Address
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,7 +42,6 @@ class AddressCheck(BaseAddressCheck):
     def get_purgatorium_address(self) -> list[DiscoveredAddress]:
         """
         "vpn_id", "address", "profile", "description", "source", "subinterface", "mac", "fqdn"
-        :return:
         """
 
         profile = self.object

@@ -55,7 +55,8 @@ class PrefixCheck(DiscoveryCheck):
     def get_prefixes(self) -> dict[tuple[str, str], DiscoveredPrefix]:
         """
         Discover prefixes
-        :return: dict of (vpn_id, prefix) => DiscoveredPrefix
+        Returns:
+            dict of (vpn_id, prefix) => DiscoveredPrefix
         """
         # vpn_id, prefix => DiscoveredPrefix
         prefixes: dict[tuple[str, str], DiscoveredPrefix] = {}
@@ -67,7 +68,6 @@ class PrefixCheck(DiscoveryCheck):
     def sync_prefixes(self, prefixes: dict[tuple[str, str], DiscoveredPrefix]):
         """
         Apply prefixes to database
-        :return:
         """
         # vpn_id -> [prefix, ]
         vrf_prefixes: defaultdict[str, list[str]] = defaultdict(list)
@@ -106,9 +106,11 @@ class PrefixCheck(DiscoveryCheck):
     ):
         """
         Apply list of discovered prefixes to prefix dict
-        :param prefixes: dict of (vpn_id, prefix) => DiscoveredPrefix
-        :param discovered_prefixes: List of [DiscoveredPrefix]
-        :returns: Resulted prefixes
+        Args:
+            prefixes: dict of (vpn_id, prefix) => DiscoveredPrefix
+            discovered_prefixes: List of [DiscoveredPrefix]
+        Returns:
+            Resulted prefixes
         """
         for prefix in discovered_prefixes:
             norm_prefix = IP.expand(prefix.prefix)
@@ -131,7 +133,6 @@ class PrefixCheck(DiscoveryCheck):
     def get_interface_prefixes(self) -> list[DiscoveredPrefix]:
         """
         Get prefixes from interface discovery artifact
-        :return:
         """
 
         def get_vlan(data) -> VLAN | None:
@@ -183,15 +184,14 @@ class PrefixCheck(DiscoveryCheck):
         Check which method is preferable
 
         Preference order: interface, management, neighbor
-        :return:
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
     def create_prefix(self, prefix: DiscoveredPrefix):
         """
         Create new prefix
-        :param prefix: DiscoveredPrefix instance
-        :return:
+        Args:
+            prefix: DiscoveredPrefix instance
         """
         if self.is_ignored_prefix(prefix):
             return
@@ -231,9 +231,9 @@ class PrefixCheck(DiscoveryCheck):
     def apply_prefix_changes(self, prefix: Prefix, discovered_prefix: DiscoveredPrefix):
         """
         Apply prefix changes and send signals
-        :param prefix: Prefix instance
-        :param discovered_prefix: DiscoveredPrefix instance
-        :return:
+        Args:
+            prefix: Prefix instance
+            discovered_prefix: DiscoveredPrefix instance
         """
         if self.is_ignored_prefix(discovered_prefix):
             return
@@ -279,9 +279,9 @@ class PrefixCheck(DiscoveryCheck):
     def has_prefix_permission(self, vrf, prefix):
         """
         Check discovery has permission to manipulate prefix
-        :param vrf: VRF instance
-        :param prefix: DiscoveredPrefix instance
-        :return:
+        Args:
+            vrf: VRF instance
+            prefix: DiscoveredPrefix instance
         """
         parent = Prefix.get_parent(vrf, "6" if ":" in prefix.prefix else "4", prefix.prefix)
         if parent:
@@ -291,8 +291,10 @@ class PrefixCheck(DiscoveryCheck):
     def get_prefix_name(self, prefix) -> str | None:
         """
         Render address name
-        :param prefix: DiscoveredAddress instance
-        :return: Rendered name
+        Args:
+            prefix: DiscoveredAddress instance
+        Returns:
+            Rendered name
         """
         if prefix.profile.name_template:
             name = prefix.profile.name_template.render_subject(**self.get_template_context(prefix))
@@ -313,9 +315,9 @@ class PrefixCheck(DiscoveryCheck):
     def ensure_afi(self, vrf, prefix):
         """
         Ensure VRF has appropriate AFI enabled
-        :param vrf: VRF instance
-        :param prefix: DiscoveredPrefix instance
-        :return:
+        Args:
+            vrf: VRF instance
+            prefix: DiscoveredPrefix instance
         """
         if ":" in prefix.prefix:
             # IPv6
@@ -331,8 +333,10 @@ class PrefixCheck(DiscoveryCheck):
     def is_ignored_prefix(self, prefix):
         """
         Check prefix should be ignored
-        :param prefix: DiscoveredPrefix instance
-        :return: Boolean
+        Args:
+            prefix: DiscoveredPrefix instance
+        Returns:
+            Boolean
         """
         return (
             prefix.prefix.startswith("127.")
@@ -343,7 +347,6 @@ class PrefixCheck(DiscoveryCheck):
     def fire_seen(self, prefix):
         """
         Fire `seen` event and process `seen_propagation_policy`
-        :return:
         """
         if prefix.id in self.propagated_prefixes:
             return  # Already processed

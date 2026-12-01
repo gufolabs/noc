@@ -218,7 +218,6 @@ class AddressRange(NOCModel):
     def get_overlapping_ranges(cls, vrf, afi, from_address, to_address):
         """
         Returns a list of overlapping ranges
-        :return:
         """
         return AddressRange.objects.raw(
             """
@@ -242,7 +241,6 @@ class AddressRange(NOCModel):
     def overlapping_ranges(self):
         """
         Returns a queryset with overlapped ranges
-        :return:
         """
         return self.get_overlapping_ranges(self.vrf, self.afi, self.from_address, self.to_address)
 

@@ -18,8 +18,8 @@ class Script(BaseScript):
     def is_high_speed(self, data, speed):
         """
         Detect should we check ifHighSpeed
-        :param data: dict with
-        :return:
+        Args:
+            data: dict with
         """
         # Avoiding crashes on service interfaces
         if "oper_status" not in data:

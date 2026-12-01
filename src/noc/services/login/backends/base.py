@@ -30,9 +30,10 @@ class BaseAuthBackend:
         """
         Authenticate user using given credentials.
         Raise LoginError when failed
-
-        :return: User name
-        :raises LoginError: Authentication error
+        Returns:
+            User name
+        Raises:
+            LoginError: Authentication error
         """
         raise self.LoginError
 

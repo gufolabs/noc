@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SLA Probe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -191,7 +191,6 @@ class SLAProbe(DocumentCapsMixin, Document):
     ) -> Iterable[MetricCollectorConfig]:
         """
         Return metric settings
-        :return:
         """
         caps = mo.get_caps()
         sla_count = caps.get("DB | SLAProbes")
@@ -251,7 +250,6 @@ class SLAProbe(DocumentCapsMixin, Document):
     def get_metric_config(cls, sla_probe: SLAProbe):
         """
         Return MetricConfig for Metrics service
-        :return:
         """
         if not sla_probe.state.is_productive:
             return {}

@@ -41,8 +41,10 @@ class DesktopApplication(ExtApplication):
     def get_group(self, name):
         """
         Get group by name
-        :param name: group name
-        :return: Group
+        Args:
+            name: group name
+        Returns:
+            Group
         """
         if not name:
             return None
@@ -130,8 +132,8 @@ class DesktopApplication(ExtApplication):
     def api_version(self, request: HttpRequest):
         """
         Return current NOC version
-
-        :returns: version string
+        Returns:
+            version string
         """
         return version.version
 
@@ -139,8 +141,8 @@ class DesktopApplication(ExtApplication):
     def api_is_logged(self, request: HttpRequest):
         """
         Check wrether the session is authenticated.
-
-        :returns: True if session authenticated, False otherwise
+        Returns:
+            True if session authenticated, False otherwise
         """
         return request.user.is_authenticated()
 
@@ -170,8 +172,6 @@ class DesktopApplication(ExtApplication):
     def get_navigation(self, request: HttpRequest):
         """
         Return user's navigation menu tree
-
-        :returns:
         """
 
         def get_children(node, user):
@@ -211,8 +211,10 @@ class DesktopApplication(ExtApplication):
     def api_launch_info(self, request: HttpRequest):
         """
         Get application launch information
-        :param node: Menu node id
-        :returns: Dict with: 'class' - application class name
+        Args:
+            node: Menu node id
+        Returns:
+            Dict with: 'class' - application class name
         """
         try:
             menu = self.site.menu_index[request.GET["node"]]
@@ -226,7 +228,6 @@ class DesktopApplication(ExtApplication):
     def api_get_state(self, request: HttpRequest):
         """
         Get user state
-        :return:
         """
         uid = request.user.id
         return {r.key: r.value for r in UserState.objects.filter(user_id=uid)}
@@ -235,7 +236,6 @@ class DesktopApplication(ExtApplication):
     def api_get_state_by_name(self, request: HttpRequest, name):
         """
         Get user state
-        :return:
         """
         uid = request.user.id
         return {r.key: r.value for r in UserState.objects.filter(user_id=uid, key=name)}
@@ -244,7 +244,6 @@ class DesktopApplication(ExtApplication):
     def api_clear_state(self, request: HttpRequest, name):
         """
         Clear user state
-        :return:
         """
         uid = request.user.id
         UserState.objects.filter(user_id=uid, key=name).delete()
@@ -254,7 +253,6 @@ class DesktopApplication(ExtApplication):
     def api_set_state(self, request: HttpRequest, name):
         """
         Clear user state
-        :return:
         """
         uid = request.user.id
         if isinstance(request.body, bytes):

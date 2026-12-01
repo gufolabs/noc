@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # HTTP Dahua Auth Middleware
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ class DahuaAuthMiddeware(BaseMiddleware):
         self.user = self.http.script.credentials.get("user")
         self.password = self.http.script.credentials.get("password")
 
-    def get_auth(self, params):
+    def get_auth(self, params: dict):
         """
         Web JS
         i.getAuth = function(a, b, c) {
@@ -42,9 +42,10 @@ class DahuaAuthMiddeware(BaseMiddleware):
             default:
                 return b
             }
-        :param params: response params dictionary
-        :type params: dict
-        :return: Password string
+        Args:
+            params: response params dictionary
+        Returns:
+            Password string
         """
         if params["encryption"] == "Basic":
             return codecs.encode(f"{self.user}:{self.password}", "base64")
@@ -62,7 +63,6 @@ class DahuaAuthMiddeware(BaseMiddleware):
     def process_post(self, url, body, headers):
         """
         Dahua Web auth procedure
-        :return:
         """
         if self.http.session_id:
             body["session"] = self.http.session_id

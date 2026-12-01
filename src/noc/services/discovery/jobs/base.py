@@ -149,15 +149,15 @@ class MODiscoveryJob(PeriodicJob):
     ):
         """
         Set discovery problem
-        :param check: Check name
-        :param alarm_class: Alarm class instance or name
-        :param path: Additional path
-        :param message: Text message
-        :param fatal: True if problem is fatal and all following checks
-            must be disabled
-        :param diagnostic: Diagnostic name affected by problem
-        :param kwargs: Optional variables
-        :return:
+        Args:
+            check: Check name
+            alarm_class: Alarm class instance or name
+            path: Additional path
+            message: Text message
+            fatal: True if problem is fatal and all following checks
+                must be disabled
+            diagnostic: Diagnostic name affected by problem
+            kwargs: Optional variables
         """
         self.logger.debug(
             "[%s] Set problem: class=%s diagnostic=%s path=%s message=%s fatal=%s vars=%s",
@@ -193,7 +193,6 @@ class MODiscoveryJob(PeriodicJob):
     def get_caps(self):
         """
         Return object's capabilities
-        :return:
         """
         if self.caps is None:
             self.caps = self.object.get_caps()
@@ -226,7 +225,6 @@ class MODiscoveryJob(PeriodicJob):
     def update_diagnostics(self, problems: list[ProblemItem]):
         """
         Syn problems to object diagnostic statuses
-        :return:
         """
         self.logger.debug("Updating diagnostics statuses: %s", problems)
         now = dt.datetime.now()
@@ -264,11 +262,10 @@ class MODiscoveryJob(PeriodicJob):
         * If empty problems and `group reference` not in active_problems- do nothing
         * If empty problems and `group reference` in active_problems - send empty ensure_group to dispose and remove it from context
         * If has problems - send ensure_group to dispose and save reference_group to active_problems context
-
-        :param problems: List problems
-        :param group_cls: Group Alarm Class
-        :param group_reference: Group Reference
-        :return:
+        Args:
+            problems: List problems
+            group_cls: Group Alarm Class
+            group_reference: Group Reference
         """
         # NOC modules
         from noc.fm.models.alarmclass import AlarmClass
@@ -331,7 +328,6 @@ class MODiscoveryJob(PeriodicJob):
     def get_umbrella_settings(self) -> bool:
         """
         Check enable Alarm for Discovery
-        :return:
         """
         prev_status = self.context.get("umbrella_settings", False)
         current_status = self.can_update_alarms()
@@ -352,9 +348,9 @@ class MODiscoveryJob(PeriodicJob):
     def set_artefact(self, name, value=None):
         """
         Set artefact (opaque structure to be passed to following checks)
-        :param name: Artefact name
-        :param value: Opaque value
-        :return:
+        Args:
+            name: Artefact name
+            value: Opaque value
         """
         if not value:
             if name in self.artefacts:
@@ -365,16 +361,20 @@ class MODiscoveryJob(PeriodicJob):
     def get_artefact(self, name):
         """
         Get artefact by name
-        :param name: artefact name
-        :return: artefact
+        Args:
+            name: artefact name
+        Returns:
+            artefact
         """
         return self.artefacts.get(name)
 
     def has_artefact(self, name):
         """
         Check job has existing artefact
-        :param name: artefact name
-        :return: True, if artefact exists, False otherwise
+        Args:
+            name: artefact name
+        Returns:
+            True, if artefact exists, False otherwise
         """
         return name in self.artefacts
 
@@ -517,7 +517,6 @@ class DiscoveryCheck:
     def build_effective_labels(obj) -> list[str]:
         """
         Build object effective labels
-        :return:
         """
         return [
             ll
@@ -589,8 +588,8 @@ class DiscoveryCheck:
     def log_changes(self, msg: str, changes: list[tuple[str, Any]]):
         """
         Log changes
-        :param msg: Message
-        :type msg: str
+        Args:
+            msg: Message
         """
         if changes:
             self.logger.info("%s: %s", msg, ", ".join(f"{k} = {v}" for k, v in changes))
@@ -723,25 +722,29 @@ class DiscoveryCheck:
     def set_artefact(self, name, value=None):
         """
         Set artefact (opaque structure to be passed to following checks)
-        :param name: Artefact name
-        :param value: Opaque value
-        :return:
+        Args:
+            name: Artefact name
+            value: Opaque value
         """
         self.job.set_artefact(name, value)
 
     def get_artefact(self, name: str) -> Any | None:
         """
         Get artefact by name
-        :param name: artefact name
-        :return: artefact
+        Args:
+            name: artefact name
+        Returns:
+            artefact
         """
         return self.job.get_artefact(name)
 
     def has_artefact(self, name):
         """
         Check job has existing artefact
-        :param name: artefact name
-        :return: True, if artefact exists, False otherwise
+        Args:
+            name: artefact name
+        Returns:
+            True, if artefact exists, False otherwise
         """
         return self.job.has_artefact(name)
 
@@ -750,8 +753,8 @@ class DiscoveryCheck:
         Reset cached neighbors for object.
 
         NB: May be called by non-topology checks
-        :param obj: Managed Object instance, jobs object if ommited
-        :return:
+        Args:
+            obj: Managed Object instance, jobs object if ommited
         """
         obj = obj or self.object
         if not obj.object_profile.neighbor_cache_ttl:
@@ -915,7 +918,6 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
     def cached_neighbors(self, mo, key, iter_neighbors):
         """
         Cache iter_neighbors results according to profile settings
-        :return:
         """
         ttl = mo.object_profile.neighbor_cache_ttl
         if not ttl:
@@ -955,8 +957,10 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
     def iter_neighbors(self, mo):
         """
         Generator yielding all protocol neighbors
-        :param mo: Managed object reference
-        :returns: yield (local interface, remote id, remote interface)
+        Args:
+            mo: Managed object reference
+        Returns:
+            yield (local interface, remote id, remote interface)
         """
         return iter(())
 
@@ -1035,9 +1039,11 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
         Finaly clean interface name:
         * Check for interface alias
         * When aliased_names_only is not set - use local name
-        :param object: ManagedObject instance
-        :param interface: interface name
-        :return: Interface name or None if interface cannot be cleaned
+        Args:
+            object: ManagedObject instance
+            interface: interface name
+        Returns:
+            Interface name or None if interface cannot be cleaned
         """
         i = self.interface_aliases.get((object.id, interface))
         if i:
@@ -1433,9 +1439,9 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
     def confirm_cloud(self, root_interface: Interface, interfaces: list[Interface]) -> None:
         """
         Ensure `root_interface` and `interfaces` are connected to same cloud link
-
-        :param root_interface: Root `Interface` of the cloud
-        :param interfaces: List of `Interface`
+        Args:
+            root_interface: Root `Interface` of the cloud
+            interfaces: List of `Interface`
         """
         if not interfaces:
             return
@@ -1523,10 +1529,12 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
     def is_preferable_over(self, mo1, mo2, link):
         """
         Check current discovery method is preferable over link's one
-        :param mo1: Local managed object
-        :param mo2: Remote managed object
-        :param link: Existing ling
-        :returns: True, if check's method is preferabble
+        Args:
+            mo1: Local managed object
+            mo2: Remote managed object
+            link: Existing ling
+        Returns:
+            True, if check's method is preferabble
         """
         if mo1.segment == mo2.segment or mo2.segment.id not in mo1.segment.get_path():
             # Same segment, or mo1 is in upper segment. apply local segment policy
@@ -1538,7 +1546,6 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
         """
         Set interface alias
         Aliases will be finally resolved by clean_interface
-        :return:
         """
         self.interface_aliases[object.id, alias] = interface_name
 
@@ -1560,7 +1567,6 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
     def get_policy(self):
         """
         Get effective policy
-        :return:
         """
         if self.policy_name:
             return getattr(self.object, self.policy_name)()
@@ -1569,7 +1575,6 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
     def get_data(self):
         """
         Request data according to policy (Either from equipment of from ConfDB)
-        :return:
         """
         for method in self.policy_map[self.get_policy()]:
             check = getattr(self, f"can_get_data_from_{method}")
@@ -1588,14 +1593,12 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
     def get_data_from_script(self):
         """
         Actually get data from script. Should be overriden
-        :return:
         """
         return
 
     def can_get_data_from_script(self):
         """
         Check if object has all prerequisites to get data from script
-        :return:
         """
         if self.required_script not in self.object.scripts:
             self.logger.info("%s script is not supported. Skipping", self.required_script)
@@ -1609,14 +1612,12 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
     def get_data_from_confdb(self):
         """
         Actually get data from ConfDB. Should be overriden
-        :return:
         """
         return
 
     def can_get_data_from_confdb(self):
         """
         Check if object has all prerequisites to get data from ConfDB
-        :return:
         """
         confdb = self.get_confdb()
         if confdb is None:

@@ -63,14 +63,16 @@ class RefAppplication(ExtApplication):
     def build_profile(self):
         """
         Profile names
-        :return: (profile name, profile name)
+        Returns:
+            (profile name, profile name)
         """
         return [{"id": n, "label": n} for n in profile_loader.iter_profiles()]
 
     def build_script(self):
         """
         Profile names
-        :return: (script name, script name)
+        Returns:
+            (script name, script name)
         """
         s = {x.split(".")[-1] for x in script_loader.iter_scripts()}
         return [{"id": n, "label": n} for n in sorted(s)]
@@ -78,7 +80,6 @@ class RefAppplication(ExtApplication):
     def build_model(self):
         """
         Model Names
-        :return:
         """
         return sorted(
             ({"id": m._meta.db_table, "label": m._meta.db_table} for m in apps.get_models()),
@@ -114,7 +115,6 @@ class RefAppplication(ExtApplication):
     def build_ulanguage(self):
         """
         User languages
-        :return:
         """
         return [
             {"id": lang[0], "label": lang[1]}
@@ -170,7 +170,6 @@ class RefAppplication(ExtApplication):
     def build_topologygen(self):
         """
         Topology Generators name
-        :return:
         """
         r = []
         for name in topo_loader:
@@ -181,7 +180,6 @@ class RefAppplication(ExtApplication):
     def build_datasource(self):
         """
         Datasource name
-        :return:
         """
         r = []
         for name in data_source_loader:
@@ -194,7 +192,6 @@ class RefAppplication(ExtApplication):
     def build_reportsource(self):
         """
         ReportSource name
-        :return:
         """
         r = []
         for name in rds_loader:
@@ -207,7 +204,6 @@ class RefAppplication(ExtApplication):
     def build_reportformatter(self):
         """
         ReportSource name
-        :return:
         """
         r = []
         for name in data_formatter_loader:
@@ -220,7 +216,6 @@ class RefAppplication(ExtApplication):
     def build_protocoldiscriminatorsource(self):
         """
         Protocol Discriminator Source name
-        :return:
         """
         r = []
         for name in discriminator_source_loader:

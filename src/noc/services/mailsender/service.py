@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # mailsender service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -41,8 +41,6 @@ class MailSenderService(BaseService):
         """
         Process incoming message. Usually forwarded by `mx` service.
         Message MUST have `To` header, containing target Mail topic.
-
-        :return:
         """
         metrics["messages"] += 1
         self.logger.debug("[%d] Receiving message %s", msg.offset, msg.headers)

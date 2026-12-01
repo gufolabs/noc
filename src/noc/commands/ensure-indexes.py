@@ -53,9 +53,9 @@ class Command(BaseCommand):
     def index_model(self, model_id, model):
         """
         Create necessary indexes for model
-        :param model_id: model id
-        :param model: model class
-        :return:
+        Args:
+            model_id: model id
+            model: model class
         """
         self.print(f"[{model_id}] Checking indexes")
         coll = model._get_collection()

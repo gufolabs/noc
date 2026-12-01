@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_capabilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,7 +42,6 @@ class Script(BaseScript):
     def has_stack(self):
         """
         Check stack members
-        :return:
         """
         v = self.cli("show module")
         v = parse_table(v.replace("\n\n", "\n"))
@@ -53,7 +52,6 @@ class Script(BaseScript):
         """
         Check lacp ports
         @todo scripts.get_portchannel
-        :return:
         """
         return self.cli("show linkagg")
         # r = self.scripts.get_portchannel()

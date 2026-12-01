@@ -197,7 +197,8 @@ class BIAPI(JSONRPCAPI):
         * name -- unique datasource name, can be referred in queries
         * description -- optional description
         * tags -- list of tags
-        :return: List of datasource items
+        Returns:
+            List of datasource items
         """
         return [
             {"name": ds["name"], "description": ds.get("description", ""), "tags": ds["tags"]}
@@ -215,7 +216,6 @@ class BIAPI(JSONRPCAPI):
             * name
             * description
             * type
-        :return:
         """
         for ds in self.get_datasources():
             if ds["name"] == name:
@@ -229,10 +229,10 @@ class BIAPI(JSONRPCAPI):
     def query(self, query):
         """
         Perform query and return result
-        :param query: Dict containing fields
-            datasource - name of datasource
-            see model.query for the rest
-        :return:
+        Args:
+            query: Dict containing fields
+                datasource - name of datasource
+                see model.query for the rest
         """
         if "datasource" not in query:
             metrics["error", ("type", "query_no_datasource")] += 1
@@ -257,7 +257,6 @@ class BIAPI(JSONRPCAPI):
         * owner
         * created
         * changed
-        :return:
         """
         user = self.current_user
         groups = user.groups.values_list("id", flat=True)
@@ -287,7 +286,6 @@ class BIAPI(JSONRPCAPI):
     def _get_dashboard(self, id, access_level=DAL_RO):
         """
         Returns dashboard or None
-        :return:
         """
         user = self.current_user
         groups = user.groups.values_list("id", flat=True)
@@ -312,7 +310,6 @@ class BIAPI(JSONRPCAPI):
     def get_dashboard(self, id):
         """
         Returns dashboard config by id
-        :return:
         """
         d = self._get_dashboard(id)
         if d:
@@ -331,7 +328,8 @@ class BIAPI(JSONRPCAPI):
     def set_dashboard(self, config):
         """
         Save dashboard config.
-        :return: datshboard id
+        Returns:
+            datshboard id
         """
         if "id" in config:
             d = self._get_dashboard(config["id"], access_level=1)
@@ -363,7 +361,6 @@ class BIAPI(JSONRPCAPI):
     def remove_dashboard(self, id):
         """
         Remove user dashboard
-        :return:
         """
         d = self._get_dashboard(id, access_level=2)
         if d:
@@ -378,7 +375,6 @@ class BIAPI(JSONRPCAPI):
     def get_hierarchy(self, params):
         """
         Get Hierarchy data for field
-        :return:
         """
 
         def search_parent(node, p_id):
@@ -520,11 +516,10 @@ class BIAPI(JSONRPCAPI):
 
     def _set_dashboard_access(self, id, items, acc_limit=""):
         """
-
-        :param id: Dashboard ID
-        :param items: Dictionary rights
-        :param acc_limit: User or Group only set
-        :return:
+        Args:
+            id: Dashboard ID
+            items: Dictionary rights
+            acc_limit: User or Group only set
         """
         self.logger.info("Settings dashboard access")
         d = self._get_dashboard(id)
@@ -567,10 +562,7 @@ class BIAPI(JSONRPCAPI):
     @executor("query")
     @api
     def set_dashboard_access(self, id, items):
-        """
-
-        :return:
-        """
+        """ """
         if not id.get("id"):
             metrics["error", ("type", "wrong_json")] += 1
             msg = "Not id field in JSON"
@@ -580,10 +572,7 @@ class BIAPI(JSONRPCAPI):
     @executor("query")
     @api
     def set_dashboard_access_user(self, id, items):
-        """
-
-        :return:
-        """
+        """ """
         if not id.get("id"):
             return False
         return self._set_dashboard_access(id.get("id"), items.get("items"), acc_limit="group")
@@ -591,10 +580,7 @@ class BIAPI(JSONRPCAPI):
     @executor("query")
     @api
     def set_dashboard_access_group(self, id, items):
-        """
-
-        :return:
-        """
+        """ """
         if not id.get("id"):
             return False
         return self._set_dashboard_access(id.get("id"), items.get("items"), acc_limit="user")

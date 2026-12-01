@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BFD check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -33,6 +33,5 @@ class BFDCheck(TopologyDiscoveryCheck):
     def get_remote_interface(self, remote_object, remote_interface):
         """
         Real values are set by set_interface alias
-        :return:
         """
         return remote_interface

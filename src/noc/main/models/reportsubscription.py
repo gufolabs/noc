@@ -60,7 +60,6 @@ class ReportSubscription(Document):
     def send_reports(cls):
         """
         Calculate and send all reports for today
-        :return:
         """
         subscriptions = list(ReportSubscription.objects.filter(is_active=True))
         for s in subscriptions:
@@ -82,14 +81,12 @@ class ReportSubscription(Document):
     def can_run(self):
         """
         Check report must be built today
-        :return:
         """
         return True
 
     def build_report(self):
         """
         Generate report
-        :return:
         """
         t0 = time.time()
         logger.info("[%s] Building report", self.file_name)

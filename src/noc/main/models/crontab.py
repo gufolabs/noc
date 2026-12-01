@@ -61,7 +61,6 @@ class CronTab(Document):
     def crontab_expression(self):
         """
         Returns crontab expression
-        :return:
         """
         return " ".join(
             [
@@ -78,14 +77,14 @@ class CronTab(Document):
     def get_entry(self):
         """
         Crontab Entry
-        :return:
         """
         return crontab.CronTab(self.crontab_expression)
 
     def get_next(self):
         """
         Get next run
-        :return: Next datetime or None
+        Returns:
+            Next datetime or None
         """
         if not self.is_active:
             return None
@@ -98,14 +97,12 @@ class CronTab(Document):
     def get_handler(self):
         """
         Get callable from handler
-        :return:
         """
         return get_handler(self.handler)
 
     def run(self):
         """
         Called by scheduler job
-        :return:
         """
         handler = self.get_handler()
         if handler:
@@ -125,7 +122,6 @@ class CronTab(Document):
     def ensure_job(self):
         """
         Create or remove scheduler job
-        :return:
         """
         scheduler = self.get_scheduler()
         if self.is_active:

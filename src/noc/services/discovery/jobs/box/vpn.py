@@ -51,7 +51,8 @@ class VPNCheck(DiscoveryCheck):
     def get_vpns(self):
         """
         Discover VPNs
-        :return: dict of vpn_id => DiscoveredVPN
+        Returns:
+            dict of vpn_id => DiscoveredVPN
         """
         # vpn_id => DiscoveredVPNs
         vpns = {}
@@ -68,7 +69,6 @@ class VPNCheck(DiscoveryCheck):
         """
         Apply VPNs to database.
         Temporary solution, applies only type == "vrf"
-        :return:
         """
         # Get existing VRFs
         self.logger.debug("Getting VRFs to synchronize")
@@ -94,9 +94,11 @@ class VPNCheck(DiscoveryCheck):
     def apply_vpns(vpns, discovered_vpns):
         """
         Apply list of discovered vpns to vpn dict
-        :param vpns: dict of vpn_id => DiscoveredVPN
-        :param discovered_vpns: List of [DiscoveredVPN]
-        :returns: Resulted vpns
+        Args:
+            vpns: dict of vpn_id => DiscoveredVPN
+            discovered_vpns: List of [DiscoveredVPN]
+        Returns:
+            Resulted vpns
         """
         for vpn in discovered_vpns:
             if not vpn.vpn_id:
@@ -121,7 +123,8 @@ class VPNCheck(DiscoveryCheck):
     def get_interface_vpns(self):
         """
         Get VPNs from interface discovery artifact
-        :return: List of DiscoveredVPN
+        Returns:
+            List of DiscoveredVPN
         """
         self.logger.debug("Getting interface VPNs")
         if not self.object.object_profile.vpn_profile_interface:
@@ -149,7 +152,8 @@ class VPNCheck(DiscoveryCheck):
     def get_mpls_vpns(self):
         """
         Get VPNs from get_mpls_vpn script
-        :return: List of DiscoveredVPN
+        Returns:
+            List of DiscoveredVPN
         """
         if not self.object.object_profile.vpn_profile_mpls:
             self.logger.info("Default MPLS VPN profile is not set. Skipping MPLS VPN discovery")
@@ -177,8 +181,8 @@ class VPNCheck(DiscoveryCheck):
     def get_confdb_vpns(self):
         """
         Get VPNs from ConfDB
-        :return: List of DiscoveredVPN
-        :return:
+        Returns:
+            List of DiscoveredVPN
         """
         if not self.object.object_profile.vpn_profile_confdb:
             self.logger.info("Default ConfDB VPN profile is not set. Skipping ConfDB VPN discovery")
@@ -215,15 +219,14 @@ class VPNCheck(DiscoveryCheck):
         Check which method is preferable
 
         Preference order: interface, management, neighbor
-        :return:
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
     def create_vpn(self, vpn):
         """
         Create new vpn
-        :param vpn: DiscoveredVPN instance
-        :return:
+        Args:
+            vpn: DiscoveredVPN instance
         """
         if not self.has_vpn_permission(vpn):
             self.logger.debug(
@@ -260,9 +263,9 @@ class VPNCheck(DiscoveryCheck):
     def apply_vpn_changes(self, vpn, discovered_vpn):
         """
         Apply vpn changes and send signals
-        :param vpn: VRF instance
-        :param discovered_vpn: DiscoveredVPN instance
-        :return:
+        Args:
+            vpn: VRF instance
+            discovered_vpn: DiscoveredVPN instance
         """
         if self.is_preferred(vpn.source, discovered_vpn.source):
             changes = []
@@ -290,17 +293,19 @@ class VPNCheck(DiscoveryCheck):
     def has_vpn_permission(self, vpn):
         """
         Check discovery has permission to manipulate vpn
-        :param vpn: DiscoveredVPN instance
-        :return:
+        Args:
+            vpn: DiscoveredVPN instance
         """
         # @todo: Implement properly
         return True
 
     def get_vpn_name(self, vpn):
         """
-        Render address name
-        :param prefix: DiscoveredVPN instance
-        :return: Rendered name
+        Render VPN name
+        Args:
+            vpn: DiscoveredVPN instance
+        Returns:
+            Rendered name
         """
         if vpn.profile.name_template:
             name = vpn.profile.name_template.render_subject(**self.get_template_context(vpn))
@@ -325,7 +330,9 @@ class VPNCheck(DiscoveryCheck):
     def get_unique_vpn_name(self, vpn):
         """
         Generate unique VPN name by adding vpn_id or rd
-        :param vpn: DiscoveredVPN
-        :return: unique name
+        Args:
+            vpn: DiscoveredVPN
+        Returns:
+            unique name
         """
         return f"{self.get_vpn_name(vpn)} ({vpn.vpn_id or vpn.rd})"

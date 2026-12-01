@@ -2,7 +2,7 @@
 # Vendor: Ericsson
 # OS:     MINI_LINK
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -38,7 +38,6 @@ class Profile(BaseProfile):
     def cli_clean(self, script, cmd, cached=False):
         """
         Modify rogue_chars pattern
-        :return:
         """
         prompt = script.get_cli_stream().patterns["prompt"].pattern
         prompt = prompt.replace("^", "")

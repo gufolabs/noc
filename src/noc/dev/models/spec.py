@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Spec model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -129,7 +129,6 @@ class Spec(Document):
     def get_spec_request(self):
         """
         Get input parameters for get_beef script
-        :return:
         """
         sd = self.json_data
         del sd["$collection"]

@@ -216,7 +216,6 @@ class VLANCheck(PolicyDiscoveryCheck):
     def merge_vlans(vlans: list[DiscoveryVLAN]) -> list[DiscoveryVLAN]:
         """
         Merge object vlans with artifactory ones
-        :return:
         """
         r = []
         processed = []
@@ -230,8 +229,8 @@ class VLANCheck(PolicyDiscoveryCheck):
     def refresh_discovery_timestamps(self, vlans: list[VLAN]):
         """
         Bulk update discovery timestamps of all vlans from list
-        :param vlans: List of VLAN instances
-        :return: None
+        Args:
+            vlans: List of VLAN instances
         """
         bulk = []
         for vlan in vlans:
@@ -244,8 +243,8 @@ class VLANCheck(PolicyDiscoveryCheck):
     def send_seen_events(vlans: list[VLAN]):
         """
         Send *seen* event to all vlans from list
-        :param vlans: List of VLAN instances
-        :return: None
+        Args:
+            vlans: List of VLAN instances
         """
         for vlan in vlans:
             if vlan.__allow_seen:

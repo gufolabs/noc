@@ -195,7 +195,6 @@ class Script(BaseScript):
     def has_hsrp(self):
         """
         Returns True when HSRP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_hsrp_cli",
@@ -206,7 +205,6 @@ class Script(BaseScript):
     def has_vrrp_v2(self):
         """
         Returns True when VRRP v2 is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_vrrp_v2_cli",
@@ -217,7 +215,6 @@ class Script(BaseScript):
     def has_vrrp_v3(self):
         """
         Returns True when VRRP v3 is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_vrrp_v3_cli",
@@ -228,7 +225,6 @@ class Script(BaseScript):
     def has_bgp(self):
         """
         Returns True when BGP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_bgp_cli",
@@ -239,7 +235,6 @@ class Script(BaseScript):
     def has_ospf_v2(self):
         """
         Returns True when OSPF v2 is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_ospf_v2_cli",
@@ -250,7 +245,6 @@ class Script(BaseScript):
     def has_ospf_v3(self):
         """
         Returns True when OSPF v3 is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_ospf_v3_cli",
@@ -261,7 +255,6 @@ class Script(BaseScript):
     def has_isis(self):
         """
         Returns True when ISIS is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_isis_cli",
@@ -272,7 +265,6 @@ class Script(BaseScript):
     def has_ldp(self):
         """
         Returns True when LDP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_ldp_cli",
@@ -283,7 +275,6 @@ class Script(BaseScript):
     def has_rsvp(self):
         """
         Returns True when RSVP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_rsvp_cli",
@@ -294,7 +285,6 @@ class Script(BaseScript):
     def has_lacp(self):
         """
         Returns True when LACP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_lacp_cli",
@@ -305,7 +295,6 @@ class Script(BaseScript):
     def has_bfd(self):
         """
         Returns True when BFD is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_bfd_cli",
@@ -316,7 +305,6 @@ class Script(BaseScript):
     def has_rep(self):
         """
         Returns True when REP is enabled
-        :return:
         """
         return self.call_method(
             cli_handler="has_rep_cli",
@@ -327,7 +315,6 @@ class Script(BaseScript):
     def get_enterprise_id(self, version=None):
         """
         Returns EnterpriseID number from sysObjectID
-        :return:
         """
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError, SNMPError):
@@ -347,8 +334,8 @@ class Script(BaseScript):
     def get_sysdescr(self, version=None):
         """
         Returns data from sysDescr
-        :param version
-        :return:
+        Args:
+            version:
         """
         if self.has_snmp():
             r = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], version=version)
@@ -381,25 +368,27 @@ class Script(BaseScript):
     def execute_platform_cli(self, caps):
         """
         Method to be overriden in subclasses. Execute if C preffered
-        :param caps: Dict of capabilities, can be modified
+        Args:
+            caps: Dict of capabilities, can be modified
         """
 
     def execute_platform_snmp(self, caps):
         """
         Method to be overriden in subclasses. Execute if S prefferd
-        :param caps: Dict of capabilities, can be modified
+        Args:
+            caps: Dict of capabilities, can be modified
         """
 
     def execute_platform(self, caps):
         """
         Method to be overriden in subclasses.
-        :param caps: Dict of capabilities, can be modified
+        Args:
+            caps: Dict of capabilities, can be modified
         """
 
     def is_requested(self, section):
         """
         Check if section is requested
-        :return:
         """
         if self.requested:
             return section in self.requested
@@ -530,8 +519,10 @@ class Script(BaseScript):
     def get_syntax_variant(self, commands):
         """
         Executes commands until correct syntax found
-        :param commands: list of commands
-        :return: Index of first working command or None, if none working
+        Args:
+            commands: list of commands
+        Returns:
+            Index of first working command or None, if none working
         """
         for i, cmd in enumerate(commands):
             with suppress(BaseScript.CLIOperationError, BaseScript.CLISyntaxError):
@@ -542,6 +533,5 @@ class Script(BaseScript):
     def apply_capability(self, name, value):
         """
         Apply capability to capabilities immediately
-        :return:
         """
         self.capabilities[name] = value

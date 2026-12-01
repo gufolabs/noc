@@ -153,7 +153,6 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
     def api_get_interfaces(self, request: HttpRequest, managed_object):
         """
         GET interfaces
-        :return:
         """
 
         def sorted_iname(s):

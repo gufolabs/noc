@@ -100,7 +100,8 @@ class DatastreamAPI:
     def has_watch() -> bool:
         """
         Detect cluster has working .watch() implementation
-        :return: True if .watch() is working
+        Returns:
+            True if .watch() is working
         """
         # Get one datastream collection
         dsn = next(iter(data_stream_loader.keys()))
@@ -148,7 +149,6 @@ class DatastreamAPI:
     def _run_callbacks(self, queue):
         """
         Execute callbacks from queue
-        :return:
         """
         while True:
             try:
@@ -160,7 +160,6 @@ class DatastreamAPI:
     def watch_waiter(self, coll, queue):
         """
         Waiter thread tracking mongo's ChangeStream
-        :return:
         """
         while True:
             with coll.watch(
@@ -178,7 +177,6 @@ class DatastreamAPI:
     def sleep_waiter(self, coll, queue):
         """
         Simple timeout waiter
-        :return:
         """
         TIMEOUT = 60
         JITER = 0.1

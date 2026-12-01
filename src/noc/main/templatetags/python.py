@@ -16,7 +16,8 @@ def do_var(parser, token):
     {% var <name> <type> %}
     where type is one of:
         * internal or hidden
-    :return:
+    Raises:
+        TemplateSyntaxError: if tag syntax or var type is invalid
     """
     try:
         t = token.split_contents()
@@ -37,7 +38,6 @@ def do_python(parser, token):
     {% python %}
     ...
     {% endpython %}
-    :return:
     """
     nodelist = parser.parse(("endpython",))
     parser.delete_first_token()

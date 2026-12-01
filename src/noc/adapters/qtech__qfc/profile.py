@@ -20,7 +20,6 @@ from noc.core.snmp.get import PDU_RESPONSE, BERDecoder, GetResponse
 def parse_get_response(pdu: bytes, display_hints=None) -> GetResponse:
     """
     Common response parser
-    :return:
     """
     decoder = BERDecoder(display_hints=display_hints)
     data = decoder.parse_sequence(pdu)[0]

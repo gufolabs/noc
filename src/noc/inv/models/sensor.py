@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Sensor model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -205,7 +205,6 @@ class Sensor(Document):
     def munits(self) -> MeasurementUnits:
         """
         Get effective units
-        :return:
         """
         return self.profile.units or self.units
 
@@ -280,7 +279,6 @@ class Sensor(Document):
     ) -> Iterable[MetricCollectorConfig]:
         """
         Return metrics setting for collected by box or periodic
-        :return:
         """
         d_interval = d_interval or mo.get_metric_discovery_interval()
         for sensor in Sensor.objects.filter(managed_object=mo.id).read_preference(

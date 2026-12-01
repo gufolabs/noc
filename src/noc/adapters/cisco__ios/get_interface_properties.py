@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.IOS.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,8 +15,8 @@ class Script(BaseScript):
     def interface_filter(self, interface):
         """
         Check interface by name, False is ignored
-        :param interface: Interface name
-        :return:
+        Args:
+            interface: Interface name
         """
         try:
             self.profile.convert_interface_name(interface)

@@ -148,7 +148,8 @@ class LLDPCheck(TopologyDiscoveryCheck):
     def get_interface_by_description(self, port, object):
         """
         Find remote port by interface description.
-        :return: port name if found, None otherwise.
+        Returns:
+            port name if found, None otherwise.
         """
         self.logger.debug("Searching port by description: %s:%s", object.name, port)
         try:
@@ -174,7 +175,6 @@ class LLDPCheck(TopologyDiscoveryCheck):
     def get_interface_by_local(self, port, object):
         """
         Try to guess remote port from free-form description
-        :return:
         """
         self.logger.debug("Searching port by local: %s:%s", object.name, port)
         # Try ifindex
@@ -199,7 +199,6 @@ class LLDPCheck(TopologyDiscoveryCheck):
     def get_interface_by_unspecified(self, port_id, object):
         """
         Try to guess remote port from description of undetermined subtype.
-        :return:
         """
         port = port_id["remote_port"]
         self.logger.debug("Searching port by unspecified: %s:%s", object.name, port)

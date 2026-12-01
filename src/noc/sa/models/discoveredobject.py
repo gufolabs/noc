@@ -85,10 +85,7 @@ class CheckStatus(EmbeddedDocument):
         return hash((self.name, self.port or 0, self.arg0 or "", self.status))
 
     def check_condition(self):
-        """
-
-        :return:
-        """
+        """ """
 
 
 class DataItem(EmbeddedDocument):

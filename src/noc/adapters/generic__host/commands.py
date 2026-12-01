@@ -141,7 +141,6 @@ class Script(BaseScript):
     def find_match(self, patterns, s):
         """
         Return match object for list of patterns against string
-        :return:
         """
         for rx in patterns:
             match = rx.match(s)

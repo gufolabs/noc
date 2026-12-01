@@ -34,7 +34,6 @@ class Script(BaseScript):
     def has_slots_cli(self):
         """
         Check stack members
-        :return:
         """
         r = self.cli("show equipment slot")
         return [
