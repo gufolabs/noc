@@ -7,7 +7,6 @@
 
 # Python modules
 import os
-from collections import defaultdict
 
 # Third-party modules
 import orjson
@@ -22,8 +21,6 @@ class CollectionTestHelper(object):
         self.collection = model._meta["json_collection"]
         self.cache = None
         self._params = []
-        self._uuid_count = defaultdict(int)
-        self._name_count = defaultdict(int)
 
     def _iter_params(self):
         for root, _, files in os.walk(os.path.join(self.COLLECTIONS, self.collection)):
@@ -44,8 +41,6 @@ class CollectionTestHelper(object):
     def get_object(self, path):
         with open(path) as f:
             data = orjson.loads(f.read())
-            self._uuid_count[data["uuid"]] += 1
-            self._name_count[data["name"]] += 1
         if self.cache is None:
             # Fill cache
             self.cache = {str(o.uuid): o for o in self.model.objects.all()}
@@ -56,14 +51,6 @@ class CollectionTestHelper(object):
                 "Failed to get object. Pair %s/'%s' is not unique" % (data["uuid"], data["name"])
             )
 
-    def get_uuid_count(self, uuid):
-        return self._uuid_count[str(uuid)]
-
-    def get_name_count(self, name):
-        return self._name_count[str(name)]
-
     def teardown(self):
         self.cache = None
         self._params = []
-        self._uuid_count = defaultdict(int)
-        self._name_count = defaultdict(int)
