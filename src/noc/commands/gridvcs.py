@@ -94,7 +94,7 @@ class Command(BaseCommand):
     def out(self, msg):
         if not self.verbose_level:
             return
-        print(msg)
+        self.print(msg)
 
     def handle(self, *args, **options):
         self.repo = options["repo"]

@@ -328,11 +328,11 @@ class Command(BaseCommand):
         self.ping = Ping(tos=config.ping.tos)
         self.jobs = jobs
         asyncio.run(ping_task())
-        print("ver.16")
-        print("enable_ping ", len(self.enable_ping))
+        self.print("ver.16")
+        self.print("enable_ping ", len(self.enable_ping))
         # snmp
         asyncio.run(snmp_task())
-        print("enable_snmp ", len(self.enable_snmp))
+        self.print("enable_snmp ", len(self.enable_snmp))
 
         data = "IP;Available via ICMP;IP enable;is_managed;suggest name;SMNP sysname;SNMP sysObjectId;Vendor;Model;Name;pool;labels\n"
         for ipx in self.enable_ping:
@@ -374,7 +374,7 @@ class Command(BaseCommand):
                     try:
                         m.save()
                     except Exception as e:
-                        print(e)
+                        self.print(e)
                 x3 = "False"
             if ipx in self.enable_snmp:
                 # ['1.3.6.1.2.1.1.2.0', '1.3.6.1.2.1.1.5.0']
@@ -478,7 +478,7 @@ class Command(BaseCommand):
             ms.send_mail("11", msg)
             """
         else:
-            print(data)
+            self.print(data)
 
     async def ping_check(self, addr: str) -> bool:
         """

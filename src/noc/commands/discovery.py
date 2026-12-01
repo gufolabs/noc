@@ -168,8 +168,8 @@ class Command(BaseCommand):
             scheduler.apply_cache_ops()
             time.sleep(3)
         if dump_buffer and job.out_buffer:
-            print("OUT Buffer")
-            print(smart_bytes(job.out_buffer.getvalue()))
+            self.print("OUT Buffer")
+            self.print(smart_bytes(job.out_buffer.getvalue()))
 
 
 class ServiceStub:

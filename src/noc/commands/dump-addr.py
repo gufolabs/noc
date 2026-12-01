@@ -66,8 +66,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         ctr = options.get("countries", [])
         connect()
-        print(ctr)
-        print(options)
         # Check countries
         for c in ctr:
             if c not in self.HEADERS or c not in self.DATA:

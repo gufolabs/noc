@@ -97,12 +97,11 @@ class Command(BaseCommand):
     def handle_json(self, option, events):
         return self.handle_show(option, events, show_json=True)
 
-    @staticmethod
-    def handle_reclassify(options, events):
+    def handle_reclassify(self, options, events):
         limit = int(options["limit"])
         for e in events:
             e.mark_as_new("Reclassification requested via CLI")
-            print(e.id)
+            self.print(e.id)
             if limit:
                 limit -= 1
                 if not limit:

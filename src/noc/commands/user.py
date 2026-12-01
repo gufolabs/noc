@@ -43,7 +43,7 @@ class Command(BaseCommand):
     def out(self, msg):
         if not self.verbose_level:
             return
-        print(msg)
+        self.print(msg)
 
     def handle(self, cmd, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
@@ -88,4 +88,4 @@ class Command(BaseCommand):
                 perm = Permission(name=p)
                 perm.save()
             perm.users.add(u)
-        print(passwd)
+        self.print(passwd)

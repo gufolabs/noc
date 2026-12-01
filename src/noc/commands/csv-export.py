@@ -37,14 +37,14 @@ class Command(BaseCommand):
         parser.add_argument("args", nargs=argparse.REMAINDER, help="List of extractor names")
 
     def _usage(self):
-        print("Usage:")
-        print(f"{sys.argv[0]} csv-export [-t] <model>")
-        print("Where <model> is one of:")
+        self.print("Usage:")
+        self.print(f"{sys.argv[0]} csv-export [-t] <model>")
+        self.print("Where <model> is one of:")
         load_models()
         for m in apps.get_models():
             t = m._meta.db_table
             app, model = t.split("_", 1)
-            print(f"{app}.{model}")
+            self.print(f"{app}.{model}")
         sys.exit(1)
 
     def get_queryset(self, model, args):
@@ -69,7 +69,7 @@ class Command(BaseCommand):
         m = apps.get_model(app, model)
         if not m:
             return self._usage()
-        print(
+        self.print(
             csv_export(
                 m, queryset=self.get_queryset(m, args[1:]), first_row_only=options.get("template")
             )

@@ -110,22 +110,24 @@ class Command(BaseCommand):
                 continue
             if name and stream != name:
                 continue
-            print(f"  ## Name: {stream}")
+            self.print(f"  ## Name: {stream}")
             for p in sorted(meta.metadata[stream]):
-                print(f"    ### Partition: {p}")
+                self.print(f"    ### Partition: {p}")
                 try:
                     p_meta: PartitionMetadata = asyncio.run(get_partition_meta(stream, p))
                 except Exception as e:
-                    print(f"[{stream}|{p}] Failed getting data for partition: {e}")
+                    self.print(f"[{stream}|{p}] Failed getting data for partition: {e}")
                     error_report()
                     continue
-                print(f"    Leader        : {b_map[p_meta.leader]}")
-                print(
+                self.print(f"    Leader        : {b_map[p_meta.leader]}")
+                self.print(
                     f"    Replicas      : {', '.join(str(b_map[x]) for x in sorted(p_meta.replicas))}"
                 )
-                print(f"    ISR           : {', '.join(str(b_map[x]) for x in sorted(p_meta.isr))}")
-                print(f"    HighWatermark : {p_meta.high_watermark}")
-                print(f"    NewestOffset  : {p_meta.newest_offset}")
+                self.print(
+                    f"    ISR           : {', '.join(str(b_map[x]) for x in sorted(p_meta.isr))}"
+                )
+                self.print(f"    HighWatermark : {p_meta.high_watermark}")
+                self.print(f"    NewestOffset  : {p_meta.newest_offset}")
 
     def handle_create_stream(
         self,
@@ -192,7 +194,7 @@ class Command(BaseCommand):
                     cursor_id=cursor or None,
                     start_timestamp=start_ts,
                 ):
-                    print(
+                    self.print(
                         f"# Subject: {msg.subject} "
                         f"Partition: {msg.partition} "
                         f"Offset: {msg.offset} "
@@ -200,7 +202,7 @@ class Command(BaseCommand):
                         f"({dt.datetime.fromtimestamp(msg.timestamp / client.client.TIMESTAMP_MULTIPLIER)})"
                         f"Key: {msg.key} Headers: {msg.headers}"
                     )
-                    print(msg.value)
+                    self.print(msg.value)
 
         if start_ts:
             start_offset = None
@@ -224,6 +226,6 @@ class Command(BaseCommand):
                 cursor = await client.fetch_cursor(
                     stream=stream, partition=partition, cursor_id=name
                 )
-                print(cursor)
+                self.print(cursor)
 
         asyncio.run(fetch_cursor())

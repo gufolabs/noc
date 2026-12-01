@@ -139,7 +139,7 @@ class Command(BaseCommand):
         out.append("}")
         data = "\n".join(out)
         if ext is None:
-            print(data)
+            self.print(data)
         elif ext == ".dot":
             with Path(options["output"]).open("w") as f:
                 f.write(data)

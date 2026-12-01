@@ -126,14 +126,14 @@ class Command(BaseCommand):
         if list_collection is not None:
             if list_collection is True:
                 for c in Collection.iter_collections():
-                    print(c.name, file=self.stdout)
+                    self.print(c.name)
             else:
                 if list_collection not in MODELS:
-                    print("Collection not found", file=self.stdout)
+                    self.print("Collection not found")
                     return
                 objs = MODELS[list_collection].objects.all().order_by("name")
                 for o in objs:
-                    print(f'uuid:{o.uuid} name:"{o.name}"', file=self.stdout)
+                    self.print(f'uuid:{o.uuid} name:"{o.name}"')
         else:
             if not export_path or not export_collections:
                 return
@@ -142,7 +142,7 @@ class Command(BaseCommand):
                 self.die(f"Path not found: {export_path}")
             for ecname in export_collections:
                 if ecname not in MODELS:
-                    print("Collection not found", file=self.stdout)
+                    self.print("Collection not found")
                     continue
                 kwargs = {}
                 if export_model_names:
@@ -161,5 +161,5 @@ class Command(BaseCommand):
                 for o in objs:
                     path = root / ecname / o.get_json_path()
                     x_name = getattr(o, "name", o)
-                    print(f'export "{x_name}" to {path}', file=self.stdout)
+                    self.print(f'export "{x_name}" to {path}')
                     safe_rewrite(path, o.to_json(), mode=0o644)

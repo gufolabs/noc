@@ -35,16 +35,15 @@ class Command(BaseCommand):
                 continue
             files = [f.name for f in p.iterdir()]
             if "__init__.py" not in files:
-                print(
-                    f"WARNING: {p / '__init__.py'} is missed. Create empty file or all fixes from {d} will be ignored",
-                    file=self.stdout,
+                self.print(
+                    f"WARNING: {p / '__init__.py'} is missed. Create empty file or all fixes from {d} will be ignored"
                 )
                 continue
             for f in files:
                 if not f.startswith("_") and f.endswith(".py"):
                     fixes.add(f[:-3])
         for f in sorted(fixes):
-            print(f, file=self.stdout)
+            self.print(f)
 
     def get_fix(self, name):
         for d in self.FIX_DIRS:
@@ -65,6 +64,6 @@ class Command(BaseCommand):
             fix = self.get_fix(f)
             if not fix:
                 self.die(f"Invalid fix '{f}'")
-            print(f"Apply {f} ...", file=self.stdout)
+            self.print(f"Apply {f} ...")
             fix()
-            print("... done", file=self.stdout)
+            self.print("... done")
