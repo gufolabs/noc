@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Script loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -50,7 +50,7 @@ class ScriptLoader(BaseLoader):
                     return None
                 try:
                     profile_name, sn = name.rsplit(".", 1)
-                except Exception as e:
+                except ValueError as e:
                     self.logger.error('Error in script name "%s": %s', name, e)
                     return None
                 is_generic = False
