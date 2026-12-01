@@ -169,11 +169,11 @@ for suffix in ["KB", "MB", "GB", "TB", "PB"]:
 
 
 class SafeString(str):
-    __slots__ = ()
-
     """
     Do not perform HTML quoting
     """
+
+    __slots__ = ()
 
 
 class TableColumn(ReportNode):

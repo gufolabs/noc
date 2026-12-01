@@ -28,8 +28,6 @@ INPUT_TYPES = int | bytes | str
 
 
 class MAC(str):
-    __slots__ = ()
-
     """
     MAC address validation and conversion class
 
@@ -70,6 +68,8 @@ class MAC(str):
     >>> MAC("AABBCCDDEEFF") + " -- " + MAC("0011.2233.4455")
     'AA:BB:CC:DD:EE:FF -- 00:11:22:33:44:55'
     """
+
+    __slots__ = ()
 
     def __new__(cls, mac: INPUT_TYPES):
         if isinstance(mac, MAC):
