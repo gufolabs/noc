@@ -7,14 +7,35 @@
 # ----------------------------------------------------------------------
 
 """
-Update copyright year in modified git files.
+Update the copyright year in module headers.
 
-Looks for lines like:
+Looks for header lines like:
 
-    # Copyright (C) 2007-2026
+```python
+# Copyright (C) 2007-2026 The NOC Project
+```
 
-and replaces the ending year with the current one.
-Only Added (A) and Modified (M) files are processed.
+and replaces the ending year with the current one. Files that already carry
+the current year are left untouched. Binary, unreadable, or missing files are
+skipped silently. The script never stages or commits anything -- it only
+rewrites the working-tree files in place.
+
+Usage:
+```bash
+./scripts/run-dev ./scripts/update-copyright-year.py file1.py file2.py
+```
+
+Update the copyright year in an explicit list of files. Use this when the
+changed files are not (yet) staged, or when you want to update files that are
+outside the staging area.
+
+```bash
+./scripts/run-dev ./scripts/update-copyright-year.py
+```
+
+Without arguments, the script processes the git staging area: only Added (A)
+and Modified (M) files from `git diff --cached` are updated. Use this right
+before committing, after `git add`-ing the changed files.
 """
 
 # Future imports
