@@ -6,9 +6,10 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+import io
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import orjson
@@ -47,7 +48,7 @@ def iter_items(path: Path) -> Iterable[dict[str, Any]]:
     Yields:
         Item dicts.
     """
-    with open(path) as fp:
+    with path.open() as fp:
         data = orjson.loads(fp.read())
     if isinstance(data, list):
         yield from data
@@ -59,7 +60,7 @@ def iter_items(path: Path) -> Iterable[dict[str, Any]]:
 
 @pytest.mark.parametrize("path", list(iter_path()), ids=str)
 def test_json(path: Path) -> None:
-    with open(path) as fp:
+    with path.open() as fp:
         data = orjson.loads(fp.read())
     # @todo: Replace with assert
     if "$collection" not in data:
@@ -84,9 +85,11 @@ def test_uuid_unique(name: str) -> None:
 
 def _collection_name(model: DB_MODEL_TYPE) -> str:
     """Return json collection name for the model class."""
-    if hasattr(model, "_json_collection"):
-        return model._json_collection["json_collection"]
-    return getattr(model, "_meta")["json_collection"]
+    if is_document(model):
+        # _meta is a plain dict at runtime, TypedDict in stubs
+        return cast("dict[str, Any]", model._meta)["json_collection"]
+    # Django model
+    return cast("Any", model)._json_collection["json_collection"]
 
 
 MODELS_BY_COLLECTION: dict[str, DB_MODEL_TYPE] = {
@@ -151,3 +154,34 @@ def test_unique_fields(name: str) -> None:
                 prev = seen.get((fields, value))
                 assert prev is None, f"Duplicate unique {label}: {prev[0]} and {path}"
                 seen[(fields, value)] = (label, path)
+
+
+def test_bulk_insert_clean(database) -> None:
+    """
+    A clean (empty) database collection must be populated by a single
+    bulk insert on sync, with references resolved and state saved.
+    """
+    # Third-party modules
+    from mongoengine.document import Document
+
+    # NOC modules
+    from noc.core.collection.base import Collection
+
+    model = get_model("sa.ActionCommands")
+    assert is_document(model)
+    # .objects manager is added dynamically by metaclasses, not visible in stubs
+    doc_model = cast("type[Document]", model)
+    c: Collection = Collection.create(model)
+    items = c.get_items()
+    assert items
+    # Wipe the database collection and the sync state to emulate a clean install
+    doc_model._get_collection().drop()
+    c.get_state_collection().delete_one({"_id": c.name})
+    c = Collection.create(model)
+    c.stdout = io.StringIO()
+    assert c.is_clean()
+    c.sync()
+    assert not c.partial_errors
+    assert cast("Any", doc_model).objects.count() == len(items)
+    assert set(c.get_state()) == set(items)
+    assert f"[{c.name}] Creating {len(items)} objects" in c.stdout.getvalue()
