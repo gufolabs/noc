@@ -16,6 +16,7 @@ import operator
 import uuid
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from itertools import chain
 from threading import Lock
 from typing import (
@@ -319,11 +320,10 @@ class ActiveAlarm(Document):
             # Update existing only if exists
             if "save_condition" not in kwargs:
                 kwargs["save_condition"] = {"id": self.id}
-            try:
+            with suppress(SaveConditionError):
+                # Race condition, closed during update
                 self.last_update = dt.datetime.now().replace(microsecond=0)
                 self.save(**kwargs)
-            except SaveConditionError:
-                pass  # Race condition, closed during update
         else:
             self.save()
 

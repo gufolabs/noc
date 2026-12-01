@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # CData.xPON.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -166,7 +167,7 @@ class Script(BaseScript):
                                         sub["tagged_vlans"].append(vlan["vlan_id"])
                                     else:
                                         sub["tagged_vlans"] = [vlan["vlan_id"]]
-            try:
+            with suppress(self.CLISyntaxError):
                 v = self.cli("show interface vlanif")
                 for match in self.rx_vlanif.finditer(v):
                     ifname = match.group("ifname")
@@ -215,10 +216,8 @@ class Script(BaseScript):
                         ],
                     }
                     interfaces.append(iface)
-            except self.CLISyntaxError:
-                pass
 
-            try:
+            with suppress(self.CLISyntaxError):
                 v = self.cli("show interface mgmt")
                 match = self.rx_mgmt.search(v)
                 if match:
@@ -264,7 +263,5 @@ class Script(BaseScript):
                             ],
                         }
                         interfaces.append(iface)
-            except self.CLISyntaxError:
-                pass
 
         return [{"interfaces": interfaces}]

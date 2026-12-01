@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from contextlib import suppress
 from typing import NamedTuple
 
 # Third-party modules
@@ -499,11 +500,9 @@ class Script(BaseScript):
                 "description": item.description,
             }
             if item.mnf_date:
-                try:
+                with suppress(ValueError):
                     mfg_date = parse(item.mnf_date)
                     data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
-                except ValueError:
-                    pass
             r.append(data)
             if subboards and data["number"] in subboards:
                 r += subboards[data["number"]]

@@ -13,6 +13,7 @@ import ssl
 import struct
 import time
 import zlib
+from contextlib import suppress
 from typing import Any
 from urllib.parse import urlparse
 
@@ -247,14 +248,16 @@ async def fetch(
         parser = HttpParser()
         response_body: list[bytes] = []
         while not parser.is_message_complete():
+            # fmt: off
             try:
                 data = await asyncio.wait_for(reader.read(max_buffer_size), request_timeout)
                 is_eof = not data
-            except asyncio.IncompleteReadError, ConnectionResetError:
+            except (asyncio.IncompleteReadError, ConnectionResetError):
                 is_eof = True
             except TimeoutError:
                 metrics["httpclient_timeouts"] += 1
                 return ERR_READ_TIMEOUT, {}, b"Request timed out"
+            # fmt: on
             if is_eof:
                 if eof_mark and response_body:
                     # Check if EOF mark is in received data
@@ -308,10 +311,8 @@ async def fetch(
     finally:
         if writer:
             writer.close()
-            try:
+            with suppress(ConnectionResetError):
                 await writer.wait_closed()
-            except ConnectionResetError:
-                pass
 
 
 def fetch_sync(

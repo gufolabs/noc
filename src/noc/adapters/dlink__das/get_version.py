@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # DLink.DAS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -106,14 +107,12 @@ class Script(BaseScript):
             "version": match.group("version"),
             "attributes": {},
         }
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("get sys eeprom256")
             r["attributes"] = {
                 "Serial Number": self.rx_serial.search(v).group("serial"),
                 "HW version": self.rx_hardware.search(v).group("hardware"),
             }
-        except self.CLISyntaxError:
-            pass
         if "HW version" not in r["attributes"] and match.group("hardware").strip():
             r["attributes"]["HW version"] = match.group("hardware").strip()
         return r

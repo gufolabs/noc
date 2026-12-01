@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
@@ -36,7 +37,7 @@ class Script(BaseScript):
         # Fallback to CLI
         r = []
         cmd = "debug info"
-        try:
+        with suppress(self.CLISyntaxError):
             s = self.cli("debug info")
             for match in self.rx_line.finditer(s):
                 m_interface = match.group("interfaces")
@@ -57,8 +58,6 @@ class Script(BaseScript):
                         }
                     )
             return r
-        except self.CLISyntaxError:
-            pass
         cmd = "show fdb"
         if mac is not None:
             cmd += f" mac_address {mac}"

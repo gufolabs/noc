@@ -19,6 +19,7 @@ import threading
 import time
 from collections import deque
 from collections.abc import Callable
+from contextlib import suppress
 from time import perf_counter
 from types import TracebackType
 from typing import Any, NamedTuple, Self
@@ -186,10 +187,8 @@ class ThreadPoolExecutor:
                     break
                 remaining = endtime - t if endtime is not None else 0.05
                 if endtime is not None and remaining <= 0.0:
-                    try:
+                    with suppress(ValueError):
                         self.waiters.remove(e)
-                    except ValueError:
-                        pass
                     raise IdleTimeout
                 delay = min(delay * 2, remaining, 0.05)
                 time.sleep(delay)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator
+from contextlib import suppress
 from itertools import chain
 from typing import (
     Any,
@@ -453,10 +454,8 @@ class Script(BaseScript):
                 chunk_size=self.get_chunk_size(),
                 timeout_limits=self.get_snmp_timeout(),
             ).items():
-                try:
+                with suppress(ValueError):
                     yield key, int(r_oid.rsplit(".", 1)[1]), clean(v)
-                except ValueError:
-                    pass
         else:
             # All interfaces
             if "::" in oid:
@@ -466,10 +465,8 @@ class Script(BaseScript):
                 max_repetitions=self.get_max_repetitions(),
                 max_retries=self.get_getnext_retires(),
             ):
-                try:
+                with suppress(ValueError):
                     yield key, int(r_oid.rsplit(".", 1)[1]), clean(v)
-                except ValueError:
-                    pass
 
     def get_max_repetitions(self):
         return self.MAX_REPETITIONS

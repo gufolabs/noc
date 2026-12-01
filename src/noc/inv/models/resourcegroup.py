@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 import operator
 import threading
+from contextlib import suppress
 
 # Third-party modules
 import bson
@@ -166,10 +167,8 @@ class ResourceGroup(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):

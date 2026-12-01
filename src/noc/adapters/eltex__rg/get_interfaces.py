@@ -7,6 +7,7 @@
 
 # Python modules
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mac import MAC
@@ -35,7 +36,7 @@ class Script(BaseScript):
         r = {}
         unknown_interfaces = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for oid, name in self.snmp.getnext(mib["IF-MIB::ifDescr"]):
                     try:
                         v = self.profile.convert_interface_name(name)
@@ -49,8 +50,6 @@ class Script(BaseScript):
                     self.logger.info(
                         "%d unknown interfaces has been ignored", len(unknown_interfaces)
                     )
-            except self.snmp.TimeOutError:
-                pass
         return r
 
     def get_iftable(self, oid, transform=True):

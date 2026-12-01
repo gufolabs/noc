@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
@@ -116,11 +117,9 @@ class Profile(BaseProfile):
     }
 
     def setup_session(self, script):
-        try:
+        with suppress(script.CLISyntaxError):
             script.cli("terminal datadump")
             script.cli("")  # "command authorization failed" - not syntax error
-        except script.CLISyntaxError:
-            pass
 
     REVISIONS = {"190": "rev.B"}
 

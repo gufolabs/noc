@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4
@@ -122,15 +123,13 @@ class Script(BaseScript):
                 if match:
                     i["mac"] = match.group("mac")
                     i["subinterfaces"][0]["mac"] = match.group("mac")
-                try:
+                with suppress(self.CLISyntaxError):
                     c = self.cli(f"show interfaces status {i['name']}")
                     match = self.rx_status.search(c)
                     i["oper_status"] = match.group("oper_status") == "up"
                     i["subinterfaces"][0]["oper_status"] = match.group("oper_status") == "up"
                     i["admin_status"] = match.group("oper_status") != "off"
                     i["subinterfaces"][0]["admin_status"] = match.group("oper_status") != "off"
-                except self.CLISyntaxError:
-                    pass
         c = self.cli("show management")
         match = self.rx_mgmt.search(c)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -77,10 +78,8 @@ class Script(BaseScript):
             }
             if swp["tagged"]:
                 iface["subinterfaces"][0]["tagged_vlans"] = swp["tagged"]
-            try:
+            with suppress(KeyError):
                 iface["subinterfaces"][0]["untagged_vlan"] = swp["untagged"]
-            except KeyError:
-                pass
             if "description" in swp:
                 iface["description"] = swp["description"]
             if name in portchannel_members:

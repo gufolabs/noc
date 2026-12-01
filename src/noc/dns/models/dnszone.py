@@ -13,6 +13,7 @@ import logging
 import operator
 import re
 import time
+from contextlib import suppress
 from threading import Lock
 
 # Third-party modules
@@ -349,10 +350,8 @@ class DNSZone(NOCModel):
             Return closest matching zone
             """
             while n:
-                try:
+                with suppress(DNSZone.DoesNotExist):
                     return DNSZone.objects.get(name=n)
-                except DNSZone.DoesNotExist:
-                    pass
                 n = ".".join(n.split(".")[1:])
             return None
 

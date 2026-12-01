@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Firmware
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 import operator
 import threading
 import uuid
+from contextlib import suppress
 from pathlib import Path
 
 # Third-party modules
@@ -163,14 +164,13 @@ class Firmware(Document):
             ).first()
             if firmware:
                 return firmware
-            try:
+            with suppress(NotUniqueError):
+                # Already created by concurrent process, reread
                 firmware = Firmware(
                     profile=profile, vendor=vendor, version=version, uuid=uuid.uuid4()
                 )
                 firmware.save()
                 return firmware
-            except NotUniqueError:
-                pass  # Already created by concurrent process, reread
 
     def get_profile(self):
         """

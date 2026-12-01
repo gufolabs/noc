@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -24,13 +25,11 @@ class Script(BaseScript):
 
     def execute_cli(self, interface=None):
         r = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show management arp")
             for match in self.rx_line.finditer(v):
                 iface = match.group("interface")
                 if interface and interface != iface:
                     continue
                 r.append({"interface": iface, "ip": match.group("ip"), "mac": match.group("mac")})
-        except self.CLISyntaxError:
-            pass
         return r

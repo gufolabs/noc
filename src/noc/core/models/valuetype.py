@@ -7,6 +7,7 @@
 
 # Python modules
 import enum
+from contextlib import suppress
 from typing import Annotated, Any
 
 # Third-party modules
@@ -120,10 +121,8 @@ class ValueType(enum.Enum):
     @staticmethod
     def decode_int(value):
         if value is not None:
-            try:
+            with suppress(ValueError):
                 return int(value)
-            except ValueError:
-                pass
         return 0
 
     @staticmethod
@@ -137,10 +136,8 @@ class ValueType(enum.Enum):
     @staticmethod
     def decode_float(value):
         if value is not None:
-            try:
+            with suppress(ValueError):
                 return float(value)
-            except ValueError:
-                pass
         return 0
 
     @staticmethod

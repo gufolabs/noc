@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # NOC modules
 from noc.core.script.base import BaseScript
 from noc.sa.interfaces.igetversion import IGetVersion
@@ -18,7 +21,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 c = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 v = c.split("$")
                 pr = v[1].split()
@@ -28,8 +31,6 @@ class Script(BaseScript):
                     if ver.startswith("T"):
                         version = ver
                 return {"vendor": "Telindus", "version": version, "platform": platform}
-            except self.snmp.TimeOutError:
-                pass
         # Fallback to CLI
         msg = "Not implemented"
         raise Exception(msg)

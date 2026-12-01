@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
@@ -105,7 +106,7 @@ class Script(BaseScript):
                 n["remote_chassis_id_subtype"] = LLDP_CHASSIS_SUBTYPE_MAC
             else:
                 n["remote_chassis_id_subtype"] = LLDP_CHASSIS_SUBTYPE_LOCAL
-            try:
+            with suppress(self.CLISyntaxError):
                 c = self.cli(f"show lldp ports {local_interface} neighbors detailed")
                 match = self.rx_lldp_detail.search(c)
                 if match:
@@ -129,7 +130,5 @@ class Script(BaseScript):
                     n["remote_chassis_id_subtype"] = self.chassis_types[
                         match.group("chassis_id_subtype").strip()
                     ]
-            except self.CLISyntaxError:
-                pass
             r[local_interface].append(n)
         return [{"local_interface": x, "neighbors": r[x]} for x in r]

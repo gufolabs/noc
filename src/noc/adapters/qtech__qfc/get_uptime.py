@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Qtech.QFC.get_uptime
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -27,11 +30,9 @@ class Script(BaseScript):
 
     def execute(self):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 su = self.snmp.get(f"1.3.6.1.4.1.27514.{self.check_oid()}")
                 # DES-1210-28/ME/B3 fw 10.04.B020 return 'VLAN-1002'
                 if is_float(su):
                     return float(su) // 100.0
-            except self.snmp.TimeOutError, self.snmp.SNMPError:
-                pass
         return None

@@ -13,6 +13,7 @@ import asyncio
 import random
 import time
 import uuid
+from contextlib import suppress
 
 # Third-party modules
 import orjson
@@ -129,10 +130,9 @@ class ConsulDCS(DCSBase):
             if self.keep_alive_task:
                 self.keep_alive_task.stop()
                 self.keep_alive_task = None
-            try:
+            with suppress(ConsulRepeatableErrors):
+                # Ignore consul errors
                 await self.consul.session.destroy(self.session)
-            except ConsulRepeatableErrors:
-                pass  # Ignore consul errors
             self.session = None
 
     async def register(

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -45,13 +46,11 @@ class Script(BaseScript):
         # TODO
         # Get 802.1ad status if supported
         vlan_stack_status = {}
-        try:
+        with suppress(self.CLISyntaxError):
             stack = self.cli("show vlan-stacking")
             for match in self.rx_vlan_stack.finditer(stack):
                 if match.group("role").lower() == "tunnel":
                     vlan_stack_status[int(match.group("interface"))] = True
-        except self.CLISyntaxError:
-            pass
 
         # Try snmp first
         if self.has_snmp():
@@ -82,8 +81,7 @@ class Script(BaseScript):
                         p += bin[int(c[i], 16)]
                 return p
 
-            try:
-                # Make a list of tags for each interface or portchannel
+            with suppress(self.snmp.TimeOutError):
                 port_vlans = {}
                 for v in self.snmp.get_tables(
                     [
@@ -174,8 +172,6 @@ class Script(BaseScript):
                         r.append(swp)
                         write = False
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         # Make a list of tags for each interface or portchannel

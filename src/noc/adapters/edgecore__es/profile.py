@@ -2,13 +2,14 @@
 # Vendor: EdgeCore
 # OS:     ES
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
@@ -88,10 +89,8 @@ class Profile(BaseProfile):
         return s.replace("/ ", "/")
 
     def setup_session(self, script):
-        try:
+        with suppress(script.CLISyntaxError):
             script.cli("terminal length 0")
-        except script.CLISyntaxError:
-            pass
 
     @staticmethod
     def parse_ifaces(e=""):

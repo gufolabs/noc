@@ -454,10 +454,11 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
             "[{}|{}] Creating {}\n".format(self.name, data["uuid"], data.get(self.name_field))
         )
         o = self.model(**d)
+        # fmt: off
         try:
             o.save()
             return True
-        except NotUniqueError, IntegrityError:
+        except (NotUniqueError, IntegrityError):
             # A record with the same unique key already exists, but its UUID
             # differs from the collection's one. This happens when a record
             # is created manually or by a legacy migration before the
@@ -484,6 +485,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
             o.uuid = data["uuid"]
             o.save()
             return self.update_item(data, _force_lookup=True)
+        # fmt: on
 
     def delete_item(self, uuid: str) -> None:
         o = self.objects.filter(uuid=uuid).first()

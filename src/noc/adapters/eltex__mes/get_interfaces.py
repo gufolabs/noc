@@ -8,6 +8,7 @@
 # Python modules
 import re
 import time
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -181,7 +182,7 @@ class Script(BaseScript):
     def execute_cli(self):
         d = {}
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for s in self.snmp.getnext("1.3.6.1.2.1.2.2.1.2", max_repetitions=10):
                     n = s[1]
                     sifindex = s[0][len("1.3.6.1.2.1.2.2.1.2") + 1 :]
@@ -196,8 +197,6 @@ class Script(BaseScript):
                     d[sname] = {"sifindex": sifindex, "smac": smac}
                 if self.has_capability("Stack | Members"):
                     d = {**d, **self.get_stack_ifindex()}
-            except self.snmp.TimeOutError:
-                pass
         # Get portchannels
         portchannel_members = {}
         if self.has_capability("Network | LACP"):

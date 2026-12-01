@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -67,7 +68,7 @@ class Script(BaseScript):
         d = {}
 
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for s in self.snmp.getnext("1.3.6.1.2.1.31.1.1.1.1"):
                     n = s[1]
                     sifindex = s[0][len("1.3.6.1.2.1.31.1.1.1.1") + 1 :]
@@ -78,8 +79,6 @@ class Script(BaseScript):
                     else:
                         continue
                     d[n] = {"sifindex": sifindex, "smac": smac, "mtu": mtu}
-            except self.snmp.TimeOutError:
-                pass
 
         # Get portchannels
         portchannel_members = {}

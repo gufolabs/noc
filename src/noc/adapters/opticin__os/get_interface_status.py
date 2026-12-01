@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -113,7 +114,5 @@ class Script(BaseScript):
             cached=cached,
         )
         for k1, v1 in t1.items():
-            try:
+            with suppress(KeyError):
                 yield k1, v1, t2[k1], t3[k1], t4[k1]
-            except KeyError:
-                pass

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -39,7 +40,7 @@ class Script(BaseScript):
         #        for m in pc["members"]:
         #            portchannel_members[m] = (i, t)
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 admin_status = {}
                 for n, s in self.snmp.join_tables(
                     "1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.7"
@@ -47,8 +48,6 @@ class Script(BaseScript):
                     if n[:3] == "Aux" or n[:4] == "Vlan" or n[:11] == "InLoopBack":
                         continue
                     admin_status.update({n: int(s) == 1})
-            except self.snmp.TimeOutError:
-                pass
 
         # Get switchports
         for swp in self.scripts.get_switchport():
@@ -73,10 +72,8 @@ class Script(BaseScript):
             }
             if swp["tagged"]:
                 iface["subinterfaces"][0]["tagged_vlans"] = swp["tagged"]
-            try:
+            with suppress(KeyError):
                 iface["subinterfaces"][0]["untagged_vlan"] = swp["untagged"]
-            except KeyError:
-                pass
             if swp["description"]:
                 iface["description"] = swp["description"]
             if name in portchannel_members:

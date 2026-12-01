@@ -13,6 +13,7 @@ import datetime as dt
 import logging
 import operator
 from collections.abc import Iterable
+from contextlib import suppress
 from threading import Lock
 from typing import Any
 
@@ -193,10 +194,8 @@ class CPE(DocumentCapsMixin, Document):
 
     @classmethod
     def _reset_caches(cls, cpe_id: int):
-        try:
+        with suppress(KeyError):
             del cls._id_cache[str(cpe_id),]
-        except KeyError:
-            pass
 
     def seen(
         self,

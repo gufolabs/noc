@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4
@@ -151,8 +152,7 @@ class Script(BaseScript):
         """
         m = {}
         if self.has_snmp():
-            try:
-                # IF-MIB::ifDescr
+            with suppress(self.snmp.TimeOutError):
                 t = self.snmp.get_table("1.3.6.1.2.1.2.2.1.2")
                 for i in t:
                     if t[i].startswith("ControlEthernet"):
@@ -160,6 +160,4 @@ class Script(BaseScript):
                     intf = self.rx_int_snmp.match(t[i])
                     intf.group("interface")
                     m[intf.group("interface")] = i
-            except self.snmp.TimeOutError:
-                pass
         return m

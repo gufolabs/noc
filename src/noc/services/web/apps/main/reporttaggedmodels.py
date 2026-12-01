@@ -7,6 +7,7 @@
 
 # Python modules
 import importlib
+from contextlib import suppress
 
 # Third-party modules
 from django.db import models as django_models
@@ -28,11 +29,9 @@ class ReportTaggedModels(SimpleReport):
                 module = importlib.import_module(models)
                 for n in dir(module):
                     obj = getattr(module, n)
-                    try:
+                    with suppress(Exception):
                         if issubclass(obj, django_models.Model) and hasattr(obj, "tags"):
                             seen.add(obj)
-                    except Exception:
-                        pass
         data = sorted((m._meta.app_label, m._meta.verbose_name) for m in seen)
         return self.from_dataset(
             title=self.title, columns=[t("header-module"), t("header-model")], data=data

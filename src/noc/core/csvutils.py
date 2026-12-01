@@ -7,6 +7,7 @@
 
 # Python modules
 import csv
+from contextlib import suppress
 from io import StringIO
 
 # Third-party modules
@@ -236,19 +237,15 @@ def csv_import(model, f, resolution=IR_FAIL, delimiter=","):
             if f not in variables:
                 continue
             # Find by unique fields
-            try:
+            with suppress(model.DoesNotExist):
                 o = model.objects.get(**{f: variables[f]})
                 break
-            except model.DoesNotExist:
-                pass
         if o is None and ut_fields:
             # Find by composite unique keys
             for fs in ut_fields:
-                try:
+                with suppress(model.DoesNotExist):
                     o = model.objects.get(**{f: variables[f] for f in fs if f in variables})
                     break
-                except model.DoesNotExist:
-                    pass
         if o:
             # Object exists, behave according the resolution order
             if resolution == IR_FAIL:

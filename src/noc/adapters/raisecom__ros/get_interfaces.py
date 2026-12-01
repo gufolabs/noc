@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -245,7 +246,7 @@ class Script(BaseScript):
                     i["enabled_protocols"] = ["LLDP"]
                 match = self.rx_ifunit.search(ifname)
                 ifunit = match.group("ifunit")
-                try:
+                with suppress(self.CLISyntaxError):
                     v = self.cli(f"show switchport interface {hw_type} {ifunit}")
                     vlans = self.parse_vlans(v)
                     if vlans["op_mode"] != "trunk":
@@ -253,8 +254,6 @@ class Script(BaseScript):
                     else:
                         sub["untagged_vlan"] = int(vlans["trunk_native_vlan"])
                         sub["tagged_vlans"] = self.expand_rangelist(vlans["op_trunk_allowed_vlan"])
-                except self.CLISyntaxError:
-                    pass
             if i["type"] == "SVI":
                 match = self.rx_ifunit.search(ifname)
                 ifunit = match.group("ifunit")

@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3_4500.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -52,11 +53,9 @@ class Script(BaseScript):
                 "HW version": match1.group("hardware"),
             },
         }
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("display device manuinfo", cached=True)
             match = self.rx_serial.search(v)
             if match:
                 r["attributes"]["Serial Number"] = match.group("serial")
-        except self.CLISyntaxError:
-            pass
         return r

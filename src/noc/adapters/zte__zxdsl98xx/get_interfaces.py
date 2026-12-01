@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4
@@ -156,7 +157,7 @@ class Script(BaseScript):
                 interfaces.append(i)
             else:
                 raise self.NotSupportedError
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show ip host")
             match = self.rx_ip_host.search(v)
             ip = match.group("ip")
@@ -170,8 +171,6 @@ class Script(BaseScript):
                 ],
             }
             interfaces.append(i)
-        except self.CLISyntaxError:
-            pass
         rx_card = self.rx_card_9806h if self.is_9806h else self.rx_card
         for match in rx_card.finditer(self.cli("show card")):
             slot = match.group("slot")

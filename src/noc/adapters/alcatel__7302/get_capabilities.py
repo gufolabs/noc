@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Alcatel.7302.get_capabilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import Script as BaseScript
@@ -20,12 +23,9 @@ class Script(BaseScript):
 
     @false_on_cli_error
     def has_stp_cli(self):
-        try:
-            # MSTP Check
+        with suppress(self.CLISyntaxError):
             mstp = self.cli("show mstp port-instance")
             return not ("instance count : 0" in mstp or "port-instance count : 0" in mstp)
-        except self.CLISyntaxError:
-            pass
         # RSTP Check
         rstp = self.cli("show rstp port-info")
         return "port-info count : 0" not in rstp

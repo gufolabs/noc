@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Eltex.MES config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
@@ -286,10 +289,8 @@ class MESNormalizer(BaseNormalizer):
     @match("sntp", "server", ANY, ANY, ANY, ANY)
     def normalize_ntp_server(self, tokens):
         # Some buggy switches allow to save a garbage like '10.2.'
-        try:
+        with suppress(ValidationError):
             yield self.make_ntp_server_address(name=tokens[2], address=tokens[2])
-        except ValidationError:
-            pass
 
     @match("ip", "name-server", IP_ADDRESS)
     def normalize_dns_name_server(self, tokens):

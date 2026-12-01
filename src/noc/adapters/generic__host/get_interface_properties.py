@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Generic.Host.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 from collections.abc import Callable, Iterable
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mac import MAC
@@ -135,10 +136,8 @@ class Script(BaseScript):
         if ifindex:
             # Single interface
             v = self.snmp.get(f"{oid}.{ifindex}")
-            try:
+            with suppress(ValueError):
                 yield key, ifindex, clean(v)
-            except ValueError:
-                pass
         else:
             # All interfaces
             for r_oid, v in self.snmp.getnext(
@@ -146,10 +145,8 @@ class Script(BaseScript):
                 max_repetitions=self.get_max_repetitions(),
                 max_retries=self.get_getnext_retires(),
             ):
-                try:
+                with suppress(ValueError):
                     yield key, int(r_oid.rsplit(".", 1)[1]), clean(v)
-                except ValueError:
-                    pass
 
     def get_max_repetitions(self):
         return self.MAX_REPETITIONS

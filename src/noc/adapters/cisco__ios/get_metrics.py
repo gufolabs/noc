@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import (
@@ -182,7 +183,7 @@ class Script(GetMetricsScript):
             if "rtt" in p:
                 # Latest RTT: 697 milliseconds
                 rtt = p["rtt"].split()[0]
-                try:
+                with suppress(ValueError):
                     self.set_metric(
                         id=("SLA | UDP RTT", (f"noc::sla::name::{probe_id}",)),
                         metric="SLA | UDP RTT",
@@ -190,9 +191,6 @@ class Script(GetMetricsScript):
                         multi=True,
                         units="micro,s",
                     )
-
-                except ValueError:
-                    pass
             if "sd_jitter" in p:
                 # Source to Destination Jitter Min/Avg/Max: 0/8/106 milliseconds
                 jitter = p["sd_jitter"].split()[0].split("/")[1]
@@ -240,7 +238,7 @@ class Script(GetMetricsScript):
             if "rtt" in p:
                 # Latest RTT: 697 milliseconds
                 rtt = p["rtt"].split()[0]
-                try:
+                with suppress(ValueError):
                     self.set_metric(
                         id=setup_metrics[(f"noc::sla::name::{probe_id}",)],
                         metric="SLA | ICMP RTT",
@@ -249,8 +247,6 @@ class Script(GetMetricsScript):
                         multi=True,
                         units="micro,s",
                     )
-                except ValueError:
-                    pass
 
     def get_cbqos_config_snmp(self) -> dict[str, dict[str, str | int]]:
         """

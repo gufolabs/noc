@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from contextlib import suppress
 from dataclasses import dataclass
 from enum import IntEnum, auto
 from importlib import metadata
@@ -134,13 +135,11 @@ class Command(BaseCommand):
             self.print(f"Custom path       : {config.path.custom_path} ({cp_exists})")
             custom_revision = "-"
             if Path(custom_path).exists():
-                try:
+                with suppress(subprocess.CalledProcessError):
                     custom_revision = subprocess.check_output(
                         ["cat", ".git/HEAD"], cwd=custom_path, encoding="utf-8"
                     )
                     custom_revision = custom_revision.removesuffix("\n")
-                except subprocess.CalledProcessError:
-                    pass
             self.print(f"Custom revision   : {custom_revision}")
         else:
             self.print("Custom path       : ---")

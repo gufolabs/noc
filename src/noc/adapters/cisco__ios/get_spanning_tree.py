@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -126,7 +127,7 @@ class Script(BaseScript):
                 if instance_id not in interfaces:
                     interfaces[instance_id] = []
                 interface = self.profile.convert_interface_name(match.group("interface"))
-                try:
+                with suppress(KeyError):
                     port_attrs = ports[instance_id][interface]
                     interfaces[instance_id].append(
                         {
@@ -142,8 +143,6 @@ class Script(BaseScript):
                             "edge": port_attrs["edge"],
                         }
                     )
-                except KeyError:
-                    pass
         for I in r["instances"]:
             I["interfaces"] = interfaces[I["id"]]
         return r

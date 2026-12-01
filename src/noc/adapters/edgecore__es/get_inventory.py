@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 from datetime import datetime
 
 # NOC modules
@@ -59,11 +60,9 @@ class Script(BaseScript):
                     "serial": t.group("serial_number").strip(),
                     "description": "",
                 }
-                try:
+                with suppress(ValueError):
                     mfg_date = datetime.strptime(t.group("mfg_date"), "%b %d %Y")
                     data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
-                except ValueError:
-                    pass
                 r.append(data)
 
         return r

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
@@ -51,14 +52,10 @@ class Script(BaseScript):
             count = int(match.group("count"))
             if MAC(base):
                 return [{"first_chassis_mac": base, "last_chassis_mac": MAC(base).shift(count - 1)}]
-        try:
-            # Found in ex4550-32f JUNOS 15.1R7-S7.1
-            # Chassis ID MAC somehow differs from `Public base address`
+        with suppress(self.CLISyntaxError):
+            # Found in m7i JUNOS 8.5R4.3
             v = self.cli("show lldp local-information", cached=True)
             match = self.rx_lldp.search(v)
             if match:
                 macs.append([match.group("mac"), match.group("mac")])
-        except self.CLISyntaxError:
-            # Found in m7i JUNOS 8.5R4.3
-            pass
         return [{"first_chassis_mac": f, "last_chassis_mac": t} for f, t in macs]

@@ -11,6 +11,7 @@ import logging
 import random
 from collections import defaultdict
 from collections.abc import AsyncIterable
+from contextlib import suppress
 from typing import Self
 
 # Third-party modules
@@ -306,10 +307,8 @@ class KafkaClient:
             Result of delete topic by name.
         """
         admin_client = await self.get_kafka_admin_client()
-        try:
+        with suppress(UnknownTopicOrPartitionError):
             await admin_client.delete_topics([name])
-        except UnknownTopicOrPartitionError:
-            pass
 
     async def _subscribe(
         self,

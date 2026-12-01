@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -20,7 +23,7 @@ class Script(BaseScript):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 oid = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 platform = oid.split(",")[0].strip()
                 version = oid.split(",")[1].strip()
@@ -31,8 +34,6 @@ class Script(BaseScript):
                     # "attributes": {
                     # "HW version": hwversion}
                 }
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         try:

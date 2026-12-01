@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_copper_tdr_diag
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -26,10 +27,8 @@ class Script(BaseScript):
     )
 
     def convert_to_cm(self, distance):
-        try:
+        with suppress(ValueError, TypeError):
             return float(distance) * 100
-        except ValueError, TypeError:
-            pass
         return 0
 
     def convert_status(self, zstatus):

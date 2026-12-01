@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -107,10 +108,8 @@ class Script(BaseScript):
             number = name.split()[1].split("/")[-1]
             return "MPA", number, pid
         if "XFP" in pid or "GLC" in pid or "CFP-" in pid or "SFP" in descr:
-            try:
+            with suppress(IndexError):
                 name = name.split()[2]
-            except IndexError:
-                pass
             number = name.split("/")[-1]
             if not pid:
                 pid = self.get_transceiver_pid(descr)

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -93,7 +94,7 @@ class Script(BaseScript):
         # Get IPv4 interfaces
         ipv4_interfaces = defaultdict(list)  # interface -> [ipv4 addresses]
         c_iface = None
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("display ip interface")
             for line in v.splitlines():
                 match = self.rx_dis_ip_int.search(line)
@@ -106,8 +107,6 @@ class Script(BaseScript):
                     continue
                 ip = match.group("ip")
                 ipv4_interfaces[c_iface].append(ip)
-        except self.CLISyntaxError:
-            pass
         interfaces = []
         # Get OSPF interfaces
         ospfs = self.get_ospfint()

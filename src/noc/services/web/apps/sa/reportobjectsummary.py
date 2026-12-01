@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # Third-party modules
 from django import forms
 from django.http import HttpRequest
@@ -161,10 +164,8 @@ class ReportObjectsSummary(SimpleReport):
             elif report_type == "version":
                 fw, fps = version.get(c[1]), None
                 if fw:
-                    try:
+                    with suppress(ValueError):
                         fps = FirmwarePolicy.get_status(fw)
-                    except ValueError:
-                        pass
                 data.append((profile.get(c[0]), fw, fp_map.get(fps or "", fps or ""), c[2]))
             else:
                 data.append(c)

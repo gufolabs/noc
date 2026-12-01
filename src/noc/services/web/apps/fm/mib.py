@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # Third-party modules
 import networkx as nx
 from django.http import HttpRequest
@@ -183,11 +186,9 @@ class MIBApplication(ExtDocApplication):
     @api.get("^(?P<id>[0-9a-f]{24})/text/$", access="launch")
     def api_text(self, request: HttpRequest, id):
         mib = self.get_object_or_404(MIB, id=id)
-        try:
+        with suppress(RPCError):
             svc = open_sync_rpc("mib")
             r = svc.get_text(mib.name)
             if r.get("status"):
                 return r["data"]
-        except RPCError:
-            pass
         return ""

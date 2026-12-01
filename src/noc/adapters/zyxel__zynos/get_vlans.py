@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -22,7 +23,7 @@ class Script(BaseScript):
 
     def execute(self):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 for i, vid, name in self.snmp.join(
                     ["1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"]
@@ -32,8 +33,6 @@ class Script(BaseScript):
                     else:
                         r.append({"vlan_id": vid})
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         vlans = self.cli("show vlan")
         r = []

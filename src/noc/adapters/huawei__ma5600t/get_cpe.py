@@ -9,6 +9,7 @@
 import codecs
 import re
 import time
+from contextlib import suppress
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -138,10 +139,8 @@ class Script(BaseScript):
                 continue
             parts = self.splitter.split(v)
             parse_result = parse_kv(self.detail_map, parts[1])
-            try:
+            with suppress(ValueError):
                 r[ont_id]["distance"] = float(parse_result.get("ont_distance", 0))
-            except ValueError:
-                pass
             address = parse_result.get("ont_address", "").replace("-", "")
             if address:
                 r[ont_id]["ip"] = parse_result.get("ont_address", "").split("/")[0]

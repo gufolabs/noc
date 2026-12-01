@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -28,9 +29,7 @@ class Script(BaseScript):
     def execute(self, interface=None):
         r = []
         if self.has_snmp():
-            try:
-                # Get interface status
-                # IF-MIB::ifName, IF-MIB::ifOperStatus, IF-MIB::ifAlias, IF-MIB::ifPhysAddress
+            with suppress(self.snmp.TimeOutError):
                 for i, n, s, d, m in self.join_four_tables(
                     self.snmp,
                     "1.3.6.1.2.1.2.2.1.2",
@@ -57,8 +56,6 @@ class Script(BaseScript):
                         }
                     )  # ifOperStatus up(1)
                 return r
-            except self.snmp.TimeOutError:
-                pass
         else:
             # Fallback to CLI
             v = self.cli("show ports description")
@@ -117,7 +114,5 @@ class Script(BaseScript):
             cached=cached,
         )
         for k1, v1 in t1.items():
-            try:
+            with suppress(KeyError):
                 yield k1, v1, t2[k1], t3[k1], t4[k1]
-            except KeyError:
-                pass

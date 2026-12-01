@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # NOC modules
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -91,13 +94,11 @@ class LLDPCheck(TopologyDiscoveryCheck):
                 return n
         else:
             # Check MAC
-            try:
+            with suppress(InterfaceTypeError):
                 mac = MACAddressParameter().clean(local)
                 n = self.get_neighbor_by_mac(mac)
                 if n:
                     return n
-            except InterfaceTypeError:
-                pass
         # Fallback to hostname
         return self.get_neighbor_by_hostname(local)
 
@@ -179,7 +180,7 @@ class LLDPCheck(TopologyDiscoveryCheck):
             if i:
                 return i
         # Try interface name
-        try:
+        with suppress(InterfaceTypeError):
             n_port = object.get_profile().convert_interface_name(port)
             i = Interface.objects.filter(managed_object=object.id, name=n_port).first()
             if i:
@@ -188,8 +189,6 @@ class LLDPCheck(TopologyDiscoveryCheck):
                 i = Interface.objects.filter(managed_object=object.id, name=p).first()
                 if i:
                     return i
-        except InterfaceTypeError:
-            pass
         # Unable to decode
         self.logger.info("Unable to decode local subtype port id %s at %s", port, object)
         return None
@@ -202,12 +201,10 @@ class LLDPCheck(TopologyDiscoveryCheck):
         port = port_id["remote_port"]
         self.logger.debug("Searching port by unspecified: %s:%s", object.name, port)
         # Try to find interface with given name.
-        try:
+        with suppress(ValueError):
             iface = self.get_interface_by_name(port, object)
             if iface:
                 return iface
-        except ValueError:
-            pass
         # Try to find interface with given MAC address. TODO: clean MAC.
         iface = self.get_interface_by_mac(port, object)
         if iface:

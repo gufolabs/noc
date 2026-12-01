@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_interface_status
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -24,15 +25,12 @@ class Script(BaseScript):
 
     def execute(self, interface=None):
         if self.has_snmp():
-            try:
-                # Get interface status
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 # IF-MIB::ifName, IF-MIB::ifOperStatus
                 for i, n, s in self.snmp.join([mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]]):
                     r.append({"interface": n, "status": int(s) == 1})
                 return r
-            except self.snmp.TimeOutError:
-                pass
         r = []
         for match in self.rx_line.finditer(self.cli("show interfaces port")):
             r.append(

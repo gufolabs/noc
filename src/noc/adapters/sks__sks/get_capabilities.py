@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import Script as BaseScript
@@ -44,11 +45,9 @@ class Script(BaseScript):
             return "No spanning tree instance exists" not in cmd
 
     def execute_platform_cli(self, caps):
-        try:
+        with suppress(self.CLISyntaxError):
             cmd = self.cli("show version", cached=True)
             s = [match.group("box_id") for match in self.rx_stack.finditer(cmd)]
             if s:
                 caps["Stack | Members"] = len(s) if len(s) != 1 else 0
                 caps["Stack | Member Ids"] = " | ".join(s)
-        except self.CLISyntaxError:
-            pass

@@ -13,6 +13,7 @@ import os
 import re
 import uuid
 import yaml
+from contextlib import suppress
 from pathlib import Path
 
 # Third-party modules
@@ -539,11 +540,9 @@ class Command(BaseCommand):
         :return:
         """
         test_config = {}
-        try:
+        with suppress(ValueError):
             uuids = [str(uuid.UUID(path))]
             path = "/"
-        except ValueError:
-            pass
         if with_tests:
             test_config = self.get_test_configs(storage)
             self.print("Configs for tests %s", test_config)

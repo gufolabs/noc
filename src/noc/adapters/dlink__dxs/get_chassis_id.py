@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
@@ -41,7 +42,7 @@ class Script(BaseScript):
             return [{"first_chassis_mac": mac, "last_chassis_mac": MAC(mac).shift(9)}]
 
         macs = []
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show fdb static", cached=True)
             macs = self.rx_line.findall(v)
             if macs:
@@ -52,10 +53,8 @@ class Script(BaseScript):
                         break
                 if not found:
                     macs.append(mac)
-        except self.CLISyntaxError:
-            pass
         if self.is_stack:
-            try:
+            with suppress(self.CLISyntaxError):
                 v = self.cli("show stack_information", cached=True)
                 for i in parse_table(v):
                     if not i[5] or not is_mac(i[5]):
@@ -67,8 +66,6 @@ class Script(BaseScript):
                             break
                     if not found:
                         macs.append(i[5])
-            except self.CLISyntaxError:
-                pass
         if macs:
             macs.sort()
             return [

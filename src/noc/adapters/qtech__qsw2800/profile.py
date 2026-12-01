@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800 Profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # Third-party modules
 from dateutil.parser import ParserError, parse
@@ -79,18 +80,14 @@ class Profile(BaseProfile):
         """
         if not cls.rx_path_version.match(v1) and cls.rx_date_format.match(v1):
             v_part, d_part = cls.rx_date_format.match(v1).groups()
-            try:
+            with suppress(ParserError):
                 d_part = parse(d_part)
                 v1 = f"{v_part} {d_part.isoformat()}"
-            except ParserError:
-                pass
         if not cls.rx_path_version.match(v2) and cls.rx_date_format.match(v2):
             v_part, d_part = cls.rx_date_format.match(v2).groups()
-            try:
+            with suppress(ParserError):
                 d_part = parse(d_part)
                 v2 = f"{v_part} {d_part.isoformat()}"
-            except ParserError:
-                pass
         return super().cmp_version(v1, v2)
 
     rx_ifname = re.compile(r"^(?P<number>\d+)$")

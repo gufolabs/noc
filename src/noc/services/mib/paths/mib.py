@@ -167,12 +167,14 @@ class MIBAPI(JSONRPCAPI):
                         }
                     depends_on[rm] = md
             # Get MIB latest revision date
+            # fmt: off
             try:
                 last_updated = dt.datetime.strptime(
                     max([x["date"] for x in m.MIB[mib_name]["revisions"]]), "%Y-%m-%d %H:%M"
                 )
-            except ValueError, KeyError:
+            except (ValueError, KeyError):
                 last_updated = dt.datetime(year=1970, month=1, day=1)
+            # fmt: on
             self.logger.debug("Extract MIB typedefs")
             # Extract MIB typedefs
             typedefs = {}

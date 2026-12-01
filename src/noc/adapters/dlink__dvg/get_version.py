@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -58,10 +59,8 @@ class Script(BaseScript):
     def execute_cli(self):
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 return self.execute_snmp()
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         plat = self.cli("GET STATUS HARDWARE", cached=True)

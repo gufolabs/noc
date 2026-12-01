@@ -11,6 +11,7 @@ import logging
 import operator
 import re
 from collections import defaultdict
+from contextlib import suppress
 from functools import reduce
 from pathlib import Path
 from time import perf_counter
@@ -314,12 +315,10 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             # Use cached result when available
             cache_hit = False
             if self.cache and self.parent:
-                try:
+                with suppress(KeyError):
                     result = self.get_cache(self.name, self.args)
                     self.logger.info("Using cached result")
                     cache_hit = True
-                except KeyError:
-                    pass
             # Execute script
             if not cache_hit:
                 try:

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Eltex.WOP.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -36,11 +37,9 @@ class Script(BaseScript):
         if source_address:
             cmd += f" -I {source_address}"
         result = None
-        try:
+        with suppress(self.CLISyntaxError):
             ping = self.cli(cmd, ignore_errors=True)
             result = self.rx_result.search(ping)
-        except self.CLISyntaxError:
-            pass
 
         """
         Workaround for this incident

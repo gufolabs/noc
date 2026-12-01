@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mac import MAC
@@ -32,10 +33,8 @@ class Script(BaseScript):
                 v = self.cli("show sprom backplane 1 | include MAC")
             except self.CLISyntaxError as e:
                 raise self.NotSupportedError from e
-        try:
+        with suppress(self.CLISyntaxError):
             v += "\n" + self.cli("show sprom fex all | include MAC")
-        except self.CLISyntaxError:
-            pass
 
         r = []
         for match in self.rx_mac.finditer(v):

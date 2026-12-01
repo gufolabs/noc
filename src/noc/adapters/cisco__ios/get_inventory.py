@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 from itertools import groupby
 
 # NOC modules
@@ -183,8 +184,7 @@ class Script(BaseScript):
         return objects
 
     def get_transceivers(self, cmd):
-        try:
-            # Get phy interfaces
+        with suppress(self.CLISyntaxError):
             i = self.cli(cmd)
             objects = []
             for s in i.split("\n"):
@@ -208,8 +208,6 @@ class Script(BaseScript):
                     }
                 )
             return objects
-        except self.CLISyntaxError:
-            pass
 
     def get_idprom(self, iface, descr):
         try:

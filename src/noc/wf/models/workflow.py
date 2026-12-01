@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import logging
 import operator
+from contextlib import suppress
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -208,10 +209,8 @@ class Workflow(Document):
         # Invalidate caches
         key = str(self.id)
         if key in _wiping_state_cache:
-            try:
+            with suppress(KeyError):
                 del _wiping_state_cache[key]
-            except KeyError:
-                pass
 
     def set_default_state(self, state):
         from .state import State
@@ -227,10 +226,8 @@ class Workflow(Document):
         # Invalidate caches
         key = str(self.id)
         if key in _default_state_cache:
-            try:
+            with suppress(KeyError):
                 del _default_state_cache[key]
-            except KeyError:
-                pass
 
     def clean(self):
         for mid in self.allowed_models:

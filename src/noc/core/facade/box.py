@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Generate facade for box
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # Third-party modules
 from bson import ObjectId
@@ -75,7 +78,7 @@ def get_svg_for_box(
         # Always use front facades for nested modules
         mod_svg = get_svg_for_box(child, name="front", cache=cache)
         # Embed module
-        try:
+        with suppress(ValueError):
             svg.embed(
                 slot_id,
                 mod_svg,
@@ -94,6 +97,4 @@ def get_svg_for_box(
                     ]
                 ).to_str(),
             )
-        except ValueError:
-            pass
     return svg

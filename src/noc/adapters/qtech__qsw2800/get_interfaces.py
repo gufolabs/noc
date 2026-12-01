@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
@@ -61,13 +62,11 @@ class Script(BaseScript):
         return r
 
     def get_interface_oam(self, ifname):
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli(f"show ethernet-oam local interface {ifname}")
             match = self.rx_oam.search(v)
             if not match:
                 return True
-        except self.CLISyntaxError:
-            pass
 
     def get_port_vlans(self):
         r = {}

@@ -12,6 +12,7 @@ from __future__ import annotations
 import operator
 import re
 import threading
+from contextlib import suppress
 
 # Third-party modules
 import cachetools
@@ -342,10 +343,8 @@ class MIB(Document):
                 # Format value according to syntax
                 if syntax["base_type"] == "Enumeration":
                     # Expand enumerated type
-                    try:
+                    with suppress(KeyError):
                         rv = syntax["enum_map"][str(v)]
-                    except KeyError:
-                        pass
                 elif syntax["base_type"] == "Bits":
                     # @todo: Fix ugly hack
                     if v.startswith("="):

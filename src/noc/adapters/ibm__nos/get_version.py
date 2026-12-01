@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # IBM.NOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -27,7 +28,7 @@ class Script(BaseScript):
     rx_pla = re.compile(r"^IBM\s.*(?P<platform>(EN|CN|SI|G)\d{4}\w?)\s+", re.MULTILINE)
 
     def execute_snmp(self):
-        try:
+        with suppress(self.snmp.TimeOutError):
             p = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
             match = self.rx_pla.search(p)
             platform = match.group("platform")
@@ -45,8 +46,6 @@ class Script(BaseScript):
                 "image": image,
                 "attributes": {"Serial Number": serial},
             }
-        except self.snmp.TimeOutError:
-            pass
 
     def execute_cli(self):
         v = self.cli("show version | exclude Temp", cached=True)

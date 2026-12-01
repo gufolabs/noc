@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Proscend.SHDSL.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.mib import mib
@@ -33,7 +36,7 @@ class Script(BaseScript):
         mac = []
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.getnext("1.3.6.1.2.1.2.2.1.1", cached=True):
                     i = v[1]
                     name = self.snmp.get(mib["IF-MIB::ifDescr", i])
@@ -76,5 +79,3 @@ class Script(BaseScript):
                         }
                     )
                 return [{"interfaces": interfaces}]
-            except self.snmp.TimeOutError:
-                pass

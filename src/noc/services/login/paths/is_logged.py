@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from contextlib import suppress
 from typing import Annotated
 
 # Third-party modules
@@ -29,7 +30,7 @@ async def is_logged(
     """
     result = False
     if jwt_cookie:
-        try:
+        with suppress(InvalidTokenError):
             token = jwt.decode(
                 jwt_cookie,
                 config.secret_key,
@@ -37,6 +38,4 @@ async def is_logged(
                 audience="auth",
             )
             result = isinstance(token, dict) and "sub" in token
-        except InvalidTokenError:
-            pass
     return JSONResponse(result, status_code=200)

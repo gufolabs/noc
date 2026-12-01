@@ -9,14 +9,12 @@
 import re
 import socket
 import uuid
+from contextlib import suppress
 
 # Third-party modules
-try:
+with suppress(Exception):
     # Third-party modules
     from django.forms import ValidationError
-# pragma: no cover
-except Exception:
-    pass
 # NOC modules
 from noc.core.mac import MAC
 

@@ -2,9 +2,12 @@
 # Vendor: DCN
 # OS:     DCWL
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
@@ -30,11 +33,9 @@ class Profile(BaseProfile):
 
         def __enter__(self):
             """Enter switch context"""
-            try:
+            with suppress(self.script.CLISyntaxError):
                 self.script.cli("shell")
                 self.on_session = True
-            except self.script.CLISyntaxError:
-                pass
 
         def __exit__(self, exc_type, exc_val, exc_tb):
             """Leave switch context"""

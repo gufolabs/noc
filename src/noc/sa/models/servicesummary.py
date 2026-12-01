@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ServiceSummary Profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import logging
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from typing import Any
 
 # Third-party modules
@@ -455,16 +456,14 @@ class ServiceSummary(Document):
                 }
             },
         ]
-        try:
+        with suppress(OperationFailure):
+            # for Mongo less 3.4
             for doc in ServiceSummary._get_collection().aggregate(pipeline):
                 profile = doc["_id"]["profile"]
                 if doc["_id"]["type"] == "svc":
                     services[profile] = services.get(profile, 0) + doc["summary"]
                 else:
                     subscribers[profile] = subscribers.get(profile, 0) + doc["summary"]
-        except OperationFailure:
-            # for Mongo less 3.4
-            pass
         return services, subscribers
 
 

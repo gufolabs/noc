@@ -15,6 +15,7 @@ import shutil
 import time
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from io import StringIO, TextIOWrapper
 from pathlib import Path
 from typing import Any
@@ -827,10 +828,8 @@ class BaseLoader:
     def clean_bool(cls, value: str) -> bool | None:
         if value == "" or value is None:
             return None
-        try:
+        with suppress(ValueError):
             return int(value) != 0
-        except ValueError:
-            pass
         value = value.lower()
         return value in ("t", "true", "y", "yes")
 

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -24,8 +25,7 @@ class Script(BaseScript):
 
     def execute(self, interface=None):
         if self.has_snmp():
-            try:
-                # Get interface status
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 # IF-MIB::ifName, IF-MIB::ifOperStatus
                 for i, n, s in self.snmp.join(["1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"]):
@@ -41,8 +41,6 @@ class Script(BaseScript):
                         return [{"interface": n, "status": int(s) == 1}]
                     r.append({"interface": n, "status": int(s) == 1})
                 return r
-            except self.snmp.TimeOutError:
-                pass
         # Fallback to CLI
         r = []
         if interface:

@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Qtech.QFC.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import Script as BaseScript
@@ -23,11 +26,9 @@ class Script(BaseScript):
         """
         if self.credentials.get("snmp_ro"):
             for value in self.CHECK_OID:
-                try:
+                with suppress(self.snmp.TimeOutError, SNMPError):
                     r = self.snmp.get(oid + value, version=version)
                     return r is not None
-                except self.snmp.TimeOutError, SNMPError:
-                    pass
         return False
 
     @false_on_snmp_error

@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Alcatel.TIMOS.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
@@ -27,12 +28,10 @@ class Script(BaseScript):
         v = self.cli("show chassis")
         match = self.re_search(self.rx_id, v)
         r.append({"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")})
-        try:
+        with suppress(self.CLISyntaxError):
             v = self.cli("show card detail")
             r.extend(
                 {"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")}
                 for match in self.rx_id.finditer(v)
             )
-        except self.CLISyntaxError:
-            pass
         return r

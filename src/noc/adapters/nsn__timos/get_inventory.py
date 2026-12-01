@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -88,7 +89,7 @@ class Script(BaseScript):
 
     def execute_snmp(self):
         r = []
-        try:
+        with suppress(self.snmp.TimeOutError):
             for v in self.snmp.get_tables(
                 [
                     "1.3.6.1.4.1.6527.3.1.2.2.1.8.1.4",  # part_no
@@ -113,8 +114,6 @@ class Script(BaseScript):
                     if v[3].isdigit():
                         p["mfg_date"] = self.get_date(v[3])
                     r.append(p)
-        except self.snmp.TimeOutError:
-            pass
         return r
 
     def execute_cli(self):

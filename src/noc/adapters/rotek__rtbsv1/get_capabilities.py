@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import Script as BaseScript
@@ -21,7 +24,7 @@ class Script(BaseScript):
         :return:
         """
         if self.credentials.get("snmp_ro"):
-            try:
+            with suppress(self.snmp.TimeOutError, SNMPError):
                 r = self.snmp.get(mib["SNMPv2-MIB::sysORID", 4], version=version)
                 if r is None:
                     r = getattr(self, "_ent_id", None)
@@ -33,8 +36,6 @@ class Script(BaseScript):
                     if r:
                         r = r[0][0]
                 return r
-            except self.snmp.TimeOutError, SNMPError:
-                pass
 
     # def execute_platform(self, caps):
     # if self.match_version(platform__regex="^WILI*"):

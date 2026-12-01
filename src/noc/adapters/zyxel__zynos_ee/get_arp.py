@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS_EE.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -26,7 +27,7 @@ class Script(BaseScript):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 mac_ip = {}
                 for mac, ip in self.snmp.join_tables(
                     "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3", cached=True
@@ -41,13 +42,9 @@ class Script(BaseScript):
                     interface = self.snmp.get(
                         "1.3.6.1.2.1.2.2.1.1." + str(i), cached=True
                     )  # IF-MIB
-                    try:
+                    with suppress(KeyError):
                         r.append({"ip": mac_ip[mac], "mac": mac, "interface": interface})
-                    except KeyError:
-                        pass
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         arp = self.cli("ip arp status")

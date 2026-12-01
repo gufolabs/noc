@@ -7,6 +7,7 @@
 
 # Python modules
 from collections import defaultdict
+from contextlib import suppress
 
 # NOC modules
 from noc.core.ip import IPv4
@@ -51,7 +52,7 @@ class Script(BaseScript):
         r = {}
         unknown_interfaces = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for oid, name in self.snmp.getnext(
                     mib["IF-MIB::ifDescr"],
                     max_repetitions=self.get_max_repetitions(),
@@ -69,8 +70,6 @@ class Script(BaseScript):
                     self.logger.info(
                         "%d unknown interfaces has been ignored", len(unknown_interfaces)
                     )
-            except self.snmp.TimeOutError:
-                pass
         return r
 
     def get_iftable(self, oid, transform=True):

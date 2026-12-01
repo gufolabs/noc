@@ -256,10 +256,12 @@ class AlarmClass(Document):
         def _get_handlers(alarm_class: AlarmClass):
             handlers = []
             for hh in alarm_class.handlers:
+                # fmt: off
                 try:
                     h = get_handler(hh)
-                except ImportError, KeyError:  # Key error for cache exception
+                except (ImportError, KeyError):
                     h = None
+                # fmt: on
                 if h:
                     handlers.append(h)
             return handlers
@@ -271,10 +273,12 @@ class AlarmClass(Document):
         def _get_handlers(alarm_class: AlarmClass) -> list[Callable]:
             handlers = []
             for hh in alarm_class.clear_handlers:
+                # fmt: off
                 try:
                     h = get_handler(hh)
-                except ImportError, KeyError:  # Key error for cache exception
+                except (ImportError, KeyError):
                     h = None
+                # fmt: on
                 if h:
                     handlers.append(h)
             return handlers

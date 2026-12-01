@@ -14,6 +14,7 @@ import pprint
 import sys
 import traceback
 import uuid
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -87,11 +88,8 @@ def get_lines_from_file(filename, lineno, context_lines, loader=None, module_nam
         if source is not None:
             source = source.splitlines()
     if source is None:
-        try:
-            with Path(filename).open() as f:
-                source = f.readlines()
-        except OSError:
-            pass
+        with suppress(OSError), Path(filename).open() as f:
+            source = f.readlines()
     if source is None or lineno >= len(source):
         return None, [], None, []
     lower_bound = max(0, lineno - context_lines)

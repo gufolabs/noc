@@ -13,6 +13,7 @@ import threading
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from collections.abc import Iterable
+from contextlib import suppress
 from typing import Any, NoReturn
 
 # Third-party modules
@@ -101,10 +102,8 @@ class BaseSequence(ABC):
         """
         Start and process sequence
         """
-        try:
+        with suppress(self.StopSequence):
             self.process()
-        except self.StopSequence:
-            pass
 
     @abstractmethod
     def process(self) -> None:
@@ -1081,7 +1080,7 @@ def escalate(
     """
     Delayed job to start escalation process. Wrapper for EscalationSequence
     """
-    try:
+    with suppress(BaseSequence.StopSequence):
         EscalationSequence(
             alarm_id=alarm_id,
             escalation_id=escalation_id,
@@ -1091,8 +1090,6 @@ def escalate(
             force=force,
             prev_escalation=prev_escalation,
         ).run()
-    except BaseSequence.StopSequence:
-        pass
 
 
 def notify_close(
@@ -1105,7 +1102,7 @@ def notify_close(
     login: str = "correlator",
     queue: str | None = None,
 ):
-    try:
+    with suppress(BaseSequence.StopSequence):
         DeescalationSequence(
             alarm_id=alarm_id,
             tt_id=tt_id,
@@ -1116,15 +1113,11 @@ def notify_close(
             login=login,
             queue=queue,
         ).run()
-    except BaseSequence.StopSequence:
-        pass
 
 
 def check_close(doc_id: str) -> None:
     """
     Check all nested alarms are closed, reescalate when necessary
     """
-    try:
+    with suppress(BaseSequence.StopSequence):
         CloseCheckSequence(doc_id=doc_id).run()
-    except BaseSequence.StopSequence:
-        pass

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -234,7 +235,7 @@ class Script(BaseScript):
                 iface["mac"] = match1.group("mac")
                 iface["subinterfaces"][0]["mac"] = match1.group("mac")
             except self.CLISyntaxError:
-                try:
+                with suppress(self.CLISyntaxError):
                     c = self.cli(f"show ipv6 interface {ifname}")
                     match1 = self.rx_mac2.search(c)
                     iface["mac"] = match1.group("mac")
@@ -245,8 +246,6 @@ class Script(BaseScript):
                         iface["subinterfaces"][0]["ipv6_addresses"] = []
                         for match2 in self.rx_ipv6.finditer(c):
                             iface["subinterfaces"][0]["ipv6_addresses"].append(match2.group("ipv6"))
-                except self.CLISyntaxError:
-                    pass
             if ifname.startswith("vlan"):
                 iface["type"] = "SVI"
                 iface["subinterfaces"][0]["vlan_ids"] = [ifname[4:]]

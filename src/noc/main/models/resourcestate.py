@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from contextlib import suppress
+
 # Third-party modules
 from django.db import models
 
@@ -48,13 +51,11 @@ class ResourceState(NOCModel):
         """
         if self.is_default:
             # Reset previous default
-            try:
+            with suppress(ResourceState.DoesNotExist):
                 r = ResourceState.objects.get(is_default=True)
                 if r.id != self.id:
                     r.is_default = False
                     r.save()
-            except ResourceState.DoesNotExist:
-                pass
         super().save(*args, **kwargs)
 
     @classmethod

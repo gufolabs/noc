@@ -11,6 +11,7 @@ import difflib
 import struct
 import zlib
 from collections.abc import Iterable
+from contextlib import suppress
 
 # Third-party modules
 import bsdiff4
@@ -156,8 +157,7 @@ class GridVCS:
         """
         if self.fs.exists(object=object):
             # Save delta
-            try:
-                # Get old version
+            with suppress(gridfs.errors.NoFile):
                 with self.fs.get_last_version(object=object, ft=self.T_FILE) as f:
                     old_data = self.decompress(f.read(), f._file.get("c"))
                 # Check data has been changed
@@ -177,8 +177,6 @@ class GridVCS:
                 )
                 # Remove old version
                 self.fs.delete(f._id)
-            except gridfs.errors.NoFile:
-                pass
         # Save new version
         ts = ts or dt.datetime.now()
         self.fs.put(

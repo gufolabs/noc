@@ -7,6 +7,7 @@
 
 # Python modules
 import time
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -20,12 +21,10 @@ class Script(BaseScript):
     def execute(self):
         # Get portchannels
         portchannel_members = []
-        try:
+        with suppress(Exception):
             portchannels = self.scripts.get_portchannel()
             for p in portchannels:
                 portchannel_members += p["members"]
-        except Exception:
-            pass
 
         # Get interafces status
         interface_status = {}
@@ -113,8 +112,7 @@ class Script(BaseScript):
                     msg = "Not implemented"
                     raise Exception(msg) from e
 
-            try:
-                # Get switchport data and overall result
+            with suppress(self.snmp.TimeOutError):
                 r = []
                 swp = {}
                 write = False
@@ -164,8 +162,6 @@ class Script(BaseScript):
                         r.append(swp)
                         write = False
                 return r
-            except self.snmp.TimeOutError:
-                pass
 
         # Fallback to CLI
         msg = "Not implemented"

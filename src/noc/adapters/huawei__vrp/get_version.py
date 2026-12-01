@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -107,8 +108,7 @@ class Script(BaseScript):
         Extended detect platfrom name for old releases
         :return:
         """
-        try:
-            # v = self.snmp.get(mib["ENTITY-MIB::entPhysicalDescr", 150994945])
+        with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
             r = self.snmp.getnext(
                 mib["HUAWEI-ENTITY-EXTENT-MIB::hwEntityBomEnDesc"], only_first=True
             )
@@ -116,30 +116,27 @@ class Script(BaseScript):
                 _oid, r = r[0]
                 r = self.rx_hw_extended_platform.search(r)
                 return r.group("platform")
-        except self.snmp.TimeOutError, self.snmp.SNMPError:
-            pass
         return platform
 
     def parse_serial(self):
         r = []
         if self.has_snmp_access():
             # Trying SNMP
-            try:
-                # SNMPv2-MIB::sysDescr.0
+            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 for oid, x in self.snmp.getnext(mib["ENTITY-MIB::entPhysicalSerialNum"]):
                     if not x:
                         continue
                     r.append(x.strip(" \x00"))
                 if r:
                     return r
-            except self.snmp.TimeOutError, self.snmp.SNMPError:
-                pass
         if self.has_snmp_only_access():
             return r
+        # fmt: off
         try:
             v = self.cli("display elabel slot 0")
-        except self.ScriptError, CLIError:
+        except (self.ScriptError, CLIError):
             return []
+        # fmt: on
         v = list(self.rx_parts.finditer(v))
         if v:
             v = v[0].groupdict()
@@ -152,22 +149,21 @@ class Script(BaseScript):
         r = []
         if self.has_snmp_access():
             # Trying SNMP
-            try:
-                # SNMPv2-MIB::sysDescr.0
+            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 for oid, x in self.snmp.getnext(mib["HUAWEI-SYS-MAN-MIB::hwPatchVersion", 0]):
                     if not x:
                         continue
                     r.append(x.strip(" \x00"))
                 if r:
                     return r
-            except self.snmp.TimeOutError, self.snmp.SNMPError:
-                pass
         if self.has_snmp_only_access():
             return r
+        # fmt: off
         try:
             v = self.cli("display patch-information")
-        except self.ScriptError, CLIError:
+        except (self.ScriptError, CLIError):
             return []
+        # fmt: on
         v = self.rx_patch.search(v)
         if v and v.group("patch_version"):
             r.append(v.group("patch_version"))
@@ -219,10 +215,12 @@ class Script(BaseScript):
         return platform, match.group("version").rstrip(), image
 
     def execute_snmp(self, **kwargs):
+        # fmt: off
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
             raise NotImplementedError from e
+        # fmt: on
         platform, version, image = self.parse_version(v)
         if platform in self.BAD_PLATFORM:
             platform = self.snmp.get(

@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.SANOS.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -28,8 +29,7 @@ class Script(BaseScript):
         # Get neighbors
         neighbors = []
         if self.has_snmp():
-            try:
-                # Get interface status
+            with suppress(self.snmp.TimeOutError):
                 res = {}
                 vif = self.snmp.get_table("1.3.6.1.2.1.31.1.1.1.1")
                 r = self.snmp.getnext(self.oid_cdp)
@@ -38,7 +38,7 @@ class Script(BaseScript):
                     f, j, jo = v[loid:].split(".")
                     res.setdefault((vif[int(j)], jo), {})[f] = dv
                 for ii in res:
-                    try:
+                    with suppress(Exception):
                         msg = res[ii]["4"]
                         neighbors.append(
                             {
@@ -51,11 +51,7 @@ class Script(BaseScript):
                                 "platform": res[ii]["8"],
                             }
                         )
-                    except Exception:
-                        pass
                 return {"device_id": device_id, "neighbors": neighbors}
-            except self.snmp.TimeOutError:
-                pass
         neighbors.extend(
             {
                 "device_id": match.group("device_id"),

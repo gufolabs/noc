@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Network Segment loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.inv.models.networksegment import NetworkSegment as NetworkSegmentModel
@@ -31,10 +34,9 @@ class NetworkSegmentLoader(BaseLoader):
         for r_id, msg in reversed(self.pending_deletes):
             self.logger.debug("Deactivating: %s", msg)
             self.c_delete += 1
-            try:
+            with suppress(self.model.DoesNotExist):
+                # Already deleted
                 for obj in ManagedObject.objects.filter(segment=self.mappings[r_id]):
                     obj.segment = NetworkSegmentModel.objects.get(name="ALL")
                     obj.save()
-            except self.model.DoesNotExist:
-                pass  # Already deleted
         self.pending_deletes = []

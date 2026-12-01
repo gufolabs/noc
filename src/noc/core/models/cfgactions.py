@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Actions applied to model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import datetime as dt
 import enum
 from collections.abc import Callable
+from contextlib import suppress
 from functools import partial
 from typing import Any
 
@@ -84,10 +85,8 @@ class ActionType(enum.Enum):
         h = self.from_config(key, **cfg)
         if not h:
             return
-        try:
+        with suppress(Exception):
             h(obj, **kwargs)
-        except Exception:
-            pass
 
     def from_config(self, key: str, **kwargs) -> Callable | None:
         """Callable for execute action"""

@@ -1,13 +1,14 @@
 # ----------------------------------------------------------------------
 # MsgStream Publisher Queue
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import asyncio
 from collections import deque
+from contextlib import suppress
 from threading import Lock
 from typing import Any
 
@@ -108,10 +109,8 @@ class MessageStreamQueue:
             return True
         self.drain_waiter = asyncio.Event()
         if timeout:
-            try:
+            with suppress(TimeoutError):
                 await asyncio.wait_for(self.drain_waiter.wait(), timeout)
-            except TimeoutError:
-                pass
         else:
             await self.drain_waiter.wait()
         self.drain_waiter = None

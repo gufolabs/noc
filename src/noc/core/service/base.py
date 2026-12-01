@@ -17,6 +17,7 @@ import sys
 import threading
 import uuid
 from collections.abc import Awaitable, Callable, Coroutine, Iterable
+from contextlib import suppress
 from time import perf_counter
 from typing import (
     Any,
@@ -517,10 +518,8 @@ class BaseService:
         )
         if server_task in done and not startup_complete.is_set():
             startup_task.cancel()
-            try:
+            with suppress(asyncio.CancelledError):
                 await startup_task
-            except asyncio.CancelledError:
-                pass
             await server_task
             msg = "Granian stopped before API startup completed"
             raise RuntimeError(msg)

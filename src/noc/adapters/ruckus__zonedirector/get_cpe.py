@@ -1,10 +1,13 @@
 # ---------------------------------------------------------------------
 # Ruckus.ZoneDirector.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+
+# Python modules
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -21,7 +24,7 @@ class Script(BaseScript):
     def execute(self):
         r = []
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 for v in self.snmp.getnext("1.3.6.1.4.1.25053.1.2.2.4.1.1.1.1.5"):
                     cpename = v[1]
                     cpeid = v[0][len("1.3.6.1.4.1.25053.1.2.2.4.1.1.1.1.5") + 1 :]
@@ -57,5 +60,3 @@ class Script(BaseScript):
                     )
                     # print ("%s\n" % r)
                 return r
-            except self.snmp.TimeOutError:
-                pass

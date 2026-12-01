@@ -1,12 +1,13 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import re
+from contextlib import suppress
 
 # NOC modules
 from noc.core.script.base import BaseScript
@@ -39,7 +40,7 @@ class Script(BaseScript):
 
     def execute(self):
         if self.has_snmp():
-            try:
+            with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
                 match = self.rx_snmp_ver.search(v)
                 if not match:
@@ -49,8 +50,6 @@ class Script(BaseScript):
                     "platform": match.group("platform"),
                     "version": match.group("version"),
                 }
-            except self.snmp.TimeOutError:
-                pass
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if not match:

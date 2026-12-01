@@ -9,6 +9,7 @@
 import asyncio
 import datetime as dt
 from collections.abc import Iterator
+from contextlib import suppress
 from logging import getLogger
 from time import perf_counter_ns
 from typing import Any
@@ -50,10 +51,8 @@ class Runner:
         while self._tasks:
             # await asyncio.wait(tuple(self._tasks))
             for task in asyncio.as_completed(tuple(self._tasks)):
-                try:
+                with suppress(asyncio.CancelledError):
                     await task
-                except asyncio.CancelledError:
-                    pass
 
     def iter_jobs(self) -> Iterator[Job]:
         """Iterate all jobs known to runner."""
