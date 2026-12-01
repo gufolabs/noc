@@ -54,7 +54,7 @@ The py-tests workflow spins up these services via --mount tmpfs for data:
 - PostgreSQL 16 (port 5432): creds noc/noc/noc
 - MongoDB 4.4 (port 27017): user noc, password noc, auth source admin
 - ClickHouse 23 (port 8123): tmpfs-backed data dir
-- Kafka 3.6.2 (port 9092/9093): single-node cluster
+- Kafka 3.7.2 (port 9092/9093): single-node cluster
 - testdropbear: SSH server for protocol tests port 10001
 - testtelnetd: Telnet server port 10002
 - testsnmpd: SNMP agent port 161/udp
