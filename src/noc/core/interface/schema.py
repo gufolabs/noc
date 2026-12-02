@@ -140,7 +140,12 @@ class Aliases:
 class Labels:
     """Annotated metadata: scoped labels (LabelParameter/LabelListParameter)"""
 
-    def __init__(self, choices=None, default_scope=None, scopes=None) -> None:
+    def __init__(
+        self,
+        choices: set[str] | None = None,
+        default_scope: str | None = None,
+        scopes: list[str] | set[str] | None = None,
+    ) -> None:
         self.choices = choices
         self.default_scope = default_scope
         self.scopes = set(scopes) if scopes else set()

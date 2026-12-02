@@ -14,6 +14,7 @@ import datetime as dt
 import enum
 import re
 from contextlib import suppress
+from typing import Any, NoReturn
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -38,11 +39,11 @@ class BaseParameter:
         if default is not None:
             self.default = self.clean(default)
 
-    def __or__(self, other):
+    def __or__(self, other: BaseParameter) -> ORParameter:
         """ORParameter syntax sugar"""
         return ORParameter(self, other)
 
-    def raise_error(self, value, msg=""):
+    def raise_error(self, value: Any, msg: str = "") -> NoReturn:
         """Raise InterfaceTypeError
 
         Args:
@@ -54,7 +55,7 @@ class BaseParameter:
         msg_0 = f"{self.__class__.__name__}: {value!r}. {msg}"
         raise InterfaceTypeError(msg_0)
 
-    def clean(self, value):
+    def clean(self, value: Any) -> Any:
         """
         Input parameter normalization
 
@@ -65,7 +66,7 @@ class BaseParameter:
         """
         return value
 
-    def script_clean_input(self, profile, value):
+    def script_clean_input(self, profile: Any, value: Any) -> Any:
         """
         Clean up script input parameters. Can be overloaded to
         handle profile specific.
@@ -78,7 +79,7 @@ class BaseParameter:
         """
         return self.clean(value)
 
-    def script_clean_result(self, profile, value):
+    def script_clean_result(self, profile: Any, value: Any) -> Any:
         """
         Clean up script result parameters. Can be overloaded to
         handle profile specific.
@@ -91,7 +92,7 @@ class BaseParameter:
         """
         return self.clean(value)
 
-    def form_clean(self, value):
+    def form_clean(self, value: Any) -> Any:
         """
         Clean up form field
 
@@ -165,13 +166,13 @@ class ORParameter(BaseParameter):
         except InterfaceTypeError:
             return self.right.clean(value)
 
-    def script_clean_input(self, profile, value):
+    def script_clean_input(self, profile: Any, value: Any) -> Any:
         try:
             return self.left.script_clean_input(profile, value)
         except InterfaceTypeError:
             return self.right.script_clean_input(profile, value)
 
-    def script_clean_result(self, profile, value):
+    def script_clean_result(self, profile: Any, value: Any) -> Any:
         try:
             return self.left.script_clean_result(profile, value)
         except InterfaceTypeError:
@@ -361,7 +362,7 @@ class ListParameter(Parameter):
         except ValueError:
             self.raise_error(value)
 
-    def form_clean(self, value):
+    def form_clean(self, value: Any) -> Any:
         try:
             return self.clean(eval(value, {}, {}))
         except Exception:
@@ -458,7 +459,7 @@ class ListOfParameter(ListParameter):
             return [[e.clean(vv) for e, vv in zip(self.element, nv)] for nv in value]
         return [self.element.clean(x) for x in v]
 
-    def script_clean_input(self, profile, value):
+    def script_clean_input(self, profile: Any, value: Any) -> Any:
         if value is None and self.default is not None:
             return self.default
         v = super().script_clean_input(profile, value)
@@ -469,7 +470,7 @@ class ListOfParameter(ListParameter):
             ]
         return [self.element.script_clean_input(profile, x) for x in v]
 
-    def script_clean_result(self, profile, value):
+    def script_clean_result(self, profile: Any, value: Any) -> Any:
         if value is None and self.default is not None:
             return self.default
         v = super().script_clean_result(profile, value)
@@ -515,16 +516,16 @@ class LabelParameter(Parameter):
         default=None,
         choices=None,
         aliases=None,
-        default_scope=None,
-        allowed_scopes=None,
-    ):
+        default_scope: str | None = None,
+        allowed_scopes: set[str] | list[str] | None = None,
+    ) -> None:
         self.choices = set(choices) if choices else None
         self.aliases = aliases
         self.default_scope = default_scope
         self.allowed_scopes = allowed_scopes or set()
         super().__init__(required=required, default=default)
 
-    def clean(self, value):
+    def clean(self, value: Any) -> Any:
         if not isinstance(value, str):
             if value is None and self.default is not None:
                 return self.default
@@ -606,7 +607,7 @@ class DictParameter(Parameter):
             raise InterfaceTypeError(msg)
         return out
 
-    def script_clean_input(self, profile, value):
+    def script_clean_input(self, profile: Any, value: Any) -> Any:
         if value is None and self.default is not None:
             return self.default
         if not isinstance(value, dict):
@@ -627,7 +628,7 @@ class DictParameter(Parameter):
         out_value.update(in_value)
         return out_value
 
-    def script_clean_result(self, profile, value):
+    def script_clean_result(self, profile: Any, value: Any) -> Any:
         if value is None and self.default is not None:
             return self.default
         if not isinstance(value, dict):
@@ -674,17 +675,17 @@ class DateTimeParameter(StringParameter):
             return value
         self.raise_error(value)
 
-    def form_clean(self, value):
+    def form_clean(self, value: Any) -> Any:
         if value is None and self.default is not None:
             value = self.default
         if isinstance(value, str):
             if "." in value:
-                dt_part, _, us = value.partition(".")
-                dt_part = dt.datetime.strptime(dt_part, "%Y-%m-%dT%H:%M:%S")
-                us = int(us.rstrip("Z"), 10)
-                return dt_part + dt.timedelta(microseconds=us)
+                dt_str, _, us_str = value.partition(".")
+                dt_obj = dt.datetime.strptime(dt_str, "%Y-%m-%dT%H:%M:%S")
+                us = int(us_str.rstrip("Z"), 10)
+                return dt_obj + dt.timedelta(microseconds=us)
             return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
-        if isinstance(value, dt):
+        if isinstance(value, dt.datetime):
             return value
         self.raise_error(value)
 
@@ -854,7 +855,10 @@ class IntEnumParameter(IntParameter):
         if isinstance(value, self.enum):
             return value
         value = super().clean(value)
-        return self.enum(value)
+        try:
+            return self.enum(value)
+        except ValueError:
+            self.raise_error(value)
 
 
 class VLANIDMapParameter(StringParameter):
@@ -908,10 +912,10 @@ class DiscriminatorParameter(StringParameter):
 
 
 class InterfaceNameParameter(StringParameter):
-    def script_clean_input(self, profile, value):
+    def script_clean_input(self, profile: Any, value: Any) -> Any:
         return profile.convert_interface_name(value)
 
-    def script_clean_result(self, profile, value):
+    def script_clean_result(self, profile: Any, value: Any) -> Any:
         return self.script_clean_input(profile, value)
 
 

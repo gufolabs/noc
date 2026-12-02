@@ -5,22 +5,15 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
 # Python modules
 from enum import StrEnum
+from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import defaults
 
-from .base import (
-    ASNParameter,
-    BooleanParameter,
-    DictListParameter,
-    InterfaceNameParameter,
-    IPParameter,
-    RDParameter,
-    StringParameter,
-)
+from .types import ASN, IP, RD, IfName
 
 
 class BgpPeerType(StrEnum):
@@ -30,27 +23,24 @@ class BgpPeerType(StrEnum):
     EXTERNAL = "external"
 
 
+class GetBGPPeerPeers(TypedDict, total=False):
+    type: Required[Annotated[BgpPeerType, defaults(type="internal")]]
+    local_as: Required[ASN]
+    remote_address: Required[IP]
+    remote_as: NotRequired[ASN]
+    local_address: NotRequired[IP]
+    local_interface: NotRequired[IfName]
+    disabled: Required[Annotated[bool, defaults(disabled=False)]]
+    import_filter: NotRequired[str]
+    export_filter: NotRequired[str]
+
+
+class GetBGPPeer(TypedDict, total=False):
+    # Name of the forwarding instance
+    virtual_router: NotRequired[str]
+    router_id: NotRequired[RD]
+    peers: Required[list[GetBGPPeerPeers]]
+
+
 class IGetBGPPeer(BaseInterface):
-    returns = DictListParameter(
-        attrs={
-            # Name of the forwarding instance
-            "virtual_router": StringParameter(required=False),
-            "router_id": RDParameter(required=False),
-            "peers": DictListParameter(
-                attrs={
-                    "type": StringParameter(
-                        choices=[c.value for c in BgpPeerType], default="internal"
-                    ),
-                    "local_as": ASNParameter(),
-                    "remote_address": IPParameter(),
-                    "remote_as": ASNParameter(required=False),
-                    "local_address": IPParameter(required=False),
-                    "local_interface": InterfaceNameParameter(required=False),
-                    "disabled": BooleanParameter(default=False),
-                    "import_filter": StringParameter(required=False),
-                    "export_filter": StringParameter(required=False),
-                    # Detection time, microseconds
-                }
-            ),
-        }
-    )
+    returns = list[GetBGPPeer]

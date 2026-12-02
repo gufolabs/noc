@@ -49,27 +49,28 @@ class BaseInterfaceMetaclass(type):
 
 
 class BaseInterface(metaclass=BaseInterfaceMetaclass):
-    form = None
-    preview = None
-    check = None
-    check_script = None
+    form: list[dict[str, Any]] | None = None
+    preview: str | None = None
+    check: Any = None
+    check_script: Any = None
     returns: Parameter | type | None
-    # _INPUT_PARAMS = []  # Populated by metaclass
-    # _INPUT_MAP = {}  # name -> parameter, Populated by metaclass
-    # _INPUT_DEFAULTS = {}  # name -> default, populated by metaclass
-    # _REQUIRED_INPUT = set()  # name of required input params
+    # Populated by the metaclass
+    _INPUT_PARAMS: list[tuple[str, Parameter]]
+    _INPUT_MAP: dict[str, Parameter]
+    _INPUT_DEFAULTS: dict[str, Any]
+    _REQUIRED_INPUT: set[str]
 
-    def gen_parameters(self):
+    def gen_parameters(self) -> list[tuple[str, Parameter]]:
         """
         Generator yielding (parameter name, parameter instance) pairs
         """
         return self._INPUT_PARAMS
 
     @property
-    def has_required_params(self):
+    def has_required_params(self) -> bool:
         return any(p for n, p in self.gen_parameters() if p.required)
 
-    def clean(self, __profile=None, /, **kwargs):
+    def clean(self, __profile: Any = None, /, **kwargs: Any) -> dict[str, Any]:
         """
         Clean up all parameters except "returns"
         """
@@ -100,7 +101,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             raise InterfaceTypeError(msg)
         return out
 
-    def clean_result(self, result):
+    def clean_result(self, result: Any) -> Any:
         """
         Clean up returned result
         """
@@ -109,27 +110,27 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             return rp.clean(result)
         return result
 
-    def script_clean_input(self, __profile, /, **kwargs):
+    def script_clean_input(self, __profile: Any, /, **kwargs: Any) -> dict[str, Any]:
         return self.clean(__profile, **kwargs)
 
-    def script_clean_result(self, __profile, /, result):
+    def script_clean_result(self, __profile: Any, /, result: Any) -> Any:
         rp = getattr(self, "returns", None)
         if rp:
             return rp.script_clean_result(__profile, result)
         return result
 
-    def template_clean_result(self, __profile, /, result):
+    def template_clean_result(self, __profile: Any, /, result: Any) -> Any:
         return result
 
-    def requires_input(self):
+    def requires_input(self) -> bool:
         for n, p in self.gen_parameters():
             return True
         return False
 
-    def get_form(self):
+    def get_form(self) -> list[dict[str, Any]]:
         if self.form:
             return self.form
-        r = []
+        r: list[dict[str, Any]] = []
         for n, p in self.gen_parameters():
             r.append(p.get_form_field(n))
         return r
@@ -179,11 +180,11 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             raise ValueError(msg)
         return choices
 
-    def get_check_params(self, check) -> dict[str, Any]:
+    def get_check_params(self, check: Any) -> dict[str, Any]:
         """Convert check args to script param"""
         return {}
 
-    def clean_check_result(self, check, result) -> CheckResult:
+    def clean_check_result(self, check: Any, result: Any) -> CheckResult:
         """"""
         msg = "Check not supported with script"
         raise NotImplementedError(msg)
