@@ -15,7 +15,6 @@ from noc.core.comp import smart_text
 from noc.core.discriminator import discriminator
 from noc.core.interface.parameter import BaseParameter as Parameter
 from noc.core.interface.parameter import (
-    InterfaceTypeError,
     ORParameter,  # noqa: F401
 )
 from noc.core.ip import IPv6
@@ -354,7 +353,7 @@ class StringListParameter(ListOfParameter):
     def clean(self, value):
         if self.strict and isinstance(value, str):
             msg = "Must be List"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return super().clean(value)
 
 
@@ -450,14 +449,14 @@ class DictParameter(Parameter):
                     continue
                 try:
                     out[k] = param.clean(v)
-                except InterfaceTypeError as e:
+                except ValueError as e:
                     self.raise_error(f"Invalid value for '{k}': {e}")
             elif not self.truncate:
                 out[k] = value[k]
         missed = self._required_input - set(out)
         if missed:
             msg = f"Parameter '{missed.pop()}' required"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return out
 
     def script_clean_input(self, profile, value):
@@ -475,7 +474,7 @@ class DictParameter(Parameter):
             if a_name in in_value:
                 try:
                     out_value[a_name] = attr.script_clean_input(profile, in_value[a_name])
-                except InterfaceTypeError:
+                except ValueError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
         out_value.update(in_value)
@@ -496,7 +495,7 @@ class DictParameter(Parameter):
             if a_name in in_value:
                 try:
                     out_value[a_name] = attr.script_clean_result(profile, in_value[a_name])
-                except InterfaceTypeError:
+                except ValueError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
         out_value.update(in_value)
@@ -868,7 +867,7 @@ class RDParameter(Parameter):
             # IP:N
             try:
                 left = IPv4Parameter().clean(left)
-            except InterfaceTypeError:
+            except ValueError:
                 self.raise_error(value)
             if right > 65535:
                 self.raise_error(value)

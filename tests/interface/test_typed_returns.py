@@ -17,7 +17,6 @@ import pytest
 
 # NOC modules
 from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.core.interface.parameter import InterfaceTypeError
 from noc.sa.interfaces.base import (
     ASNParameter,
     BooleanParameter,
@@ -153,9 +152,9 @@ def _assert_identity(old, new, data, profile=None):
 
 
 def _assert_both_fail(old, new, data):
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         old.clean_result(data)
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         new.clean_result(data)
 
 

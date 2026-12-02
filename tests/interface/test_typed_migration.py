@@ -25,7 +25,6 @@ import pytest
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-from noc.core.interface.parameter import InterfaceTypeError
 
 from .samples import OLD_PKG, drop_required, minimal, sample
 
@@ -83,7 +82,7 @@ def test_migration_identity(mod):
 
     bad = drop_required(old_p)
     if bad is not None:
-        with pytest.raises(InterfaceTypeError):
+        with pytest.raises(ValueError):
             old_p.script_clean_result(PROFILE, bad)
-        with pytest.raises(InterfaceTypeError):
+        with pytest.raises(ValueError):
             new_p.script_clean_result(PROFILE, bad)

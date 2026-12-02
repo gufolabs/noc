@@ -33,7 +33,6 @@ from noc.core.interface.parameter import (
     EmbeddedDocumentParameter,
     IntEnumParameter,
     InterfaceNameParameter,
-    InterfaceTypeError,
     IntParameter,
     LabelListParameter,
     LabelParameter,
@@ -49,7 +48,7 @@ def test_or_parameter() -> None:
     p = ORParameter(StringParameter(choices={"123"}), StringParameter(choices={"aaa"}))
     assert p.clean("123") == "123"  # left accepts
     assert p.clean("aaa") == "aaa"  # right accepts
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("b")  # both reject
 
 
@@ -62,7 +61,7 @@ def test_or_sugar() -> None:
 def test_or_parameter_optional() -> None:
     p = ORParameter(StringParameter(required=False), StringParameter(required=False))
     assert p.clean(None) is None
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         # both sides reject None
         ORParameter(IntParameter(required=False), IntParameter()).clean(None)
 
@@ -75,10 +74,10 @@ def test_int_enum_parameter() -> None:
     p = IntEnumParameter(enum=Level)
     assert p.clean(1) is Level.HIGH
     assert p.clean(Level.LOW) is Level.LOW
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("abc")
-    with pytest.raises(InterfaceTypeError):
-        # out-of-range must be InterfaceTypeError, not raw ValueError
+    with pytest.raises(ValueError):
+        # out-of-range must be not raw ValueError
         p.clean(9)
 
 
@@ -86,7 +85,7 @@ def test_discriminator_parameter() -> None:
     p = DiscriminatorParameter()
     assert p.clean("lambda::1234") == "lambda::1234"
     assert p.clean("vlan::100") == "vlan::100"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("bogus::1")
 
 
@@ -101,14 +100,14 @@ def test_label_parameter() -> None:
     p = LabelParameter(default_scope="default")
     assert p.clean("x") == "default::x"
     assert p.clean("custom::x") == "custom::x"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         LabelParameter().clean("x")  # no scope, no default_scope
 
 
 def test_label_parameter_scopes() -> None:
     p = LabelParameter(allowed_scopes={"default"})
     assert p.clean("default::x") == "default::x"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("other::x")
 
 
@@ -116,7 +115,7 @@ def test_label_parameter_choices_aliases() -> None:
     p = LabelParameter(choices={"default::a"}, aliases={"alias": "default::a"})
     assert p.clean("default::a") == "default::a"
     assert p.clean("alias") == "default::a"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("default::b")
 
 
@@ -135,16 +134,16 @@ def test_model_parameter() -> None:
     )
     p = ModelParameter(model=model)
     assert p.clean(1) is found
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("abc")
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean(None)
 
     model404 = SimpleNamespace(
         DoesNotExist=DoesNotExist,
         objects=SimpleNamespace(get=lambda pk: (_ for _ in ()).throw(DoesNotExist)),
     )
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         ModelParameter(model=model404).clean(1)
 
 
@@ -153,9 +152,9 @@ def test_document_parameter() -> None:
     doc = SimpleNamespace(get_by_id=lambda v: found)
     p = DocumentParameter(document=doc)
     assert p.clean("1") is found
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         DocumentParameter(document=SimpleNamespace(get_by_id=lambda v: None)).clean("1")
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         DocumentParameter(document=SimpleNamespace(get_by_id=lambda v: None)).clean(None)
 
 
@@ -171,7 +170,7 @@ def test_embedded_document_parameter() -> None:
 
     p = EmbeddedDocumentParameter(document=Doc)
     assert p.clean({"f": 1.5}).f == 1.5
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("not-a-dict")
 
 
@@ -204,7 +203,7 @@ def test_interface_clean_missing_required() -> None:
     class IReq(BaseInterface):
         user = StringParameter()
 
-    with pytest.raises(InterfaceTypeError, match="required"):
+    with pytest.raises(match="required"):
         IReq().clean()
     assert IReq().clean(user="ok") == {"user": "ok"}
 

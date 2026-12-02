@@ -11,7 +11,6 @@ from typing import Any, cast
 # NOC modules
 from noc.core.checkers.base import CheckResult
 from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.core.interface.parameter import InterfaceTypeError
 
 from .schema import from_annotation
 
@@ -88,9 +87,9 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
                         out[k] = param.script_clean_input(__profile, value)
                     else:
                         out[k] = param.clean(value)
-                except InterfaceTypeError as e:
+                except ValueError as e:
                     msg = f"Invalid value for '{k}': {e}"
-                    raise InterfaceTypeError(msg) from e
+                    raise ValueError(msg) from e
             elif k != "__profile":
                 # Not found, pass as-is
                 out[k] = kwargs[k]
@@ -98,7 +97,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
         missed = self._REQUIRED_INPUT - set(out)
         if missed:
             msg = f"Parameter '{missed.pop()}' required"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return out
 
     def clean_result(self, result: Any) -> Any:

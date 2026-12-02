@@ -21,12 +21,6 @@ from noc.core.comp import smart_text
 from noc.core.discriminator import discriminator
 from noc.core.ip import IPv6
 from noc.core.mac import MAC
-
-# Deprecated alias kept for back-compatibility (legacy scripts, fixtures).
-# Interface contract violations are value errors by definition.
-InterfaceTypeError = ValueError
-
-# NOC modules
 from noc.core.text import list_to_ranges, ranges_to_list
 from noc.core.validators import is_ipv6
 
@@ -47,16 +41,16 @@ class BaseParameter:
         return ORParameter(self, other)
 
     def raise_error(self, value: Any, msg: str = "") -> NoReturn:
-        """Raise InterfaceTypeError
+        """Raise ValueError
 
         Args:
             value (Arbitrary python type): Value where error detected
             msg (String): Optional message
         Raises:
-            InterfaceTypeError: Raised when the operation fails.
+            ValueError: Raised when the operation fails.
         """
         msg_0 = f"{self.__class__.__name__}: {value!r}. {msg}"
-        raise InterfaceTypeError(msg_0)
+        raise ValueError(msg_0)
 
     def clean(self, value: Any) -> Any:
         """
@@ -111,7 +105,7 @@ class BaseParameter:
             return self.default or None
         try:
             return self.clean(value)
-        except InterfaceTypeError as e:
+        except ValueError as e:
             raise ValidationError(e) from e
 
     def get_form_field(self, label=None):
@@ -135,7 +129,7 @@ class ORParameter(BaseParameter):
     >>> ORParameter(IntParameter(),IPv4Parameter()).clean("xxx") #doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
         ...
-    InterfaceTypeError: IPv4Parameter: 'xxx'
+    ValueError: IPv4Parameter: 'xxx'
     >>> (IntParameter()|IPv4Parameter()).clean(10)
     10
     >>> (IntParameter()|IPv4Parameter()).clean("192.168.1.1")
@@ -143,16 +137,16 @@ class ORParameter(BaseParameter):
     >>> (IntParameter()|IPv4Parameter()).clean("xxx") #doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
         ...
-    InterfaceTypeError: IPv4Parameter: 'xxx'
+    ValueError: IPv4Parameter: 'xxx'
     >>> (IntParameter()|IPv4Parameter()).clean(None) #doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
         ...
-    InterfaceTypeError: IPv4Parameter: None.
+    ValueError: IPv4Parameter: None.
     >>> (IntParameter(required=False)|IPv4Parameter(required=False)).clean(None)
     >>> (IntParameter(required=False)|IPv4Parameter()).clean(None) #doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
         ...
-    InterfaceTypeError: IPv4Parameter: None.
+    ValueError: IPv4Parameter: None.
     """
 
     def __init__(self, left, right) -> None:
@@ -166,19 +160,19 @@ class ORParameter(BaseParameter):
             return None
         try:
             return self.left.clean(value)
-        except InterfaceTypeError:
+        except ValueError:
             return self.right.clean(value)
 
     def script_clean_input(self, profile: Any, value: Any) -> Any:
         try:
             return self.left.script_clean_input(profile, value)
-        except InterfaceTypeError:
+        except ValueError:
             return self.right.script_clean_input(profile, value)
 
     def script_clean_result(self, profile: Any, value: Any) -> Any:
         try:
             return self.left.script_clean_result(profile, value)
-        except InterfaceTypeError:
+        except ValueError:
             return self.right.script_clean_result(profile, value)
 
 
@@ -504,7 +498,7 @@ class StringListParameter(ListOfParameter):
     def clean(self, value):
         if self.strict and isinstance(value, str):
             msg = "Must be List"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return super().clean(value)
 
 
@@ -600,14 +594,14 @@ class DictParameter(Parameter):
                     continue
                 try:
                     out[k] = param.clean(v)
-                except InterfaceTypeError as e:
+                except ValueError as e:
                     self.raise_error(f"Invalid value for '{k}': {e}")
             elif not self.truncate:
                 out[k] = value[k]
         missed = self._required_input - set(out)
         if missed:
             msg = f"Parameter '{missed.pop()}' required"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return out
 
     def script_clean_input(self, profile: Any, value: Any) -> Any:
@@ -625,7 +619,7 @@ class DictParameter(Parameter):
             if a_name in in_value:
                 try:
                     out_value[a_name] = attr.script_clean_input(profile, in_value[a_name])
-                except InterfaceTypeError:
+                except ValueError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
         out_value.update(in_value)
@@ -646,7 +640,7 @@ class DictParameter(Parameter):
             if a_name in in_value:
                 try:
                     out_value[a_name] = attr.script_clean_result(profile, in_value[a_name])
-                except InterfaceTypeError:
+                except ValueError:
                     self.raise_error(value, f"Invalid value for '{a_name}'")
                 del in_value[a_name]
         out_value.update(in_value)
@@ -981,7 +975,7 @@ class RDParameter(Parameter):
             # IP:N
             try:
                 left = IPv4Parameter().clean(left)
-            except InterfaceTypeError:
+            except ValueError:
                 self.raise_error(value)
             if right > 65535:
                 self.raise_error(value)
