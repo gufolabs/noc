@@ -21,7 +21,7 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
 )
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import InterfaceTypeError, IntParameter, MACAddressParameter
+from noc.sa.interfaces.base import IntParameter, MACAddressParameter
 from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
 
 
@@ -115,7 +115,7 @@ class Script(BaseScript):
                     p_id = match.group("port_id")
                     try:
                         remote_port = IntParameter().clean(p_id)
-                    except InterfaceTypeError:
+                    except ValueError:
                         remote_port = p_id
                 else:
                     remote_port = match.group("port_id")

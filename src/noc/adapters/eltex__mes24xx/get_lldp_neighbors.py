@@ -30,7 +30,6 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.mib import mib
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
 
 
@@ -82,7 +81,7 @@ class Script(BaseScript):
                 iface_name = port_id  # BUG. Look in PortID instead PortDesc
                 try:
                     iface_name = self.profile.convert_interface_name(iface_name)
-                except InterfaceTypeError:
+                except ValueError:
                     # Last resort
                     iface_name = names[int(port_num)]
             elif port_subtype == 3:

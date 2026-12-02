@@ -22,7 +22,6 @@ from noc.sa.interfaces.base import (
     FloatParameter,
     GeoPointParameter,
     InstanceOfParameter,
-    InterfaceTypeError,
     IntParameter,
     IPParameter,
     IPv4Parameter,
@@ -57,7 +56,7 @@ def test_none_parameter(raw: None, config) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("None", {})])
 def test_none_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert NoneParameter(**config).clean(raw)
 
 
@@ -78,7 +77,7 @@ def test_string_parameter(raw, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("3", {"choices": ["1", "2"]})])
 def test_string_parameter_error(raw: str, config: dict[str, list[str]]) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert StringParameter(**config).clean(raw)
 
 
@@ -99,7 +98,7 @@ def test_unicode_parameter(raw, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("3", {"choices": ["1", "2"]})])
 def test_unicode_parameter_error(raw: str, config: dict[str, list[str]]) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert UnicodeParameter(**config).clean(raw)
 
 
@@ -119,7 +118,7 @@ def test_re_string_parameter(raw, config: dict[str, str], expected: str) -> None
 
 @pytest.mark.parametrize(("raw", "config"), [("ex", {"regexp": "ex+p"})])
 def test_re_string_parameter_error(raw: str, config: dict[str, str]) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert REStringParameter(**config).clean(raw)
 
 
@@ -130,7 +129,7 @@ def test_re_parameter(raw: str, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("+", {})])
 def test_re_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert REParameter(**config).clean(raw)
 
 
@@ -153,7 +152,7 @@ def test_boolean_parameter(raw, config, expected: bool) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [([], {})])
 def test_boolean_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert BooleanParameter(**config).clean(raw)
 
 
@@ -181,7 +180,7 @@ def test_int_parameter(raw, config, expected: int) -> None:
     ],
 )
 def test_int_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert IntParameter(**config).clean(raw)
 
 
@@ -208,7 +207,7 @@ def test_float_parameter(raw, config, expected: float) -> None:
     ],
 )
 def test_float_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert FloatParameter(**config).clean(raw)
 
 
@@ -241,7 +240,7 @@ def test_instanceof_parameter(raw, config) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [(X(), {"cls": C}), (1, {"cls": C}), (1, {"cls": "C"})])
 def test_instanceof_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert InstanceOfParameter(**config).clean(raw)
 
 
@@ -268,7 +267,7 @@ def test_subclassof_parameter(raw, config) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [(1, {"cls": C}), (C3, {"cls": C2})])
 def test_subclassof_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert SubclassOfParameter(**config).clean(raw)
 
 
@@ -299,7 +298,7 @@ def test_listof_parameter(raw, config, expected) -> None:
     ],
 )
 def test_listof_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert ListOfParameter(**config).clean(raw)
 
 
@@ -330,7 +329,7 @@ def test_dict_parameter(raw, config, expected) -> None:
     [({"i": "10", "x": "ten"}, {"attrs": {"i": IntParameter(), "s": StringParameter()}})],
 )
 def test_dict_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert DictParameter(**config).clean(raw)
 
 
@@ -376,7 +375,7 @@ def test_ipv4_parameter(raw, config, expected: str) -> None:
     ],
 )
 def test_ipv4_parameter_error(raw, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert IPv4Parameter(**config).clean(raw)
 
 
@@ -389,7 +388,7 @@ def test_ipv4prefix_parameter(raw: str, config, expected: str) -> None:
     ("raw", "config"), [("192.168.0.256", {}), ("192.168.0.0/33", {}), ("192.168.0.0/-5", {})]
 )
 def test_ipv4prefix_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert IPv4PrefixParameter(**config).clean(raw)
 
 
@@ -412,7 +411,7 @@ def test_ipv6_parameter(raw: str, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("g::", {})])
 def test_ipv6_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert IPv6Parameter(**config).clean(raw)
 
 
@@ -428,7 +427,7 @@ def test_ipv6prefix_parameter(raw: str, config, expected: str) -> None:
     ("raw", "config"), [("2001:db8::/129", {}), ("2001:db8::/g", {}), ("2001:db8::", {})]
 )
 def test_ipv6prefix_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert IPv6PrefixParameter(**config).clean(raw)
 
 
@@ -459,7 +458,7 @@ def test_vlanid_parameter(raw: int, config, expected: int) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [(5000, {}), (0, {})])
 def test_vlanid_parameter_error(raw: int, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert VLANIDParameter(**config).clean(raw)
 
 
@@ -508,7 +507,7 @@ def test_macaddress_parameter(raw: str, config, expected: str) -> None:
     ],
 )
 def test_macaddress_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert MACAddressParameter(**config).clean(raw)
 
 
@@ -525,7 +524,7 @@ def test_oid_parameter(raw, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("1.3.6.1.2.1.1.X.0", {})])
 def test_oid_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert OIDParameter(**config).clean(raw)
 
 
@@ -552,7 +551,7 @@ def test_geopoint_parameter(raw, config, expected) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [([1], {})])
 def test_geopoint_parameter_error(raw: list[int], config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert GeoPointParameter(**config).clean(raw)
 
 
@@ -571,7 +570,7 @@ def test_tags_parameter(raw, config, expected: list[str]) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [(1, {})])
 def test_tags_parameter_error(raw: int, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert TagsParameter(**config).clean(raw)
 
 
@@ -584,7 +583,7 @@ def test_color_parameter(raw, config, expected: int) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("#ff00000", {}), ("#ff000x", {})])
 def test_color_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert ColorParameter(**config).clean(raw)
 
 
@@ -597,7 +596,7 @@ def test_object_id_parameter(raw: str, config, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "config"), [("5b2d0cba4575cf01ead6aa8x", {})])
 def test_object_id_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         assert ObjectIdParameter(**config).clean(raw)
 
 

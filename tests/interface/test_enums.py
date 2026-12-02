@@ -31,7 +31,6 @@ import copy
 import pytest
 
 # NOC modules
-from noc.core.interface.error import InterfaceTypeError
 from noc.sa.interfaces.igetbfdsessions import BfdClient, BfdState, IGetBFDSessions
 from noc.sa.interfaces.igetbgppeer import BgpPeerType, IGetBGPPeer
 from noc.sa.interfaces.igetcapabilities import Capability, IGetCapabilities
@@ -312,7 +311,7 @@ def test_enum_result_invalid_rejected():
         "hw_timestamp": False,
     }
     for bad in ("dzn", 42, None):
-        with pytest.raises(InterfaceTypeError):
+        with pytest.raises(ValueError):
             IGetSLAProbes().clean_result([{**base, "type": bad}])
 
 
@@ -332,7 +331,7 @@ def test_enum_input_config_policy():
     """
     assert IGetConfig().clean(policy=ConfigPolicy.STARTUP)["policy"] == "s"
     assert IGetConfig().clean(policy="r")["policy"] == "r"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         IGetConfig().clean(policy="x")
 
 

@@ -1,14 +1,13 @@
 # ---------------------------------------------------------------------
 # Generic.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetifindexes import IGetIfindexes
 
 
@@ -36,7 +35,7 @@ class Script(BaseScript):
             ifindex = int(oid.split(".")[-1])
             try:
                 v = self.profile.convert_interface_name(name)
-            except InterfaceTypeError as e:
+            except ValueError as e:
                 self.logger.debug("Ignoring unknown interface %s: %s", name, e)
                 unknown_interfaces.append(name)
                 continue

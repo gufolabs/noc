@@ -13,7 +13,6 @@ from contextlib import suppress
 from noc.core.profile.base import BaseProfile
 from noc.core.snmp.render import render_mac
 from noc.core.validators import is_int
-from noc.sa.interfaces.base import InterfaceTypeError
 
 
 class Profile(BaseProfile):
@@ -185,4 +184,4 @@ class Profile(BaseProfile):
         if match:
             return f"{match.group('type').capitalize()} {match.group('number')}"
         msg = f"Invalid interface '{s}'"
-        raise InterfaceTypeError(msg)
+        raise ValueError(msg)

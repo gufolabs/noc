@@ -1,14 +1,13 @@
 # ---------------------------------------------------------------------
 # Ericsson.SEOS.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
 from noc.core.mib import mib
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
 
 
@@ -34,7 +33,7 @@ class Script(BaseScript):
                 descr = self.snmp.get(mib["IF-MIB::ifDescr", ifindex])
                 try:
                     v = self.profile.convert_interface_name(f"{name}/{descr}")
-                except InterfaceTypeError as e:
+                except ValueError as e:
                     self.logger.debug("Ignoring unknown interface %s: %s", f"{name}/{descr}", e)
                     unknown_interfaces.append(name)
                     continue

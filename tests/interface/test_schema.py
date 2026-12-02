@@ -18,7 +18,6 @@ from typing import Annotated, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.interface.parameter import (
     ASNParameter,
     BaseParameter,
@@ -207,13 +206,13 @@ def test_re_and_regex() -> None:
     p = from_annotation(Annotated[str, Re("^[0-9]+$")])
     assert isinstance(p, REStringParameter)
     assert p.clean("123") == "123"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("abc")
     # Regex: value itself must be a compilable regular expression
     p = from_annotation(Annotated[str, Regex()])
     assert isinstance(p, REParameter)
     assert p.clean("^[0-9]+$") == "^[0-9]+$"
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.clean("(unclosed")
 
 

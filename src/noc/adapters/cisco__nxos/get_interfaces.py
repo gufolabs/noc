@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,6 @@ from xml.etree import ElementTree as ET
 # NOC modules
 from noc.core.script.base import BaseScript
 from noc.core.validators import is_int
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 
 
@@ -182,7 +181,7 @@ class Script(BaseScript):
                 iface = match.group("interface")
                 try:
                     c_iface = self.profile.convert_interface_name(iface)
-                except InterfaceTypeError:
+                except ValueError:
                     c_iface = None
                 continue
             if not c_iface:

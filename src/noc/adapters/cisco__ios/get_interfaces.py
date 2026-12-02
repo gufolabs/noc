@@ -15,7 +15,6 @@ from itertools import chain, compress
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 
 
@@ -155,7 +154,7 @@ class Script(BaseScript):
             if match:
                 try:
                     r.append(self.profile.convert_interface_name(match.group("iface").strip()))
-                except InterfaceTypeError:
+                except ValueError:
                     continue
         return r
 
@@ -428,7 +427,7 @@ class Script(BaseScript):
                 iface = match.group("interface")
                 try:
                     c_iface = self.profile.convert_interface_name(iface).strip()
-                except InterfaceTypeError:
+                except ValueError:
                     c_iface = None
                 continue
             if not c_iface:

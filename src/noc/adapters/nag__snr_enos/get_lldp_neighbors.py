@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR_eNOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.sa.interfaces.base import InterfaceTypeError, IntParameter, MACAddressParameter
+from noc.sa.interfaces.base import IntParameter, MACAddressParameter
 from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
 
 
@@ -50,7 +50,7 @@ class Script(BaseScript):
                     p_id = match.group("port_id")
                     try:
                         remote_port = IntParameter().clean(p_id)
-                    except InterfaceTypeError:
+                    except ValueError:
                         remote_port = p_id
                 else:
                     remote_port = match.group("port_id")

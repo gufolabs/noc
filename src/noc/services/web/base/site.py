@@ -221,7 +221,7 @@ class Site:
                         if not errors:
                             try:
                                 kwargs.update(v.validate.clean(g))
-                            except InterfaceTypeError as e:
+                            except ValueError as e:
                                 errors = str(e)
                     if errors:
                         if to_log_api_call:
@@ -295,7 +295,7 @@ class Site:
             return r
 
         # NOC modules
-        from noc.sa.interfaces.base import DictParameter, InterfaceTypeError
+        from noc.sa.interfaces.base import DictParameter
 
         from .access import PermissionDenied
 

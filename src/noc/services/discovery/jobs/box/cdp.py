@@ -14,7 +14,6 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.core.validators import is_ipv4, is_mac
 from noc.inv.models.interface import Interface
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 
@@ -39,7 +38,7 @@ class CDPCheck(TopologyDiscoveryCheck):
 
     def get_remote_interface(self, remote_object, port_id: str):
         # Try interface name
-        with suppress(InterfaceTypeError):
+        with suppress(ValueError):
             n_port = remote_object.get_profile().convert_interface_name(port_id)
             i = (
                 Interface.objects.filter(managed_object=remote_object.id, name=n_port)

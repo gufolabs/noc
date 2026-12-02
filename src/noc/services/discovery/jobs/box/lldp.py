@@ -28,7 +28,7 @@ from noc.core.validators import is_int, is_ipv4
 from noc.inv.models.interface import Interface
 from noc.inv.models.macblacklist import MACBlacklist
 from noc.inv.models.subinterface import SubInterface
-from noc.sa.interfaces.base import InterfaceTypeError, MACAddressParameter
+from noc.sa.interfaces.base import MACAddressParameter
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 
@@ -97,7 +97,7 @@ class LLDPCheck(TopologyDiscoveryCheck):
                 return n
         else:
             # Check MAC
-            with suppress(InterfaceTypeError):
+            with suppress(ValueError):
                 mac = MACAddressParameter().clean(local)
                 n = self.get_neighbor_by_mac(mac)
                 if n:
@@ -183,7 +183,7 @@ class LLDPCheck(TopologyDiscoveryCheck):
             if i:
                 return i
         # Try interface name
-        with suppress(InterfaceTypeError):
+        with suppress(ValueError):
             n_port = object.get_profile().convert_interface_name(port)
             i = Interface.objects.filter(managed_object=object.id, name=n_port).first()
             if i:

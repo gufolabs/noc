@@ -29,7 +29,6 @@ import pytest
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-from noc.core.interface.error import InterfaceTypeError
 
 
 class _Profile:
@@ -88,7 +87,7 @@ def test_bad_example(mod):
     bad = drop_required(p)
     if bad is None:
         pytest.skip(f"{mod}: no droppable required field")
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         p.script_clean_result(PROFILE, bad)
 
 
@@ -104,7 +103,7 @@ def test_igetcversion_example():
 
 
 def test_igetcversion_example_missing_required():
-    with pytest.raises(InterfaceTypeError):
+    with pytest.raises(ValueError):
         igetversion.IGetVersion().clean_result({"vendor": "Cisco"})
 
 
