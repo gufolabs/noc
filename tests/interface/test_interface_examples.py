@@ -29,7 +29,7 @@ import pytest
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-from noc.core.interface.error import InterfaceTypeError
+from noc.core.interface.parameter import InterfaceTypeError
 
 
 class _Profile:

@@ -11,8 +11,8 @@ from typing import Any, cast
 # NOC modules
 from noc.core.checkers.base import CheckResult
 from noc.core.interface.parameter import BaseParameter as Parameter
+from noc.core.interface.parameter import InterfaceTypeError
 
-from .error import InterfaceTypeError
 from .schema import from_annotation
 
 RESERVED_NAMES = {"returns", "form", "preview", "check"}

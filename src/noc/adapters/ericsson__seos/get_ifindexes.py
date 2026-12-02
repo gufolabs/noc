@@ -8,7 +8,6 @@
 # NOC modules
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetifindexes import IGetIfindexes
 
 
@@ -42,7 +41,7 @@ class Script(BaseScript):
                 name = f"{name}-{d[index]}"
             try:
                 v = self.profile.convert_interface_name(name.strip())
-            except InterfaceTypeError as e:
+            except ValueError as e:
                 self.logger.debug("Ignoring unknown interface %s: %s", name, e)
                 unknown_interfaces.append(name)
                 continue

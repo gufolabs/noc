@@ -11,7 +11,6 @@ from collections.abc import Iterable
 # NOC modules
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import InterfaceTypeError
 from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
 
 
@@ -105,7 +104,7 @@ class Script(BaseScript):
         for ifindex, ifname in self.iter_interfaces(interfaces):
             try:
                 v = self.profile.convert_interface_name(ifname)
-            except InterfaceTypeError as e:
+            except ValueError as e:
                 self.logger.debug("Ignoring unknown interface %s: %s", ifname, e)
                 unknown_interfaces.append(ifname)
                 continue

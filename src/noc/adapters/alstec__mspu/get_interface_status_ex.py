@@ -7,7 +7,6 @@
 
 # NOC modules
 from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
-from noc.sa.interfaces.base import InterfaceTypeError
 
 
 class Script(BaseScript):
@@ -24,7 +23,7 @@ class Script(BaseScript):
             for ifindex, name in self.get_iftable("IF-MIB::ifName"):
                 try:
                     v = self.profile.convert_interface_name(name)
-                except InterfaceTypeError as e:
+                except ValueError as e:
                     self.logger.debug("Ignoring unknown interface %s: %s", name, e)
                     unknown_interfaces.append(name)
                     continue

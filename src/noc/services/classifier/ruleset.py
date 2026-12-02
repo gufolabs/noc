@@ -21,7 +21,6 @@ from noc.fm.models.enumeration import Enumeration
 from noc.fm.models.eventclassificationrule import EventClassificationRule
 from noc.models import get_model
 from noc.sa.interfaces.base import (
-    InterfaceTypeError,
     IPParameter,
     IPv4Parameter,
     IPv4PrefixParameter,
@@ -243,7 +242,7 @@ class RuleSet:
             # Decode variable
             try:
                 v = ecv.type.clean_value(r_vars[ecv.name])
-            except InterfaceTypeError as e:
+            except ValueError as e:
                 msg = (
                     f"Cannot decode variable '{ecv.name}'. Invalid {ecv.type}: '{r_vars[ecv.name]}'"
                 )

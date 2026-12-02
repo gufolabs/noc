@@ -21,7 +21,6 @@ from noc.core.validators import is_int
 from noc.sa.interfaces.base import (
     BooleanParameter,
     DocumentParameter,
-    InterfaceTypeError,
     IntParameter,
 )
 
@@ -187,7 +186,7 @@ class DocInline:
         Args:
             data: dict of parameters
         Returns:
-            dict of cleaned parameters of raised InterfaceTypeError
+            dict of cleaned parameters of raised ValueError
         """
         # Delete id
         data.pop("id", None)
@@ -396,11 +395,6 @@ class DocInline:
         try:
             attrs = self.clean(self.app.deserialize(request.body), parent)
         except ValueError as e:
-            return self.app.render_json(
-                {"status": False, "message": "Bad request", "traceback": str(e)},
-                status=self.BAD_REQUEST,
-            )
-        except InterfaceTypeError as e:
             return self.app.render_json(
                 {"status": False, "message": "Bad request", "traceback": str(e)},
                 status=self.BAD_REQUEST,

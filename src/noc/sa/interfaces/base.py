@@ -12,7 +12,6 @@ until they are migrated to the new import path.
 """
 
 # NOC modules
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.interface.parameter import (
     OBJECT_ID,
     ASNParameter,
@@ -30,6 +29,7 @@ from noc.core.interface.parameter import (
     InstanceOfParameter,
     IntEnumParameter,
     InterfaceNameParameter,
+    InterfaceTypeError,
     IntParameter,
     IPParameter,
     IPv4Parameter,

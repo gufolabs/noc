@@ -241,7 +241,7 @@ class ModelInline[T: type[Model]]:
         Args:
             data: dict of parameters
         Returns:
-            dict of cleaned parameters of raised InterfaceTypeError
+            dict of cleaned parameters of raised ValueError
         """
         # Delete id
         data.pop("id", None)

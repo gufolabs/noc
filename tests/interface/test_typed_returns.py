@@ -16,8 +16,8 @@ from typing import Annotated, Any, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.interface.parameter import BaseParameter as Parameter
+from noc.core.interface.parameter import InterfaceTypeError
 from noc.sa.interfaces.base import (
     ASNParameter,
     BooleanParameter,

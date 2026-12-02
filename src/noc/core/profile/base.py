@@ -18,7 +18,6 @@ from noc.core.comp import smart_bytes, smart_text
 from noc.core.confdb.collator.typing import PortItem
 from noc.core.ecma48 import strip_control_sequences
 from noc.core.handler import get_handler
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.ip import IPv4
 from noc.core.profile.names import mangle_profile_name
 from noc.core.text import alnum_key
@@ -646,7 +645,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         match = self.rx_cisco_interface_name.match(s)
         if not match:
             msg = f"Invalid interface '{s}'"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return f"{match.group('type').capitalize()} {match.group('number')}"
 
     def root_interface(self, name):

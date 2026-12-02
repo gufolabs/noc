@@ -11,7 +11,6 @@ import re
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
-from noc.sa.interfaces.base import InterfaceTypeError
 
 
 class Profile(BaseProfile):
@@ -32,5 +31,5 @@ class Profile(BaseProfile):
         match = self.rx_interface_name.match(s)
         if not match:
             msg = f"Invalid interface '{s}'"
-            raise InterfaceTypeError(msg)
+            raise ValueError(msg)
         return f"{match.group('type')[:2]}{match.group('number')}"

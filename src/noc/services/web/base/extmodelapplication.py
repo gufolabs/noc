@@ -45,7 +45,6 @@ from noc.sa.interfaces.base import (
     BooleanParameter,
     DictParameter,
     FloatParameter,
-    InterfaceTypeError,
     IntParameter,
     ListOfParameter,
     ModelParameter,
@@ -259,7 +258,7 @@ class ExtModelApplication(ExtApplication):
         Args:
             data: dict of parameters
         Returns:
-            dict of cleaned parameters of raised InterfaceTypeError
+            dict of cleaned parameters of raised ValueError
         """
         # Strip ignored fields and convert empty strings to None
         data = {
@@ -822,7 +821,7 @@ class ExtModelApplication(ExtApplication):
         rv = self.deserialize(request.body)
         try:
             v = validator.clean(rv)
-        except InterfaceTypeError as e:
+        except ValueError as e:
             self.logger.info("Bad request: %r (%s)", request.body, e)
             return self.render_json(
                 {"status": False, "message": "Bad request", "traceback": str(e)},

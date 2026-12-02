@@ -19,11 +19,15 @@ from typing import Any, NoReturn
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.discriminator import discriminator
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.ip import IPv6
 from noc.core.mac import MAC
 
+# Deprecated alias kept for back-compatibility (legacy scripts, fixtures).
+# Interface contract violations are value errors by definition.
+InterfaceTypeError = ValueError
+
 # NOC Modules
+# NOC modules
 from noc.core.text import list_to_ranges, ranges_to_list
 from noc.core.validators import is_ipv6
 

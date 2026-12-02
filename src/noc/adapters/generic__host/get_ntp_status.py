@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
@@ -58,7 +57,7 @@ class Script(BaseScript):
                     assoc_name = IPv6Parameter().clean(assoc_name)
                 else:
                     assoc_name = assoc_name.decode()
-            except InterfaceTypeError as e:
+            except ValueError as e:
                 self.logger.debug("Cannot interpret name |%s| as IP (%s)", assoc_name, e)
                 assoc_name = assoc_name.decode()
 

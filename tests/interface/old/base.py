@@ -13,9 +13,11 @@ from contextlib import suppress
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.discriminator import discriminator
-from noc.core.interface.error import InterfaceTypeError
 from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.core.interface.parameter import ORParameter  # noqa: F401
+from noc.core.interface.parameter import (
+    InterfaceTypeError,
+    ORParameter,  # noqa: F401
+)
 from noc.core.ip import IPv6
 from noc.core.mac import MAC
 
