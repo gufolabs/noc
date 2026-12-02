@@ -25,7 +25,7 @@ from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.perf import metrics as noc_metrics
 from noc.core.profile.names import mangle_profile_name
-from noc.core.script.base import BaseScript, BaseScriptMetaclass
+from noc.core.script.base import BaseScript
 from noc.core.script.oidrules.bool import BooleanRule
 from noc.core.script.oidrules.capindex import CapabilityIndexRule
 from noc.core.script.oidrules.caplist import CapabilityListRule
@@ -151,7 +151,7 @@ def metrics(
     return wrapper
 
 
-class MetricScriptBase(BaseScriptMetaclass):
+class MetricScriptBase(type):
     """
     get_metrics metaclass. Performs @metrics decorator processing
     """
@@ -162,7 +162,7 @@ class MetricScriptBase(BaseScriptMetaclass):
         bases: tuple[type[Any], ...],
         attrs: dict[str, Any],
     ) -> type[Script]:  # type: ignore[return-value]
-        m = cast("type[Script]", super().__new__(mcs, name, bases, attrs))
+        m = cast("type[Script]", type.__new__(mcs, name, bases, attrs))
         # Inject metric_type -> [handler] mappings
         m._mt_map = defaultdict(list)
         # Get @metrics handlers

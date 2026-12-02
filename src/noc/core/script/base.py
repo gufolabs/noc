@@ -6,16 +6,14 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import itertools
 import logging
-import operator
 import re
 from collections import defaultdict
 from contextlib import suppress
 from functools import reduce
 from pathlib import Path
 from time import perf_counter
-from typing import Any, cast
+from typing import Any
 
 # Third-party modules
 from atomicl import AtomicLong
@@ -49,23 +47,7 @@ from .snmp.base import SNMP
 from .snmp.beef import BeefSNMP
 
 
-class BaseScriptMetaclass(type):
-    """Process @match decorators"""
-
-    def __new__(
-        mcs: type[BaseScriptMetaclass],
-        name: str,
-        bases: tuple[type[Any], ...],
-        attrs: dict[str, Any],
-    ) -> type[BaseScript]:
-        n = cast("type[BaseScript]", type.__new__(mcs, name, bases, attrs))
-        n._execute_chain = sorted(
-            (v for v in attrs.values() if hasattr(v, "_seq")), key=operator.attrgetter("_seq")
-        )
-        return n
-
-
-class BaseScript(metaclass=BaseScriptMetaclass):
+class BaseScript:
     """Service Activation script base class"""
 
     # Script name in form of <vendor>.<system>.<name>
@@ -87,7 +69,6 @@ class BaseScript(metaclass=BaseScriptMetaclass):
     # For generics - list of pairs (script_name, interface)
     requires = []
     base_logger = logging.getLogger(name or "script")
-    _x_seq = itertools.count()
     # Sessions
     cli_session_store = SessionStore()
     mml_session_store = SessionStore()
@@ -416,53 +397,16 @@ class BaseScript(metaclass=BaseScriptMetaclass):
             lambda self, x: True,
         )
 
-    @classmethod
-    def match(cls, *args, **kwargs):
-        """execute method decorator"""
-
-        def wrap(f):
-            # Append to the execute chain
-            if hasattr(f, "_match"):
-                old_filter = f._match
-                # pylint: disable=undefined-variable
-                f._match = lambda self, v, old_filter=old_filter, new_filter=new_filter: (
-                    new_filter(self, v) or old_filter(self, v)
-                )
-            else:
-                f._match = new_filter
-            f._seq = next(cls._x_seq)
-            return f
-
-        # Compile check function
-        new_filter = cls.compile_match_filter(*args, **kwargs)
-        # Return decorated function
-        return wrap
-
     def match_version(self, *args, **kwargs):
-        """inline version for BaseScript.match"""
+        """Compile and evaluate a version/platform filter inline"""
         if not self.version:
             self.version = self.scripts.get_version()
         return self.compile_match_filter(*args, **kwargs)(self, self.version)
 
     def execute(self, **kwargs):
         """Default script behavior:
-        Pass through _execute_chain and call appropriate handler
+        Dispatch between CLI and SNMP access methods
         """
-        if self._execute_chain and not self.name.endswith(".get_version"):
-            # Deprecated @match chain
-            self.logger.info(
-                "WARNING: Using deprecated @BaseScript.match() decorator. "
-                "Consider porting to the new matcher API"
-            )
-            # Get version information
-            if not self.version:
-                self.version = self.scripts.get_version()
-            # Find and execute proper handler
-            for f in self._execute_chain:
-                if f._match(self, self.version):
-                    return f(self, **kwargs)
-                # Raise error
-            raise self.NotSupportedError
         # New SNMP/CLI API
         return self.call_method(
             cli_handler=self.execute_cli, snmp_handler=self.execute_snmp, **kwargs

@@ -24,7 +24,6 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    @BaseScript.match(version__startswith="3.70")
     def execute_370(self):
         return [
             {
@@ -46,7 +45,6 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    @BaseScript.match()
     def execute_other(self):
         return [
             {
@@ -58,3 +56,8 @@ class Script(BaseScript):
             }
             for match in self.rx_trunk.finditer(self.cli("show trunk"))
         ]
+
+    def execute(self):
+        if self.match_version(version__startswith="3.70"):
+            return self.execute_370()
+        return self.execute_other()
