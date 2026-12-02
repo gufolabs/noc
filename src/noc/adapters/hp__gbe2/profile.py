@@ -2,7 +2,7 @@
 # Vendor: HP
 # OS:     GbE2c
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPGbE2Profile(BaseProfile):
     name = "HP.GbE2"
 
     pattern_more = [(rb"Press q to quit, any other key to continue", b" ")]

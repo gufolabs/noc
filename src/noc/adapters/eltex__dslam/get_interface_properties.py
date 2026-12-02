@@ -1,16 +1,18 @@
 # ----------------------------------------------------------------------
 # Eltex.DSLAM.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
 from noc.core.mib import mib
 
+from .profile import EltexDSLAMProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetInterfaceProperties[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_interface_properties"
 
     MAX_GETNEXT_RETIRES = 8

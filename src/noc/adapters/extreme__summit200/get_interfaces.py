@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Extreme.Summit200.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ExtremeSummit200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ExtremeSummit200Profile]):
     name = "Extreme.Summit200.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^\s+(?P<port>\d+)\s+[PR] \S+(?P<admin_state>[ED]) (?P<oper_state>\S+)\s+", re.MULTILINE
@@ -35,7 +35,7 @@ class Script(BaseScript):
         r"^(?P<ip>\S+)\s+.+\d+\s+(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+CPU", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show ports info")
         for match in self.rx_port.finditer(v):

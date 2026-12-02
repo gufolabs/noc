@@ -6,15 +6,15 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         d = {}
         for lag in self.scripts.get_portchannel():

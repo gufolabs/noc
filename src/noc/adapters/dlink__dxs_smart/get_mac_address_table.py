@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_mac_address_table"
-    interface = IGetMACAddressTable
     cached = True
 
     always_prefer = "S"
@@ -33,7 +33,9 @@ class Script(BaseScript):
 
     T_MAP = {"Learnt": "D", "Dynamic": "D", "Static": "S"}
 
-    def execute_cli(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         # Fallback to CLI
         r = []
         cmd = "debug info"

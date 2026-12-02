@@ -3,7 +3,7 @@
 # OS:     VRP3
 # Compatible: 3.1
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HuaweiVRP3Profile(BaseProfile):
     name = "Huawei.VRP3"
 
     pattern_username = rb"^>(?:\>| )User name( \(<\d+ chars\))?:"
@@ -49,9 +49,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("ADL 0/1/1")
+        >>> HuaweiVRP3Profile().convert_interface_name("ADL 0/1/1")
         'ADSL:0/1/1'
-        >>> Profile().convert_interface_name("ADL   0   1   1")
+        >>> HuaweiVRP3Profile().convert_interface_name("ADL   0   1   1")
         'ADSL:0/1/1'
         """
 

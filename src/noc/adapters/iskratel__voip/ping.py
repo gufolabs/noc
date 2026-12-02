@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.VOIP.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import IskratelVOIPProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[IskratelVOIPProfile]):
     name = "Iskratel.VOIP.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s*Packets: Sent = (?P<count>\d+), Received = (?P<success>\d+), "
@@ -29,7 +28,7 @@ class Script(BaseScript):
 
     def execute(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         cmd = f"ping {address}"
         match = self.rx_result.search(self.cli(cmd))
         if match:

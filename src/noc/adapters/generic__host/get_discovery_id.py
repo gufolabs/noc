@@ -1,25 +1,25 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_discovery_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdiscoveryid import IGetDiscoveryID
+from noc.core.adapters.igetdiscoveryid import BaseGetDiscoveryID, GetDiscoveryID
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDiscoveryID[GenericHostProfile]):
     """
     Retrieve data for topology discovery
     """
 
     name = "Generic.Host.get_discovery_id"
-    interface = IGetDiscoveryID
     requires = []
 
-    def execute(self):
+    def execute(self) -> GetDiscoveryID:
         data = {}
         with self.cached():
             x_list = (

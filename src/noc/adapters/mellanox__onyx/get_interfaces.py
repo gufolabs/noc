@@ -1,24 +1,23 @@
 # ----------------------------------------------------------------------
 # Mellanox.Onyx.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.validators import is_int, is_ipv6_prefix, is_mac
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import MellanoxOnyxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
     name = "Mellanox.Onyx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_vrf = re.compile(r"^\s+Name: (?P<vrf>\S+)\s*\n", re.MULTILINE)
     rx_iface = re.compile(
@@ -74,7 +73,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         vrfs = [
             {
                 "forwarding_instance": "default",

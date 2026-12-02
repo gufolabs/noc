@@ -18,6 +18,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.text import parse_kv
@@ -30,6 +31,7 @@ SLA_ICMP_METRIC_MAP = {
 
 class Script(GetMetricsScript):
     name = "Cisco.IOS.get_metrics"
+    interface = IGetMetrics
     always_prefer = "S"
 
     SLA_METRICS_CONFIG = {

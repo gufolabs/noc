@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import ExtremeXOSProfile
 
 #
 # @todo: IPv6 Support, only SNMP version, vrf support
 #
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ifidx_phys = re.compile(r"^[XS]\S+\s+Port\s+(?P<port>\d+(\:\d+)?)", re.MULTILINE)
     rx_ifidx_vlan = re.compile(r"^VLAN\s+\S+\s+\((?P<port>\S+)\)", re.MULTILINE)
@@ -45,7 +45,7 @@ class Script(BaseScript):
         r"^Secondary\s+IPs(\s+)?:\s+(?P<address>.+?)IPv6", re.MULTILINE | re.DOTALL
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
         portchannel_members = {}  # member -> (portchannel, type)
         portchan_masters = {}

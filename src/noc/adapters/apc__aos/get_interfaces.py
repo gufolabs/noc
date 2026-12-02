@@ -6,14 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import APCAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[APCAOSProfile]):
     name = "APC.AOS.get_interfaces"
-    interface = IGetInterfaces
 
     def clean_iftype(self, ifname, ifindex):
         iftype = self.snmp.get(mib["IF-MIB::ifType", ifindex], cached=True)

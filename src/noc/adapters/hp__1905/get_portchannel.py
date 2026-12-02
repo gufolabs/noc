@@ -9,15 +9,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HP1905Profile]):
     name = "HP.1905.get_portchannel"
-    interface = IGetPortchannel
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

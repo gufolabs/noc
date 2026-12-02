@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT7500.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT8700Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT8700Profile]):
     name = "AlliedTelesis.AT8700.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show system")
         platform = ""
         version = ""

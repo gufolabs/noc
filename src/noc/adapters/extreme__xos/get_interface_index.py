@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_interface_index
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindex import IGetIfIndex
+from noc.core.adapters.igetifindex import BaseGetIfIndex
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfIndex[ExtremeXOSProfile]):
     """
     Extreme.XOS.get_interface_index
     """
 
     name = "Extreme.XOS.get_interface_index"
-    interface = IGetIfIndex
 
     rx_ifidx_phys = re.compile(r"^X\S+\s+Port\s+(?P<port>\d+(\:\d+)?)", re.IGNORECASE)
     rx_ifidx_vlan = re.compile(r"^VLAN\s+\S+\s+\((?P<port>\S+)\)", re.IGNORECASE)

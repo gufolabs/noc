@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.DSLAM.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ZyxelDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ZyxelDSLAMProfile]):
     name = "Zyxel.DSLAM.get_arp"
-    interface = IGetARP
 
     rx_arp1 = re.compile(
         r"^(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+\d+\s+(?P<mac>\S+)\s+"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         try:
             v = self.cli("ip arp show")

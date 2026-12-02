@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vitesse.VSC.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import VitesseVSCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[VitesseVSCProfile]):
     name = "Vitesse.VSC.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
 
     rx_line = re.compile(
         r"^(?P<ip>[0-9a-fA-F:\.]+) via (?P<interface>\S+):\s+(?P<mac>\S+)\s+(?P<state>\S+)\s*$"
@@ -29,7 +29,7 @@ class Script(BaseScript):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
         # Get states
         cmd = "show ipv6 neighbor"
         r = self.cli(cmd, list_re=self.rx_line)

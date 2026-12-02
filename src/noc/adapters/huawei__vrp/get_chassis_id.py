@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_chassis_id"
     always_prefer = "S"
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"MAC address[^:]*?:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
     rx_mac1 = re.compile(

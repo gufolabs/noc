@@ -10,6 +10,7 @@ import codecs
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.comp import smart_text
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
@@ -28,14 +29,13 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_some = re.compile(r"^(?P<port>((esat-|)\d+/\d+/(c\d+|\d+)(/\d+|/u\d+|)|\w+\/\d+))\s+")
     rx_port_name_spaces = re.compile(r"\n|\s+")
@@ -103,7 +103,7 @@ class Script(BaseScript):
                 del pri["remote_system_name"]
             return pri
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show system lldp neighbor")
@@ -172,7 +172,7 @@ class Script(BaseScript):
             raise NotImplementedError
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",

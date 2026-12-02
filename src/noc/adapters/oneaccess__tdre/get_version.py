@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OneAccess.TDRE.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import OneAccessTDREProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[OneAccessTDREProfile]):
     name = "OneAccess.TDRE.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r'sysDescr = "(?P<platform>\S+).+?(?P<version>\S+)\s\S+\s\S+"$', re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         self.cli("SELGRP Status")
         match = self.rx_ver.search(self.cli("GET /"))
         return {

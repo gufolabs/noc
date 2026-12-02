@@ -25,6 +25,7 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.bi.models.dashboard import DAL_ADMIN, DAL_RO, Dashboard, DashboardAccess
 from noc.config import config
+from noc.core.adapters.base import DictListParameter, DictParameter, IntParameter, StringParameter
 from noc.core.bi.dictionaries.loader import loader as dict_loader
 from noc.core.clickhouse.loader import loader
 from noc.core.clickhouse.model import Model
@@ -33,7 +34,6 @@ from noc.core.perf import metrics
 from noc.core.service.jsonrpcapi import JSONRPCAPI, APIError, api, executor
 from noc.pm.models.metricscope import MetricScope
 from noc.pm.models.metrictype import MetricType
-from noc.sa.interfaces.base import DictListParameter, DictParameter, IntParameter, StringParameter
 
 router = APIRouter()
 

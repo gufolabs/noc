@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Qtech.QFC.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+
+from .profile import QtechQFCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[QtechQFCProfile]):
     name = "Qtech.QFC.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
-    def execute_snmp(self, interfaces=None):
+    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
         return [
             {
                 "interface": "eth0",

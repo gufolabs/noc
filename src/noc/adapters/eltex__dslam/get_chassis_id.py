@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.DSLAM.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import EltexDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac1 = re.compile(r"^Unicast MAC table: port cpu\s*\n^(?P<mac>\S+)", re.MULTILINE)

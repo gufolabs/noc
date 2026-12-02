@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_mac_address_table"
-    interface = IGetMACAddressTable
     cached = True
 
     always_prefer = "S"
@@ -24,7 +24,9 @@ class Script(BaseScript):
         r"^\s*(?P<vlan_id>\d+)\s+(?P<mac>\S+)\s+(?P<interfaces>\S+)\s+(?P<type>\S+)", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         r = []
         # Fallback to CLI
         cmd = "show mac address-table"

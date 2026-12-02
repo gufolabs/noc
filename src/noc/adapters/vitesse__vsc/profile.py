@@ -3,7 +3,7 @@
 # OS:     VSC
 # URL: http://www.microsemi.com/products/ethernet-solutions/ethernet-switches
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class VitesseVSCProfile(BaseProfile):
     name = "Vitesse.VSC"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"
@@ -30,13 +30,13 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("Gi 1/3")
+        >>> VitesseVSCProfile().convert_interface_name("Gi 1/3")
         'GigabitEthernet 1/3'
-        >>> Profile().convert_interface_name("2.5G 1/2")
+        >>> VitesseVSCProfile().convert_interface_name("2.5G 1/2")
         '2.5GigabitEthernet 1/2'
-        >>> Profile().convert_interface_name("10G 1/1")
+        >>> VitesseVSCProfile().convert_interface_name("10G 1/1")
         '10GigabitEthernet 1/1'
-        >>> Profile().convert_interface_name("VLAN 1")
+        >>> VitesseVSCProfile().convert_interface_name("VLAN 1")
         'VLAN1'
         """
         s = s.strip()

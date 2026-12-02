@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import HPOfficeConnectProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HPOfficeConnectProfile]):
     name = "HP.OfficeConnect.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(r"HPE OfficeConnect Switch\s+(?P<platform>.+)")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         # HPE OfficeConnect Switch 1920S 24G 2SFP JL381A, PD.01.07, Linux 3.6.5-ac96795c, U-Boot 2012.10-00118-g3773021 (Oct 11 2016 - 15:39:54)
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         platform, version, _, hw, *_ = v.split(",")

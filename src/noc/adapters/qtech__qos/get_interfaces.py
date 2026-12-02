@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.text import ranges_to_list
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import QtechQOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechQOSProfile]):
     name = "Qtech.QOS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_port = re.compile(r"^P(?P<port>\d+)\s+", re.MULTILINE)
     rx_vlan = re.compile(
@@ -39,7 +39,7 @@ class Script(BaseScript):
     )
     rx_vlans_ip = re.compile(r"^\s*(?P<iface>\d+)\s+(?P<vlan_id>\d+|none)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show lldp local config")
         for port in self.rx_port.finditer(v):

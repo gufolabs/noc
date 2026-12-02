@@ -9,9 +9,9 @@
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import DictParameter, ListOfParameter, ModelParameter
 from noc.core.i18n import t
 from noc.core.models.valuetype import ValueType
-from noc.sa.interfaces.base import DictParameter, ListOfParameter, ModelParameter
 from noc.sa.models.action import Action
 from noc.sa.models.commandsnippet import CommandSnippet
 from noc.sa.models.managedobject import ManagedObject

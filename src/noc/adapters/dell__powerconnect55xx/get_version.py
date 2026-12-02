@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Dell.Powerconnect55xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DellPowerconnect55xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DellPowerconnect55xxProfile]):
     name = "Dell.Powerconnect55xx.get_version"
     cache = True
-    interface = IGetVersion
     rx_55xx_hw = re.compile(r"^Type:\s+PowerConnect (?P<platform>\S+)", re.MULTILINE)
     rx_55xx_fw = re.compile(
         r"^\d\s+\d\s+\S+\s+(?P<version>\S+)\s+\S+\s+\S+\s+Active\*", re.MULTILINE
     )
     rx_55xx_ser = re.compile(r"^\s+\d\s+(?P<serial>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         s = self.cli("show system unit 1", cached=True)
         match = self.re_search(self.rx_55xx_hw, s)
         platform = match.group("platform")

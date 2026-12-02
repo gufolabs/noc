@@ -6,13 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+# NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[DLinkDxSProfile]):
     name = "DLink.DxS.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     HIGH_SPEED = 0
 
     def is_high_speed(self, data, speed):

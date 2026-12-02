@@ -10,16 +10,16 @@ import re
 from itertools import compress
 
 # NOC modules
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_switchport"
-    interface = IGetSwitchport
 
     rx_vlan_comment = re.compile(r"\([^)]+\)", re.MULTILINE | re.DOTALL)
     rx_line1 = re.compile(
@@ -63,7 +63,7 @@ class Script(BaseScript):
                 for is_v in f"{vlan_pack:08b}":
                     yield int(is_v)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetSwitchportItem]:
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         r = {}
         for port_num, ifindex, port_type, pvid in self.snmp.get_tables(
@@ -107,7 +107,7 @@ class Script(BaseScript):
         # x2 = list(compress(range(1, 4096), self.convert_vlan(r2)))
         return list(r.values())
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetSwitchportItem]:
         # Get descriptions
         descriptions = {}
         try:

@@ -1,13 +1,15 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC Modules
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_OTHER,
@@ -20,12 +22,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     def get_local_iface(self):
         r = {}
@@ -37,7 +39,7 @@ class Script(BaseScript):
             r[port] = li
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         res = []
         interfaces = []
         for n, f, r in self.cli_detail('/interface print detail without-paging where type="ether"'):

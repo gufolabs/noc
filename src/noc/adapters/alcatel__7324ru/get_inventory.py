@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7324RU.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_inventory"
-    interface = IGetInventory
 
     rx_info = re.compile(
         r"Model:\s+7324\sRU\s(?P<hw1>\S+)\n.+Hardware\s"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         s = self.cli("sys info show", cached=True)
         match = self.rx_info.search(s)
         return [

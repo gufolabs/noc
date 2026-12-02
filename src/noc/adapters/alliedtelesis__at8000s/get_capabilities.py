@@ -9,12 +9,14 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.text import parse_table
 
+from .profile import AlliedTelesisAT8000SProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_capabilities"
 
     @false_on_cli_error

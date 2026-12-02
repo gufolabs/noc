@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_params
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdict import IGetDict
+from noc.core.adapters.igetdict import Any, BaseGetDict
+
+from .profile import IREPolusHorizonProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDict[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_params"
-    interface = IGetDict
 
-    def execute_cli(self):
+    def execute_cli(self) -> dict[str, Any]:
         return self.http.get(
             "/snapshots/full/config.json",
             json=True,

@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^(?P<interface>\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+(?P<status>Up|Down)\s+\S+\s+\S",
         re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

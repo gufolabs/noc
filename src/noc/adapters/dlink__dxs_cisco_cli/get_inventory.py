@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_inventory"
-    interface = IGetInventory
 
     """
     DGS-3610#show slots
@@ -41,7 +41,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         try:
             s = self.cli("show slots")

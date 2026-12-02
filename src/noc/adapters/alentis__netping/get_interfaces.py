@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Alentis.NetPing.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlentisNetPingProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlentisNetPingProfile]):
     name = "Alentis.NetPing.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         data = self.profile.var_data(self, "/setup_get.cgi")
         ip = data["ip"].encode("UTF8")
         mask = IPv4.netmask_to_len(data["mask"].encode("UTF8"))

@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import ExtremeISWProfile
 
 rx_mac = re.compile(r"^MAC Address\s+:\s+(?P<mac>\S+)$", re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[ExtremeISWProfile]):
     name = "Extreme.ISW.get_chassis_id"
-    interface = IGetChassisID
 
     def execute_cli(self):
         # Fallback to CLI

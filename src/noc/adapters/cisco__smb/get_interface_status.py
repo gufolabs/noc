@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[CiscoSMBProfile]):
     name = "Cisco.SMB.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^(?P<interface>\S+).+\s+(?P<status>up|down)\s+", re.IGNORECASE
     )
     rx_digit = re.compile(r"^\d+$")
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         if interface:
             cmd = f"show interfaces status {interface}"
@@ -40,7 +40,7 @@ class Script(BaseScript):
                 )
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus

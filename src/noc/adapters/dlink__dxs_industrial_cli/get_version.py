@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^\s*(?P<unit>\d+)\s+(?P<platform>D\S+)\s+H/W:(?P<hardware>\S+)\s*\n"
@@ -27,7 +26,7 @@ class Script(BaseScript):
     )
     rx_serial = re.compile(r"^\s*(?P<unit>\d+)\s+(?P<serial>\S+)\s+ok\s+\S+\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         r = {

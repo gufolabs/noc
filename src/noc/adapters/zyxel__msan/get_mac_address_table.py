@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import ZyxelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[ZyxelMSANProfile]):
     name = "Zyxel.MSAN.get_mac_address_table"
-    interface = IGetMACAddressTable
     always_prefer = "S"
 
     rx_line = re.compile(
@@ -31,7 +31,9 @@ class Script(BaseScript):
     rx_port2 = re.compile(r"^(?P<interface>(?:up|slot)\d+)\s+(?P<mac>\S+)", re.MULTILINE)
     rx_mac = re.compile(r"^\s*\d+\s+(?P<vlan_id>\d+)\s+(?P<mac>\S+)\s*", re.MULTILINE)
 
-    def execute_cli(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         r = []
         cmd = "show mac"
         if mac is not None:

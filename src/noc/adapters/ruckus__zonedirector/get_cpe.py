@@ -5,23 +5,24 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetcpe import IGetCPE
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
+
+from .profile import RuckusZoneDirectorProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[RuckusZoneDirectorProfile]):
     name = "Ruckus.ZoneDirector.get_cpe"
-    interface = IGetCPE
 
     type_map = {"0": "inactive", "1": "active", "2": "approval", "3": "other", "4": "provisioning"}
 
-    def execute(self):
+    def execute(self) -> list[GetCPE]:
         r = []
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

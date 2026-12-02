@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_ifindexes"
-    interface = IGetIfindexes
     cache = True
     requires = []
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> dict[str, Any]:
         ifname = {}
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.2.2.1.2", cached=True):
             sindex = oid[len("1.3.6.1.2.1.2.2.1.2") + 1 :]

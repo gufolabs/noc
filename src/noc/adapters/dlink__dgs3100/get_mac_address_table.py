@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,13 +10,13 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     always_prefer = "S"
 
@@ -26,7 +26,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         # Fallback to CLI
         cmd = "show fdb"
         if mac is not None:

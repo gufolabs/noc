@@ -1,16 +1,15 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_NAMES,
     LLDP_CHASSIS_SUBTYPE_CHASSIS_COMPONENT,
@@ -30,12 +29,12 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
     name = "HP.Comware.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     lldp_kv_map = {
         "neighbor index": "neighbor_index",
@@ -80,7 +79,7 @@ class Script(BaseScript):
         "locally assigned": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         result = []
         try:
             v = self.cli("display lldp neighbor-information")

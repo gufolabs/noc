@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetcpe import IGetCPE
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_cpe"
-    interface = IGetCPE
 
     splitter = re.compile(r"\s*-+\n")
 
@@ -41,7 +41,7 @@ class Script(BaseScript):
 
     state_map = {"OK": "active", "CFGINPROGRESS": "provisioning", None: "other"}
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPE]:
         r = []
         boards = self.profile.get_board(self)
         for slot in boards:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_fqdn"
-    interface = IGetFQDN
     rx_hostname = re.compile(r"^SysName:\s+(?P<hostname>\S+)", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain[ \-]name\s+(?P<domain>\S+)", re.MULTILINE)
 
     always_prefer = "S"
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         v = self.cli("show switch | include SysName")
         fqdn = []
         match = self.rx_hostname.search(v)

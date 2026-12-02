@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import _3ComSuperStackProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[_3ComSuperStackProfile]):
     name = "3Com.SuperStack.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(r"Operational Version\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL)
     rx_platform = re.compile(r"\-+3Com\s(?P<platform>[A-Za-z\d\s]+)\-+.*", re.MULTILINE | re.DOTALL)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         p = self.motd
         platform = self.rx_platform.search(p).group("platform")
         v = self.cli("system display")

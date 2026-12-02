@@ -2,7 +2,7 @@
 # Vendor: HP, 3Com
 # OS:     1910, BaseLine
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from noc.core.profile.base import BaseProfile
 # from noc.sa.models import ManagedObject
 
 
-class Profile(BaseProfile):
+class HP1910Profile(BaseProfile):
     name = "HP.1910"
 
     pattern_password = rb"^(Password:|Please input password:)"

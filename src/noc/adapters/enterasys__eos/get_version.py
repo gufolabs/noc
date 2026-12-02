@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Enterasys.EOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import EnterasysEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EnterasysEOSProfile]):
     name = "Enterasys.EOS.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(r"^Enterasys Networks, Inc. (?P<platform>\S+) Rev (?P<version>\S+)$")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         match = self.rx_platform.search(v)
         r = {

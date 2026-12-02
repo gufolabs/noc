@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Polygon.IOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import PolygonIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[PolygonIOSProfile]):
     name = "Polygon.IOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^(?P<platform>\S+\s\S+)\n.+,\s(?:Version:)?\s(?P<version>\S+\s\S+).+\n.+\n.+\n(?:System image file is)"
@@ -26,7 +26,7 @@ class Script(BaseScript):
     rx_bootrom = re.compile(r"(?:[Bb]ootrom\s[Vv]ersion\s:)\s\s(?P<bootrom>\S+)")
     rx_sern = re.compile(r"^Serial Number\s+:\s(?P<ser_n>\d+)", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.re_search(self.rx_ver, v)
         match1 = self.re_search(self.rx_bootrom, v)

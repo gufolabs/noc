@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------------
 # Qtech.QFC.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import QtechQFCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[QtechQFCProfile]):
     name = "Qtech.QFC.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     def execute_snmp(self):
         if self.is_lite:

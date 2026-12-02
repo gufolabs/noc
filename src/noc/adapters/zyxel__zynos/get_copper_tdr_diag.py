@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
 
     rx_link = re.compile(
         r"pairA:?\s+(?P<status_p1>\w+)(\s+(?P<len_p1>\d+\.\d+|N\/A)\s+(?P<len_fault_p1>\d+\.\d+|N\/A))?"
@@ -34,7 +34,7 @@ class Script(BaseScript):
     def convert_status(self, zstatus):
         return {"Ok": "T", "Open": "O", "Short": "S"}[zstatus]
 
-    def execute(self, interface):
+    def execute(self, interface) -> list[GetCopperTDRDiagItem]:
         r = []
         s = self.cli(f"cable-diagnostics {interface}")
         r.extend(

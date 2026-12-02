@@ -2,28 +2,27 @@
 # Huawei.MA5300.get_arp
 # sergey.sadovnikov@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import HuaweiMA5300Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[HuaweiMA5300Profile]):
     name = "Huawei.MA5300.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+(?P<vlan>\d+)\s+(?P<interface>\S+)\s+(?P<type>\S+)$"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         s = self.cli("show arp all")
         r = []
         for l in s.split("\n"):

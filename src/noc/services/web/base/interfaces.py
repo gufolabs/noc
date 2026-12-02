@@ -9,7 +9,7 @@
 import datetime as dt
 
 # NOC modules
-from noc.sa.interfaces.base import StringParameter
+from noc.core.adapters.base import StringParameter
 
 
 class DateTimeParameter(StringParameter):

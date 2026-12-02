@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[HP1910Profile]):
     name = "HP.1910.get_switchport"
-    interface = IGetSwitchport
 
     rx_iface = re.compile(
         r"^\s*(?P<iface>\S+Ethernet\S+) current state:\s+(?P<status>(UP|DOWN|Administratively DOWN))\s*$",
@@ -32,7 +32,7 @@ class Script(BaseScript):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TO DO
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         portchannels = self.scripts.get_portchannel()

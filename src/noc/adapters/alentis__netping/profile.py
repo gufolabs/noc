@@ -2,7 +2,7 @@
 # Vendor: Alentis
 # OS:     NetPing
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlentisNetPingProfile(BaseProfile):
     name = "Alentis.NetPing"
 
     rx_data = re.compile(r"^var data\s*=\s*(?P<var_data>{.+})", re.MULTILINE | re.DOTALL)

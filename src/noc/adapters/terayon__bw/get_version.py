@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Terayon.BW.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import TerayonBWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[TerayonBWProfile]):
     name = "Terayon.BW.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"^Terayon (?P<platform>\S+)\s+System", re.MULTILINE)
     rx_version = re.compile(r"^\s*BW Software Version: (?P<version>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         platform = self.rx_platform.search(v).group("platform")
         version = self.rx_version.search(v).group("version")

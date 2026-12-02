@@ -1,14 +1,14 @@
 # ---------------------------------------------------------------------
 # VMWare.vHost.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC Modules
 # NOC modules
+from noc.core.adapters.igetinterfaces import IGetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 
 from ..vim import VIMScript
 

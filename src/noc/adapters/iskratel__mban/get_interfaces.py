@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^(?P<port>\S+?\d+)\:?(?P<vpi>\d+)?\_?(?P<vci>\d+)?\s+"
@@ -38,7 +37,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface")
         iface_procc = set()

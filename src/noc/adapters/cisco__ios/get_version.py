@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.error import SNMPError
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoIOSProfile]):
     name = "Cisco.IOS.get_version"
     cache = True
-    interface = IGetVersion
     always_prefer = "S"
 
     rx_version = re.compile(
@@ -76,7 +76,7 @@ class Script(BaseScript):
             return None
         return p
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         if v:
             s = ""
@@ -179,7 +179,7 @@ class Script(BaseScript):
             serial = None
         return platform, serial
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         c = ""
         try:
             platform, serial = self.execute_inventory_raw()

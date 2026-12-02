@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_mac_address_table"
-    interface = IGetMACAddressTable
     TIMEOUT = 240
 
     rx_line = re.compile(
@@ -28,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         if not self.has_cli_display_mac:
             self.logger.warning("display mac-address is not supported")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AristaEOSProfile]):
     name = "Arista.EOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Arista\s+(?P<platform>\S+).+Software image version:\s+(?P<version>\S+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.re_search(self.rx_ver, v)
         return {

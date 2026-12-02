@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BGPPeer check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,11 +14,11 @@ from typing import Any
 from pydantic import BaseModel
 
 # NOC modules
+from noc.core.adapters.igetbgppeer import IGetBGPPeer
 from noc.core.ip import IP
 from noc.core.perf import metrics
 from noc.peer.models.asn import AS
 from noc.peer.models.peer import Peer
-from noc.sa.interfaces.igetbgppeer import IGetBGPPeer
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck
 
 

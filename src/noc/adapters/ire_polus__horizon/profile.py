@@ -457,7 +457,7 @@ class Component:
         return cls.get_components(params)
 
 
-class Profile(BaseProfile):
+class IREPolusHorizonProfile(BaseProfile):
     name = "IRE-Polus.Horizon"
 
     http_request_middleware = [

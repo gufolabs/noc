@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[H3CVRPProfile]):
     name = "H3C.VRP.get_switchport"
-    interface = IGetSwitchport
 
     rx_vlan_comment = re.compile(r"\([^)]+\)", re.MULTILINE | re.DOTALL)
     rx_port_vlan = re.compile(
@@ -44,7 +44,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         rx_line = self.rx_port_vlan
 
         # Get descriptions

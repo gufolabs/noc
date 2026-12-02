@@ -6,17 +6,17 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import VertivPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[VertivPDUProfile]):
     name = "Vertiv.PDU.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # productPlatform - .1.3.6.1.4.1.21239.5.2.1.11.0
         platform = self.snmp.get("1.3.6.1.4.1.21239.5.2.1.1.0")
         firmware = self.snmp.get("1.3.6.1.4.1.21239.5.2.1.2.0")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[SupertelK2XProfile]):
     name = "Supertel.K2X.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) "
@@ -26,7 +26,7 @@ class Script(BaseScript):
         r"^round-trip \(ms\) min/avg/max = (?P<min>.+)/(?P<avg>.+)/(?P<max>.+)$", re.MULTILINE
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         if ":" in address:
             cmd = f"ping ipv6 {address}"
         else:

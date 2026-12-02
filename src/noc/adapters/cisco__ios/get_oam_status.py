@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetoamstatus import IGetOAMStatus
+from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetOAMStatus[CiscoIOSProfile]):
     name = "Cisco.IOS.get_oam_status"
-    interface = IGetOAMStatus
 
     rx_line = re.compile(
         r"^\s*(?P<interface>\S+)\s+"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         r"(?P<caps>\S+)\s*$"
     )
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetOAMStatusItem]:
         r = []
         try:
             v = self.cli("show ethernet oam summary")

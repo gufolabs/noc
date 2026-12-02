@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3_4500.get_arp
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import _3ComSuperStack34500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[_3ComSuperStack34500Profile]):
     name = "3Com.SuperStack3_4500.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_line = re.compile(
         r"^(?P<ip>\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+)\s+\d+\s+\S$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("display arp")):
             mac = match.group("mac")

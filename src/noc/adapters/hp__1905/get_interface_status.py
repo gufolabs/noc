@@ -9,15 +9,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[HP1905Profile]):
     name = "HP.1905.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

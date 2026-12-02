@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_bfd_sessions
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetbfdsessions import BaseGetBFDSessions, GetBFDSessions
 from noc.core.text import find_indented
-from noc.sa.interfaces.igetbfdsessions import IGetBFDSessions
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetBFDSessions[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_bfd_sessions"
-    interface = IGetBFDSessions
 
     # JUNOS to interface client type mappings
     client_map = {
@@ -33,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetBFDSessions]:
         r = []
         s = self.cli("show bfd session extensive")
         for bs in find_indented(s):

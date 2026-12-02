@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7324RU.get_switchport
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,14 +10,14 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_switchport"
-    interface = IGetSwitchport
 
     rx_vlan = re.compile(
         r"[ ]*(?P<vid>\d+)[ ]*(?P<vname>[A-Za-z0-9\-\.]+)\n"
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         tagged = defaultdict(list)
         # untagged = defaultdict(list)
         va = self.cli("adsl pvc show")

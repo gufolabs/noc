@@ -7,19 +7,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+\d+\S+\s+\S+\s+(?P<iface>.+)$"
     )
     rx_vrfs = re.compile(r"^(\d+)\s+VPRN\s+Up\s+Up", re.MULTILINE)
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show router {vrf} arp")
         else:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.7200.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import Alstec7200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[Alstec7200Profile]):
     name = "Alstec.7200.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^Burned In MAC Address\.+ (?P<mac>\S+)", re.MULTILINE)
 

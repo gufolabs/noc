@@ -22,6 +22,16 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.aaa.models.user import User
 from noc.config import config
+from noc.core.adapters.base import (
+    BooleanParameter,
+    DateTimeParameter,
+    ListOfParameter,
+    ModelParameter,
+    ObjectIdParameter,
+    StringListParameter,
+    StringParameter,
+    UnicodeParameter,
+)
 from noc.core.clickhouse.connect import connection
 from noc.core.comp import smart_text
 from noc.core.i18n import t
@@ -42,16 +52,6 @@ from noc.inv.models.object import Object
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.favorites import Favorites
 from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    DateTimeParameter,
-    ListOfParameter,
-    ModelParameter,
-    ObjectIdParameter,
-    StringListParameter,
-    StringParameter,
-    UnicodeParameter,
-)
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.serviceprofile import ServiceProfile
 from noc.sa.models.servicesummary import SummaryItem

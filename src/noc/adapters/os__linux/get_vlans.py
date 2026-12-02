@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[OSLinuxProfile]):
     name = "OS.Linux.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^(?P<interface>\S+)\s+\|+\s+(?P<vlan>\d+)\s+\|+\s+\S+$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         vconfig = self.cli("cat /proc/net/vlan/config")
         for vlan in self.rx_vlan.finditer(vconfig):

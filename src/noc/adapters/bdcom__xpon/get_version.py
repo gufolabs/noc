@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"BDCOM\S+\s+(?P<platform>\S+)\s+\S+\s+Version\s+(?P<version>\S+)\s"
@@ -29,7 +29,7 @@ class Script(BaseScript):
     # todo: add hardware ver for P3310C, P3608 (snmp output need)
     # rx_hver = re.compile(r"^hardware version:(?:V|)(?P<hversion>\S+)", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         match = self.rx_ver.search(v)
         return {
@@ -43,7 +43,7 @@ class Script(BaseScript):
             },
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if match:

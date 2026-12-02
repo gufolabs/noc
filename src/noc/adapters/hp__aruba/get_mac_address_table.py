@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HPArubaProfile]):
     name = "HP.Aruba.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_mac_table = re.compile(
         r"(?P<mac>\S+)\s+(?P<vlan>\d+)\s+(?P<type>dynamic|static)\s+(?P<port>\S+)"
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMACAddressTableItem]:
         r = []
         v = self.cli("show mac-address-table")
         for mac, vlan, m_type, port in self.rx_mac_table.findall(v):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[DLinkDxSProfile]):
     name = "DLink.DxS.get_local_users"
-    interface = IGetLocalUsers
     rx_line = re.compile(
         r"^\s*(?P<username>\S+)\s+(?P<privilege>Admin|Operator|User|Power_User)\s*$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         return [
             {
                 "username": match.group("username"),

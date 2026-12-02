@@ -11,13 +11,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[DLinkDxSProfile]):
     name = "DLink.DxS.get_inventory"
-    interface = IGetInventory
 
     rx_dev = re.compile(
         r"Device Type\s+:\s*(?P<part_no>\S+).+[Hh]ardware [Vv]ersion\s+:\s*(?P<revision>\S+)",
@@ -119,7 +119,7 @@ class Script(BaseScript):
                     i["mfg_date"] = d
         return i
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         stacks = []
         s = self.scripts.get_switch()

@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import f5BIGIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[f5BIGIPProfile]):
     name = "f5.BIGIP.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show /net lldp-neighbors")
         for h, data in self.parse_blocks(v):

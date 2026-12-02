@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_port = re.compile(
         r"^Device ID: (?P<device_id>\S+)\s*\n"
@@ -149,7 +149,7 @@ class Script(BaseScript):
             r.append({"local_interface": i[0], "neighbors": [neighbor]})
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         try:
             v = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:

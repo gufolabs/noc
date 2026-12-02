@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetcpe import IGetCPE
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_cpe"
-    interface = IGetCPE
     TIMEOUT = 600
     always_prefer = "S"
 
@@ -104,7 +104,7 @@ class Script(BaseScript):
             return self.ONU_MAP.get(vendor).get(model, model)
         return model
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPE]:
         r = {}
         if self.is_gpon:
             v = self.cli("show gpon onu-information", cached=True)
@@ -165,7 +165,7 @@ class Script(BaseScript):
 
         return sorted(r.values(), key=lambda x: x["id"])
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = {}
         if self.is_gpon:
             # NMS-GPON-MIB::onuSerialNum

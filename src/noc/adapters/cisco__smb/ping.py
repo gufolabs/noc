@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[CiscoSMBProfile]):
     name = "Cisco.SMB.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) "
         r"packets received.*round-trip \(ms\) "
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self, address, count=None, source_address=None, size=None, df=None):
+    def execute_cli(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping ip {address}"
         if count:
             cmd += f" count {int(count)}"

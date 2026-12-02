@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_range = re.compile(
         r"Base MAC Address\s*:\s*(?P<mac>\S+)\s+MAC Address block size\s*:\s*(?P<count>\d+)",

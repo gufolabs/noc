@@ -1,22 +1,24 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_portchannel"
-    interface = IGetPortchannel
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         if not self.is_escom_l:
             self.logger.info("ESCOM L only supported Aggregator Group")
             return []

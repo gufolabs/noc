@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.convert.dbm import mw2dbm
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_trans_split = re.compile(r"Port\s+(\S+)\n")
     rx_no_trans = re.compile(r"No ([\S\+\/]+) detected\.")
@@ -46,7 +46,7 @@ class Script(BaseScript):
             val = float(val) / 1000.0
         return val
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
         # @todo without stack slot (Members | Ids)
         # show ports transceiver information
         r = []

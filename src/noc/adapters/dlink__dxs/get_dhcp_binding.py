@@ -11,19 +11,19 @@ import re
 import time
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdhcpbinding import IGetDHCPBinding
+from noc.core.adapters.igetdhcpbinding import BaseGetDHCPBinding, GetDHCPBindingItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDHCPBinding[DLinkDxSProfile]):
     name = "DLink.DxS.get_dhcp_binding"
-    interface = IGetDHCPBinding
     rx_line = re.compile(
         r"^(?P<name>\S+)\s+(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+(?P<type>Ethernet)\s+(?P<status>Automatic|Manual)\s+(?P<expire>.+?)",
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetDHCPBindingItem]:
         try:
             data = self.cli("show dhcp_binding")
         except self.CLISyntaxError as e:

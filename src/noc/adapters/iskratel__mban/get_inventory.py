@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_inv1 = re.compile(
@@ -33,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         c = self.cli("show board", cached=True)
         match = self.rx_inv1.search(c)

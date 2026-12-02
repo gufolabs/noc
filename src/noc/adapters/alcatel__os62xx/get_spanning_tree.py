@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alcatel.OS62xx.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_mode = re.compile(r"^\s*Spanning tree enabled mode (?P<mode>\S+)")
     rx_mstp = re.compile(
@@ -63,7 +63,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

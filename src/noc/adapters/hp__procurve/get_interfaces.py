@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HPProCurveProfile]):
     name = "HP.ProCurve.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mac = re.compile(r"Hardware Address:\s+(?P<mac>\S+)")
     rx_description = re.compile(r"Description:\s+(?P<description>.+)")
@@ -90,7 +90,7 @@ class Script(BaseScript):
                         continue
         return r, vlan_address
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         if self.is_old_cli:
             msg = "Old CLI with SNMP only access"
             raise NotImplementedError(msg)

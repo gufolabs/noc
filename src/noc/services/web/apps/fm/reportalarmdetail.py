@@ -16,10 +16,10 @@ import polars as pl
 from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseNotFound
 
 # NOC modules
+from noc.core.adapters.base import IntParameter, ObjectIdParameter, StringParameter
 from noc.core.comp import smart_bytes
 from noc.core.datasources.base import BaseDataSource, data_source_loader
 from noc.core.i18n import t
-from noc.sa.interfaces.base import IntParameter, ObjectIdParameter, StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api

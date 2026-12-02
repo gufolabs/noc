@@ -9,17 +9,17 @@
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_ifindexes"
-    interface = IGetIfindexes
     requires = []
 
-    def execute(self):
+    def execute(self) -> dict[str, Any]:
         r = {}
         unknown_interfaces = []
         if self.has_snmp():

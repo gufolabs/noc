@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.DSLAM.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(r"version:\s+(?P<version>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         try:
             ver = self.cli("system show software info", cached=True)
         except self.CLISyntaxError:

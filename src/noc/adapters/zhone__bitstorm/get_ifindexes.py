@@ -1,17 +1,19 @@
 # ---------------------------------------------------------------------
 # Zhone.Bitstorm.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_ifindexes import Script as BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+# NOC modules
+from noc.core.adapters.igetifindexes import BaseGetIfindexes
+
+from .profile import ZhoneBitstormProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[ZhoneBitstormProfile]):
     name = "Zhone.Bitstorm.get_ifindexes"
-    interface = IGetIfindexes
 
     MAX_GETNEXT_RETIRES = 1

@@ -1,15 +1,17 @@
 # ----------------------------------------------------------------------
 # Planet.WGSD.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_interface_properties"
 
     MAX_GETNEXT_RETIRES = 0

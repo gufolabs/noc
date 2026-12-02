@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^(?P<interface>\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+(?P<status>Up|Down)\s+\S+\s+\S",
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]):
             if n[:2] == "fa" or n[:2] == "gi" or n[:2] == "te":
@@ -34,7 +34,7 @@ class Script(BaseScript):
                     r.append({"interface": n, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         if interface:
             cmd = f"show interfaces status {interface}"

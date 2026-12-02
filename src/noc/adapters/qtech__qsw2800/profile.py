@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Qtech.QSW2800 Profile
+# Qtech.QSW2800 QtechQSW2800Profile
 # ---------------------------------------------------------------------
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
@@ -16,7 +16,7 @@ from dateutil.parser import ParserError, parse
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class QtechQSW2800Profile(BaseProfile):
     name = "Qtech.QSW2800"
     rx_k_v_splitter = re.compile(r"\s*(?P<key>.+?):\s+(?P<value>.+?)(?:\s\s|\n)", re.IGNORECASE)
     rx_part_splitter = re.compile(r"\s*(?P<part_name>\S+?):\s*\n", re.IGNORECASE)
@@ -95,11 +95,11 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("Ethernet1/1")
+        >>> QtechQSW2800Profile().convert_interface_name("Ethernet1/1")
         'Ethernet1/1'
-        >>> Profile().convert_interface_name("Eth5/0/19")
+        >>> QtechQSW2800Profile().convert_interface_name("Eth5/0/19")
         'Ethernet5/0/19'
-        >>> Profile().convert_interface_name("1")
+        >>> QtechQSW2800Profile().convert_interface_name("1")
         'Ethernet1/1'
         """
         match = self.rx_ifname.match(s)
@@ -147,7 +147,7 @@ class Profile(BaseProfile):
                 is_table = True
                 # print("Table start")
                 continue
-            if Profile.rx_part_splitter.match(line) and is_part:
+            if QtechQSW2800Profile.rx_part_splitter.match(line) and is_part:
                 # @todo many table in part ?
                 is_part = False
                 is_table = False
@@ -157,9 +157,9 @@ class Profile(BaseProfile):
                 # print("Part End")
                 k_v_list = []
                 row = []
-            if Profile.rx_part_splitter.match(line) and not is_part:
+            if QtechQSW2800Profile.rx_part_splitter.match(line) and not is_part:
                 is_part = True
-                part_name = Profile.rx_part_splitter.match(line).group(1)
+                part_name = QtechQSW2800Profile.rx_part_splitter.match(line).group(1)
                 # print("Part start: %s" % part_name)
                 continue
             if not line.strip():
@@ -170,7 +170,7 @@ class Profile(BaseProfile):
             if is_part and is_table:
                 row.append(line.split())
             elif is_part and not is_table:
-                k_v_list.extend(Profile.rx_k_v_splitter.findall(line))
+                k_v_list.extend(QtechQSW2800Profile.rx_k_v_splitter.findall(line))
             continue
         r[part_name] = dict(k_v_list)
         if row:

@@ -16,7 +16,7 @@ import numpy as np
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ExtremeXOSProfile(BaseProfile):
     name = "Extreme.XOS"
 
     pattern_prompt = rb"^(\*\s)?(Slot-\d+ )?\S+? #"

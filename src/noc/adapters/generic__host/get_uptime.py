@@ -9,24 +9,24 @@
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetuptime import BaseGetUptime
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_float
-from noc.sa.interfaces.igetuptime import IGetUptime
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetUptime[GenericHostProfile]):
     """
     Returns system uptime in seconds
     """
 
     name = "Generic.Host.get_uptime"
-    interface = IGetUptime
     requires = []
 
     UPTIME_MULTIPLIER: float = 100.0
 
-    def execute(self):
+    def execute(self) -> float | None:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 su = self.snmp.get(mib["SNMPv2-MIB::sysUpTime", 0])

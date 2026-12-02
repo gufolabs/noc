@@ -6,19 +6,19 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import VyattaVyattaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[VyattaVyattaProfile]):
     name = "Vyatta.Vyatta.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     CHASSIS_SUBTYPE = {"mac": 4}
 
     PORT_SUBTYPE = {"mac": 3, "ifalias": 5, "ifname": 5}
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         i = {}
         # @todo: Check LLDP is not enabled

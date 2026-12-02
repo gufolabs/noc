@@ -1,19 +1,18 @@
 # ---------------------------------------------------------------------
 # Sumavision.IPQAM.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+
+from .profile import SumavisionIPQAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
     SPEED = {
@@ -24,7 +23,7 @@ class Script(BaseScript):
         "10M Half": 10000,
     }
 
-    def execute_snmp(self, interfaces=None):
+    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
         result = []
 
         for moid, mindex in self.snmp.getnext("1.3.6.1.4.1.32285.2.2.10.3008.5.6.1.4"):

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[EltexLTEProfile]):
     name = "Eltex.LTE.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
@@ -26,7 +26,7 @@ class Script(BaseScript):
         r"^round-trip min/avg/max = (?P<min>.+)/(?P<avg>.+)/(?P<max>.+) ms$", re.MULTILINE
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         """
         # Don't implemented, may be in future firmware revisions ?

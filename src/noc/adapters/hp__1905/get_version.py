@@ -9,16 +9,16 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HP1905Profile]):
     name = "HP.1905.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

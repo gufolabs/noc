@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[OSLinuxProfile]):
     name = "OS.Linux.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^(?P<ifindex>\S+):\s+(?P<ifname>\S+):\s+\<(LOOPBACK|BROADCAST,MULTICAST)(,|)(?P<oper_status>UP|)(,\S+|)\>\s+mtu\s+(?P<mtu>\d+).*(?P<admin_status>UP|DOWN|UNKNOWN).*"
@@ -29,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         ifaces = self.cli("ls -A1 /sys/class/net", cached=True)

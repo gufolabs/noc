@@ -1,22 +1,24 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP3.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+# NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
 
     MAX_REPETITIONS = 10
 
-    def execute_snmp(self, interfaces=None, **kwargs):
+    def execute_snmp(self, interfaces=None, **kwargs) -> list[GetInterfaceStatusEx]:
         r = self.get_data(interfaces=interfaces, raw_speed_value=True)
         for x in r:
             # ADSL port return value as kb/sec

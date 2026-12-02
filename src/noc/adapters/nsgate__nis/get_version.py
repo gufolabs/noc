@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import NSGATENISProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NSGATENISProfile]):
     name = "NSGATE.NIS.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_industrial_platform = re.compile(
@@ -26,7 +26,7 @@ class Script(BaseScript):
     rx_platform = re.compile(r"^(?P<platform>NIS-\S+),")
     rx_version = re.compile(r"Version\s+(?P<version>\S+)")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match_p = self.rx_platform.search(v)
         if not match_p:

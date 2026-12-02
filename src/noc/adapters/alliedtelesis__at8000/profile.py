@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT8000
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT8000Profile(BaseProfile):
     name = "AlliedTelesis.AT8000"
 
     pattern_more = [

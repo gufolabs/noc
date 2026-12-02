@@ -10,10 +10,10 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.aaa.models.usercontact import UserContact
+from noc.core.adapters.base import DictParameter, ListOfParameter, ModelParameter, StringParameter
 from noc.core.i18n import t
 from noc.main.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES, NotificationGroup
 from noc.main.models.timepattern import TimePattern
-from noc.sa.interfaces.base import DictParameter, ListOfParameter, ModelParameter, StringParameter
 from noc.services.web.base.extapplication import ExtApplication, PermitLogged, api
 
 

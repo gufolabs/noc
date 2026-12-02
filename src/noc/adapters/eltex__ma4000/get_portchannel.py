@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_portchannel"
-    interface = IGetPortchannel
 
     rx_cg = re.compile(
         r"^Channel group \d+\s*\n^\s*Mode: (?P<mode>\S+)\s*\n^(?P<members>.+)\s*\n",
@@ -23,7 +23,7 @@ class Script(BaseScript):
     )
     rx_iface = re.compile(r"^\s*Port\s*(?P<ifname>.+):", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         for cg in range(1, 9):
             c = self.cli(f"show channel-group summary {cg}")

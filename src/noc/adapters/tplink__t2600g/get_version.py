@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # TPLink.T2600G.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import TPLinkT2600GProfile
 
 rx_platform = re.compile(r"\s+Hardware Version\s+- (?P<platform>.+?)\n")
 rx_version = re.compile(r"\s+Software Version\s+- (?P<version>.+?)\n")
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.11863.6.1.1.5.0")
         platform, version = v.split()
         version = self.snmp.get("1.3.6.1.4.1.11863.6.1.1.6.0")
@@ -33,7 +33,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         ver = self.cli("show system-info", cached=True)
         match = rx_platform.search(ver)
         platform = match.group("platform")

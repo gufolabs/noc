@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_cpe_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcpestatus import IGetCPEStatus
+from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPEStatus[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_cpe_status"
-    interface = IGetCPEStatus
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPEStatus]:
         return [
             {
                 "interface": x["interface"],
@@ -26,7 +25,7 @@ class Script(BaseScript):
             for x in self.scripts.get_cpe()
         ]
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPEStatus]:
         return [
             {
                 "interface": x["interface"],

@@ -6,13 +6,13 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[HP1905Profile]):
     name = "HP.1905.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports=None):
+    def execute(self, vlan_id, name, tagged_ports=None) -> bool:
         raise NotImplementedError

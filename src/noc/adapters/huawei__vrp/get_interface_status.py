@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_ifc_status = re.compile(
         r"^\s*(?P<interface>[^ ]+) current state\s*:.*?(?P<status>up|down)", re.IGNORECASE
@@ -28,7 +28,7 @@ class Script(BaseScript):
         r"^\s*(?P<interface>[^ ]+)\s+(?P<status>up|down|\*down)", re.IGNORECASE
     )
 
-    def execute_snmp(self, interface=None, **kwargs):
+    def execute_snmp(self, interface=None, **kwargs) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
@@ -40,7 +40,7 @@ class Script(BaseScript):
             r.append({"interface": iface, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Fallback to CLI
         r = []
         #

@@ -5,25 +5,24 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import Alstec7200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[Alstec7200Profile]):
     name = "Alstec.7200.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<mac>\S+)\s+(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<interface>\S+)\s*",
         re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show arp switch")):
             if (interface is not None) and (interface != match.group("interface")):

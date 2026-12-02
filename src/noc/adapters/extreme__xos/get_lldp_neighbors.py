@@ -11,7 +11,10 @@ from collections import defaultdict
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     LLDP_CHASSIS_SUBTYPE_MAC,
@@ -22,17 +25,16 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
 )
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import ExtremeXOSProfile
 
 #
 # @todo: SNMP Support
 #
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_lldp_newlines = re.compile(r"\\\n\s*")
     rx_lldp_nei = re.compile(
@@ -66,7 +68,7 @@ class Script(BaseScript):
         "Locally assigned (7)": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = defaultdict(list)  # local_iface -> neighbors
         try:
             lldp = self.cli("show lldp neighbors")

@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_sys = re.compile(r"System Type\s+:\s+(?P<platform>.+?)$", re.MULTILINE | re.DOTALL)
     rx_ver = re.compile(r"System Version\s+:\s+(?P<version>.+?)$", re.MULTILINE | re.DOTALL)
@@ -39,7 +39,7 @@ class Script(BaseScript):
         47: "7750 SR-2s",
     }
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
@@ -55,7 +55,7 @@ class Script(BaseScript):
             "version": version,
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system information")
         match_sys = self.re_search(self.rx_sys, v)
         match_ver = self.re_search(self.rx_ver, v)

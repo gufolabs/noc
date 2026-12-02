@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # BDCOM.IOS.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"IP\s+(?P<ip>\S+)\s+(?:\-|\d+)\s+(?P<mac>\S+)\s+ARPA\s+(?P<interface>\S+)"
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show arp")):
             if "(" in match.group("interface"):

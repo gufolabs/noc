@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AristaEOSProfile]):
     name = "Arista.EOS.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         return [{"vlan_id": x[0], "name": x[1]} for x in parse_table(self.cli("show vlan")) if x[0]]

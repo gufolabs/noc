@@ -10,10 +10,12 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import MetricCollectorConfig
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "IRE-Polus.Horizon.get_metrics"
+    interface = IGetMetrics
     UNITS_MAP = {
         "сек": "s",
         "дБм": "dBm",

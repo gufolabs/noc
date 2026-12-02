@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(
@@ -33,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # MES2408C AC 10-port 1G Managed Switch
         x = self.snmp.get("1.3.6.1.2.1.1.1.0")
         platform, _ = x.split(None, 1)
@@ -48,7 +48,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": serial, "HW version": hw_ver},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         ver = self.cli("show system information", cached=True)
         match = self.rx_version.search(ver)
         return {

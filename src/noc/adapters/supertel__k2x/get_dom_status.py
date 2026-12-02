@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[SupertelK2XProfile]):
     name = "Supertel.K2X.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_line = re.compile(
         r"^\s*(?P<interface>g\d+)\s+(?P<temp_c>(\d+|N/A|N/S))\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         r"(No|Yes|N/A|N/S)"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver"
         if interface is not None:
             cmd = f"show fiber-ports optical-transceiver {interface}"

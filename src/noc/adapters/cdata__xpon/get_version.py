@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CDataxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CDataxPONProfile]):
     name = "CData.xPON.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platf = re.compile(
         r"^\s+Device model\s+: (?P<platform>\S+)\n"
@@ -30,7 +30,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         p = self.cli("show device", cached=True)
         match = self.rx_platf.search(p)
         v = self.cli("show version", cached=True)

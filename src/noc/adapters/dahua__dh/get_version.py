@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DahuaDHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DahuaDHProfile]):
     name = "Dahua.DH.get_version"
     cache = True
-    interface = IGetVersion
     attr_api_map = {
         "platform": "magicBox.getDeviceType",
         "version": "magicBox.getSerialNo",
@@ -43,7 +43,7 @@ class Script(BaseScript):
                     return sm["SoftwareVersion"]
         return None
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         system_info = self.http.get("/cgi-bin/magicBox.cgi?action=getSystemInfo")
         system_info = self.profile.parse_equal_output(system_info)
         software_version = self.http.get("/cgi-bin/magicBox.cgi?action=getSoftwareVersion")

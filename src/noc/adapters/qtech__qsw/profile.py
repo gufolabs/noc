@@ -2,7 +2,7 @@
 # Vendor: Qtech
 # OS:     QSW
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.lldp import LLDP_PORT_SUBTYPE_COMPONENT, LLDP_PORT_SUBTYPE_NAME
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class QtechQSWProfile(BaseProfile):
     name = "Qtech.QSW"
 
     pattern_username = rb"^(Username\(1-32 chars\)|[Ll]ogin):"
@@ -58,9 +58,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("Ethernet1/1")
+        >>> QtechQSWProfile().convert_interface_name("Ethernet1/1")
         'Ethernet1/1'
-        >>> Profile().convert_interface_name("1")
+        >>> QtechQSWProfile().convert_interface_name("1")
         'Ethernet1/1'
         """
         match = self.rx_ifname.match(s)

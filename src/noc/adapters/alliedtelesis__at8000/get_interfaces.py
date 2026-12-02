@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlliedTelesisAT8000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlliedTelesisAT8000Profile]):
     name = "AlliedTelesis.AT8000.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^Port # (?P<port>\d+) Information:\s*\n"
@@ -40,7 +40,7 @@ class Script(BaseScript):
         r"^\s+IP Address\s*.+ (?P<ip>\S+)\s*\n^\s+Net Mask\s*.+ (?P<mask>\S+)\n", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         ifaces = []
         v = self.cli("show switch port")
         for match in self.rx_port.finditer(v):

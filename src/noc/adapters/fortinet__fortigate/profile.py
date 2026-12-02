@@ -2,7 +2,7 @@
 # Vendor: Fortinet
 # OS:     FortiOS v4.X
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class FortinetFortigateProfile(BaseProfile):
     name = "Fortinet.Fortigate"
 
     pattern_more = [(rb"^--More--", b" ")]

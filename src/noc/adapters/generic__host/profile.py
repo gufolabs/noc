@@ -2,7 +2,7 @@
 # Generic.Host
 # Dummb profile to allow managed object creating
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,5 +10,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class GenericHostProfile(BaseProfile):
     name = "Generic.Host"

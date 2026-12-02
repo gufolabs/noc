@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^NAME: \"(?P<name>[^\"]+)\",? DESCR: \"(?P<descr>[^\"]+)\"\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
 
     rx_trans = re.compile(r"((?:100|1000|10G)BASE\S+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         v = self.cli("admin show inventory")
         if self.rx_item.search(v):

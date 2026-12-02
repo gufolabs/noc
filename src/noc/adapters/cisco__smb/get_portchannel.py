@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_portchannel
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetportchannel import BaseGetPortchannel
 from noc.core.text import split_alnum
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[CiscoSMBProfile]):
     name = "Cisco.SMB.get_portchannel"
-    interface = IGetPortchannel
 
     rx_po = re.compile(
         r"^(?P<pcname>Po\d+)\s*(?:Active|Non-candidate): (?P<aports>\S+)?[, ]*(?P<iports>Inactive: \S+)?"

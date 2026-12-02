@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW8200.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_portchannel"
-    interface = IGetPortchannel
     cache = True
 
     rx_item = re.compile(
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         cmd = self.cli("show port-channel", cached=True)
         for match in self.rx_item.finditer(cmd):

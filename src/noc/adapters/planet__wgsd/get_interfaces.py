@@ -10,17 +10,19 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     TIMEOUT = 300
 
@@ -64,7 +66,7 @@ class Script(BaseScript):
         r"(?P<vlan>\S+)\s+(?P<vdesc>\S+)\s+(?P<vtype>Tagged|Untagged)\s+", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         d = {}
 
         if self.has_snmp():

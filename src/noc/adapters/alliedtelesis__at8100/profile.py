@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT8100
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT8100Profile(BaseProfile):
     name = "AlliedTelesis.AT8100"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)> "

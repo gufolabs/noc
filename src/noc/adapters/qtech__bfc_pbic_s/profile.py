@@ -2,7 +2,7 @@
 # Vendor: Qtech
 # OS:     BFC_PBIC_S
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ from noc.core.snmp.get import parse_get_response_strict
 from noc.core.validators import is_int
 
 
-class Profile(BaseProfile):
+class QtechBFCPBICSProfile(BaseProfile):
     name = "Qtech.BFC_PBIC_S"
     # to one SNMP GET request
     snmp_metrics_get_chunk = 1
@@ -32,9 +32,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("1")
+        >>> QtechBFCPBICSProfile().convert_interface_name("1")
         'load'
-        >>> Profile().convert_interface_name("0/1")
+        >>> QtechBFCPBICSProfile().convert_interface_name("0/1")
         'load'
         """
         match = self.rx_discrete_name.findall(s)

@@ -11,16 +11,16 @@ import time
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IP
 from noc.core.mib import mib
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_interfaces"
-    interface = IGetInterfaces
 
     type_map = {
         "ether": "physical",
@@ -82,7 +82,7 @@ class Script(BaseScript):
             return int(r["actual-mtu"])
         return None
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         ifaces = {}
         misc = {}
         # Get ifIndex

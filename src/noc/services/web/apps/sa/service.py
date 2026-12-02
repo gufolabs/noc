@@ -13,6 +13,15 @@ from django.http import HttpRequest
 from mongoengine.queryset import Q
 
 # NOC modules
+from noc.core.adapters.base import (
+    DictListParameter,
+    DictParameter,
+    IntParameter,
+    IPv4Parameter,
+    ModelParameter,
+    StringListParameter,
+    UnicodeParameter,
+)
 from noc.core.i18n import t
 from noc.core.middleware.tls import get_user
 from noc.core.models.inputsources import InputSource
@@ -23,15 +32,6 @@ from noc.inv.models.interface import Interface
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.inv.models.subinterface import SubInterface
 from noc.main.models.notificationgroup import NotificationGroup
-from noc.sa.interfaces.base import (
-    DictListParameter,
-    DictParameter,
-    IntParameter,
-    IPv4Parameter,
-    ModelParameter,
-    StringListParameter,
-    UnicodeParameter,
-)
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.service import Service
 from noc.sa.models.serviceinstance import ServiceInstance

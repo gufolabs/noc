@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import BrocadeIronWareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[BrocadeIronWareProfile]):
     name = "Brocade.IronWare.get_inventory"
-    interface = IGetInventory
 
     rx_item_ch = re.compile(
         r"SL\s*(?P<slot>\d+):\s*(?P<part_no>\S+)\s+"
@@ -71,7 +71,7 @@ class Script(BaseScript):
         "10G-ZR": "NoName | Transceiver | 10G | XenPak ZR",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         objects = []
         v = self.cli("show version", cached=True)
         media = self.cli("show media")

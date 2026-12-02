@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ECI.SAM.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import ECISAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[ECISAMProfile]):
     name = "ECI.SAM.get_chassis_id"
-    interface = IGetChassisID
     reuse_cli_session = False
     keep_cli_session = False
     cache = True

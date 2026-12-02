@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -35,14 +36,13 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 
+from .profile import DLinkDxSCiscoCLIProfile
+
 # NOC modiles
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_port = re.compile(
         r"^-+\s*\n"
@@ -73,7 +73,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbor-information")

@@ -9,19 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdot11associations import IGetDot11Associations
+from noc.core.adapters.igetdot11associations import (
+    BaseGetDot11Associations,
+    GetDot11AssociationsItem,
+)
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDot11Associations[CiscoIOSProfile]):
     name = "Cisco.IOS.get_dot11_associations"
-    interface = IGetDot11Associations
     rx_assoc_line = re.compile(
         r"^(?P<mac>[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}) (?P<ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetDot11AssociationsItem]:
         try:
             assoc = self.cli("show dot11 associations")
         except self.CLISyntaxError as e:

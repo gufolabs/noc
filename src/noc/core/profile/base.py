@@ -132,6 +132,11 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
     pattern_syntax_error, then CLIOperationError exception raised
     """
 
+    # Compiled by BaseProfileMetaclass
+    rx_pattern_syntax_error: ClassVar[Any]
+    rx_pattern_operation_error: ClassVar[Any]
+    rx_pattern_operation_error_str: ClassVar[Any]
+
     pattern_start_setup = None
     """
     Optional[regexp]: Regular expression to start setup sequence

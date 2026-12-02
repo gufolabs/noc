@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -30,12 +30,12 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.mib import mib
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_detail = re.compile(
         r"^Chassis Id SubType\s+: (?P<chassis_id_subtype>.+?)\n"
@@ -101,7 +101,7 @@ class Script(BaseScript):
             raise NotImplementedError
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         c = self.cli("show lldp neighbors detail")
         for match in self.rx_detail.finditer(c):

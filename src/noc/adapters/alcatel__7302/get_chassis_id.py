@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7302.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import Alcatel7302Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[Alcatel7302Profile]):
     name = "Alcatel.7302.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_id = re.compile(
         r"\s+base-bdg-addr\s*:\s*(?P<basemac>\S+)\s*\n^\s+sys-mac-addr\s*:\s*(?P<sysmac>\S+)",

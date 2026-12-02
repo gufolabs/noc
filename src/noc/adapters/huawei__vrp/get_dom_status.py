@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.text import parse_kv, parse_table
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_port = re.compile(r"Port (?P<port>\S+\d+) transceiver diagnostic information:")
 
@@ -152,7 +152,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         if self.is_ne_platform or self.is_cx600:
             return self.execute_ne(interface=interface)
         if self.is_ar:

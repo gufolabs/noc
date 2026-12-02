@@ -9,15 +9,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import RotekRTBSv1Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

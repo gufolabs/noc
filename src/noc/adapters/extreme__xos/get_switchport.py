@@ -10,16 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import ExtremeXOSProfile
 
 # @todo: only SNMP version, vrf support
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     rx_cont = re.compile(r",\s*$\s+", re.MULTILINE)
     rx_line = re.compile(r"\n+Port:\s+", re.MULTILINE)
@@ -66,7 +66,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         # Get portchannel members
         portchannels = {}  # portchannel name -> [members]

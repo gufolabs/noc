@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BDCOM.IOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^(?P<ifname>\S+) is (?P<admin_status>up|down|administratively down), "
@@ -47,7 +47,7 @@ class Script(BaseScript):
         "PortAggregator": "aggregated",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         c = self.cli("show interface")
         for match in self.rx_iface.finditer(c):

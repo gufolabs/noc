@@ -10,13 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechQSW2800Profile]):
     """
     @todo: STP, CTP, GVRP, LLDP, UDLD
     @todo: IGMP
@@ -24,7 +25,6 @@ class Script(BaseScript):
     """
 
     name = "Qtech.QSW2800.get_interfaces"
-    interface = IGetInterfaces
 
     rx_interface = re.compile(
         r"^\s*(?P<interface>\S+) is (?P<admin_status>\S*\s*\S+), "
@@ -92,7 +92,7 @@ class Script(BaseScript):
                         r[ifname]["tagged"].append(tag)
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         # get switchports
         swports = self.get_port_vlans()
 

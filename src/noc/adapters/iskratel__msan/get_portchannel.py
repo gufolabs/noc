@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_portchannel"
-    interface = IGetPortchannel
 
     rx_p = re.compile(
         r"^(?P<iface>\d+/\d+).+?Static\s+(?P<port1>\d+/\d+).+?(?P<port2>\d+/\d+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         r = []
         try:
             c = self.cli("show port-channel all")

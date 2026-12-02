@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Upvel.UP.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import UpvelUPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[UpvelUPProfile]):
     name = "Upvel.UP.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         v = self.cli("show interface * status", cached=True)
         for i in parse_table(v):

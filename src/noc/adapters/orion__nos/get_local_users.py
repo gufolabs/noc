@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[OrionNOSProfile]):
     name = "Orion.NOS.get_local_users"
-    interface = IGetLocalUsers
 
     rx_line = re.compile(r"^\s*(?P<username>\S+)\s+(?P<privilege>\d+)\s+Local\s*$", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLocalUsersItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show user")):
             if match.group("privilege") == "15":

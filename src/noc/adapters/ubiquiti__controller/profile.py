@@ -2,7 +2,7 @@
 # Vendor: Ubiquiti
 # OS:     Controller
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class UbiquitiControllerProfile(BaseProfile):
     name = "Ubiquiti.Controller"
 
     http_request_middleware = [

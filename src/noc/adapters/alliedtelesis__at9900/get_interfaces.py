@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlliedTelesisAT9900Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlliedTelesisAT9900Profile]):
     name = "AlliedTelesis.AT9900.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_spaces = re.compile(r"\s+")
     rx_port = re.compile(
@@ -39,7 +39,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         ifaces = []
         v = self.cli("show switch port")
         for match in self.rx_port.finditer(v):

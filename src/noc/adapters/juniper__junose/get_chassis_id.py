@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_slot = re.compile(
         r"^(?P<slot>\d+/\d+).+\d{10}\s+\d{10}\s+\S{3}\s+(?P<count>\d+)\s*\n", re.MULTILINE

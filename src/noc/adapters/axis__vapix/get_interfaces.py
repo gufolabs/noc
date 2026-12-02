@@ -1,22 +1,24 @@
 # ----------------------------------------------------------------------
 # Axis.VAPIX.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AxisVAPIXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AxisVAPIXProfile]):
     name = "Axis.VAPIX.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         c = self.profile.get_dict(self)
         for i in range(4):  # for future models

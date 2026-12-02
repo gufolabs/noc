@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import LinksysVoIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[LinksysVoIPProfile]):
     name = "Linksys.VoIP.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^MAC Address:(?P<mac>\S+)Client Certificate:", re.MULTILINE)
 

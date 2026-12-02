@@ -9,12 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error, false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 
+from .profile import QtechQSW2800Profile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_capabilities"
 
     rx_iface = re.compile(r"^\s*(?P<ifname>Ethernet\d+/\d+)\s+is\s+(?:up|down)", re.MULTILINE)

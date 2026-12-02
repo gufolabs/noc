@@ -2,7 +2,7 @@
 # Vendor: Sumavision
 # OS:     IPQAM
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,5 +10,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SumavisionIPQAMProfile(BaseProfile):
     name = "Sumavision.IPQAM"

@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -7,15 +7,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import AudiocodesMediant2000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AudiocodesMediant2000Profile]):
     name = "Audiocodes.Mediant2000.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^Board type: (?P<platform>.+), firmware version (?P<version>\S+)",
@@ -23,12 +23,12 @@ class Script(BaseScript):
     )
     rx_html_ver = re.compile(r"Version ID:\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if "http_protocol" in self.credentials:
             return self.execute_http()
         return self.execute_cli()
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show info")
         match = self.rx_ver.search(v)
         return {
@@ -37,7 +37,7 @@ class Script(BaseScript):
             "version": match.group("version"),
         }
 
-    def execute_http(self):
+    def execute_http(self) -> GetVersion:
         v = self.http.get("/SoftwareVersion")
         v = strip_html_tags(v)
         match = self.rx_html_ver.search(v)

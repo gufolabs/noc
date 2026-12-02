@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import CiscoWLCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[CiscoWLCProfile]):
     name = "Cisco.WLC.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_wlc5508 = re.compile(r"^Burned-in MAC Address\.*\s(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 

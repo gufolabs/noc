@@ -1,25 +1,24 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RotekRTBSv1Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_interfaces"
     cache = True
-    interface = IGetInterfaces
     reuse_cli_session = False
     keep_cli_session = False
 
@@ -34,7 +33,7 @@ class Script(BaseScript):
     rx_status = re.compile(r"^(?P<status>UP|DOWN\S+)", re.MULTILINE)
     re_ath = re.compile(r"(?P<ath>ath\d)", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         interfaces = {}
         ss = {}
         ent_oid = self.profile.get_ent_oid(self)
@@ -135,7 +134,7 @@ class Script(BaseScript):
                             interfaces[vname]["subinterfaces"][0]["mac"] = MAC(mac)
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         ssid = {}
         c = self.cli("show interface list")

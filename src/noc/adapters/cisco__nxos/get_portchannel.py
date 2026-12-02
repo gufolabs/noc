@@ -5,23 +5,22 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_portchannel"
-    interface = IGetPortchannel
 
     # Member 0 : GigabitEthernet0/2 , Full-duplex, 1000Mb/s
     rx_po2_members = re.compile(r"^\s+Member\s+\d+\s+:\s+(?P<interface>.+?)\s+")
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         try:
             s = self.cli("show interface status | i ^Po[0-9]+")

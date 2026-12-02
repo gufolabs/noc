@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igettechsupport import BaseGetTechSupport
 from noc.core.comp import smart_text
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igettechsupport import IGetTechSupport
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetTechSupport[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_tech_support"
-    interface = IGetTechSupport
 
     def execute_cli(self):
         try:

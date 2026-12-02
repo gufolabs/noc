@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import UbiquitiAirOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[UbiquitiAirOSProfile]):
     name = "Ubiquiti.AirOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     OID_CHILDREN_INDEX_MAP = {"mac": 1, "name": 2, "ip": 10}
 
@@ -41,7 +41,7 @@ class Script(BaseScript):
 
         return result
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         result, neighbors = (
             {
                 "local_interface": "ath0",

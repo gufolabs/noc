@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.OS62xx.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_version"
     cache = True
-    interface = IGetVersion
     always_prefer = "S"
 
     rx_sys = re.compile(r"^System Description:\s+(?P<platform>.+)\n", re.MULTILINE)
@@ -25,7 +25,7 @@ class Script(BaseScript):
     rx_boot = re.compile(r"^Boot version\s+(?P<boot>\S+)", re.MULTILINE)
     rx_hw = re.compile(r"^HW version\s+(?P<hw>\S+)", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.7.68420352", cached=True)  # Platform
         hwver = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.8.67108992", cached=True)  # HW Version
         fwver = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.67108992", cached=True)  # FW version
@@ -38,7 +38,7 @@ class Script(BaseScript):
             "attributes": {"Boot PROM": bprom, "HW version": hwver, "Serial Number": serial},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system", cached=True)
         match_sys = self.rx_sys.search(v)
         match_ser = self.rx_ser.search(v)

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CLI testing
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,9 +13,9 @@ import pytest
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetdict import IGetDict
 from noc.core.script.base import BaseScript
 from noc.core.script.cli.error import CLIAuthFailed, CLIConnectionRefused
-from noc.sa.interfaces.igetdict import IGetDict
 
 SSHD_HOST = config.tests.sshd_host
 SSHD_PORT = config.tests.sshd_port

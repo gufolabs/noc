@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+# NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[HP1905Profile]):
     name = "HP.1905.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors

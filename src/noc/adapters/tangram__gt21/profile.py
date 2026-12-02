@@ -2,7 +2,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class TangramGT21Profile(BaseProfile):
     name = "Tangram.GT21"
 
     pattern_more = [(rb"CTRL\+C.+?a All", b"\n")]

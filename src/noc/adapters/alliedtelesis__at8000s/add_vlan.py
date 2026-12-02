@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports):
+    def execute(self, vlan_id, name, tagged_ports) -> bool:
         has_vlan = self.scripts.has_vlan(vlan_id=vlan_id)
         with self.configure():
             if not has_vlan:

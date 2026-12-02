@@ -10,18 +10,18 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^\s*\d+\s+(?P<vlan_id>\d+)\s+", re.MULTILINE)
     rx_vlan_name = re.compile(r"^\s+Name\s+:(?P<name>.*)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

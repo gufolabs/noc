@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 
-from .profile import PolusParam
+from .profile import IREPolusHorizonProfile, PolusParam
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_table = re.compile(r"(?P<pname>\S+)\s*\|(?P<punits>\S*)\s*\|(?P<pvalue>.+)\s*")
 
-    def execute_http(self, **kwargs):
+    def execute_http(self, **kwargs) -> GetVersion:
         # v = self.http.get("/api/crates", json=True)
         # "isEmergencyMode"
         # v = self.http.get("/api/crates/params?names=SrNumber,sysName", json=True)
@@ -47,7 +45,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": r["SrNumber"].value, "HW version": r["HwNumber"].value},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         if self.credentials.get("http_protocol") == "https":
             return self.execute_http()
         v = self.cli("show params cu")

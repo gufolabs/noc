@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER-ADV.get_fdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,23 +9,23 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfdpneighbors import IGetFDPNeighbors
+from noc.core.adapters.igetfdpneighbors import BaseGetFDPNeighbors, GetFDPNeighbors
+
+from .profile import BrocadeCERADVProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFDPNeighbors[BrocadeCERADVProfile]):
     """
     Brocade.CER-ADV.get_fdp_neighbors
     """
 
     name = "Brocade.CER-ADV.get_fdp_neighbors"
-    interface = IGetFDPNeighbors
     rx_entry = re.compile(
         "Device ID: (?P<device_id>\\S+).+?Interface:\\s(?P<local_interface>\\S+)\\s+Port ID \\(outgoing port\\): (?P<remote_interface>\\S+)",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetFDPNeighbors:
         device_id = self.scripts.get_fqdn()
         neighbors = [
             {

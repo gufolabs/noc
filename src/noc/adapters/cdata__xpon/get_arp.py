@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # CData.xPON.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import CDataxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[CDataxPONProfile]):
     name = "CData.xPON.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>[xgpl]\S+\d)\s+\S+\s+\d+\s*\n",
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         r = []
         with self.configure():
             try:

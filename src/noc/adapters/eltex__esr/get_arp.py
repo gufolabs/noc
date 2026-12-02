@@ -1,21 +1,23 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[EltexESRProfile]):
     name = "Eltex.ESR.get_arp"
-    interface = IGetARP
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetARPItem]:
         r = []
         c = self.cli("show arp")
         for iface, ip, mac, state, age in parse_table(c):

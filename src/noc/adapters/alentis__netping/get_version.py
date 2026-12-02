@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlentisNetPingProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlentisNetPingProfile]):
     name = "Alentis.NetPing.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_snmp = re.compile(r"^(?P<platform>\S+), FW v(?P<version>\S+)$")
@@ -25,7 +25,7 @@ class Script(BaseScript):
 
     rx_ver = re.compile(r"^var fwver='v(?P<version>\S+)';$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

@@ -2,7 +2,7 @@
 # Vendor: Rotek
 # OS:     RTBS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Noc module
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class RotekRTBSProfile(BaseProfile):
     name = "Rotek.RTBS"
 
     pattern_prompt = rb"^(?P<hostname>\S+)\s*>?|\W+?#\s+?"

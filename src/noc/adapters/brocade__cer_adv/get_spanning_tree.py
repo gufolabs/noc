@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER-ADV.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import BrocadeCERADVProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[BrocadeCERADVProfile]):
     name = "Brocade.CER-ADV.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_port = re.compile("\\d+\\/\\d+")
     rx_glob_stp = re.compile(
@@ -75,6 +75,6 @@ class Script(BaseScript):
 
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         v = self.cli("show span")
         return self.process_pvst(v, proto="PVST+")

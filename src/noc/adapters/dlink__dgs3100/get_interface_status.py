@@ -5,26 +5,25 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_line = re.compile(
         r"^\s*(?P<interface>\S+)\s+(Enabled|Disabled)\s+\S+\s+"
         r"(?P<status>.+)\s+(Enabled|Disabled)\s*$",
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Not tested. Must be identical in different vendors
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

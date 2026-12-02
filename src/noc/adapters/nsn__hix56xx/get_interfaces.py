@@ -5,18 +5,17 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import NSNhiX56xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
     name = "NSN.hiX56xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^\s*(?P<port>\d+/\d+)\s+(?P<vlan_id>\d+)\s+"
@@ -49,7 +48,7 @@ class Script(BaseScript):
     )
     rx_ip = re.compile(r"^\s+inet (?P<ip>\S+) broadcast \S+\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         port_map = {}
 

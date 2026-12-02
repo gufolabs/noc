@@ -11,18 +11,18 @@
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.error import SNMPError
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[GenericHostProfile]):
     name = "Generic.Host.get_chassis_id"
     cache = True
-    interface = IGetChassisID
     # OIDS to get MACs via SNMP GET
     # capability -> [oid, ...]
     SNMP_GET_OIDS: dict[str, list[str]] = {

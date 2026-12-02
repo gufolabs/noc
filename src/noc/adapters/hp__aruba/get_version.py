@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HPArubaProfile]):
     name = "HP.Aruba.get_version"
     cache = True
-    interface = IGetVersion
 
     parse_kv_map = {
         "vendor": "vendor",
@@ -24,7 +24,7 @@ class Script(BaseScript):
         "chassis serial nbr": "serial",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system", cached=True)
         v = parse_kv(self.parse_kv_map, v)
         r = {
@@ -37,7 +37,7 @@ class Script(BaseScript):
             r["attributes"]["Serial Number"] = v["serial"]
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         v = v.split()
         r = {

@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import BewardDoorphoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     cache = True
 
     def check_timeticks(self, timetick_oid: str = "1.0.8802.1.1.2.1.2.1.0") -> int:
@@ -27,7 +27,7 @@ class Script(BaseScript):
         value = self.snmp.get(timetick_oid)
         return value or None
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         result = {"local_interface": "eth0", "local_interface_id": 1}
 
         index = self.check_timeticks()

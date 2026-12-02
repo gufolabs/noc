@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OneAccess.TDRE.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import OneAccessTDREProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[OneAccessTDREProfile]):
     name = "OneAccess.TDRE.get_interfaces"
-    interface = IGetInterfaces
 
     rx_hw_port = re.compile(r"(?P<port>hwPort\[\d\])")
     rx_eth_iface = re.compile(
@@ -52,7 +52,7 @@ class Script(BaseScript):
 
     IF_TYPES = {"softwareLoopback": "loopback", "ethernet-csmacd": "SVI"}
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         self.cli("SELGRP Status")
         for etherswitch in ["1", "2"]:

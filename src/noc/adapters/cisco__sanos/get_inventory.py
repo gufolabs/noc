@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import CiscoSANOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[CiscoSANOSProfile]):
     name = "Cisco.SANOS.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^NAME: \"(?P<name>[^\"]+)\",\s+DESCR: \"(?P<descr>[^\"]+)\"\s*\n"
@@ -47,7 +47,7 @@ class Script(BaseScript):
             return None, None, None
         return None, None, None
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("show inventory")

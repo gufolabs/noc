@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[AngtelTopazProfile]):
     name = "Angtel.Topaz.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_mode = re.compile(r"^\s*Spanning tree enabled mode (?P<mode>\S+)")
     rx_mstp = re.compile(
@@ -53,7 +53,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

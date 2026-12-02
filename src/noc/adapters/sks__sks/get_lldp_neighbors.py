@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -29,12 +29,12 @@ from noc.core.lldp import (
 )
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[SKSSKSProfile]):
     name = "SKS.SKS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     always_prefer = "S"  # 'show lldp neighbor' not get port_description
 
     rx_neighbor = re.compile(
@@ -53,7 +53,7 @@ class Script(BaseScript):
         r"^(\S+|\S+\n\S+)\s+(?P<local_iface>(?:Gig|TGi)\d\/\d+)\s+", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

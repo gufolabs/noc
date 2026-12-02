@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class VyOSVyOSProfile(BaseProfile):
     name = "VyOS.VyOS"
 
     pattern_username = rb"[Ll]ogin: (?!\S+)"

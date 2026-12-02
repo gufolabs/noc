@@ -3,7 +3,7 @@
 # OS:     DFL
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDFLProfile(BaseProfile):
     name = "DLink.DFL"
 
     pattern_syntax_error = rb"Error: Unknown command:"

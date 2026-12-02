@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^\s*(?P<vlan_id>\d+)\s+(?P<name>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         return [match.groupdict() for match in self.rx_vlan.finditer(self.cli("show vlan"))]

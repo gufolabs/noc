@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_arp"
-    interface = IGetARP
 
     rx_arp1 = re.compile(
         r"^(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<mac>\S+)\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
     )
     rx_arp2 = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s*\n", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetARPItem]:
         r = []
         v = self.cli("display arp all")
         r.extend(

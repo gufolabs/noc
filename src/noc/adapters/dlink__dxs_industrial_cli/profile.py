@@ -2,7 +2,7 @@
 # Vendor: DLink
 # OS:     DxS_Industrial_CLI
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDxSIndustrialCLIProfile(BaseProfile):
     name = "DLink.DxS_Industrial_CLI"
 
     pattern_more = [
@@ -33,13 +33,13 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("eth1/0/1")
+        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("eth1/0/1")
         'Eth1/0/1'
-        >>> Profile().convert_interface_name("1/1")
+        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("1/1")
         'Eth1/0/1'
-        >>> Profile().convert_interface_name("port-channel 1")
+        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("port-channel 1")
         'Port-channel1'
-        >>> Profile().convert_interface_name("mgmt_ipif 0")
+        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("mgmt_ipif 0")
         'mgmt_ipif0'
         """
         s = s.replace(" ", "")

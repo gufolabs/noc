@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zhone.Bitstorm.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import ZhoneBitstormProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZhoneBitstormProfile]):
     name = "Zhone.Bitstorm.get_version"
     cache = True
-    interface = IGetVersion
 
     # 1.3.6.1.4.1.1795.1.14.9.14.5.3
     """
@@ -44,7 +44,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system information", cached=True)
         platform = "Unknown"
         version = ""

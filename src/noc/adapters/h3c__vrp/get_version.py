@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[H3CVRPProfile]):
     name = "H3C.VRP.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^.*?Switch\s(?P<platform>.+?)\sSoftware\s\\Version\s3Com\sOS\sV(?P<version>.+?)$",
@@ -35,7 +35,7 @@ class Script(BaseScript):
     rx_hw = re.compile(r"Hardware Version is (?P<hardware>\S+)")
     rx_boot = re.compile(r"Bootrom Version is (?P<bootprom>\S+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("display version")
         snmp_sn1 = (
             self.snmp.get(mib["ENTITY-MIB::entPhysicalSerialNum.1"]) if self.has_snmp() else None

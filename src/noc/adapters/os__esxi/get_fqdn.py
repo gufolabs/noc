@@ -1,24 +1,23 @@
 # ---------------------------------------------------------------------
 # OS.ESXi.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import OSESXiProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[OSESXiProfile]):
     name = "OS.ESXi.get_fqdn"
-    interface = IGetFQDN
     rx_hostname = re.compile(r"^(?P<hostname>\S+)")
 
-    def execute(self):
+    def execute(self) -> str:
         match = self.rx_hostname.search(self.cli("hostname"))
         return match.group("hostname")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_mpls_vpn"
-    interface = IGetMPLSVPN
 
     rx_line_split = re.compile(r"^VRF-Name:\s+", re.MULTILINE)
     rx_line_name = re.compile(
@@ -24,7 +24,7 @@ class Script(BaseScript):
     )
     rx_line_rd = re.compile(r"^\s+RD:\s(?P<rd>\d\S*:\d)\s*", re.MULTILINE)
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetMPLSVPNItem]:
         t = self.cli("show vrf interface")
         vrfif = {}
         firstline = True

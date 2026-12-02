@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[EltexESRProfile]):
     name = "Eltex.ESR.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) (packets received|received), \d+% packet loss",
@@ -25,7 +25,7 @@ class Script(BaseScript):
         r"^rtt min/avg/max/mdev = (?P<min>.+)/(?P<avg>.+)/(?P<max>.+)/(\S+) ms", re.MULTILINE
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping ip {address}"
         if count:
             cmd += f" packets {int(count)}"

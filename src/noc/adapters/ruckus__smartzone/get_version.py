@@ -9,16 +9,16 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import RuckusSmartZoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[RuckusSmartZoneProfile]):
     name = "Ruckus.SmartZone.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

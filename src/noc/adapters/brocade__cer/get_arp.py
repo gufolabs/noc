@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[BrocadeCERProfile]):
     name = "Brocade.CER.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         "^\\d+\\s+(?P<ip>\\S+)\\s+(?P<mac>\\S+)\\s+(?P<type>\\S+)\\s+\\d+\\s+(?P<interface>\\S+)"
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show arp vrf {vrf}")
         else:

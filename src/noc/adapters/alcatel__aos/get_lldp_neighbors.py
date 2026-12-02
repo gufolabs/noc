@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(r"\w*Remote LLDP Agents on Local Slot/Port\s+", re.MULTILINE)
     rx_id = re.compile(r"^(?P<port_id>.+):", re.MULTILINE)
@@ -38,7 +38,7 @@ class Script(BaseScript):
         r"Capabilities Supported\s+= (?P<capabilities>.+),", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote-system")

@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_arp"
-    interface = IGetARP
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetARPItem]:
         cmd = "show arp"
         if interface is not None:
             cmd += f" interface {interface}"

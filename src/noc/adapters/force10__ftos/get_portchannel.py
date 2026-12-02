@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[Force10FTOSProfile]):
     name = "Force10.FTOS.get_portchannel"
-    interface = IGetPortchannel
 
     rx_first = re.compile(
         r"^\s*(?P<lacp>L?)\s+(?P<port>\d+)\s+\S+\s+(?:up|down)\s+\S+\s+(?P<interface>\S+\s+\S+)\s+\((Up|Down)\)\s*\*?$"
     )
     rx_next = re.compile(r"^\s+(?P<interface>\S+\s+\S+)\s+\((Up|Down)\)\s*\*?$")
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         try:
             v = self.cli("show interface port-channel brief")

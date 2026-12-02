@@ -14,9 +14,10 @@ from typing import NamedTuple
 from dateutil.parser import parse as parse_date
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import HuaweiVRPProfile
 
 
 class InvItem(NamedTuple):
@@ -30,9 +31,8 @@ class InvItem(NamedTuple):
     mnf_date: str | None
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_inventory"
-    interface = IGetInventory
 
     rx_hw = re.compile(
         r"DEVICE_NAME\s+:\s+(?P<part_no>\S+)\s*\n"
@@ -461,7 +461,7 @@ class Script(BaseScript):
             return False
         return self.keep_cli_session
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         proccessed_serials = set()
         if self.is_s85xx:

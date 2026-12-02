@@ -2,7 +2,7 @@
 # Vendor: ElectronR
 # OS:     KO01M
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ElectronRKO01MProfile(BaseProfile):
     name = "ElectronR.KO01M"
     # to one SNMP GET request
     snmp_metrics_get_chunk = 4
@@ -27,7 +27,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("1")
+        >>> ElectronRKO01MProfile().convert_interface_name("1")
         'DryContact 1'
         """
         match = self.rx_interface_name.match(s)

@@ -10,14 +10,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_sys = re.compile(r"Model\s*:\s*(?P<platform>.+?)\s*$", re.MULTILINE | re.DOTALL)
     rx_ver = re.compile(r".+?version\s*:\s*(?P<version>.+?)\s+\|", re.MULTILINE | re.DOTALL)
@@ -25,7 +25,7 @@ class Script(BaseScript):
     rx_hw_ver = re.compile(r"Hardware version: (?P<hw_version>\S+)")
     rx_serial = re.compile(r"Serial number: (?P<serial>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("sys info show", cached=True)
         match_sys = self.rx_sys.search(v)
         match_ver = self.rx_ver.search(v)

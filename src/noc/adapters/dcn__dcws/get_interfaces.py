@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DCN.DCWS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import DCNDCWSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DCNDCWSProfile]):
     name = "DCN.DCWS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"\s+(?P<interface>\S+)\s+is\s+(?P<admin_status>up|down),\s+line\s+protocol\s+is\s+(?P<oper_status>up|down)"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     rx_alias = re.compile(r"\s+alias\s+name is (?P<alias>\S+)\s", re.MULTILINE | re.IGNORECASE)
     rx_index = re.compile(r"\s*index is (?P<ifindex>\S+)", re.MULTILINE | re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface", cached=True)
         for match in self.rx_sh_int.finditer(v):

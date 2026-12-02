@@ -2,7 +2,7 @@
 # Vendor: Ubiquiti
 # OS:     AirOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.snmp.render import render_mac
 
 
-class Profile(BaseProfile):
+class UbiquitiAirOSProfile(BaseProfile):
     name = "Ubiquiti.AirOS"
 
     pattern_username = rb"([Uu][Bb][Nn][Tt] login|[Ll]ogin):"

@@ -8,14 +8,14 @@
 # Python modules
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import RotekRTBSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[RotekRTBSProfile]):
     name = "Rotek.RTBS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     def get_remote_devices_info(
         self, base_oid: str = "1.3.6.1.4.1.41752.3.5.1.3.2.1"
@@ -41,7 +41,7 @@ class Script(BaseScript):
 
         return macs, ports
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         result, neighbors = (
             {
                 "local_interface": self.snmp.get("1.3.6.1.4.1.41752.3.5.1.2.1.1.4.8"),

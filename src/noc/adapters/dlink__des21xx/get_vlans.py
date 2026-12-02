@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.get_vlans"
     cache = True
-    interface = IGetVlans
     rx_vlan = re.compile(
         r"VLAN_ID:(?P<vlanid>\d+)\n(VLAN name:(?P<vlanname>\S+)\n)*", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan", cached=True)):
             d = {}

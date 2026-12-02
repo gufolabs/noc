@@ -1,24 +1,23 @@
 # ----------------------------------------------------------------------
 # Mellanox.Cumulus.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4_prefix, is_ipv6_prefix
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import MellanoxCumulusProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_interfaces"
-    interface = IGetInterfaces
 
     rx_vrf = re.compile(r"^(?P<vrf>\S+)\s+\d+\s*\n", re.MULTILINE)
     rx_iface = re.compile(
@@ -53,7 +52,7 @@ class Script(BaseScript):
         "802.3ad": "aggregated",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         vrfs = [
             {
                 "forwarding_instance": "default",

@@ -1,19 +1,19 @@
 # ----------------------------------------------------------------------
 # Raisecom.RCIOS.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import RaisecomRCIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_inventory"
-    interface = IGetInventory
     cache = True
 
     kv_map = {
@@ -25,7 +25,7 @@ class Script(BaseScript):
         "mainboard": "prod_version",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         v = self.cli("show version", cached=True)
         r = parse_kv(self.kv_map, v, sep=":")
         if "prod_version" in r:

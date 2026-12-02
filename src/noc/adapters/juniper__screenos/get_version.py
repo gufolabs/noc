@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -7,8 +7,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import JuniperScreenOSProfile
 
 rx = re.compile(
     r"Product Name:\s+(?P<platform>\S+)$.+Software Version:\s+(?P<version>.+?)\s*\,",
@@ -16,12 +17,11 @@ rx = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[JuniperScreenOSProfile]):
     name = "Juniper.ScreenOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("get system")
         match = rx.search(v)
         return {

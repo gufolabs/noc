@@ -16,6 +16,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.ip import IPv4, IPv6
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
@@ -33,6 +34,7 @@ SLA_ICMP_METRIC_MAP = {
 
 class Script(GetMetricsScript):
     name = "Huawei.VRP.get_metrics"
+    interface = IGetMetrics
 
     OID_RULES = [SlotRule, SSlotRule]
     SLA_METRICS_CONFIG = {

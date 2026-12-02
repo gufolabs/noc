@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_detail = re.compile(
         r"^Chassis ID Subtype: (?P<chassis_id_subtype>.+?)\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
     CHASSIS_SUBTYPE = {"MAC Address": 4}
     PORT_SUBTYPE = {"Interface Alias": 1, "MAC Address": 3, "Interface Name": 5, "Local": 7}
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         for i in parse_table(self.cli("show lldp remote-device all")):
             if not i[1]:

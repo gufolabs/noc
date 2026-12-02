@@ -2,7 +2,7 @@
 # Vendor: Nortel
 # OS:     BayStack 425
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NortelBayStack425Profile(BaseProfile):
     name = "Nortel.BayStack425"
 
     pattern_username = rb"Enter Username:"

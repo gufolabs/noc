@@ -6,20 +6,20 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipdiscovery import IGetIPDiscovery
+from noc.core.adapters.igetipdiscovery import BaseGetIPDiscovery, GetIPDiscoveryItem
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPDiscovery[GenericHostProfile]):
     """
     Retrieve data for IP discovery
     """
 
     name = "Generic.Host.get_ip_discovery"
-    interface = IGetIPDiscovery
     requires = ["get_arp"]
 
-    def execute(self):
+    def execute(self) -> list[GetIPDiscoveryItem]:
         # Prepare VRFs
         vrfs = {"default": {"name": "default", "addresses": []}}
         vrf_iface_map = {}

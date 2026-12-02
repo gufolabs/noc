@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[EltexMESProfile]):
     name = "Eltex.MES.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports):
+    def execute(self, vlan_id, name, tagged_ports) -> bool:
         a = ""
         if not self.scripts.has_vlan(vlan_id=vlan_id):
             a = 1

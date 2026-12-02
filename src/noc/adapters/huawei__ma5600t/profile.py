@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HuaweiMA5600TProfile(BaseProfile):
     name = "Huawei.MA5600T"
     pattern_username = rb"^>[>\s]User name(|\s\([<\s\w]+\)):"
     pattern_password = rb"^>[>\s](?:User )?[Pp]assword(|\s\([<\s\w]+\)):"

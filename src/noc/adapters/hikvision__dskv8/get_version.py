@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Hikvision.DSKV8.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,18 +10,18 @@ import re
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HikvisionDSKV8Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_date = re.compile(r"(?P<yy>\d\d)(?P<mm>\d\d)(?P<dd>\d\d)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         ns = {
             "isapi": "http://www.isapi.org/ver20/XMLSchema",
             "std-cgi": "http://www.std-cgi.com/ver20/XMLSchema",

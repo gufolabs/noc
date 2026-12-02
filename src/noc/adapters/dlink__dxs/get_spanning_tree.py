@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[DLinkDxSProfile]):
     name = "DLink.DxS.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_stp = re.compile(
         r"^\s*STP Bridge Global Settings\n"
@@ -190,7 +190,7 @@ class Script(BaseScript):
             return key, iface, s[match.end() :]
         return None
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetSpanningTree:
         try:
             c = self.cli("show stp", cached=True)
         except self.CLISyntaxError:

@@ -10,8 +10,9 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import H3CVRPProfile
 
 rx_ifc_status = re.compile(
     r"^\s*(?P<interface>[^ ]+) current state :.*?(?P<status>up|down)", re.IGNORECASE
@@ -25,11 +26,10 @@ rx_ifc_br_status = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[H3CVRPProfile]):
     name = "H3C.VRP.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

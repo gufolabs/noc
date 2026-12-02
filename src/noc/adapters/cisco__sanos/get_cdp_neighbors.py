@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import CiscoSANOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoSANOSProfile]):
     name = "Cisco.SANOS.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
     rx_entry = re.compile(
         r"Device ID: (?P<device_id>\S+).+? IP address: (?P<remote_ip>\S+).+?"
         r"Interface: (?P<local_interface>\S+),\s+Port ID \(outgoing port\): (?P<remote_interface>\S+)",
@@ -24,7 +24,7 @@ class Script(BaseScript):
     )
     oid_cdp = "1.3.6.1.4.1.9.9.23.1.2.1.1"
 
-    def execute(self):
+    def execute(self) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

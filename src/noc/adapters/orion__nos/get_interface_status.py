@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[OrionNOSProfile]):
     name = "Orion.NOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_port = re.compile(r"^\s*P?(?P<port>\d+)\s+\S+\s+(?P<oper_status>\S+)", re.MULTILINE)
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         if self.is_beta:
             port_count = self.profile.get_port_count(self)

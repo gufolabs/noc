@@ -1,22 +1,24 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.set_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.isetswitchport import BaseSetSwitchport, SetSwitchport
 from noc.core.text import list_to_ranges
-from noc.sa.interfaces.isetswitchport import ISetSwitchport
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseSetSwitchport[SupertelK2XProfile]):
     name = "Supertel.K2X.set_switchport"
-    interface = ISetSwitchport
 
-    def execute(self, configs, protect_switchport=True, protect_type=True, debug=False):
-        def is_access(c):
+    def execute(
+        self, configs, protect_switchport=True, protect_type=True, debug=False
+    ) -> SetSwitchport:
+        def is_access(c) -> SetSwitchport:
             return "untagged" in c and ("tagged" not in c or not c["tagged"])
 
         # Get existing switchports. interface -> config

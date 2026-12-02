@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZTEZXDSL98xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
     name = "ZTE.ZXDSL98xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ip = re.compile(
         r"^-{70,}\s*\n"
@@ -100,7 +100,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show ip subnet")
         match = self.rx_ip.search(v)

@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[DLinkDxSProfile]):
     name = "DLink.DxS.get_portchannel"
-    interface = IGetPortchannel
     rx_trunk = re.compile(
         r"Group ID\s+:\s+(?P<trunk>\d+).+?Type\s+:\s+(?P<type>\S+).+?Member Port\s+:\s+(?P<members>\S+).+?Status\s+:\s+(?P<status>\S+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         try:
             t = self.cli("show link_aggregation")
         except self.CLISyntaxError as e:

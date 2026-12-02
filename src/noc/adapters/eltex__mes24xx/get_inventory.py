@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_inventory"
-    interface = IGetInventory
 
     rx_trans = re.compile(
         r"^\s*Transceiver information:\s*\n"
@@ -32,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         v = self.scripts.get_version()
         res = [
             {

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GWD.GFA.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import GWDGFAProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[GWDGFAProfile]):
     name = "GWD.GFA.get_vlans"
     cache = True
-    interface = IGetVlans
 
     rx_vlan = re.compile(
         r"^Interface VLAN (?P<name>\S+) is \S+\.\s*\n"
@@ -32,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         vlans = self.cli("show vlan", cached=True)
         r.extend(match.groupdict() for match in self.rx_vlan.finditer(vlans))

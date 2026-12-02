@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Proscend.SHDSL.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ProscendSHDSLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ProscendSHDSLProfile]):
     name = "Proscend.SHDSL.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"^\s*Chipset\s+:(?P<platform>\S+)\n", re.MULTILINE)
     rx_ver = re.compile(r"^\s*Firmware Version\s+:(?P<version>\S+)\n", re.MULTILINE)
     rx_hver = re.compile(r"^\s*Software Version\s+:(?P<hversion>\S+)\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial No\s+:(?P<serial>\S+)\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         ver = self.cli("show system", cached=True)
         match = self.re_search(self.rx_platform, ver)
         vmatch = self.re_search(self.rx_ver, ver)

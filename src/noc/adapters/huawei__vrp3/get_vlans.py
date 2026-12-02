@@ -6,24 +6,23 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_vlans"
-    interface = IGetVlans
     rx_vlan1 = re.compile(r"^\s+(?P<vlanid>\d+)\s+\d+\s+\d+\s+\S+", re.MULTILINE | re.DOTALL)
     rx_vlan2 = re.compile(r"^\s+\d+\s+(?P<vlanid>\d+)\s+\d+\s+\d+", re.MULTILINE | re.DOTALL)
     rx_vlan3 = re.compile(r"^\s+Inband VLAN is\s+(?P<vlanid>\d+)", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         r = []
         if self.is_ma5103:
             return r

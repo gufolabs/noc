@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------------
 # Sumavision.IPQAM.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import SumavisionIPQAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     def execute_snmp(self):
         macs = [self.snmp.get("1.3.6.1.4.1.32285.2.2.10.2.2.1.1.4.0")]

@@ -1,17 +1,19 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+# NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
 
     IFNAME_OID = "IF-MIB::ifDescr"

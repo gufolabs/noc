@@ -6,11 +6,13 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
 from noc.core.mib import mib
 
+from .profile import EricssonSEOSProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetInterfaceProperties[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_interface_properties"
 
     MAX_GETNEXT_RETIRES = 0

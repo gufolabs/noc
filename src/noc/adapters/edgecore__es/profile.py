@@ -15,7 +15,7 @@ from contextlib import suppress
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EdgeCoreESProfile(BaseProfile):
     name = "EdgeCore.ES"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>[^\n]+)>"
@@ -68,13 +68,13 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("Eth 1/ 1")
+        >>> EdgeCoreESProfile().convert_interface_name("Eth 1/ 1")
         'Eth 1/1'
-        >>> Profile().convert_interface_name("Ethernet Port on unit 1, port 21")
+        >>> EdgeCoreESProfile().convert_interface_name("Ethernet Port on unit 1, port 21")
         'Eth 1/21'
-        >>> Profile().convert_interface_name("Port12")
+        >>> EdgeCoreESProfile().convert_interface_name("Port12")
         'Eth 1/12'
-        >>> Profile().convert_interface_name("ethernet 1/1")
+        >>> EdgeCoreESProfile().convert_interface_name("ethernet 1/1")
         'Eth 1/1'
         """
         s = s.strip()

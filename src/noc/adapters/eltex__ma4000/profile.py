@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     MA4000
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.text import parse_table
 
 
-class Profile(BaseProfile):
+class EltexMA4000Profile(BaseProfile):
     name = "Eltex.MA4000"
 
     pattern_username = rb"^\S+ login: "

@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mib import mib
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import RotekRTBSv1Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_chassis_id"
     cache = True
-    interface = IGetChassisID
     always_prefer = "S"
 
     rx_iface = re.compile(r"^\s*WAN:\s+(?P<ifname>br\d+)", re.MULTILINE)

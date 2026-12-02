@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_sys = re.compile(
         r"Module in slot.+?Model.*?Name:\s+(?P<platform>.+?),$", re.MULTILINE | re.DOTALL
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show ni")
         match_sys = self.rx_sys.search(v)
         match_serial = self.rx_ser.search(v)

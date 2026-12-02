@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_INTERFACE_NAME,
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -19,14 +20,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import SikluEHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[SikluEHProfile]):
     name = "Siklu.EH.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     CHASSIS_TYPES = {
         "macaddress": LLDP_CHASSIS_SUBTYPE_MAC,
@@ -63,7 +63,7 @@ class Script(BaseScript):
             r[match.group("key")] = match.group("value").strip()
         return name, r
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp-remote")

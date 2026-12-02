@@ -1,19 +1,18 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_snmp_getnext
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetsnmpgetnext import IGetSNMPGetNext
+from noc.core.adapters.igetsnmpgetnext import BaseGetSNMPGetNext
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSNMPGetNext[GenericHostProfile]):
     name = "Generic.Host.get_snmp_getnext"
-    interface = IGetSNMPGetNext
     requires = []
 
     def execute(self, oid, community_suffix=None, bulk=True, min_index=None, max_index=None):

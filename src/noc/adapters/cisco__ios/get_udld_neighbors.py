@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_udld_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetudldneighbors import IGetUDLDNeighbors
+from noc.core.adapters.igetudldneighbors import BaseGetUDLDNeighbors, GetUDLDNeighbors
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetUDLDNeighbors[CiscoIOSProfile]):
     name = "Cisco.IOS.get_udld_neighbors"
-    interface = IGetUDLDNeighbors
 
     rx_split = re.compile(r"^Interface\s+", re.MULTILINE | re.IGNORECASE)
     rx_entry = re.compile(
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetUDLDNeighbors]:
         r = []
         try:
             s = self.cli("show udld")

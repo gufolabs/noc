@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Iskratel.VOIP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IskratelVOIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IskratelVOIPProfile]):
     name = "Iskratel.VOIP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^(?P<ifname>\S+?\d+) information:\s*\n^\s*(?P<flags>.+)\n", re.MULTILINE
@@ -28,7 +27,7 @@ class Script(BaseScript):
         r"^\s*IP address (?P<ip>\S+) \(primary\), mask (?P<mask>\S+\d+)?", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         for iface in self.cli("show interface").split("Network device "):
             match = self.rx_iface.search(iface)

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_fqdn
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_fqdn"
-    interface = IGetFQDN
     always_prefer = "S"
 
     rx_hostname = re.compile(r"\s+Name:\s+(?P<hostname>.*),", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         v = self.cli("show SYSTEM")
         match = self.rx_hostname.search(v)
         if match:

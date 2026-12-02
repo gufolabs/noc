@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.mib import mib
 
+from .profile import HuaweiVRPProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_vlans"
-    interface = IGetVlans
     rx_vlan_line_vrp5 = re.compile(
         r"^(?P<vlan_id>\d{1,4})\s*?.*?", re.IGNORECASE | re.DOTALL | re.MULTILINE
     )
@@ -29,7 +29,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetVlansItem]:
         result = []
         oids = {}
         # Get OID -> VLAN ID mapping
@@ -55,7 +55,7 @@ class Script(BaseScript):
             return sorted(result, key=lambda x: x["vlan_id"])
         raise self.NotSupportedError
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         # Try CLI
         if self.is_kernelgte_5:
             vlans = self.cli("display vlan", cached=True)

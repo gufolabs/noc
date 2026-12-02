@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Aruba.ArubaOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import ArubaArubaOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ArubaArubaOSProfile]):
     name = "Aruba.ArubaOS.get_interfaces"
-    interface = IGetInterfaces
 
     type_map = {
         "et": "physical",
@@ -31,7 +31,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         v = self.cli("show interface")

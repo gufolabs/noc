@@ -2,7 +2,7 @@
 # Vendor: InfiNet
 # OS:     WANFlexX
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class InfiNetWANFlexXProfile(BaseProfile):
     name = "InfiNet.WANFlexX"
 
     pattern_more = [(rb"^-- more --$", b" ")]

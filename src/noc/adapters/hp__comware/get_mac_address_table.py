@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HPComwareProfile]):
     name = "HP.Comware.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^(?P<mac>\S{4}-\S{4}-\S{4})\s+(?P<vlan_id>\d+)\s+(?P<if_type>\S+)"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "display mac-address"
         if mac is not None:
             cmd += f" {self.profile.convert_mac(mac)}"

@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[GenericHostProfile]):
     name = "Generic.Host.get_mac_address_table"
-    interface = IGetMACAddressTable
     MAX_REPETITIONS = 20
     MAX_GETNEXT_RETIRES = 1
 
@@ -47,7 +47,7 @@ class Script(BaseScript):
             r[i["ifindex"]] = i["interface"]
         return r
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None):
+    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         iface_map = self.get_iface_mapping()
         self.logger.debug("Interface map: %s", iface_map)

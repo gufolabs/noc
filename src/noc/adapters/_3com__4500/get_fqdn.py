@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[_3Com4500Profile]):
     name = "3Com.4500.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^\s*sysname (?P<hostname>\S+)$", re.MULTILINE)
     rx_domain_name = re.compile(r"^domain (?P<domain>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> str:
         fqdn = ""
         v = self.scripts.get_config()
         match = self.rx_hostname.search(v)

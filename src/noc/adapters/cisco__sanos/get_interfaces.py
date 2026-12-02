@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.SANOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import CiscoSANOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CiscoSANOSProfile]):
     name = "Cisco.SANOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<interface>.+?) is (?P<oper_status>up|down)( \((?P<reason>.+?)\))?\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface")
         for match in self.rx_sh_int.finditer(v):

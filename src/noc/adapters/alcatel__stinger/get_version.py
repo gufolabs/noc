@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlcatelStingerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlcatelStingerProfile]):
     name = "Alcatel.Stinger.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Software version (?P<version>\S+)\n\n"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("version")
         match = self.rx_ver.search(v)
         if not match:

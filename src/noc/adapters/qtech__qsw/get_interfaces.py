@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,12 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4, IPv6
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import QtechQSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechQSWProfile]):
     """
     Qtech.QSW.get_interfaces
     @todo: VRF support
@@ -26,7 +27,6 @@ class Script(BaseScript):
     """
 
     name = "Qtech.QSW.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mac = re.compile(r"^The mac-address of interface is\s+(?P<mac>\S+)$", re.MULTILINE)
 
@@ -68,7 +68,7 @@ class Script(BaseScript):
     def get_bgpint(self):
         return []
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         # TODO
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)

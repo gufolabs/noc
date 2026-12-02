@@ -1,21 +1,23 @@
 # ---------------------------------------------------------------------
 # APC.AOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
 from noc.core.mib import mib
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import APCAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[APCAOSProfile]):
     name = "APC.AOS.get_chassis_id"
-    interface = IGetChassisID
 
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 2]]}
 

@@ -5,13 +5,16 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import binascii
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import (
+    BaseGetLLDPNeighbors,
+    GetLLDPNeighbors,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -29,12 +32,12 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.mib import mib
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors, MACAddressParameter
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     always_prefer = "S"
 
@@ -94,7 +97,7 @@ class Script(BaseScript):
             raise NotImplementedError
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         # No lldp on 46xx
         if self.is_platform_46:
             raise self.NotSupportedError

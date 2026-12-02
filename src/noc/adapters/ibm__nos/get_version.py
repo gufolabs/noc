@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IBMNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IBMNOSProfile]):
     name = "IBM.NOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Software Version\s+(?P<version>\S+)\s\(\w+\s(?P<image>\S+)\)", re.MULTILINE
@@ -27,7 +27,7 @@ class Script(BaseScript):
 
     rx_pla = re.compile(r"^IBM\s.*(?P<platform>(EN|CN|SI|G)\d{4}\w?)\s+", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         with suppress(self.snmp.TimeOutError):
             p = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
             match = self.rx_pla.search(p)
@@ -47,7 +47,7 @@ class Script(BaseScript):
                 "attributes": {"Serial Number": serial},
             }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version | exclude Temp", cached=True)
         match1 = self.rx_pla.search(v)
         match2 = self.rx_ver.search(v)

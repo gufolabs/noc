@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import TelecomCPEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[TelecomCPEProfile]):
     name = "Telecom.CPE.get_version"
     cache = True
-    interface = IGetVersion
     rx_bt_param = re.compile(
         r"^.* model: NPOTELECOM (?P<platform>.+) kernel: (?P<kernel>.+) software: (?P<version>.*) machine:.*",
         re.IGNORECASE,
@@ -42,7 +42,7 @@ class Script(BaseScript):
                 attributes["kernel"] = kernel
         return platform, version, attributes
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         oid = self.snmp.get("1.3.6.1.2.1.1.1.0")
         platform, version, attributes = self.normalize_param(oid)
         return {

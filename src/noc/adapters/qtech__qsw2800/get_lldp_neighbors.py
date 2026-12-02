@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_int = re.compile(
         r"^Port name\s+:\s+(?P<interface>.+)\n"
@@ -32,7 +32,7 @@ class Script(BaseScript):
 
     rx_mac = re.compile(r"^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         result = []
         try:
             lldp = self.cli("show lldp neighbors interface")

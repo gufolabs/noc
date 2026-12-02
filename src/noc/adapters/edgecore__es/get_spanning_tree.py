@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_spanning_tree import Script as BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_section = re.compile(r"^(?:-----*|\s*)\n", re.MULTILINE | re.DOTALL)
     rx_invalid_desg = re.compile(r"\.\d\.")
@@ -123,7 +123,7 @@ class Script(BaseScript):
             instance["interfaces"].append(iface)
         return instance
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetSpanningTree:
         r = self.cli("show spanning-tree")
         g = self.iter_blocks(r)
         _, cfg = next(g)

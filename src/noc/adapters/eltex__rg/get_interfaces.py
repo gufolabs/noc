@@ -10,16 +10,16 @@ from collections import defaultdict
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexRGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexRGProfile]):
     name = "Eltex.RG.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     INTERFACE_TYPES = {
         1: "other",
@@ -68,7 +68,7 @@ class Script(BaseScript):
             if s:
                 s[name] = f(v)
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaces]:
         # v = self.scripts.get_interface_status_ex()
         index = self.scripts.get_ifindexes()
         # index = self.get_ifindexes()

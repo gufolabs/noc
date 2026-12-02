@@ -295,7 +295,7 @@ class Site:
             return r
 
         # NOC modules
-        from noc.sa.interfaces.base import DictParameter
+        from noc.core.interface.parameter import DictParameter
 
         from .access import PermissionDenied
 

@@ -10,24 +10,24 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import BrocadeCERADVProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BrocadeCERADVProfile]):
     """
     Brocade.CER-ADV.get_version
     """
 
     name = "Brocade.CER-ADV.get_version"
-    interface = IGetVersion
     rx_sw_ver = re.compile("IronWare\\s:\\sVersion\\s(?P<version>\\S+)", re.MULTILINE | re.DOTALL)
     rx_hw_ver = re.compile("System:\\sNetIron\\s(?P<version>\\S+)", re.MULTILINE | re.DOTALL)
     rx_snmp_ver = re.compile(
         "Brocade\\sNetIron\\s(?P<platform>\\S+)\\,.*Version\\s+V(?P<version>\\S+).+$"
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0")

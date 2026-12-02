@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[SupertelK2XProfile]):
     name = "Supertel.K2X.get_spanning_tree"
-    interface = IGetSpanningTree
 
     TIMEOUT = 240
     rx_port = re.compile(
@@ -266,7 +266,7 @@ class Script(BaseScript):
             I["interfaces"] = interfaces[I["id"]]
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         v = self.cli("show spanning-tree")
         if "Spanning tree enabled mode STP" in v:
             return self.process_pvst(v, proto="STP", sep="###### STP ")

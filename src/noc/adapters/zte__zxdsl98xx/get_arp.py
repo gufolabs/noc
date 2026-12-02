@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL98xx.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ZTEZXDSL98xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ZTEZXDSL98xxProfile]):
     name = "ZTE.ZXDSL98xx.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^\s*(?P<ip>\d+\S+\d+)\s+(?P<mac>([0-9A-F]{2}-){5}[0-9A-F]{2})\s+", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetARPItem]:
         r = []
         v = self.cli("show arp")
         r.extend(

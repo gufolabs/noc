@@ -10,13 +10,13 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DES3200
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[DLinkDxSProfile]):
     name = "DLink.DxS.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
     rx_link_ok = re.compile(
         r"^\s*(?P<interface>\d+([\/:]\d+)?)\s+(FE|GE|10GE|1000BASE\-T|10GBASE-R)\s+"
         r"(?:Link Up\s+OK|Link Down\s+ShutDown)\s+(?P<length>\d+)",
@@ -59,7 +59,7 @@ class Script(BaseScript):
             }
         return {"pair": pair, "status": st, "distance_cm": 0}
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         if self.match_version(DES3200, version__lte="1.33-B009"):
             self.variance = 3000

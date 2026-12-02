@@ -12,7 +12,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class MikroTikRouterOSProfile(BaseProfile):
     name = "MikroTik.RouterOS"
 
     command_submit = b"\r"
@@ -92,13 +92,13 @@ class Profile(BaseProfile):
     @classmethod
     def get_interface_type(cls, name: str) -> str:
         """
-        >>> Profile().get_interface_type("sfp-sfpplus1,VLANS")
+        >>> MikroTikRouterOSProfile().get_interface_type("sfp-sfpplus1,VLANS")
         'physical'
-        >>> Profile().get_interface_type("ether2,VLANS")
+        >>> MikroTikRouterOSProfile().get_interface_type("ether2,VLANS")
         'physical'
-        >>> Profile().get_interface_type("ether3")
+        >>> MikroTikRouterOSProfile().get_interface_type("ether3")
         'physical'
-        >>> Profile().get_interface_type("vlan13")
+        >>> MikroTikRouterOSProfile().get_interface_type("vlan13")
         'SVI'
         """
         return cls.INTERFACE_TYPES.get(name[:4], "other")

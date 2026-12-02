@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP.get_license
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlicense import Any, BaseGetLicense
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetlicense import IGetLicense
+
+from .profile import EltexLTPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLicense[EltexLTPProfile]):
     name = "Eltex.LTP.get_license"
-    interface = IGetLicense
 
     rx_line = re.compile(r"^\s+(?P<name>.+\S):\s+(?P<inst>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> dict[str, Any]:
         r = {}
         for match in self.rx_line.finditer(self.cli("show license")):
             inst = match.group("inst")

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[HPComwareProfile]):
     name = "HP.Comware.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s+(?P<count>\d+) packet\(s\) transmitted\n"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = "ping"
         if count:
             cmd += f" -c {int(count)}"

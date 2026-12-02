@@ -5,18 +5,17 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Alstec24xxProfile]):
     name = "Alstec.24xx.get_version"
-    interface = IGetVersion
     always_prefer = "S"
     cache = True
 
@@ -40,7 +39,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             platform = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.3.0", cached=True)
             serial = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.4.0", cached=True)
@@ -58,7 +57,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show sysinfo", cached=True)
         match = self.rx_ver.search(v)
         if match:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_cdp_neighbors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoSMBProfile]):
     name = "Cisco.SMB.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
     rx_entry = re.compile(
         r"Device-ID:\s*(?P<device_id>\S+).+?"
         r"Interface: (?P<local_interface>\S+),\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

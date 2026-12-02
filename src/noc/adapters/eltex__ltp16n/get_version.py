@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(
@@ -30,7 +30,7 @@ class Script(BaseScript):
         r"Eltex (?P<platform>\S+): software version (?P<version>\S+\s+build\s+\d+)\s+.+"
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         oids = self.snmp.get(mib["SNMPv2-MIB::sysObjectID", 0], cached=True)
         oids = oids.split(".")[8]
         oids = self.profile.get_platform(oids)
@@ -48,7 +48,7 @@ class Script(BaseScript):
             "attributes": {"HW version": hardware, "Serial Number": serial},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         try:
             plat = self.cli("show system environment", cached=True)
 

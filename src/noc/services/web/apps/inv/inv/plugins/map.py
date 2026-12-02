@@ -10,18 +10,18 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.config import config
-from noc.gis.map import map
-from noc.gis.models.layer import Layer
-from noc.gis.models.layerusersettings import LayerUserSettings
-from noc.inv.models.object import Object, ObjectAttr
-from noc.inv.models.objectmodel import ObjectModel
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     DocumentParameter,
     FloatParameter,
     StringParameter,
     UnicodeParameter,
 )
+from noc.gis.map import map
+from noc.gis.models.layer import Layer
+from noc.gis.models.layerusersettings import LayerUserSettings
+from noc.inv.models.object import Object, ObjectAttr
+from noc.inv.models.objectmodel import ObjectModel
 from noc.sa.models.managedobject import ManagedObject
 
 from .base import InvPlugin

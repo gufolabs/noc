@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[EltexLTEProfile]):
     name = "Eltex.LTE.get_mac_address_table"
-    interface = IGetMACAddressTable
     cache = True
 
     rx_olt = re.compile(
@@ -30,7 +30,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         """
         I do not know, how parse this

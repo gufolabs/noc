@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_fqdn"
-    interface = IGetFQDN
 
     always_prefer = "S"
 
@@ -24,7 +24,7 @@ class Script(BaseScript):
     rx_hostname_lldp = re.compile(r"^\s*System name\s+:\s*(?P<hostname>\S+)", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain[ \-]name\s+(?P<domain>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         if self.has_capability("Network | LLDP"):
             with suppress(self.CLISyntaxError):
                 v2 = self.cli("display lldp local | include System name")

@@ -2,7 +2,7 @@
 # Vendor: Raisecom
 # OS:     RCIOS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class RaisecomRCIOSProfile(BaseProfile):
     name = "Raisecom.RCIOS"
 
     pattern_username = rb"^([Uu]ser ?[Nn]ame|[Ll]ogin): ?"

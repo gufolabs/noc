@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5300.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import HuaweiMA5300Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HuaweiMA5300Profile]):
     name = "Huawei.MA5300.get_interfaces"
-    interface = IGetInterfaces
     keep_cli_session = False
 
     rx_iface_sep = re.compile(r"^ Vlan ID", re.MULTILINE | re.IGNORECASE)
@@ -47,7 +47,7 @@ class Script(BaseScript):
     rx_mtu = re.compile(r"^\s*The Maximum Transmit Unit is (?P<mtu>\d+)", re.MULTILINE)
     rx_mac = re.compile(r"Hardware address is (?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         vlan_table = []
         for vlan_entry in self.cli("show vlan all").split("\n\n"):

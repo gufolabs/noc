@@ -6,16 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_vlans"
-    interface = IGetVlans
     always_prefer = "S"
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         r = []
         pmib = self.profile.get_pmib(self.scripts.get_version())
         if pmib is None:
@@ -30,7 +30,7 @@ class Script(BaseScript):
         )
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         vlans = self.profile.get_vlans(self)
         r.extend({"vlan_id": v["vlan_id"], "name": v["vlan_name"]} for v in vlans)

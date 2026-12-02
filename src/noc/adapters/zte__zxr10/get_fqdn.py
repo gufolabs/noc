@@ -1,16 +1,18 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXR10.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import ZTEZXR10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[ZTEZXR10Profile]):
     name = "ZTE.ZXR10.get_fqdn"
-    interface = IGetFQDN
     always_prefer = "S"

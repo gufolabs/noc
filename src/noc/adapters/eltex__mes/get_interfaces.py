@@ -11,15 +11,18 @@ import time
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.comp import smart_text
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.mib import mib
 from noc.core.text import parse_table
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexMESProfile]):
     """
     Eltex.MES.get_interfaces
     @todo: VRF support
@@ -32,7 +35,6 @@ class Script(BaseScript):
 
     name = "Eltex.MES.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     TIMEOUT = 300
     MAX_REPETITIONS = 20
@@ -137,7 +139,7 @@ class Script(BaseScript):
                 name_ifindex[sname] = {"sifindex": ifindex[1], "smac": smac}
         return name_ifindex
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         # Stack numbers for filter
         self._chassis_filter = None
         if self.is_3124:
@@ -173,13 +175,13 @@ class Script(BaseScript):
             interfaces[0]["interfaces"].append(iface)
         return interfaces
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetInterfaces]:
         if self.is_3124:
             # Model 3124/3124F high CPU utilization if use CLI
             self.always_prefer = "S"
         return super().execute()
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         d = {}
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

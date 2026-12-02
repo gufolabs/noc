@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[OSLinuxProfile]):
     name = "OS.Linux.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_vlan = re.compile(r"^(?P<interface>\S+)\s+\|+\s+(?P<vlan>\d+)\s+\|+\s+\S+$", re.MULTILINE)
     rx_bridge = re.compile(
@@ -26,7 +26,7 @@ class Script(BaseScript):
         r"^\s*(?P<port>\d+)\s+(?P<mac>\S+)\s+(no|yes)\s+(?P<type>\S+)$", re.MULTILINE
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         vlans = {}
         for vl in self.rx_vlan.finditer(self.cli("cat /proc/net/vlan/config")):
             vlan_id = vl.group("vlan")

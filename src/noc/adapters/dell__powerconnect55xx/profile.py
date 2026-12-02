@@ -3,7 +3,7 @@
 # OS:     Powerconnect55xx
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DellPowerconnect55xxProfile(BaseProfile):
     name = "Dell.Powerconnect55xx"
 
     pattern_username = rb"[Uu]ser( [Nn]ame)?:"

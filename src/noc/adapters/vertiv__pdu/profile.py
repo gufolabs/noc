@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class VertivPDUProfile(BaseProfile):
     name = "Vertiv.PDU"
 
     INTERFACE_TYPES = {

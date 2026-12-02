@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(r"(?P<interface>\S+)\s+is\s+(?P<status>Up|Down)")
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
@@ -34,7 +34,7 @@ class Script(BaseScript):
             return r
         return []
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         v = self.profile.get_interfaces_list(self)
         if interface:

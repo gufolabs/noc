@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.comp import smart_text
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_interfaces"
-    interface = IGetInterfaces
 
     rx_line = re.compile(
         r"\w*=+\s+(GigabitEthernet|TenGigabitEthernet|AggregatePort)", re.MULTILINE
@@ -59,7 +59,7 @@ class Script(BaseScript):
         "Vl": "SVI",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         try:
             c_proto = self.cli("show ip protocols")
         except self.CLISyntaxError:

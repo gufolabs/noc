@@ -10,15 +10,15 @@ import re
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_interfaces"
-    interface = IGetInterfaces
     rx_vlan = re.compile(
         r" *(?P<vid>\d+)[ ]*(?P<vname>\S+)\n[ 0-9\n]+"
         r" +(?P<vstatus>enabled|disabled)[ 0-9]+\n([ \-xnf]+)\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_mac = re.compile(r"MAC\saddress:\s(?P<mac>\S+)\s*", re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Management ip interface
         ipif = self.cli("ip show")
         mgmt_vlan = self.cli("switch vlan cpu show")

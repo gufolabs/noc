@@ -2,7 +2,7 @@
 # Vendor: IRE-Polus
 # OS:     Taros
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,6 +10,6 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class IREPolusTarosProfile(BaseProfile):
     name = "IRE-Polus.Taros"
     matchers = {"is_BS": {"platform": {"$regex": "BS"}}, "is_EAU": {"platform": {"$regex": "EAU"}}}

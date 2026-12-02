@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[EltexMESProfile]):
     name = "Eltex.MES.get_switchport"
-    interface = IGetSwitchport
 
     TIMEOUT = 240
 
@@ -26,7 +26,7 @@ class Script(BaseScript):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TODO
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []
@@ -138,7 +138,7 @@ class Script(BaseScript):
                 write = False
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetSwitchportItem]:
         # Model 3124/3124F high CPU utilization if use CLI
         if self.is_3124 and self.has_snmp():
             return self.execute_snmp()

@@ -6,17 +6,17 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.script.http.base import HTTPError
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import DLinkDIRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDIRProfile]):
     name = "DLink.DIR.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> GetVersion:
         baseURL = "/cliget.cgi?cmd="
         r = {"vendor": "DLink", "platform": "DIR Undefined", "version": ""}
 

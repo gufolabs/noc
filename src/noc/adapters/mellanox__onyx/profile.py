@@ -2,7 +2,7 @@
 # Vendor: Mellanox
 # OS:     Onyx
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class MellanoxOnyxProfile(BaseProfile):
     name = "Mellanox.Onyx"
     pattern_username = rb"^[Ll]ogin: "
     pattern_more = [

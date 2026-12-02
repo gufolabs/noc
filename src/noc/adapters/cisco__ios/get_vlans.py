@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[CiscoIOSProfile]):
     name = "Cisco.IOS.get_vlans"
-    interface = IGetVlans
 
     #
     # Extract vlan information
@@ -86,7 +86,7 @@ class Script(BaseScript):
     #
     #  Other
     #
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         if self.is_5350:
             return self.execute_vlans()
         if self.is_vlan_switch:
@@ -104,7 +104,7 @@ class Script(BaseScript):
             return self.extract_vlans(vlans)
         raise self.NotSupportedError
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetVlansItem]:
         r = []
         for vlan_index, vlan_state, vlan_name in self.snmp.get_tables(
             [mib["CISCO-VTP-MIB::vtpVlanState"], mib["CISCO-VTP-MIB::vtpVlanName"]]

@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class IskratelMBANProfile(BaseProfile):
     name = "Iskratel.MBAN"
 
     # Iskratel do not have "enable_super" command

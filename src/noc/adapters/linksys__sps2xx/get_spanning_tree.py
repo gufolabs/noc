@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_mode = re.compile(r"^\s*Spanning tree enabled mode (?P<mode>\S+)")
     rx_mstp = re.compile(
@@ -54,7 +54,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

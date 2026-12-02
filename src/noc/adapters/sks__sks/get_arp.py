@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[SKSSKSProfile]):
     name = "SKS.SKS.get_arp"
-    interface = IGetARP
     rx_line1 = re.compile(
         r"^vlan \d+\s+(?P<interface>\S+)\s+"
         r"(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<mac>\S+)\s+\S+\s*$",
@@ -28,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetARPItem]:
         r = []
         c = self.cli("show arp")
         for match in self.rx_line1.finditer(c):

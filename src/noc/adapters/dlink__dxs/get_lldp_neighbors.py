@@ -9,7 +9,12 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.comp import smart_text
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -37,15 +42,13 @@ from noc.core.lldp import (
 from noc.core.mac import MAC
 
 # NOC modiles
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin, render_mac, render_utf8
-from noc.sa.interfaces.base import IPv4Parameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DLinkDxSProfile]):
     name = "DLink.DxS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_descr_newlines = re.compile(r"\n\s{49}")
     rx_caps_spaces = re.compile(r"\s{49,50}")
@@ -125,7 +128,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",
@@ -183,7 +186,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote_ports mode normal")

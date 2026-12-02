@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGainACE24.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import NateksFlexGainACE24Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NateksFlexGainACE24Profile]):
     name = "Nateks.FlexGainACE24.get_version"
     cache = True
-    interface = IGetVersion
 
     # FlexGain ACE24 N.3.23.i1000.ADSL2+.A
     rx_ver = re.compile(
@@ -44,7 +44,7 @@ class Script(BaseScript):
     #  r".*SN                 : S/N: (?P<sn>[^ ,]+)\n"
     #  , re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = ""
         v = self.cli("get system info", cached=True)
 

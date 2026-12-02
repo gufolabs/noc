@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_local_users"
-    interface = IGetLocalUsers
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("show user-account | no-more")
         r = []
         cu = {}

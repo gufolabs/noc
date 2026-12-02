@@ -1,24 +1,24 @@
 # ---------------------------------------------------------------------
 # OS.Linux.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[OSLinuxProfile]):
     name = "OS.Linux.get_config"
-    interface = IGetConfig
 
     always_prefer = "С"
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         config = ""
         sstring = "-----BEGIN CONFIG BLOCK-----"
         estring = "-----END CONFIG BLOCK-----"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_inventory"
-    interface = IGetInventory
 
     rx_iface = re.compile(r"^(?P<ifname>\S+)\s+(?:UP|DOWN)\s+(?:UP|DOWN)", re.MULTILINE)
     rx_ifunit = re.compile(r"(?P<iftype>\D+)(?P<ifunit>\d+\S*)")
@@ -65,7 +65,7 @@ class Script(BaseScript):
                 r.append(xcvr)
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         if self.is_iscom2624g:
             return self.execute_iscom2624g()
         v = self.scripts.get_version()

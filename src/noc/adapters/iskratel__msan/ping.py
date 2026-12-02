@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[IskratelMSANProfile]):
     name = "Iskratel.MSAN.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s*(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
@@ -30,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self, address):
+    def execute(self, address) -> Ping:
         cmd = f"ping {address}"
         s = self.cli(cmd)
         match = self.rx_result.search(s)

@@ -9,6 +9,11 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -36,15 +41,13 @@ from noc.core.lldp import (
 )
 
 # NOC modiles
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.base import IPv4Parameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_newlines = re.compile(r"\n\s*")
     rx_entity = re.compile(
@@ -59,7 +62,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         has_if_range = False
         v = self.cli("show interfaces status")

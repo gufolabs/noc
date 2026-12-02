@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------------
-# noc.sa.interfaces test
+# noc.core.adapters test
 # ----------------------------------------------------------------------
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
@@ -12,7 +12,7 @@ import datetime as dt
 import pytest
 
 # NOC modules
-from noc.sa.interfaces.base import (
+from noc.core.interface.parameter import (
     ASNParameter,
     BooleanParameter,
     ColorParameter,

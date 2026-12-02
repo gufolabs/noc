@@ -2,7 +2,7 @@
 # Vendor: ECI http://www.ecitele.com/
 # OS:     SAM
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ECISAMProfile(BaseProfile):
     name = "ECI.SAM"
 
     pattern_username = rb"^[Ll]ogin :"

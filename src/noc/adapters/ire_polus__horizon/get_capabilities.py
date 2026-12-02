@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import IREPolusHorizonProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_capabilities"
 
     def execute_platform_cli(self, caps):

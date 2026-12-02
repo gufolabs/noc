@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.SCOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import CiscoSCOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[CiscoSCOSProfile]):
     name = "Cisco.SCOS.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^NAME: \"(?P<name>[^\"]+)\", DESCR: \"(?P<descr>[^\"]+)\"\s*\n"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         v = self.cli("show inventory raw")
         for match in self.rx_item.finditer(v):

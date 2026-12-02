@@ -1,20 +1,19 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[CiscoIOSProfile]):
     name = "Cisco.IOS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^Success rate is \d+ percent \((?P<success>\d+)/(?P<count>\d+)\)"
         r"(, round-trip min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)"
@@ -22,7 +21,9 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping ip {address}"
         if count:
             cmd += f" count {int(count)}"

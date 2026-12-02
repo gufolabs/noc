@@ -10,17 +10,17 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import _3ComSuperStack3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[_3ComSuperStack3Profile]):
     name = "3Com.SuperStack3.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_line = re.compile(r"^(?P<interface>\d+\:\d+)\s+(?P<status>Active|Inactive)", re.MULTILINE)
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,14 +10,14 @@ import re
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
     name = "Cisco.IOS.get_mpls_vpn"
-    interface = IGetMPLSVPN
     cache = True
 
     rx_line = re.compile(
@@ -111,7 +111,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMPLSVPNItem]:
         vpns = []
         if self.capabilities.get("Network | LDP"):
             vpns += self.get_mpls_vpn()
@@ -324,7 +324,7 @@ class Script(BaseScript):
                 r[conf_id]["rt_import"].append(vrf_rt)
         return list(r.values())
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetMPLSVPNItem]:
         r = self.execute_snmp_mpls_mib()
         if r:
             return r

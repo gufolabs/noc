@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HPComwareProfile]):
     name = "HP.Comware.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"^(?P<vendor>HP|HPE|)\s*(?P<ver>\S+) Software, Version (?P<version>.+)$", re.MULTILINE
@@ -38,7 +38,7 @@ class Script(BaseScript):
     rx_snmp_sw_version = re.compile(r"Software Version (?P<version>(?:\d+.?)+),?")
     rx_snmp_platform = re.compile(r"(?:HPE\s+)?(?P<platform>.+Switch)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         platform = "Comware"
         version = "Unknown"
         s = ""
@@ -72,7 +72,7 @@ class Script(BaseScript):
             r["attributes"]["Serial Number"] = s
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         # v, _ = v.splitlines()
         match = self.rx_snmp_sw_version.search(v)

@@ -1,18 +1,18 @@
 # ---------------------------------------------------------------------
 # Axis.VAPIX.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import AxisVAPIXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[AxisVAPIXProfile]):
     name = "Axis.VAPIX.get_local_users"
-    interface = IGetLocalUsers
 
     axpairs = {"axadmin": "superuser", "axoper": "operator", "axview": "view"}
 
@@ -23,7 +23,7 @@ class Script(BaseScript):
                 self.userlist.append(user)
                 self.r.append({"username": user, "class": userclass})
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         self.r = []
         self.userlist = []
 

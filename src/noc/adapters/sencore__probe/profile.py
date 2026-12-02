@@ -2,7 +2,7 @@
 # Vendor: Sencore
 # OS:     Probe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2008 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,5 +11,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SencoreProbeProfile(BaseProfile):
     name = "Sencore.Probe"

@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Terayon.BW.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import TerayonBWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[TerayonBWProfile]):
     name = "Terayon.BW.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<interface>\d+\S*)\s+(?P<type>\S+)\s+(?P<mtu>\d+)\s+\d+\s+"
@@ -32,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interfaces", cached=True)
         for match in self.rx_sh_int.finditer(v):

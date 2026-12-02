@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import LLDP_CHASSIS_SUBTYPE_MAC, LLDP_PORT_SUBTYPE_MAC
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_port = re.compile(
         r"^Port ID : (?P<port>\S+)\s*\n"
@@ -41,7 +41,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",

@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^vlan \d+\s+(?P<interface>(?:\d/)?[ge]\d+)\s+(?P<ip>\S+)\s+(?P<mac>[\d:a-f]+)\s+"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         s = self.cli("show arp")
         r = []
         for l in s.split("\n"):

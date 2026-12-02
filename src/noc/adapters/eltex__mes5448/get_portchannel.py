@@ -1,23 +1,23 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_portchannel"
-    interface = IGetPortchannel
 
     TYPES = {"Dyn.": "L", "Stat": "S"}
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         interface = {}
         for i in parse_table(self.cli("show port-channel all")):

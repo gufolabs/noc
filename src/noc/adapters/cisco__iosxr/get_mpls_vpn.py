@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_mpls_vpn"
-    interface = IGetMPLSVPN
 
     rx_vrf = re.compile(r"^VRF\s+(?P<name>[^;]+);\s+RD\s+(?P<rd>[^;]+);.+$")
 
@@ -24,7 +24,7 @@ class Script(BaseScript):
             return s.strip().lower() == "not set"
         return False
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetMPLSVPNItem]:
         vpns = []
         v = self.cli("show vrf all detail")
         current = None

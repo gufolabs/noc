@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_arp"
-    interface = IGetARP
     rx_line_4612 = re.compile(
         r"(?P<ip>\d+\.\S+)\s+(?P<mac>[0-9a-f]\S+)\s+\S+\s+(?P<interface>\d+)$",
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         if self.is_platform_4612:
             # return self.cli("show arp",list_re=self.rx_line_4612)
             arp = self.cli("show arp")

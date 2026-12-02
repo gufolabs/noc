@@ -16,10 +16,10 @@ from bson import ObjectId
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import StringParameter
 from noc.inv.models.modelinterface import ModelInterface
 from noc.inv.models.object import Object
 from noc.inv.models.objectmodel import ObjectModel
-from noc.sa.interfaces.base import StringParameter
 from noc.sa.models.managedobject import ManagedObject
 
 from .base import InvPlugin

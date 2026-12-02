@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BrocadeADXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BrocadeADXProfile]):
     name = "Brocade.ADX.get_interfaces"
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<interface>\S+?)\s+(?P<admin_status>Up|Down)\s+"
@@ -38,7 +38,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         shrunvlan = self.cli("sh running-config vlan | excl tag-type")
         tagged = {}

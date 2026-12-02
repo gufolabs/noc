@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZhoneMXKProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZhoneMXKProfile]):
     name = "Zhone.MXK.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ifbase = re.compile(r"^(\d+-\S+-\d+-\d+)/\S+$", re.MULTILINE)
     rx_ifbase1 = re.compile(r"^(\d+/\S+/\d+/\d+)/\S+$", re.MULTILINE)
@@ -59,7 +59,7 @@ class Script(BaseScript):
     )
     rx_vlan_ipobridge = re.compile(r"^ipobridge-(?P<vlan_id>\d+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         mac = ""
         v = self.cli("eeshow card a", cached=True)

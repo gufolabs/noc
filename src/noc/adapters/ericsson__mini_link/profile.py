@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EricssonMINILINKProfile(BaseProfile):
     name = "Ericsson.MINI_LINK"
 
     pattern_more = [(rb"^---(more)---", b"\n")]

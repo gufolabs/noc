@@ -1,17 +1,19 @@
 # ----------------------------------------------------------------------
 # Eltex.MES5448.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "Eltex.MES5448.get_metrics"
+    interface = IGetMetrics
 
     def get_sensor_name(self):
         sensors = {}

@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version1 = re.compile(r"^SW version+\s+(?P<version>\S+)", re.MULTILINE)
@@ -30,7 +30,7 @@ class Script(BaseScript):
 
     platforms = {"1466": "WGSD-1022", "89": "WGSD-1022", "89.1.1": "WGSD-1022"}
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

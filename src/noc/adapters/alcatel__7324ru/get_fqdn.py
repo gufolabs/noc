@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Alcatel.7324RU.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_fqdn"
-    interface = IGetFQDN

@@ -9,11 +9,12 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ECIHiFOCuSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ECIHiFOCuSProfile]):
     """
     shelfType:rs
     1-SAM_120
@@ -36,7 +37,6 @@ class Script(BaseScript):
 
     name = "ECI.HiFOCuS.get_version"
     cache = True
-    interface = IGetVersion
     reuse_cli_session = False
     keep_cli_session = False
     always_prefer = "S"
@@ -68,7 +68,7 @@ class Script(BaseScript):
         25: "HF F52",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # Get shelf
         r = self.snmp.getnext("1.3.6.1.4.1.1286.1.3.3.5.2.3.1.5", only_first=True)
         _oid, shelf_type = r[0]
@@ -83,7 +83,7 @@ class Script(BaseScript):
             # "attributes": {"cardtype": cardtype},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         try:
             c = self.cli("EXISTSH ALL")
             match = self.rx_platform.search(c)

@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(r"^\S+\s(?P<vlan_id>\d+)\,\sName\s(?P<name>[A-Za-z0-9\-\_]+?),.+$")
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlans")
         r = []
         # Replace to findall

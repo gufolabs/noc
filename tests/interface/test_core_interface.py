@@ -26,6 +26,8 @@ from typing import Any
 import pytest
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetslaprobes import IGetSLAProbes
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import (
     DiscriminatorParameter,
@@ -40,8 +42,6 @@ from noc.core.interface.parameter import (
     ORParameter,
     StringParameter,
 )
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
 
 
 def test_or_parameter() -> None:
@@ -233,7 +233,7 @@ def test_interface_clean_none_skipped() -> None:
 
 def test_interface_script_clean_result_with_profile() -> None:
     # NOC modules
-    from noc.sa.interfaces.types import IfName
+    from noc.core.adapters.types import IfName
 
     class IIfName(BaseInterface):
         returns = IfName

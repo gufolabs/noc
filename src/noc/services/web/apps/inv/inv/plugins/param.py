@@ -13,8 +13,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.cm.models.configurationparam import ConfigurationParam
+from noc.core.adapters.base import DictListParameter, StringListParameter, StringParameter
 from noc.inv.models.object import Object
-from noc.sa.interfaces.base import DictListParameter, StringListParameter, StringParameter
 
 from .base import InvPlugin
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.MSPU.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import AlstecMSPUProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[AlstecMSPUProfile]):
     name = "Alstec.MSPU.ping"
-    interface = IPing
 
     rx_line = re.compile(r"(?P<count>\d+) packets transmitted, (?P<success>\d+) received,")
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping {address}"
         if count is not None:
             cmd += f" count {int(count)}"

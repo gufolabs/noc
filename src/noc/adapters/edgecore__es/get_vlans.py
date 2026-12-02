@@ -10,15 +10,16 @@ import operator
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import EdgeCoreESProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_vlans"
     cache = True
-    interface = IGetVlans
 
     rx_vlan_line_4626 = re.compile(r"^\s*(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+", re.MULTILINE)
     rx_vlan_line_4612 = re.compile(
@@ -31,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         # Get VLAN names
         result = []
         for oid, v in self.snmp.getnext(
@@ -41,7 +42,7 @@ class Script(BaseScript):
             result.append({"vlan_id": int(o), "name": v.strip().rstrip("\x00")})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         vlans = self.cli("show vlan")
         # ES4626 = Cisco Style

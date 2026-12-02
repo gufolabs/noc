@@ -10,19 +10,19 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[SupertelK2XProfile]):
     name = "Supertel.K2X.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(
         r"^\s*(?P<vlan>\d+)\s+(?P<name>.+?)\s+(\S+|)\s+\S+\s+(\S+ \S+|\S+)\s*$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

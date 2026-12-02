@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^(?P<vlan_id>\d+)\s+", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         vlans = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):

@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import PlanarSDO3000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[PlanarSDO3000Profile]):
     name = "Planar.SDO3000.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^\s+MAC Address:\s+(?P<mac>\S+)$", re.MULTILINE)
 

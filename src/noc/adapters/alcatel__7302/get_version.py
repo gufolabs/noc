@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Alcatel7302Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Alcatel7302Profile]):
     name = "Alcatel.7302.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_sys = re.compile(r"actual-type\s*?:\s*(?P<platform>.+?)\s*$", re.MULTILINE)
     rx_slots = re.compile(r"slot count\s*:\s*(?P<slot_count>\d+)")
@@ -34,7 +34,7 @@ class Script(BaseScript):
         21: "7302",
     }  # show equipment slot for 7302 with one control plate return 19 slots
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         self.cli("environment inhibit-alarms mode batch", ignore_errors=True)
         try:
             v = self.cli("show equipment slot", cached=True)
@@ -88,7 +88,7 @@ class Script(BaseScript):
         "NFXS-B": "7330",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.637.61.1.23.2.1.4.17")
         platform = self.rack_map.get(v, "7302")
         v = self.snmp.get("1.3.6.1.4.1.637.61.1.23.2.1.3.1")

@@ -1,23 +1,23 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[GenericHostProfile]):
     name = "Generic.Host.get_fqdn"
-    interface = IGetFQDN
 
     SNMP_SYSNAME_OID = mib["SNMPv2-MIB::sysName", 0]
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> str:
         # sysName.0
         v = self.snmp.get(self.get_sysname_oid())
         if v:

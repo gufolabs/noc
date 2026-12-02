@@ -1,18 +1,18 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
 
     s_map = {
         "noarp": "incomplete",
@@ -23,7 +23,7 @@ class Script(BaseScript):
         "probe": "probe",
     }
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
         try:
             v = self.cli_detail("/ipv6 neighbor print detail without-paging")
         except self.CLISyntaxError:

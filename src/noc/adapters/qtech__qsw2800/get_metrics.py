@@ -1,13 +1,14 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 from .oidrules.enterprise import EnterpriseRule
 from .oidrules.slot import SlotRule
@@ -15,6 +16,7 @@ from .oidrules.slot import SlotRule
 
 class Script(GetMetricsScript):
     name = "Qtech.QSW2800.get_metrics"
+    interface = IGetMetrics
 
     OID_RULES = [SlotRule, EnterpriseRule]
     BASE_DOM_OID = "1.3.6.1.4.1.27514.100.30.1.1"

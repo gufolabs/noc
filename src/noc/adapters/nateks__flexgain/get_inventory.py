@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.get_inventory"
-    interface = IGetInventory
 
     rx_chassis = re.compile(
         r"^\s+Card Model\s*:.*\n"
@@ -44,7 +44,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         v = self.cli("show system inventory")
         match = self.rx_chassis.search(v)

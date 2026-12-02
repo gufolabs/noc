@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # AddPac.APOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AddPacAPOSProfile
 
 rx_ver = re.compile(
     r"(?P<platform>\S+) System software Revision (?P<version>\S+)",
@@ -18,12 +19,11 @@ rx_ver = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AddPacAPOSProfile]):
     name = "AddPac.APOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version")
         match = rx_ver.search(v)
         return {

@@ -9,9 +9,9 @@
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import DocumentParameter, ListOfParameter
 from noc.core.i18n import t
 from noc.inv.models.unknownmodel import UnknownModel
-from noc.sa.interfaces.base import DocumentParameter, ListOfParameter
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

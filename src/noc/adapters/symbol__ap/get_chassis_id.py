@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Symbol.AP.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import SymbolAPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[SymbolAPProfile]):
     name = "Symbol.AP.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^Base ethernet MAC address is (?P<mac>\S+)", re.MULTILINE)

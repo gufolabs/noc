@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_if_name = re.compile(r"^(?P<ifname>\S+): flags=[0-9a-f]+<\S+> metric \d+ mtu \d+$")
 
     rx_if_status = re.compile(
         r"^\tstatus: (?P<status>active|no carrier|inserted|no ring|associated|running)$"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         for s in self.cli("ifconfig -v", cached=True).splitlines():
             match = self.rx_if_name.search(s)

@@ -1,25 +1,25 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBSv1.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import RotekRTBSv1Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_version"
     cache = True
-    interface = IGetVersion
     reuse_cli_session = False
     keep_cli_session = False
     always_prefer = "S"
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         oid = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         platform = f"{oid.split(' ')[0].strip()}.{oid.split(' ')[1].strip()}"
         version = oid.split(" ")[2].strip()
@@ -32,7 +32,7 @@ class Script(BaseScript):
             # "HW version": hwversion}
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         try:
             c = self.cli("show software version")
         except self.CLISyntaxError:

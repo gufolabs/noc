@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import PlanarSDO3000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[PlanarSDO3000Profile]):
     name = "Planar.SDO3000.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ipaddr = re.compile(r"Current IP address:\s+(?P<ip>\S+)")
     rx_mask = re.compile(r"\s+<3>\. Subnet mask:\s+(?P<mask>\S+)\s+")
@@ -48,7 +48,7 @@ class Script(BaseScript):
             )
         return ports
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         iface = []
         cmd = self.scripts.get_chassis_id()
         mac = cmd[0]["first_chassis_mac"]
@@ -90,7 +90,7 @@ class Script(BaseScript):
         iface += self.get_phys_ports()
         return [{"interfaces": iface}]
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         cmd = self.scripts.get_chassis_id()
         mac = cmd[0]["first_chassis_mac"]
         ipaddr = self.snmp.get("1.3.6.1.4.1.32108.1.7.4.1.1.0")  # PLANAR-sdo3002-MIB::currentIP

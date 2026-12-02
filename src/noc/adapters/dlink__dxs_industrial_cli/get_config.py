@@ -5,18 +5,17 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
 from noc.core.script.error import CLIOperationError
-from noc.sa.interfaces.igetconfig import IGetConfig
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, policy="r"):
+    def execute_cli(self, policy="r") -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         if policy == "s":
             config = self.cli("show startup-config")

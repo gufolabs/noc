@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[HPComwareProfile]):
     name = "HP.Comware.get_local_users"
-    interface = IGetLocalUsers
 
     rx_line = re.compile(
         r"^\s*The contents of local user (?P<username>\S+):\n"
@@ -35,7 +34,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         return [
             {
                 "username": match.group("username"),

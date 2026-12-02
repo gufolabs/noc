@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[HPProCurveProfile]):
     name = "HP.ProCurve.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_system_id = re.compile(r"System ID\s*:\s*(?P<system_id>\S+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLACPNeighbors]:
         v = self.cli("show lacp")
         p_map = {}
         for r in parse_table(v):

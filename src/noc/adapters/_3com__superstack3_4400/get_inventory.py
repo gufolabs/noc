@@ -1,20 +1,20 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3_4400.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import _3ComSuperStack34400Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[_3ComSuperStack34400Profile]):
     name = "3Com.SuperStack3_4400.get_inventory"
-    interface = IGetInventory
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         v = self.profile.get_hardware(self)
         return [
             {

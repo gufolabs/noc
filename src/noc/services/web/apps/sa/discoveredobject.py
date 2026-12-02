@@ -10,15 +10,15 @@ from django.http import HttpRequest
 from mongoengine.queryset import Q
 
 # NOC modules
-from noc.core.i18n import t
-from noc.core.ip import IP
-from noc.core.validators import is_ipv4_prefix
-from noc.main.models.modeltemplate import ModelTemplate
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     ListOfParameter,
     StringListParameter,
     StringParameter,
 )
+from noc.core.i18n import t
+from noc.core.ip import IP
+from noc.core.validators import is_ipv4_prefix
+from noc.main.models.modeltemplate import ModelTemplate
 from noc.sa.models.discoveredobject import CheckStatus, DataItem, DiscoveredObject
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.state import StateMixin

@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+# NOC modules
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[NAGSNRProfile]):
     name = "NAG.SNR.get_mac_address_table"
-    interface = IGetMACAddressTable

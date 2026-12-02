@@ -2,7 +2,7 @@
 # Vendor: Nateks
 # OS:     FlexFain
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 """
@@ -13,7 +13,7 @@ Test in FlexGain ACE24 DSLAM
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NateksFlexGainACE24Profile(BaseProfile):
     name = "Nateks.FlexGainACE24"
     pattern_more = [(rb"^Login Successful------", b"\n\r")]
     pattern_syntax_error = (

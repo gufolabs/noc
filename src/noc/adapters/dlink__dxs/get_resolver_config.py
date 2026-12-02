@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetresolverconfig import IGetResolverConfig
+from noc.core.adapters.igetresolverconfig import BaseGetResolverConfig, GetResolverConfig
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetResolverConfig[DLinkDxSProfile]):
     name = "DLink.DxS.get_resolver_config"
-    interface = IGetResolverConfig
     rx_res = re.compile(r"\s*(?P<server>\d+\S+)")
 
-    def execute(self):
+    def execute(self) -> GetResolverConfig:
         try:
             s = self.cli("show name_server")
         except self.CLISyntaxError as e:

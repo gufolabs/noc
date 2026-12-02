@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import _3ComSuperStack34500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[_3ComSuperStack34500Profile]):
     name = "3Com.SuperStack3_4500.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(

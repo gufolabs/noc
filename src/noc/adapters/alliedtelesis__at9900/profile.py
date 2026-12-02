@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT9900
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT9900Profile(BaseProfile):
     name = "AlliedTelesis.AT9900"
 
     pattern_username = rb"^.*\slogin: "

@@ -9,17 +9,17 @@
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+from .profile import RaisecomRCIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_ifindexes"
-    interface = IGetIfindexes
     requires = []
 
-    def execute(self):
+    def execute(self) -> dict[str, Any]:
         r = {}
         unknown_interfaces = []
         if self.has_snmp():

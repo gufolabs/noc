@@ -2,7 +2,7 @@
 # Vendor: DLink
 # OS:     DxS_Cisco_CLI
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDxSCiscoCLIProfile(BaseProfile):
     name = "DLink.DxS_Cisco_CLI"
 
     pattern_more = [(b"^ --More-- ", b"b")]

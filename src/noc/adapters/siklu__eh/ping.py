@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Siklu.EH.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import SikluEHProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[SikluEHProfile]):
     name = "Siklu.EH.ping"
-    interface = IPing
     # 5 packets transmitted, 5 received, 0% packet loss, time 3999ms
     # rtt min/avg/max/mdev = 0.058/0.063/0.083/0.013 ms
     rx_result = re.compile(
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" -c {int(count)}"

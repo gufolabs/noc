@@ -9,27 +9,30 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IntParameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_ALIAS,
     LLDP_PORT_SUBTYPE_LOCAL,
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.sa.interfaces.base import IntParameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import NAGSNReNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[NAGSNReNOSProfile]):
     name = "NAG.SNR_eNOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_detail = re.compile(
         r"^(?P<local_if>\S+)\s+(?P<id>\S+)\s+(?P<rem_cid_type>\d+)\s+(?P<port_id>\S+)\s+(?P<p_type>Local|Interface|MAC address)",
         re.MULTILINE,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         for lldp in self.cli("show lldp neighbors brief").split("\n"):

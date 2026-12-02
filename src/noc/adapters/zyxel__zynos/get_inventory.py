@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_inventory"
-    interface = IGetInventory
     keep_cli_session = False
     rx_trans_v4 = re.compile(
         r"Port\s+:\s+(?P<number>\d+)\s+\S+\n"
@@ -40,7 +40,7 @@ class Script(BaseScript):
     def remove_non_ascii(self, s, sub="?"):
         return "".join(i if ord(i) < 128 else sub for i in s)
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         v = self.scripts.get_version()
         part_no = v["platform"]

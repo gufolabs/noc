@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(r"(?P<version>\S+)\s+(?P<platform>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         match = self.re_search(self.rx_ver, self.cli("uname -m -r"))
         return {
             "vendor": "FreeBSD",

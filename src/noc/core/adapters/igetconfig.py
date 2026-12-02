@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------
+# IGetConfig interface
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Python modules
+from enum import StrEnum
+from typing import TypedDict
+
+# NOC modules
+from noc.core.interface.base import BaseInterface
+from noc.core.interface.parameter import StringParameter
+from noc.core.profile.base import BaseProfile
+from noc.core.script.base import BaseScript
+
+
+class ConfigPolicy(StrEnum):
+    """Config retrieval policies"""
+
+    RUNNING = "r"  # Prefer running config
+    STARTUP = "s"  # Prefer startup config
+
+
+class GetConfigItem(TypedDict):
+    """Named configuration block.
+
+    Attributes:
+        name: configuration block name
+        config: configuration text
+    """
+
+    name: str
+    config: str
+
+
+class IGetConfig(BaseInterface):
+    """Running configuration."""
+
+    policy = StringParameter(
+        choices=[c.value for c in ConfigPolicy],
+        default="r",
+        required=True,
+    )
+    returns = list[GetConfigItem] | str
+    preview = "NOC.sa.managedobject.scripts.TextPreview"
+
+
+class BaseGetConfig[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfigItem] | str, Q]):
+    """Get device configuration.
+
+    Result is a list of named configuration blocks or a plain configuration text.
+    """
+
+    interface = IGetConfig

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Meinberg.LANTIME.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import MeinbergLANTIMEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[MeinbergLANTIMEProfile]):
     name = "Meinberg.LANTIME.get_vlans"
-    interface = IGetVlans
 
     rx_iface = re.compile(
         r"\d+: (?P<name>\S+):\s<(?P<status>\S+)>\s[a-zA-Z0-9,<>_ \-]+\n"
@@ -24,10 +24,9 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         """
         $ ip -details link show
-
 
         6: bond0.2102@bond0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br1 state UP mode DEFAULT qlen 1000
             link/ether 00:21:5a:5c:d6:b6 brd ff:ff:ff:ff:ff:ff promiscuity 1

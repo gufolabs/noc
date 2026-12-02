@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import PlanarSDO3000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[PlanarSDO3000Profile]):
     name = "Planar.SDO3000.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"\s+Serial No\s+:\s+(?P<serial>\d+)\n"
@@ -26,7 +26,7 @@ class Script(BaseScript):
     )
     rx_platform = re.compile(r"\[\s+(?P<platform>[A-Z0-9]+)/")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             platform = self.snmp.get("1.3.6.1.2.1.1.1.0")  # SNMPv2-MIB::sysDescr
             version = self.snmp.get(
@@ -49,7 +49,7 @@ class Script(BaseScript):
         except self.snmp.TimeOutError as e:
             raise self.NotSupportedError from e
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         cmd = self.cli("1", cached=True)
         match_p = self.rx_platform.search(cmd)
         match_v = self.rx_ver.search(cmd)

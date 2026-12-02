@@ -7,15 +7,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import TFortisPSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[TFortisPSWProfile]):
     name = "TFortis.PSW.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_html_ver = re.compile(
         r"Firmware version(?P<version>.*)Bootloader version(?P<bootloader>.*)\sMAC"
@@ -23,7 +23,7 @@ class Script(BaseScript):
     rx_html_platform = re.compile(r"^TFortis (?P<platform>.*)\x00")
     rx_html_platform2 = re.compile(r"(?P<platform>PSW-\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.http.get("/header_name.shtml", eof_mark=b"</html>")
         v = strip_html_tags(v)
         platform = self.rx_html_platform.search(v)

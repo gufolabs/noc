@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_sw_ver = re.compile(r"SW:\sVersion\s(?P<version>\S+)", re.MULTILINE | re.DOTALL)
     rx_hw_ver = re.compile(r"HW:\sProCurve\s(?P<version>\S+)", re.MULTILINE | re.DOTALL)
@@ -26,7 +25,7 @@ class Script(BaseScript):
         r"ProCurve\s+\S+\s+\S+\s(?P<platform>\S+)\,\s+\S+\s+Version\s+(?P<version>\S+).+$"
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0")  # sysDescr.0

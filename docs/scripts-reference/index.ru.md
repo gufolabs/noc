@@ -29,7 +29,7 @@
 
 ```python
 from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import IGetVersion
 import re
 
 
@@ -260,7 +260,7 @@ class Script(BaseScript):
 ```python
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import IGetInterfaces
 
 
 class Script(BaseScript):
@@ -363,39 +363,39 @@ self.profile
     rendering:
       show_source: true
 
-.. automodule:: noc.sa.interfaces.igetversion
+.. automodule:: noc.core.adapters.igetversion
     :members:
     
-.. automodule:: noc.sa.interfaces.igetcapabilities
+.. automodule:: noc.core.adapters.igetcapabilities
     :members:
 
-.. automodule:: noc.sa.interfaces.igetinterfaces
+.. automodule:: noc.core.adapters.igetinterfaces
     :members:
     :show-inheritance:
 
-.. automodule:: noc.sa.interfaces.igetchassisid
+.. automodule:: noc.core.adapters.igetchassisid
     :members:
 
-.. automodule:: noc.sa.interfaces.igetfqdn
+.. automodule:: noc.core.adapters.igetfqdn
     :members:
 
-.. automodule:: noc.sa.interfaces.igetlldpneighbors
+.. automodule:: noc.core.adapters.igetlldpneighbors
     :members:
 
-.. automodule:: noc.sa.interfaces.igetcdpneighbors
+.. automodule:: noc.core.adapters.igetcdpneighbors
     
     .. autoclass:: IGetCDPNeighbors
     
-.. automodule:: noc.sa.interfaces.igetarp
+.. automodule:: noc.core.adapters.igetarp
     :members:
 
-.. automodule:: noc.sa.interfaces.igetmacaddresstable
+.. automodule:: noc.core.adapters.igetmacaddresstable
     :members:
 
-.. automodule:: noc.sa.interfaces.igetconfig
+.. automodule:: noc.core.adapters.igetconfig
     :members:
 
-.. automodule:: noc.sa.interfaces.igetinventory
+.. automodule:: noc.core.adapters.igetinventory
     :members:
 
 .. _rst-interface-data-type-label:
@@ -405,5 +405,5 @@ self.profile
 
 В интерфейсах применяются следующие типы данных:
 
-.. automodule:: noc.sa.interfaces.base
+.. automodule:: noc.core.adapters.base
     :members:

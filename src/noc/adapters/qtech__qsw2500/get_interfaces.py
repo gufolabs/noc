@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2500.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import ranges_to_list
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import QtechQSW2500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechQSW2500Profile]):
     name = "Qtech.QSW2500.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^\s*(?P<port>\d+)\s*(?P<admin_status>enable|disable)\s*(?P<oper_status>up|down)",
@@ -43,7 +43,7 @@ class Script(BaseScript):
         r"^\s*(?P<iface>\d+)\s+(?P<ip>\d\S+)\s+(?P<mask>\d\S+)\s+(?P<vlan_id>\d+)", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface port")
         for match in self.rx_port.finditer(v):

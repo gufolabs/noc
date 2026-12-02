@@ -6,17 +6,17 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[DLinkDxSProfile]):
     name = "DLink.DxS.get_ifindexes"
-    interface = IGetIfindexes
     cache = True
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> dict[str, Any]:
         r = {}
         ifnames = {}
         old_dlink = False

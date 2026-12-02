@@ -6,26 +6,25 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT8500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT8500Profile]):
     name = "AlliedTelesis.AT8500.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"^Model Name \.+ (?P<platform>AT[/\w-]+).+^Application \.+ ATS62 v(?P<version>[\d.]+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 pl = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.6.1")

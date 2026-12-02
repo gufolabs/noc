@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,11 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_capabilities"
 
     rx_lldp = re.compile(r"LLDP enable status:\s+enable")

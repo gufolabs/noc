@@ -2,7 +2,7 @@
 # Vendor: Juniper
 # OS:     SRC-PE
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class JuniperSRCPEProfile(BaseProfile):
     name = "Juniper.SRCPE"
 
     pattern_prompt = rb"^\S*>"

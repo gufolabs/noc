@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_spanning_tree"
-    interface = IGetSpanningTree
 
     TIMEOUT = 300
 
@@ -264,7 +264,7 @@ class Script(BaseScript):
             I["interfaces"] = interfaces[I["id"]]
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         v = self.cli("show spanning-tree")
         if "Spanning tree enabled mode STP" in v:
             return self.process_pvst(v, proto="STP", sep="###### STP ")

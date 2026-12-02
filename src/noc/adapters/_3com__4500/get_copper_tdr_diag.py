@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[_3Com4500Profile]):
     name = "3Com.4500.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
     TIMEOUT = 600
 
     rx_diag = re.compile(r"^Cable status: (?P<status>\S+), (?P<length>\d+) metres")
@@ -40,7 +40,7 @@ class Script(BaseScript):
             "variance_cm": self.variance,
         }
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         # with self.configure():
         if interface is None:

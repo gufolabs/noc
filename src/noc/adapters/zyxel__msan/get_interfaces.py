@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZyxelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZyxelMSANProfile]):
     name = "Zyxel.MSAN.get_interfaces"
-    interface = IGetInterfaces
 
     rx_enet = re.compile(
         r"^\s*(?P<ifname>(enet|sub|up)\d+)\s+(?P<descr>.*?)\s+"
@@ -90,7 +90,7 @@ class Script(BaseScript):
             return []
         return [match.group("port") for match in self.rx_stp.finditer(v)]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         slots = self.profile.get_slots_n(self)
         interfaces = []
         iface_mac = []

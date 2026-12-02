@@ -10,9 +10,9 @@ import orjson
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import StringParameter
 from noc.core.collection.base import Collection
 from noc.core.i18n import t
-from noc.sa.interfaces.base import StringParameter
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

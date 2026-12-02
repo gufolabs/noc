@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Carelink.SWG.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CarelinkSWGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CarelinkSWGProfile]):
     name = "Carelink.SWG.get_interfaces"
-    interface = IGetInterfaces
 
     rx_lldp = re.compile(r"^(?P<port>\d+)\s+Enabled", re.MULTILINE)
     rx_ctp = re.compile(r"^(?P<port>\d+)\s+\S+\s+Enabled", re.MULTILINE)
@@ -50,7 +50,7 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             return []
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         lldp = self.get_lldp()
         ctp = self.get_ctp()

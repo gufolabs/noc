@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_interfases
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,14 +10,14 @@ import copy
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 360
 
     rx_conf_iface = re.compile(r"interface (?P<iftype>\S+) (?P<ifname>\S+)")
@@ -186,7 +186,7 @@ class Script(BaseScript):
             return ifaces
         return []
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaces]:
         v = self.cli("show running-configuration | include interface")
         for link in v.split("\n"):
             match = self.rx_conf_iface.match(link)

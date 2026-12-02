@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Vitesse.VSC.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import VitesseVSCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[VitesseVSCProfile]):
     name = "Vitesse.VSC.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^\s*(?P<vlan_id>\d+)\s{2,5}(?P<name>\S*)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):
             vlan_id = int(match.group("vlan_id"))

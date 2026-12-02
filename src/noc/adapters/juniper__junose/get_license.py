@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_license
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlicense import IGetLicense
+from noc.core.adapters.igetlicense import Any, BaseGetLicense
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLicense[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_license"
-    interface = IGetLicense
 
     rx_line = re.compile(r"^(?P<name>.+)\s+license\s+(?P<inst>.+)\n", re.MULTILINE)
     rx_count = re.compile(r"(?P<count>\d+)\s+\S+$")
 
-    def execute(self):
+    def execute(self) -> dict[str, Any]:
         r = {}
         for match in self.rx_line.finditer(self.cli("show license")):
             inst = match.group("inst").strip()

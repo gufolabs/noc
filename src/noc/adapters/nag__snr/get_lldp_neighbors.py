@@ -9,7 +9,11 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IntParameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     LLDP_CHASSIS_SUBTYPE_MAC,
@@ -21,13 +25,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
 )
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import IntParameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[NAGSNRProfile]):
     name = "NAG.SNR.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_detail = re.compile(
         r"^Port name : (?P<local_if>\S+)\s*\n"
@@ -92,7 +95,7 @@ class Script(BaseScript):
             r.append({"local_interface": f"e{local_if}", "neighbors": [neighbor]})
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         if self.is_foxgate_cli:
             return self.get_lldp_foxgatecli()

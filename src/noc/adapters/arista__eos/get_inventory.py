@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[AristaEOSProfile]):
     name = "Arista.EOS.get_inventory"
     cache = True
-    interface = IGetInventory
 
     rx_section = re.compile(r"System has (\d+) (.+?)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         v = self.cli("show inventory")
         sections = self.rx_section.split(v)

@@ -16,7 +16,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.script.error import NotSupportedError
 
 
-class Profile(BaseProfile):
+class DLinkDxSSmartProfile(BaseProfile):
     name = "DLink.DxS_Smart"
     pattern_more = [(rb"--More--", b" "), (rb"CTRL\+C.+?(a All)|(r Refresh)", b"a")]
     pattern_unprivileged_prompt = rb"^\S+:(3|6|user|operator)#"

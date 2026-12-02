@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_ifindexes import Script as BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+# NOC modules
+from noc.core.adapters.igetifindexes import BaseGetIfindexes
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_ifindexes"
-    interface = IGetIfindexes
     cache = True
     requires = []
 

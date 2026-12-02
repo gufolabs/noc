@@ -1,16 +1,18 @@
 # ----------------------------------------------------------------------
 # Alcatel.7324RU.get_capabilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 
+from .profile import Alcatel7324RUProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_capabilities"
 
     # checking "SNMP | MIB | ADSL-MIB" to collect "Interface | xDSL | Line..." metrics

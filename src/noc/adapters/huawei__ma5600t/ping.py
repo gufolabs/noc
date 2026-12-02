@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.ping"
-    interface = IPing
 
     rx_result1 = re.compile(
         r"^\s*(?P<count>\d+) packets transmitted\s*\n"
@@ -32,7 +31,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = "ping"
         if count:
             cmd += f" -c {int(count)}"

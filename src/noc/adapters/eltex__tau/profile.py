@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     TAU
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EltexTAUProfile(BaseProfile):
     name = "Eltex.TAU"
 
     pattern_username = rb"^\S+ [Ll]ogin:"

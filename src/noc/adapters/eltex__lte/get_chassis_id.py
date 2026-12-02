@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[EltexLTEProfile]):
     name = "Eltex.LTE.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac1 = re.compile(r"MAC address:\s*\n^\s+(?P<mac>\S+)", re.MULTILINE)

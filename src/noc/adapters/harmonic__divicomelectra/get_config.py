@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Harmonic.DiviComElectra.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,18 +10,18 @@ import re
 from xml.dom.minidom import parseString
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HarmonicDiviComElectraProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HarmonicDiviComElectraProfile]):
     name = "Harmonic.DiviComElectra.get_config"
-    interface = IGetConfig
 
     postfix = "cgi-bin/fullxml?addLicense=yes&addFilelist=yes&addImagelist=yes&addAlarmsCurrent=yes&addAlarmsHistory=yes&addErrors=yes&"
     rx_sub = re.compile("\n\t+\n+", re.DOTALL | re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetConfigItem] | str:
         data = self.http.get("/" + self.postfix)
         parsing = parseString(data)
         data = parsing.toprettyxml()

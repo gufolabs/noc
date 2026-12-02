@@ -5,25 +5,24 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
 # NOC Modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HPProCurveProfile]):
     name = "HP.ProCurve.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_fdb_vlan = re.compile(r"dot1qVlanFdbId\.\d+\.(\d+)\s*=\s*(\d+)")
     rx_line = re.compile(r"dot1qTpFdbPort\.(\d+)\.(\S+)\s*=\s*(\d+)")
     rx_if = re.compile(r"ifName\.(\d+)\s*=\s*(\S+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMACAddressTableItem]:
         if self.is_old_cli:
             msg = "Old CLI with SNMP only access"
             raise NotImplementedError(msg)

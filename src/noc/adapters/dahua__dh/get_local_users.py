@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Dahua.DH.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import DahuaDHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[DahuaDHProfile]):
     name = "Dahua.DH.get_local_users"
-    interface = IGetLocalUsers
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         r = {}
         users_info = self.http.get("/cgi-bin/userManager.cgi?action=getUserInfoAll")
         for line, value in self.profile.parse_tokens(users_info):

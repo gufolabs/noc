@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetreptopology import IGetREPTopology
+from noc.core.adapters.igetreptopology import BaseGetREPTopology, GetREPTopology
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetREPTopology[CiscoIOSProfile]):
     name = "Cisco.IOS.get_rep_topology"
-    interface = IGetREPTopology
     rx_port = re.compile(
         r"^(?P<host>\S+), (?P<port>\S+)\s+\((?P<role>[^)]+)\)\n"
         r"\s+(?P<state>Open|Alternate|Failed) Port,.+?\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
 
     s_map = {"open": "OPEN", "alternate": "ALT", "failed": "FAIL"}
 
-    def execute(self):
+    def execute(self) -> list[GetREPTopology]:
         try:
             s = self.cli("show rep topology detail")
         except self.CLISyntaxError as e:

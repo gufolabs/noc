@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[EdgeCoreESProfile]):
     name = "EdgeCore.ES.ping"
-    interface = IPing
     rx_rtt = re.compile(
         r"Minimum = (?P<min>\d+) ms, Maximum = (?P<max>\d+) ms, Average = (?P<avg>\d+) ms"
     )
     rx_count = re.compile(r"(?P<count>\d+) packets transmitted, (?P<success>\d+) packets received")
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {int(count)}"

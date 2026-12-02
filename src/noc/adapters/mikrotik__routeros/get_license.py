@@ -1,24 +1,24 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_license
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetlicense import Any, BaseGetLicense
+
+from .profile import MikroTikRouterOSProfile
+
 # NOC modiles
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlicense import IGetLicense
 
 
-class Script(BaseScript):
+class Script(BaseGetLicense[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_license"
     cache = True
-    interface = IGetLicense
     rx_lic = re.compile(
         r"^\s*(?:software|system)-id: (?P<q>\"?)(?P<sid>\S+?)(?P=q)\n"
         r"(^\s*upgradable-to: (?P<upto>\S+)\n)?"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> dict[str, Any]:
         v = self.cli("system license print")
         match = self.re_search(self.rx_lic, v)
         if match.group("nlevel"):

@@ -40,7 +40,7 @@ def parse_get_response(pdu: bytes, display_hints=None) -> GetResponse:
     )
 
 
-class Profile(BaseProfile):
+class QtechQFCProfile(BaseProfile):
     """
     Supported two device revision - V2 and V3:
     V2 - Monitoring controller. May worked as battery controller, and has RS485 port

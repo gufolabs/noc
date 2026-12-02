@@ -14,6 +14,7 @@ from typing import Any
 from pymongo import ReadPreference
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import IGetInterfaces
 from noc.core.service.rpc import RPCError
 from noc.core.text import ranges_to_list
 from noc.core.vpn import get_vpn_id
@@ -23,7 +24,6 @@ from noc.inv.models.interfaceprofile import InterfaceProfile
 from noc.inv.models.subinterface import SubInterface
 from noc.inv.models.technology import Technology
 from noc.main.models.label import Label
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck
 
 

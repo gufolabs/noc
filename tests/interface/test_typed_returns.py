@@ -16,8 +16,11 @@ from typing import Annotated, Any, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.sa.interfaces.base import (
+from noc.core.adapters.igetbgppeer import IGetBGPPeer
+from noc.core.adapters.igetchassisid import IGetChassisID
+from noc.core.adapters.igetconfig import IGetConfig
+from noc.core.adapters.igetversion import IGetVersion
+from noc.core.interface.parameter import (
     ASNParameter,
     BooleanParameter,
     DictListParameter,
@@ -29,10 +32,7 @@ from noc.sa.interfaces.base import (
     RDParameter,
     StringParameter,
 )
-from noc.sa.interfaces.igetbgppeer import IGetBGPPeer
-from noc.sa.interfaces.igetchassisid import IGetChassisID
-from noc.sa.interfaces.igetconfig import IGetConfig
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.interface.parameter import BaseParameter as Parameter
 
 
 class _OldIGetVersion:

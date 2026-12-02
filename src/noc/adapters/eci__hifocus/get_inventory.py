@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.comp import smart_bytes, smart_text
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import ECIHiFOCuSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ECIHiFOCuSProfile]):
     name = "ECI.HiFOCuS.get_inventory"
-    interface = IGetInventory
     always_prefer = "S"  # Stuck CLI periodically
 
     rx_table_spliter = re.compile(r"(?:\+-*)+\n")
@@ -33,7 +33,7 @@ class Script(BaseScript):
         "productrevision": "rev",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         r = []
         for (
             oid,
@@ -72,7 +72,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         # "EXISTSH ALL"
         r = []
         # boards = self.profile.get_boards(self)

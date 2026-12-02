@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Siklu.EH.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import SikluEHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[SikluEHProfile]):
     name = "Siklu.EH.get_inventory"
-    interface = IGetInventory
 
     rx_component = re.compile(
         r"\s*inventory (?P<number>\d+) desc\s+: (?P<description>.*)"
@@ -33,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         v = self.cli("show inventory")
         for match in self.rx_component.finditer(v):

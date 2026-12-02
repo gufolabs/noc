@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+# NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+
+from .profile import BewardDoorphoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_ifindexes"
-    interface = IGetInterfaceStatusEx

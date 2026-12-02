@@ -1,27 +1,26 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[CiscoIOSProfile]):
     name = "Cisco.IOS.get_dom_status"
-    interface = IGetDOMStatus
     rx_line = re.compile(
         r"^(?P<interface>\S+)\s+(?P<temp_c>\S+)(?:\s+(?P<voltage_v>\S+))?\s+(?P<current_ma>\S+)\s+(?P<optical_rx_dbm>\S+)\s+(?P<optical_tx_dbm>\S+)$"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show interfaces transceiver | i /"
         if interface is not None:
             cmd = f"show interfaces {interface} transceiver | i /"

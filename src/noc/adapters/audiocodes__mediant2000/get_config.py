@@ -1,27 +1,29 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Audiocodes.Mediant2000.get_config
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import AudiocodesMediant2000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[AudiocodesMediant2000Profile]):
     name = "Audiocodes.Mediant2000.get_config"
-    interface = IGetConfig
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         if "http_protocol" in self.credentials:
             return self.execute_http()
         return self.execute_cli()
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetConfigItem] | str:
         self.cli("conf")
         config = self.cli("cf get")
         return self.cleaned_config(config)
 
-    def execute_http(self):
+    def execute_http(self) -> list[GetConfigItem] | str:
         config = self.http.get("/FS/BOARD.ini")
         return self.cleaned_config(config)

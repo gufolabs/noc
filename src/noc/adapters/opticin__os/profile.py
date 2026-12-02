@@ -2,7 +2,7 @@
 # Vendor: Opticin
 # OS:     OS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class OpticinOSProfile(BaseProfile):
     name = "Opticin.OS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>[^\n]+)h>"
@@ -35,7 +35,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("Port15")
+        >>> OpticinOSProfile().convert_interface_name("Port15")
         'Port 15'
         """
         s = s.replace("Port1", "Port 1")

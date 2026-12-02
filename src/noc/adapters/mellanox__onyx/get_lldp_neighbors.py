@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Mellanox.Onyx.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -24,12 +24,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import MellanoxOnyxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[MellanoxOnyxProfile]):
     name = "Mellanox.Onyx.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_lldp = re.compile(
         r"^(?P<local>Eth\S+):\s*\n"
@@ -46,7 +46,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         c = self.cli("show lldp interfaces ethernet remote")
         for match in self.rx_lldp.finditer(c):

@@ -2,7 +2,7 @@
 # Vendor: Alstec (www.alstec.ru)
 # OS:     ALS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlstecALSProfile(BaseProfile):
     name = "Alstec.ALS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"

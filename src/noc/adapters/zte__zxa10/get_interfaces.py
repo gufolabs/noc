@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 240
 
     type = {
@@ -93,7 +93,7 @@ class Script(BaseScript):
     rx_mac2 = re.compile(r"^\s+Hardware address is (?P<mac>\S+)\s*\n", re.MULTILINE)
     rx_range = re.compile(r"^\s+<(?P<range>\d+(?:\-\d+)?)>", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         ports = self.profile.fill_ports(self)
         # Get portchannels

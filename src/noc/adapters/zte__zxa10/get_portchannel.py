@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_portchannel"
-    interface = IGetPortchannel
 
     rx_num = re.compile(r"^(\d+)", re.MULTILINE)
     rx_iface = re.compile(
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         r = []
         try:
             s = self.cli("show lacp internal")

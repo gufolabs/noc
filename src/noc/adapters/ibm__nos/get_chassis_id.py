@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IBM.NOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import IBMNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[IBMNOSProfile]):
     name = "IBM.NOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     #
     # IBM Flex System Ethernet I/O modules

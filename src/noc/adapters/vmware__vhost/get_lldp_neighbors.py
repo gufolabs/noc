@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # VMWare.vHost.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import IGetLLDPNeighbors
 
 from ..vim import VIMScript
 

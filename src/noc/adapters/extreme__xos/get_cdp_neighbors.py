@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,13 +10,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
 
     rx_dev_id = re.compile(r"CDP Device ID\s+:\s+(?P<device_id>\S+)")
     rx_entry = re.compile(
@@ -33,7 +33,7 @@ class Script(BaseScript):
             return "{}:{}".format(*self.rx_ex_stack_port1.match(port).groups())
         return port.strip()
 
-    def execute(self):
+    def execute(self) -> GetCDPNeighbors:
         match = self.rx_dev_id.search(self.cli("show cdp"))
         device_id = match.group("device_id")
         if device_id == "System":  # DeviceID is System MAC

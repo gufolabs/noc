@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[EltexLTEProfile]):
     name = "Eltex.LTE.get_local_users"
-    interface = IGetLocalUsers
 
     rx_name = re.compile(r"^(?P<username>\S+)\s+\((?P<privilege>\S+)\)$")
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("user list")
         r = []
         data = data.split("\n")

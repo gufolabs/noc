@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW8200.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"System MAC Address: (?P<mac>\S+)")

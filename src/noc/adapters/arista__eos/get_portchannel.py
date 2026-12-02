@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[AristaEOSProfile]):
     name = "Arista.EOS.get_portchannel"
-    interface = IGetPortchannel
 
     rx_portchannel = re.compile(
         r"Port Channel (?P<portchannel>Port-Channel\d+):\n"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         v = self.cli("show port-channel")
         for match in self.rx_portchannel.finditer(v):

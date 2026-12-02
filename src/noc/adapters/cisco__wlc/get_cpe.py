@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------------
 # Cisco.WLC.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcpe import IGetCPE
+
+from .profile import CiscoWLCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[CiscoWLCProfile]):
     name = "Cisco.WLC.get_cpe"
-    interface = IGetCPE
 
     status_map = {
         1: "active",  # associated
@@ -21,7 +21,7 @@ class Script(BaseScript):
         3: "provisioning",  # downloading
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = []
         for (
             mac,

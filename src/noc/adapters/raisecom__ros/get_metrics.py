@@ -8,11 +8,13 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.text import parse_kv
 
 
 class Script(GetMetricsScript):
     name = "Raisecom.ROS.get_metrics"
+    interface = IGetMetrics
     mac_count_kv_map = {"total         mac address count": "mac_count"}
 
     @metrics(["Object | MAC | TotalUsed"], access="S", matcher="is_not_iscom2608g")  # SNMP version

@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # Beward.Doorphone.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.validators import is_int
 
+from .profile import BewardDoorphoneProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_capabilities"
     cache = True
 

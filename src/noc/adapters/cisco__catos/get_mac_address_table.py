@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.CatOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import CiscoCatOSProfile
 
 rx_line = re.compile(
     r"^(?P<vlan_id>\d{1,4})\s+(?P<mac>\S+)\s+(?:(?P<type>\S+)\s)?(?P<interfaces>(?:\d|\/|-|,)+)\s+\S+$"
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[CiscoCatOSProfile]):
     name = "Cisco.CatOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show cam"
         if mac is not None:
             cmd += f" {self.profile.convert_mac(mac)}"

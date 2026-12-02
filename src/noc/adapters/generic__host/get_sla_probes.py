@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_sla_probes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSLAProbes[GenericHostProfile]):
     name = "Generic.Host.get_sla_probes"
-    interface = IGetSLAProbes
 
     probes_snmp_type_map = {
         6: "icmp-echo",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetSLAProbes]:
         probes = defaultdict(dict)
         index_map = {}
         for index, address, descr, rtt_type, status in self.snmp.get_tables(

@@ -8,14 +8,14 @@
 # Python modules
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import RotekRTBSv1Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     def get_remote_ports_data(self, ports: dict | None = None) -> list[str]:
         """
@@ -86,7 +86,7 @@ class Script(BaseScript):
 
         return macs, list(ports.values()), port_description
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         ent_oid = self.profile.get_ent_oid(self)
         result, neighbors = (
             {

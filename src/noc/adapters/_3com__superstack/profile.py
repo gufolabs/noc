@@ -2,7 +2,7 @@
 # Vendor: 3Com
 # OS:     SuperStack
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class _3ComSuperStackProfile(BaseProfile):
     name = "3Com.SuperStack"
     pattern_prompt = rb"^Select menu option.*:"
     pattern_more = [(rb"Enter <CR> for more or 'q' to quit--:", b"\r")]

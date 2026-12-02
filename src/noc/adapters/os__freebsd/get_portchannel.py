@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_portchannel"
-    interface = IGetPortchannel
     cache = True
     rx_if_name = re.compile(
         r"^(?P<ifname>\S+): flags=[0-9a-f]+<(?P<flags>\S+)>( metric \d+)? mtu (?P<mtu>\d+)$"
@@ -24,7 +24,7 @@ class Script(BaseScript):
     rx_if_lagg_p = re.compile(r"^\tlaggproto lacp")
     rx_if_lagg_m = re.compile(r"^\tlaggport: (?P<ifname>\S+) flags=[0-9a-f]+<.*>")
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         self.interfaces = []
         self.iface = {}
         for s in self.cli("ifconfig -v", cached=True).splitlines():

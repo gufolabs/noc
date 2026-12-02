@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT9900Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT9900Profile]):
     name = "AlliedTelesis.AT9900.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"^(Allied Telesis|x900-24XS) (?P<platform>AT[/\w-]+)(, | )version (?P<version>[\d.]+-[\d]+)",
         re.MULTILINE | re.DOTALL,
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get("1.3.6.1.2.1.1.1.0")
         match = self.re_search(self.rx_ver, v)
         version = match.group("version")
@@ -47,7 +47,7 @@ class Script(BaseScript):
                     "attributes": {"HW version": board_hw.strip(), "Serial Number": board_serial},
                 }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 pl = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.6.1")

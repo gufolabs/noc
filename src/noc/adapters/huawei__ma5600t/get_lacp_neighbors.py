@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_bundle = re.compile(
         r"^\s+Port Number\s+: (?P<local_port_id>\S+)\s*\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLACPNeighbors]:
         r = []
         for pc in self.scripts.get_portchannel():
             lacp = {"lag_id": pc["interface"], "interface": pc["interface"], "bundle": []}

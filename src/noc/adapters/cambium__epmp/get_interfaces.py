@@ -1,24 +1,23 @@
 # ---------------------------------------------------------------------
 # Cambium.ePMP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 from collections import defaultdict
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CambiumePMPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CambiumePMPProfile]):
     name = "Cambium.ePMP.get_interfaces"
-    interface = IGetInterfaces
 
     INTERFACE_TYPES = {"ether": "physical", "/ieee802.11": "physical"}
 
@@ -30,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         r = []
         subs = defaultdict(list)
         v = self.cli("show ip", cached=True).strip()

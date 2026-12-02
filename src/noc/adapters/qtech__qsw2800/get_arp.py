@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\S+)\s+(?P<mac>[0-9a-f\-]+)\s+\S+\s+(?P<iface>\S+)\s+\S+\s+\d+", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         cmd = self.cli("show arp")
         r.extend(

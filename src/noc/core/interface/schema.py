@@ -52,7 +52,7 @@ from typing import (
 )
 
 # NOC modules
-from noc.sa.interfaces.types import (
+from noc.core.adapters.types import (
     ASN,
     IP,
     MAC,

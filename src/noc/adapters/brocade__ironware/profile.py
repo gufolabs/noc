@@ -2,7 +2,7 @@
 # Vendor: Foundry
 # OS:     IronWare
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class BrocadeIronWareProfile(BaseProfile):
     name = "Brocade.IronWare"
 
     pattern_prompt = rb"\S+?(\(\S+\))?#"

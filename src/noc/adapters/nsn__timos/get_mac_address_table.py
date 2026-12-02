@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSN.TIMOS.get_mac_address_table
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\d+\s+(?P<mac>\S+)\s+(?:sap|sdp):(?P<port>lag-\d+|\d+/\d+/\d+):"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_ies = re.compile(r"^(\d+)\s+IES\s+Up\s+Up", re.MULTILINE)
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show service fdb-mac"
         if mac is not None:
             cmd += f" {mac}"

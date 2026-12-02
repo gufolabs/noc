@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # VMWare.vHost.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC Modules
 # NOC modules
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import IGetChassisID
 
 from ..vim import VIMScript
 

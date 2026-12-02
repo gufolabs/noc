@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL98xx.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import ZTEZXDSL98xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[ZTEZXDSL98xxProfile]):
     name = "ZTE.ZXDSL98xx.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\s*(?P<mac>([0-9a-f ]{2}:){5}[0-9a-f ]{2})\s{2,}(?P<vlan_id>\d+)\s+"
@@ -29,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         if self.is_9806h:
             v = self.cli("show mac-address-table")
             rx_line = self.rx_line_9806h

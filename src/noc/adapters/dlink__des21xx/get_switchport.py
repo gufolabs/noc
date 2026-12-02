@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.get_switchport"
-    interface = IGetSwitchport
     rx_vlan_ports = re.compile(
         r"VLAN_ID:(?P<vid>\d+).+?TAG PORT:(?P<tagged>[0-9 ]*).+?"
         r"UNTAG PORT:(?P<untagged>[0-9 ]*)\s*",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get interafces status
         interface_status = {}
         for s in self.scripts.get_interface_status():

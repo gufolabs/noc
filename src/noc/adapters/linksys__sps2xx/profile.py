@@ -2,7 +2,7 @@
 # Vendor: Linksys
 # OS:     SPS2xx
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class LinksysSPS2xxProfile(BaseProfile):
     name = "Linksys.SPS2xx"
 
     pattern_more = [(rb"^More: <space>,  Quit: q, One line: <return>$", b"\n")]

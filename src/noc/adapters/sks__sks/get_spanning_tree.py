@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_spanning_tree import Script as BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[SKSSKSProfile]):
     name = "SKS.SKS.get_spanning_tree"
-    interface = IGetSpanningTree
 
     always_prefer = "S"
 
@@ -97,7 +97,7 @@ class Script(BaseScript):
     PORT_STATE = {"Forwarding": "forwarding", "Blocking": "blocking"}
     PORT_ROLE = {"DesignatedPort": "designated", "RootPort": "root"}
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

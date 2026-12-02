@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rubytech.l2ms.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import Rubytechl2msProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[Rubytechl2msProfile]):
     name = "Rubytech.l2ms.get_fqdn"
-    interface = IGetFQDN
     always_prefer = "S"
 
     rx_hostname = re.compile(r"Device Name\s+:\s(?P<hostname>\S+)\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         self.cli("system")
         v = self.cli("show")
 

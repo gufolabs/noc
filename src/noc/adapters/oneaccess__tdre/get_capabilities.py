@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # OneAccess.TDRE.get_capabilities_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import OneAccessTDREProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[OneAccessTDREProfile]):
     name = "OneAccess.TDRE.get_capabilities"
 
     def execute_platform_cli(self, caps):

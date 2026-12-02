@@ -8,13 +8,13 @@
 # Python Modules
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[GenericHostProfile]):
     name = "Generic.Host.get_inventory"
-    interface = IGetInventory
 
     def get_sensor_labels(self) -> dict[str, list[str]]:
         """
@@ -59,8 +59,8 @@ class Script(BaseScript):
                 ss["labels"] = sensor_labels[ss["name"]]
         return chassis
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInventory]:
         return self.processed_inventory()
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         return self.processed_inventory()

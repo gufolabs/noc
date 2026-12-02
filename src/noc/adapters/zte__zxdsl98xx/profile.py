@@ -2,7 +2,7 @@
 # Vendor: ZTE
 # OS:     ZXDSL98xx
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZTEZXDSL98xxProfile(BaseProfile):
     name = "ZTE.ZXDSL98xx"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+>)"

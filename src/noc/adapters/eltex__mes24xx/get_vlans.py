@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_id = re.compile(r"^Vlan ID\s+: (?P<vlan_id>\d+)\s*\n", re.MULTILINE)
     rx_vlan_name = re.compile(r"^Name\s+: (?P<name>\S+)\s*\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         for vlan in self.cli("show vlan", cached=True).split("---"):
             match = self.rx_vlan_id.search(vlan)

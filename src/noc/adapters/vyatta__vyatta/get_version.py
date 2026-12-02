@@ -5,26 +5,25 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import VyattaVyattaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[VyattaVyattaProfile]):
     name = "Vyatta.Vyatta.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"^Version:\s+(?P<version>(?:VyOS )?\S+)", re.MULTILINE)
     rx_snmp_ver = re.compile(r"^Vyatta\s+(?P<version>(?:VyOS )?\S+)$")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         version = None
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

@@ -6,15 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_local_users"
-    interface = IGetLocalUsers
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("cat /etc/passwd")
         r = []
         data = data.split("\n")

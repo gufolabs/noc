@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Cisco.WLC.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.cisco__ios.get_cdp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+
+# NOC modules
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors
+
+from .profile import CiscoWLCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoWLCProfile]):
     name = "Cisco.WLC.get_cdp_neighbors"
-    interface = IGetCDPNeighbors

@@ -6,9 +6,9 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.base import REParameter
 from noc.core.i18n import t
 from noc.fm.models.ignoreeventrules import IgnoreEventRules
-from noc.sa.interfaces.base import REParameter
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

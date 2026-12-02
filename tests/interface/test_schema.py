@@ -18,6 +18,23 @@ from typing import Annotated, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
+from noc.core.adapters.types import (
+    ASN,
+    IP,
+    MAC,
+    OID,
+    RD,
+    VLANID,
+    DateTime,
+    Discriminator,
+    IfName,
+    IPv4,
+    IPv4Prefix,
+    IPv6,
+    IPv6Prefix,
+    Prefix,
+    VLANIDMap,
+)
 from noc.core.interface.parameter import (
     ASNParameter,
     BaseParameter,
@@ -64,23 +81,6 @@ from noc.core.interface.schema import (
     VLANStack,
     defaults,
     from_annotation,
-)
-from noc.sa.interfaces.types import (
-    ASN,
-    IP,
-    MAC,
-    OID,
-    RD,
-    VLANID,
-    DateTime,
-    Discriminator,
-    IfName,
-    IPv4,
-    IPv4Prefix,
-    IPv6,
-    IPv6Prefix,
-    Prefix,
-    VLANIDMap,
 )
 
 

@@ -2,7 +2,7 @@
 # Vendor: Force10
 # OS:     FTOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class Force10FTOSProfile(BaseProfile):
     name = "Force10.FTOS"
 
     pattern_more = [(rb"^ ?--More--", b"\n")]

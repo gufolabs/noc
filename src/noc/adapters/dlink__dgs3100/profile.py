@@ -3,7 +3,7 @@
 # OS:     DGS3100
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDGS3100Profile(BaseProfile):
     name = "DLink.DGS3100"
     rx_group = re.compile(r"(?P<prefix>[ch\d\:]+)\((?P<range>[\d\-,]+)\)")
     rx_range = re.compile(r"(?P<interface>[\d]+)(?P<comma>[-,])?")

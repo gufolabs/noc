@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rotek.RTBS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RotekRTBSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RotekRTBSProfile]):
     name = "Rotek.RTBS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<ifindex>\d+):\s+(?P<ifname>(e|l|t|b|r|g|n)\S+):\s"
@@ -31,7 +31,7 @@ class Script(BaseScript):
     rx_status = re.compile(r"(?P<status>UP|DOWN)", re.MULTILINE)
     rx_ra = re.compile(r"(?P<ra>ra\d)", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         interfaces = []
         ss = {}
         # SNMP
@@ -125,7 +125,7 @@ class Script(BaseScript):
                     interfaces.append(iface)
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         ssid = {}
         # GO CLI

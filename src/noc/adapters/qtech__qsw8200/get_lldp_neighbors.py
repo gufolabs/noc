@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_MAC,
     LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS,
@@ -19,12 +19,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     rx_descr_newlines = re.compile(r"\n\s{10,}")
 
     rx_int = re.compile(
@@ -56,7 +56,7 @@ class Script(BaseScript):
         "ifAlias": LLDP_PORT_SUBTYPE_NAME,
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         result = []
         c = self.cli("show lldp remote detail")
         for match in self.rx_int.finditer(c):

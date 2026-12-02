@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import ZyxelZyNOSEEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[ZyxelZyNOSEEProfile]):
     name = "Zyxel.ZyNOS_EE.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_ver = re.compile(

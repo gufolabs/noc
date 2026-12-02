@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[_3Com4500Profile]):
     name = "3Com.4500.get_switchport"
-    interface = IGetSwitchport
 
     rx_iface = re.compile(
         r"^\s+(?P<iface>(GigabitEthernet1\/0\/\S\S|Ethernet1\/0\/\S\S?)) current state :\s+(?P<status>(UP|DOWN|ADMINISTRATIVELY DOWN))$",
@@ -32,7 +32,7 @@ class Script(BaseScript):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TO DO
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         portchannels = self.scripts.get_portchannel()

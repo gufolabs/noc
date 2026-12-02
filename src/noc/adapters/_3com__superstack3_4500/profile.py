@@ -2,7 +2,7 @@
 # Vendor: 3Com
 # OS:     SuperStack3_4500
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class _3ComSuperStack34500Profile(BaseProfile):
     name = "3Com.SuperStack3_4500"
     pattern_more = [
         (rb"^ +---- More ----$", b" "),

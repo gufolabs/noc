@@ -1,29 +1,28 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_local_users"
-    interface = IGetLocalUsers
     rx_line = re.compile(
         r"^username (?P<username>\S+) password( \d)? \S+\nusername \S+ "
         r"privilege (?P<privilege>\d+)$",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show run | i username")):
             privilege = match.group("privilege")

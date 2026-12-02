@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_remote = re.compile(
         r"^Chassis ID Subtype: (?P<chassis_id_subtype>.+)\n"
@@ -31,7 +31,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote-device all")

@@ -1,23 +1,23 @@
 # ---------------------------------------------------------------------
 # Extreme.ISW.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_kv, parse_table, ranges_to_list
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ExtremeISWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ExtremeISWProfile]):
     """
     Extreme.XOS.get_interfaces
     """
 
     name = "Extreme.ISW.get_interfaces"
-    interface = IGetInterfaces
 
     switchport_map = {
         "name": "name",
@@ -75,7 +75,7 @@ class Script(BaseScript):
             }
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         ifindexes = self.get_ifindexes()
         switchports = self.get_switchport()

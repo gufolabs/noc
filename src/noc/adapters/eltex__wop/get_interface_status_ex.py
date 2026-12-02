@@ -9,14 +9,14 @@
 import codecs
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+from .profile import EltexWOPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[EltexWOPProfile]):
     name = "Eltex.WOP.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
     SPEED = {
@@ -65,7 +65,7 @@ class Script(BaseScript):
                 "name": value["beacon-interface"],
             }
 
-    def execute_cli(self, interfaces=None):
+    def execute_cli(self, interfaces=None) -> list[GetInterfaceStatusEx]:
         r = {}
         wres = self.get_radio_status()
         c = self.cli("get interface all detail")
@@ -154,7 +154,7 @@ class Script(BaseScript):
             }
         return list(r.values())
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaceStatusEx]:
         r = super().execute_snmp()
         r += self.get_radio_status_snmp()
         return r

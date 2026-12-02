@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[Force10FTOSProfile]):
     name = "Force10.FTOS.get_spanning_tree"
-    interface = IGetSpanningTree
 
     # MSTP Mode parsing
     rx_mstp_instance_list = re.compile(r"^\s*(\d+)", re.MULTILINE)
@@ -110,7 +110,7 @@ class Script(BaseScript):
             r["instances"].append(ri)
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         # Check if is MSTP
         v = self.cli("show spanning-tree mst configuration")
         if v and not v.startswith("%"):

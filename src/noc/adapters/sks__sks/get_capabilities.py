@@ -10,11 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[SKSSKSProfile]):
     name = "SKS.SKS.get_capabilities"
 
     rx_stack = re.compile(r"^\s+(?P<box_id>\d+)\s+\d+\S+\s+\d+\S+\s+ \d+\S+", re.MULTILINE)

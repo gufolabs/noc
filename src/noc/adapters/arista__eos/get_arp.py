@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[AristaEOSProfile]):
     name = "Arista.EOS.get_arp"
-    interface = IGetARP
     rx_line = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+\d+\s+(?P<mac>\S+)\s+(?P<interfaces>.+)$")
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         s = self.cli("show arp")
         r = []
         for l in s.splitlines():

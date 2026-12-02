@@ -10,10 +10,11 @@ import codecs
 import enum
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexWOPProfile
 
 
 class RadioBandwith(enum.Enum):
@@ -33,10 +34,9 @@ class RadioMode(enum.Enum):
     nac = 8
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexWOPProfile]):
     name = "Eltex.WOP.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     BLOCK_SPLITTER = "-" * 15
     BSS_DESCRIPTION_TEMPLATE = (
@@ -80,7 +80,7 @@ class Script(BaseScript):
         if value.get("radio"):
             return value
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         wres = self.get_radio_detail()
 
@@ -225,7 +225,7 @@ class Script(BaseScript):
             }
         return list(interfaces.values())
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         r = super().execute_snmp()
         ri = self.get_radio_config_snmp()
         r[0]["interfaces"] += ri

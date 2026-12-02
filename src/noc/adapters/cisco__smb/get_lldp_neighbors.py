@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[CiscoSMBProfile]):
     name = "Cisco.SMB.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_neighbor = re.compile(
         r"^Device ID:\s*(?P<remote_chassis_id>\S+)\s*\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     rx_system_name = re.compile(r"^System Name:(?P<system_name>.*)\n", re.MULTILINE)
     rx_port_descr = re.compile(r"^Port description:(?P<port_descr>.*)\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

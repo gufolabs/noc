@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[SupertelK2XProfile]):
     name = "Supertel.K2X.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
 
     rx_line = re.compile(
         r"\s*(?P<interface>\S+)\s+"
@@ -32,7 +32,7 @@ class Script(BaseScript):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
         # Get states
         r = []
         for cmd in ["show ipv6 neighbors static", "show ipv6 neighbors dynamic"]:

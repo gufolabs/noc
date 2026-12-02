@@ -1,27 +1,26 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_vlans"
-    interface = IGetVlans
     rx_vlan = re.compile(
         r"^\s*VID\s+:\s+(?P<vlanid>\S+).+VLAN Name\s+:\s+(?P<vlanname>\S+)$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         return [
             {"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")}
             for match in self.rx_vlan.finditer(self.cli("show vlan"))

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HPComwareProfile]):
     name = "HP.Comware.get_portchannel"
-    interface = IGetPortchannel
 
     rx_po_members = re.compile(
         r"^(?P<interface>\S+):\s*\n^Aggregation Interface: (?P<agg_interface>\S+)", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         try:
             v = self.cli("display link-aggregation member-port")
         except self.CLISyntaxError:

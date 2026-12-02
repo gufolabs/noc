@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import CarelinkSWGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[CarelinkSWGProfile]):
     name = "Carelink.SWG.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(
         r"Local port\s+: Port (?P<port>\d+)\s*\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         r"System Capabilities\s+:(?P<caps>.+)\n"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp info")

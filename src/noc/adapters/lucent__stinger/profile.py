@@ -2,7 +2,7 @@
 #  Vendor: Lucent
 #  OS:     Stinger
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class LucentStingerProfile(BaseProfile):
     name = "Lucent.Stinger"
 
     pattern_syntax_error = rb"(error: shelf: unknown value)"

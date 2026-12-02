@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Juniper\s+(Edge Routing Switch )?(?P<platform>.+?)$.+"
@@ -29,7 +29,7 @@ class Script(BaseScript):
         r"\s\((?P<version>[A-Za-z0-9\- \.\[\]]+)\)"
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         match = self.rx_snmp_ver.search(v)
         if match is None:
@@ -40,7 +40,7 @@ class Script(BaseScript):
             "version": match.group("version"),
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version")
         match = self.re_search(self.rx_ver, v.replace(":", ""))
         return {

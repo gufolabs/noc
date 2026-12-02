@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # BDCOM.IOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_vlans"
-    interface = IGetVlans
     cache = True
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan", cached=True)
         r.extend(

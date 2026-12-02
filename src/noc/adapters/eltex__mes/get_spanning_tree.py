@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_spanning_tree import Script as BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[EltexMESProfile]):
     name = "Eltex.MES.get_spanning_tree"
-    interface = IGetSpanningTree
 
     TIMEOUT = 300
 
@@ -270,7 +270,7 @@ class Script(BaseScript):
             I["interfaces"] = interfaces[I["id"]]
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetSpanningTree:
         v = self.cli("show spanning-tree", cached=True)
         if "Spanning tree enabled mode STP" in v:
             return self.process_pvst(v, proto="STP", sep="###### STP ")

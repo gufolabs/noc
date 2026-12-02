@@ -35,6 +35,7 @@ from pymongo import ReadPreference, UpdateOne
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetcpe import IGetCPE
 from noc.core.bi.decorator import bi_sync
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
@@ -50,7 +51,6 @@ from noc.inv.models.cpeprofile import CPEProfile
 from noc.main.models.label import Label
 from noc.main.models.textindex import full_text_search
 from noc.pm.models.metricrule import MetricRule
-from noc.sa.interfaces.igetcpe import IGetCPE
 from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 

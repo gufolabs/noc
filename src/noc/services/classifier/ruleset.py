@@ -13,14 +13,7 @@ from typing import Any
 
 # NOC modules
 from noc.config import config
-from noc.core.fm.enum import EventSource
-from noc.core.fm.event import Event
-from noc.core.perf import metrics
-from noc.core.profile.loader import loader as profile_loader
-from noc.fm.models.enumeration import Enumeration
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.models import get_model
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     IPParameter,
     IPv4Parameter,
     IPv4PrefixParameter,
@@ -29,6 +22,13 @@ from noc.sa.interfaces.base import (
     MACAddressParameter,
     PrefixParameter,
 )
+from noc.core.fm.enum import EventSource
+from noc.core.fm.event import Event
+from noc.core.perf import metrics
+from noc.core.profile.loader import loader as profile_loader
+from noc.fm.models.enumeration import Enumeration
+from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models import get_model
 from noc.sa.models.profile import GENERIC_PROFILE
 
 from .eventconfig import EventConfig, VarItem

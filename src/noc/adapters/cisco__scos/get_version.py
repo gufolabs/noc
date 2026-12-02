@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Cisco.SCOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoSCOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoSCOSProfile]):
     name = "Cisco.SCOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"^System version: Version (?P<version>[^\n]+)", re.MULTILINE | re.DOTALL
@@ -30,7 +29,7 @@ class Script(BaseScript):
         r"SCE8000 Chassis\n(.+\n)serial-num\s+:\s+(?P<chass_sn>\S+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_version.search(v)
         if match:

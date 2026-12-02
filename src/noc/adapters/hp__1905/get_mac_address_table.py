@@ -1,23 +1,23 @@
 # ---------------------------------------------------------------------
 # HP.1905.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HP1905Profile]):
     name = "HP.1905.get_mac_address_table"
-    interface = IGetMACAddressTable
     cached = True
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None):
+    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         vlan_oid = []
         if mac is not None:

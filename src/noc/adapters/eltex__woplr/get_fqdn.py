@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Eltex.WOPLR.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import EltexWOPLRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[EltexWOPLRProfile]):
     name = "Eltex.WOPLR.get_fqdn"
-    interface = IGetFQDN

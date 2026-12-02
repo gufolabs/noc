@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------
+# IGetSNMPGetNext
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# NOC modules
+from noc.core.interface.base import BaseInterface
+from noc.core.interface.parameter import (
+    BooleanParameter,
+    IntParameter,
+    OIDParameter,
+    StringParameter,
+)
+from noc.core.profile.base import BaseProfile
+from noc.core.script.base import BaseScript
+
+from .types import OID
+
+
+class IGetSNMPGetNext(BaseInterface):
+    """SNMP GETNEXT result."""
+
+    oid = OIDParameter()
+    community_suffix = StringParameter(required=False)
+    bulk = BooleanParameter(default=True)
+    min_index = IntParameter(required=False)
+    max_index = IntParameter(required=False)
+
+    returns = None | list[tuple[OID, str]]
+
+
+class BaseGetSNMPGetNext[Q: BaseProfile = BaseProfile](BaseScript[None | list[tuple[OID, str]], Q]):
+    """Base class for get_snmp_get_next scripts"""
+
+    interface = IGetSNMPGetNext

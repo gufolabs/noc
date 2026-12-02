@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Intracom.UltraLink.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import IntracomUltraLinkProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[IntracomUltraLinkProfile]):
     name = "Intracom.UltraLink.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_mac = re.compile(r"\d+\s+(?P<port>\S+)\s+(?P<vlan>\d+)\s+(?P<mac>\S+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMACAddressTableItem]:
         fdb = []
         cli = self.cli("get fdb dynamic")
         fdb.extend(

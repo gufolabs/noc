@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AristaEOSProfile]):
     name = "Arista.EOS.get_interfaces"
-    interface = IGetInterfaces
 
     type_map = {
         "et": "physical",
@@ -31,7 +31,7 @@ class Script(BaseScript):
     rx_member = re.compile(r"^\s+Member of (?P<agg>\S+)")
     rx_ip = re.compile(r"^\s+Internet address is (?P<ip>\S+)")
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaces]:
         interfaces = []
         # Prepare switchports
         sw = {}  # Name -> untagged, tagged

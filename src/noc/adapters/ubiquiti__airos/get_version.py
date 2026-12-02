@@ -9,20 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import UbiquitiAirOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[UbiquitiAirOSProfile]):
     name = "Ubiquiti.AirOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(r"^(?P<prefix>\S+)\.\S+?\.(?P<version>(v\d+\.\d+.\d+))[\.\-]\S+$")
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         version = self.cli("cat /etc/version").strip()
         board = self.cli("grep board.name /etc/board.info").strip()
         board = board.split("=", 1)[1].strip()
@@ -35,7 +37,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         try:
             platform = self.snmp.getnext("1.2.840.10036.3.1.2.1.3", only_first=True)
             if platform:

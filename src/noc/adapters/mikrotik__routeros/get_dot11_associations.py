@@ -1,21 +1,23 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_dot11_associations
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdot11associations import IGetDot11Associations
+from noc.core.adapters.igetdot11associations import (
+    BaseGetDot11Associations,
+    GetDot11AssociationsItem,
+)
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDot11Associations[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_dot11_associations"
-    interface = IGetDot11Associations
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDot11AssociationsItem]:
         cmd = "/interface wireless registration-table print stats without-paging"
         if interface is not None:
             cmd += f" where interface={interface}"

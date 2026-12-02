@@ -5,13 +5,13 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoCatOSProfile
 
 rx_platform = re.compile(
     r"^Hardware\s+Version:\s+[0-9.]+\s+Model:\s+(?P<platform>\S+)\s+Serial\s+#:\s+\S+$",
@@ -22,12 +22,11 @@ rx_version = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoCatOSProfile]):
     name = "Cisco.CatOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version")
         platform = rx_platform.search(v).group("platform")
         version = rx_version.search(v).group("version")

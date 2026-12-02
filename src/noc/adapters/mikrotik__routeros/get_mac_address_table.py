@@ -1,22 +1,24 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC Modules
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+# NOC modules
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_mac_address_table"
-    interface = IGetMACAddressTable
     always_prefer = "S"
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "/interface ethernet switch host print detail without-paging where dynamic"
         out = []
         if mac is not None:

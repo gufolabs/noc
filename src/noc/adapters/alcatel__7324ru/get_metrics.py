@@ -1,17 +1,19 @@
 # ---------------------------------------------------------------------
 # Alcatel.7324RU.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "Alcatel.7324RU.get_metrics"
+    interface = IGetMetrics
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
     def get_mac_totalused(self, metrics):

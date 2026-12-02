@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.SRCPE.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,8 +9,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import JuniperSRCPEProfile
 
 rx_ver = re.compile(
     r"Product Name\s+(?P<platform>\S+).+Software version\[(?P<version>[^\]]+)\]",
@@ -18,12 +19,11 @@ rx_ver = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[JuniperSRCPEProfile]):
     name = "Juniper.SRCPE.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version information")
         match = rx_ver.search(v)
         return {

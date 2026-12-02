@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT9900.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import AlliedTelesisAT9900Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[AlliedTelesisAT9900Profile]):
     name = "AlliedTelesis.AT9900.ping"
-    interface = IPing
     rx_result = re.compile(
         r"Echo reply (?P<count>\d+) from [\d\.]+ time delay (?P<resp>\d+.\d+) ms",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, size=None, count=None, timeout=None):
+    def execute(self, address, size=None, count=None, timeout=None) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd).replace("\n\n", "\n")
         r = []

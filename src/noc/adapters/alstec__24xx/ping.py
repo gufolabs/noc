@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[Alstec24xxProfile]):
     name = "Alstec.24xx.ping"
-    interface = IPing
 
     rx_line = re.compile(
         r"(?P<count>\d+) packets transmitted, "
@@ -26,7 +26,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {int(count)}"

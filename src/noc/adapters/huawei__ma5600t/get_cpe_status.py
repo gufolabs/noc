@@ -10,17 +10,17 @@ import codecs
 import re
 
 # NOC modules
+from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
 from noc.core.comp import smart_text
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
 from noc.core.text import parse_table_header
-from noc.sa.interfaces.igetcpestatus import IGetCPEStatus
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPEStatus[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_cpe_status"
-    interface = IGetCPEStatus
 
     cache = True
 
@@ -42,7 +42,7 @@ class Script(BaseScript):
             header[1] = " " * 10 + header[1].lstrip()
         return header
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPEStatus]:
         r = {}
         # v = self.cli("display ont info 0 all")
         for c in ["display ont info 0 all"]:
@@ -96,7 +96,7 @@ class Script(BaseScript):
                     }
         return list(r.values())
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPEStatus]:
         r = {}
         names = {x: y for y, x in self.scripts.get_ifindexes(name_oid="IF-MIB::ifName").items()}
         for ont_index, ont_serial, ont_descr in self.snmp.get_tables(

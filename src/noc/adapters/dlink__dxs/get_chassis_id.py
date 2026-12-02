@@ -10,18 +10,18 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
 from noc.core.mib import mib
 from noc.core.text import parse_table
 from noc.core.validators import is_mac
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDxSProfile]):
     name = "DLink.DxS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^MAC [Aa]ddress\s+:\s*(?P<id>\S+)", re.MULTILINE)
     rx_line = re.compile(

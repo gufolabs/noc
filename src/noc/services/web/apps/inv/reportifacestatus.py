@@ -20,13 +20,13 @@ from django.http import HttpResponse
 from pymongo import ReadPreference
 
 # NOC modules
+from noc.core.adapters.base import StringParameter
 from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.core.text import list_to_ranges
 from noc.inv.models.interface import Interface
 from noc.inv.models.interfaceprofile import InterfaceProfile
 from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.interfaces.base import StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

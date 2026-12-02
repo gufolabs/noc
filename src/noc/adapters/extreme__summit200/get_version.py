@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.Summit200.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ExtremeSummit200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ExtremeSummit200Profile]):
     name = "Extreme.Summit200.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"^System Serial Number\s*:\s*(?P<platform>\S+)\s+(?P<serial>.+?)\s\s+.+\n"
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version detail")
         match = self.rx_version.search(v)
         return {

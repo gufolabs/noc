@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.text import alnum_key, parse_kv
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Alstec24xxProfile]):
     name = "Alstec.24xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^\s*(?P<port>\d+/\d+|\d+/\d+/\d+)\s+(?P<admin_status>\S+)\s+\S+\s+(?P<oper_status>\S+)",
@@ -80,7 +80,7 @@ class Script(BaseScript):
             if "mac" in r:
                 interfaces[ifname]["mac"] = r["mac"].strip(". ")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         sw = {
             sp["interface"]: {"tagged": sp["tagged"], "untagged": sp.get("untagged")}
             for sp in self.scripts.get_switchport()

@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NAGSNRProfile]):
     name = "NAG.SNR.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -46,7 +46,7 @@ class Script(BaseScript):
     rx_ver_snmp_ioss_v2 = re.compile(r"Version (?P<version>\S+)\s+Build(?P<build>\d+)")
     rx_serial_snmp_ioss_v2 = re.compile(r"Serial num:(?P<serial>\S+)\s*,\s*ID num:\d+")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         match = self.rx_ver_snmp.search(v)
         if match:
@@ -107,7 +107,7 @@ class Script(BaseScript):
         #         "version": "unknown",  # I do not know right OID
         #     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if not match:

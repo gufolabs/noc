@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.ping"
-    interface = IPing
     rx_fail = re.compile(r"Success rate is \d+ percent\((?P<success>\d+)/(?P<count>\d+)\)\.")
     rx_success = re.compile(
         r"Success rate is \d+ percent\((?P<success>\d+)/(?P<count>\d+)\),\s*"
         r"round-trip min/avg/max= (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+) ms\."
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" repaat {int(count)}"

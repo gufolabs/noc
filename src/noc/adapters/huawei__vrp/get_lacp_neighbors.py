@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     split_re = re.compile(r"(\S+')s state information is:", re.IGNORECASE)
     re_kv_searh = re.compile(
@@ -27,7 +27,7 @@ class Script(BaseScript):
     rx_split_section = re.compile(r"(?:Local\:|Partner\:)")
     rx_table_header = re.compile(r"--------------+")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLACPNeighbors]:
         """
 
         # Exmple output:

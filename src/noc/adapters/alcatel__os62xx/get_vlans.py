@@ -1,20 +1,20 @@
 # ----------------------------------------------------------------------
 # Alcatel.OS62xx.get_vlans
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return [{"vlan_id": int(v[0]), "name": v[1]} for v in parse_table(vlans, allow_wrap=True)]

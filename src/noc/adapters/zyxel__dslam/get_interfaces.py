@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZyxelDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZyxelDSLAMProfile]):
     name = "Zyxel.DSLAM.get_interfaces"
-    interface = IGetInterfaces
 
     rx_sub_pvc = re.compile(
         r"^\s*(?P<sub>\d+)\s+(?P<vpi>\d+)\s+(?P<vci>\d+)\s+(?P<pvid>\S+)\s+", re.MULTILINE
@@ -36,7 +36,7 @@ class Script(BaseScript):
     rx_vlan2 = re.compile(r"^\s*(?P<port>\S*\d+)\s+(?P<pvid>\d+)\s+.+\n", re.MULTILINE)
     rx_mac = re.compile(r"^\s*mac address\s*: (?P<mac>\S+)\s*\n", re.MULTILINE | re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         iface_mac = []
         vlans = [

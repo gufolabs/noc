@@ -2,7 +2,7 @@
 # Vendor: Planet
 # OS:     WGSD
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.validators import is_int
 
 
-class Profile(BaseProfile):
+class PlanetWGSDProfile(BaseProfile):
     name = "Planet.WGSD"
 
     pattern_more = [
@@ -46,7 +46,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("19")
+        >>> PlanetWGSDProfile().convert_interface_name("19")
         'vlan 19'
         """
         if is_int(s):

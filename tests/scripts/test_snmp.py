@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP testing
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,11 +13,11 @@ import pytest
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetdict import IGetDict
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.script.snmp.base import SNMP
 from noc.core.snmp.version import SNMP_v2c
-from noc.sa.interfaces.igetdict import IGetDict
 
 SNMP_HOST = config.tests.snmpd_host
 SNMP_PORT = config.tests.snmpd_port

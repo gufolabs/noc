@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetoamstatus import IGetOAMStatus
+from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetOAMStatus[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_oam_status"
-    interface = IGetOAMStatus
 
     rx_line = re.compile(
         r"^(?P<interface>1/\d+)\s+(?P<mac>\S+)\s+(?P<oui>\S+)\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetOAMStatusItem]:
         r = []
         try:
             v = self.cli("show efm oam status remote interface ")

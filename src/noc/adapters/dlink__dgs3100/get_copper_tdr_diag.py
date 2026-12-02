@@ -10,13 +10,13 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
     rx_link_ok = re.compile(
         r"^\s*(?P<interface>\d+([\/:]\d+)?)\s+"
         r"(FE|GE|10GE|1000BASE\-T|10GBASE-R)\s+Link Up\s+"
@@ -64,7 +64,7 @@ class Script(BaseScript):
             }
         return {"pair": pair, "status": st, "distance_cm": 0}
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         if self.match_version(DGS3100, version__lte="3.60.28"):
             raise self.NotSupportedError

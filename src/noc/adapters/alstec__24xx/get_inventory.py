@@ -9,13 +9,13 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[Alstec24xxProfile]):
     name = "Alstec.24xx.get_inventory"
-    interface = IGetInventory
     always_prefer = "S"
     port_map = {10: "1", 18: "2", 26: "3"}  # 16, 2  # 8, 2  # 24, 2
 
@@ -121,7 +121,7 @@ class Script(BaseScript):
         # GP (guard pack module)
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         platform = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.3.0")
         serial = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.4.0")
         port_num = self.snmp.get("1.3.6.1.2.1.2.1.0")

@@ -21,6 +21,7 @@ import orjson
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetmetrics import GetMetrics, IGetMetrics
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.perf import metrics as noc_metrics
@@ -37,7 +38,6 @@ from noc.core.script.oidrules.loader import load_rule, with_resolver
 from noc.core.script.oidrules.match import MatcherRule
 from noc.core.script.oidrules.oid import OIDRule
 from noc.core.script.oidrules.oids import OIDsRule
-from noc.sa.interfaces.igetmetrics import IGetMetrics
 
 NS = 1000_000_000.0
 SNMP_OVERLOAD_VALUE = 0xFFFFFFFFFFFFFFFF  # 18446744073709551615 for 64-bit counter
@@ -350,7 +350,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         self,
         metrics: list[dict[str, Any]] | None = None,
         collected: list[dict[str, Any]] | None = None,
-    ):
+    ) -> list[GetMetrics]:
         """
         Metrics is a list of:
         * id -- Opaque id, must be returned back

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.get_inventory"
-    interface = IGetInventory
 
     rx_chassis = re.compile(
         r"^Chassis\s+(?P<serial>\d{10})\s+(?P<part_no>\d{10})\s+"
@@ -44,7 +44,7 @@ class Script(BaseScript):
         r"(?P<assembly_rev>\S{3})\s+(?P<revision>\d+\.\d+)\s*$"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         v = self.cli("show hardware")
         for l in v.split("\n"):

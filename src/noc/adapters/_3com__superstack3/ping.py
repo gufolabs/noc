@@ -1,20 +1,20 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3.ping
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import _3ComSuperStack3Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[_3ComSuperStack3Profile]):
     name = "3Com.SuperStack3.ping"
-    interface = IPing
 
-    def execute(self, address):
+    def execute(self, address) -> Ping:
         v = self.cli(f"protocol ip ping {address}")
         if "No answer from" in v:
             return {"success": 0, "count": 1}

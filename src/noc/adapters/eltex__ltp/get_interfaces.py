@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexLTPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexLTPProfile]):
     name = "Eltex.LTP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mgmt = re.compile(
         r"^\s+Ipaddr:\s+(?P<ip>\S+)\s*\n"
@@ -60,7 +60,7 @@ class Script(BaseScript):
             iface["subinterfaces"][0]["tagged_vlans"] = tagged
         return iface
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
 
         with self.profile.switch(self):

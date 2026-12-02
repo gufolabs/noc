@@ -9,13 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error, false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.validators import is_int
 
+from .profile import CiscoIOSProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[CiscoIOSProfile]):
     name = "Cisco.IOS.get_capabilities"
 
     CHECK_SNMP_GET = {

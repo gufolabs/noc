@@ -23,6 +23,7 @@ from django.http import HttpResponse
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.core.mac import MAC
@@ -31,7 +32,6 @@ from noc.inv.models.macvendor import MACVendor
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.pool import Pool
-from noc.sa.interfaces.base import BooleanParameter, StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

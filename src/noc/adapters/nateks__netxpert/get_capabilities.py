@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.NetXpert.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,11 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import NateksNetXpertProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[NateksNetXpertProfile]):
     name = "Nateks.NetXpert.get_capabilities"
 
     rx_lacp_id = re.compile(r"^\s+(?P<id>\d+)\s+\d+", re.MULTILINE)

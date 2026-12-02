@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.ADX.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import BrocadeADXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[BrocadeADXProfile]):
     name = "Brocade.ADX.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(r"^\S+\s(?P<vlan_id>\d+)\,\sName\s(?P<name>[A-Za-z0-9\-\_]+?),.+$")
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for l in vlans.splitlines():

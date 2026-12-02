@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_admin_status = re.compile(
         r"Port No\s+:(?P<interface>\d+).\s*Active\s+:(?P<admin>(Yes|No))",
@@ -85,7 +85,7 @@ class Script(BaseScript):
             if match.group("direction").lower() != "none"
         }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         ospf_addresses = self.get_ospf_addresses()
         rip_addresses = self.get_rip_addresses()

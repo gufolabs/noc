@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetresolverconfig import IGetResolverConfig
+from noc.core.adapters.igetresolverconfig import BaseGetResolverConfig, GetResolverConfig
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetResolverConfig[CiscoIOSProfile]):
     name = "Cisco.IOS.get_resolver_config"
-    interface = IGetResolverConfig
     rx_domain = re.compile(r"^ip domain(?:\-|\s)name\s+(?P<domain>\S+)")
     rx_search = re.compile(r"^ip domain(?:\-|\s)list\s+(?P<search>.+)")
     rx_nameserver = re.compile(r"^ip name(?:\-|\s)server\s+(?P<server>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetResolverConfig:
         try:
             s = self.cli("show running-config | include ip (name.server|domain.name|domain.list)")
         except self.CLISyntaxError as e:

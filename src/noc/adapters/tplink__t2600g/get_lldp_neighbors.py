@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # TPLink.T2600G.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+# NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors
+
+from .profile import TPLinkT2600GProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NSCComm.LPOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ip = re.compile(
         r"^\s+Physical Address.+: (?P<mac>\S+)\s*\n"
@@ -41,7 +41,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         if self.is_sprinter:
             raise NotImplementedError

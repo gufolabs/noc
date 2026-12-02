@@ -1,0 +1,58 @@
+# ----------------------------------------------------------------------
+# IGetInterfaceProperties interface
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
+# NOC modules
+from noc.core.interface.base import BaseInterface
+from noc.core.interface.parameter import BooleanParameter, InterfaceNameParameter
+from noc.core.profile.base import BaseProfile
+from noc.core.script.base import BaseScript
+
+from .types import MAC, IfName
+
+
+class GetInterfaceProperties(TypedDict, total=False):
+    """Interface properties.
+
+    Attributes:
+        interface: interface name
+        ifindex: SNMP ifIndex
+        admin_status: administratively enabled
+        oper_status: operationally enabled
+        mac: interface MAC address
+    """
+
+    interface: Required[IfName]
+    ifindex: NotRequired[int]
+    admin_status: NotRequired[bool]
+    oper_status: NotRequired[bool]
+    mac: NotRequired[MAC]
+
+
+class IGetInterfaceProperties(BaseInterface):
+    """Interface properties."""
+
+    interface = InterfaceNameParameter(required=False)
+    enable_ifindex = BooleanParameter(default=False)
+    enable_interface_mac = BooleanParameter(default=False)
+    enable_admin_status = BooleanParameter(default=False)
+    enable_oper_status = BooleanParameter(default=False)
+    returns = list[GetInterfaceProperties]
+
+
+class BaseGetInterfaceProperties[Q: BaseProfile = BaseProfile](
+    BaseScript[list[GetInterfaceProperties], Q]
+):
+    """Get interface properties (ifIndex, MAC, admin/oper status).
+
+    Result is a list of interfaces with the requested properties.
+    Supports "interface" filter and per-property enable flags.
+    """
+
+    interface = IGetInterfaceProperties

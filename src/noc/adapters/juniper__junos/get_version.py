@@ -8,15 +8,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"^Model:\s+(?P<platform>\S+)\s*\n^Junos: (?P<version>\S+\d)", re.MULTILINE)
     rx_ver2 = re.compile(
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_serial = re.compile(r"Chassis\s+(?P<serial>\w+)\s", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         match = self.rx_snmp_ver.search(v)
         if match:
@@ -55,7 +55,7 @@ class Script(BaseScript):
             r["attributes"]["HW version"] = hw
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version")
         match = self.rx_ver.search(v)
         if not match:

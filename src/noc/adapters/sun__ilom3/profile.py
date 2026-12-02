@@ -2,7 +2,7 @@
 # Vendor: Sun
 # OS:     iLOM3
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SuniLOM3Profile(BaseProfile):
     name = "Sun.iLOM3"
 
     pattern_prompt = rb"^(?:\S* )?->"

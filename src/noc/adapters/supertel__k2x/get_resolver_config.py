@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_resolver_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetresolverconfig import IGetResolverConfig
+from noc.core.adapters.igetresolverconfig import BaseGetResolverConfig, GetResolverConfig
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetResolverConfig[SupertelK2XProfile]):
     name = "Supertel.K2X.get_resolver_config"
-    interface = IGetResolverConfig
 
     rx_search = re.compile(r"^Default domain:\s+(?P<search>\S+)\s*$", re.MULTILINE)
     rx_nameserver = re.compile(
         r"^Name servers \(Preference order\):\s+(?P<server>.+)\s*$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> GetResolverConfig:
         s = self.cli("show hosts").strip()
         r = {"nameservers": []}
         match = self.rx_search.search(s)

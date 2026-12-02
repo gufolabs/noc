@@ -1,20 +1,19 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.isyncvlans import ISyncVlans
+from noc.core.adapters.isyncvlans import BaseSyncVlans, SyncVlans
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseSyncVlans[GenericHostProfile]):
     name = "Generic.Host.sync_vlans"
-    interface = ISyncVlans
     requires = ["get_vlans", "add_vlan", "remove_vlan"]
 
-    def execute(self, vlans, tagged_ports):
+    def execute(self, vlans, tagged_ports) -> SyncVlans:
         v_map = {}
         for v in vlans:
             v_map[v["vlan_id"]] = v["name"]

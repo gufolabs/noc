@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import f5BIGIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[f5BIGIPProfile]):
     name = "f5.BIGIP.get_arp"
-    interface = IGetARP
 
     # 10.10.10.10  10.10.10.10  0:50:56:99:77:6    /Common/VM_Net          29             resolved
     rx_line = re.compile(
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         v = self.cli("show /net arp all")
         for match in self.rx_line.finditer(v):

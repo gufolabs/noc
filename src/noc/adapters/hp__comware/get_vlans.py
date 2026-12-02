@@ -1,20 +1,22 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_vlans import Script as BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+# NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HPComwareProfile]):
     name = "HP.Comware.get_vlans"
-    interface = IGetVlans
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         vlans = self.strip_first_lines(self.cli("display vlan"), 2)
         vlans = vlans.replace("The following VLANs exist:\n", "")
         vlans = vlans.replace("(default)", "")

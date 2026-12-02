@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Telecom.FXS.profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,5 +9,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class TelecomFXSProfile(BaseProfile):
     name = "Telecom.FXS"

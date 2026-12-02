@@ -19,12 +19,12 @@ import xlsxwriter
 from django.http import HttpResponse
 
 # NOC modules
+from noc.core.adapters.base import StringParameter
 from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.fm.models.activealarm import ActiveAlarm
 from noc.fm.models.alarmclass import AlarmClass
 from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.interfaces.base import StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

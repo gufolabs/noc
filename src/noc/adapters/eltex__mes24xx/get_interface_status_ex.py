@@ -9,10 +9,12 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_interface_status_ex"
     rx_te = re.compile(r"Te")
 

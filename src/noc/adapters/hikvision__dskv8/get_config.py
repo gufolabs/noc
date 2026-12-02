@@ -11,15 +11,15 @@ from copy import copy
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
 from noc.core.script.http.base import HTTPError
-from noc.sa.interfaces.igetconfig import IGetConfig
+
+from .profile import HikvisionDSKV8Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_config"
     cache = True
-    interface = IGetConfig
 
     def xml_2_dict(self, r, root=True):
         if root:
@@ -35,7 +35,7 @@ class Script(BaseScript):
             d[t].append(self.xml_2_dict(x, False))
         return d
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         c = "DeviceInfo\n"
         v = self.http.get("/ISAPI/System/deviceInfo", cached=True, use_basic=True)
         v = v.replace("\n", "")

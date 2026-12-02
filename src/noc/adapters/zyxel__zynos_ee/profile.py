@@ -2,7 +2,7 @@
 # Vendor: Zyxel
 # OS:     ZyNOS_EE
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZyxelZyNOSEEProfile(BaseProfile):
     name = "Zyxel.ZyNOS_EE"
 
     pattern_password = b"Password: "

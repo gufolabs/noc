@@ -10,7 +10,11 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     # LLDP_CAP_OTHER,
@@ -31,13 +35,12 @@ from noc.core.lldp import (
 )
 from noc.core.text import parse_kv
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import IPv4Parameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[HPArubaProfile]):
     name = "HP.Aruba.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_nei_splitter = re.compile(r"----+\n", re.MULTILINE)
     rx_port_nei_splitter = re.compile(r"\n\nNeighbor System-Name")
@@ -105,7 +108,7 @@ class Script(BaseScript):
             n["remote_chassis_id_subtype"] = LLDP_CHASSIS_SUBTYPE_LOCAL
         return n
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         try:
             v = self.cli("show lldp neighbor-info detail")
         except self.CLISyntaxError as e:

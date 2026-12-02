@@ -1,29 +1,28 @@
 # ---------------------------------------------------------------------
 # Dell.Powerconnect55xx.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import DellPowerconnect55xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[DellPowerconnect55xxProfile]):
     name = "Dell.Powerconnect55xx.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^vlan \d+\s+(?P<interface>\S+)\s+"
         r"(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+(?P<mac>\S+)",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         return [
             {
                 "ip": match.group("ip"),

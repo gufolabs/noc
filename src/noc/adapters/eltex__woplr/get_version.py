@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.WOPLR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexWOPLRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexWOPLRProfile]):
     name = "Eltex.WOPLR.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"^\s*hw-platform\s*(\||:)\s*(?P<platform>.+)", re.MULTILINE)
     rx_version = re.compile(r"^\s*software-version\s*(\||:)\s*(?P<version>\S+)", re.MULTILINE)
     rx_sn = re.compile(r"^\s*factory-serial-number\s*(\||:)\s*(?P<sn>\S+)", re.MULTILINE)
     rx_hwversion = re.compile(r"^\s*hw-revision\s*(\||:)\s*(?P<hwversion>\S+)", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         c = self.cli("monitoring information", cached=True)
 
         match = self.rx_platform.search(c)

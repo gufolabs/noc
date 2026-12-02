@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^(?P<ifname>\S+|(?:te|gi|fa|ex|po|vl)[a-z]*\s\d+\S*) (?P<admin_status>up|down), "
@@ -38,7 +38,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interfaces")
         for match in self.rx_iface.finditer(v):
@@ -97,7 +97,7 @@ class Script(BaseScript):
                     break
         return [{"interfaces": interfaces}]
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetInterfaces]:
         if self.is_mes14_24:
             # Model 14XX/24XX
             self.always_prefer = "S"

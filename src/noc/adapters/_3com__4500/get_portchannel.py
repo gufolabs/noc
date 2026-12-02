@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[_3Com4500Profile]):
     name = "3Com.4500.get_portchannel"
-    interface = IGetPortchannel
 
     rx_po = re.compile(r"^Aggregation Interface: Bridge-Aggregation(?P<port>\d+)$", re.MULTILINE)
 
@@ -23,7 +23,7 @@ class Script(BaseScript):
 
     rx_iface = re.compile(r"^\s+(?P<interface>\S+)\s+\S\s+\d+\s+\d\s+\S+$", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetPortchannelItem]:
         r = []
         for v in self.snmp.get_tables(
             [
@@ -52,7 +52,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("display link-aggregation verbose").split("\n")
         L = len(data) - 1

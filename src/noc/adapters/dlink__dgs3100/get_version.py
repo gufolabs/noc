@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"Device Type\s+:\s+(?P<platform>\S+).+Boot PROM Version\s+:\s+"
         r"(?:Build\s+)?(?P<bootprom>\S+).+Firmware Version\s+:\s+"
@@ -29,7 +28,7 @@ class Script(BaseScript):
         r"Serial Number\s+:\s+(?P<serial>.+)\nSystem Name", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         s = self.cli("show switch", cached=True)
         match = self.re_search(self.rx_ver, s)
         r = {

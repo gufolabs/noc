@@ -5,33 +5,32 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"^Version:\s+VyOS (?P<version>\d+\S+)", re.MULTILINE)
     rx_platform = re.compile(r"^Architecture:\s+(?P<platform>\S+)", re.MULTILINE)
     rx_snmp_ver = re.compile(r"^VyOS\s+(?P<version>\d+\S+)$")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match = self.rx_snmp_ver.search(v)
         version = match.group("version")
         # Temporary hardcode `platform`
         return {"vendor": "VyOS", "platform": "x86_64", "version": version}
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version")
         match = self.rx_ver.search(v)
         version = match.group("version")

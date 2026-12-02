@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_chassis_id"
-    interface = IGetChassisID
     rx_mac = re.compile(r"^\s*MAC address:\s+(?P<mac>\S+)")
 
     def execute_cli(self, **kwargs):

@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_portchannel"
-    interface = IGetPortchannel
 
     rx_trunk = re.compile(
         r"^(?P<port>ch\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

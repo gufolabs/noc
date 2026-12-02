@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[SupertelK2XProfile]):
     name = "Supertel.K2X.get_local_users"
-    interface = IGetLocalUsers
 
     rx_users = re.compile(r"(?P<name>\S+)\s+(?P<privilege>\d+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         cmd = "show users accounts"
         r = []
         for match in self.rx_users.finditer(self.cli(cmd)):

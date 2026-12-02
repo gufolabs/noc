@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Vector.Lambda.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import VectorLambdaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[VectorLambdaProfile]):
     name = "Vector.Lambda.get_interfaces"
-    interface = IGetInterfaces
 
     rx_net = re.compile(
         r"MAC\s+addr\s+:\s+(?P<mac>\S+)\n"
@@ -27,7 +27,7 @@ class Script(BaseScript):
     )
     rx_port = re.compile(r"Receiver (?P<port>\S) power")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         ip = None
         interfaces = {
             "Output": {
@@ -91,7 +91,7 @@ class Script(BaseScript):
         }
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         net = self.cli("net dump")
         match = self.rx_net.search(net)
         if match:

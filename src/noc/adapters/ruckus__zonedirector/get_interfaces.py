@@ -8,13 +8,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import RuckusZoneDirectorProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RuckusZoneDirectorProfile]):
     name = "Ruckus.ZoneDirector.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"\s*Interface=\s+(?P<name>\S+)\n"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         v = self.cli("show ethinfo")

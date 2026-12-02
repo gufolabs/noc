@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -25,12 +25,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import AlliedTelesisAT8100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AlliedTelesisAT8100Profile]):
     name = "AlliedTelesis.AT8100.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_spaces = re.compile(r"\s+")
     rx_lldp = re.compile(
@@ -57,7 +57,7 @@ class Script(BaseScript):
         "Interface name": LLDP_PORT_SUBTYPE_NAME,
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show lldp neighbors detail")
         for match in self.rx_lldp.finditer(v):

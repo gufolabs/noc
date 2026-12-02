@@ -1,29 +1,28 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import AlliedTelesisAT8000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[AlliedTelesisAT8000Profile]):
     name = "AlliedTelesis.AT8000.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^(?P<mac>[:0-9A-F]+)\s+(?P<interfaces>\d+)\s+\S+\s+\S+\s+\S+\s+"
         r"\S+\s+(?P<vlan_id>[1-9][0-9]*)\s+(?P<type>.+)$"
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show switch fdb"
         if mac is not None:
             cmd += f" address {mac}"

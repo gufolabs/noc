@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[CiscoIOSProfile]):
     name = "Cisco.IOS.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^Internet\s+(?P<ip>\S+)\s+\d+\s+(?P<mac>\S+)\s+\S+(?:\s+(?P<interface>\S+))"
     )
 
-    def execute_cli(self, vrf=None):
+    def execute_cli(self, vrf=None) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show ip arp vrf {vrf}")
         else:

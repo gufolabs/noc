@@ -56,6 +56,7 @@ from pymongo import ASCENDING
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.config import config
+from noc.core.adapters.base import MACAddressParameter
 from noc.core.bi.decorator import bi_sync
 from noc.core.cache.base import cache
 from noc.core.cache.decorator import cachedmethod
@@ -161,7 +162,6 @@ from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.textindex import TextIndex, full_text_search
 from noc.main.models.timepattern import TimePattern
 from noc.project.models.project import Project
-from noc.sa.interfaces.base import MACAddressParameter
 from noc.sa.models.profile import Profile
 from noc.vc.models.l2domain import L2Domain
 from noc.wf.models.state import State

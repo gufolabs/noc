@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT8700
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
@@ -12,7 +12,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT8700Profile(BaseProfile):
     name = "AlliedTelesis.AT8700"
     pattern_more = [
         (rb"^--More--\s*\(<space> = next page, <CR> = one line, C = continuous, Q = quit\)", b"c")

@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT8000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT8000Profile]):
     name = "AlliedTelesis.AT8000.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^\s*Application Software Version\s*\.+ AT-S39 v(?P<version>\S+)\s*\n", re.MULTILINE
@@ -31,7 +30,7 @@ class Script(BaseScript):
         r"^\s*Bootloader Version\s*\.+ \S+ v(?P<bootprom>\S+)\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system")
         match = self.rx_platform.search(v)
         return {

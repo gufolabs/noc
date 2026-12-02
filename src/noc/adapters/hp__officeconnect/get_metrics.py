@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # HP.OfficeConnect.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,10 +11,12 @@ import re
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "HP.OfficeConnect.get_metrics"
+    interface = IGetMetrics
 
     rx_cpu_usage = re.compile(
         r"\s*5 Secs\s+\(\s*(?P<usage_5sec>\d+\.\d+)%\)"

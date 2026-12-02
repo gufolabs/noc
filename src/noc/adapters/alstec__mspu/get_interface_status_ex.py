@@ -6,10 +6,12 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+
+from .profile import AlstecMSPUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[AlstecMSPUProfile]):
     name = "Alstec.MSPU.get_interface_status_ex"
 
     def get_data(self, interfaces=None):

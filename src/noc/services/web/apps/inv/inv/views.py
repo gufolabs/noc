@@ -18,6 +18,17 @@ from django.http import HttpRequest
 from mongoengine import ValidationError
 
 # NOC modules
+from noc.core.adapters.base import (
+    BooleanParameter,
+    DictListParameter,
+    DictParameter,
+    FloatParameter,
+    ListOfParameter,
+    ObjectIdParameter,
+    StringListParameter,
+    StringParameter,
+    UnicodeParameter,
+)
 from noc.core.i18n import t
 from noc.core.inv.attach.container import attach as attach_to_container
 from noc.core.inv.attach.module import (
@@ -51,17 +62,6 @@ from noc.inv.models.error import ConnectionError
 from noc.inv.models.object import Object
 from noc.inv.models.objectmodel import ObjectModel
 from noc.inv.models.sensor import Sensor
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    DictListParameter,
-    DictParameter,
-    FloatParameter,
-    ListOfParameter,
-    ObjectIdParameter,
-    StringListParameter,
-    StringParameter,
-    UnicodeParameter,
-)
 from noc.services.web.base.extapplication import ExtApplication, api
 
 from .pbuilder import CrossingProposalsBuilder

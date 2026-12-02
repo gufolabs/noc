@@ -13,7 +13,7 @@ from contextlib import suppress
 from functools import reduce
 from pathlib import Path
 from time import perf_counter
-from typing import Any
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 from atomicl import AtomicLong
@@ -22,9 +22,11 @@ from atomicl import AtomicLong
 from noc.config import config
 from noc.core.comp import smart_bytes, smart_text
 from noc.core.handler import get_handler
+from noc.core.interface.base import BaseInterface
 from noc.core.log import PrefixLoggerAdapter
 from noc.core.mac import MAC
 from noc.core.matcher import match
+from noc.core.profile.base import BaseProfile
 from noc.core.profile.loader import loader as profile_loader
 from noc.core.span import Span
 from noc.core.validators import is_int
@@ -47,7 +49,7 @@ from .snmp.base import SNMP
 from .snmp.beef import BeefSNMP
 
 
-class BaseScript:
+class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
     """Service Activation script base class"""
 
     # Script name in form of <vendor>.<system>.<name>
@@ -63,7 +65,7 @@ class BaseScript:
     # during lifetime of parent script
     cache = False
     # Implemented interface
-    interface = None
+    interface: ClassVar[type[BaseInterface] | None] = None
     # Scripts required by generic script.
     # For common scripts - empty list
     # For generics - list of pairs (script_name, interface)
@@ -157,16 +159,17 @@ class BaseScript:
             self.base_logger, f"{self.name}] [{credentials.get('address', '-')}"
         )
         if self.parent:
-            self.profile = self.parent.profile
+            profile = self.parent.profile
         else:
-            self.profile = profile_loader.get_profile(".".join(name.split(".")[:2]))()
+            profile = profile_loader.get_profile(".".join(name.split(".")[:2]))()
+        self.profile: P = cast("P", profile)
         self.credentials = credentials or {}
         if self.is_beefed:
             self.credentials["snmp_ro"] = "public"  # For core.snmp.base check
         self.version = version or {}
         self.capabilities = capabilities or {}
         self.timeout = timeout or self.get_timeout()
-        self.start_time = None
+        self.start_time: float | None = None
         self._interface = self.interface()
         self.args = self.clean_input(args) if args else {}
         self.cli_stream = None
@@ -223,7 +226,7 @@ class BaseScript:
         # Script perf metrics
         self.script_metrics = defaultdict(lambda: AtomicLong(0))
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args: Any, **kwargs: Any) -> T:
         self.args = kwargs
         return self.run()
 
@@ -271,11 +274,11 @@ class BaseScript:
         """Cleanup input parameters against interface"""
         return self._interface.script_clean_input(self.profile, **args)
 
-    def clean_output(self, result):
+    def clean_output(self, result: T) -> T:
         """Clean script result against interface"""
-        return self._interface.script_clean_result(self.profile, result)
+        return cast("T", self._interface.script_clean_result(self.profile, result))
 
-    def clean_streaming_result(self, result):
+    def clean_streaming_result(self, result: T) -> T:
         """
         Args:
             result
@@ -288,7 +291,7 @@ class BaseScript:
                 ss.update(data)
         return result
 
-    def run(self):
+    def run(self) -> T:
         """Run script"""
         with Span(server="activator", service=self.name, in_label=self.credentials.get("address")):
             self.start_time = perf_counter()

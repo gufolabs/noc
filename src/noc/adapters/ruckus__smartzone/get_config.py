@@ -1,16 +1,15 @@
 # ---------------------------------------------------------------------
 # Ruckus.SmartZone.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig
+
+from .profile import RuckusSmartZoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[RuckusSmartZoneProfile]):
     name = "Ruckus.SmartZone.get_config"
-    interface = IGetConfig

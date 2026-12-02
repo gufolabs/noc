@@ -2,7 +2,7 @@
 # Vendor: NAG
 # OS:     SNR
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.lldp import LLDP_PORT_SUBTYPE_COMPONENT, LLDP_PORT_SUBTYPE_NAME
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NAGSNRProfile(BaseProfile):
     name = "NAG.SNR"
     pattern_prompt = rb"^(?P<hostname>\S+)(?:\(config[^\)]*\))?[#>]"
     pattern_more = [

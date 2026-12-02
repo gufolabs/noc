@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^Cisco IOS XR Software, Version\s+(?P<version>\S+)\[\S+\].+"
@@ -38,7 +38,7 @@ class Script(BaseScript):
         r"(?P<version>\d\S+)"
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0

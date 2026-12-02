@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW8200.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,11 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error, false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_capabilities"
 
     rx_lldp = re.compile(r"LLDP enable status:\s+enable")

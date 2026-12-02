@@ -1,27 +1,26 @@
 # ---------------------------------------------------------------------
 # NSN.hiX56xx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import NSNhiX56xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NSNhiX56xxProfile]):
     name = "NSN.hiX56xx.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"System version\s+:\s+(?P<platform>\S+)/(?P<version>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show system-version", cached=True)
         match = self.rx_ver.search(v)
         return {

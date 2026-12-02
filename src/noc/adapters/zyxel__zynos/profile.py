@@ -2,7 +2,7 @@
 # Vendor: Zyxel
 # OS:     ZyNOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZyxelZyNOSProfile(BaseProfile):
     name = "Zyxel.ZyNOS"
 
     pattern_unprivileged_prompt = rb"^\S+?>"
@@ -43,9 +43,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("1")
+        >>> ZyxelZyNOSProfile().convert_interface_name("1")
         '1'
-        >>> Profile().convert_interface_name("swp00")
+        >>> ZyxelZyNOSProfile().convert_interface_name("swp00")
         '1'
         """
         match = self.rx_ifname.match(s)

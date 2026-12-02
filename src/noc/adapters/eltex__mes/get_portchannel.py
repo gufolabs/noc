@@ -10,14 +10,14 @@ import re
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[EltexMESProfile]):
     name = "Eltex.MES.get_portchannel"
-    interface = IGetPortchannel
     cache = True
 
     rx_lag = re.compile(
@@ -27,7 +27,7 @@ class Script(BaseScript):
 
     rx_lacp = re.compile(r"^\s+Attached Lag id:$", re.MULTILINE)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetPortchannelItem]:
         r = defaultdict(list)
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         for ifindex, sel_pc, att_pc in self.snmp.get_tables(
@@ -40,7 +40,7 @@ class Script(BaseScript):
                 r[names[int(att_pc)]].append(names[int(ifindex)])
         return [{"interface": pc, "type": "L", "members": r[pc]} for pc in r if pc.startswith("Po")]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         res = []
         if self.is_has_chgroup:
             cmd = self.cli("show interfaces channel-group", cached=True)

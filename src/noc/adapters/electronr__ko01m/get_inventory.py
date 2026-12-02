@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # ElectronR.KO01M.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+# NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory
+
+from .profile import ElectronRKO01MProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_inventory"
-    interface = IGetInventory
 
     def get_chassis_sensors(self):
         r = [

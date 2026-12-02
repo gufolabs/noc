@@ -1,19 +1,19 @@
 # ----------------------------------------------------------------------
 # Raisecom.RCIOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import RaisecomRCIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_version"
-    interface = IGetVersion
     cache = True
 
     kv_map = {
@@ -24,7 +24,7 @@ class Script(BaseScript):
         "ios version": "hw_version",
     }
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         r = parse_kv(self.kv_map, v, sep=":")
         return {

@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class APCAOSProfile(BaseProfile):
     name = "APC.AOS"
 
     pattern_username = rb"^User Name\s+:"

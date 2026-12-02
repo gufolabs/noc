@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPProCurve9xxxProfile(BaseProfile):
     name = "HP.ProCurve9xxx"
 
     pattern_prompt = rb"\S+?(\(\S+\))?#"

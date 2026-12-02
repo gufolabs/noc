@@ -8,6 +8,7 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.text import parse_table
 
 from .oidrules.slot import SlotRule
@@ -15,6 +16,7 @@ from .oidrules.slot import SlotRule
 
 class Script(GetMetricsScript):
     name = "Juniper.JUNOSe.get_metrics"
+    interface = IGetMetrics
     OID_RULES = [SlotRule]
 
     @metrics(

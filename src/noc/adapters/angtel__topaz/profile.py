@@ -2,7 +2,7 @@
 # Vendor: Angtel (Angstrem telecom - http://www.angtel.ru/)
 # OS:     Topaz
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AngtelTopazProfile(BaseProfile):
     name = "Angtel.Topaz"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"

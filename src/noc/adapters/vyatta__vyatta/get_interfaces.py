@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vyatta.Vyatta.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,17 +10,17 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import VyattaVyattaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[VyattaVyattaProfile]):
     """
     Vyatta.Vyatta.get_interfaces
     """
 
     name = "Vyatta.Vyatta.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int = re.compile(r"^(?P<name>.+?):\s+<.+?> mtu \d+ .+state")
     rx_descr = re.compile(r"^\s+Description:\s+(?P<descr>.+?)\s*$")
@@ -28,7 +28,7 @@ class Script(BaseScript):
     rx_inet6 = re.compile(r"^\s+inet6\s+(?P<inet6>\S+)")
     rx_mac = re.compile(r"\s+link/ether\s+(?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         ifaces = {}
         last_if = None
         il = []

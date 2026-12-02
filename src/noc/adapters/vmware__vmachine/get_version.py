@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # VMWare.vMachine.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetversion import IGetVersion
 from noc.core.error import ERR_CLI_AUTH_FAILED, NOCError
-from noc.sa.interfaces.igetversion import IGetVersion
 
 from ..vim import VIMScript
 

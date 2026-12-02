@@ -9,19 +9,19 @@
 import codecs
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.script.http.base import HTTPError
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import MikroTikSwOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_interfaces"
-    interface = IGetInterfaces
 
     PORT_RANGE = 33
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         links = self.profile.parseBrokenJson(self.http.get("/link.b", cached=True, eof_mark=b"}"))
         vlans = self.profile.parseBrokenJson(self.http.get("/vlan.b", cached=True, eof_mark=b"}"))

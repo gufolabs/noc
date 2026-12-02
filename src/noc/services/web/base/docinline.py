@@ -15,14 +15,14 @@ from mongoengine.fields import BooleanField, GeoPointField, IntField, StringFiel
 from mongoengine.queryset import Q
 
 # NOC modules
-from noc.core.comp import smart_text
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.core.validators import is_int
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     DocumentParameter,
     IntParameter,
 )
+from noc.core.comp import smart_text
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.validators import is_int
 
 
 class DocInline:

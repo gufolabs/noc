@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CiscoASAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CiscoASAProfile]):
     name = "Cisco.ASA.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int = re.compile(
         r"(?P<interface>\S+)\s\"(?P<alias>[\w-]*)\"\,\sis(\sadministratively)?"
@@ -45,7 +45,7 @@ class Script(BaseScript):
                 ospfs.append(match.group("name"))
         return ospfs
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         ospfs = self.get_ospfint()
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):

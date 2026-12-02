@@ -1,19 +1,18 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_snmp_get
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetsnmpget import IGetSNMPGet
+from noc.core.adapters.igetsnmpget import BaseGetSNMPGet
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSNMPGet[GenericHostProfile]):
     name = "Generic.Host.get_snmp_get"
-    interface = IGetSNMPGet
     requires = []
 
     def execute(self, oid):

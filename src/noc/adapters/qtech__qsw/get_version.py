@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import QtechQSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQSWProfile]):
     name = "Qtech.QSW.get_version"
-    interface = IGetVersion
     cache = True
     always_prefer = "S"
 
@@ -35,7 +35,7 @@ class Script(BaseScript):
         r"^\s+(?:Device serial number\s|Serial No\.:)(?P<serial>\d\S+)$", re.MULTILINE
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.4.1.27514.1.2.1.1.2.15.0", cached=True)
         if platform:
             if " " in platform:
@@ -76,7 +76,7 @@ class Script(BaseScript):
             "attributes": {"Boot PROM": bootprom, "HW version": hardware, "Serial Number": serial},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         # Fallback to CLI
         ver = self.cli("show version", cached=True)
         match = self.rx_plat_ver.search(ver)

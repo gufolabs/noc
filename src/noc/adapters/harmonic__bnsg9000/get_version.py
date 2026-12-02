@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Harmonic.bNSG9000.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # __author__ = 'FeNikS'
 # ---------------------------------------------------------------------
@@ -10,17 +10,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HarmonicbNSG9000Profile
 
 rx_version = re.compile(r" SwVersion=\"(?P<ver>.*?)\"", re.DOTALL | re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HarmonicbNSG9000Profile]):
     name = "Harmonic.bNSG9000.get_version"
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         version = ""
         data = self.scripts.get_config()
         match = rx_version.search(data)

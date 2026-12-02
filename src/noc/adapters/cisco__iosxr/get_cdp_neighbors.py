@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOSXR.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
     rx_split = re.compile("^--------+\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         s = self.cli("show cdp neighbors detail")
         r = []

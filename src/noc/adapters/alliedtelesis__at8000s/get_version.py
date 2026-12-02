@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^\s*SW version\s+(?P<version>\S+).*\n"
@@ -27,7 +27,7 @@ class Script(BaseScript):
     rx_platform = re.compile(r"^\s*System Description:\s+(?P<platform>.+)\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial number : (?P<serial>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.re_search(self.rx_ver, v)
         r = {

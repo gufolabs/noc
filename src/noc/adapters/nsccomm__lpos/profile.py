@@ -2,7 +2,7 @@
 # Vendor: NSCComm http://www.ecitele.com/
 # OS:     LPOS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NSCCommLPOSProfile(BaseProfile):
     name = "NSCComm.LPOS"
 
     pattern_prompt = rb"^(?P<hostname>\S+)\s+> "

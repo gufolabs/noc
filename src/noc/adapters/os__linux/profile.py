@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class OSLinuxProfile(BaseProfile):
     name = "OS.Linux"
 
     # supported_schemes = [NOCProfile.TELNET, NOCProfile.SSH]

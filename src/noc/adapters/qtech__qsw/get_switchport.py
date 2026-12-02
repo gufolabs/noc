@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import QtechQSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[QtechQSWProfile]):
     name = "Qtech.QSW.get_switchport"
-    interface = IGetSwitchport
 
     rx_interface = re.compile(
         r"^\s*(?:Fast|Gigabit)?\s*Ethernet\s+(?P<interface>\S+)\s+"
@@ -27,7 +27,7 @@ class Script(BaseScript):
     rx_vlan_au = re.compile(r"^\s*Untagged\s+VLAN\s+ID\s*:\s*(?P<vlans>\S+)$")
     rx_description = re.compile(r"^\s*(?P<interface>e\S+)(?P<description>.*)\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetSwitchportItem]:
         # TODO
         # Get portchannels
         # portchannels = self.scripts.get_portchannel()

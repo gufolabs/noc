@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.Controller.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import UbiquitiControllerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[UbiquitiControllerProfile]):
     name = "Ubiquiti.Controller.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.http.get("/v2/api/info", json=True)
         # uptime
         return {

@@ -2,7 +2,7 @@
 # Vendor: SecurityCode
 # OS:     Kontinent
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SecurityCodeKontinentProfile(BaseProfile):
     name = "SecurityCode.Kontinent"
     # to one SNMP GET request
     snmp_metrics_get_chunk = 2

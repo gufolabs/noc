@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.mib import mib
 
 
 class Script(GetMetricsScript):
     name = "HP.Aruba.get_metrics"
+    interface = IGetMetrics
 
     @metrics(
         ["CPU | Usage"],

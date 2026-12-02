@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IBM.NOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import IBMNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[IBMNOSProfile]):
     name = "IBM.NOS.get_vlans"
-    interface = IGetVlans
     #
     # Extract vlan information
     #
@@ -27,6 +27,6 @@ class Script(BaseScript):
             for match in self.rx_vlan_line.finditer(data)
         ]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return self.extract_vlans(vlans)

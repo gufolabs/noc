@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.DSLAM.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(r"(?P<port>cpu|sfp\d*|dsl\d+)")
     rx_adsl_port = re.compile(r"(?P<port>p\d+)")
@@ -36,7 +36,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         try:
             cmd = self.cli("switch show port state")

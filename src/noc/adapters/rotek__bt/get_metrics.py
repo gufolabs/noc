@@ -1,17 +1,19 @@
 # ---------------------------------------------------------------------
 # Rotek.BT.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.script.metrics import scale
 
 
 class Script(GetMetricsScript):
     name = "Rotek.BT.get_metrics"
+    interface = IGetMetrics
 
     SENSOR_OID_SCALE = {
         "1.3.6.1.4.1.41752.911.10.1.2.0": scale(0.01, 2),

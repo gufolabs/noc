@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_phy_split = re.compile(r"^Physical interface:\s+", re.MULTILINE)
     rx_phy_name = re.compile(r"^(?P<ifname>\S+)")
@@ -37,7 +37,7 @@ class Script(BaseScript):
         ("TxPower", 7),
     ]
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
         r = []
         v = self.cli("show interfaces diagnostics optics")
         for I in self.rx_phy_split.split(v)[1:]:
@@ -71,7 +71,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetDOMStatusItem]:
         r = []
         for oid, _ in self.snmp.getnext(mib["JUNIPER-DOM-MIB::jnxDomLaneIndex"]):
             ifindex = oid.split(".")[-2]

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_switchport"
-    interface = IGetSwitchport
     rx_cont = re.compile(r"$\s+(?=\d+)", re.MULTILINE)
     rx_line = re.compile(
         r"^(?P<interface>\S*\s*\d+(\/\d+)?)\s+(?P<status>\S+)\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         c = self.cli("show interfaces switchport")
         c = self.rx_cont.sub(",", c)  # Unwind continuation lines

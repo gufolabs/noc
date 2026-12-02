@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AristaEOSProfile(BaseProfile):
     name = "Arista.EOS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)>"

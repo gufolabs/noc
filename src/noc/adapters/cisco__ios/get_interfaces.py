@@ -12,13 +12,14 @@ from collections import defaultdict
 from itertools import chain, compress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CiscoIOSProfile]):
     """
     Cisco.IOS.get_interfaces
     @todo: VRF support
@@ -30,7 +31,6 @@ class Script(BaseScript):
     """
 
     name = "Cisco.IOS.get_interfaces"
-    interface = IGetInterfaces
     MAX_REPETITIONS = 15
     rx_sh_int = re.compile(
         r"^(?P<interface>.+?)\s+is(?:\s+administratively)?\s+(?P<admin_status>up|down),\s+line\s+"
@@ -362,7 +362,7 @@ class Script(BaseScript):
                     vrrps[ifname] = [match.group("virtual_ip") + "/32"]
         return vrrps
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         pvm = {}
         switchports = {}  # interface -> (untagged, tagged)

@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_dom_status"
-    interface = IGetDOMStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         r = []
         if interface is None:
             interface = "all"

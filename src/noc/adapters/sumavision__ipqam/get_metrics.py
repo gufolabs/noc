@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Sumavision.IPQAM.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,10 +11,12 @@ import re
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "Sumavision.IPQAM.get_metrics"
+    interface = IGetMetrics
 
     rx_iface = re.compile(r"^noc::interface::Gb\S+$")
     rx_channel = re.compile(r"^noc::interface::\d+\/\d+.\d+$")

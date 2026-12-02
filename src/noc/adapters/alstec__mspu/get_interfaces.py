@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.MSPU.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlstecMSPUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlstecMSPUProfile]):
     name = "Alstec.MSPU.get_interfaces"
-    interface = IGetInterfaces
 
     INTERFACE_TYPES = {
         1: "other",
@@ -62,7 +62,7 @@ class Script(BaseScript):
         iface["subinterfaces"].append(sub)
         return iface
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         try:
             v = self.cli("port adsl ", command_submit=b"\t")

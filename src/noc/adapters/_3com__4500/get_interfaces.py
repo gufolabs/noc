@@ -1,22 +1,21 @@
 # ----------------------------------------------------------------------
 # 3Com.4500.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[_3Com4500Profile]):
     name = "3Com.4500.get_interfaces"
-    interface = IGetInterfaces
 
     rx_sh_svi = re.compile(
         r"^\s*(?P<interface>\S+) current state : ?(?P<admin_status>(UP|DOWN|ADMINISTRATIVELY DOWN))\s*.IP Sending Frames' Format is \S+, Hardware address is (?P<mac>\S+).Description: (?P<description>(\S+ \S+ \S+ \S+|\S+ \S+ \S+|\S+ \S+|\S+)).Line protocol current state :(?P<oper_status>\S+).Internet Address is (?P<ip>\S+)\/(?P<mask>\d+)( Primary|, acquired via DHCP).The Maximum Transmit Unit is \d+",
@@ -44,7 +43,7 @@ class Script(BaseScript):
     def get_ripint(self):
         return []
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         mac = ""
         # Get portchannels

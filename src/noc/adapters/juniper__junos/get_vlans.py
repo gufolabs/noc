@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_vlans import Script as BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(
         r"^((?P<routing_instance>\S+)\s+)?(?P<name>\S+)\s+(?P<vlan_id>[1-9]\d*)\s+", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         if not self.is_switch or not self.profile.command_exist(self, "vlans"):
             return []
         r = []

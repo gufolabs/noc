@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_switchport"
-    interface = IGetSwitchport
 
     rx_vlan = re.compile(
         r"^\s*(?P<vlan>\d+)\s+(?P<name>.+?)\s+(?P<rule>\S+)\s+(?P<type>\S+)\s*", re.IGNORECASE
@@ -31,7 +31,7 @@ class Script(BaseScript):
         r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE | re.MULTILINE
     )  # TODO
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []

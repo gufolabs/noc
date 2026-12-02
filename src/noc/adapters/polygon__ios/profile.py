@@ -2,7 +2,7 @@
 # Vendor: Polygon
 # OS:     IOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class PolygonIOSProfile(BaseProfile):
     name = "Polygon.IOS"
 
     pattern_more = [(rb"^ --More--", b" "), (rb"(?:\?|interfaces)\s*\[confirm\]", b" ")]

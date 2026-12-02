@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_copper_tdr_diag
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[SupertelK2XProfile]):
     name = "Supertel.K2X.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
 
     variance = 100
 
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         if interface is None:
             for i in self.scripts.get_interface_status():

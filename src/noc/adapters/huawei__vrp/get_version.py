@@ -8,17 +8,17 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.comp import smart_text
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.script.cli.error import CLIError
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_version"
     cache = True
-    interface = IGetVersion
     always_prefer = "S"
 
     rx_simple_version = re.compile(r"\d+\.\d+")
@@ -213,7 +213,7 @@ class Script(BaseScript):
             platform = platform[8:]
         return platform, match.group("version").rstrip(), image
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # fmt: off
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
@@ -255,7 +255,7 @@ class Script(BaseScript):
             r["attributes"] = attributes.copy()
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = ""
         if v in self.BAD_PLATFORM:
             # Trying CLI

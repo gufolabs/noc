@@ -2,7 +2,7 @@
 # Vendor: NAG
 # OS:     SNR.eNOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NAGSNReNOSProfile(BaseProfile):
     name = "NAG.SNR_eNOS"
     pattern_username = (
         # Add for bypass 'Last login: ...'

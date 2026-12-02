@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_portchannel"
-    interface = IGetPortchannel
 
     # 3.70 firmware
     rx_spaces = re.compile(r"\s+")
@@ -57,7 +57,7 @@ class Script(BaseScript):
             for match in self.rx_trunk.finditer(self.cli("show trunk"))
         ]
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         if self.match_version(version__startswith="3.70"):
             return self.execute_370()
         return self.execute_other()

@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_ROUTER,
@@ -18,13 +19,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_neighbor = re.compile(r"^(?P<local_interface>x?gei[_\-]\d+/\d+/\d+)\s+", re.MULTILINE)
     rx_sysdescr_newlines = re.compile(r"\n\s{20,30}")
@@ -61,7 +61,7 @@ class Script(BaseScript):
         "Interface Name": LLDP_PORT_SUBTYPE_NAME,
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show lldp neighbor")
         for match in self.rx_neighbor.finditer(v):

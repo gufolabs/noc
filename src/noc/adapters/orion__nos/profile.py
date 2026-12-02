@@ -2,7 +2,7 @@
 # Vendor: Orion (Orion Networks)
 # OS:     NOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class OrionNOSProfile(BaseProfile):
     name = "Orion.NOS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"

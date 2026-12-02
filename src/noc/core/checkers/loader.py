@@ -9,8 +9,8 @@
 from itertools import chain
 
 # NOC modules
+from noc.core.adapters.iping import IPing
 from noc.core.loader.base import BaseLoader
-from noc.sa.interfaces.iping import IPing
 
 from .base import BaseChecker
 

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetbfdsessions import IGetBFDSessions
+from noc.core.adapters.igetbfdsessions import BaseGetBFDSessions, GetBFDSessions
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetBFDSessions[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_bfd_sessions"
-    interface = IGetBFDSessions
 
     rx_version = re.compile(
         r"^-+\n"
@@ -55,7 +55,7 @@ class Script(BaseScript):
 
     client_ignored = ["CEF", "AUTO", "|"]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetBFDSessions]:
         r = []
         try:
             s = self.cli("display bfd session all verbose")

@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.text import split_alnum
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CDataxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CDataxPONProfile]):
     name = "CData.xPON.get_interfaces"
-    interface = IGetInterfaces
 
     rx_vlan = re.compile(
         r"^\s*Vlan-ID: (?P<vlan_id>\d+)\s+Vlan-Name: (?P<vlan_name>.+)\n"
@@ -83,7 +83,7 @@ class Script(BaseScript):
             for i in range(int(parts[-1]), int(last) + 1):
                 yield "".join(str(x) for x in [*prefix, i])
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         vlans = []
         interfaces = []
         with self.configure():

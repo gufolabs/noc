@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Qtech.QFC.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import QtechQFCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQFCProfile]):
     name = "Qtech.QFC.get_version"
     cache = True
-    interface = IGetVersion
     reuse_cli_session = False
     keep_cli_session = False
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         try:
             platform = self.snmp.get("1.3.6.1.4.1.27514.102.0.1")
             sn = self.snmp.get("1.3.6.1.4.1.27514.102.0.3")

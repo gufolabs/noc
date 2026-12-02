@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import DLinkDASProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDASProfile]):
     name = "DLink.DAS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_descr = re.compile(r"Description\s+: (?P<platform>\S+)")
     rx_vendor = re.compile(r"Vendor\s+: (?P<vendor>\S+)")
@@ -57,7 +57,7 @@ class Script(BaseScript):
         "1.3.6.1.4.1.3646.1300.202": "DAS-3224/E",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         vendor = "DLink"
         p = self.snmp.get(mib["SNMPv2-MIB::sysObjectID", 0])
         platform = self.OID_TABLE[p]
@@ -81,7 +81,7 @@ class Script(BaseScript):
         port_num = self.rx_port.search(v).group("port_num")
         return "DAS-3224" if int(port_num) == 24 else "DAS-3248"
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("get system info")
         vendor = "DLink"
         match = self.rx_descr.search(v)

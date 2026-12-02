@@ -1,10 +1,9 @@
 # ---------------------------------------------------------------------
 # InfiNet.WANFlexX.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # python modules
 # Python modules
@@ -12,13 +11,13 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import InfiNetWANFlexXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[InfiNetWANFlexXProfile]):
     name = "InfiNet.WANFlexX.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     rx_ifname = re.compile(r"^(?P<name>\S+):\s+(?P<flags>\S+)(\smtu\s(?P<mtu>\d+)$|)", re.MULTILINE)
@@ -41,7 +40,7 @@ class Script(BaseScript):
         "sv": "SVI",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # collect interfaces basic information
         ifaces = []
         cmd = self.cli("ifconfig -a")

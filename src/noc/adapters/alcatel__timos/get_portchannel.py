@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.get_portchannel"
-    interface = IGetPortchannel
 
     rx_lag = re.compile(r"^(?P<number>\d+)\s+up\s+(?P<opr>up|down)\s+", re.MULTILINE)
     rx_port = re.compile(r"^(\d+\(e\))?\s+(?P<port>\d+/\d+/\d+)\s+(?P<adm>up|down)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         try:
             v = self.cli("show lag")
         except self.CLISyntaxError as e:

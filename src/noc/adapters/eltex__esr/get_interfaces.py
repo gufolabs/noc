@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,22 +9,22 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexESRProfile]):
     name = "Eltex.ESR.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(r"Interface:?\s+(?P<iface>\S+)")
 
     types = {"gi": "physical", "te": "physical", "po": "aggregated", "br": "SVI"}
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaces]:
         stp = []
         c = self.cli("show spanning-tree active", cached=True)
         for ifname, state, prio, cost, status, role, portfast, ptype in parse_table(

@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_mac_address_table"
-    interface = IGetMACAddressTable
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         cmd = "show mac"
         if interface is not None:

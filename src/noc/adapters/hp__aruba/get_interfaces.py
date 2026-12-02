@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import ranges_to_list
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HPArubaProfile]):
     name = "HP.Aruba.get_interfaces"
-    interface = IGetInterfaces
     always_prefer = "C"
 
     rx_interface_splitter = re.compile(
@@ -40,7 +40,7 @@ class Script(BaseScript):
         v = self.cli("show vlan", cached=True)
         return [int(x) for x in self.rx_vlans.findall(v)]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         """
          Admin state is up
         Link state: up for 16 days (since Tue Nov 14 13:25:42 MSK 2023)

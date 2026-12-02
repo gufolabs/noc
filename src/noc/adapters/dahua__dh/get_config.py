@@ -9,13 +9,13 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import DahuaDHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[DahuaDHProfile]):
     name = "Dahua.DH.get_config"
-    interface = IGetConfig
     config_sections = [
         "General",
         "Network",
@@ -31,7 +31,7 @@ class Script(BaseScript):
         "ChannelTitle",
     ]  # "VideoOut"
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         res = self.http.get(
             "/cgi-bin/configManager.cgi?action=getConfig&{}".format(
                 "&".join("{}={}".format("name", c) for c in self.config_sections)

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[CiscoSMBProfile]):
     name = "Cisco.SMB.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+", re.MULTILINE)
 
@@ -25,6 +25,6 @@ class Script(BaseScript):
             for match in self.rx_vlan_line.finditer(data)
         ]
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return self.extract_vlans(vlans)

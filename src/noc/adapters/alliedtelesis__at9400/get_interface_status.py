@@ -5,24 +5,23 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import AlliedTelesisAT9400Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[AlliedTelesisAT9400Profile]):
     name = "AlliedTelesis.AT9400.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_line = re.compile(r"ifIndex\.+ ", re.IGNORECASE | re.MULTILINE)
     rx_if = re.compile(r"(?P<interface>\d+)", re.IGNORECASE | re.MULTILINE)
     rx_oper = re.compile(r"ifOperStatus\.+ (?P<status>Up|Down)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Not tested. Must be identical in different vendors
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

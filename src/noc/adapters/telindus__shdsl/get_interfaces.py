@@ -1,21 +1,22 @@
 # ---------------------------------------------------------------------
 # Telindus.SHDSL.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import TelindusSHDSLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[TelindusSHDSLProfile]):
     name = "Telindus.SHDSL.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     INTERFACE_TYPES = {
@@ -32,7 +33,7 @@ class Script(BaseScript):
     def get_interface_type(cls, name):
         return cls.INTERFACE_TYPES.get(name[:3])
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         interfaces = []
         for oid, i in self.snmp.getnext("1.3.6.1.2.1.2.2.1.1", cached=True):
             name = self.snmp.get(mib["IF-MIB::ifDescr", i])

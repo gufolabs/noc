@@ -2,7 +2,7 @@
 # Vendor: Dahua
 # OS:     DH
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DahuaDHProfile(BaseProfile):
     name = "Dahua.DH"
     enable_http_session = True
     http_request_middleware = [

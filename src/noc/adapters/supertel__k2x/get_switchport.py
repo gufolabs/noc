@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[SupertelK2XProfile]):
     name = "Supertel.K2X.get_switchport"
-    interface = IGetSwitchport
 
     rx_vlan = re.compile(r"(?P<vlan>\d+)\s+.+\s+(?P<rule>(Tagged|Untagged))\s+\S+", re.IGNORECASE)
     rx_description = re.compile(
@@ -27,7 +27,7 @@ class Script(BaseScript):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TODO
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []

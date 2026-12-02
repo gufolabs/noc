@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GWD.GFA.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import GWDGFAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[GWDGFAProfile]):
     name = "GWD.GFA.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(r"^ProductOS Version (?P<version>\S+)", re.MULTILINE)
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_version.search(v)
         version = match.group("version")

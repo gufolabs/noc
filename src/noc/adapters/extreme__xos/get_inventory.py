@@ -11,15 +11,15 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_inventory"
-    interface = IGetInventory
 
     rx_trans_split = re.compile(r"Port\s+(\S+)\n")
     rx_no_trans = re.compile(r"No ([\S\+\/]+) detected\.")
@@ -188,7 +188,7 @@ class Script(BaseScript):
             return "PSU"
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = []
         v = self.cli("show version", cached=True)
         slots = self.get_slot()

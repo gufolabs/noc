@@ -2,7 +2,7 @@
 # Vendor: Zyxel
 # OS:     DSLAM
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZyxelDSLAMProfile(BaseProfile):
     name = "Zyxel.DSLAM"
 
     pattern_prompt = rb"^(?P<hostname>[a-zA-Z0-9-_\.\s/]+)?>\s*"

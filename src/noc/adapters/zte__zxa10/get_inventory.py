@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_inventory"
-    interface = IGetInventory
 
     SNMP_UNKNOWN_VALUE = -10000
 
@@ -153,7 +153,7 @@ class Script(BaseScript):
                 r.append(metrics)
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "ZTE", "part_no": [v["platform"]]}]
         serial = self.capabilities.get("Chassis | Serial Number")

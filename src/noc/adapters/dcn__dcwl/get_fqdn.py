@@ -1,24 +1,26 @@
 # ---------------------------------------------------------------------
 # DCN.DCWL.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import DCNDCWLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[DCNDCWLProfile]):
     name = "DCN.DCWL.get_fqdn"
-    interface = IGetFQDN
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> str:
         # device does not support SNMP
         return
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> str:
         """
         get device hostname
         """

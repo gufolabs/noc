@@ -6,9 +6,11 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_ifindexes import Script as BaseScript
+from noc.core.adapters.igetifindexes import BaseGetIfindexes
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_ifindexes"
     INTERFACE_NAME_OID = "IF-MIB::ifName"

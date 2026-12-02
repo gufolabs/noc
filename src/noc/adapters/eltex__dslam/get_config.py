@@ -9,15 +9,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import EltexDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         config = ""
         with suppress(self.CLISyntaxError):
             if self.is_platform_MXA32 or self.is_platform_MXA64:

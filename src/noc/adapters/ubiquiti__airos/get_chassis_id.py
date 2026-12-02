@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.AirOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+# NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import UbiquitiAirOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[UbiquitiAirOSProfile]):
     name = "Ubiquiti.AirOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     SNMP_GETNEXT_OIDS = {"SNMP": ["1.2.840.10036.2.1.1.1"]}

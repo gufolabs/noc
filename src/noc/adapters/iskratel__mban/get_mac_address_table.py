@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^(Current MAC addresses\s+:)?\s*(?P<mac>\S+)\s+\-\s+(?P<interface>\S+)\s*\n",
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cpu_mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
         cmd = "show bridge mactable"
         if interface is not None:

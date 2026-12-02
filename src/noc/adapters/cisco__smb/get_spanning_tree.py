@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[CiscoSMBProfile]):
     name = "Cisco.SMB.get_spanning_tree"
-    interface = IGetSpanningTree
 
     def get_ports_attrs(self, cli_stp, instance_sep):
         """
@@ -207,7 +207,7 @@ class Script(BaseScript):
             INST["interfaces"] = interfaces[INST["id"]]
         return reply
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetSpanningTree:
         v = self.cli("show spanning-tree")
         if "Spanning tree enabled mode STP" in v:
             return self.process_pvst(v, proto="STP")

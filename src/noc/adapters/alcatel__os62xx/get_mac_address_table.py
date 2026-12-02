@@ -1,21 +1,21 @@
 # ----------------------------------------------------------------------
 # Alcatel.OS62xx.get_mac_address_table
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_mac_address_table"
-    interface = IGetMACAddressTable
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show bridge address-table"
         if vlan:
             cmd += f" vlan {int(vlan)}"

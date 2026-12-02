@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Alcatel.OS62xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^(?P<port>(?:\d/)?(?:Gi|Te|Po|g|e|ch)\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+"
@@ -80,7 +79,7 @@ class Script(BaseScript):
             return []
         return []
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         descr = []
         adm_status = []

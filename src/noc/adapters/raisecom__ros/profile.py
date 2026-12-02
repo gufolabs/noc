@@ -18,7 +18,7 @@ from noc.core.confdb.syntax.patterns import ANY
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class RaisecomROSProfile(BaseProfile):
     name = "Raisecom.ROS"
     pattern_unprivileged_prompt = rb"^\S+?>"
     command_super = b"enable"

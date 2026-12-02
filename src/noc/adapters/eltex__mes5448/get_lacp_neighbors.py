@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         p = self.scripts.get_portchannel()
         if not p:
             return []

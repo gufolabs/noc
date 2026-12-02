@@ -29,7 +29,7 @@ def param_base(p):
     if p.__module__.startswith(OLD_PKG):
         return importlib.import_module(f"{OLD_PKG}.base")
     # NOC modules
-    from noc.sa.interfaces import base
+    from noc.core.adapters import base
 
     return base
 

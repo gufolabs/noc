@@ -10,9 +10,9 @@ from django.db.models import Q as d_Q
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import DictParameter, IPv4Parameter, ListOfParameter
 from noc.inv.models.capability import Capability
 from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.interfaces.base import DictParameter, IPv4Parameter, ListOfParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

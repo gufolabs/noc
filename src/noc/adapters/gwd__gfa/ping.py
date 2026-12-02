@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GWD.GFA.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import GWDGFAProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[GWDGFAProfile]):
     name = "GWD.GFA.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s*(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
@@ -32,7 +32,7 @@ class Script(BaseScript):
 
     def execute_cli(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         cmd = "ping"
         if count is not None:
             cmd += f" -n {int(count)}"

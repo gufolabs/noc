@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # NSCComm.LPOS.get_arp
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_line = re.compile(
         r"^\s*(?P<interface>\d+)\s+(?P<ip>\d+\S+\d+)\s+(?P<mac>\S+)\s+\d+\s*\n", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         v = self.cli("arp")
         r.extend(match.groupdict() for match in self.rx_line.finditer(v))

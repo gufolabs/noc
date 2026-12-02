@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # BDCOM.IOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     LLDP_CHASSIS_SUBTYPE_MAC,
@@ -17,14 +18,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
 )
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_local_port = re.compile(r"^\S*\s+(?P<port>(Gig|TGi)\d+\S+)\s+", re.MULTILINE)
     rx_remote = re.compile(
@@ -37,7 +37,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show lldp neighbors")
         for match in self.rx_local_port.finditer(v):

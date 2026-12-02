@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -18,14 +19,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
 )
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import UpvelUPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[UpvelUPProfile]):
     name = "Upvel.UP.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(
         r"Local Interface\s+: (?P<port>(?:Gi|2.5Gi|10Gi)\S+ \S+)\s*\n"
@@ -37,7 +37,7 @@ class Script(BaseScript):
         r"System Capabilities\s+:(?P<caps>.+)\n"
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

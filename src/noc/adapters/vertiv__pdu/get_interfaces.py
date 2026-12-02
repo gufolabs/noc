@@ -8,14 +8,16 @@
 # NOC modules
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import VertivPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[VertivPDUProfile]):
     name = "Vertiv.PDU.get_interfaces"
-    interface = IGetInterfaces
 
     def get_hints(self, ifname: str, iftype: str) -> list[str]:
         if ifname.startswith("eth"):

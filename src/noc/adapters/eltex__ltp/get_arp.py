@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import EltexLTPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[EltexLTPProfile]):
     name = "Eltex.LTP.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^\s*\d+\s+(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+(?P<interface>\S+ \d+)\s+", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         with self.profile.switch(self):
             arp = self.cli("show ip arp table")

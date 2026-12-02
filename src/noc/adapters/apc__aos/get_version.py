@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # APC.AOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,23 +9,23 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import APCAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[APCAOSProfile]):
     name = "APC.AOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_fwver = re.compile(r"Network Management Card AOS\s+v(?P<version>\S+)$", re.MULTILINE)
     rx_platform = re.compile(r"^(?P<platform>.+?)\s+named\s+", re.MULTILINE)
 
     rx_platform1 = re.compile(r"^Name\s+: (?P<platform>.+?)\s+Date", re.MULTILINE)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.33.1.1.2.0")
         firmware = self.snmp.get("1.3.6.1.2.1.33.1.1.3.0")
         if not platform:
@@ -35,7 +35,7 @@ class Script(BaseScript):
             raise self.NotSupportedError
         return {"vendor": "APC", "platform": platform, "version": firmware}
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         # Not worked for Menu CLI
         m = self.motd
         if m:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[BrocadeCERProfile]):
     """
     Brocade.CER.get_chassis_id
     """
 
     name = "Brocade.CER.get_chassis_id"
-    interface = IGetChassisID
     rx_mac = re.compile(
         "([0-9a-f]{4}\\.[0-9a-f]{4}\\.[0-9a-f]{4})", re.IGNORECASE | re.MULTILINE | re.DOTALL
     )

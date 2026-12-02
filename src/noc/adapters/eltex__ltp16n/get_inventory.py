@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_inventory"
-    interface = IGetInventory
     cache = True
     rx_trailing_spaces = re.compile(r"\s+$")
 
@@ -35,7 +35,7 @@ class Script(BaseScript):
     def get_count_ports(self):
         return 16, 8, 4  # PON-ports, Front-ports
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         count_ports = self.get_count_ports()
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "ELTEX", "part_no": v["platform"]}]
@@ -161,7 +161,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         count_ports = self.get_count_ports()
         try:
             v = self.cli("show system environment", cached=True)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # TPLink.T2600G.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import TPLinkT2600GProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^hostname\s+\"(?P<hostname>\S+)\"", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain[ \-]name\s+(?P<domain>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         v = self.cli("show running-config | include hostname")
         fqdn = []
         match = self.rx_hostname.search(v)

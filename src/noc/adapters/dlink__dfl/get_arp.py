@@ -5,25 +5,24 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import DLinkDFLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[DLinkDFLProfile]):
     name = "DLink.DFL.get_arp"
-    interface = IGetARP
     rx_iface = re.compile(r"^ARP cache of iface (?P<interface>\S+)")
     rx_line = re.compile(
         r"^\s+\S+\s+(?P<ip>\d+\.\d+\.\d+\.\d+)\s+=\s+(?P<mac>\S+)\s+Expire=\d+$",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         iface = ""
         for l in self.cli("arp").splitlines():

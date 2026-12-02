@@ -5,20 +5,20 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZTEZXDSL98xxProfile
+
 # re modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZTEZXDSL98xxProfile]):
     name = "ZTE.ZXDSL98xx.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^(?P<platform>ZXDSL98\S+).+\n"
@@ -36,7 +36,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         r = {}
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)

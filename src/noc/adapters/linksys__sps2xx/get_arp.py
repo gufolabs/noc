@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_line = re.compile(
         r"^vlan\s+\d+\s+(?P<interface>\S+)\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+\S+", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

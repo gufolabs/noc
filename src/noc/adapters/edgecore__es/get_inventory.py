@@ -11,13 +11,13 @@ from contextlib import suppress
 from datetime import datetime
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_inventory"
-    interface = IGetInventory
 
     rx_trans_no = re.compile(r"\s+(?P<number>\d/\d+)\n")
     rx_trans_vend = re.compile(r"\s+Vendor Name\s+:\s+(?P<vend>\S+)\s*\n")
@@ -98,7 +98,7 @@ class Script(BaseScript):
                 )
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         # Chassis info
         p = self.scripts.get_version()

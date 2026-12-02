@@ -1,21 +1,21 @@
 # ----------------------------------------------------------------------
 # IRE-Polus.Taros.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IREPolusTarosProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IREPolusTarosProfile]):
     name = "IRE-Polus.Taros.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         if self.is_EAU:
             addr = self.snmp.get("1.3.6.1.4.1.35702.2.2.0")
             mask = self.snmp.get("1.3.6.1.4.1.35702.2.3.0")

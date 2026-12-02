@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER-ADV.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+
+from .profile import BrocadeCERADVProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[BrocadeCERADVProfile]):
     name = "Brocade.CER-ADV.get_mpls_vpn"
-    interface = IGetMPLSVPN
     rx_line = re.compile(
         "^(?P<vrf>.+?)\\s+(?P<rd>\\S+:\\S+|<not set>)\\s+[AI]\\s+\\|\\s+[AI]\\s*\\|\\s+[AI]\\s+(?P<iface>.*)$",
         re.IGNORECASE,
     )
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetMPLSVPNItem]:
         vpns = []
         v = self.cli("show ip vrf")
         for l in v.splitlines():

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"(?P<count>\d+)\s+packets transmitted,\s+(?P<success>\d+)\s+packets received,\s+\d+\.\d+%\s+packet loss\s*\n"
@@ -29,7 +29,7 @@ class Script(BaseScript):
 
     def execute(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" times {int(count)}"

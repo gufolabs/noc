@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Hikvision.DSKV8.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,13 +10,13 @@ from copy import copy
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import HikvisionDSKV8Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_local_users"
-    interface = IGetLocalUsers
 
     def xml_2_dict(self, r, root=True):
         if root:
@@ -32,7 +32,7 @@ class Script(BaseScript):
             d[t].append(self.xml_2_dict(x, False))
         return d
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         r = []
         v = self.http.get("/ISAPI/Security/users", json=False, cached=True, use_basic=True)
         root = ET.fromstring(v)

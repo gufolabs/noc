@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mac = re.compile(r"^\s*MAC address:\s+(?P<mac>\S+)")
     rx_ip = re.compile(
@@ -93,7 +92,7 @@ class Script(BaseScript):
         )
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = []
         if self.is_ma5103:
             return self.get_ma5103()

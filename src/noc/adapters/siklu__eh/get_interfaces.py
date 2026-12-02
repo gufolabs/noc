@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Siklu.EH.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import SikluEHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[SikluEHProfile]):
     name = "Siklu.EH.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     IFINDEX = {"host": 1, "eth0": 2, "eth1": 3, "eth2": 4, "eth3": 5, "eth4": 6}
 
@@ -36,7 +36,7 @@ class Script(BaseScript):
             r[match.group("key")] = match.group("value").strip()
         return name, r
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         v = self.cli("show eth all")
         ifaces = []
         for section in v.split("\n\n"):

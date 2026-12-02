@@ -1,17 +1,17 @@
 # ---------------------------------------------------------------------
 # SecurityCode.Kontinent.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import SecurityCodeKontinentProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[SecurityCodeKontinentProfile]):
     name = "SecurityCode.Kontinent.get_version"
-    interface = IGetVersion
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         return {"vendor": "SecurityCode", "version": None, "platform": "Kontinent"}

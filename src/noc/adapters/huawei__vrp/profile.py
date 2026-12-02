@@ -17,7 +17,7 @@ import numpy as np
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HuaweiVRPProfile(BaseProfile):
     name = "Huawei.VRP"
     rx_k_v_splitter = re.compile(r"\s*(?P<key>.+?):\s+(?P<value>.+?)(?:\s\s|\n)", re.IGNORECASE)
     rx_part_splitter = re.compile(r"\s*(?P<part_name>\S+?):\s*\n", re.IGNORECASE)
@@ -137,21 +137,21 @@ class Profile(BaseProfile):
             >0 , if v1>v2
             None , if v1 and v2 cannot be compared
 
-        >>> Profile().cmp_version("5.30 (V100R005C02B236)", "5.30")
+        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.30")
         0
-        >>> Profile().cmp_version("5.30 (V100R005C02B236)", "5.40")
+        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.40")
         -1
-        >>> Profile().cmp_version("R006C02", "5.30 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("R006C02", "5.30 (V100R005C02B236)")
         1
-        >>> Profile().cmp_version("5.30 (V100R003C00SPC100)", "5.30 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R003C00SPC100)", "5.30 (V100R005C02B236)")
         -1
-        >>> Profile().cmp_version("5.80 (V100R005C02SPC100)", "5.80 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("5.80 (V100R005C02SPC100)", "5.80 (V100R005C02B236)")
         0
-        >>> Profile().cmp_version("5.00 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("5.00 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
         1
-        >>> Profile().cmp_version("3.10 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("3.10 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
         -1
-        >>> Profile().cmp_version("100", "5.30 (V100R005C02B236)")
+        >>> HuaweiVRPProfile().cmp_version("100", "5.30 (V100R005C02B236)")
         """
         a, b = self.rx_ver.search(str(x)).groups()[1:], self.rx_ver.search(str(y)).groups()[1:]
         # if set(self.rx_ver.search(x).groups()) and self.rx_ver.search(y):
@@ -234,17 +234,17 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("XGE2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("XGE2/0/0")
         'XGigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("Ten-GigabitEthernet2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("Ten-GigabitEthernet2/0/0")
         'XGigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("GE2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("GE2/0/0")
         'GigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("G2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("G2/0/0")
         'GigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("Eth2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("Eth2/0/0")
         'Ethernet2/0/0'
-        >>> Profile().convert_interface_name("MEth2/0/0")
+        >>> HuaweiVRPProfile().convert_interface_name("MEth2/0/0")
         'M-Ethernet2/0/0'
         """
         s = str(s)  # avoid `expected string or buffer` error
@@ -309,7 +309,7 @@ class Profile(BaseProfile):
                 is_table = True
                 # print("Table start")
                 continue
-            if Profile.rx_part_splitter.match(line) and is_part:
+            if HuaweiVRPProfile.rx_part_splitter.match(line) and is_part:
                 # @todo many table in part ?
                 is_part = False
                 is_table = False
@@ -319,9 +319,9 @@ class Profile(BaseProfile):
                 # print("Part End")
                 k_v_list = []
                 row = []
-            if Profile.rx_part_splitter.match(line) and not is_part:
+            if HuaweiVRPProfile.rx_part_splitter.match(line) and not is_part:
                 is_part = True
-                part_name = Profile.rx_part_splitter.match(line).group(1)
+                part_name = HuaweiVRPProfile.rx_part_splitter.match(line).group(1)
                 # print("Part start: %s" % part_name)
                 continue
             if not line.strip():
@@ -332,7 +332,7 @@ class Profile(BaseProfile):
             if is_part and is_table:
                 row.append(line.split())
             elif is_part and not is_table:
-                k_v_list.extend(Profile.rx_k_v_splitter.findall(line))
+                k_v_list.extend(HuaweiVRPProfile.rx_k_v_splitter.findall(line))
             continue
         r[part_name] = dict(k_v_list)
         if row:

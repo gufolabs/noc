@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NSN.hiX56xx.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import NSNhiX56xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[NSNhiX56xxProfile]):
     name = "NSN.hiX56xx.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^\s+[0-9a-f]+\.(?P<mac>[0-9a-f]{12})", re.MULTILINE)

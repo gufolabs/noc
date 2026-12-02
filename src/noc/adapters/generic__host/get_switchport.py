@@ -9,17 +9,17 @@
 from itertools import compress
 
 # NOC modules
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.mib import mib
 
 # NOC Modules
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[GenericHostProfile]):
     name = "Generic.Host.get_switchport"
-    interface = IGetSwitchport
 
     def get_iface_portid_mapping(self):
         # Get PID -> ifindex mapping
@@ -42,7 +42,7 @@ class Script(BaseScript):
                 for is_v in f"{vlan_pack:08b}":
                     yield int(is_v)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetSwitchportItem]:
         result = {}
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         # Get PID -> ifindex mapping

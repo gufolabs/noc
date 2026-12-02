@@ -6,13 +6,13 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import VertivPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[VertivPDUProfile]):
     name = "Vertiv.PDU.get_inventory"
-    interface = IGetInventory
 
     def get_chassis_sensors(self):
         r = []
@@ -53,7 +53,7 @@ class Script(BaseScript):
             ]
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         # productModelNumber
         part_no = self.snmp.get("1.3.6.1.4.1.21239.5.2.1.8.0")
         serial = self.snmp.get("1.3.6.1.4.1.21239.5.2.1.10.0")

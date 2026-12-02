@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_ROUTER,
@@ -21,12 +21,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexESRProfile]):
     name = "Eltex.ESR.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_neighbor = re.compile(r"^(?P<local_interface>gi\d+/\d+/\d+)\s+", re.MULTILINE)
     rx_detail = re.compile(
@@ -53,7 +53,7 @@ class Script(BaseScript):
         "local": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:  # 'Network | LLDP' always 'True'
             v = self.cli("show lldp neighbor")

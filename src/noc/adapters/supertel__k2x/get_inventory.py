@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[SupertelK2XProfile]):
     name = "Supertel.K2X.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_description = re.compile(r"^System Description:\s+(?P<description>.+)$", re.MULTILINE)
@@ -24,7 +24,7 @@ class Script(BaseScript):
     rx_serial = re.compile(r"^Serial number\s*:\s*(?P<serial>\S+)$", re.MULTILINE)
     rx_platform = re.compile(r"^System Object ID:\s+(?P<platform>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

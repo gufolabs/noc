@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.DSLAM.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import ZyxelDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[ZyxelDSLAMProfile]):
     name = "Zyxel.DSLAM.get_vlans"
-    interface = IGetVlans
 
     rx_vlan1 = re.compile(
         r"^\s*(?P<vlan_id>\d+)\s+\S+\s+\S+(\s+[XF]+)?\s*(?P<name>.*)$", re.MULTILINE
     )
     rx_vlan2 = re.compile(r"^\s*(?P<vlan_id>\d+)\s+(?P<name>.+)\s*$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         try:
             for match in self.rx_vlan1.finditer(self.cli("vlan show")):

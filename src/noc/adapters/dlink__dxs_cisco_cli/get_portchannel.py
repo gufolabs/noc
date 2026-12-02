@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_portchannel"
-    interface = IGetPortchannel
     rx_line = re.compile(
         r"^AggregatePort (?P<port>\d+)\s+(up|down)\s+\d+\s+\S+\s+\S+\s+\S+$", re.MULTILINE
     )
@@ -24,7 +23,7 @@ class Script(BaseScript):
         r"^\s+(?P<interface>\S+\s*\d+\/\d+)\s+Link Status: (Down|Up)$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("show interfaces status | i AggregatePort")
         for match in self.rx_line.finditer(data):

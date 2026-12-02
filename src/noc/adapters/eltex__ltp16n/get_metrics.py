@@ -19,12 +19,14 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.text import list_to_ranges, parse_kv
 
 
 class Script(GetMetricsScript):
     name = "Eltex.LTP16N.get_metrics"
+    interface = IGetMetrics
 
     def get_number_pon_ports(self):
         if self.capabilities["SNMP | OID | sysDescr"] == "ELTEX LTP-16N":

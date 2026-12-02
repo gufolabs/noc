@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver1 = re.compile(
         r"^\s*(?P<platform>[UM]A\S+)(?P<version>V\d+R\d+\S*)\s*.+\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
     )
     rx_patch = re.compile(r"\s*PATCH\s*:\s*(?P<patch>.+)$", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("display version")
         match = self.rx_ver1.search(v)
         if match:

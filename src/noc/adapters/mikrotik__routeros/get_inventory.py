@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_inventory"
-    interface = IGetInventory
 
     rx_sfp = re.compile(
         r"(?:^\s+sfp-link-length-\d+um: (?P<ll>\d+)m\s*\n)?"
@@ -34,7 +34,7 @@ class Script(BaseScript):
     def convert_speed(self, rate: str) -> str:
         return {"1Gbps": "1000", "10Gbps": "10000"}.get(rate, "0")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         i = []
         v = self.scripts.get_version()
         platform = v["platform"].strip()

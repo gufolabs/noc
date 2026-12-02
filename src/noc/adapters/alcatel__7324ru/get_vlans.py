@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.7324RU.get_vlans
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import Alcatel7324RUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[Alcatel7324RUProfile]):
     name = "Alcatel.7324RU.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(
         r"\s*(?P<vid>\d+)"
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         v = self.cli("switch vlan show *")
         return [
             {"vlan_id": int(match.group("vid")), "name": match.group("vname")}

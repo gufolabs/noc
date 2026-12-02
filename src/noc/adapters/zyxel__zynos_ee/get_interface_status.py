@@ -10,19 +10,19 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import ZyxelZyNOSEEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[ZyxelZyNOSEEProfile]):
     name = "Zyxel.ZyNOS_EE.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_link = re.compile(
         r"^( |)(?P<interface>\d+)\s+\d+\s+(?P<status>\d)\s+\S+\s+\S+\s+\S+$", re.MULTILINE
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
 
         # Try SNMP first

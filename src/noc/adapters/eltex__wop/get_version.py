@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import EltexWOPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexWOPProfile]):
     name = "Eltex.WOP.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_snmp_ver = re.compile(r"Eltex\s+(?P<platform>\S+),\s*Version\s+(?P<version>\S+),")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         except self.snmp.SNMPError as e:
@@ -42,7 +42,7 @@ class Script(BaseScript):
             "attributes": {"HW version": hwversion, "Serial Number": sn},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         c = self.cli("get system", cached=True)
         for line in c.splitlines():
             r = line.split(" ", 1)

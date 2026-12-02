@@ -12,17 +12,17 @@ from contextlib import suppress
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DGS3120, DGS3420, DGS3620, DxS_L2
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDxSProfile]):
     name = "DLink.DxS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port_no = re.compile(r"^(?P<unit>\d+)[:/](?P<port>\d+)$")
     rx_ipif1 = re.compile(
@@ -241,7 +241,7 @@ class Script(BaseScript):
             return key, obj, s[match.end() :]
         return None
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         if self.is_dgs_1100:
             print("This platform has ugly CLI support, passing")
             return []

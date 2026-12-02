@@ -8,7 +8,7 @@
 """
 For every interface module, compares the runtime Parameter tree built from
 the original Parameter DSL (kept in tests/interface/old/) against the one
-lowered from the typed contract (noc.sa.interfaces.*).
+lowered from the typed contract (noc.core.adapters.*).
 
 Builds canonical, minimal and bad fixtures from the old tree and asserts:
 
@@ -64,7 +64,7 @@ PROFILE = _Profile()
 
 @pytest.mark.parametrize("mod", _modules())
 def test_migration_identity(mod):
-    new_mod = importlib.import_module(f"noc.sa.interfaces.{mod}")
+    new_mod = importlib.import_module(f"noc.core.adapters.{mod}")
     old_mod = importlib.import_module(f"{OLD_PKG}.{mod}")
     new_cls = _get_cls(new_mod)
     old_cls = _get_cls(old_mod)

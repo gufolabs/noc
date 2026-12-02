@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
 from noc.core.comp import smart_text
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[Alstec24xxProfile]):
     name = "Alstec.24xx.get_fqdn"
-    interface = IGetFQDN
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         # Getting pattern prompt
         self.cli("")
         v = self.get_cli_stream()

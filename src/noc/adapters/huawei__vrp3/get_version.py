@@ -2,29 +2,28 @@
 # Huawei.VRP3.get_version
 # sergey.sadovnikov@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_version"
-    interface = IGetVersion
 
     cache = True
     rx_ver = re.compile(r"\S+\s+(?P<version>\S+)\((?P<platform>\S+)\) Version , RELEASE SOFTWARE")
     rx_5103_old = re.compile(r"\s+MA5100(?P<version>\S+)\sRELEASE SOFTWARE")
     rx_bios = re.compile(r"\s+BIOS Version is\s+(?P<bios>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version")
         try:
             match = self.re_search(self.rx_ver, v)

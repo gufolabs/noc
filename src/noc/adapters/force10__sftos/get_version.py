@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.SFTOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Force10SFTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Force10SFTOSProfile]):
     name = "Force10.SFTOS.get_version"
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^Catalog Number\.+\s+(?P<platform>\S+).+?^Software Version\.+\s+(?P<version>\S+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version")
         match = self.re_search(self.rx_ver, v)
         return {

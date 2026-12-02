@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXR10.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,17 +10,17 @@ import copy
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import ZTEZXR10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZTEZXR10Profile]):
     """
     ZTE.ZXR10.get_interfaces
     """
 
     name = "ZTE.ZXR10.get_interfaces"
-    interface = IGetInterfaces
     rx_head = re.compile(
         r"^(?P<vlan_id>VLAN\s+)"
         r"(?P<vlan_name>Name\s+)"
@@ -42,7 +42,7 @@ class Script(BaseScript):
     rx_lag = re.compile(r"^Smartgroup\:(?P<lag>\d+)")
     rx_lag_member = re.compile(r"^(?P<lag_member>x?gei_\S+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         ifaces = {}
         last_if = None
         if_list = []

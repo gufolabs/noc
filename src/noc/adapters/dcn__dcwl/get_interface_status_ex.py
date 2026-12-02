@@ -9,13 +9,13 @@
 import codecs
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+
+from .profile import DCNDCWLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[DCNDCWLProfile]):
     name = "DCN.DCWL.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
     SPEED = {
@@ -60,7 +60,7 @@ class Script(BaseScript):
                 "name": value["beacon-interface"],
             }
 
-    def execute(self, interfaces=None):
+    def execute(self, interfaces=None) -> list[GetInterfaceStatusEx]:
         r = {}
         wres = self.get_radio_status()
         c = self.cli("get interface all detail")

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Mellanox.Cumulus.get_mac_address_table
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import MellanoxCumulusProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^(?P<iface>\S+)\s+(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+(?P<type>yes|no)",
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         v = self.cli("brctl showmacs bridge")
         for match in self.rx_line.finditer(v):

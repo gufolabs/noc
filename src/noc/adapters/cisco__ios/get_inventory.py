@@ -11,14 +11,14 @@ from contextlib import suppress
 from itertools import groupby
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[CiscoIOSProfile]):
     name = "Cisco.IOS.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^NAME: \"(?P<name>[^\"]+)\", DESCR: \"(?P<descr>[^\"]+)\"\n"
@@ -555,7 +555,7 @@ class Script(BaseScript):
         objects += self.get_transceivers("show int status")
         return objects
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         if self.is_c2960:
             return self.execute_2960()
         return self.get_inv()

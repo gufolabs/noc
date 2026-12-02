@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import operator
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import list_to_ranges
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[HPProCurveProfile]):
     name = "HP.ProCurve.get_spanning_tree"
-    interface = IGetSpanningTree
 
     # walkMIB wrapper. Return single value
     def mib_get(self, oid):
@@ -275,7 +275,7 @@ class Script(BaseScript):
         r["instances"] = [instance]
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         stp_version = self.mib_get("hpicfBridgeRstpForceVersion")
         if stp_version == "1":
             # STP

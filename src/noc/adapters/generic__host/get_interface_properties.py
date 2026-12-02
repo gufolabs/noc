@@ -10,16 +10,19 @@ from collections.abc import Callable, Iterable
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaceproperties import (
+    BaseGetInterfaceProperties,
+    GetInterfaceProperties,
+)
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_mac
-from noc.sa.interfaces.igetinterfaceproperties import IGetInterfaceProperties
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[GenericHostProfile]):
     name = "Generic.Host.get_interface_properties"
-    interface = IGetInterfaceProperties
     cache = True
     requires = []
 
@@ -45,7 +48,7 @@ class Script(BaseScript):
         enable_interface_mac=False,
         enable_admin_status=False,
         enable_oper_status=False,
-    ):
+    ) -> list[GetInterfaceProperties]:
         iter_tables = []
         ifindex = None
         iter_tables.append(self.iter_interface_ifindex(interface))

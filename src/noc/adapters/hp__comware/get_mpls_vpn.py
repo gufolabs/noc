@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mpls_vpn import Script as BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[HPComwareProfile]):
     name = "HP.Comware.get_mpls_vpn"
-    interface = IGetMPLSVPN
 
     rx_line = re.compile(r"^\s+(?P<vrf>\S+)\s+(?P<rd>\S+:\S+|<not set>)\s+", re.MULTILINE)
     rx_if = re.compile(r"^\s+Interfaces : (?P<ifaces>.+)", re.MULTILINE | re.DOTALL)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetMPLSVPNItem]:
         vpns = []
         try:
             v = self.cli("display ip vpn-instance")

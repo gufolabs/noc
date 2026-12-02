@@ -9,18 +9,18 @@
 import operator
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.mib import mib
 
+from .profile import GenericHostProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[GenericHostProfile]):
     name = "Generic.Host.get_vlans"
-    interface = IGetVlans
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetVlansItem]:
         result = []
         oids = {}
         # Get OID -> VLAN ID mapping

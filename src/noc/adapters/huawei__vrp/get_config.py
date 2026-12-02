@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, policy="r", **kwargs):
+    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
         self.cli("undo terminal monitor", ignore_errors=True)
         assert policy in ("r", "s")
         if policy == "s":

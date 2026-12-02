@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # HP.Procurve.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[HPProCurveProfile]):
     name = "HP.ProCurve.get_inventory"
-    interface = IGetInventory
 
     rx_chassis = re.compile(
         r"^\s*Chassis:\s+\d\S+\s+(?P<part_no>\S+)\!?\s+Serial Number:\s+(?P<serial>\S+)\s*\n",
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_linecard = re.compile(r"^HP (?P<part_no>\S+) \S+", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         try:
             v = self.cli("sh mod")
         except self.CLISyntaxError:

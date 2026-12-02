@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zhone.Bitstorm.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ZhoneBitstormProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
     name = "Zhone.Bitstorm.get_interfaces"
-    interface = IGetInterfaces
 
     rx_eth = re.compile(
         r"^\s*Port (?P<port>eth\d+) Configuration\s*\n"
@@ -93,7 +93,7 @@ class Script(BaseScript):
             iface["subinterfaces"].append(sub)
         return iface
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface ethernet all configuration")
         for match in self.rx_eth.finditer(v):
