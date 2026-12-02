@@ -26,7 +26,6 @@ from noc.core.mac import MAC
 # Interface contract violations are value errors by definition.
 InterfaceTypeError = ValueError
 
-# NOC Modules
 # NOC modules
 from noc.core.text import list_to_ranges, ranges_to_list
 from noc.core.validators import is_ipv6

@@ -31,6 +31,7 @@ import copy
 import pytest
 
 # NOC modules
+from noc.core.interface.parameter import InterfaceTypeError
 from noc.sa.interfaces.igetbfdsessions import BfdClient, BfdState, IGetBFDSessions
 from noc.sa.interfaces.igetbgppeer import BgpPeerType, IGetBGPPeer
 from noc.sa.interfaces.igetcapabilities import Capability, IGetCapabilities
@@ -218,10 +219,6 @@ CASES = [
         id="bfdsessions-state-clients",
     ),
 ]
-
-
-# NOC modules
-from noc.core.interface.parameter import InterfaceTypeError
 
 
 def _get(container, path):
