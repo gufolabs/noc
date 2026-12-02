@@ -11,9 +11,9 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Labels, defaults
 
 from .base import DictListParameter, DictParameter, IntParameter, IPParameter, StringParameter
-from .schema import Labels, defaults
 from .types import IP
 
 

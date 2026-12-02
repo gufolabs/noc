@@ -10,8 +10,7 @@ from typing import Annotated
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-
-from .schema import Instance
+from noc.core.interface.schema import Instance
 
 
 class IAuthenticationBackend(BaseInterface):

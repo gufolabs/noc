@@ -11,9 +11,9 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Aliases, defaults
 from noc.core.vpn import get_vpn_id
 
-from .schema import Aliases, defaults
 from .types import RD, IfName
 
 

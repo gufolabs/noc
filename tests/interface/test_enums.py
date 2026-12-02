@@ -344,7 +344,7 @@ def test_plain_enum_rejected():
     import enum as enum_mod
 
     # NOC modules
-    from noc.sa.interfaces.schema import from_annotation
+    from noc.core.interface.schema import from_annotation
 
     class Color(enum_mod.Enum):
         RED = 1

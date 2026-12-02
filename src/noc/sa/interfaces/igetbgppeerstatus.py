@@ -11,9 +11,9 @@ from typing import Annotated, NotRequired, Required, TypedDict
 # NOC modules
 from noc.core.bgp import BGPState
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Enum, defaults
 
 from .base import DictListParameter, IPParameter
-from .schema import Enum, defaults
 from .types import IP
 
 

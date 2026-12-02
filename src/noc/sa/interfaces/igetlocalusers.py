@@ -10,8 +10,7 @@ from typing import Annotated, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-
-from .schema import defaults
+from noc.core.interface.schema import defaults
 
 #
 # Commonly accepted classes are:

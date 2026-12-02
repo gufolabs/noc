@@ -52,10 +52,25 @@ from typing import (
 )
 
 # NOC modules
-from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.core.interface.parameter import ORParameter
+from noc.sa.interfaces.types import (
+    ASN,
+    IP,
+    MAC,
+    OID,
+    RD,
+    VLANID,
+    DateTime,
+    Discriminator,
+    IfName,
+    IPv4,
+    IPv4Prefix,
+    IPv6,
+    IPv6Prefix,
+    Prefix,
+    VLANIDMap,
+)
 
-from .base import (
+from .parameter import (
     ASNParameter,
     BooleanParameter,
     DateTimeParameter,
@@ -78,6 +93,7 @@ from .base import (
     MACAddressParameter,
     NoneParameter,
     OIDParameter,
+    ORParameter,
     PrefixParameter,
     RDParameter,
     REParameter,
@@ -88,23 +104,7 @@ from .base import (
     VLANIDParameter,
     VLANStackParameter,
 )
-from .types import (
-    ASN,
-    IP,
-    MAC,
-    OID,
-    RD,
-    VLANID,
-    DateTime,
-    Discriminator,
-    IfName,
-    IPv4,
-    IPv4Prefix,
-    IPv6,
-    IPv6Prefix,
-    Prefix,
-    VLANIDMap,
-)
+from .parameter import BaseParameter as Parameter
 
 #
 # Annotated metadata classes

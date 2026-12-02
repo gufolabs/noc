@@ -13,6 +13,7 @@ from noc.core.checkers.base import CheckResult
 from noc.core.interface.parameter import BaseParameter as Parameter
 
 from .error import InterfaceTypeError
+from .schema import from_annotation
 
 RESERVED_NAMES = {"returns", "form", "preview", "check"}
 
@@ -28,10 +29,6 @@ class BaseInterfaceMetaclass(type):
         r = attrs.get("returns")
         if r is not None and not isinstance(r, Parameter):
             # Typed contract (TypedDict / Annotated) - lower to Parameter tree
-            # Local import: sa layer registers the lowering for its parameter types
-            # NOC modules
-            from noc.sa.interfaces.schema import from_annotation
-
             n.returns = from_annotation(r)
         n._INPUT_PARAMS = []  # Populated by metaclass
         n._INPUT_MAP = {}  # name -> parameter, Populated by metaclass

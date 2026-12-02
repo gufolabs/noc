@@ -10,9 +10,9 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import NoBin, defaults
 
 from .base import MACAddressParameter
-from .schema import NoBin, defaults
 from .types import MAC, IfName, IPv4
 
 # MACAddressParameter is re-exported: imported by adapters

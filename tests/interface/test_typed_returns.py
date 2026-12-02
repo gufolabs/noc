@@ -167,7 +167,7 @@ def test_typed_returns_are_parameters():
 def test_class_level_defaults():
     # Class-level Annotated form (doc §3): GetVersion = Annotated[GetVersion, defaults(...)]
     # NOC modules
-    from noc.sa.interfaces.schema import defaults, from_annotation
+    from noc.core.interface.schema import defaults, from_annotation
 
     class Item(TypedDict, total=False):
         name: Required[str]

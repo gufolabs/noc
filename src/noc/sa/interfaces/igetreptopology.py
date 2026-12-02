@@ -11,8 +11,8 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import defaults
 
-from .schema import defaults
 from .types import MAC
 
 

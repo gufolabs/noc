@@ -10,8 +10,8 @@ from typing import Annotated, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Convert
 
-from .schema import Convert
 from .types import IP, MAC
 
 

@@ -10,9 +10,9 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import defaults
 
 from .base import BooleanParameter, StringListParameter
-from .schema import defaults
 
 
 class CommandsDetails(TypedDict, total=False):

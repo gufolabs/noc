@@ -11,6 +11,7 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import defaults
 
 from .base import (
     DictListParameter,
@@ -19,7 +20,6 @@ from .base import (
     StringListParameter,
     StringParameter,
 )
-from .schema import defaults
 
 
 class MetricType(StrEnum):

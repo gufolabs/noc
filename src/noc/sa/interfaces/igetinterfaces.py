@@ -11,9 +11,9 @@ from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Aliases, Ge, Labels, Le, VLANStack, defaults
 
 from .base import MACAddressParameter
-from .schema import Aliases, Ge, Labels, Le, VLANStack, defaults
 from .types import IP, MAC, RD, VLANID, IfName, IPv4Prefix, IPv6Prefix
 
 # MACAddressParameter is re-exported: imported by adapters

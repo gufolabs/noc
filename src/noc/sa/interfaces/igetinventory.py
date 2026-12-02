@@ -10,8 +10,8 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import Convert, Labels, Re, defaults
 
-from .schema import Convert, Labels, Re, defaults
 from .types import OID, Discriminator
 
 

@@ -11,8 +11,7 @@ from typing import Annotated, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
-
-from .schema import Labels, defaults
+from noc.core.interface.schema import Labels, defaults
 
 
 class ProbeType(StrEnum):
