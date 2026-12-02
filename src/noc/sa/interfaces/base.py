@@ -14,6 +14,7 @@ until they are migrated to the new import path.
 # NOC modules
 from noc.core.interface.error import InterfaceTypeError
 from noc.core.interface.parameter import (
+    OBJECT_ID,
     ASNParameter,
     BooleanParameter,
     ColorParameter,
@@ -21,6 +22,7 @@ from noc.core.interface.parameter import (
     DictListParameter,
     DictParameter,
     DiscriminatorParameter,
+    DocFieldMap,
     DocumentParameter,
     EmbeddedDocumentParameter,
     FloatParameter,
@@ -62,6 +64,7 @@ from noc.core.interface.parameter import (
 )
 
 __all__ = [
+    "OBJECT_ID",
     "ASNParameter",
     "BooleanParameter",
     "ColorParameter",
@@ -69,6 +72,7 @@ __all__ = [
     "DictListParameter",
     "DictParameter",
     "DiscriminatorParameter",
+    "DocFieldMap",
     "DocumentParameter",
     "EmbeddedDocumentParameter",
     "FloatParameter",
