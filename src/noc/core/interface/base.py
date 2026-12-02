@@ -156,8 +156,8 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             IGetInterfaces.get_choices("interfaces.type")
             ```
         """
-        p = cls.returns
-        if p is None or isinstance(p, type):
+        p = getattr(cls, "returns", None)
+        if p is None:
             msg = f"{cls.__name__} has no returns contract"
             raise ValueError(msg)
         for part in path.split("."):

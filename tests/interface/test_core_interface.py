@@ -303,6 +303,12 @@ def test_get_choices_errors() -> None:
     class IPlain(BaseInterface):
         returns = None
 
+    class IWithout(BaseInterface):
+        user = StringParameter()
+
+    # no contract declared at all (annotation-only on the base class)
+    with pytest.raises(ValueError, match="contract"):
+        IWithout.get_choices("a")
     with pytest.raises(ValueError, match="contract"):
         IPlain.get_choices("a")
     with pytest.raises(ValueError, match="Cannot resolve"):
