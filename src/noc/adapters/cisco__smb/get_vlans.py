@@ -25,7 +25,6 @@ class Script(BaseScript):
             for match in self.rx_vlan_line.finditer(data)
         ]
 
-    @BaseScript.match()
-    def execute_vlan_brief(self):
+    def execute(self):
         vlans = self.cli("show vlan")
         return self.extract_vlans(vlans)

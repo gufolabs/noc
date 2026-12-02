@@ -301,7 +301,6 @@ self.profile
         docstring_style: restructured-text
         members: true
         filters:
-          - "!_x_seq"
           - "!__call__"
           - "!__init__"
           - "!apply_matchers"
@@ -309,7 +308,6 @@ self.profile
           - "!clean_output"
           - "!run"
           - "!compile_match_filter"
-          - "!match"
           - "!call_method"
           - "!root"
           - "!get_cache"
