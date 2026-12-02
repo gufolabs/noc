@@ -1,20 +1,31 @@
 # ---------------------------------------------------------------------
 # Interface to execute series of commands and return a list of results
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Annotated, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import defaults
 
-from .base import (
-    BooleanParameter,
-    DictListParameter,
-    DictParameter,
-    StringListParameter,
-    StringParameter,
-)
+from .base import BooleanParameter, StringListParameter
+
+
+class CommandsDetails(TypedDict, total=False):
+    command: Required[str]
+    skipped: Required[Annotated[bool, defaults(skipped=False)]]
+    error: NotRequired[str]
+    code: NotRequired[str]
+
+
+class Commands(TypedDict):
+    errors: Required[Annotated[bool, defaults(errors=False)]]
+    output: Required[list[str]]
+    details: Required[list[CommandsDetails]]
 
 
 class ICommands(BaseInterface):
@@ -28,18 +39,4 @@ class ICommands(BaseInterface):
     config_mode = BooleanParameter(default=False)
     # Execute without execute on CLI
     dry_run = BooleanParameter(default=False)
-    returns = DictParameter(
-        attrs={
-            "errors": BooleanParameter(default=False),  # Has CLI errors when execute
-            "output": StringListParameter(),  # Device output
-            # Detail result
-            "details": DictListParameter(
-                attrs={
-                    "command": StringParameter(required=True),
-                    "skipped": BooleanParameter(default=False),
-                    "error": StringParameter(required=False),
-                    "code": StringParameter(required=False),
-                }
-            ),
-        }
-    )
+    returns = Commands

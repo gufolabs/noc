@@ -1,23 +1,24 @@
 # ---------------------------------------------------------------------
 # IGetVerson interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, StringParameter
+
+class GetVersion(TypedDict, total=False):
+    vendor: Required[str]
+    platform: Required[str]
+    version: Required[str]
+    image: NotRequired[str]
+    attributes: NotRequired[dict[str, object]]
 
 
 class IGetVersion(BaseInterface):
-    returns = DictParameter(
-        attrs={
-            "vendor": StringParameter(),
-            "platform": StringParameter(),
-            "version": StringParameter(),
-            "image": StringParameter(required=False),
-            "attributes": DictParameter(required=False),
-        }
-    )
+    returns = GetVersion

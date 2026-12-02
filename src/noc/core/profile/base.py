@@ -18,10 +18,10 @@ from noc.core.comp import smart_bytes, smart_text
 from noc.core.confdb.collator.typing import PortItem
 from noc.core.ecma48 import strip_control_sequences
 from noc.core.handler import get_handler
+from noc.core.interface.error import InterfaceTypeError
 from noc.core.ip import IPv4
 from noc.core.profile.names import mangle_profile_name
 from noc.core.text import alnum_key
-from noc.sa.interfaces.base import InterfaceTypeError
 
 
 class BaseProfileMetaclass(type):

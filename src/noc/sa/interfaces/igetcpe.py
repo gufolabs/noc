@@ -1,21 +1,61 @@
 # ---------------------------------------------------------------------
 # IGetCPE - interface to query ARP cache
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from enum import StrEnum
+from typing import Annotated, NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.schema import NoBin, defaults
 
-from .base import (
-    DictListParameter,
-    InterfaceNameParameter,
-    IntParameter,
-    IPv4Parameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .types import MAC, IfName, IPv4
+
+
+class CpeState(StrEnum):
+    """CPE operational states"""
+
+    ACTIVE = "active"
+    INACTIVE = "inactive"
+    APPROVAL = "approval"
+    FIRMWARE = "firmware"
+    PROVISIONING = "provisioning"
+    OTHER = "other"
+
+
+class CpeType(StrEnum):
+    """CPE equipment types"""
+
+    AP = "ap"
+    DSL = "dsl"
+    ONT = "ont"
+    DOCSIS = "docsis"
+    OTHER = "other"
+
+
+class GetCPE(TypedDict, total=False):
+    id: Required[str]
+    global_id: Required[Annotated[MAC, NoBin()] | str]
+    name: NotRequired[str]
+    status: Required[Annotated[CpeState, defaults(status="active")]]
+    type: Required[CpeType]
+    site: NotRequired[str]
+    interface: NotRequired[IfName]
+    vendor: NotRequired[str]
+    model: NotRequired[str]
+    version: NotRequired[str]
+    revision: NotRequired[str]
+    serial: NotRequired[str]
+    ip: NotRequired[IPv4]
+    mac: NotRequired[MAC]
+    modulation: NotRequired[str]
+    description: NotRequired[str]
+    location: NotRequired[str]
+    distance: NotRequired[int]
 
 
 class IGetCPE(BaseInterface):
@@ -51,28 +91,4 @@ class IGetCPE(BaseInterface):
     * distance - Calculated distance in meters
     """
 
-    returns = DictListParameter(
-        attrs={
-            "id": StringParameter(),
-            "global_id": MACAddressParameter(accept_bin=False) | StringParameter(),
-            "name": StringParameter(required=False),
-            "status": StringParameter(
-                choices=["active", "inactive", "approval", "firmware", "provisioning", "other"],
-                default="active",
-            ),
-            "type": StringParameter(choices=["ap", "dsl", "ont", "docsis", "other"]),
-            "site": StringParameter(required=False),
-            "interface": InterfaceNameParameter(required=False),
-            "vendor": StringParameter(required=False),
-            "model": StringParameter(required=False),
-            "version": StringParameter(required=False),
-            "revision": StringParameter(required=False),
-            "serial": StringParameter(required=False),
-            "ip": IPv4Parameter(required=False),
-            "mac": MACAddressParameter(required=False),
-            "modulation": StringParameter(required=False),
-            "description": StringParameter(required=False),
-            "location": StringParameter(required=False),
-            "distance": IntParameter(required=False),
-        }
-    )
+    returns = list[GetCPE]

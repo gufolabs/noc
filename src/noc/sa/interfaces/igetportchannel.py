@@ -1,15 +1,23 @@
 # ---------------------------------------------------------------------
 # IGetPortchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, InterfaceNameParameter, ListOfParameter, StringParameter
+from .types import IfName
+
+
+class GetPortchannelItem(TypedDict):
+    interface: Required[IfName]
+    members: Required[list[IfName]]
+    type: Required[str]
 
 
 class IGetPortchannel(BaseInterface):
@@ -17,15 +25,5 @@ class IGetPortchannel(BaseInterface):
     Get port-channel information
     """
 
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                "interface": InterfaceNameParameter(),  # Port-channel name
-                # List of port-channel members
-                "members": ListOfParameter(element=InterfaceNameParameter()),
-                "type": StringParameter(),
-                # choices=["S","L"]. S - for static, L for LACP
-            }
-        )
-    )
+    returns = list[GetPortchannelItem]
     preview = "NOC.sa.managedobject.scripts.ShowPortChannel"

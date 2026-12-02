@@ -36,7 +36,6 @@ from noc.sa.interfaces.base import (
     ObjectIdParameter,
     OIDParameter,
     PrefixParameter,
-    PyExpParameter,
     RDParameter,
     REParameter,
     REStringParameter,
@@ -45,7 +44,6 @@ from noc.sa.interfaces.base import (
     SubclassOfParameter,
     TagsParameter,
     UnicodeParameter,
-    VLANIDListParameter,
     VLANIDMapParameter,
     VLANIDParameter,
     VLANStackParameter,
@@ -134,17 +132,6 @@ def test_re_parameter(raw: str, config, expected: str) -> None:
 def test_re_parameter_error(raw: str, config) -> None:
     with pytest.raises(InterfaceTypeError):
         assert REParameter(**config).clean(raw)
-
-
-@pytest.mark.parametrize(("raw", "config", "expected"), [("(a + 3) * 7", {}, "(a + 3) * 7")])
-def test_pyexp_parameter(raw: str, config, expected: str) -> None:
-    assert PyExpParameter(**config).clean(raw) == expected
-
-
-@pytest.mark.parametrize(("raw", "config"), [("a =!= b", {})])
-def test_pyexp_parameter_error(raw: str, config) -> None:
-    with pytest.raises(InterfaceTypeError):
-        assert PyExpParameter(**config).clean(raw)
 
 
 @pytest.mark.parametrize(
@@ -482,13 +469,6 @@ def test_vlanid_parameter_error(raw: int, config) -> None:
 )
 def test_vlanstack_parameter(raw, config, expected: list[int]) -> None:
     assert VLANStackParameter(**config).clean(raw) == expected
-
-
-@pytest.mark.parametrize(
-    ("raw", "config", "expected"), [(["1", "2", "3"], {}, [1, 2, 3]), ([1, 2, 3], {}, [1, 2, 3])]
-)
-def test_vlanidlist_parameter(raw, config, expected: list[int]) -> None:
-    assert VLANIDListParameter(**config).clean(raw) == expected
 
 
 @pytest.mark.parametrize(

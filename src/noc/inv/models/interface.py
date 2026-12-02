@@ -58,12 +58,8 @@ from noc.wf.models.state import State
 from .coverage import Coverage
 from .interfaceprofile import InterfaceProfile
 
-INTERFACE_TYPES = IGetInterfaces.returns.element.attrs["interfaces"].element.attrs["type"].choices
-INTERFACE_PROTOCOLS = (
-    IGetInterfaces.returns.element.attrs["interfaces"]
-    .element.attrs["enabled_protocols"]
-    .element.choices
-)
+INTERFACE_TYPES = IGetInterfaces.get_choices("interfaces.type")
+INTERFACE_PROTOCOLS = IGetInterfaces.get_choices("interfaces.enabled_protocols")
 
 
 logger = logging.getLogger(__name__)

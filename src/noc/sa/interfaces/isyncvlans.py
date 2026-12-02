@@ -1,20 +1,21 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictListParameter,
-    DictParameter,
-    ListOfParameter,
-    StringListParameter,
-    StringParameter,
-    VLANIDParameter,
-)
+from .base import DictListParameter, StringListParameter, StringParameter, VLANIDParameter
+from .types import VLANID
+
+
+class SyncVlans(TypedDict):
+    created: Required[list[VLANID]]
+    removed: Required[list[VLANID]]
 
 
 class ISyncVlans(BaseInterface):
@@ -22,9 +23,4 @@ class ISyncVlans(BaseInterface):
         attrs={"vlan_id": VLANIDParameter(), "name": StringParameter(required=False)}
     )
     tagged_ports = StringListParameter(default=[])
-    returns = DictParameter(
-        attrs={
-            "created": ListOfParameter(element=VLANIDParameter()),
-            "removed": ListOfParameter(element=VLANIDParameter()),
-        }
-    )
+    returns = SyncVlans

@@ -1,14 +1,37 @@
 # ---------------------------------------------------------------------
 # IGetNTPStatus interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from enum import StrEnum
+from typing import NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import BooleanParameter, DictListParameter, IntParameter, IPParameter, StringParameter
+from .types import IP
+
+
+class NtpStatus(StrEnum):
+    """NTP peer statuses"""
+
+    UNKNOWN = "unknown"
+    SANE = "sane"
+    SELECTED = "selected"
+    MASTER = "master"
+
+
+class GetNTPStatus(TypedDict, total=False):
+    name: NotRequired[str]
+    address: Required[IP]
+    stratum: Required[int]
+    version: NotRequired[int]
+    ref_id: NotRequired[str]
+    is_synchronized: Required[bool]
+    status: Required[NtpStatus]
 
 
 class IGetNTPStatus(BaseInterface):
@@ -27,14 +50,4 @@ class IGetNTPStatus(BaseInterface):
     * ref_id - reference label (i.e. `GPS`). See RFC-5906 for valid clock sources.
     """
 
-    returns = DictListParameter(
-        attrs={
-            "name": StringParameter(required=False),
-            "address": IPParameter(),
-            "stratum": IntParameter(),
-            "version": IntParameter(required=False),
-            "ref_id": StringParameter(required=False),
-            "is_synchronized": BooleanParameter(),
-            "status": StringParameter(choices=["unknown", "sane", "selected", "master"]),
-        }
-    )
+    returns = list[GetNTPStatus]

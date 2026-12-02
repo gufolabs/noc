@@ -1,24 +1,33 @@
 # ---------------------------------------------------------------------
 # IGetUDLDNeighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from enum import StrEnum
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictListParameter, InterfaceNameParameter, StringParameter
+from .types import IfName
+
+
+class UdldState(StrEnum):
+    """UDLD neighbor states"""
+
+    BIDIRECTIONAL = "BIDIRECTIONAL"
+
+
+class GetUDLDNeighbors(TypedDict):
+    local_device: Required[str]
+    local_interface: Required[IfName]
+    remote_device: Required[str]
+    remote_interface: Required[str]
+    state: Required[UdldState]
 
 
 class IGetUDLDNeighbors(BaseInterface):
-    returns = DictListParameter(
-        attrs={
-            "local_device": StringParameter(),
-            "local_interface": InterfaceNameParameter(),
-            "remote_device": StringParameter(),
-            "remote_interface": StringParameter(),
-            "state": StringParameter(choices=["BIDIRECTIONAL"]),
-        }
-    )
+    returns = list[GetUDLDNeighbors]

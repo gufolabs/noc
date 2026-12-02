@@ -1,20 +1,23 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    BooleanParameter,
-    DictParameter,
-    FloatParameter,
-    IntParameter,
-    IPParameter,
-    StringParameter,
-)
+from .base import BooleanParameter, IntParameter, IPParameter, StringParameter
+
+
+class Ping(TypedDict, total=False):
+    success: Required[int]
+    count: Required[int]
+    min: NotRequired[float]
+    avg: NotRequired[float]
+    max: NotRequired[float]
 
 
 class IPing(BaseInterface):
@@ -27,15 +30,7 @@ class IPing(BaseInterface):
     size = IntParameter(required=False)
     df = BooleanParameter(required=False)
     vrf = StringParameter(required=False)
-    returns = DictParameter(
-        attrs={
-            "success": IntParameter(),
-            "count": IntParameter(),
-            "min": FloatParameter(required=False),
-            "avg": FloatParameter(required=False),
-            "max": FloatParameter(required=False),
-        }
-    )
+    returns = Ping
 
     def get_check_params(self, check):
         return {"address": check["address"]}

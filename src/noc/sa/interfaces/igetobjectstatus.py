@@ -1,19 +1,22 @@
 # ---------------------------------------------------------------------
 # IGetObjectStatus interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import BooleanParameter, DictParameter, ListOfParameter, StringParameter
+
+class GetObjectStatusItem(TypedDict):
+    name: Required[str]
+    status: Required[bool]
 
 
 class IGetObjectStatus(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(attrs={"name": StringParameter(), "status": BooleanParameter()})
-    )
+    returns = list[GetObjectStatusItem]
     preview = "NOC.sa.managedobject.scripts.ShowObjectStatus"

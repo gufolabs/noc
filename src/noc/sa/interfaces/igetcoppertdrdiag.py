@@ -1,20 +1,40 @@
 # ---------------------------------------------------------------------
 # IGetCopperTDRDiag interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from enum import StrEnum
+from typing import NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictParameter,
-    InterfaceNameParameter,
-    IntParameter,
-    ListOfParameter,
-    StringParameter,
-)
+from .base import InterfaceNameParameter
+from .types import IfName
+
+
+class TdrStatus(StrEnum):
+    """Copper TDR diagnostic statuses"""
+
+    T = "T"
+    O = "O"
+    S = "S"
+    N = "N"
+
+
+class GetCopperTDRDiagItemItem(TypedDict, total=False):
+    pair: Required[int]
+    status: Required[TdrStatus]
+    distance_cm: Required[int]
+    variance_cm: NotRequired[int]
+
+
+class GetCopperTDRDiagItem(TypedDict):
+    interface: Required[IfName]
+    pairs: Required[list[GetCopperTDRDiagItemItem]]
 
 
 class IGetCopperTDRDiag(BaseInterface):
@@ -58,29 +78,4 @@ class IGetCopperTDRDiag(BaseInterface):
     """
 
     interface = InterfaceNameParameter(required=False)
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                "interface": InterfaceNameParameter(),
-                "pairs": ListOfParameter(
-                    element=DictParameter(
-                        attrs={
-                            "pair": IntParameter(),
-                            "status": StringParameter(
-                                choices=["T", "O", "S", "N"]  # Terminated  # Open  # Short  # N/A
-                            ),
-                            # Measured distance in centimeters.
-                            # Interpretation depends on status.
-                            # T - cable length
-                            # O - always 0
-                            # S - distance to short-circuit
-                            # N - always 0
-                            "distance_cm": IntParameter(),
-                            # Optional measurement variance
-                            "variance_cm": IntParameter(required=False),
-                        }
-                    )
-                ),
-            }
-        )
-    )
+    returns = list[GetCopperTDRDiagItem]

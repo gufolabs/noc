@@ -1,17 +1,21 @@
 # ---------------------------------------------------------------------
 # IAuthenticationForn interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import DictParameter, ListOfParameter, StringParameter
+
+class AuthenticationFormItem(TypedDict):
+    xtype: Required[str]
+    name: Required[str]
 
 
 class IAuthenticationForm(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(attrs={"xtype": StringParameter(), "name": StringParameter()})
-    )
+    returns = list[AuthenticationFormItem]

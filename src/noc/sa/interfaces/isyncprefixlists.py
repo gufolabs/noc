@@ -1,10 +1,15 @@
 # ---------------------------------------------------------------------
 # ISyncPrefixLists interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # NOC Modules
+# NOC modules
+
+# Python modules
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
@@ -17,6 +22,11 @@ from .base import (
 )
 
 
+class SyncPrefixListsItem(TypedDict):
+    name: Required[str]
+    status: Required[bool]
+
+
 class ISyncPrefixLists(BaseInterface):
     changed_prefix_lists = ListOfParameter(
         element=DictParameter(
@@ -27,6 +37,4 @@ class ISyncPrefixLists(BaseInterface):
             }
         )
     )
-    returns = ListOfParameter(
-        element=DictParameter(attrs={"name": StringParameter(), "status": BooleanParameter()})
-    )
+    returns = list[SyncPrefixListsItem]

@@ -1,11 +1,13 @@
 # ---------------------------------------------------------------------
 # ISetSwitchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import NotRequired, Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
@@ -17,6 +19,12 @@ from .base import (
     StringParameter,
     VLANIDParameter,
 )
+
+
+class SetSwitchport(TypedDict, total=False):
+    status: Required[bool]
+    message: NotRequired[str]
+    log: NotRequired[str]
 
 
 class ISetSwitchport(BaseInterface):
@@ -46,13 +54,4 @@ class ISetSwitchport(BaseInterface):
     # Do not actually apply changes, just return them in "log"
     debug = BooleanParameter(default=False)
 
-    returns = DictParameter(
-        attrs={
-            # Operation status. True - success, False - failure
-            "status": BooleanParameter(),
-            # Optional message
-            "message": StringParameter(required=False),
-            # Optional command log
-            "log": StringParameter(required=False),
-        }
-    )
+    returns = SetSwitchport

@@ -1,39 +1,34 @@
 # ---------------------------------------------------------------------
 # IGetOAMStatus interface
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from enum import StrEnum
+from typing import Required, TypedDict
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 
-from .base import (
-    DictParameter,
-    InterfaceNameParameter,
-    ListOfParameter,
-    MACAddressParameter,
-    StringParameter,
-)
+from .types import MAC, IfName
+
+
+class OamCap(StrEnum):
+    """OAM capabilities"""
+
+    L = "L"
+    R = "R"
+    U = "U"
+    V = "V"
+
+
+class GetOAMStatusItem(TypedDict):
+    interface: Required[IfName]
+    remote_mac: Required[MAC]
+    caps: Required[list[OamCap]]
 
 
 class IGetOAMStatus(BaseInterface):
-    returns = ListOfParameter(
-        element=DictParameter(
-            attrs={
-                "interface": InterfaceNameParameter(),
-                "remote_mac": MACAddressParameter(),
-                "caps": ListOfParameter(
-                    element=StringParameter(
-                        choices=[
-                            "L",  # Link monitor
-                            "R",  # Remote loopback
-                            "U",  # Unidirection
-                            "V",  # Variable Request
-                        ]
-                    )
-                ),
-            }
-        )
-    )
+    returns = list[GetOAMStatusItem]
