@@ -127,12 +127,12 @@ class ZBAdministrativeDomainExtractor(BaseExtractor):
 
 В начале описывается класс внешней системы - `ZBRemoteSystem`, он будет указан в ссылке на адаптер (`Handler`) настроек. 
 
-::: noc.core.etl.remotesystem.base:BaseRemoteSystem
+`BaseRemoteSystem`
 
 После идёт описание классов для работы с данными. Обязательно указывается какую *модель системы* и какую *модель данных* 
 реализует класс.
 
-::: noc.core.etl.extractor.base:BaseExtractor
+`BaseExtractor`
 
 В примере `ZBAdministrativeDomainExtractor` данные указаны в самом адаптере, реализация взаимодействия с внешней системой 
 происходит в методе `extract`. Их коробки доступно несколько базовых реализаций адаптеров:

@@ -133,11 +133,11 @@ class ZBAdministrativeDomainExtractor(BaseExtractor):
 
 The description begins with the external system class, `ZBRemoteSystem`, which will be referenced in the settings under the `Handler` field.
 
-::: noc.core.etl.remotesystem.base:BaseRemoteSystem
+`BaseRemoteSystem`
 
 Following that, there's a description of the classes for data processing. It's essential to specify both the *system model* and the *data model* implemented by the class.
 
-::: noc.core.etl.extractor.base:BaseExtractor
+`BaseExtractor`
 
 In the example of `ZBAdministrativeDomainExtractor`, data is specified directly within the adapter, and the interaction with the external system occurs in the `extract` method. Out of the box, there are several basic adapter implementations available:
   * `Oracle SQL` - for interacting with Oracle databases
