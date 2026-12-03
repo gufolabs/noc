@@ -76,39 +76,15 @@ You can catch these exceptions and use them to alter the script's behavior.
 
 The methods allow you to perform SNMP requests to the equipment, with the OID (Object Identifier) as an argument. The result is returned as a number or a string.
 
-::: noc.core.script.snmp.base:SNMP.get
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`SNMP.get`
 
-::: noc.core.script.snmp.base:SNMP.getnext
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`SNMP.getnext`
 
 To simplify the SNMP interaction you may use `mib`
 
-::: noc.core.script.snmp.base:SNMP.get_table
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`SNMP.get_table`
 
-::: noc.core.script.snmp.base:SNMP.get_tables
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`SNMP.get_tables`
 
 **To facilitate working with SNMP, there is a built-in "mib" module that allows you to convert textual names into corresponding OIDs. To do this, the name must be present in the "cmibs" database, which is located in `<base_noc>/cmibs`. Here's how to add a MIB to "cmibs":**
 
@@ -157,21 +133,9 @@ class Script(BaseScript):
 
 The HTTP module in NOC allows you to perform GET and POST requests to interact with network devices using HTTP. To make HTTP requests, you provide a URL as an argument, and the module returns the response. If an error occurs during the HTTP request, it raises an HTTPError exception (noc.core.script.http.base.HTTPError).
 
-::: noc.core.script.http.base:HTTP.get
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`HTTP.get`
 
-::: noc.core.script.http.base:HTTP.post
-    selection:
-        docstring_style: restructured-text
-    rendering:
-        show_root_heading: true
-        heading_level: 4
-        show_category_heading: true
+`HTTP.post`
 
 When making an HTTP request, you have the option to use the "Basic" authentication scheme by setting the `use_basic` parameter to `True`. More complex authentication schemes are implemented using the "Middleware" mechanism. Middleware is an intermediate handler that receives the request before it's sent, allowing you to modify the request data or headers. Built-in handlers can be found in the `noc.core.script.http.middleware.*` module, and to apply them, you need to specify their names in the `http_request_middleware` setting in the [SA profile](../concepts/sa-profile/index.md). To enable Middleware, the following settings are available in the profile:
 
@@ -278,49 +242,7 @@ self.profile
 ### Script Base Class
 
 
-::: noc.core.script.base:BaseScript
-    selection:
-        docstring_style: restructured-text
-        members: true
-        filters:
-          - "!__call__"
-          - "!__init__"
-          - "!apply_matchers"
-          - "!clean_input"
-          - "!clean_output"
-          - "!run"
-          - "!compile_match_filter"
-          - "!call_method"
-          - "!root"
-          - "!get_cache"
-          - "!set_cache"
-          - "!schedule_to_save"
-          - "!push_prompt_pattern"
-          - "!pop_prompt_pattern"
-          - "!get_timeout"
-          - "!get_cli_stream"
-          - "!close_cli_stream"
-          - "!close_snmp"
-          - "!get_mml_stream"
-          - "!close_mml_stream"
-          - "!get_rtsp_stream"
-          - "!close_rtsp_stream"
-          - "!close_current_session"
-          - "!close_session"
-          - "!get_access_preference"
-          - "!get_always_preferred"
-          - "!to_reuse_cli_session"
-          - "!to_keep_cli_session"
-          - "!push_cli_tracking"
-          - "!push_snmp_tracking"
-          - "!iter_cli_fsm_tracking"
-          - "!request_beef"
-    rendering:
-        heading_level: 4
-        show_source: false
-        show_category_heading: true
-        show_root_toc_entry: false
-        show_if_no_docstring: true
+`BaseScript`
 
 .. automodule:: noc.core.script.base
     :members:
@@ -334,15 +256,9 @@ self.profile
 
 The profile sends data to the main system through a data exchange interface. The interface describes the format and set of data that a script implementing it should return. There are several interfaces available for profile implementation:
 
-::: noc.sa.interfaces.igetversion:IGetVersion
-    rendering:
-      show_source: true
+`IGetVersion`
 
-::: noc.sa.interfaces.igetinterfaces:IGetInterfaces
-    selection:
-      docstring_style: restructured-text
-    rendering:
-      show_source: true
+`IGetInterfaces`
 
 .. automodule:: noc.sa.interfaces.igetversion
     :members:

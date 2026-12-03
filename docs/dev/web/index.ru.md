@@ -80,7 +80,7 @@ services/web/apps/sa/
 При запуске сервиса `web` происходит регистрация приложений в системе. Этот механизм представлен в файле 
 `lib/app/site.py` через метод `autodiscover`:
 
-::: noc.services.web.base.site:Site.autodiscover
+`Site.autodiscover`
 
 В нём последовательно обходятся все файлы приложений в базовой директории и добавляются в систему.
 
