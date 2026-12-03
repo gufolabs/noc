@@ -16,7 +16,7 @@ import operator
 import re
 import warnings
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import suppress
 from dataclasses import dataclass
 from itertools import chain
@@ -118,6 +118,7 @@ from noc.core.mx import (
     send_message,
 )
 from noc.core.profile.names import mangle_profile_name
+from noc.core.protocols.scripts import ScriptsProto
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.scheduler.job import Job
 from noc.core.script.caller import ScriptCaller, SessionContext
@@ -1127,7 +1128,7 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         self._scripts_caller = caller
 
     @property
-    def scripts(self):
+    def scripts(self) -> ScriptsProto:
         sp = getattr(self, "_scripts", None)
         if sp:
             return sp
@@ -3605,10 +3606,10 @@ class ManagedObjectWatchers(NOCModel):
 class ScriptsProxy:
     def __init__(self, obj, caller=None) -> None:
         self._object = obj
-        self._cache = {}
+        self._cache: dict[str, Any] = {}
         self._caller = caller or ScriptCaller
 
-    def __getattr__(self, name):
+    def __getattr__(self, name: str) -> Any:
         if name in self._cache:
             return self._cache[name]
         if not script_loader.has_script(f"{self._object.profile.name}.{name}"):
@@ -3618,17 +3619,17 @@ class ScriptsProxy:
         self._cache[name] = cw
         return cw
 
-    def __getitem__(self, item):
+    def __getitem__(self, item: str) -> Any:
         return getattr(self, item)
 
-    def __contains__(self, item):
+    def __contains__(self, item: str) -> bool:
         """Check object has script name"""
         if "." not in item:
             # Normalize to full name
             item = f"{self._object.profile.name}.{item}"
         return script_loader.has_script(item)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         prefix = self._object.profile.name + "."
         return (x.split(".")[-1] for x in script_loader.iter_scripts() if x.startswith(prefix))
 
