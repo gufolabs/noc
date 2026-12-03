@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[_3Com4500Profile]):
     name = "3Com.4500.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"\s+(?P<count>\d+) packet\(s\) transmitted.\s+(?P<success>\d+) "
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.DOTALL | re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = "ping -q"
         if df:
             cmd += " -f"

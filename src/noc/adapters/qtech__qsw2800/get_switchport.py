@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_switchport import Script as BaseScript
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_switchport"
-    interface = IGetSwitchport
 
     rx_descr = re.compile(
         r"^\s+(?P<interface>\S+\d+(?:/\d+)?) is layer \d+ "
@@ -38,7 +38,7 @@ class Script(BaseScript):
         r"^Interface (?P<interface>\S+):\n\s+dot1q-tunnel is enable", re.MULTILINE
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetSwitchportItem]:
         # Get portchannels
         pc_members = []
         portchannels = self.scripts.get_portchannel()

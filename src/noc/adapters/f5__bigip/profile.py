@@ -2,7 +2,7 @@
 # Vendor: f5
 # OS:     BIG-IP
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class f5BIGIPProfile(BaseProfile):
     name = "f5.BIGIP"
 
     pattern_prompt = rb"^(?P<user>\S+?)@(?P<part>\(.+?\))\(tmos\)# "

@@ -6,12 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import CleverElectronicMPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[CleverElectronicMPDUProfile]):
     name = "CleverElectronic.MPDU.get_fqdn"
-    interface = IGetFQDN
 
     SNMP_SYSNAME_OID = "1.3.6.1.4.1.30966.8.1.1.1.0"

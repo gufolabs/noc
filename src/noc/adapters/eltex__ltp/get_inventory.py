@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import EltexLTPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexLTPProfile]):
     name = "Eltex.LTP.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_platform = re.compile(
@@ -30,7 +30,7 @@ class Script(BaseScript):
         r"^Eltex (?P<platform>\S+) software version (?P<version>\S+\s+build\s+\d+)\s*"
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "ELTEX", "part_no": v["platform"]}]
         serial = self.capabilities.get("Chassis | Serial Number")
@@ -45,7 +45,7 @@ class Script(BaseScript):
         r.append({"type": "PWR", "vendor": "ELTEX", "part_no": pwr_pn, "number": pwr_num})
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         try:
             v = self.cli("show system environment", cached=True)
         except self.CLISyntaxError as e:

@@ -2,7 +2,7 @@
 # Vendor: Juniper
 # OS:     ScreenOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class JuniperScreenOSProfile(BaseProfile):
     name = "Juniper.ScreenOS"
 
     pattern_prompt = rb"^\s*\S*-> "

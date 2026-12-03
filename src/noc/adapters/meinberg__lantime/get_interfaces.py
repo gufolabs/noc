@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Meinberg.LANTIME.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 """
@@ -13,14 +13,14 @@ Important see: https://ru.wikipedia.org/w/index.php?oldid=75745192
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import MeinbergLANTIMEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[MeinbergLANTIMEProfile]):
     name = "Meinberg.LANTIME.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"\d+: (?P<name>\S+):\s<(?P<status>\S+)>\s[a-zA-Z0-9,<>_ \-]+\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         ifcfg = self.cli("ip link", cached=True)

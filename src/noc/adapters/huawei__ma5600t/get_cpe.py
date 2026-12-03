@@ -12,17 +12,17 @@ import time
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
 from noc.core.comp import smart_text
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
 from noc.core.text import parse_kv, parse_table_header
-from noc.sa.interfaces.igetcpe import IGetCPE
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_cpe"
-    interface = IGetCPE
 
     cache = True
 
@@ -52,7 +52,7 @@ class Script(BaseScript):
         "config": "provisioning",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPE]:
         r = {}
         # v = self.cli("display ont info 0 all")
         for c in ("display ont info 0 all", "display ont version 0 all"):
@@ -146,7 +146,7 @@ class Script(BaseScript):
                 r[ont_id]["ip"] = parse_result.get("ont_address", "").split("/")[0]
         return list(r.values())
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = {}
         names = {x: y for y, x in self.scripts.get_ifindexes(name_oid="IF-MIB::ifName").items()}
         for ont_index, ont_serial, ont_descr in self.snmp.get_tables(

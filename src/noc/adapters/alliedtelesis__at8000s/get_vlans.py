@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
@@ -11,16 +11,16 @@ import operator
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_vlans"
-    interface = IGetVlans
     rx_vlan_line = re.compile(r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         oids = {}
         # Get OID -> VLAN ID mapping
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.2.1.3"):  # dot1qVlanFdbId
@@ -32,7 +32,7 @@ class Script(BaseScript):
             result.append({"vlan_id": int(oids[o]), "name": v.strip()})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for line in vlans.split("\n"):

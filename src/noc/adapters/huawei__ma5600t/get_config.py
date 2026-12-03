@@ -6,15 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, policy="r", **kwargs):
+    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         try:
             if policy == "s":

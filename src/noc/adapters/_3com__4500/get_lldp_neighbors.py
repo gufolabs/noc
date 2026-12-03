@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[_3Com4500Profile]):
     name = "3Com.4500.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(
         r"^\s+LLDP\sneighbor-information\sof\sport\s\d+\[(?P<interface>\S+)\]:\s+"
@@ -31,7 +31,7 @@ class Script(BaseScript):
         r"^\s+System\scapabilities\senabled\s+:\s+(?P<capabilities>\S+)$", re.DOTALL | re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         lldp = self.cli("display lldp neighbor-information")

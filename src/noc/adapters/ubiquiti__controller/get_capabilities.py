@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.Controller.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,10 +9,12 @@
 import orjson
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import UbiquitiControllerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[UbiquitiControllerProfile]):
     name = "Ubiquiti.Controller.get_capabilities"
 
     def execute_platform_cli(self, caps):

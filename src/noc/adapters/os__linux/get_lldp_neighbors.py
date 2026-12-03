@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.Linux.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 """
@@ -14,7 +14,6 @@ see http://www.blinkenlights.nl/software/ladvd/
 get ftp://ftp5.gwdg.de/pub/opensuse/repositories/home:/sten-blinkenlights/
 
 # usermod -G ladvd -a <noc_username_for_this_host>
-
 
 2) "llpdp"
 
@@ -33,20 +32,19 @@ dump CDP traffic
 
 # iptables -I FORWARD -m mac --mac 01:00:0C:CC:CC:CC -j DROP
 
-
 """
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[OSLinuxProfile]):
     name = "OS.Linux.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_lldpd = re.compile(
         r"Interface:\s+(?P<local_interface>\S+), via: LLDP\n"
@@ -65,7 +63,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         """
         https://www.freedesktop.org/wiki/Software/systemd/PredictableNetworkInterfaceNames/
         """
@@ -184,8 +182,6 @@ class Script(BaseScript):
     CAPABILITIES_1='S'
     TTL_1='180'
     HOLDTIME_1='160'
-
-
 
     $ lldpcli show neighbors summary
     -------------------------------------------------------------------------------

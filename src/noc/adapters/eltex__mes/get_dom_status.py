@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[EltexMESProfile]):
     name = "Eltex.MES.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_line = re.compile(
         r"^(?P<interface>\S+)\s+(?P<temp_c>(\d+|N/A|N/S))\s+(?P<voltage_v>\S+)\s+(?P<current_ma>\S+)\s+(?P<optical_rx_dbm>\S+)\s+(?P<optical_tx_dbm>\S+)\s+(No|Yes|N/A|N/S)"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver detailed"
         if interface is not None:
             cmd = f"show fiber-ports optical-transceiver interface {interface} detailed"

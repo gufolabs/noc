@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Mellanox.Cumulus.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import MellanoxCumulusProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("decode-syseeprom", cached=True)
         for i in parse_table(v, max_width=250):
             if i[0] == "Part Number":

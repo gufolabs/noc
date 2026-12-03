@@ -11,18 +11,18 @@ from mongoengine import Q
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.base import (
+    DocumentParameter,
+    ListOfParameter,
+    ModelParameter,
+    StringParameter,
+)
 from noc.core.i18n import t
 from noc.core.text import alnum_key, list_to_ranges
 from noc.inv.models.interface import Interface
 from noc.inv.models.interfaceprofile import InterfaceProfile
 from noc.inv.models.subinterface import SubInterface
 from noc.project.models.project import Project
-from noc.sa.interfaces.base import (
-    DocumentParameter,
-    ListOfParameter,
-    ModelParameter,
-    StringParameter,
-)
 from noc.sa.models.managedobject import ManagedObject
 from noc.services.web.base.extapplication import api
 from noc.services.web.base.extdocapplication import ExtDocApplication

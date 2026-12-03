@@ -8,11 +8,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import CiscoASAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[CiscoASAProfile]):
     name = "Cisco.ASA.get_capabilities"
 
     sec_mode = re.compile(r".+?: (?P<mode>multiple|single|noconfirm)\s+", re.MULTILINE | re.DOTALL)

@@ -31,17 +31,7 @@ from django.http import HttpResponse
 # NOC modules
 from noc.aaa.models.modelprotectionprofile import ModelProtectionProfile
 from noc.aaa.models.permission import Permission
-from noc.core.collection.base import Collection
-from noc.core.comp import smart_text
-from noc.core.debug import error_report
-from noc.core.middleware.tls import get_user
-from noc.core.model.util import is_related_field
-from noc.core.protocols.get_css_class import GetCssClass
-from noc.core.validators import is_int
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.label import Label
-from noc.models import get_model_id, is_document
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     DictParameter,
     FloatParameter,
@@ -52,6 +42,16 @@ from noc.sa.interfaces.base import (
     StringListParameter,
     TagsParameter,
 )
+from noc.core.collection.base import Collection
+from noc.core.comp import smart_text
+from noc.core.debug import error_report
+from noc.core.middleware.tls import get_user
+from noc.core.model.util import is_related_field
+from noc.core.protocols.get_css_class import GetCssClass
+from noc.core.validators import is_int
+from noc.inv.models.resourcegroup import ResourceGroup
+from noc.main.models.label import Label
+from noc.models import get_model_id, is_document
 
 from .api import api, view
 from .extapplication import ExtApplication

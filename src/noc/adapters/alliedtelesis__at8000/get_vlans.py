@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import AlliedTelesisAT8000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AlliedTelesisAT8000Profile]):
     name = "AlliedTelesis.AT8000.get_vlans"
-    interface = IGetVlans
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan", cached=True)
         r.extend(

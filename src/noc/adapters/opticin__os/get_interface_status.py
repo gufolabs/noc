@@ -10,14 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
+
+from .profile import OpticinOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
     name = "Opticin.OS.get_interface_status"
-    interface = IGetInterfaceStatus
     cache = True
 
     rx_interface = re.compile(
@@ -26,7 +28,7 @@ class Script(BaseScript):
     )
     rx_snmp_name_eth = re.compile(r"(?P<port>\d{1,2})", re.MULTILINE | re.IGNORECASE | re.DOTALL)
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus, IF-MIB::ifAdminStatus, IF-MIB::ifPhysAddress
@@ -53,7 +55,7 @@ class Script(BaseScript):
             )  # ifOperStatus up(1)
         return r
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "sh port state"
         buf = self.cli(cmd).lstrip("\n")

@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[DLinkDxSProfile]):
     name = "DLink.DxS.get_switchport"
-    interface = IGetSwitchport
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         ports = self.profile.get_ports(self)
         vlans = self.profile.get_vlans(self)
         interfaces = []

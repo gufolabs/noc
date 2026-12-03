@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Angtel.Topaz.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[AngtelTopazProfile]):
     name = "Angtel.Topaz.get_inventory"
     cache = True
-    interface = IGetInventory
 
     rx_port = re.compile(
         r"^(?P<port>(?:Fa|Gi|Te|Po)\S+)\s+(?P<type>\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+(?:Up|Down|Not Present)",
@@ -25,7 +25,7 @@ class Script(BaseScript):
     rx_sfp_vendor = re.compile(r"SFP vendor name:(?P<vendor>\S+)")
     rx_sfp_serial = re.compile(r"SFP serial number:(?P<serial>\S+)")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         c = {"type": "CHASSIS", "vendor": "ANGTEL", "part_no": v["platform"]}
         serial = self.capabilities.get("Chassis | Serial Number")

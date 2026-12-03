@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[OrionNOSProfile]):
     name = "Orion.NOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\s*(?P<mac>\S+)\s+(?:P?(?P<port>\d+)\s+)?(?P<vlan_id>\d+)\s+\S+\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         # "show mac address-table" command do not show port name on some cases
         port_count = self.profile.get_port_count(self)

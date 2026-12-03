@@ -12,11 +12,13 @@ from collections import defaultdict
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.validators import is_ipv4
 
 
 class Script(GetMetricsScript):
     name = "Eltex.WOP.get_metrics"
+    interface = IGetMetrics
     scale_x8 = {"Interface | Load | In", "Interface | Load | Out"}  # Scale 8 metric type
 
     @metrics(["CPU | Usage"], volatile=False, access="C")  # CLI version

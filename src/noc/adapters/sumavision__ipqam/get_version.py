@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Sumavision.IPQAM.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import SumavisionIPQAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_version"
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.1.4.0")
         version = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.2.1.1.0")
         bspversion = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.2.1.2.0")

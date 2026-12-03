@@ -2,7 +2,7 @@
 # Vendor: Cisco
 # OS:     1900
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class Cisco1900Profile(BaseProfile):
     name = "Cisco.1900"
 
     pattern_more = [(rb"\[K\] Command Line", b"K"), (rb"--More--$", b" ")]

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_dhcp_binding
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,13 +10,13 @@ import datetime as dt
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdhcpbinding import IGetDHCPBinding
+from noc.core.adapters.igetdhcpbinding import BaseGetDHCPBinding, GetDHCPBindingItem
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetDHCPBinding[HP1910Profile]):
     name = "HP.1910.get_dhcp_binding"
-    interface = IGetDHCPBinding
 
     # TODO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     rx_line = re.compile(
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetDHCPBindingItem]:
         data = self.cli("display dhcp client")
         r = []
         for l in data.split("\n"):

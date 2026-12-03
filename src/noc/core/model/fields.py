@@ -20,13 +20,13 @@ from psycopg2.extensions import adapt
 from pydantic import RootModel, ValidationError
 
 # NOC modules
+from noc.core.adapters.base import MACAddressParameter
 from noc.core.comp import smart_text
 
 # NOC Modules
 from noc.core.ip import IP
 from noc.core.validators import is_objectid
 from noc.models import get_model
-from noc.sa.interfaces.base import MACAddressParameter
 
 
 class CIDRField(models.Field):

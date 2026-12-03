@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
@@ -28,7 +27,7 @@ class Script(BaseScript):
         r"^round-trip \(ms\) min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)?", re.MULTILINE
     )
 
-    def execute(self, address, size=None, count=None, timeout=None):
+    def execute(self, address, size=None, count=None, timeout=None) -> Ping:
         cmd = f"ping {address}"
         if size:
             cmd += f" size {int(size)}"

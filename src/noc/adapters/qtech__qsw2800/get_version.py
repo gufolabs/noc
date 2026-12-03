@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_version"
-    interface = IGetVersion
     cache = True
     always_prefer = "S"
 
@@ -136,7 +136,7 @@ class Script(BaseScript):
             hw_ver = self.snmp.get(mib["1.3.6.1.4.1.27514.1.1.1.1.1.6.0"])
         return serial, hw_ver
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         r = {"vendor": "Qtech", "attributes": {}}
         sys_descr = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         sys_descr = sys_descr.replace("\x16", "")  # On QSW-3400-28T-AC 7.0.3.5(B0221.0055)
@@ -191,7 +191,7 @@ class Script(BaseScript):
             "version": f"{r['fw_ver']} ({r['fw_date']})",
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         ver = self.cli("show version", cached=True)
         match = self.rx_ver.search(ver)
         if match:

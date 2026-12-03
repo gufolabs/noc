@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.remove_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iremovevlan import IRemoveVlan
+from noc.core.adapters.iremovevlan import BaseRemoveVlan
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseRemoveVlan[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.remove_vlan"
-    interface = IRemoveVlan
 
-    def execute(self, vlan_id):
+    def execute(self, vlan_id) -> bool:
         for v in self.scripts.get_vlans():
             if v["vlan_id"] == vlan_id:
                 with self.configure():

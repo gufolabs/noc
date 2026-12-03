@@ -6,16 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexSMGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexSMGProfile]):
     name = "Eltex.SMG.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.35265.1.29.3.0", cached=True)
         if v:
             match = self.re_search(r"^V\.(?P<version>\S+)\s(?P<platform>\d+)", v)
@@ -24,7 +24,7 @@ class Script(BaseScript):
             return {"vendor": "Eltex", "platform": platform, "version": version}
         raise self.NotSupportedError
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         self.cli("sh")
         version = self.cli("cat /usr/local/version")
         # platform = self.cli("cat /usr/share/mibs/eltex/eltex-smg.mib")

@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Sencore.Probe.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import SencoreProbeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[SencoreProbeProfile]):
     name = "Sencore.Probe.get_config"
-    interface = IGetConfig
 
     suffixes = ["/probe/status", "/probe/generaldata?&&", "/probe/etrdata?&&"]
 
-    def execute(self):
+    def execute(self) -> list[GetConfigItem] | str:
         result = ['<?xml version="1.0"?>\n<Root>']
 
         for suffix in self.suffixes:

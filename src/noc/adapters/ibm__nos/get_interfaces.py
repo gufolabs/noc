@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import IBMNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IBMNOSProfile]):
     name = "IBM.NOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int = re.compile(
         r"^(?P<ifname>\S+)\s+(?P<ifindex>\d+)"
@@ -39,7 +39,7 @@ class Script(BaseScript):
             return []
         return [match.group("port") for match in self.rx_o_stat.finditer(v)]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         oper_up = self.get_interfaces_up()
         try:

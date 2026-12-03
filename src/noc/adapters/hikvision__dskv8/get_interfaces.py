@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Hikvision.DSKV8.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 from xml.etree import ElementTree as ET
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4, IPv6
-from noc.core.script.base import BaseScript
 from noc.core.script.http.base import HTTPError
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HikvisionDSKV8Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         r = []
         ns = {
             "isapi": "http://www.isapi.org/ver20/XMLSchema",

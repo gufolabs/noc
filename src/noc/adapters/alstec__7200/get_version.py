@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Alstec.7200.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Alstec7200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Alstec7200Profile]):
     name = "Alstec.7200.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -28,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         r = {"vendor": "Alstec", "platform": "7200", "version": match.group("version")}

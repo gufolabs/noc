@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexMESProfile]):
     name = "Eltex.MES.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version1 = re.compile(r"^SW version+\s+(?P<version>\S+)", re.MULTILINE)
@@ -33,7 +33,7 @@ class Script(BaseScript):
     rx_master_unit = re.compile(r"^\s*(?P<unit>\d+)\s+.+\s+master\s*\n", re.MULTILINE)
     rx_platform = re.compile(r"^System Object ID:\s+(?P<platform>\S+)$", re.MULTILINE)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             platform = self.snmp.get(mib["SNMPv2-MIB::sysObjectID", 0], cached=True)
             platform = platform.split(".")[8]
@@ -72,7 +72,7 @@ class Script(BaseScript):
         except self.snmp.TimeOutError as e:
             raise self.UnexpectedResultError from e
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         try:
             v = self.cli("show unit", cached=True)
         except self.CLISyntaxError:

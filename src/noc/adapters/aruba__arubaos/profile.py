@@ -2,7 +2,7 @@
 # Vendor: Aruba
 # OS:     ArubaOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ArubaArubaOSProfile(BaseProfile):
     name = "Aruba.ArubaOS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"

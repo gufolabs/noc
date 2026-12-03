@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import PolygonIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[PolygonIOSProfile]):
     name = "Polygon.IOS.get_mac_address_table"
     cache = True
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(r"^(?P<mac>\S+)\s(?P<vlan_id>\d+)\s+(?P<interfaces>\S+)\s+(?P<type>\S+)")
     ignored_interfaces = ("router", "switch", "stby-switch", "yes", "no", "-", "cpu", "drop")
@@ -26,7 +26,7 @@ class Script(BaseScript):
             return True
         return bool(i.startswith("flood to vlan"))
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         def qn(s):
             s = s.strip()
             if s.startswith("Eth VLAN "):

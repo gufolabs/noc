@@ -9,6 +9,10 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -26,20 +30,18 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import AlstecALSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AlstecALSProfile]):
     name = "Alstec.ALS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     blank_line = re.compile(r"^\s{79}\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

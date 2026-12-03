@@ -6,16 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BewardBDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BewardBDProfile]):
     name = "Beward.BD.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         res = self.http.get(
             "/cgi-bin/admin/param.cgi?action=list", json=False, cached=True, use_basic=True
         )

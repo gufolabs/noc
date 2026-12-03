@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -26,15 +27,14 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_neighbor = re.compile(
         r"^Device ID: (?P<chassis_id>\S+)\s*\n"
@@ -47,7 +47,7 @@ class Script(BaseScript):
     )
     rx_caps = re.compile(r"^Capabilities:(?P<caps>.+)\n\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         t = parse_table(self.cli("show lldp neighbor"), allow_wrap=True)
         for i in t:

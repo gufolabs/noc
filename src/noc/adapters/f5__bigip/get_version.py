@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,22 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import f5BIGIPProfile
 
 rx_ver = re.compile("BIG-IP Version (?P<version>.+?)$", re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[f5BIGIPProfile]):
     name = "f5.BIGIP.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"Product\s+(?P<platform>\S+).+Version\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show /sys version")
         match = self.rx_version.search(v)
         return {

@@ -1,24 +1,23 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_inventory"
-    interface = IGetInventory
 
     # Stuck response on command and broken next script on discovery
     keep_cli_session = False
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         v = self.profile.get_hardware(self)
         r = {"vendor": "ISKRATEL", "part_no": v["part_no"], "serial": v["serial"]}
         if v["number"]:

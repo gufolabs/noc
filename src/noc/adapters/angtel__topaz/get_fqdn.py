@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Angtel.Topaz.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[AngtelTopazProfile]):
     name = "Angtel.Topaz.get_fqdn"
-    interface = IGetFQDN
 
     always_prefer = "S"
 
     rx_hostname = re.compile(r"System\sName\s*:\s*(?P<hostname>.+)")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> str:
         v = self.cli("show system", cached=True)
         match = self.rx_hostname.search(v)
         if match:

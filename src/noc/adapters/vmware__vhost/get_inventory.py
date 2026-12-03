@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # VMWare.vHost.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import IGetInventory
 
 from ..vim import VIMScript
 

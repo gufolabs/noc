@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # ElectronR.KO01M.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import ElectronRKO01MProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_capabilities"
 
     oid = "1.3.6.1.2.1.1.1"

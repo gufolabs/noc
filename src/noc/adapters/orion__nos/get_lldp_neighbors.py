@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_OTHER,
@@ -26,13 +27,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[OrionNOSProfile]):
     name = "Orion.NOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     """
     Notes:
@@ -71,7 +71,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         result = []
         if self.is_a26:
             v = self.cli("show lldp neighbors interface")

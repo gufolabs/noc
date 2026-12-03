@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_chassis_id"
-    interface = IGetChassisID
     rx_mac = re.compile(
         r"^\s*Current MAC address of active (?:main|control )board:\s+(?P<mac>\S+)", re.MULTILINE
     )

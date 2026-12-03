@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Opticin.OS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import OpticinOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[OpticinOSProfile]):
     """
     Opticin.OS.get_switchport
     """
 
     name = "Opticin.OS.get_switchport"
-    interface = IGetSwitchport
     cache = True
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         # Get interfaces status
         for s in self.scripts.get_interface_status():

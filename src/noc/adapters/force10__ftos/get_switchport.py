@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import Force10FTOSProfile
 
 rx_portchannel_member = re.compile(r"^(\S+\s+\S+)\s+\((Port-channel\s+\d+)\)")
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[Force10FTOSProfile]):
     name = "Force10.FTOS.get_switchport"
-    interface = IGetSwitchport
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         port_channel_members = {}  # portchannel -> [interfaces]
         interface_status = {}  # Interface -> stauts

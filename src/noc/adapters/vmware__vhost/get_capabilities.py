@@ -1,17 +1,18 @@
 # ---------------------------------------------------------------------
 # VMWare.vHost.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 
 from ..vim import VIMScript
+from .profile import VMWarevHostProfile
 
 
-class Script(BaseScript, VIMScript):
+class Script(BaseGetCapabilities[VMWarevHostProfile], VIMScript):
     name = "VMWare.vHost.get_capabilities"
 
     def has_lldp_cli(self):

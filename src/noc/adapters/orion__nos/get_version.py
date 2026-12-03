@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[OrionNOSProfile]):
     name = "Orion.NOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.profile.get_version(self)
         return {
             "vendor": "Orion",

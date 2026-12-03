@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # BDCOM.IOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show mac address-table"
         if interface is not None:
             cmd += f" interface {interface}"

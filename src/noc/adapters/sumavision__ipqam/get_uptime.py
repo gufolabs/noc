@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Sumavision.IPQAM.get_uptime
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_uptime import Script as BaseScript
+from noc.core.adapters.igetuptime import BaseGetUptime
+
+from .profile import SumavisionIPQAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetUptime[SumavisionIPQAMProfile]):
     """
     Returns system uptime in seconds
     """

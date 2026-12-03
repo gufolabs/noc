@@ -10,19 +10,19 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HP1910Profile]):
     name = "HP.1910.get_portchannel"
-    interface = IGetPortchannel
 
     rx_po = re.compile(r"^Aggregation Interface: Bridge-Aggregation(?P<port>\d+)$", re.MULTILINE)
     rx_type = re.compile(r"^Aggregation Mode: (?P<type>\S+)$", re.MULTILINE)
     rx_iface = re.compile(r"^\s+(?P<interface>\S+)\s+(S|U)\s+\d+\s+\d", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("display link-aggregation verbose").split("\n")
         L = len(data) - 1
@@ -67,7 +67,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetPortchannelItem]:
         r = []
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

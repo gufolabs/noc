@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXA10.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ZTEZXA10Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_arp"
-    interface = IGetARP
 
     rx_arp = re.compile(
         r"^(?P<ip>\S+)\s+(?:\d+|\-|H|\d\d:\d\d:\d\d)\s+(?P<mac>[0-9a-f\.]+)\s+(?P<interface>\S+)",
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         v = self.cli("show arp")
         return [match.groupdict() for match in self.rx_arp.finditer(v)]

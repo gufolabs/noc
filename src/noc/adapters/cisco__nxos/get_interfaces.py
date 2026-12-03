@@ -12,12 +12,13 @@ from io import StringIO
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CiscoNXOSProfile]):
     """
     Cisco.NXOS.get_interfaces
     @todo: VRF support
@@ -29,7 +30,6 @@ class Script(BaseScript):
     """
 
     name = "Cisco.NXOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int_split = re.compile(r"^\S", re.MULTILINE)
     rx_int_name = re.compile(
@@ -123,7 +123,7 @@ class Script(BaseScript):
     def fixtag(self, ns, tag, nsmap):
         return "{" + nsmap[ns] + "}" + tag
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         switchports = {}  # interface -> (untagged, tagged)
         vlans = None

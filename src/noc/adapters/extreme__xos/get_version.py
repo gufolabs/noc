@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"^Card type:\s+(?P<platform>\S+)", re.MULTILINE)
     rx_version = re.compile(r"^(?:EXOS )?[Vv]ersion:\s+(?P<version>\S+)", re.MULTILINE)
     rx_active_slot = re.compile(r"^\*\S+\s[\d-]+\s(?P<slot_num>[\d-])", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         try:
             v = self.cli("debug hal show version")
         except self.CLISyntaxError:

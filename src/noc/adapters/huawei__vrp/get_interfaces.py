@@ -5,24 +5,23 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from collections import defaultdict
 from itertools import chain, compress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
 from noc.core.text import ranges_to_list
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface_sep = re.compile(r"^(?:\s)?(\S+) current state\s*:\s*", re.MULTILINE)
     rx_line_proto = re.compile(
@@ -342,7 +341,7 @@ class Script(BaseScript):
                 vrrps[ifname] = [match.group("virtual_ip") + "/32"]
         return vrrps
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         # Get switchports and fill tagged/untagged lists if they are not empty
         switchports = self.get_switchport_cli()
         # Get portchannels

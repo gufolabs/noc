@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoSMBProfile]):
     name = "Cisco.SMB.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^SW version\s+(?P<version>[^\s,]+).+"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         r"^PID:\s*(?P<pid>\S+)\s+VID:\s*\S+\s+SN:\s*(?P<sn>\S+)\s*$", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         s = self.cli("show system", cached=True)
         pmatch = self.rx_platform.search(s)
         v = self.cli("show version", cached=True)

@@ -9,15 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.validators import is_int, is_ipv4
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import IBMNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[IBMNOSProfile]):
     name = "IBM.NOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_lldp = re.compile(
         r"^(?P<local_port>\S+)\s+\|\s+\d+\s+\|\s+(?P<remote_id>\S+|.{17})"
@@ -27,7 +29,7 @@ class Script(BaseScript):
 
     rx_mac = re.compile(r"(?:(?:\d|\w){2}[\-\s\:]){5}(?:\d|\w){2}")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote-device | begin LocalPort")

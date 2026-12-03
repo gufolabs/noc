@@ -6,16 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DCNDCWLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DCNDCWLProfile]):
     name = "DCN.DCWL.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         oids = {
             "serial": "1.3.6.1.4.1.6339.100.1.1.1.0",
             "platform": "1.3.6.1.4.1.6339.100.1.1.2.0",
@@ -32,7 +32,7 @@ class Script(BaseScript):
             "attributes": {"HW version": "hwversion", "Serial Number": r["serial"]},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         r = []
         c = self.cli("get device-info", cached=True)
         for line in c.splitlines():

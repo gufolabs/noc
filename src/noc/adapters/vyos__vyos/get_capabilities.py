@@ -6,10 +6,12 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_capabilities"
 
     def has_lldp_cli(self):

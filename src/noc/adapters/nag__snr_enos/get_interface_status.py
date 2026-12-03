@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # NAG.SNR_eNOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import NAGSNReNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[NAGSNReNOSProfile]):
     name = "NAG.SNR_eNOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]):
             if n[:2] == "xe" or n[:2] == "ge":

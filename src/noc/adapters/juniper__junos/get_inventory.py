@@ -10,16 +10,16 @@ import re
 from xml.etree import ElementTree as ET
 
 # NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.error import SNMPError
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_inventory"
-    interface = IGetInventory
 
     UNKNOWN_XCVR = "NoName | Transceiver | Unknown"
     rx_xmlns = re.compile(r' xmlns="[^"]+"')
@@ -220,7 +220,7 @@ class Script(BaseScript):
 
         return res
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         fpc_number = 0
         pic_number = 0
         has_show_pic = True
@@ -503,7 +503,7 @@ class Script(BaseScript):
                 transceivers.append({"num_in_inv": place_in_inv, "obj": obj})
         return transceivers
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInventory]:
         self.chassis_no = None
         self.virtual_chassis = None
         objects = []

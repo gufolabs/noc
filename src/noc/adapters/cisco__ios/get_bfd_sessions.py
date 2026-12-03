@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetbfdsessions import IGetBFDSessions
+from noc.core.adapters.igetbfdsessions import BaseGetBFDSessions, GetBFDSessions
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetBFDSessions[CiscoIOSProfile]):
     name = "Cisco.IOS.get_bfd_sessions"
-    interface = IGetBFDSessions
 
     rx_session_sep = re.compile(
         r"^OurAddr\s+NeighAddr\s+LD/RD\s+RH/RS\s+Holdown\(mult\)\s+State\s+Int\n",
@@ -62,7 +62,7 @@ class Script(BaseScript):
 
     client_ignored = ["CEF"]
 
-    def execute(self):
+    def execute(self) -> list[GetBFDSessions]:
         r = []
         try:
             s = self.cli("show bfd neighbors details")

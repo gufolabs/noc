@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,21 +9,21 @@
 import string
 
 # NOC modules
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[GenericHostProfile]):
     name = "Generic.Host.get_mpls_vpn"
-    interface = IGetMPLSVPN
 
     requires = []
 
     # rt_type: import(1), export(2), both(3)
     VRF_TYPE_MAP = {"rt_export": {"2", "3"}, "rt_import": {"1", "3"}}
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetMPLSVPNItem]:
         names = {
             x["ifindex"]: x["interface"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)

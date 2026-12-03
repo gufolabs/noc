@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import EricssonSEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_inventory"
-    interface = IGetInventory
 
     rx_trans = re.compile(
         r"Port\s*:\s*(\S+)\s*XFP\s*\S+\s*Media\s*"
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.DOTALL | re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("show hardware")

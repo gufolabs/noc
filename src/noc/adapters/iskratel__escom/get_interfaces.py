@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     rx_port = re.compile(
@@ -162,7 +162,7 @@ class Script(BaseScript):
                     interfaces[ifname]["enabled_protocols"].append("LACP")
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         if self.is_escom_l:
             return self.execute_escom_l()
         interfaces = []

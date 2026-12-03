@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT8000S
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
@@ -12,7 +12,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT8000SProfile(BaseProfile):
     name = "AlliedTelesis.AT8000S"
 
     pattern_unprivileged_prompt = rb"^\S+?>"

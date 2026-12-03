@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^\S+\s+\((?P<ip>\S+)\)\s+\S+\s+(?P<mac>[0-9a-fA-F:]+)\s+\S+\s+(?P<interface>\S+)",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         s = self.cli("arp -an")
         return [
             {

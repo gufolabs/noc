@@ -16,11 +16,13 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.text import parse_kv, parse_table
 
 
 class Script(GetMetricsScript):
     name = "EdgeCore.ES.get_metrics"
+    interface = IGetMetrics
 
     metric_map = {
         "CRC Align Errors": "Interface | Errors | CRC",

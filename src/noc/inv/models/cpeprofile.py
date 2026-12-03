@@ -37,6 +37,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetcpe import IGetCPE
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
@@ -48,7 +49,6 @@ from noc.main.models.label import Label
 from noc.main.models.pool import Pool
 from noc.main.models.style import Style
 from noc.pm.models.metrictype import MetricType
-from noc.sa.interfaces.igetcpe import IGetCPE
 from noc.sa.models.managedobjectprofile import ManagedObjectProfile
 from noc.wf.models.workflow import Workflow
 

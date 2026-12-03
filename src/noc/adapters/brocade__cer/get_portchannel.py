@@ -9,23 +9,23 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[BrocadeCERProfile]):
     """
     Brocade.CER.get_portchannel
     """
 
     name = "Brocade.CER.get_portchannel"
-    interface = IGetPortchannel
     rx_trunk = re.compile(
         "^(?P<name>\\S+)\\s+(?P<type>\\S+)\\s+(?P<deploy>\\S+)\\s+(?P<id>\\d+)\\s+(?P<pri>\\d+\\/\\d+)\\s+(?P<ports>.*)$",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         rawportlist = []
         st = self.cli("show lag brief")

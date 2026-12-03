@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import LinksysVoIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[LinksysVoIPProfile]):
     name = "Linksys.VoIP.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(
         r"^Product Name:(?P<platform>\S+)Serial Number:(?P<serial>\S+)$", re.MULTILINE
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.http.get("/")
         v = strip_html_tags(v)
         platform = self.rx_platform.search(v)

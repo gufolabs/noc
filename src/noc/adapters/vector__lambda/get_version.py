@@ -9,22 +9,22 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import VectorLambdaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[VectorLambdaProfile]):
     name = "Vector.Lambda.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^Device: (?P<platform>.+)\nFW ver: (?P<version>\S+)\nSN: (?P<serial>\d+)$",
         re.MULTILINE,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             version_oid = "1.3.6.1.4.1.11195.1.5.2.0"  # VECTOR-HFC-NODE-MIB::fnFirmwareVersion
             sn_oid = "1.3.6.1.4.1.11195.1.5.1.0"  # VECTOR-HFC-NODE-MIB::fnSerialNumber
@@ -46,7 +46,7 @@ class Script(BaseScript):
         except self.snmp.TimeOutError as e:
             raise NotImplementedError from e
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         cmd = self.cli("sys", cached=True)
         match = self.rx_ver.search(cmd)
         if not match:

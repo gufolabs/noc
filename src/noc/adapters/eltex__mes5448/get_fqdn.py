@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^hostname (?P<hostname>\S+)$", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain name (?P<domain>\S+)$", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         fqdn = ""
         v = self.cli("show startup-config", cached=True)
         match = self.rx_hostname.search(v)

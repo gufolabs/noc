@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_dhcp_binding
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import datetime as dt
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdhcpbinding import IGetDHCPBinding
+from noc.core.adapters.igetdhcpbinding import BaseGetDHCPBinding, GetDHCPBindingItem
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDHCPBinding[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_dhcp_binding"
-    interface = IGetDHCPBinding
 
-    def execute(self):
+    def execute(self) -> list[GetDHCPBindingItem]:
         r = []
         now = dt.datetime.now()
         for n, f, v in self.cli_detail("/ip dhcp-server lease print detail without-paging"):

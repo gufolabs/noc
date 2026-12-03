@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+# NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory
+
+from .profile import QtechQSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[QtechQSWProfile]):
     name = "Qtech.QSW.get_inventory"
-    interface = IGetInventory

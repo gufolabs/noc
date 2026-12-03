@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_line = re.compile(
         r"(?P<interface>\S+)\s+\S+\s+(?P<status>up|down)\s+\S+\d*\s+\d*",
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

@@ -1,20 +1,19 @@
 # ---------------------------------------------------------------------
 # Ruckus.SmartZone.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RuckusSmartZoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RuckusSmartZoneProfile]):
     name = "Ruckus.SmartZone.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     INTERFACE_TYPES = {"lo": "loopback", "br": "unknown"}  # Loopback  # No comment
@@ -33,7 +32,7 @@ class Script(BaseScript):
             return c
         return cls.INTERFACE_TYPES.get(name[:2])
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         interfaces = []
         # Try SNMP first
         for v in self.snmp.getnext("1.3.6.1.2.1.2.2.1.1", cached=True):

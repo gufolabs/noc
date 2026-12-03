@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Aruba.ArubaOS.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import ArubaArubaOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[ArubaArubaOSProfile]):
     name = "Aruba.ArubaOS.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         v = self.cli("show running-config")
         if v.startswith("Building "):
             # Strip "Building configuration\n\n"

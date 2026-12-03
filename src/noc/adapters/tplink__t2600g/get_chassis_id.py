@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -8,13 +8,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import TPLinkT2600GProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"Mac Address\s+- (?P<mac>.+)$", re.MULTILINE)

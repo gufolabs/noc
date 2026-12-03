@@ -4,22 +4,22 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
 
 SEP = "=" * 40
 
+from .profile import CiscoASAProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetConfig[CiscoASAProfile]):
     name = "Cisco.ASA.get_config"
-    interface = IGetConfig
 
     def get_config(self, path):
         config = self.cli("more " + path)
         config = self.strip_first_lines(config, 3)
         return self.cleaned_config(config)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         context_mode = self.capabilities.get("Cisco | ASA | Security | Context | Mode", "")
         if context_mode != "multiple":
             config = self.cli("more system:running-config")

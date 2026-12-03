@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import BrocadeIronWareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[BrocadeIronWareProfile]):
     name = "Brocade.IronWare.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(
         r"^\S+\s(?P<vlan_id>\d+)\,\sName\s(?P<name>[A-Za-z0-9\-\_]+?),.+$", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlans")
         r = []
         for match in self.rx_vlan_line.finditer(vlans):

@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetoamstatus import IGetOAMStatus
+from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetOAMStatus[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_oam_status"
-    interface = IGetOAMStatus
 
     rx_line = re.compile(
         r"^(?P<interface>\S+)\s+\S+\s+(?P<mac>[0-9a-f:]+)\s+\S+\s+\S+\s*(?P<caps>[RLU\s]*)$",
         re.MULTILINE,
     )
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetOAMStatusItem]:
         r = []
         try:
             cmd = self.cli("show ethernet oam summary")

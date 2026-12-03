@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Raisecom.RCIOS.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4, IPv6
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RaisecomRCIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"Interface\s+(?P<iface>\S+)\s+is\s+(?P<oper>up|down),\s+"
@@ -39,7 +39,7 @@ class Script(BaseScript):
     )
     rx_trunk = re.compile(r"switchport trunk permit vlan (?P<vlan_id>\d+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         conf_interfaces = {}
         interfaces = []
         v = self.cli("show running-config interface", cached=True)

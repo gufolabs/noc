@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_license
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,20 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlicense import Any, BaseGetLicense
+
+from .profile import f5BIGIPProfile
+
 # NOC modiles
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlicense import IGetLicense
 
 
-class Script(BaseScript):
+class Script(BaseGetLicense[f5BIGIPProfile]):
     name = "f5.BIGIP.get_license"
     cache = True
-    interface = IGetLicense
 
     rx_lic = re.compile(r"^(.+?)\s+(\d+)$")
 
-    def execute(self):
+    def execute(self) -> dict[str, Any]:
         v = self.cli("b version")
         _, v = v.split("Enabled Features:\n")
         r = {}

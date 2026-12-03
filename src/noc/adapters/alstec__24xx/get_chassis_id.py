@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.snmp.error import SNMPError
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[Alstec24xxProfile]):
     name = "Alstec.24xx.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(

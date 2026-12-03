@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.convert.dbm import mw2dbm
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[SKSSKSProfile]):
     name = "SKS.SKS.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_port = re.compile(
         r"^\s+(?P<port>(?:gi|te)\d+\S+)\s+(?P<temp>\S+)\s+(?P<volt>\S+)\s+"
@@ -32,7 +32,7 @@ class Script(BaseScript):
             v = round(mw2dbm(v), 2)
         return v
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver detailed"
         if interface is not None:
             cmd += f" interface {interface}"

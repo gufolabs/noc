@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # TFortis.PSW.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import TFortisPSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[TFortisPSWProfile]):
     name = "TFortis.PSW.get_config"
-    interface = IGetConfig
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         self.http.post("/savesett.shtml", "save=Create%20a%20file")
         config = self.http.get("/PSW_settings_backup.bak")
         return self.cleaned_config(config)

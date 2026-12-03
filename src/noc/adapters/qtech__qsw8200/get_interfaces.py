@@ -9,12 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechQSW8200Profile]):
     """
     @todo: STP, CTP, GVRP, LLDP, UDLD
     @todo: IGMP
@@ -22,7 +23,6 @@ class Script(BaseScript):
     """
 
     name = "Qtech.QSW8200.get_interfaces"
-    interface = IGetInterfaces
 
     rx_interface = re.compile(
         r"^\s+(?P<ifname>\S+) is (?P<oper_status>UP|DOWN), "
@@ -75,7 +75,7 @@ class Script(BaseScript):
             pid_ifindex_mappings[int(oid.split(".")[-1])] = v
         return pid_ifindex_mappings
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         r = []
         for ll in self.cli("show interface").split("\n\n"):
             match = self.rx_interface.search(ll)

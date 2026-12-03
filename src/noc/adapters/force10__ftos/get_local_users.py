@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import Force10FTOSProfile
 
 rx_line = re.compile(r"^username\s+(?P<username>\S+)(?:\s+.*privilege\s+(?P<privilege>\d+))?")
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[Force10FTOSProfile]):
     name = "Force10.FTOS.get_local_users"
-    interface = IGetLocalUsers
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("show running-config | grep ^username")
         r = []
         for l in data.split("\n"):

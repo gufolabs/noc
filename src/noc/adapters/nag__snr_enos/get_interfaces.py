@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR_eNOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,14 +11,14 @@ from collections import defaultdict
 from typing import Any
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import NAGSNReNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NAGSNReNOSProfile]):
     name = "NAG.SNR_eNOS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_lldp_en = re.compile(r"LLDP has been enabled globally?")
     rx_lldp = re.compile(r"LLDP enabled port : (?P<local_if>\S*.+)$", re.MULTILINE)
@@ -102,7 +102,7 @@ class Script(BaseScript):
                 lldp = set(ll.group("local_if").split())
         return lldp
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         if self.is_foxgate_cli:
             return self.get_interfaces_foxgatecli()

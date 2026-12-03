@@ -2,5 +2,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SumavisionEMRProfile(BaseProfile):
     name = "Sumavision.EMR"

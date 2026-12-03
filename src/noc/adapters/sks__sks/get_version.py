@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[SKSSKSProfile]):
     name = "SKS.SKS.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -39,7 +39,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if match:

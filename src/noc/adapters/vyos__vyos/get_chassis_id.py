@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mib import mib
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_chassis_id"
-    interface = IGetChassisID
     always_prefer = "S"
 
     rx_mac = re.compile(r"^\s+link/ether (\S+)\s+brd", re.MULTILINE)

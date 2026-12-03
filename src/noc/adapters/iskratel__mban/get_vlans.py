@@ -1,27 +1,26 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_vlans"
-    interface = IGetVlans
     cache = True
 
     rx_vlan = re.compile(r"^\s+(?P<id>\d+)\s+(?P<name>.+)?\s+\d+\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan", cached=True)
         for match in self.rx_vlan.finditer(c):

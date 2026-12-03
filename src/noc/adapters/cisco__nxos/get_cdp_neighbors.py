@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
     rx_entry = re.compile(
         r"Device ID:\s?(?P<device_id>\S+).+?"
         r"Interface: (?P<local_interface>\S+),\s+Port ID "
@@ -24,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetCDPNeighbors:
         device_id_own = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

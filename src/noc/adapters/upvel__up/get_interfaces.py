@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import UpvelUPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[UpvelUPProfile]):
     name = "Upvel.UP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_stp = re.compile(r"^(?P<port>(?:Gi|2.5G|10G) \S+)\s+", re.MULTILINE)
     rx_ctp = re.compile(
@@ -91,7 +91,7 @@ class Script(BaseScript):
             return []
         return []
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         gvrp = self.get_gvrp()
         stp = self.get_stp()

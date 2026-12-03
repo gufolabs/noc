@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.Controller.get_cpe
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import orjson
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcpe import IGetCPE
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+
+from .profile import UbiquitiControllerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[UbiquitiControllerProfile]):
     """
     Clients: /v2/api/site/default/clients/history?onlyNonBlocked=true&includeUnifiDevices=true&withinHours=0
     """
 
     name = "Ubiquiti.Controller.get_cpe"
-    interface = IGetCPE
 
     status_map = {
         1: "active",  # associated
@@ -39,7 +39,7 @@ class Script(BaseScript):
             return ["default"]
         return [x["name"] for x in v["data"]]
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetCPE]:
         r = []
         sites = self.get_sites()
         for s in sites:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Upvel.UP.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.iping import BasePing, Ping
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.iping import IPing
+
+from .profile import UpvelUPProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[UpvelUPProfile]):
     name = "Upvel.UP.ping"
-    interface = IPing
     rx_result = re.compile(r"Sent (?P<count>\d+) packets, received (?P<success>\d+) OK, \d+ bad")
 
-    def execute_cli(self, address, count=None, source_address=None, size=None):
+    def execute_cli(self, address, count=None, source_address=None, size=None) -> Ping:
         if is_ipv4(address):
             cmd = f"ping ip {address}"
         elif is_ipv6(address):

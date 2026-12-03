@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
 from noc.core.comp import smart_text
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[CiscoIOSProfile]):
     name = "Cisco.IOS.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
     always_prefer = "S"
     rx_entry = re.compile(
         r"Device ID: (?P<device_id>\S+).+? IP address: (?P<remote_ip>\S+).+?"
@@ -30,7 +30,7 @@ class Script(BaseScript):
     oid_cdp = mib["CISCO-CDP-MIB::cdpCacheEntry"]
     rx_serial_check = re.compile(r"(\S+)\(\S+\)$")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []
@@ -69,7 +69,7 @@ class Script(BaseScript):
                         )
         return {"device_id": device_id, "neighbors": neighbors}
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = [

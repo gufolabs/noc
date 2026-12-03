@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Beward.BD.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import BewardBDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BewardBDProfile]):
     name = "Beward.BD.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         res = self.http.get(
             "/cgi-bin/admin/param.cgi?action=list", json=False, cached=True, use_basic=True
         )

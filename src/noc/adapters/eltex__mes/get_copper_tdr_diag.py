@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[EltexMESProfile]):
     name = "Eltex.MES.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
     rx_diag = re.compile(
         r"Cable on port\s+(?P<interface>\S+)\s+(?P<status>(is open|has short circuit))\s+at\s+(?P<length>\d+)\s+m",
         re.IGNORECASE,
@@ -46,7 +46,7 @@ class Script(BaseScript):
             }
         return {"pair": pair, "status": st, "distance_cm": 0}
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         if interface is None:
             interface_status = {}

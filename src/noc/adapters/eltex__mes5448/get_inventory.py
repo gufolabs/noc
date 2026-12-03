@@ -9,16 +9,16 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_inventory"
-    interface = IGetInventory
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         v = self.scripts.get_version()
         res = [
             {

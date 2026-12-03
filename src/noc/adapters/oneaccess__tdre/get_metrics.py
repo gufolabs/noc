@@ -10,10 +10,12 @@ import re
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "OneAccess.TDRE.get_metrics"
+    interface = IGetMetrics
 
     rx_metric = re.compile(
         r"^\s+name = (?P<name>\S+)\s*\n"

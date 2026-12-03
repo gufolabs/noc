@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_fqdn"
-    interface = IGetFQDN
 
     rx_config = re.compile(
         r"^host-name (?P<hostname>\S+);\s*\n(?:^domain-name (?P<dname>\S+);)?", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         v = self.cli("show configuration system | match -name", cached=True)
         match = self.rx_config.search(v)
         if match:

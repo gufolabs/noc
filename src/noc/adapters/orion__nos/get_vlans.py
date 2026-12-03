@@ -1,27 +1,26 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[OrionNOSProfile]):
     name = "Orion.NOS.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^\s*(?P<vlan_id>\d+)\s+(?P<name>\S+)", re.MULTILINE)
     rx_vlan_beta = re.compile(r"^VLAN ID: (?P<vlan_id>\d+)\s*\nName: (?P<name>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         if self.is_beta:
             for match in self.rx_vlan_beta.finditer(self.cli("show vlan detail", cached=True)):

@@ -2,7 +2,7 @@
 # Vendor: Brocade
 # OS:     CER
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class BrocadeCERProfile(BaseProfile):
     name = "Brocade.CER"
 
     pattern_more = [(rb"--More--", b" ")]

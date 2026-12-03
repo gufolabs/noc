@@ -10,15 +10,15 @@ import time
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[HP1905Profile]):
     name = "HP.1905.get_switchport"
-    interface = IGetSwitchport
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         with suppress(Exception):

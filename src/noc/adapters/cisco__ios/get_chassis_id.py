@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[CiscoIOSProfile]):
     name = "Cisco.IOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_small_cat = re.compile(r"^Base [Ee]thernet MAC Address\s*:\s*(?P<id>\S+)", re.MULTILINE)
 

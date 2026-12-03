@@ -9,14 +9,18 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import (
+    BaseGetLLDPNeighbors,
+    GetLLDPNeighbors,
+    MACAddressParameter,
+)
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors, MACAddressParameter
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     always_prefer = "S"
 
     # ethernet0/2/0     -              1/0/26                        120
@@ -68,7 +72,7 @@ class Script(BaseScript):
         "stationonly": 128,
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("display lldp neighbor brief")

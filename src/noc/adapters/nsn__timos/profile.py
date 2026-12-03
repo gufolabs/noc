@@ -2,7 +2,7 @@
 # Vendor: NSN
 # OS:     TIMOS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.ip import IPv6
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NSNTIMOSProfile(BaseProfile):
     name = "NSN.TIMOS"
 
     pattern_username = rb"[Ll]ogin: "
@@ -33,11 +33,11 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("0/1/1")
+        >>> NSNTIMOSProfile().convert_interface_name("0/1/1")
         '0/1/1'
-        >>> Profile().convert_interface_name('port3/1/9, 10-Gig Ethernet, "--Description To 0/20/1"')
+        >>> NSNTIMOSProfile().convert_interface_name('port3/1/9, 10-Gig Ethernet, "--Description To 0/20/1"')
         '3/1/9'
-        >>> Profile().convert_interface_name("port0/1/1")
+        >>> NSNTIMOSProfile().convert_interface_name("port0/1/1")
         '0/1/1'
         """
         if self.rx_port_name.match(s):

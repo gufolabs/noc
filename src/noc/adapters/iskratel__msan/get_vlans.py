@@ -5,23 +5,22 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_vlans"
-    interface = IGetVlans
     cache = True
 
     rx_vlan = re.compile(r"^(?P<id>\d+)\s+(?P<name>\S+)?\s+\S+\s*", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         try:
             c = self.cli("show vlan brief", cached=True)

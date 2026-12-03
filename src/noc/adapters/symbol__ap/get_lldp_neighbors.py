@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Symbol.AP.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,11 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_ROUTER,
@@ -23,13 +27,12 @@ from noc.core.lldp import (
     lldp_caps_to_bits,
 )
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import IPv4Parameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import SymbolAPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[SymbolAPProfile]):
     name = "Symbol.AP.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_lldp = re.compile(
         r"^Chassis ID: (?P<remote_id>.+)\s*\n"
@@ -41,7 +44,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         c = self.cli("show lldp neighbors", cached=True)
         for n in c.split("-------------------------\n"):

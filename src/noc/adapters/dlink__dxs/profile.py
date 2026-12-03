@@ -17,7 +17,7 @@ from noc.core.script.error import CLIOperationError
 from noc.core.snmp.render import render_mac
 
 
-class Profile(BaseProfile):
+class DLinkDxSProfile(BaseProfile):
     name = "DLink.DxS"
     pattern_more = [
         (rb"CTRL\+C.+?a A[Ll][Ll]\s*", b"a"),

@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[IskratelMBANProfile]):
     name = "Iskratel.MBAN.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
@@ -27,7 +26,7 @@ class Script(BaseScript):
 
     def execute(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         cmd = f"show ping {address}"
         if count is not None:
             cmd += f" number {count}"

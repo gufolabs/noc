@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.ADX.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,23 +9,23 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import BrocadeADXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[BrocadeADXProfile]):
     """
     Get switch FQDN
     @todo: find more clean way
     """
 
     name = "Brocade.ADX.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^hostname\s+(?P<hostname>\S+)", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain-name\s+(?P<domain>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> str:
         v = self.cli("show running-config | include ^(hostname|ip domain-name)")
         fqdn = []
         match = self.rx_hostname.search(v)

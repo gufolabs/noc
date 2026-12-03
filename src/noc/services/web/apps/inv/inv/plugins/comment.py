@@ -9,8 +9,8 @@
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import UnicodeParameter
 from noc.inv.models.object import Object
-from noc.sa.interfaces.base import UnicodeParameter
 
 from .base import InvPlugin
 

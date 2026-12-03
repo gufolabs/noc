@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(r"(Machine Model|Board Type)\.+\s+(?P<platform>.+)\n")
@@ -24,7 +23,7 @@ class Script(BaseScript):
 
     rx_ver = re.compile(r"(Steer|Appl\.|Package)\s*Version\.+\s*(?P<version>\S+)")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         version = self.snmp.get("1.3.6.1.4.1.1332.1.1.5.1.3.1.0")
         return {
             "vendor": "Iskratel",
@@ -33,7 +32,7 @@ class Script(BaseScript):
             # "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show hardware", cached=True)
         match = self.rx_platform.search(v)
         if match:

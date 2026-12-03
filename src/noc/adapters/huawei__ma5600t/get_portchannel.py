@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_portchannel"
-    interface = IGetPortchannel
 
     rx_id = re.compile(r"^\s+(?P<id>\d+)\s+\d+", re.MULTILINE)
     rx_iface = re.compile(r"^\s+(?:Master|Sub) Port: (?P<port>\S+)", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetPortchannelItem]:
         r = []
         try:
             # On version V800R013 command return otput after empty result

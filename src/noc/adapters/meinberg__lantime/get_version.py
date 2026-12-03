@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Meinberg.LANTIME.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import MeinbergLANTIMEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MeinbergLANTIMEProfile]):
     name = "Meinberg.LANTIME.get_version"
     cache = True
-    interface = IGetVersion
     """
     Linux version 4.9.7 (root@ubuntu-server-3) (gcc version 4.2.4 (Ubuntu 4.2.4-1ubuntu4)) #1 SMP Fri Feb 3 11:02:06 UTC 2017
     """
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         version = None
         codename = ""
         distr = ""

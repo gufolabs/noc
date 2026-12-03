@@ -6,15 +6,15 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetbgppeerstatus import BaseGetBGPPeerStatus, GetBGPPeerStatus
 from noc.core.bgp import BGPState
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetbgppeerstatus import IGetBGPPeerStatus
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetBGPPeerStatus[GenericHostProfile]):
     name = "Generic.Host.get_bgp_peer_status"
-    interface = IGetBGPPeerStatus
     requires = []
     oid_map = {
         mib["BGP4-MIB::bgpPeerState"]: "status",
@@ -23,7 +23,7 @@ class Script(BaseScript):
         mib["BGP4-MIB::bgpPeerLastError"]: "last_error",
     }
 
-    def execute_snmp(self, peers, **kwargs):
+    def execute_snmp(self, peers, **kwargs) -> list[GetBGPPeerStatus]:
         oids = []
         if not self.has_capability("SNMP | MIB | BGP4-MIB"):
             msg = "BGP-MIB not supported on Device Capabilities"

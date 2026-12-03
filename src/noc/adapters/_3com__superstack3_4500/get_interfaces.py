@@ -1,22 +1,21 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3_4500.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import _3ComSuperStack34500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[_3ComSuperStack34500Profile]):
     name = "3Com.SuperStack3_4500.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^\s*(?P<iface>\S+) current state\s*:\s*(?P<status>(UP|DOWN|ADMINISTRATIVELY DOWN))\s*\n",
@@ -34,7 +33,7 @@ class Script(BaseScript):
     rx_tagged2 = re.compile(r"^\s*Tagged(?:\s+VLAN ID ): (?P<tagged>.+)\s*\n", re.MULTILINE)
     rx_ip = re.compile(r"^\s*Internet Address is (?P<ip>\S+) Primary\s*\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         ifaces = self.cli("display interface", cached=True)
         for i in ifaces.split("\n\n"):

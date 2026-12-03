@@ -2,7 +2,7 @@
 # Vendor: Juniper
 # OS:     EX2500
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class JuniperEX2500Profile(BaseProfile):
     name = "Juniper.EX2500"
     pattern_more = [(rb"^--More--", b" "), (rb"^Sure you want to close this session", b"y\n")]
     command_super = b"enable"

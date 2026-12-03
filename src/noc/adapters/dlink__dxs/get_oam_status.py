@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetoamstatus import IGetOAMStatus
+from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetOAMStatus[DLinkDxSProfile]):
     name = "DLink.DxS.get_oam_status"
-    interface = IGetOAMStatus
 
     rx_line = re.compile(r"Port\s+", re.MULTILINE)
     rx_line1 = re.compile(r"\nRemote Client", re.MULTILINE)
@@ -34,7 +34,7 @@ class Script(BaseScript):
     rx_port = re.compile(r"^(?P<port>\S+)", re.MULTILINE)
     rx_mac = re.compile(r"\s+MAC Address\s+:\s+(?P<mac>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetOAMStatusItem]:
         r = []
         try:
             v = self.cli("show ethernet_oam ports status")

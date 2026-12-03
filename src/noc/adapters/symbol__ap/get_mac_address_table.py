@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Symbol.AP.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import SymbolAPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[SymbolAPProfile]):
     name = "Symbol.AP.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_mac = re.compile(
         r"^\d+\s+(?P<vlan_id>\d+)\s+(?P<interface>\S+)\s+(?P<mac>\S+)\s+forward", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         c = self.cli("show mac-address-table")
         r.extend(

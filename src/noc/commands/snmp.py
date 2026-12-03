@@ -19,10 +19,10 @@ from gufo.snmp import SnmpError as GSNMPError
 from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
 # NOC modules
+from noc.core.adapters.base import MACAddressParameter
 from noc.core.management.base import BaseCommand
 from noc.core.snmp.version import SNMP_v1, SNMP_v2c, SNMP_v3
 from noc.core.validators import is_ipv4
-from noc.sa.interfaces.base import MACAddressParameter
 
 AUTH_PROTO_MAP = {
     "MD5": Md5Key,

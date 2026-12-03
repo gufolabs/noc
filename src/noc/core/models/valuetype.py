@@ -14,9 +14,7 @@ from typing import Annotated, Any
 from pydantic import BaseModel, HttpUrl, StringConstraints, ValidationError, field_validator
 
 # NOC modules
-from noc.core.validators import is_fqdn
-from noc.models import get_model, is_document
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     IPParameter,
     IPv4Parameter,
     IPv4PrefixParameter,
@@ -27,6 +25,8 @@ from noc.sa.interfaces.base import (
     PrefixParameter,
     VLANIDParameter,
 )
+from noc.core.validators import is_fqdn
+from noc.models import get_model, is_document
 
 BOOL_VALUES = frozenset(("t", "true", "yes", "on"))
 REFERENCE_SCOPE_SPLITTER = "::"

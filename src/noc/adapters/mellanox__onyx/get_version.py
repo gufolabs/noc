@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Mellanox.Onyx.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import MellanoxOnyxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MellanoxOnyxProfile]):
     name = "Mellanox.Onyx.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(
@@ -23,7 +23,7 @@ class Script(BaseScript):
     )
     rx_version = re.compile(r"^Product release:\s+(?P<version>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show inventory", cached=True)
         match = self.rx_platform.search(v)
         r = {

@@ -3,7 +3,7 @@
 # OS:     MSAN
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class IskratelMSANProfile(BaseProfile):
     name = "Iskratel.MSAN"
 
     pattern_username = b"([Uu]ser ?[Nn]ame|[Ll]ogin)|User: ?"

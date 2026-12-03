@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Comware.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[HPComwareProfile]):
     name = "HP.Comware.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     always_prefer = "S"
 

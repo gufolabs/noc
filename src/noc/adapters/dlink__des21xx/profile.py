@@ -3,7 +3,7 @@
 # OS:     DES21xx
 # Compatible:
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDES21xxProfile(BaseProfile):
     name = "DLink.DES21xx"
 
     pattern_prompt = rb"^\S+?>"

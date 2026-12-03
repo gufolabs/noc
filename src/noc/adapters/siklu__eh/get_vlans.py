@@ -1,25 +1,24 @@
 # ---------------------------------------------------------------------
 # Siklu.EH.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import SikluEHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[SikluEHProfile]):
     name = "Siklu.EH.get_vlans"
-    interface = IGetVlans
     rx_vlan = re.compile(r"^\s*\S+\s+(?P<vlanid>\d+)\s+\d+\s+\S+\s+\S+\s+\S+\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan\n")
         for match in self.rx_vlan.finditer(c):

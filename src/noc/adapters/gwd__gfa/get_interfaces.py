@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # GWD.GFA.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import GWDGFAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[GWDGFAProfile]):
     name = "GWD.GFA.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^Interface (?:eth|pon)(?P<name>\d+/\d+) is (?P<oper_status>up|down)\.\s*\n"
@@ -55,7 +55,7 @@ class Script(BaseScript):
         r"^\*(?P<mac>\S+)\s+(?P<vlan>\S+)\s+(?P<port>CPU)\s+Static\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface ethernet")
         for match in self.rx_iface.finditer(v):

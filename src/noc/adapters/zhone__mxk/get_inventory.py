@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zhone.MXK.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZhoneMXKProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZhoneMXKProfile]):
     name = "Zhone.MXK.get_inventory"
     cache = True
-    interface = IGetInventory
 
     rx_slot = re.compile(
         r"^\s*(?P<slot_no>a|b|\d+):(?:\*| )(?P<descr>.+?) \(.+\)\s*\n", re.MULTILINE
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "ZHONE", "part_no": v["platform"]}]
         for i in ["SHELFME", "BACKPLANE", "FANTRAY"]:

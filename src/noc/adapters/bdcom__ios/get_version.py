@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BDCOM.IOS.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import BDCOMIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BDCOMIOSProfile]):
     name = "BDCOM.IOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"product_ID\s*:\s*(?P<platform>\d+)")
     rx_version = re.compile(r"Software, Version (?P<version>\S+ Build \d+)")
@@ -31,7 +31,7 @@ class Script(BaseScript):
         "423": "S2528-C",
     }
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         c = self.cli("show version", cached=True)
         match = self.rx_platform.search(c)
         platform = self.platforms[match.group("platform")]

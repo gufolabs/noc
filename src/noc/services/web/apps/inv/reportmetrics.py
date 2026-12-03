@@ -19,13 +19,13 @@ import xlsxwriter
 from django.http import HttpResponse
 
 # NOC modules
+from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.datasources.base import data_source_loader
 from noc.core.i18n import t
 from noc.inv.models.interfaceprofile import InterfaceProfile
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.platform import Platform
 from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.interfaces.base import BooleanParameter, StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

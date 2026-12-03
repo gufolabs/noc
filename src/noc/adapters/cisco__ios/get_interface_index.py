@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_interface_index
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindex import IGetIfIndex
+from noc.core.adapters.igetifindex import BaseGetIfIndex
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfIndex[CiscoIOSProfile]):
     name = "Cisco.IOS.get_interface_index"
-    interface = IGetIfIndex
     rx_line = re.compile(r"Interface = \S+, Ifindex = (?P<index>\d+)")
 
     def execute(self, interface):

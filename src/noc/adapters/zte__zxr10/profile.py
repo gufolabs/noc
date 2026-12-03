@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZTEZXR10Profile(BaseProfile):
     name = "ZTE.ZXR10"
 
     pattern_more = [

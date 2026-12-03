@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_vlans import Script as BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HPArubaProfile]):
     name = "HP.Aruba.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^(?P<vlan>\d+)\s+(?P<name>\S+)\s+", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan", cached=True)
         for vlan, name in self.rx_vlan.findall(v):

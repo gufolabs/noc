@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MBAN.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -36,7 +35,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         c = self.cli("show version", cached=True)
         match = self.rx_ver.search(c)
         version = match.group("version")

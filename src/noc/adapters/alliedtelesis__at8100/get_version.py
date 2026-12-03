@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8100.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlliedTelesisAT8100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlliedTelesisAT8100Profile]):
     name = "AlliedTelesis.AT8100.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_plat = re.compile(
         r"^Base\s+(?P<platform>AT-\d\d\S+)( V\d)?\s+(?P<hardware>\S+)\s+(?P<serial>\S+)\s*\n",
@@ -25,7 +25,7 @@ class Script(BaseScript):
     rx_boot = re.compile(r"^Bootloader version\s+:\s+(?P<bootprom>\S+)\s*\n", re.MULTILINE)
     rx_version = re.compile(r"^Software version\s+:\s+(?P<version>\S+)\s*\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show system")
         match1 = self.rx_plat.search(v)
         match2 = self.rx_boot.search(v)

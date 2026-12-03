@@ -1,24 +1,24 @@
 # ---------------------------------------------------------------------
 # Brocade.CER.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[BrocadeCERProfile]):
     """
     Brocade.CER.add_vlan
     """
 
     name = "Brocade.CER.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports):
+    def execute(self, vlan_id, name, tagged_ports) -> bool:
         with self.configure():
             self.cli(f"vlan {int(vlan_id)} name {name}")
             if tagged_ports:

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[CiscoIOSProfile]):
     name = "Cisco.IOS.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     split_group_re = re.compile(r"\nChannel group\s+(\d+)")
     split_group2_re = re.compile(r"\nChannel group\s+(\d+)\s+neighbors")
     split_port_re = re.compile(r"Port:")
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_sys_id = re.compile(r",\s*(?P<sys_id>\w{4}\.\w{4}\.\w{4})")
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         v = self.cli("show lacp sys-id")
         sys_id = self.rx_sys_id.search(v)

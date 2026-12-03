@@ -9,15 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.text import parse_table
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[Alstec24xxProfile]):
     name = "Alstec.24xx.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^vlan \d+\s+(?P<interface>\S+)\s+"
@@ -40,7 +42,7 @@ class Script(BaseScript):
         r"^\s*Management\sVLAN\sID\s*\.+\s*(?P<MAC_address>\d+)\s*\n", re.MULTILINE
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetARPItem]:
         r = []
         v = self.cli("show network")
 

@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[HPProCurveProfile]):
     name = "HP.ProCurve.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     objstr = {"ifName": "interface", "ifDescr": "description", "ifOperStatus": "status"}
     rx_portsnum = re.compile(r"[^\d-]+")
@@ -51,7 +51,7 @@ class Script(BaseScript):
                     tag[i].append(j)
         return untag, tag
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         port = self.cli("walkMIB dot1dBaseNumPorts").split("=")[1]
         portsnum = int(self.rx_portsnum.sub("", port))
         untagged, tagged = self.getVlanPort()

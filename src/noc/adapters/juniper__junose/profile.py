@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class JuniperJUNOSeProfile(BaseProfile):
     """
     Juniper.JUNOSe profile
     """

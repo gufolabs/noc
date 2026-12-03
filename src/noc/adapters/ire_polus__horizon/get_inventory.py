@@ -14,11 +14,10 @@ from typing import Any
 import orjson
 
 # NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.discriminator import LambdaDiscriminator
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
 
-from .profile import Component, PolusParam
+from .profile import Component, IREPolusHorizonProfile, PolusParam
 
 
 @dataclass
@@ -41,7 +40,7 @@ class FRU:
     vendor: str = "IRE-Polus"
     is_rbs: bool = False
 
-    # def parse_sensors(self, params: List[PolusParam]) -> List[Dict[str, Any]]:
+    # def parse_sensors(self, params: List[PolusParam]):
     #     r = {}
     #     thresholds: List[PolusParam] = []
     #     port_states = {}
@@ -84,9 +83,8 @@ class FRU:
     #     return list(r.values())
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_inventory"
-    interface = IGetInventory
 
     rx_devices = re.compile(r"(?P<slot>\d+)\s*\|(?P<name>\S+)\s*")
     rx_table = re.compile(r"(?P<pname>\S+)\s*\|(?P<punits>\S*)\s*\|(?P<pvalue>.+)\s*")
@@ -633,7 +631,7 @@ class Script(BaseScript):
 
         return crossings, card_mode
 
-    def execute_http(self, **kwargs):
+    def execute_http(self, **kwargs) -> list[GetInventory]:
         r = []
         c = self.http.get("/api/crates", json=True)
         if not c:
@@ -820,7 +818,7 @@ class Script(BaseScript):
                 )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         return self.execute_http(**kwargs)
 
     # def execute_cli(self):

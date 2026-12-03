@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[SupertelK2XProfile]):
     name = "Supertel.K2X.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\s*(?P<vlan_id>\d+)\s+(?P<mac>\S+)\s+(?P<interfaces>\S+)\s+(?P<type>\S+)\s*$",
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
 
         # Fallback to CLI

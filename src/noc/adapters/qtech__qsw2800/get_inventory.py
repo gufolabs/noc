@@ -11,13 +11,13 @@ from contextlib import suppress
 from datetime import datetime
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_inventory"
-    interface = IGetInventory
 
     rx_trans = re.compile(
         r"Transceiver info:\n"
@@ -65,7 +65,7 @@ class Script(BaseScript):
                 trans_data.append(data)
         return trans_data
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = {"type": "CHASSIS", "number": "1", "vendor": "QTECH"}
         v = self.scripts.get_version()
         if "platform" not in v:

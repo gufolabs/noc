@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_fqdn"
-    interface = IGetFQDN

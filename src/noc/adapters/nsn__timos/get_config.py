@@ -11,15 +11,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         configs = []
 
         conf = {}

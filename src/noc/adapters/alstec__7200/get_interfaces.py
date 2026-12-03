@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Alstec.7200.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import Alstec7200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Alstec7200Profile]):
     name = "Alstec.7200.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^(?P<port>\d+/\d+)\s+(\S+\s+)?(?P<admin_status>Enable|Disable)\s+"
@@ -62,7 +61,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         c = self.scripts.get_config()
         interfaces = []
         snmp_ifindex = 1  # Dirty hack. I can anot found another way

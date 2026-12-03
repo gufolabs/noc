@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     split_re = re.compile(r"(\S+)'s state information is:", re.IGNORECASE)
     sys_id = re.compile(r"System\sId\s*:\s*(?P<system_id>\S+)\s")
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         for lag in self.scripts.get_portchannel():
             try:

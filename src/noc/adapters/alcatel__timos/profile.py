@@ -2,7 +2,7 @@
 # Vendor: Alcatel
 # OS:     TIMOS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlcatelTIMOSProfile(BaseProfile):
     name = "Alcatel.TIMOS"
 
     pattern_username = rb"[Ll]ogin: "
@@ -32,7 +32,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("0/1/1")
+        >>> AlcatelTIMOSProfile().convert_interface_name("0/1/1")
         'port0/1/1'
         """
         if self.rx_port_name.match(s):

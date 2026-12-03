@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DVG.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import DLinkDVGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[DLinkDVGProfile]):
     name = "DLink.DVG.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaceStatusItem]:
         r = []
         # Only one way: SNMP.
         for i, n, s in self.snmp.join(["1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.2.2.1.8"]):

@@ -6,15 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import IskratelMBANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[IskratelMBANProfile]):
     name = "Iskratel.MBAN.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         try:
             config = self.cli("show system config detail")
         except self.CLISyntaxError as e:

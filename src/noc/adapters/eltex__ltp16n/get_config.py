@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         config = self.cli("show running-config")
         return self.cleaned_config(config)

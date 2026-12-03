@@ -2,7 +2,7 @@
 # Vendor: Vector
 # OS:     Lambda
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.snmp.render import render_mac
 
 
-class Profile(BaseProfile):
+class VectorLambdaProfile(BaseProfile):
     name = "Vector.Lambda"
 
     pattern_username = rb"^ login: "

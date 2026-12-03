@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.set_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,18 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.isetswitchport import ISetSwitchport
+from noc.core.adapters.isetswitchport import BaseSetSwitchport, SetSwitchport
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseSetSwitchport[Force10FTOSProfile]):
     name = "Force10.FTOS.set_switchport"
-    interface = ISetSwitchport
 
-    def execute(self, configs, protect_switchport=True, protect_type=True, debug=False):
-        def is_access(c):
+    def execute(
+        self, configs, protect_switchport=True, protect_type=True, debug=False
+    ) -> SetSwitchport:
+        def is_access(c) -> SetSwitchport:
             return "untagged" in c and ("tagged" not in c or not c["tagged"])
 
         # Get existing switchports. interface -> config

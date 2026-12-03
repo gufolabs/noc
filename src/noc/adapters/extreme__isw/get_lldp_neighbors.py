@@ -6,21 +6,21 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     LLDP_CHASSIS_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_LOCAL,
     LLDP_PORT_SUBTYPE_MAC,
 )
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
 from noc.core.validators import is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import ExtremeISWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[ExtremeISWProfile]):
     name = "Extreme.ISW.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     lldp_map = {
         "local interface": "local_interface",
@@ -31,7 +31,7 @@ class Script(BaseScript):
         "system description": "remote_system_description",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         try:
             lldp = self.cli("show lldp neighbors")

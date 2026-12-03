@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(
         r"\s+MAC\s+Addresses\s+:\s+(?P<base>\S+)\n\s+Number\s+of\s+MACs\s+:\s+(?P<count>\d+)\n",

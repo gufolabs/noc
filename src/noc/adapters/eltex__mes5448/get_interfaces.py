@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^Port: (?P<ifname>\S+)\s*\n"
@@ -45,7 +45,7 @@ class Script(BaseScript):
     )
     rx_mac = re.compile(r"MAC Address used by Routing VLANs:\s+(?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         for pc in self.scripts.get_portchannel():

@@ -9,11 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import MaipuOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[MaipuOSProfile]):
     name = "Maipu.OS.get_capabilities"
     rx_lldp_enabled = re.compile(r"\s+Global status of LLDP\s+:\s+Enable")
 

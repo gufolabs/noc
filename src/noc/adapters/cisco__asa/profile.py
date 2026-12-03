@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.ASA profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class CiscoASAProfile(BaseProfile):
     name = "Cisco.ASA"
 
     pattern_more = [(rb"^<--- More --->", b" ")]

@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ZyxelZyNOSEEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ZyxelZyNOSEEProfile]):
     name = "Zyxel.ZyNOS_EE.get_arp"
-    interface = IGetARP
 
     rx_arp = re.compile(
         r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+\S+\s+\d+\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+)",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

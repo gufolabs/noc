@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_line = re.compile(
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetARPItem]:
         r = []
         for v in self.snmp.get_tables(
             ["1.3.6.1.2.1.4.22.1.1", "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3"], bulk=True
@@ -35,7 +35,7 @@ class Script(BaseScript):
             r.append({"ip": v[3], "mac": mac, "interface": iface})
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         r = []
         # Fallback to CLI
         for match in self.rx_line.finditer(self.cli("show arp", cached=True)):

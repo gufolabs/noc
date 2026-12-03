@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     def execute_snmp(self, **kwargs):

@@ -8,16 +8,16 @@
 # Python modules
 
 # NOC modules
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[GenericHostProfile]):
     name = "Generic.Host.get_spanning_tree"
-    interface = IGetSpanningTree
 
     state_map = {
         1: "disabled",
@@ -151,5 +151,5 @@ class Script(BaseScript):
             ],
         }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetSpanningTree:
         return self.execute_rstp()

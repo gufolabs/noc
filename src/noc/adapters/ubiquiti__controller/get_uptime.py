@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.Controller.get_uptime
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetuptime import IGetUptime
+from noc.core.adapters.igetuptime import BaseGetUptime
+
+from .profile import UbiquitiControllerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetUptime[UbiquitiControllerProfile]):
     name = "Ubiquiti.Controller.get_uptime"
-    interface = IGetUptime
     cache = True
 
-    def execute(self):
+    def execute(self) -> float | None:
         v = self.http.get("/v2/api/info", json=True)
         # uptime
         return float(v["system"]["uptime"])

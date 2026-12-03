@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ericsson.MINI_LINK.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import EricssonMINILINKProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[EricssonMINILINKProfile]):
     name = "Ericsson.MINI_LINK.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^vlan (?P<vlan_id>\d+)\s*\n^ name (?P<name>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         return [match.groupdict() for match in self.rx_vlan.finditer(self.cli_clean("show vlan"))]

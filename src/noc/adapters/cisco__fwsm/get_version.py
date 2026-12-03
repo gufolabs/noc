@@ -1,17 +1,17 @@
 # ---------------------------------------------------------------------
 # Cisco.FWSM.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoFWSMProfile
 
 rx_ver = re.compile(
     r"FWSM Firewall Version (?P<version>\S+).*Hardware:\s+(?P<platform>\S+),",
@@ -19,12 +19,11 @@ rx_ver = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoFWSMProfile]):
     name = "Cisco.FWSM.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         self.cli("terminal pager 0")
         v = self.cli("show version")
         match = rx_ver.search(v)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # TFortis.PSW.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import TFortisPSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[TFortisPSWProfile]):
     name = "TFortis.PSW.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_ecfg = re.compile(
         r"Port\s+(?P<name>\d+)\n"
@@ -64,7 +64,7 @@ class Script(BaseScript):
             r = match.groupdict()
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         v = self.cli("show vlans")
         vlans = []
         for section in v.split("\n\n"):

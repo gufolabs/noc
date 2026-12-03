@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[SupertelK2XProfile]):
     name = "Supertel.K2X.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(r"^SW version\s+(?P<version>\S+)", re.MULTILINE)
@@ -26,7 +26,7 @@ class Script(BaseScript):
     rx_serial = re.compile(r"^Serial number\s*:\s*(?P<serial>\S+)$", re.MULTILINE)
     rx_platform = re.compile(r"^System Object ID:\s+(?P<platform>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

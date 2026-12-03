@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Angtel.Topaz.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AngtelTopazProfile]):
     name = "Angtel.Topaz.get_interfaces"
-    interface = IGetInterfaces
 
     always_prefer = "S"
 
@@ -79,7 +79,7 @@ class Script(BaseScript):
             return []
         return []
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         descr = []
         adm_status = []

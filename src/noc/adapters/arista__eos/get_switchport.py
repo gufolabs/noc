@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[AristaEOSProfile]):
     name = "Arista.EOS.get_switchport"
-    interface = IGetSwitchport
 
     rx_line = re.compile(r"^(?P<port>\S\S\d+)\s+(?P<untagged>\d+|None)\s+(?P<tagged>.+)$")
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         port_channel_members = {}  # portchannel -> [interfaces]
         interface_status = {}  # Interface -> stauts

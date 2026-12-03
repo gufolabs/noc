@@ -1,24 +1,24 @@
 # ----------------------------------------------------------------------
 # Generic.Host.get_arp
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[GenericHostProfile]):
     name = "Generic.Host.get_arp"
     cache = True
-    interface = IGetARP
 
-    def execute_snmp(self, vrf=None, **kwargs):
+    def execute_snmp(self, vrf=None, **kwargs) -> list[GetARPItem]:
         r = []
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         for oid, mac in self.snmp.getnext(

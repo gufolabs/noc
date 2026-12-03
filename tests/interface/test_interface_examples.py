@@ -41,7 +41,7 @@ class _Profile:
 PROFILE = _Profile()
 
 # NOC modules
-from noc.sa.interfaces import igetarp, igetchassisid, igetconfig, igetversion
+from noc.core.adapters import igetarp, igetchassisid, igetconfig, igetversion
 
 from .samples import drop_required, minimal, sample
 
@@ -52,7 +52,7 @@ def _modules():
 
 
 def _get_cls(mod):
-    m = importlib.import_module(f"noc.sa.interfaces.{mod}")
+    m = importlib.import_module(f"noc.core.adapters.{mod}")
     for v in vars(m).values():
         if isinstance(v, type) and issubclass(v, BaseInterface) and v.__name__.startswith("I"):
             if getattr(v, "returns", None) is not None:

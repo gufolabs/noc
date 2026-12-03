@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[NAGSNRProfile]):
     name = "NAG.SNR.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_arp = re.compile(r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+(?P<interface>\S+\d+)", re.MULTILINE)
@@ -23,7 +23,7 @@ class Script(BaseScript):
         r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+\d+)", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         if self.is_foxgate_cli:
             v = self.cli("show arp all")
             r = [match.groupdict() for match in self.rx_arp2.finditer(v)]

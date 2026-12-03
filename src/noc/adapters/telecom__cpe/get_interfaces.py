@@ -6,15 +6,15 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import TelecomCPEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[TelecomCPEProfile]):
     name = "Telecom.CPE.get_interfaces"
-    interface = IGetInterfaces
 
     type_map = {
         6: "physical",
@@ -50,7 +50,7 @@ class Script(BaseScript):
             result[index] = v
         return result
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         name = self.get_res_by_oid(mib["IF-MIB::ifDescr"])
         ifType = self.get_res_by_oid(mib["IF-MIB::ifType"], self.type_map)
         # ifSpeed = self.get_res_by_oid(mib["IF-MIB::ifSpeed"])

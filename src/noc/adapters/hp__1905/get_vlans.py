@@ -9,15 +9,15 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HP1905Profile]):
     name = "HP.1905.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

@@ -2,7 +2,7 @@
 # Vendor: Huawei
 # OS:     MA5300
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HuaweiMA5300Profile(BaseProfile):
     name = "Huawei.MA5300"
 
     pattern_more = [

@@ -10,16 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ipif = re.compile(
         r"IP Address\s+:\s+(?P<ip_address>\S+)\s*\nSubnet Mask\s+:\s+(?P<ip_subnet>\S+)\s*\n",
@@ -28,7 +28,7 @@ class Script(BaseScript):
 
     rx_mgmt_vlan = re.compile(r"^802.1Q Management VLAN\s+: (?P<vlan>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetInterfaces]:
         interfaces = []
         # Get portchannels
         portchannel_members = {}  # member -> (portchannel, type)

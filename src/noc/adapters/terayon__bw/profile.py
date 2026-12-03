@@ -2,7 +2,7 @@
 # Vendor: Terayon
 # OS:     BW
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class TerayonBWProfile(BaseProfile):
     name = "Terayon.BW"
 
     pattern_unprivileged_prompt = rb"^(.*\x00)?(?P<hostname>.+?)>"

@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Dahua.DH.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DahuaDHProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DahuaDHProfile]):
     name = "Dahua.DH.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         res = self.http.get("/cgi-bin/configManager.cgi?action=getConfig&name=Network")
         # "getInterfaces"
         r = []

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[SupertelK2XProfile]):
     name = "Supertel.K2X.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^System Name\s*:\s*(?P<hostname>\S+)$", re.MULTILINE)
     rx_domain_name = re.compile(r"^Default domain\s*:\s*(?P<domain>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> str:
         fqdn = ""
         v = self.cli("show hosts")
         match = self.rx_hostname.search(v)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import f5BIGIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[f5BIGIPProfile]):
     name = "f5.BIGIP.get_vlans"
     cache = True
-    interface = IGetVlans
 
     rx_tag = re.compile(r"Tag\s+(?P<tag>\d+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         v = self.cli("show /net vlan -hidden")
         for h, data in self.parse_blocks(v):

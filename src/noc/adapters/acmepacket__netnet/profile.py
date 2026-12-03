@@ -2,7 +2,7 @@
 # Vendor: AcmePacket
 # OS:     NetNet
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AcmePacketNetNetProfile(BaseProfile):
     name = "AcmePacket.NetNet"
 
     rx_mgmt = re.compile(r"wancom\d+")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DAS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDASProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDASProfile]):
     name = "DLink.DAS.get_interfaces"
-    interface = IGetInterfaces
     rx_eth = re.compile(
         r"^Interface\s+: (?P<name>\S+)\s*\n"
         r"^Type.+\n"
@@ -57,7 +57,7 @@ class Script(BaseScript):
         "ATM": "unknown",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("get interface stats")
         for match in self.rx_stats.finditer(v):

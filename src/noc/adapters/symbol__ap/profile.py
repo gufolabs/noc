@@ -2,7 +2,7 @@
 # Vendor: Symbol
 # OS:     AP
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SymbolAPProfile(BaseProfile):
     name = "Symbol.AP"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)>"

@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Smart.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_ver = re.compile(r"^MAC Address\s+:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 

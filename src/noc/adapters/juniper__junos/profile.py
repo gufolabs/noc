@@ -15,7 +15,7 @@ import orjson
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class JuniperJUNOSProfile(BaseProfile):
     name = "Juniper.JUNOS"
     # Ignore this line: 'Last login: Tue Sep 18 09:17:21 2018 from 10.10.0.1'
     pattern_username = rb"((?!Last)\S+ login|[Ll]ogin): (?!Sun|Mon|Tue|Wed|Thu|Fri|Sat)"

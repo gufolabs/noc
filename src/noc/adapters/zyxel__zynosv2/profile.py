@@ -2,7 +2,7 @@
 # Vendor: Zyxel
 # OS:     ZyNOSv2
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZyxelZyNOSv2Profile(BaseProfile):
     name = "Zyxel.ZyNOSv2"
 
     pattern_prompt = rb"^\S+?>"

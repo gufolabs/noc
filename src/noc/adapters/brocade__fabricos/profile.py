@@ -2,7 +2,7 @@
 # Vendor: Brocade
 # OS:     FabricOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class BrocadeFabricOSProfile(BaseProfile):
     name = "Brocade.FabricOS"
 
     pattern_prompt = rb"\S+:\S+>"

@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_local_users"
-    interface = IGetLocalUsers
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         r = []
         t = parse_table(self.cli("show users"), footer=r"system users\.")
         for i in t:

@@ -2,7 +2,7 @@
 # Vendor: Qtech
 # OS:     QOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class QtechQOSProfile(BaseProfile):
     name = "Qtech.QOS"
 
     pattern_more = [
@@ -42,7 +42,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("P1")
+        >>> QtechQOSProfile().convert_interface_name("P1")
         'port1'
         """
         match = self.rx_ifname.match(s)

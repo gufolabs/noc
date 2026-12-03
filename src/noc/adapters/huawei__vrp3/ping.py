@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP3.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.ping"
-    interface = IPing
 
     rx_result1 = re.compile(
         r"^\s*Ping statistics for \S+:\s*\n"
@@ -33,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" -c {int(count)}"

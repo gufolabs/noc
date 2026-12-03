@@ -2,7 +2,7 @@
 # Vendor: Zyxel
 # OS:     MSAN
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZyxelMSANProfile(BaseProfile):
     name = "Zyxel.MSAN"
 
     pattern_prompt = rb"^(?P<hostname>[a-zA-Z0-9-_\(\)\.\' /]+?)(config|chips|bridge|ethernet|adsl|gshdsl|vlan1q)?[#>]\s*"

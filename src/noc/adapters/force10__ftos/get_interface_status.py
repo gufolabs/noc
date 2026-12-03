@@ -5,14 +5,14 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import Force10FTOSProfile
 
 rx_interface_status = re.compile(
     r"^(?P<interface>\S+\s+\S+)\s+is\s+\S+,\s+line\s+protocol\s+is\s+(?P<status>up|down).*$",
@@ -20,11 +20,10 @@ rx_interface_status = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[Force10FTOSProfile]):
     name = "Force10.FTOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

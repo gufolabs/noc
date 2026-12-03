@@ -2,7 +2,7 @@
 # Vendor: HP
 # OS:     ProCurve
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPProCurveProfile(BaseProfile):
     name = "HP.ProCurve"
 
     pattern_username = rb"(Please Enter)?\s*(Login Name|Username):"

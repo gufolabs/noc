@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[_3Com4500Profile]):
     name = "3Com.4500.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version_3Com = re.compile(r"^Switch \S+ \S+ Software Version (?P<version>.+)$", re.MULTILINE)
@@ -24,7 +24,7 @@ class Script(BaseScript):
     rx_platform = re.compile(r"^Switch (?P<platform>\S+ \S+) Software Version", re.MULTILINE)
     rx_serial = re.compile(r"^.*Product serial number:\s+(?P<serial>\S+)$", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         plat = self.cli("display version", cached=True)
         version = self.rx_version_3Com.search(plat)
         platform = self.rx_platform.search(plat)

@@ -6,15 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HPProCurveProfile]):
     name = "HP.ProCurve.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, policy="r", **kwargs):
+    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         if self.is_old_cli:
             config = self.cli("show config")

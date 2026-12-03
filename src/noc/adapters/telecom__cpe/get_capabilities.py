@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Telecom.CPE.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,10 +9,12 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import TelecomCPEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[TelecomCPEProfile]):
     name = "Telecom.CPE.get_capabilities"
     cache = True
     re_about = re.compile(

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Brocade.CER.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[BrocadeCERProfile]):
     name = "Brocade.CER.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
     rx_line = re.compile(
         "^(?P<index>\\d+)\\s+(?P<ip>[0-9a-fA-F:\\.]+)\\s+\\d+\\s+(?P<mac>[0-9a-f]{4}\\.[0-9a-f]{4}\\.[0-9a-f]{4})\\s+"
         "(?P<state>\\S+)\\s+(?P<age>\\d+)\\s+(?P<interface>\\S+).*$"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
         cmd = "show ipv6 neighbor"
         r = self.cli(cmd, list_re=self.rx_line)
         for n in r:

@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[CiscoSMBProfile]):
     name = "Cisco.SMB.get_arp"
-    interface = IGetARP
     rx_line_l2 = re.compile(
         r"^vlan\s(?P<vlanid>\d+)\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+(?P<status>\S+)\s*$"
     )
@@ -26,7 +26,7 @@ class Script(BaseScript):
         r"(?P<mac>\S+)\s+(?P<status>\S+)\s*$"
     )
 
-    def execute_cli(self, vrf=None):
+    def execute_cli(self, vrf=None) -> list[GetARPItem]:
         if vrf:
             # only one vrf supported
             raise self.NotSupportedError

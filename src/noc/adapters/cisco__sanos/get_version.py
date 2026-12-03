@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.SANOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,8 +9,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoSANOSProfile
 
 rx_platform = re.compile(r"^Hardware\n\s+cisco\s+(?P<platform>MDS\s+\S+)", re.MULTILINE)
 rx_version = re.compile(
@@ -23,12 +24,11 @@ rx_image = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoSANOSProfile]):
     name = "Cisco.SANOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show hardware")
         platform = rx_platform.search(v).group("platform")
         version = rx_version.search(v).group("version")

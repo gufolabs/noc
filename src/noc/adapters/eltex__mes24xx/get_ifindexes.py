@@ -1,14 +1,16 @@
 # ---------------------------------------------------------------------
 # Eltex.MES24xx.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_ifindexes import Script as BaseScript
+from noc.core.adapters.igetifindexes import BaseGetIfindexes
+
+from .profile import EltexMES24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_ifindexes"
     INTERFACE_NAME_OID = "IF-MIB::ifName"

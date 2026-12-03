@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DAS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DLinkDASProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDASProfile]):
     name = "DLink.DAS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(
         r"^\d+\s+\| ([0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2})",

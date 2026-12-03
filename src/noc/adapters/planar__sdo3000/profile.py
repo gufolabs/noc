@@ -2,7 +2,7 @@
 # Vendor: Planar
 # OS:     SDO3000
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class PlanarSDO3000Profile(BaseProfile):
     name = "Planar.SDO3000"
 
     pattern_username = rb"Login: "

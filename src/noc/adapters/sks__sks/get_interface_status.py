@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[SKSSKSProfile]):
     name = "SKS.SKS.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_port1 = re.compile(
         r"^(?P<port>(?:Gi|Te|Po)\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+"
@@ -27,7 +26,7 @@ class Script(BaseScript):
         r"^(?P<port>[fgt]\d\S*).*?\n?.*?(?P<oper_status>up|down).*\n", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         try:
             c = self.cli("show interfaces status", cached=True)

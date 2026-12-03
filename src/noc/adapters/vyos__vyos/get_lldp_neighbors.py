@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -31,13 +32,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
     LLDP_PORT_SUBTYPE_UNSPECIFIED,
 )
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_entry = re.compile(r"^\-+(?P<item>.+?)TTL:\s+\d+\n", re.MULTILINE | re.DOTALL)
     rx_sysdescr_newlines = re.compile(r"\n\s{18}")
@@ -70,7 +70,7 @@ class Script(BaseScript):
     )
     rx_line = re.compile(r"^(?P<tlv>\S+)\_\d+\=\'(?P<value>\S*)\'", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         neighbors = []
 
         v = self.cli("show lldp neighbors detail")

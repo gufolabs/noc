@@ -2,7 +2,7 @@
 # Vendor: DLink
 # OS:     DIR-100
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,5 +10,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDIRProfile(BaseProfile):
     name = "DLink.DIR"

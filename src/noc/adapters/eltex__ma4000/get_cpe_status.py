@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_cpe_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcpestatus import IGetCPEStatus
+from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPEStatus[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_cpe_status"
-    interface = IGetCPEStatus
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPEStatus]:
         return [
             {
                 "interface": x["interface"],

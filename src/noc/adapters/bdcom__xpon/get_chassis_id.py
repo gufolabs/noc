@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^Base ethernet MAC Address:\s+(?P<mac>\S+)", re.MULTILINE)

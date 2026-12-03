@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_mpls_vpn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mpls_vpn import Script as BaseScript
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_mpls_vpn"
-    interface = IGetMPLSVPN
     always_prefer = "C"
 
     rx_ri = re.compile(
@@ -33,7 +33,7 @@ class Script(BaseScript):
     rx_vrf_target = re.compile(r"target:(?P<rd>\d+:\d+)")
     type_map = {"vrf": "vrf", "vpls": "vpls", "l2vpn": "vll", "evpn": "evpn"}
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMPLSVPNItem]:
         c = self.cli(
             'help apropos "instance" | match "^show route instance" ',
             cached=True,

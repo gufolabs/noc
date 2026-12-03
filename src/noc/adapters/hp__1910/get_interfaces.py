@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_interfaces.py
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,11 +9,12 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HP1910Profile]):
     """
     HP.1910.get_interfaces
     @todo: VRF support
@@ -25,7 +26,6 @@ class Script(BaseScript):
     """
 
     name = "HP.1910.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 120
 
     rx_sh_svi = re.compile(
@@ -62,7 +62,7 @@ class Script(BaseScript):
     def get_bgpint(self):
         return []
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         for pc in self.scripts.get_portchannel():

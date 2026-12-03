@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"System description\s+:\s+(?P<platform>\S+).+System hardware version"
         r"\s+:\s+(?P<hversion>\S+?),?\s+System software version"
@@ -36,7 +36,7 @@ class Script(BaseScript):
     )
     rx_snmp = re.compile(r"\d+", re.MULTILINE | re.DOTALL)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         c = self.cli("show version", cached=True)
         match = self.rx_ver.search(c)
         if match:

@@ -19,12 +19,12 @@ from mongoengine.fields import IntField, ListField, StringField
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetinterfaces import IGetInterfaces
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.project.models.project import Project
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 from noc.sa.models.managedobject import ManagedObject
 from noc.vc.models.l2domain import L2Domain
 from noc.vc.models.vlan import VLAN

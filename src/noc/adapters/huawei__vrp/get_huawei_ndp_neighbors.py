@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_ndp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,16 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igethuaweindpneighbors import IGetHuaweiNDPNeighbors
+from noc.core.adapters.igethuaweindpneighbors import (
+    BaseGetHuaweiNDPNeighbors,
+    GetHuaweiNDPNeighbors,
+)
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetHuaweiNDPNeighbors[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_huawei_ndp_neighbors"
-    interface = IGetHuaweiNDPNeighbors
 
     neigh_split = re.compile(r"^\sInterface:\s", re.IGNORECASE | re.MULTILINE)
 
@@ -27,7 +30,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetHuaweiNDPNeighbors]:
         data = []
         column = ("chassis_mac", "interface", "name")
         v = self.cli("display ndp")

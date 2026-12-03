@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.SCOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces, MACAddressParameter
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces, MACAddressParameter
+
+from .profile import CiscoSCOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[CiscoSCOSProfile]):
     name = "Cisco.SCOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int = re.compile(
         r"ifIndex.\d+\s+=\s+(?P<ifindex>\d+)\n\s*ifDescr.\d+\s+=\s+(?P<ifname>\S+)\n",
@@ -36,7 +36,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         ifaces = {}
         # Get interfaces from mibs
         try:

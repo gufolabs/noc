@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ECIHiFOCuSProfile(BaseProfile):
     name = "ECI.HiFOCuS"
 
     pattern_username = rb"^[Ll]ogin :"

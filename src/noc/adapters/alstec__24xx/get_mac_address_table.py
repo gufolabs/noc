@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[Alstec24xxProfile]):
     name = "Alstec.24xx.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_all_v = re.compile(
         r"^(?P<vlan_id>\S\S:\S\S):(?P<mac>\S+)\s+(?P<interface>\S+)\s+\d+\s+(?P<type>\S+)\s*\n",
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_iface = re.compile(r"^\s*(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+(?P<type>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show mac-addr-table"
         rx_line = self.rx_all
         if interface is not None:

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP3.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.get_inventory"
-    interface = IGetInventory
 
     rx_slot = re.compile(
         r"^\s*FrameId:0 slotId:\s*(?P<number>\d+)\s*\n"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         v = self.scripts.get_version()
         platform = v["platform"]

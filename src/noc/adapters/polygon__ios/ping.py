@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Polygon.IOS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import PolygonIOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[PolygonIOSProfile]):
     name = "Polygon.IOS.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"Success rate is \d+ percent\((?P<success>\d+)\/(?P<count>\d+)\)"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, address):
+    def execute_cli(self, address) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd)
         match = self.rx_result.search(pr)

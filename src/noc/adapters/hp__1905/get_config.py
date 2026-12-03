@@ -6,16 +6,17 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HP1905Profile]):
     name = "HP.1905.get_config"
-    interface = IGetConfig
 
-    def execute(self, TFTP_root="", TFTP_IP="", file_name="", **kwargs):
-        # Try snmp first
+    def execute(
+        self, TFTP_root="", TFTP_IP="", file_name="", **kwargs
+    ) -> list[GetConfigItem] | str:  # Try snmp first
         #
         #
         # See bug NOC-291: http://bt.nocproject.org/browse/NOC-291

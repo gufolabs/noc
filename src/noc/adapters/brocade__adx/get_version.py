@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import BrocadeADXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BrocadeADXProfile]):
     name = "Brocade.ADX.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"System Version (?P<version>[^\s,]+)\s(?:.*)"
@@ -32,7 +31,7 @@ class Script(BaseScript):
         r"TrafficWork Version (?P<version>[^,]+)"
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.snmp and self.access_profile.snmp_ro:
             with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)

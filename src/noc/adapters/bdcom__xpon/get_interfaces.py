@@ -10,15 +10,15 @@ import re
 import time
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 300
 
     rx_int = re.compile(
@@ -60,7 +60,7 @@ class Script(BaseScript):
         "management": "management",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         ifaces = []
         v = self.cli("show interface")
         for match in self.rx_int.finditer(v):

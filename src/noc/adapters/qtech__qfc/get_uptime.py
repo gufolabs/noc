@@ -9,18 +9,18 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetuptime import BaseGetUptime
 from noc.core.validators import is_float
-from noc.sa.interfaces.igetuptime import IGetUptime
+
+from .profile import QtechQFCProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetUptime[QtechQFCProfile]):
     """
     Returns system uptime in seconds
     """
 
     name = "Qtech.QFC.get_uptime"
-    interface = IGetUptime
     requires = []
 
     def check_oid(self):
@@ -28,7 +28,7 @@ class Script(BaseScript):
             return "103.0.12.0"
         return "102.0.19.0"
 
-    def execute(self):
+    def execute(self) -> float | None:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
                 su = self.snmp.get(f"1.3.6.1.4.1.27514.{self.check_oid()}")

@@ -2,20 +2,20 @@
 # Huawei.VRP3.remove_vlan
 # sergey.sadovnikov@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iremovevlan import IRemoveVlan
+from noc.core.adapters.iremovevlan import BaseRemoveVlan
+
+from .profile import HuaweiVRP3Profile
 
 
-class Script(BaseScript):
+class Script(BaseRemoveVlan[HuaweiVRP3Profile]):
     name = "Huawei.VRP3.remove_vlan"
-    interface = IRemoveVlan
 
-    def execute(self, vlan_id):
+    def execute(self, vlan_id) -> bool:
         for v in self.scripts.get_vlans():
             if v["vlan_id"] == vlan_id:
                 with self.configure():

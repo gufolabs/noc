@@ -10,14 +10,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import ExtremeXOSProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_portchannel"
-    interface = IGetPortchannel
     rx_trunk = re.compile(
         r"Group ID\s+:\s+(?P<trunk>\d+).+?Type\s+:\s+(?P<type>\S+).+?Member Port\s+:\s+(?P<members>\S+).+?Status\s+:\s+(?P<status>\S+)",
         re.MULTILINE | re.DOTALL,
@@ -28,7 +29,7 @@ class Script(BaseScript):
     )
     rx_sh_member = re.compile(r"^\s+Members:\s+(?P<members>\S+).+", re.IGNORECASE | re.DOTALL)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         try:
             t = self.cli("show sharing")
         except self.CLISyntaxError as e:

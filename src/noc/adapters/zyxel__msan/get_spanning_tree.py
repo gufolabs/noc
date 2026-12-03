@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import ZyxelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
     name = "Zyxel.MSAN.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_status = re.compile(r"^status\s+: (?P<status>enable|disable)d?\s*\n", re.MULTILINE)
     rx_config = re.compile(
@@ -114,7 +114,7 @@ class Script(BaseScript):
         i["vlans"] = vlans
         return i
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         try:
             v = self.cli("switch mstp show", cached=True)
             mode = "mstp"

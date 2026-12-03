@@ -9,7 +9,10 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IntParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -31,13 +34,12 @@ from noc.core.lldp import (
 )
 from noc.core.mib import mib
 from noc.core.validators import is_int
-from noc.sa.interfaces.base import IntParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     #
     # EX Series
     #
@@ -98,7 +100,7 @@ class Script(BaseScript):
             r[v[0]] = {"local_interface": iface_name, "local_interface_subtype": v[2]}
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         if self.is_has_lldp:
             return self.execute_switch()
         raise self.NotSupportedError

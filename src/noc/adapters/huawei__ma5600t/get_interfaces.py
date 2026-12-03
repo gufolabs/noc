@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 240
 
     rx_if1 = re.compile(
@@ -306,7 +306,7 @@ class Script(BaseScript):
             )
         return untagged, tagged
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         stp_ports = self.get_stp()
 

@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[Alstec24xxProfile]):
     name = "Alstec.24xx.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(
         r"^vlan database\s*\n"
@@ -26,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         match = self.rx_vlan.search(self.scripts.get_config())
         r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(match.group("vlans")))

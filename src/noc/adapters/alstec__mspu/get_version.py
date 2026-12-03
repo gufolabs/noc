@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.MSPU.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import AlstecMSPUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AlstecMSPUProfile]):
     name = "Alstec.MSPU.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver1 = re.compile(
@@ -24,7 +24,7 @@ class Script(BaseScript):
     rx_ver2 = re.compile(r"^software v\.(?P<version>\S+) ", re.MULTILINE)
     rx_ver3 = re.compile(r"Build:\s+MKC-IP\s+(?P<platform>\S+)\s+(?P<version>\S+\s+\(\S+\))")
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         platform = "MSPU"
         try:
             c = self.cli("context dslam version ", cached=True)

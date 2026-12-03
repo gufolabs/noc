@@ -15,11 +15,11 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.cm.models.configurationparam import ConfigurationParam
+from noc.core.adapters.base import DictListParameter, FloatParameter, StringParameter
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.inv.models.sensor import Sensor
 from noc.pm.models.metrictype import MetricType
-from noc.sa.interfaces.base import DictListParameter, FloatParameter, StringParameter
 
 from .base import InvPlugin
 

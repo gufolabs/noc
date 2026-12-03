@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_link = re.compile(
         r"Port Info\s+Port NO\.\s+:(?P<interface>\d+)\s*Link"
         r"\s+:(?P<status>(1[02]+[MG]/[FH]\s*(Copper|SFP)?)|Down)",
@@ -25,7 +25,7 @@ class Script(BaseScript):
     )
     cache = True
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

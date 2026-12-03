@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HPArubaProfile]):
     name = "HP.Aruba.get_portchannel"
-    interface = IGetPortchannel
 
     rx_lag_splitter = re.compile(
         r"^Aggregate (?P<lag>lag\d+) is (?P<status>down|up)\s*", re.MULTILINE
@@ -27,7 +27,7 @@ class Script(BaseScript):
         "aggregate mode": "mode",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetPortchannelItem]:
         r = []
         v = self.cli("show lag")
         prev = None

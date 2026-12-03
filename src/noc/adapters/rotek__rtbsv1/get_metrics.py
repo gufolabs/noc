@@ -1,13 +1,14 @@
 # ----------------------------------------------------------------------
 # Rotek.RTBSv1.get_metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.validators import is_ipv4
 
 from .oidrules.platform import PlatformRule
@@ -16,6 +17,7 @@ from .oidrules.platform import PlatformRule
 class Script(GetMetricsScript):
     OID_RULES = [PlatformRule]
     name = "Rotek.RTBSv1.get_metrics"
+    interface = IGetMetrics
 
     @metrics(["Check | Result", "Check | RTT"], volatile=False, access="C")  # CLI version
     def get_avail_metrics(self, metrics):

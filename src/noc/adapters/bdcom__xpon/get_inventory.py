@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_inventory"
-    interface = IGetInventory
 
     rx_brief = re.compile(
         r"^(?P<ifname>(?:g0|tg0|gpon0|epon0)/\d+)\s*(?:.+\s*(?:\n)?)?\s+"
@@ -50,7 +50,7 @@ class Script(BaseScript):
             "10000BASE-FX-LR": "10000",
         }.get(rate, "0")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = []
         # Chassis info
         p = self.scripts.get_version()

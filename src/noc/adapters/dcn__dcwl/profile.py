@@ -13,7 +13,7 @@ from contextlib import suppress
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DCNDCWLProfile(BaseProfile):
     name = "DCN.DCWL"
 
     pattern_prompt = rb"^(?P<hostname>\S+)\s*#|~ #"

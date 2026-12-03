@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[DLinkDxSProfile]):
     name = "DLink.DxS.get_config"
-    interface = IGetConfig
 
     rx_des = re.compile(r"Device Type\s+:\s*(?P<platform>\S+)")
     rx_dgs36xx = re.compile(r"DGS-36(?:12|12G|27|27G|50)")
@@ -27,7 +27,7 @@ class Script(BaseScript):
     rx_not_supported2 = re.compile(r"DES-32(26|50)")
     rx_not_supported3 = re.compile(r"DES-33(26|50|52)")
 
-    def execute_cli(self, policy="r"):
+    def execute_cli(self, policy="r") -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
 
         platform = self.scripts.get_version()["platform"]

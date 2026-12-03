@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[EltexESRProfile]):
     name = "Eltex.ESR.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         c = self.cli("show interfaces status", cached=True)
         # ESR-12V ver.1.0.9 produce random empty lines

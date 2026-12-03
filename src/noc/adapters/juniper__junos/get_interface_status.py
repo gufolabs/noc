@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^Physical interface: (?P<interface>\S+)\s*,\s+.+Physical link is\s+(?P<oper>Up|Down)"
     )
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
@@ -36,7 +36,7 @@ class Script(BaseScript):
             return r
         return []
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "show interfaces media | match interface:"
         for l in self.cli(cmd).splitlines():

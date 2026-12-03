@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_switchport
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_switchport"
-    interface = IGetSwitchport
     rx_line = re.compile(
         r"\n\s+(?P<interface>\S+)\s+(?P<status>\S+)\s+(?:10000|1000|100|-)\s+", re.MULTILINE
     )
@@ -27,7 +27,7 @@ class Script(BaseScript):
         r"^\s+(?P<vlan>\S+)\s+(?P<vlan_type>\S+)\s+(forwarding|inactive)$", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         members = []
 

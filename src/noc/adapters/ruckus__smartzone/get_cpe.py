@@ -9,18 +9,20 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetcpe import IGetCPE
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
+
+from .profile import RuckusSmartZoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[RuckusSmartZoneProfile]):
     name = "Ruckus.SmartZone.get_cpe"
-    interface = IGetCPE
 
     type_map = {"Disconnect": "inactive", "Connect": "active"}
 
-    def execute(self, mac=None):
+    def execute(self, mac=None) -> list[GetCPE]:
         r = []
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

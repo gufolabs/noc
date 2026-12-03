@@ -36,6 +36,8 @@ from pymongo import ReadPreference
 # NOC modules
 # NOC Modules
 from noc.config import config
+from noc.core.adapters.base import MACAddressParameter
+from noc.core.adapters.igetinterfaces import IGetInterfaces
 from noc.core.bi.decorator import bi_hash
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
@@ -50,8 +52,6 @@ from noc.core.wf.decorator import workflow
 from noc.inv.models.capsitem import CapsItem
 from noc.main.models.label import Label
 from noc.project.models.project import Project
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 

@@ -9,13 +9,13 @@
 import orjson
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig
+
+from .profile import BradburyHighVideoProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[BradburyHighVideoProfile]):
     name = "Bradbury.HighVideo.get_config"
-    interface = IGetConfig
     TIMEOUT = 240
     CLI_TIMEOUT = 240
     SECTIONS = ["load-Servers", "load-Channels", "load-Profiles", "load-Multiplexes"]

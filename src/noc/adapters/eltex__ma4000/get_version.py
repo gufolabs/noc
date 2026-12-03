@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(r"^\s+Firmware version: (?P<version>\d+\S+)", re.MULTILINE)
     rx_serial = re.compile(r"^\s+Serial number: (?P<serial>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         ver = self.cli("show system information 1", cached=True)
         if "Unit 1 is unavaible" in ver or "Failed to get factory information for unit 1" in ver:
             ver = self.cli("show system information 2", cached=True)

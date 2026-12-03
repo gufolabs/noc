@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import _3ComSuperStack34500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[_3ComSuperStack34500Profile]):
     name = "3Com.SuperStack3_4500.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_version = re.compile(
@@ -35,7 +35,7 @@ class Script(BaseScript):
     )
     rx_serial = re.compile(r"^\s+Product serial number: (?P<serial>\S)\s+\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("display version", cached=True)
         match = self.rx_version.search(v)
         if not match:

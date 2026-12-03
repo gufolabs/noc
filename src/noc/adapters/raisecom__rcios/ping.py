@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Raisecom.RCIOS.ping
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import RaisecomRCIOSProfile
+
 #  NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
 
 
-class Script(BaseScript):
+class Script(BasePing[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^(?P<success>\d+)\s+packets transmitted,\s+"
         r"(?P<count>\d+)\s+packets received,.+"
@@ -24,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {int(count)}"

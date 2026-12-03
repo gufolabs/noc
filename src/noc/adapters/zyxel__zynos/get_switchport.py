@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_switchport"
-    interface = IGetSwitchport
 
     rx_portinfo = re.compile(
         r"Port No\s+:(?P<interface>\d+)\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         portchannels = self.scripts.get_portchannel()

@@ -2,7 +2,7 @@
 # Vendor: HP
 # OS:     Comware
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPComwareProfile(BaseProfile):
     name = "HP.Comware"
 
     command_exit = "quit"
@@ -53,11 +53,11 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("GE2/0/0")
+        >>> HPComwareProfile().convert_interface_name("GE2/0/0")
         'GigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("XGE2/0/0")
+        >>> HPComwareProfile().convert_interface_name("XGE2/0/0")
         'Ten-GigabitEthernet2/0/0'
-        >>> Profile().convert_interface_name("BAGG2")
+        >>> HPComwareProfile().convert_interface_name("BAGG2")
         'Bridge-Aggregation2'
         """
         match = self.rx_interface_name.match(s)

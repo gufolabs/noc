@@ -5,21 +5,21 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZTEZXA10Profile
+
 # re modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZTEZXA10Profile]):
     name = "ZTE.ZXA10.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"^System Description: (?P<platform>\S+) Version (?P<version>\S+) Software,", re.MULTILINE
@@ -35,7 +35,7 @@ class Script(BaseScript):
     )
     rx_serial = re.compile(r"^\d+\s+\S+_Shelf\s+\S+\s+(?P<serial>\d+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         try:
             v = self.cli("show system-group", cached=True)
             match = self.rx_version.search(v)

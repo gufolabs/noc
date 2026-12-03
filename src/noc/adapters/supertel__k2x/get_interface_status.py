@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[SupertelK2XProfile]):
     name = "Supertel.K2X.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^(?P<interface>\S+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+"
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.AireOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoAireOSProfile
 
 rx_ver = re.compile(r"^Product Version\.+\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL)
 rx_inv = re.compile(r"^PID:\s+(?P<platform>\S+)", re.MULTILINE | re.DOTALL)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoAireOSProfile]):
     name = "Cisco.AireOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show sysinfo")
         match = rx_ver.search(v)
         version = match.group("version")

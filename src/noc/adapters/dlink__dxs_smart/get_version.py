@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"system hardware version\s+:\s*(?P<hardware>\S+).+"
@@ -29,7 +29,7 @@ class Script(BaseScript):
     )
     rx_snmp_ver = re.compile(r"^(?:WS6-)?(?P<platform>\S+)\s*")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         r = {"vendor": "DLink"}
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)

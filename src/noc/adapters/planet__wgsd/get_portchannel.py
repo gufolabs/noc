@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_portchannel"
-    interface = IGetPortchannel
 
     rx_lag = re.compile(
         r"^(?P<port>Po\d+)\s+(?P<type1>\S+):\s+(?P<interfaces1>\S+)(\s+(?P<type2>\S+):\s+(?P<interfaces2>\S+)$|$)",
@@ -24,7 +24,7 @@ class Script(BaseScript):
 
     rx_lacp = re.compile(r"^\s+Attached Lag id:$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         """ Detect only active links
         # Try SNMP first

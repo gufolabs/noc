@@ -9,10 +9,10 @@
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import ModelParameter, UnicodeParameter
 from noc.core.i18n import t
 from noc.peer.models.peeringpoint import PeeringPoint
 from noc.peer.models.whoiscache import WhoisCache
-from noc.sa.interfaces.base import ModelParameter, UnicodeParameter
 from noc.services.web.base.extapplication import ExtApplication, api
 
 # as_set_re = "^AS(?:\d+|-\S+)(:\S+)?(?:\s+AS(?:\d+|-\S+)(:\S+)?)*$"

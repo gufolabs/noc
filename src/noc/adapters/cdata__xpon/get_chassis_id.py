@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import CDataxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[CDataxPONProfile]):
     name = "CData.xPON.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^\s+Device MAC address\s+: (?P<mac>\S+)\n", re.MULTILINE)

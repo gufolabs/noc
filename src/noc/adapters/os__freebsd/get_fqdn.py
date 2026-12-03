@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_fqdn"
-    interface = IGetFQDN
     rx_hostname = re.compile(r"^(?P<hostname>\S+)")
 
-    def execute(self):
+    def execute(self) -> str:
         match = self.rx_hostname.search(self.cli("hostname"))
         return match.group("hostname")

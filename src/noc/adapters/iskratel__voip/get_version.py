@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Iskratel.VOIP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IskratelVOIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IskratelVOIPProfile]):
     name = "Iskratel.VOIP.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(r"^\s*MAIN: (?P<version>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         match = self.rx_ver.search(self.cli("show version"))
         return {"vendor": "Iskratel", "platform": "VOIP", "version": match.group("version")}

@@ -9,14 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import (
+    BaseGetLLDPNeighbors,
+    GetLLDPNeighbors,
+    MACAddressParameter,
+)
 from noc.core.validators import is_int, is_ipv4
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors, MACAddressParameter
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_summary_split = re.compile(r"^Device ID.+?\n", re.MULTILINE | re.IGNORECASE)
     rx_s_line = re.compile(r"^\S+\s*(?P<local_if>(?:Fa|Gi|Te|Hu)\d+[\d/\.]*)\s+.+$")
@@ -28,7 +32,7 @@ class Script(BaseScript):
     rx_system = re.compile(r"^System Name:\s*(?P<name>\S+)", re.MULTILINE | re.IGNORECASE)
     rx_mac = re.compile(r"^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

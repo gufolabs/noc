@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Ericsson.MINI_LINK.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import EricssonSEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = self.cli("show mac-address-table")
         # if mac is not None:
         #    cmd += " address %s" % mac

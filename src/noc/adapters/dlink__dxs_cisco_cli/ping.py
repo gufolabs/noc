@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^Success rate is \d+ percent \((?P<success>\d+)/(?P<count>\d+)\)"
         r"(, round-trip min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         if ":" in address:
             cmd = f"ping ipv6 {address}"
             if count:

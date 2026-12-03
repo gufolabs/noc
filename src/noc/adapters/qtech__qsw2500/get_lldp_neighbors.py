@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2500.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import QtechQSW2500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[QtechQSW2500Profile]):
     name = "Qtech.QSW2500.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_int = re.compile(
         r"^Port\s+(?P<interface>\S+) has\s+1 remotes:\s*\n"
@@ -35,7 +35,7 @@ class Script(BaseScript):
     CHASSIS_TYPE = {"macAddress": 4, "networkAddress": 5}
     PORT_TYPE = {"ifName": 1, "portComponent": 2, "macAddress": 3, "nterfaceName": 5, "local": 7}
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         result = []
         try:
             c = self.cli("show lldp remote detail")

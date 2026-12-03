@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.get_cdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcdpneighbors import IGetCDPNeighbors
+from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors, GetCDPNeighbors
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCDPNeighbors[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_cdp_neighbors"
-    interface = IGetCDPNeighbors
 
-    def execute(self):
+    def execute(self) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         interfaces = []
         for n, f, r in self.cli_detail('/interface print detail without-paging where type="ether"'):

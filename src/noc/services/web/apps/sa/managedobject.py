@@ -21,6 +21,18 @@ from mongoengine.queryset import Q as MQ
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.base import (
+    BooleanParameter,
+    DictListParameter,
+    DocumentParameter,
+    IntParameter,
+    IPParameter,
+    ListOfParameter,
+    ModelParameter,
+    NoneParameter,
+    ORParameter,
+    StringParameter,
+)
 from noc.core.comp import smart_bytes
 from noc.core.debug import error_report
 from noc.core.geocoder.base import geocoder_loader
@@ -48,18 +60,6 @@ from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
 from noc.pm.models.scale import Scale
 from noc.project.models.project import Project
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    DictListParameter,
-    DocumentParameter,
-    IntParameter,
-    IPParameter,
-    ListOfParameter,
-    ModelParameter,
-    NoneParameter,
-    ORParameter,
-    StringParameter,
-)
 from noc.sa.models.action import Action
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.cpestatus import CPEStatus

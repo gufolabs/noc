@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.DSLAM.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZyxelDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZyxelDSLAMProfile]):
     name = "Zyxel.DSLAM.get_inventory"
-    interface = IGetInventory
 
     rx_hw = re.compile(
         r"^\s*Model\s*:\s+(?:\S+ / )?(?P<part_no>\S+)\s*\n"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         match = self.rx_hw.search(self.cli("sys info show"))
         return [
             {

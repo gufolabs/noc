@@ -1,16 +1,18 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_fqdn"
-    interface = IGetFQDN
     always_prefer = "S"

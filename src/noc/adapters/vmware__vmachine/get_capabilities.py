@@ -1,17 +1,18 @@
 # ---------------------------------------------------------------------
 # VMWare.vMachine.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 
 from ..vim import VIMScript
+from .profile import VMWarevMachineProfile
 
 
-class Script(BaseScript, VIMScript):
+class Script(BaseGetCapabilities[VMWarevMachineProfile], VIMScript):
     name = "VMWare.vMachine.get_capabilities"
 
     GB = 1024**3

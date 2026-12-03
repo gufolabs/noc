@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import CiscoIOSXRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     pattern_split_1 = re.compile(r"^(\s+[-]+)+$")
     pattern_split_2 = re.compile(r"^\s+Link is.+")
     split_group_re = re.compile(r"\nBundle-\w+(\d+)")
@@ -30,7 +30,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLACPNeighbors]:
         r = []
         v = self.cli("show lacp system-id")
         sys_id = self.rx_sys_id.search(v)

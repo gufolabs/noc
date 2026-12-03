@@ -1,21 +1,21 @@
 # ----------------------------------------------------------------------
 # Rotek.BT.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RotekBTProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RotekBTProfile]):
     name = "Rotek.BT.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         if self.is_4250lsr:
             v = self.http.get("/info.cgi?_", json=True, cached=True, eof_mark=b"}")
             return [
@@ -33,7 +33,7 @@ class Script(BaseScript):
             ]
         raise NotImplementedError
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         try:
             ifindex = self.snmp.get("1.3.6.1.2.1.2.2.1.1.1")
             name = self.snmp.get(mib["IF-MIB::ifDescr", ifindex])

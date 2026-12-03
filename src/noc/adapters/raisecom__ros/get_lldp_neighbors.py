@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_OTHER,
@@ -25,14 +26,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_descr_newlines = re.compile(r"\n\s{29,30}")
     rx_lldp = re.compile(
@@ -67,7 +67,7 @@ class Script(BaseScript):
 
     rx_lldp_rem = re.compile(r"^port(?P<port>\d+)\s+(?P<ch_id>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         r_rem = []
         v = self.cli("show lldp remote")

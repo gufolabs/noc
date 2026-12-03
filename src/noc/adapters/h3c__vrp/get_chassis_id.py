@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[H3CVRPProfile]):
     name = "H3C.VRP.get_chassis_id"
     cache = True
-    interface = IGetChassisID
     always_prefer = "S"
 
     rx_mac_old = re.compile(r"MAC address[^:]*?:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)

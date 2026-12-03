@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EltexWOPProfile(BaseProfile):
     name = "Eltex.WOP"
 
     pattern_prompt = rb"^(?P<hostname>\S+)\s*#|~ #"

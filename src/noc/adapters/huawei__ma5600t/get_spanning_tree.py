@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_region = re.compile(r"region-name\s+(?P<region>\S+)")
     rx_vlans_to = re.compile(r"\s+to\s+")
@@ -92,7 +92,7 @@ class Script(BaseScript):
         "MasterPort": "master",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetSpanningTree:
         r = {"mode": "None", "instances": []}
         try:
             c = self.cli("display current-configuration section config")

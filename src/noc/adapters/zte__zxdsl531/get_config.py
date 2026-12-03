@@ -3,17 +3,16 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import ZTEZXDSL531Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[ZTEZXDSL531Profile]):
     name = "ZTE.ZXDSL531.get_config"
-    interface = IGetConfig
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         if self.access_profile.scheme == self.TELNET:
             config = self.cli("dumpcfg")
         elif self.access_profile.scheme == self.HTTP:

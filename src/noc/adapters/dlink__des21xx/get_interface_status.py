@@ -5,26 +5,25 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.get_interface_status"
     cache = True
-    interface = IGetInterfaceStatus
     rx_link = re.compile(
         r"^(?P<interface>\d+)\s+([01M HFaulf]+|Auto)\s+"
         r"\S+\s+\S+\s+(?P<status>([01M HFaulf]+|Down))$",
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         """
         if self.has_snmp():
             try:

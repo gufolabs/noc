@@ -2,7 +2,7 @@
 # Vendor: Iskratel
 # OS:     ESCOM
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class IskratelESCOMProfile(BaseProfile):
     name = "Iskratel.ESCOM"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"
@@ -52,11 +52,11 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, interface):
         """
-        >>> Profile().convert_interface_name("gi1/0/1")
+        >>> IskratelESCOMProfile().convert_interface_name("gi1/0/1")
         'Gi 1/0/1'
-        >>> Profile().convert_interface_name("gi1/0/1?")
+        >>> IskratelESCOMProfile().convert_interface_name("gi1/0/1?")
         'Gi 1/0/1'
-        >>> Profile().convert_interface_name("p1")
+        >>> IskratelESCOMProfile().convert_interface_name("p1")
         'Port-aggregator 1'
         """
         match = self.rx_escom_l.match(interface)

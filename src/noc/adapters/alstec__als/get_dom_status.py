@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.convert.dbm import mw2dbm
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import AlstecALSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[AlstecALSProfile]):
     name = "Alstec.ALS.get_dom_status"
-    interface = IGetDOMStatus
 
     rx_port = re.compile(
         r"^\s+(?P<port>(?:g|e)\d+)\s+(?P<temp>\S+)\s+(?P<volt>\S+)\s+"
@@ -32,7 +32,7 @@ class Script(BaseScript):
             v = round(mw2dbm(v), 2)
         return v
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver detailed"
         if interface is not None:
             cmd += f" interface {interface}"

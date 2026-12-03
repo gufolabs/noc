@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,15 +10,15 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import get_platform
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDxSProfile]):
     name = "DLink.DxS.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"Device Type\s+:\s*(?P<platform>\S+).+"
         r"(?:Boot PROM|System [Bb]oot)\s+"
@@ -47,7 +47,7 @@ class Script(BaseScript):
     rx_platform = re.compile(r"^(?:D-Link )?(?P<platform>\S+)(\s+(?P<version>\d+\.\d+.B\d+))?")
     rx_motd = re.compile(r"(?P<platform>DES-\d+\S+) Fast Ethernet Switch")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         """
         AGENT-MIB and AGENT-GENERAL-MIB - D-Link private MIBs
         """
@@ -119,7 +119,7 @@ class Script(BaseScript):
             r["attributes"]["Firmware Type"] = fwt
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         s = self.scripts.get_switch()
         match = self.rx_ver.search(s)
         if match and match.group("platform"):

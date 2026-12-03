@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ZTE.ZXDSL98xx.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZTEZXDSL98xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZTEZXDSL98xxProfile]):
     name = "ZTE.ZXDSL98xx.get_inventory"
-    interface = IGetInventory
 
     SNMP_UNKNOWN_VALUE = -10000
 
@@ -85,7 +85,7 @@ class Script(BaseScript):
                 r.append(metrics)
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInventory]:
         r = self.get_inv_from_version()
         sensors = self.get_chassis_sensors()
         if sensors:
@@ -101,7 +101,7 @@ class Script(BaseScript):
                 r.append(match.groupdict())
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = self.get_inv_from_version()
         ports = self.fill_ports()
         for p in ports:

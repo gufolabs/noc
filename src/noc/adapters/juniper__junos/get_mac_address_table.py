@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     always_prefer = "C"
     # rx_line = re.compile(
@@ -29,7 +29,7 @@ class Script(BaseScript):
         r".+?\s(?P<interfaces>\S+\.\d+)"
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         if not self.is_switch or not self.profile.command_exist(self, "ethernet-switching"):
             return []
         r = []

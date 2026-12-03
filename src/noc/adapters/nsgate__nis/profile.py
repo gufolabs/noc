@@ -2,7 +2,7 @@
 # NSGATE.NIS
 # Dumb profile to allow managed object creating
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NSGATENISProfile(BaseProfile):
     name = "NSGATE.NIS"
 
     INTERFACE_TYPES = {

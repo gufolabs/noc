@@ -30,6 +30,13 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.base import (
+    BooleanParameter,
+    FloatParameter,
+    IntParameter,
+    Parameter,
+    StringParameter,
+)
 from noc.core.cdag.factory.config import GraphConfig, InputItem, NodeItem
 from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
@@ -40,13 +47,6 @@ from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.fm.models.alarmclass import AlarmClass
 from noc.pm.models.metrictype import MetricType
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    FloatParameter,
-    IntParameter,
-    Parameter,
-    StringParameter,
-)
 
 TYPE_MAP: dict[str, Parameter] = {
     "str": StringParameter(),

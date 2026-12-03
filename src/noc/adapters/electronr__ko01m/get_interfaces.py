@@ -1,20 +1,20 @@
 # ----------------------------------------------------------------------
 # ElectronR.KO01M.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import ElectronRKO01MProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         return [
             {
                 "interfaces": [

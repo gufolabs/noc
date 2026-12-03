@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_version"
-    interface = IGetVersion
     cache = True
     always_prefer = "S"
 
@@ -37,7 +37,7 @@ class Script(BaseScript):
         "9.2024.1": "SPS2024",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
         platform = platform.split(".")
         N = len(platform)
@@ -58,7 +58,7 @@ class Script(BaseScript):
             "attributes": {"Boot PROM": bootprom, "HW version": hardware, "Serial Number": serial},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         # Fallback to CLI
         plat = self.cli("show system", cached=True)
         match = self.re_search(self.rx_platform, plat)

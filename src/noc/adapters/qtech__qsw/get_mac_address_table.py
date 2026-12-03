@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import QtechQSWProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[QtechQSWProfile]):
     name = "Qtech.QSW.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     always_prefer = "C"
 
@@ -27,7 +27,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_snmp(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         # SNMP not working!!!
         raise NotImplementedError
 

@@ -21,17 +21,17 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
-from noc.core.copy import deep_copy
-from noc.core.escape import json_escape as q
-from noc.core.path import safe_json_path
-from noc.core.validators import is_objectid
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     FloatParameter,
     IntParameter,
     StringListParameter,
     StringParameter,
 )
+from noc.core.copy import deep_copy
+from noc.core.escape import json_escape as q
+from noc.core.path import safe_json_path
+from noc.core.validators import is_objectid
 
 from .error import ModelDataError
 

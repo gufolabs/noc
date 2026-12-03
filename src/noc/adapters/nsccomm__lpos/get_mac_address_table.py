@@ -1,29 +1,28 @@
 # ---------------------------------------------------------------------
 # NSCComm.LPOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\s+\d+\s+(?P<mac>\S+)\s+(?P<type>\S+)\s+\d+\s+\S\s+(?P<port>\d+)", re.MULTILINE
     )
     types = {"learned": "D"}
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         if self.is_sprinter:
             raise NotImplementedError

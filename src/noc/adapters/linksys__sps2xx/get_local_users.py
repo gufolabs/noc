@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_local_users"
-    interface = IGetLocalUsers
 
     rx_name = re.compile(
         r"^username\s+(?P<username>\S+)\s+password .* level (?P<privilege>\d+) encrypted$"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("show running-config")
         r = []
         data = data.split("\n")

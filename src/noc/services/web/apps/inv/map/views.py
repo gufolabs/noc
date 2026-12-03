@@ -19,6 +19,13 @@ from jinja2.environment import Environment
 from jinja2.exceptions import TemplateError
 
 # NOC modules
+from noc.core.adapters.base import (
+    DictListParameter,
+    DictParameter,
+    IntParameter,
+    ListOfParameter,
+    StringParameter,
+)
 from noc.core.cache.decorator import cachedmethod
 from noc.core.i18n import t
 from noc.core.pm.utils import MetricProxy, get_interface_metrics
@@ -34,13 +41,6 @@ from noc.inv.models.mapsettings import MapSettings
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.interfaces.base import (
-    DictListParameter,
-    DictParameter,
-    IntParameter,
-    ListOfParameter,
-    StringParameter,
-)
 from noc.sa.models.managedobject import ManagedObject
 from noc.services.web.base.extapplication import ExtApplication, api
 

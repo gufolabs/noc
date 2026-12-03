@@ -10,16 +10,16 @@ import re
 from itertools import compress
 
 # NOC modules
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[CiscoIOSProfile]):
     name = "Cisco.IOS.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     rx_cont = re.compile(r",\s*$\s+", re.MULTILINE)
     rx_line = re.compile(r"\n+\s*Name:\s+", re.MULTILINE)
@@ -67,7 +67,7 @@ class Script(BaseScript):
                 for is_v in f"{vlan_pack:04b}":
                     yield int(is_v)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetSwitchportItem]:
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         r = {}
         for ifindex, port_type, pvid, port_status in self.snmp.get_tables(
@@ -173,7 +173,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetSwitchportItem]:
         r = []
         try:
             v = self.cli("show interfaces switchport")

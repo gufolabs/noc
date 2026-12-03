@@ -2,7 +2,7 @@
 # Vendor: Cisco
 # OS:     SANOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class CiscoSANOSProfile(BaseProfile):
     name = "Cisco.SANOS"
 
     pattern_more = [(rb"^ --More--", b"\n"), (rb"(?:\?|interfaces)\s*\[confirm\]", b"\n")]

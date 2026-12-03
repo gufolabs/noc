@@ -8,10 +8,12 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "Telecom.FXS.get_metrics"
+    interface = IGetMetrics
     always_prefer = "S"
 
     @metrics(["Environment | Temperature"], volatile=False, access="S")  # SNMP version

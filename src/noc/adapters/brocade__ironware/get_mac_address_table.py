@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import BrocadeIronWareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[BrocadeIronWareProfile]):
     name = "Brocade.IronWare.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     dataline = re.compile(r"^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}")
 
@@ -30,7 +30,7 @@ class Script(BaseScript):
                 r.append([parts[0], parts[1], parts[3]])
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         if vlan:
             vlans = [vlan]
         else:

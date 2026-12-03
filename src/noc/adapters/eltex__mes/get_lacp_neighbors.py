@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[EltexMESProfile]):
     name = "Eltex.MES.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     rx_pc = re.compile(
         r"Port-Channel\s(?P<ifname>\S+)"
         r"\s+Port Type (?P<portype>Unknown|Gigabit Ethernet)"
@@ -51,7 +51,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         d = {}
         bundle = []

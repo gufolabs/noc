@@ -6,16 +6,19 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetntpstatus import BaseGetNTPStatus, GetNTPStatus
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    IPv6Parameter,
+)
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.base import IPv4Parameter, IPv6Parameter
-from noc.sa.interfaces.igetntpstatus import IGetNTPStatus
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetNTPStatus[GenericHostProfile]):
     name = "Generic.Host.get_ntp_status"
-    interface = IGetNTPStatus
 
     NTPv4_ASSOC_NAME_OID = mib["NTPv4-MIB::ntpAssocName"]
     NTPv4_ASSOC_ADDRESS_TYPE_OID = mib["NTPv4-MIB::ntpAssocAddressType"]
@@ -28,7 +31,7 @@ class Script(BaseScript):
     NTPv4_STATUS_NAME_OID = mib["NTPv4-MIB::ntpEntStatusActiveRefSourceName", 0]
     NTPv4_STATUS_ACTIVE_ID = mib["NTPv4-MIB::ntpEntStatusActiveRefSourceId", 0]
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetNTPStatus]:
         ntp_associations = {}
         for (
             assoc_id,

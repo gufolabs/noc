@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OneAccess.TDRE.get_sla_probes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
+from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
+
+from .profile import OneAccessTDREProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSLAProbes[OneAccessTDREProfile]):
     name = "OneAccess.TDRE.get_sla_probes"
-    interface = IGetSLAProbes
     cache = True
 
     rx_probe = re.compile(
@@ -40,7 +40,7 @@ class Script(BaseScript):
         "twampLightPort": "twamp",
     }
 
-    def execute(self):
+    def execute(self) -> list[GetSLAProbes]:
         r = []
         self.cli('SELGRP "Edit Configuration"')
         c = self.cli("GET ip/router/qualityMonitor/destinations[]/", cached=True)

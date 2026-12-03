@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mpls_vpn import Script as BaseScript
+from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetmplsvpn import IGetMPLSVPN
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMPLSVPN[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_mpls_vpn"
-    interface = IGetMPLSVPN
 
     rx_line = re.compile(r"^\s+VPN\-Instance Name and ID :\s+(?P<vrf>\S+?),", re.IGNORECASE)
     rx_rd = re.compile(r"^\s+Route Distinguisher :\s+(?P<rd>\S+:\S+|<not set>)\s*", re.IGNORECASE)
@@ -69,7 +69,7 @@ class Script(BaseScript):
         "vsi state": "vsi_state",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetMPLSVPNItem]:
         if self.is_ne_platform:
             # NE Platform Set 3 Type for import
             self.VRF_TYPE_MAP = {"rt_export": {"2"}, "rt_import": {"1", "3"}}
@@ -123,7 +123,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetMPLSVPNItem]:
         vpns = []
         if self.capabilities.get("Network | LDP"):
             vpns += self.get_mpls_vpn()

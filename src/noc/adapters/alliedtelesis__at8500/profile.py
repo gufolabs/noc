@@ -2,7 +2,7 @@
 # Vendor: Allied Telesis
 # OS:     AT8500
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
@@ -12,7 +12,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlliedTelesisAT8500Profile(BaseProfile):
     name = "AlliedTelesis.AT8500"
 
     pattern_more = [

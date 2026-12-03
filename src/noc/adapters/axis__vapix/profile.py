@@ -2,7 +2,7 @@
 # Vendor: Axis
 # OS:     VAPIX
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AxisVAPIXProfile(BaseProfile):
     name = "Axis.VAPIX"
 
     config_tokenizer = "line"

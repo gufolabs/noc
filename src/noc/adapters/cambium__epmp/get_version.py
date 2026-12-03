@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cambium.ePMP.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import CambiumePMPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CambiumePMPProfile]):
     name = "Cambium.ePMP.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_version = re.compile(r"^\S+\.v(?P<version>[^@]+)$")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         version = self.snmp.get(mib["CAMBIUM-PMP80211-MIB::cambiumCurrentSWInfo", 0])
         sn = self.snmp.get(mib["CAMBIUM-PMP80211-MIB::cambiumESN", 0])
         if sn == "N/A":
@@ -38,7 +38,7 @@ class Script(BaseScript):
             },
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         # Replace # with @ to prevent prompt matching
         r = {}
         v = self.cli("show dashboard", cached=True).strip()

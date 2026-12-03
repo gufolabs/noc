@@ -2,7 +2,7 @@
 # Alcatel.7302.get_spanning_tree
 # Author: scanbox@gmail.com
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,20 +10,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import Alcatel7302Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[Alcatel7302Profile]):
     name = "Alcatel.7302.get_spanning_tree"
-    interface = IGetSpanningTree
 
     # Split block by "port-info"
     split_re = re.compile(r"port-info\s*(?P<params>.*)", re.IGNORECASE)
     # Get key:value STP parameter
     k_v_re = re.compile(r"(?P<key>\S+)\s*:\s*(?P<value>\S+)", re.IGNORECASE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetSpanningTree:
         r = {"mode": "RSTP", "instances": []}
 
         instance = {"id": 0, "vlans": "1-4095", "interfaces": []}

@@ -2,7 +2,7 @@
 # Vendor: ZTE
 # OS:     ZXDSL531
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZTEZXDSL531Profile(BaseProfile):
     name = "ZTE.ZXDSL531"
 
     pattern_username = rb"Login name:"

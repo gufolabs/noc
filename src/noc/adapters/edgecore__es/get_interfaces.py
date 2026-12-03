@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_interfaces"
-    interface = IGetInterfaces
 
     cache = True
     types = {"Eth": "physical", "Trunk": "aggregated", "VLAN": "SVI"}
@@ -59,7 +59,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         ifaces = {}
         current = None
         is_bundle = False

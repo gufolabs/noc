@@ -10,6 +10,7 @@ import codecs
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.comp import smart_text
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_MAC,
@@ -19,14 +20,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
 )
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_some = re.compile(r"^(?P<port>\w/\w/\w+)\s+")
     rx_local_lldp = re.compile(r"""\s+?:\s(?P<local_interface_id>.+?)\s""")
@@ -106,7 +106,7 @@ class Script(BaseScript):
                 del pri["remote_system_name"]
             return pri
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show system lldp neighbor")
@@ -175,7 +175,7 @@ class Script(BaseScript):
             raise NotImplementedError
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",

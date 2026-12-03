@@ -16,10 +16,11 @@ from typing import NamedTuple
 from dateutil.parser import parse
 
 # NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import HuaweiMA5600TProfile
 
 
 class InvItem(NamedTuple):
@@ -33,9 +34,8 @@ class InvItem(NamedTuple):
     mnf_date: str | None
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_inventory"
-    interface = IGetInventory
     always_prefer = "C"
 
     SNMP_UNKNOWN_VALUE = 2147483647
@@ -344,7 +344,7 @@ class Script(BaseScript):
             )
         return subboard
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         """
         Slot part_no is not full (ex. ADFE)
         """
@@ -425,7 +425,7 @@ class Script(BaseScript):
         )
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         subboards = None
         if self.is_dslam:

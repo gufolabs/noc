@@ -9,18 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import OpticinOSProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[OpticinOSProfile]):
     name = "Opticin.OS.get_version"
     cache = True
-    interface = IGetVersion
 
     # Main dispatcher
-    def execute(self):
+    def execute(self) -> GetVersion:
         try:
             s = self.cli("show version", cached=True)
         except self.CLISyntaxError as e:

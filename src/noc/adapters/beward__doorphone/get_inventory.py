@@ -6,13 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+# NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import BewardDoorphoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_inventory"
-    interface = IGetInventory
     # always_prefer = "S"
 
     def get_sensors(self) -> list:
@@ -65,7 +67,7 @@ class Script(BaseScript):
 
         return result
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         platform = self.version["platform"]
         result = {"type": "CHASSIS", "vendor": "Beward", "part_no": platform}
         sensors = self.get_sensors()

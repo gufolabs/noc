@@ -9,12 +9,14 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.snmp.error import SNMPError
 
+from .profile import QtechQFCProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[QtechQFCProfile]):
     name = "Qtech.QFC.get_capabilities"
 
     SNMP_GET_CHECK_OID = "1.3.6.1.4.1.27514."

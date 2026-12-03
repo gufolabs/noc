@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[HP1910Profile]):
     name = "HP.1910.get_dom_status"
-    interface = IGetDOMStatus
 
     # TODO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     rx_line = re.compile(
         r"^(?P<interface>\S+)\s+(?P<temp_c>(\d+|N/A|N/S))\s+(?P<voltage_v>\S+)\s+(?P<current_ma>\S+)\s+(?P<optical_rx_dbm>\S+)\s+(?P<optical_tx_dbm>\S+)\s+(No|Yes|N/A|N/S)"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         r = []
         if interface is not None:
             cmd = f"display transceiver diagnosis interface {interface.replace('Ge ', 'GigabitEthernet ')}"

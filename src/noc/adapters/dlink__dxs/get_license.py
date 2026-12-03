@@ -5,23 +5,23 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetlicense import Any, BaseGetLicense
+
+from .profile import DLinkDxSProfile
+
 # NOC modiles
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlicense import IGetLicense
 
 
-class Script(BaseScript):
+class Script(BaseGetLicense[DLinkDxSProfile]):
     name = "DLink.DxS.get_license"
     cache = True
-    interface = IGetLicense
     rx_lic = re.compile(r"Device Default License : (?P<license>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> dict[str, Any]:
         try:
             c = self.cli("show dlms license")
         except self.CLISyntaxError as e:

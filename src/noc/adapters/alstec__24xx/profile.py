@@ -14,7 +14,7 @@ from noc.core.confdb.syntax.patterns import ANY
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class Alstec24xxProfile(BaseProfile):
     name = "Alstec.24xx"
     pattern_username = rb"^User:"
     pattern_unprivileged_prompt = rb"^(?P<hostname>[ \S]+) >"
@@ -86,11 +86,11 @@ class Profile(BaseProfile):
         Some equal devices but different platform name:
          ALS-24100LVT, ALS24100LVT, ALS24110LVT, ALS-24110LVT
 
-        >>> Profile().normalize_platform("ALS24100LVT")
+        >>> Alstec24xxProfile().normalize_platform("ALS24100LVT")
         'ALS-24100LVT'
-        >>> Profile().normalize_platform("ALS-24100LVT")
+        >>> Alstec24xxProfile().normalize_platform("ALS-24100LVT")
         'ALS-24100LVT'
-        >>> Profile().normalize_platform("ALS24110LVT")
+        >>> Alstec24xxProfile().normalize_platform("ALS24110LVT")
         'ALS-24110LVT'
         """
         if self.rx_bad_platform.match(name):

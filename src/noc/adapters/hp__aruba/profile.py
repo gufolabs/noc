@@ -2,7 +2,7 @@
 # Vendor: HP
 # OS:     Aruba
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPArubaProfile(BaseProfile):
     name = "HP.Aruba"
 
     # INTERFACE_TYPES = {6: "physical", 53: "SVI"}

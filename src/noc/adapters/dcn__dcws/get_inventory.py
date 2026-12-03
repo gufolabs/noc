@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DCN.DCWS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import DCNDCWSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[DCNDCWSProfile]):
     name = "DCN.DCWS.get_inventory"
-    interface = IGetInventory
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         return [
             {

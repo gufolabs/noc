@@ -8,16 +8,16 @@
 # Python modules
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_switchport"
-    interface = IGetSwitchport
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetSwitchportItem]:
         r = []
 
         # Get interafces status

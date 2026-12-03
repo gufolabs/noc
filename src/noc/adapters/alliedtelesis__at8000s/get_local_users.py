@@ -1,25 +1,24 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8000S.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_local_users"
-    interface = IGetLocalUsers
     rx_line = re.compile(r"^(?P<username>\S+)\s+(?P<privilege>1|15)$")
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("show users accounts")
         r = []
         for l in data.split("\n"):

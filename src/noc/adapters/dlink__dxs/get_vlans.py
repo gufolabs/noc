@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[DLinkDxSProfile]):
     name = "DLink.DxS.get_vlans"
-    interface = IGetVlans
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         vlans = self.profile.get_vlans(self)
         for v in vlans:

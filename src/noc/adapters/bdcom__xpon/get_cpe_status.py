@@ -6,15 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
 from noc.core.mac import MAC
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetcpestatus import IGetCPEStatus
+
+from .profile import BDCOMxPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPEStatus[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_cpe_status"
-    interface = IGetCPEStatus
     always_prefer = "S"
 
     CLI_STATUS_MAP = {
@@ -32,7 +32,7 @@ class Script(BaseScript):
         5: True,  # standby
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPEStatus]:
         r = []
         if self.is_gpon:
             v = self.cli("show gpon onu-information", cached=True)
@@ -56,7 +56,7 @@ class Script(BaseScript):
                 r.append(onu)
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPEStatus]:
         r = {}
         if self.is_gpon:
             # NMS-GPON-MIB::onuSerialNum

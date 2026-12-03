@@ -2,7 +2,7 @@
 # Vendor: Ericsson
 # OS:     SEOS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EricssonSEOSProfile(BaseProfile):
     """
     For correct polling on snmp it is necessary to enable "snmp extended read" in settings
     """
@@ -34,9 +34,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("LAN    1/1/8")
+        >>> EricssonSEOSProfile().convert_interface_name("LAN    1/1/8")
         '1/1/8-LAN'
-        >>> Profile().convert_interface_name("1/1/8-LAN")
+        >>> EricssonSEOSProfile().convert_interface_name("1/1/8-LAN")
         '1/1/8-LAN'
         """
         match = self.rx_ifname.match(s)

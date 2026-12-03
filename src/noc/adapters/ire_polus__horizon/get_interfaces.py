@@ -1,22 +1,20 @@
 # ----------------------------------------------------------------------
 # IRE-Polus.Horizon..get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 
-from .profile import Component
+from .profile import Component, IREPolusHorizonProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_interfaces"
-    interface = IGetInterfaces
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetInterfaces]:
         r = {}
         crate, cu_slot = self.profile.get_cu_slot(self)
         cu_params = self.http.get(

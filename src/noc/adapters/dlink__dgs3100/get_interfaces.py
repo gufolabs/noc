@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_interfaces"
-    interface = IGetInterfaces
 
     rx_ipif = re.compile(
         r"Interface\s*Name\s*: System\s*\nIP\s*Address\s*:\s*"
@@ -52,7 +52,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         portchannel_interface = []

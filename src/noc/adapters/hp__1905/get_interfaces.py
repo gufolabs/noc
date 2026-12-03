@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HP1905Profile]):
     name = "HP.1905.get_interfaces"
-    interface = IGetInterfaces
 
     rx_admin_status = re.compile(
         r"Port No\s+:(?P<interface>\d+).\s*Active\s+:(?P<admin>(Yes|No))",
@@ -29,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)

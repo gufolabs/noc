@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.isyncprefixlists import ISyncPrefixLists
+from noc.core.adapters.isyncprefixlists import BaseSyncPrefixLists, SyncPrefixListsItem
+
+from .profile import JuniperJUNOSProfile
 
 rx_pl = re.compile(
     r"^set policy-options policy-statement \S+ term pass from route-filter (\S+) (\S+)$"
 )
 
 
-class Script(BaseScript):
+class Script(BaseSyncPrefixLists[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.sync_prefix_lists"
-    interface = ISyncPrefixLists
 
-    def execute(self, changed_prefix_lists):
+    def execute(self, changed_prefix_lists) -> list[SyncPrefixListsItem]:
         actions = []
         result = []
         for l in changed_prefix_lists:

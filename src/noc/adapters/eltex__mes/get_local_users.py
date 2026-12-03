@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MES.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[EltexMESProfile]):
     name = "Eltex.MES.get_local_users"
-    interface = IGetLocalUsers
 
     rx_name = re.compile(
         r"^username\s+(?P<username>\S+)\s+password encrypted "
@@ -23,7 +23,7 @@ class Script(BaseScript):
     )
     rx_priv = re.compile(r"^(\S+\s|\s+\S+\s|\S+\s+\S+\s)+(?P<privilege>\d+)")
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.scripts.get_config()
         r = []
         data = data.split("\n")

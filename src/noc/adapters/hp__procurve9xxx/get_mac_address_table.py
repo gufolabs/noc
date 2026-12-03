@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     # Parse MAC address table
     dataline = re.compile(r"^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}")
@@ -28,7 +28,7 @@ class Script(BaseScript):
                 r.append([ln[0], ln[1], ln[3]])
         return r
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         if vlan:
             vlans = [vlan]
         else:

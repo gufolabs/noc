@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IRE-Polus.Horizon.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 from typing import Any
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import IREPolusHorizonProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_config"
     cache = True
-    interface = IGetConfig
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         config = self.http.get(
             "/snapshots/full/config.json",
             json=True,

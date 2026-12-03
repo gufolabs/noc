@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.AOS.get_inventory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import AlcatelAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_inventory"
-    interface = IGetInventory
     rx_ni = re.compile(
         r"^\s+GBIC\s+(?P<int_number>\d+)\n"
         r"\s+Manufacturer Name:\s+(?P<vendor>\S+)(|\s+),\n"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         # Chassis info
         p = self.scripts.get_version()

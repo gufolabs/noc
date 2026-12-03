@@ -2,7 +2,7 @@
 # Vendor: C3Solution
 # OS:     PDU
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class C3SolutionPDUProfile(BaseProfile):
     name = "C3Solution.PDU"
 
     INTERFACE_TYPES = {

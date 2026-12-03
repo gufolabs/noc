@@ -11,13 +11,13 @@ from collections import defaultdict
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[H3CVRPProfile]):
     name = "H3C.VRP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface_sep = re.compile(r"^\s*(\S+) current state\s*:\s*\s*", re.MULTILINE)
     rx_line_proto = re.compile(r"Line protocol current state : (?P<o_state>UP|DOWN)", re.IGNORECASE)
@@ -74,7 +74,7 @@ class Script(BaseScript):
                 ospfs.append(match.group("name"))
         return ospfs
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get switchports and fill tagged/untagged lists if they are not empty
         switchports = {}
         for sp in self.scripts.get_switchport():

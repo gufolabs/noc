@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_switchport
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[Alstec24xxProfile]):
     name = "Alstec.24xx.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     rx_vlan = re.compile(
         r"^interface (?P<port>\d+/\d+)\s*\n"
@@ -29,7 +28,7 @@ class Script(BaseScript):
     rx_pvid = re.compile(r"vlan pvid (?P<pvid>\d+)\s*")
     rx_tagged = re.compile(r"vlan tagging (?P<tagged>\S+)\s*")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetSwitchportItem]:
         r = []
         c = self.scripts.get_config()
         ne = self.rx_split.split(c)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Opticin.OS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,17 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import OpticinOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[OpticinOSProfile]):
     name = "Opticin.OS.get_interfaces"
-    interface = IGetInterfaces
 
     cache = True
 
@@ -39,7 +41,7 @@ class Script(BaseScript):
         r"System MAC[^:]*?:\s*(?P<mac>\S+)$", re.MULTILINE | re.IGNORECASE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         ifaces = {}
         mac_svi = ""
         name_ = {}

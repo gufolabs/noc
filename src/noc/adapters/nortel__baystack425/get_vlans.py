@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nortel.BayStack425.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import NortelBayStack425Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[NortelBayStack425Profile]):
     name = "Nortel.BayStack425.get_vlans"
-    interface = IGetVlans
 
     rx_vlan_line = re.compile(
         r"^(?P<vlan_id>\d{1,4})\s+(?P<name>.+)\s+(Port)\s+\S+\s+\S+\s+\S+\s+\S+$"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for l in vlans.split("\n"):

@@ -32,6 +32,16 @@ from mongoengine.queryset import Q
 # NOC modules
 from noc.aaa.models.modelprotectionprofile import ModelProtectionProfile
 from noc.aaa.models.permission import Permission
+from noc.core.adapters.base import (
+    BooleanParameter,
+    DictParameter,
+    DocumentParameter,
+    EmbeddedDocumentParameter,
+    GeoPointParameter,
+    ListOfParameter,
+    ModelParameter,
+    ObjectIdParameter,
+)
 from noc.core.collection.base import Collection
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
@@ -46,16 +56,6 @@ from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int, is_uuid
 from noc.main.models.label import Label
 from noc.models import get_model_id
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    DictParameter,
-    DocumentParameter,
-    EmbeddedDocumentParameter,
-    GeoPointParameter,
-    ListOfParameter,
-    ModelParameter,
-    ObjectIdParameter,
-)
 
 from .api import api, view
 from .extapplication import ExtApplication

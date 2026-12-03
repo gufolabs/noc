@@ -10,17 +10,17 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import BrocadeCERADVProfile
 
 rx_interface_status = re.compile("^(?P<interface>\\S+)\\s+(?P<status>\\S+).+$", re.IGNORECASE)
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[BrocadeCERADVProfile]):
     name = "Brocade.CER-ADV.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

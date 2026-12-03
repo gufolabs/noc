@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import ExtremeXOSProfile
 
 rx_mac = re.compile(r"^System MAC:\s+(?P<mac>\S+)$", re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     def execute(self):

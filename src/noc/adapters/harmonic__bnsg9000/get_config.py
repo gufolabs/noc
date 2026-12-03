@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Harmonic.bNSG9000.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # __author__ = 'FeNikS'
 # ---------------------------------------------------------------------
@@ -11,18 +11,18 @@ import re
 from xml.dom.minidom import parseString
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HarmonicbNSG9000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HarmonicbNSG9000Profile]):
     name = "Harmonic.bNSG9000.get_config"
-    interface = IGetConfig
 
     DATA = '<PYTHON><Platform ID="1" Action="GET_TREE" /></PYTHON>'
     rx_sub = re.compile("\n\t+\n+", re.MULTILINE | re.DOTALL)
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         config = self.http.post("/BrowseConfig", data=self.DATA, use_basic=True)
         config = self.strip_first_lines(config, 1)
         config = parseString(config)

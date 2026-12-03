@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.MSAN.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_port = re.compile(
         r"^(?P<port>\d+/\d+)\s+(?:\s+|PC|PC Mbr)\s+"
@@ -28,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         for match in self.rx_port.finditer(self.cli("show port all")):
             if (interface is not None) and (interface == match.group("port")):

@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DLinkDVGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DLinkDVGProfile]):
     name = "DLink.DVG.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(
@@ -42,7 +42,7 @@ class Script(BaseScript):
         "?.?.?": "DVG-7111S",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
         platform = platform.split(", ")
         line = len(platform) - 1
@@ -56,7 +56,7 @@ class Script(BaseScript):
             version = version.split()[2]
         return {"vendor": "DLink", "platform": platform, "version": version}
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^System MAC Address: (?P<mac>\S+)", re.MULTILINE)

@@ -2,7 +2,7 @@
 # Vendor: Zebra
 # OS:     Zebra
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZebraZebraProfile(BaseProfile):
     name = "Zebra.Zebra"
 
     pattern_more = [(rb"^--More-- ", b" ")]

@@ -1,11 +1,12 @@
 # ---------------------------------------------------------------------
 # Eltex.TAU.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_INTERFACE_NAME,
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -14,14 +15,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_MAC,
     LLDP_PORT_SUBTYPE_NAME,
 )
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexTAUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexTAUProfile]):
     name = "Eltex.TAU.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     lldp_map = {
         "interface": "local_interface",
@@ -33,7 +33,7 @@ class Script(BaseScript):
         "capability": "remote_capabilities",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         try:
             lldp = self.cli("lldpctl", cached=True)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.VoIP.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetconfig import IGetConfig
+
+from .profile import LinksysVoIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[LinksysVoIPProfile]):
     name = "Linksys.VoIP.get_config"
-    interface = IGetConfig
 
     rx_line = re.compile(r"^(Current Time:|Broadcast Bytes|{|}|table|\.|function|var|onLoad|\s+|$)")
 
-    def execute(self):
+    def execute(self) -> list[GetConfigItem] | str:
         conf = self.http.get("/")
         conf = strip_html_tags(conf)
         conf = self.cleaned_config(conf)

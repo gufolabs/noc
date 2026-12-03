@@ -6,16 +6,16 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IREPolusTarosProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IREPolusTarosProfile]):
     name = "IRE-Polus.Taros.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             sysObjID = self.snmp.get("1.3.6.1.2.1.1.2.0")  # sysObjectID
             if sysObjID == "1.3.6.1.4.1.14546.1.1.10":

@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # Brocade.FabricOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import BrocadeFabricOSProfile
 
 rx_version = re.compile(r"Fabric OS:\s+v?(?P<version>\S+)", re.MULTILINE)
 rx_platform = re.compile(r"^Part Num:\s+(?P<platform>\S+)", re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BrocadeFabricOSProfile]):
     name = "Brocade.FabricOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("version")
         vm = rx_version.search(v)
         v = self.cli("chassisshow")

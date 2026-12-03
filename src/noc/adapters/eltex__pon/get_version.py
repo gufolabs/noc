@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.PON.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EltexPONProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexPONProfile]):
     name = "Eltex.PON.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(
@@ -27,7 +27,7 @@ class Script(BaseScript):
     rx_version = re.compile(r"^Eltex PON software version\s+(?P<version>\S+\s+build\s+\d+)")
     platforms = {"10": "PON-8X"}
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         """
         # Try SNMP first
         if self.has_snmp():

@@ -10,20 +10,20 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_interface_status"
-    interface = IGetInterfaceStatus
     rx_line = re.compile(
         r"^(?P<interface>\S+\s*\d+(\/\d+)?)\s+(?P<status>up|down)\s+\d+\s+"
         r"(Unknown|Half|Full)\s+\S+\s+(copper|fiber)\s*$",
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Not tested. Must be identical in different vendors
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

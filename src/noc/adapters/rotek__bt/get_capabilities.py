@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # Rotek.BT.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import RotekBTProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[RotekBTProfile]):
     name = "Rotek.BT.get_capabilities"
     cache = True
 

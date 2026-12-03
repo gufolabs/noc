@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[Force10FTOSProfile]):
     name = "Force10.FTOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     def execute(self, **kwargs):
         if self.is_s:

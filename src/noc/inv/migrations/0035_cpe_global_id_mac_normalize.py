@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Normalize CPE global id MAC
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 from pymongo import UpdateOne
 
 # NOC modules
+from noc.core.adapters.base import MACAddressParameter
 from noc.core.migration.base import BaseMigration
-from noc.sa.interfaces.base import MACAddressParameter
 
 
 class Migration(BaseMigration):

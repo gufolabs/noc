@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_interface_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[AristaEOSProfile]):
     name = "Arista.EOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
     rx_interface_status = re.compile(
         r"^(?P<interface>\S\S[\/\d]+).+?(?P<status>connected|notconnect)"
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         v = self.cli("show interfaces status")
         for line in v.splitlines():

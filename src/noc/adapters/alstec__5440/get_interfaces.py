@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Alstec.5440.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import Alstec5440Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Alstec5440Profile]):
     name = "Alstec.5440.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^(?P<ifname>(?:br|eth|usb)\d+(?:\.\d+)?)\s+"
@@ -27,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         for match in self.rx_iface.finditer(self.cli("ifconfig")):
             ifname = match.group("ifname")

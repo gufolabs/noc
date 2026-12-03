@@ -8,6 +8,7 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.text import parse_table
 
 
@@ -17,6 +18,7 @@ def convert_string(v):
 
 class Script(GetMetricsScript):
     name = "Alstec.24xx.get_metrics"
+    interface = IGetMetrics
 
     SENSOR_OID_SCALE = {
         "1.3.6.1.4.1.27142.1.2.45.1.5.6.0": convert_string,

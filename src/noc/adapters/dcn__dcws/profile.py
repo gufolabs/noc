@@ -2,7 +2,7 @@
 # Vendor: DCN
 # OS:     DCWS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DCNDCWSProfile(BaseProfile):
     name = "DCN.DCWS"
 
     pattern_more = [(rb"^ --More-- ", b"\n")]

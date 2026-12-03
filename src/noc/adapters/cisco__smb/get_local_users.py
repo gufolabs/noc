@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[CiscoSMBProfile]):
     name = "Cisco.SMB.get_local_users"
-    interface = IGetLocalUsers
     rx_line = re.compile(r"^\s*(?P<username>\S+)\s+(?P<privilege>\d+)")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLocalUsersItem]:
         data = self.cli("show user accounts")
         r = []
         for ll in data.split("\n"):

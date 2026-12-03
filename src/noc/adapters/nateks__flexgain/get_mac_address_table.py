@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\d+\s+(?P<interface>\S+)\s+v(?P<vlan_id>\d+)\s+(?P<mac>\S+)\s+(?P<type>\S+)",
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show fdb"
         if interface is not None:
             cmd += f" grep {interface}"

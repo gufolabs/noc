@@ -9,14 +9,14 @@
 from collections.abc import Iterable
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[GenericHostProfile]):
     name = "Generic.Host.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
     HIGH_SPEED = 4294967295
     MAX_REPETITIONS = 40
@@ -163,5 +163,5 @@ class Script(BaseScript):
         """
         return speed == self.HIGH_SPEED
 
-    def execute_snmp(self, interfaces=None, **kwargs):
+    def execute_snmp(self, interfaces=None, **kwargs) -> list[GetInterfaceStatusEx]:
         return self.get_data(interfaces=interfaces)

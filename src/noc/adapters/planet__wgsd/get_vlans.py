@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Planet.WGSD.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(
         r"^\s*(?P<vlan_id>\d+)\s+(?P<name>.+?)\s+(\S+|)\s+\S+\s+\S+\s*$", re.MULTILINE
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         r = []
         for vlan, name in self.snmp.join_tables(
             mib["Q-BRIDGE-MIB::dot1qVlanFdbId"], mib["Q-BRIDGE-MIB::dot1qVlanStaticName"]
@@ -30,7 +30,7 @@ class Script(BaseScript):
             r.append({"vlan_id": vlan, "name": name})
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):
             if match.group("name") != "-":

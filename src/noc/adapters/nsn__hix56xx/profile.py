@@ -3,7 +3,7 @@
 # OS:     hiX56xx
 # sergey.sadovnikov@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class NSNhiX56xxProfile(BaseProfile):
     name = "NSN.hiX56xx"
 
     pattern_more = [(rb"^ --More-- ", b"\n")]

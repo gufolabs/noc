@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Cisco_CLI.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^hostname (?P<hostname>\S+)$", re.MULTILINE)
     #    rx_domain_name = re.compile(r"^ip domain-name (?P<domain>\S+)$",
     #                                re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> str:
         v = self.cli("show running-config | include hostname")
         match = self.rx_hostname.search(v)
         if match:

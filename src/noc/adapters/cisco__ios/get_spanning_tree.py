@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[CiscoIOSProfile]):
     name = "Cisco.IOS.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_prio = re.compile(r"^\d+\.\d+$")
 
@@ -223,7 +223,7 @@ class Script(BaseScript):
             I["interfaces"] = interfaces[I["id"]]
         return r
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         v = self.cli("show spanning-tree")
         if "Spanning tree enabled protocol ieee" in v:
             return self.process_pvst(v, proto="PVST+")

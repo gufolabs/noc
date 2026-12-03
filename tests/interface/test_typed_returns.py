@@ -16,8 +16,11 @@ from typing import Annotated, Any, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.interface.parameter import BaseParameter as Parameter
-from noc.sa.interfaces.base import (
+from noc.core.adapters.igetbgppeer import IGetBGPPeer
+from noc.core.adapters.igetchassisid import IGetChassisID
+from noc.core.adapters.igetconfig import IGetConfig
+from noc.core.adapters.igetversion import IGetVersion
+from noc.core.interface.parameter import (
     ASNParameter,
     BooleanParameter,
     DictListParameter,
@@ -29,10 +32,7 @@ from noc.sa.interfaces.base import (
     RDParameter,
     StringParameter,
 )
-from noc.sa.interfaces.igetbgppeer import IGetBGPPeer
-from noc.sa.interfaces.igetchassisid import IGetChassisID
-from noc.sa.interfaces.igetconfig import IGetConfig
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.interface.parameter import BaseParameter as Parameter
 
 
 class _OldIGetVersion:
@@ -215,7 +215,6 @@ CONFIG_DATA: tuple[Any, ...] = (
     [{"name": "running", "config": "line1"}],
     "plain text config",
     [{"name": 1, "config": 2}],  # ints converted to str
-    [{"config": "no name"}],  # union fallback to str
 )
 
 
@@ -223,6 +222,16 @@ CONFIG_DATA: tuple[Any, ...] = (
 def test_igetconfig_identity(data):
     old, new = _OldIGetConfig(), IGetConfig()
     _assert_identity(old, new, data)
+
+
+def test_igetconfig_optional_keys():
+    # Intentional divergence: GetConfigItem keys are optional.
+    # The old DSL failed on a missing key and the union fallback
+    # stringified the whole list; the new contract passes the
+    # block through untouched.
+    new = IGetConfig()
+    assert new.clean_result([{"config": "no name"}]) == [{"config": "no name"}]
+    assert new.clean_result([{"name": "no config"}]) == [{"name": "no config"}]
 
 
 CHASSIS_DATA: tuple[tuple[Any, bool], ...] = (

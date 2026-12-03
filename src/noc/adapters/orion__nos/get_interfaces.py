@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 
+from .profile import OrionNOSProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[OrionNOSProfile]):
     name = "Orion.NOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^\s*(?P<port>\d+)\s+(?P<admin_status>\S+)\s+(?P<oper_status>\S+)\s+", re.MULTILINE
@@ -146,7 +146,7 @@ class Script(BaseScript):
         except self.CLISyntaxError:
             return []
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         descr = []
         if self.is_a26:

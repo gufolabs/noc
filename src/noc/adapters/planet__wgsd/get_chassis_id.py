@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import PlanetWGSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[PlanetWGSDProfile]):
     name = "Planet.WGSD.get_chassis_id"
-    interface = IGetChassisID
     cache = True
 
     rx_mac = re.compile(r"^System MAC Address:\s+(?P<mac>\S+)$", re.MULTILINE)

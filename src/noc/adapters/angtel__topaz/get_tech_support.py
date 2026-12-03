@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igettechsupport import BaseGetTechSupport
 from noc.core.comp import smart_text
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igettechsupport import IGetTechSupport
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetTechSupport[AngtelTopazProfile]):
     name = "Angtel.Topaz.get_tech_support"
-    interface = IGetTechSupport
 
     def execute_cli(self):
         try:

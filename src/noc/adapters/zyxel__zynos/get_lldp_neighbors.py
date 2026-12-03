@@ -11,14 +11,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.validators import is_int, is_ipv4, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_summary_split = re.compile(r"^LocalPort.+?\n", re.MULTILINE | re.IGNORECASE)
     rx_s_line = re.compile(r"(?P<local_if>\d+)\s+[0-9a-f:]+\s+.+?$")
@@ -41,7 +41,7 @@ class Script(BaseScript):
         r"^\s*System Description:\s*(?P<desc>.*)", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("sh lldp info remote")

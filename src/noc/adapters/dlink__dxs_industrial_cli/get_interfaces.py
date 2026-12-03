@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # DLink.DxS_Industrial_CLI.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDxSIndustrialCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^\s*(?P<ifname>(?:Eth|vlan|mgmt_ipif |Port-channel)\S+) is (?P<admin_status>\S+),? (?:fiber |copper )?[Ll]ink status is (?P<oper_status>\S+)\s*\n"
@@ -44,7 +43,7 @@ class Script(BaseScript):
     rx_ip_mtu = re.compile(r"^\s*IP MTU is (?P<mtu>\d+) bytes\s*\n", re.MULTILINE)
     rx_ip_with_prefix = re.compile(r"\d+\.\d+\.\d+.\d+/\d+\.\d+\.\d+.\d+")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interfaces")
         has_if_range = False

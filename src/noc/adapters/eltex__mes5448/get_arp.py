@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.MES5448.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_arp"
-    interface = IGetARP
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetARPItem]:
         r = []
         for i in parse_table(self.cli("show arp")):
             if interface is not None and interface != i[2]:

@@ -1,24 +1,23 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.get_chassis_id"
     cache = True
     rx_ver = re.compile(r"^MAC address:(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
-    interface = IGetChassisID
 
     def execute(self):
         match = self.re_search(self.rx_ver, self.cli("show switch"))

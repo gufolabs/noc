@@ -20,13 +20,13 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
 from noc.inv.models.interfaceprofile import InterfaceProfile
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.platform import Platform
 from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.interfaces.base import BooleanParameter, StringParameter
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.useraccess import UserAccess

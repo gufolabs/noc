@@ -3,7 +3,7 @@
 # OS:     VRP
 # Compatible: 3.1
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class H3CVRPProfile(BaseProfile):
     name = "H3C.VRP"
 
     pattern_more = [(rb"^  ---- More ----", b" ")]
@@ -42,7 +42,7 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("GE2/0/0")
+        >>> H3CVRPProfile().convert_interface_name("GE2/0/0")
         'GigabitEthernet2/0/0'
         """
         match = self.rx_interface_name.match(s)

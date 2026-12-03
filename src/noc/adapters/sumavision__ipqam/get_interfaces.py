@@ -1,25 +1,25 @@
 # ----------------------------------------------------------------------
 # Sumavision.IPQAM.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import SumavisionIPQAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     def status(self, index):
         return self.snmp.get(f"1.3.6.1.4.1.51315.1.{index}.0", cached=True)
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         interfaces = []
 
         v = {v[0]: v[1] for v in self.snmp.get_tables(["1.3.6.1.4.1.32285.2.2.10.3008.4.2"])}

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Linksys.SPS2xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import LinksysSPS2xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_port = re.compile(
         r"^(?P<port>(?:e|g|ch)\d+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+"
@@ -74,7 +74,7 @@ class Script(BaseScript):
             return []
         return []
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         descr = []
         adm_status = []

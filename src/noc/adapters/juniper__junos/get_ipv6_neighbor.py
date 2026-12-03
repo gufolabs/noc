@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
 
     rx_line = re.compile(
         r"^(?P<ip>[0-9a-f:]+)\s+"
@@ -24,6 +24,6 @@ class Script(BaseScript):
         r"(?P<state>\S+)\s+\S+\s+\S+\s+\S+\s+(?P<interface>\S+)\s*$"
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
         cmd = "show ipv6 neighbor"
         return self.cli(cmd, list_re=self.rx_line)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
 
+from .profile import EdgeCoreESProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         s = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         oid = self.snmp.get(mib["SNMPv2-MIB::sysObjectID.0"], cached=True)
         if oid == "":
@@ -49,7 +49,7 @@ class Script(BaseScript):
     #
     # Main dispatcher
     #
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         try:
             s = self.cli("show system", cached=True)
         except self.CLISyntaxError:

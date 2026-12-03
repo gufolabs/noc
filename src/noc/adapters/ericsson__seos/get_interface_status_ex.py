@@ -6,14 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_status_ex import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+from .profile import EricssonSEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
     def get_data(self, interfaces=None):

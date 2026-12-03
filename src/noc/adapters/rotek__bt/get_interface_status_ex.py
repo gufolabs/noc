@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Rotek.BT.get_interface_status_ex
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+from .profile import RotekBTProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[RotekBTProfile]):
     name = "Rotek.BT.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
-    def execute_snmp(self, interfaces=None):
+    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
         result = []
         try:
             ifindex = self.snmp.get("1.3.6.1.2.1.2.2.1.1.1")

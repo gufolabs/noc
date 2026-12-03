@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Upvel.UP.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import UpvelUPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[UpvelUPProfile]):
     name = "Upvel.UP.get_inventory"
-    interface = IGetInventory
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "UPVEL", "part_no": v["platform"]}]
         try:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cisco.SMB.get_switchport
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,15 +10,15 @@ import re
 from time import sleep
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+
+from .profile import CiscoSMBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[CiscoSMBProfile]):
     name = "Cisco.SMB.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     rx_body = re.compile(
         r"^Port : .+Port Mode: (?P<amode>\S+).+.+NATIVE[^\d]+(?P<nvlan>\d+).+",
@@ -60,7 +60,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetSwitchportItem]:
         # Get portchannel members
         portchannels = {}  # portchannel name -> [members]
         for p in self.scripts.get_portchannel():

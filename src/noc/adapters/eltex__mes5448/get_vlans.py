@@ -9,16 +9,16 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import EltexMES5448Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

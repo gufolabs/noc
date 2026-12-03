@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import CiscoASAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[CiscoASAProfile]):
     name = "Cisco.ASA.get_portchannel"
-    interface = IGetPortchannel
 
     # Member 0 : GigabitEthernet0/2 , Full-duplex, 1000Mb/s
     rx_po2_members = re.compile(r"^\s+Member\s+\d+\s+:\s+(?P<interface>.+?)\s+")
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):
             if self.capabilities["Cisco | ASA | Security | Context | Mode"] == "multiple":

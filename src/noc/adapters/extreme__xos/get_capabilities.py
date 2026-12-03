@@ -9,12 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.text import parse_table
 
+from .profile import ExtremeXOSProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_capabilities"
 
     rx_lldp = re.compile(r"^\s*\d+(\:\d+)?\s+Enabled\s+Enabled", re.MULTILINE)

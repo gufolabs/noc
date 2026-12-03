@@ -9,6 +9,7 @@
 
 # NOC modules
 from noc.core import lldp
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.ip import IP
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
@@ -19,15 +20,14 @@ from noc.core.lldp import (
 )
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[GenericHostProfile]):
     name = "Generic.Host.get_lldp_neighbors"
     cache = True
-    interface = IGetLLDPNeighbors
 
     # Lookup from different tables if port type is `Iface alias`
     # 1 - LLDP-MIB::lldpLocPortId
@@ -106,7 +106,7 @@ class Script(BaseScript):
             r[loc_port] = addr
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",

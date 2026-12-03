@@ -1,22 +1,24 @@
 # ---------------------------------------------------------------------
 # Ericsson.SEOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EricssonSEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     INTERFACE_TYPES = {
         1: "physical",

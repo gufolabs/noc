@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GWD.GFA.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import GWDGFAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[GWDGFAProfile]):
     name = "GWD.GFA.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_version = re.compile(r"^ProductOS Version (?P<version>\S+)", re.MULTILINE)
@@ -33,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         p = self.cli("show sfp-online pon")
         u = self.cli("show sfp-online uplink")
         sfp = f"{u}{p}"

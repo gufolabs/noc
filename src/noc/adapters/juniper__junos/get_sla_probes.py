@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_sla_probes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,13 +12,13 @@ import re
 import orjson
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
+from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSLAProbes[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_sla_probes"
-    interface = IGetSLAProbes
 
     rx_res = re.compile(
         r"^\s+Owner: (?P<owner>\S+), Test: (?P<test>\S+)\s*\n"
@@ -62,7 +62,7 @@ class Script(BaseScript):
                         r[-1]["tos"] = int(t["dscp-code-points"], 2)
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetSLAProbes]:
         r = []
         try:
             v = self.cli("show configuration services rpm | display json")

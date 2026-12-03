@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_portchannel"
-    interface = IGetPortchannel
     cache = True
 
     rx_chan_line_vrp5 = re.compile(
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         """
         try:
             trunk = self.cli("display link-aggregation summary", cached=True)

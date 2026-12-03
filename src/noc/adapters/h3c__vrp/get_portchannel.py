@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,13 +10,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[H3CVRPProfile]):
     name = "H3C.VRP.get_portchannel"
-    interface = IGetPortchannel
 
     rx_po_members = re.compile(
         r"^(?P<interface>\S+):\s*\n"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r, s = [], ""
         try:
             s = self.cli("display link-aggregation member-port")

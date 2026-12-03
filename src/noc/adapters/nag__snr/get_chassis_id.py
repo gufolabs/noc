@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mib import mib
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[NAGSNRProfile]):
     name = "NAG.SNR.get_chassis_id"
-    interface = IGetChassisID
     always_prefer = "S"
 
     rx_mac = re.compile(r"^\s+\S+\s+mac\s+(\S+)\s*\n", re.MULTILINE | re.IGNORECASE)

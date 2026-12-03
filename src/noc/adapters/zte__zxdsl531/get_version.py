@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import ZTEZXDSL531Profile
 
 rx_html_ver = re.compile(r"Firmware Version\s+\S+\s+(?P<version>\S+)")
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZTEZXDSL531Profile]):
     name = "ZTE.ZXDSL531.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.access_profile.scheme == self.TELNET:
             v = self.cli("swversion show")
             _platform, version = v.split()

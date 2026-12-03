@@ -5,22 +5,20 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from collections import defaultdict
 from contextlib import suppress
 
 # NOC modules
-# from noc.core.script.base import BaseScript
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IskratelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IskratelMSANProfile]):
     name = "Iskratel.MSAN.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 240
 
     rx_if_pvc = re.compile(
@@ -78,7 +76,7 @@ class Script(BaseScript):
                     result[ifname]["tagged_vlans"].append(v["vlan_id"])
         return result
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         pch = self.scripts.get_portchannel()
         switchports = self.get_switchport_cli()
         pvc = []

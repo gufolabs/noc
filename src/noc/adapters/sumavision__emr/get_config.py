@@ -13,8 +13,7 @@ from pathlib import Path
 from xml.dom.minidom import parseString
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
 
 confdir = "para"
 path_to_temp_files = "/tmp/noc"
@@ -43,11 +42,13 @@ def clear_dir(path):
     p.rmdir()
 
 
-class Script(BaseScript):
-    name = "Sumavision.EMR.get_config"
-    interface = IGetConfig
+from .profile import SumavisionEMRProfile
 
-    def execute(self, **kwargs):
+
+class Script(BaseGetConfig[SumavisionEMRProfile]):
+    name = "Sumavision.EMR.get_config"
+
+    def execute(self, **kwargs) -> list[GetConfigItem] | str:
         try:
             host = self.access_profile.address
             login = self.access_profile.user

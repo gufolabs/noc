@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     RG
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EltexRGProfile(BaseProfile):
     name = "Eltex.RG"
 
     pattern_username = rb"^\S+ [Ll]ogin:"

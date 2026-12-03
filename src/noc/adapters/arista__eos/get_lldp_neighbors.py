@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Arista.EOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import AristaEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AristaEOSProfile]):
     name = "Arista.EOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_isep = re.compile(r"^Interface\s+", re.MULTILINE)
     rx_nsep = re.compile(r"^\s+Neighbor\s+", re.MULTILINE)
@@ -30,7 +30,7 @@ class Script(BaseScript):
 
     rx_caps = re.compile(r"^\s+Enabled Capabilities:\s+(?P<caps>[^\n]+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         def unq(s):
             if s and s.startswith('"') and s.endswith('"'):
                 return s[1:-1]

@@ -1,19 +1,21 @@
 # ---------------------------------------------------------------------
 # Zyxel.MSAN.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 from .oidrules.slot import SlotRule
 
 
 class Script(GetMetricsScript):
     name = "Zyxel.MSAN.get_metrics"
+    interface = IGetMetrics
     OID_RULES = [SlotRule]
 
     @metrics(["Object | MAC | TotalUsed"], access="S")  # SNMP version

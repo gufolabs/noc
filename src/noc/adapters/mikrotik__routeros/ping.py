@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # MikroTik.RouterOS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s*sent=(?P<sent>\d+) received=(?P<received>\d+) "
@@ -28,7 +27,7 @@ class Script(BaseScript):
         r"^\s*sent=(?P<sent>\d+) received=(?P<received>\d+) packet-loss=\d+%", re.MULTILINE
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"/ping {address}"
         if count:
             cmd += f" count={int(count)}"

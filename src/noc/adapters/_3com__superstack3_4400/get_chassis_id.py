@@ -1,19 +1,19 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3_4400.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import _3ComSuperStack34400Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[_3ComSuperStack34400Profile]):
     name = "3Com.SuperStack3_4400.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     def execute(self):
         v = self.profile.get_hardware(self)

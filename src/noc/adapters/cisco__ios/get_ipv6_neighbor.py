@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_ipv6_neighbor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetipv6neighbor import IGetIPv6Neighbor
+from noc.core.adapters.igetipv6neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIPv6Neighbor[CiscoIOSProfile]):
     name = "Cisco.IOS.get_ipv6_neighbor"
-    interface = IGetIPv6Neighbor
 
     rx_line = re.compile(
         r"^(?P<ip>[0-9a-fA-F:\.]+)\s+"
@@ -33,7 +33,7 @@ class Script(BaseScript):
         "PROBE": "probe",
     }
 
-    def execute_cli(self, vrf=None, **kwargs):
+    def execute_cli(self, vrf=None, **kwargs) -> list[GetIPv6NeighborItem]:
         # Get states
         cmd = "show ipv6 neighbor"
         r = self.cli(cmd, list_re=self.rx_line)

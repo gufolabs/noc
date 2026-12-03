@@ -2,7 +2,7 @@
 # Vendor: Extreme
 # OS:     Summit200
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.validators import is_int
 
 
-class Profile(BaseProfile):
+class ExtremeSummit200Profile(BaseProfile):
     name = "Extreme.Summit200"
 
     pattern_prompt = rb"^(?P<hostname>\S+)\:\d+ #"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AcmePacket.NetNet.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import AcmePacketNetNetProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[AcmePacketNetNetProfile]):
     name = "AcmePacket.NetNet.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_snmp_version = re.compile(r"Acme Packet\s+(?P<platform>\S+\s\d+)\s(?P<version>.+)")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match = self.rx_snmp_version.search(v)
         if match:

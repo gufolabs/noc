@@ -5,23 +5,22 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZebraZebraProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZebraZebraProfile]):
     name = "Zebra.Zebra.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"^(?P<platfrom>\S+)\s+(?P<version>\S+)\s+", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         return {

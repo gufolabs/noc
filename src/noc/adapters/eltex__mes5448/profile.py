@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     MES5448
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Python modules
@@ -24,7 +24,7 @@ def render_regexp(oid, value):
         return int(float(match.group("cpu60sec")))
 
 
-class Profile(BaseProfile):
+class EltexMES5448Profile(BaseProfile):
     name = "Eltex.MES5448"
 
     pattern_more = [(rb"--More-- or \(q\)uit", b" ")]

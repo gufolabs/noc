@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^vlan \d+\s+(?P<interface>\S+)\s+"
         r"(?P<ip>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+"
@@ -24,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show arp")):
             if (interface is not None) and (interface != match.group("interface")):

@@ -1,29 +1,28 @@
 # ---------------------------------------------------------------------
 # Sencore.Probe.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import SencoreProbeProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[SencoreProbeProfile]):
     name = "Sencore.Probe.get_version"
-    interface = IGetVersion
 
     rx_version = re.compile(
         r"<software_version>(?P<data>.*?)</software_version>", re.MULTILINE | re.DOTALL
     )
     rx_platform = re.compile(r"<product>(?P<data>.*?)</product>", re.MULTILINE | re.DOTALL)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         platform = "Probe"
         version = "---"
 

@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # NSN.TIMOS..get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_dom_status"
-    interface = IGetDOMStatus
 
-    def execute_snmp(self, interface=None, **kwargs):
+    def execute_snmp(self, interface=None, **kwargs) -> list[GetDOMStatusItem]:
         r = []
         names = {v: k for k, v in self.scripts.get_ifindexes(name_oid="IF-MIB::ifName").items()}
         for (

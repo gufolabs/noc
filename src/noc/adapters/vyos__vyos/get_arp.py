@@ -6,17 +6,19 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetarp import IGetARP
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_arp"
-    interface = IGetARP
     always_prefer = "S"
 
-    def execute_cli(self, interface=None):
+    def execute_cli(self, interface=None) -> list[GetARPItem]:
         cmd = "show arp"
         if interface is not None:
             cmd += f"interface {interface}"

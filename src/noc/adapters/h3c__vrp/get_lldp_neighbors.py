@@ -5,18 +5,21 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors, MACAddressParameter
+from noc.core.adapters.igetlldpneighbors import (
+    BaseGetLLDPNeighbors,
+    GetLLDPNeighbors,
+    MACAddressParameter,
+)
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[H3CVRPProfile]):
     name = "H3C.VRP.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     #
     # Other (3.03 and newer)
@@ -26,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         if self.is_old_version:
             # No lldp on 3.02 and older
             raise self.NotSupportedError

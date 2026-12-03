@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ECIHiFOCuSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
     name = "ECI.HiFOCuS.get_interfaces"
-    interface = IGetInterfaces
     reuse_cli_session = False
     keep_cli_session = False
     always_prefer = "S"
@@ -108,7 +108,7 @@ class Script(BaseScript):
                 interfaces[ifname]["subinterfaces"][0]["enabled_afi"] = ["IPv4"]
         return interfaces
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         for oid, name in self.snmp.getnext(mib["IF-MIB::ifDescr"]):
             ifindex = int(oid.split(".")[-1])
@@ -137,7 +137,7 @@ class Script(BaseScript):
         interfaces.update(self.get_l3_interfaces())
         return [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         # "EXISTSH ALL"
         interfaces = {}
         # boards = self.profile.get_boards(self)

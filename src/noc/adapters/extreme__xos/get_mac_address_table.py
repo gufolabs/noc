@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Extreme.XOS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_mac_address_table"
-    interface = IGetMACAddressTable
     TIMEOUT = 1900
 
     rx_line = re.compile(
@@ -25,7 +24,7 @@ class Script(BaseScript):
         r"(?P<interfaces>\d+(\:\d+)?)(?:\S+)?$"
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show fdb"
         if mac is not None:
             cmd += f" {self.profile.convert_mac(mac)}"

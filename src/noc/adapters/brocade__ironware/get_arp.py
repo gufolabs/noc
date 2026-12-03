@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import BrocadeIronWareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[BrocadeIronWareProfile]):
     name = "Brocade.IronWare.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^\d+\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+(?P<type>\S+)\s+\d+\s+(?P<interface>\S+)",
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         s = self.cli("show arp")
         r = []
         for match in self.rx_line.finditer(s):

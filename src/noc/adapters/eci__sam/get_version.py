@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ECI.SAM.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ECISAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ECISAMProfile]):
     name = "ECI.SAM.get_version"
     cache = True
-    interface = IGetVersion
     reuse_cli_session = False
     keep_cli_session = False
 
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         match = self.rx_ver.search(self.cli("ver"))
         if not match:
             version = "None"

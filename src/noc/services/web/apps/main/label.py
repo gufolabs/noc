@@ -13,10 +13,10 @@ from collections import defaultdict
 from django.http import HttpRequest
 
 # NOC modules
+from noc.core.adapters.base import ColorParameter
 from noc.core.i18n import t
 from noc.main.models.label import Label
 from noc.models import LABEL_MODELS
-from noc.sa.interfaces.base import ColorParameter
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

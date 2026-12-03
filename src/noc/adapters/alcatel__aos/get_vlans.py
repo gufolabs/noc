@@ -9,8 +9,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import AlcatelAOSProfile
 
 rx_vlan_line = re.compile(
     r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+o(?:n|ff)\s+(?P<name>\S+(?:\s+\S+)*)\s*$"
@@ -18,11 +19,10 @@ rx_vlan_line = re.compile(
 rx_vlan1_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+(?P<name>\S+(?:\s+\S+)*)\s*$")
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for l in vlans.split("\n"):

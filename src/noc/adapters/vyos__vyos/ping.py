@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[VyOSVyOSProfile]):
     name = "VyOS.VyOS.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted, (?P<success>\d+) received, "
@@ -29,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {count}"

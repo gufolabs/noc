@@ -1,19 +1,21 @@
 # ---------------------------------------------------------------------
 # STerra.Gate.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import STerraGateProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[STerraGateProfile]):
     name = "STerra.Gate.get_interfaces"
-    interface = IGetInterfaces
 
     def clean_iftype(self, ifname, ifindex):
         iftype = self.snmp.get(mib["IF-MIB::ifType", ifindex], cached=True)

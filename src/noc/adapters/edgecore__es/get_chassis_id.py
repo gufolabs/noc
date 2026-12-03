@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # EdgeCore.ES.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_chassis_id"
     cache = True
-    interface = IGetChassisID
     rx_mac_4626 = re.compile(r"\d+\s+(?P<id>\S+).*?System\s+CPU", re.IGNORECASE | re.MULTILINE)
     rx_mac_3528mv2 = re.compile(
         r"\sMAC\sAddress\s+\(Unit\s\d\)\s+:\s+(?P<id>\S+)", re.IGNORECASE | re.MULTILINE

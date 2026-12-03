@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[HP1910Profile]):
     name = "HP.1910.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(
         r"^\s*LLDP neighbor-information of port \d+\[(?P<interface>\S+)\]:.\s+Neighbor index\s+:\s+\d+.\s+"
@@ -30,7 +30,7 @@ class Script(BaseScript):
         r"^\s+System capabilities enabled\s+:\s+(?P<capabilities>\S+)\s*", re.DOTALL | re.MULTILINE
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         lldp = self.cli("display lldp neighbor-information")

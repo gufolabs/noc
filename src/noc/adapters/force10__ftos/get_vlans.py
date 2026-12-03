@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import operator
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[Force10FTOSProfile]):
     name = "Force10.FTOS.get_vlans"
-    interface = IGetVlans
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         oids = {}
         # Get OID -> VLAN ID mapping
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.2.1.3", bulk=True):  # dot1qVlanFdbId
@@ -32,5 +32,5 @@ class Script(BaseScript):
             result.append({"vlan_id": int(oids[o]), "name": v.strip()})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         return [{"vlan_id": x[0], "name": x[1]} for x in parse_table(self.cli("show vlan brief"))]

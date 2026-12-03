@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     LTP-16N
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EltexLTP16NProfile(BaseProfile):
     name = "Eltex.LTP16N"
 
     # pattern_username = rb"(?<!Last>)([Uu]ser ?[Nn]ame|[Ll]ogin): ?"

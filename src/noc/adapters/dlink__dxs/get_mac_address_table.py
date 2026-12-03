@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,13 +18,13 @@ from noc.adapters.dlink__dxs.profile import (
     DGS3600,
     DGS3620,
 )
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[DLinkDxSProfile]):
     name = "DLink.DxS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"^\s*(?P<vlan_id>\d+)\s+(\S+\s+)?"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None):
+    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         if mac is not None:
             mac = mac.lower()
         iface_name = self.scripts.get_ifindexes()
@@ -89,7 +89,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show fdb"
         if mac is not None:
             cmd += f" mac_address {mac}"

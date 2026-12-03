@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # Iskratel.ESCOM.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.iping import BasePing, Ping
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.iping import IPing
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.ping"
-    interface = IPing
     rx_result1 = re.compile(
         r"(?P<count>\d+) packets transmitted, (?P<success>\d+) packets received, \d+% packet loss\n"
         r"round-trip \(ms\) min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)",
@@ -27,7 +26,9 @@ class Script(BaseScript):
         r"(?P<count>\d+) packets transmitted, (?P<success>\d+) packets received, \d+% packet loss"
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         if is_ipv4(address):
             cmd = f"ping ip {address}"
         elif is_ipv6(address):

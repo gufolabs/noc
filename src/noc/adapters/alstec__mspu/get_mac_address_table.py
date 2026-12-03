@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alstec.MSPU.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import AlstecMSPUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[AlstecMSPUProfile]):
     name = "Alstec.MSPU.get_mac_address_table"
-    interface = IGetMACAddressTable
     cache = True
 
     rx_line = re.compile(
         r"^\s*(?P<port_no>\d+)\s+(?P<mac>\S+)\s+(?P<cpu>yes|no)\s+\d+\.\d+", re.MULTILINE
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         v = self.scripts.get_arp()
         if not v:

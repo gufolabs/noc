@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_dom_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_dom_status"
-    interface = IGetDOMStatus
     rx_xcvr = re.compile(
         r"(?P<interface>Ethernet\S+)\n.+\s+Temperature"
         r"\s+(?P<temp_c>\S+).+\n\s+Voltage\s+(?P<voltage_v>\S+).+\n\s+"
@@ -25,7 +24,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetDOMStatusItem]:
         cmd = "show interface transceiver details | no-more"
         if interface is not None:
             cmd = f"show interface {interface} transceiver details"

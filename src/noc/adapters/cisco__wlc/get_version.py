@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.WLC.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import CiscoWLCProfile
 
 rx_ver = re.compile(r"^Product Version\.+\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL)
 rx_inv = re.compile(r"^PID:\s+(?P<platform>\S+)\,", re.MULTILINE | re.DOTALL)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoWLCProfile]):
     name = "Cisco.WLC.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show sysinfo")
         match = rx_ver.search(v)
         version = match.group("version")
@@ -31,7 +31,7 @@ class Script(BaseScript):
         platform = match.group("platform")
         return {"vendor": "Cisco", "platform": platform, "version": version}
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         version = self.snmp.get(mib["AIRESPACE-SWITCHING-MIB::agentInventoryProductVersion", 0])
         platform = self.snmp.get(mib["AIRESPACE-SWITCHING-MIB::agentInventoryMachineModel", 0])
         return {"vendor": "Cisco", "platform": platform, "version": version}

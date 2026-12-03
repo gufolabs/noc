@@ -14,19 +14,19 @@ from django.http import HttpRequest
 # NOC modules
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
-from noc.core.i18n import t
-from noc.core.mx import NOTIFICATION_METHODS
-from noc.main.models.messageroute import MessageRoute
-from noc.main.models.notificationgroup import NotificationGroup
-from noc.main.models.template import Template
-from noc.main.models.timepattern import TimePattern
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     DateTimeParameter,
     ListOfParameter,
     ModelParameter,
     StringParameter,
     UnicodeParameter,
 )
+from noc.core.i18n import t
+from noc.core.mx import NOTIFICATION_METHODS
+from noc.main.models.messageroute import MessageRoute
+from noc.main.models.notificationgroup import NotificationGroup
+from noc.main.models.template import Template
+from noc.main.models.timepattern import TimePattern
 from noc.services.web.base.extapplication import PermitLogged
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 

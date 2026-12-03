@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # 3Com.SuperStack3.get_mac_address_table
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import _3ComSuperStack3Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[_3ComSuperStack3Profile]):
     name = "3Com.SuperStack3.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_line = re.compile(
         r"Unit\s+(?P<unit>\d+)\s+Port\s+(?P<port>\d+)\s+"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         r = []
         cmd = "bridge addressDatabase"
         if interface is not None:

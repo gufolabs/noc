@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_interfaces"
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<interface>.+?)\s+is\s+(?P<admin_status>up|down),\s+line\s+protocol\s+is\s+(?P<oper_status>up|down)",
@@ -32,7 +32,7 @@ class Script(BaseScript):
         r"untagged|(?P<from>\w+\s[0-9\.\/]+)(?P<to>\sto\s[0-9\.\/]+)?", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         portchannel_members = {}  # member -> (portchannel, type)
         for pc in self.scripts.get_portchannel():
             i = pc["interface"]

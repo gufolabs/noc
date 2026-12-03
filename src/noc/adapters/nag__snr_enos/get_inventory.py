@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR_eNOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import NAGSNReNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[NAGSNReNOSProfile]):
     name = "NAG.SNR_eNOS.get_inventory"
-    interface = IGetInventory
 
     rx_media_type = re.compile(
         r"ge(?P<port>\S+) transceiver detail information:\n"
@@ -50,7 +50,7 @@ class Script(BaseScript):
         "Dec": "12",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         s = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")

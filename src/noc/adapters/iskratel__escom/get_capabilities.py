@@ -10,12 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.text import parse_table
 
+from .profile import IskratelESCOMProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_capabilities"
     cache = True
 

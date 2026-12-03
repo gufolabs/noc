@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZyxelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZyxelMSANProfile]):
     name = "Zyxel.MSAN.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver1 = re.compile(
@@ -52,7 +52,7 @@ class Script(BaseScript):
     )
     rx_chips = re.compile(r"^\s*(?P<platform>\S+?)(/\S+)?\s+")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         slots = self.profile.get_slots_n(self)
         try:
             c = self.cli("sys version", cached=True)

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_inventory"
-    interface = IGetInventory
 
     rx_serial = re.compile(r"^\s+Serial number: (?P<serial>\S+)", re.MULTILINE)
     rx_slot = re.compile(
@@ -30,7 +30,7 @@ class Script(BaseScript):
     rx_gpon_rev = re.compile(r"^\s*SFP vendor revision:\s+(.+)\n", re.MULTILINE)
     rx_sep = re.compile(r"\s\s+")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         res = [
             {
                 "type": "CHASSIS",

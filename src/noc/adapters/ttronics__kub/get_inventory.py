@@ -6,13 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+# NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory
+
+from .profile import TtronicsKUBProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[TtronicsKUBProfile]):
     name = "Ttronics.KUB.get_inventory"
-    interface = IGetInventory
 
     nano_input_config_map = {
         0: {

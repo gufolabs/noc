@@ -11,15 +11,15 @@ from collections import defaultdict
 from typing import Any
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import NAGSNRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NAGSNRProfile]):
     name = "NAG.SNR.get_interfaces"
     cache = True
-    interface = IGetInterfaces
     MAX_REPETITIONS = 10
     MAX_TIMEOUT = 10
 
@@ -191,7 +191,7 @@ class Script(BaseScript):
         )
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         if self.is_foxgate_cli:
             return self.get_interfaces_foxgatecli()

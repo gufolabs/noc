@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexLTEProfile]):
     name = "Eltex.LTE.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mac1 = re.compile(r"^Port (?P<port>\d+) MAC address: (?P<mac>\S+)", re.MULTILINE)
     rx_mac2 = re.compile(r"MAC address:\s*\n^\s+(?P<mac>\S+)", re.MULTILINE)
@@ -76,7 +76,7 @@ class Script(BaseScript):
             iface["subinterfaces"][0]["tagged_vlans"] = tagged
         return iface
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         macs = {}
         tagged_vlans = {}

@@ -9,20 +9,23 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetdot11associations import (
+    BaseGetDot11Associations,
+    GetDot11AssociationsItem,
+)
 from noc.core.text import strip_html_tags
-from noc.sa.interfaces.igetdot11associations import IGetDot11Associations
+
+from .profile import ZTEZXDSL531Profile
 
 rx_mac = re.compile(
     "(?P<mac>[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2})"
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetDot11Associations[ZTEZXDSL531Profile]):
     name = "ZTE.ZXDSL531.get_dot11_associations"
-    interface = IGetDot11Associations
 
-    def execute(self):
+    def execute(self) -> list[GetDot11AssociationsItem]:
         if self.access_profile.scheme == self.TELNET:
             v = self.cli("wlctl authe_sta_list")
         elif self.access_profile.scheme == self.HTTP:

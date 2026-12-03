@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # GWD.GFA.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import GWDGFAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[GWDGFAProfile]):
     name = "GWD.GFA.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+\d+\s+\S+\s+\d+\s+(?P<interface>\S+)\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self, vrf=None):
+    def execute_cli(self, vrf=None) -> list[GetARPItem]:
         r = []
         v = self.cli("show arp")
         r.extend(match.groupdict() for match in self.rx_line.finditer(v))

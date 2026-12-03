@@ -11,10 +11,12 @@
 # NOC modules
 from noc.adapters.generic__host.get_metrics import MetricConfig, metrics
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 
 
 class Script(GetMetricsScript):
     name = "Eltex.MES.get_metrics"
+    interface = IGetMetrics
 
     QOS_OIDS_MAP = {
         # oid, type, scale

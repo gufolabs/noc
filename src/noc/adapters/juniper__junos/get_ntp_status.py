@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_license
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_ntp_status import Script as BaseScript
-from noc.sa.interfaces.igetntpstatus import IGetNTPStatus
+from noc.core.adapters.igetntpstatus import BaseGetNTPStatus, GetNTPStatus
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetNTPStatus[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_ntp_status"
-    interface = IGetNTPStatus
 
     rx_line = re.compile(
         r"^(?P<status> |x|\.|-|\+|#|\*|o)(?P<address>\S+)\s+(?P<refid>\S+)\s+\S+\s+(?P<stratum>\d+)\s+(?P<peer_type>\S+)(\s+\S+){6}$",
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetNTPStatus]:
         r = []
         for match in self.rx_line.finditer(self.cli("show ntp associations")):
             assoc_status = match.group("status")

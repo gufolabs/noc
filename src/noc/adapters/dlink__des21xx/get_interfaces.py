@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.get_interfaces"
-    interface = IGetInterfaces
     rx_swi = re.compile(
         r"IP Address:(?P<ip>\S+)\s*\nSubnet mask:(?P<mask>\S+)\s*\n"
         r".+?MAC address:(?P<mac>\S+)\s*\n",
@@ -25,7 +24,7 @@ class Script(BaseScript):
     )
     rx_mv = re.compile(r"MANAGEMENT VLAN:\s+(?P<mv>\d+)", re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         sw = self.scripts.get_switchport()
         ports = self.scripts.get_interface_status()
         mv = self.rx_mv.search(self.cli("show vlan", cached=True))

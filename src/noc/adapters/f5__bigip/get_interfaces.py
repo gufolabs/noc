@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,14 +10,14 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import f5BIGIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[f5BIGIPProfile]):
     name = "f5.BIGIP.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_self = re.compile(r"^net self \S+ {", re.MULTILINE | re.DOTALL)
     rx_self_a = re.compile(
@@ -31,7 +31,7 @@ class Script(BaseScript):
             r[k.strip()] = v
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get self ip
         addresses = defaultdict(list)
         v = self.cli("list /net self")

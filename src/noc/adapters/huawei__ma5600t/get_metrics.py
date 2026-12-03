@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5600T.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,6 +16,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.script.metrics import scale
@@ -29,6 +30,7 @@ SNMP_UNKNOWN_VALUE = 2147483647
 
 class Script(GetMetricsScript):
     name = "Huawei.MA5600T.get_metrics"
+    interface = IGetMetrics
 
     OID_RULES = [GponPortsRule, HWSlots]
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.ASA.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import CiscoASAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[CiscoASAProfile]):
     name = "Cisco.ASA.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^Name:\s*\"(?P<name>[^\"]+)\", DESCR:\s*\"(?P<descr>[^\"]+)\"\n"
@@ -24,7 +24,7 @@ class Script(BaseScript):
     )
     rx_trans = re.compile(r"((?:100|1000|10G)BASE\S+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):
             if self.capabilities["Cisco | ASA | Security | Context | Mode"] == "multiple":

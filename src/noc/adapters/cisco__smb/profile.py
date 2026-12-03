@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class CiscoSMBProfile(BaseProfile):
     name = "Cisco.SMB"
 
     pattern_more = [(rb"^More:", b" "), (rb"^Overwrite file \[startup-config\]", b"y")]

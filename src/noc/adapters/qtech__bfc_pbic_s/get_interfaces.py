@@ -1,21 +1,21 @@
 # ----------------------------------------------------------------------
 # Qtech.BFC_PBIC_S.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import QtechBFCPBICSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[QtechBFCPBICSProfile]):
     name = "Qtech.BFC_PBIC_S.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         mac = self.snmp.get("1.3.6.1.3.55.1.2.2.0")
 
         return [

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EltexESRProfile]):
     name = "Eltex.ESR.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -31,7 +31,7 @@ class Script(BaseScript):
 
     rx_ver_snmp = re.compile(r"^(?P<version>.*) \((date|\d+-\d+-\d+)")
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         c = self.scripts.get_system()
         match = self.rx_ver.search(c)
         return {
@@ -44,7 +44,7 @@ class Script(BaseScript):
             },
         }
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         hw = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 680000])
         version = self.snmp.get(mib["ENTITY-MIB::entPhysicalFirmwareRev", 680000])
         match = self.rx_ver_snmp.search(version)

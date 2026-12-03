@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alcatel.OS62xx.get_chassis_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^System MAC Address:\s+(?P<mac>\S+)", re.MULTILINE)
 

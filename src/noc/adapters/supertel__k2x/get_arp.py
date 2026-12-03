@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[SupertelK2XProfile]):
     name = "Supertel.K2X.get_arp"
-    interface = IGetARP
     cache = True
 
     rx_line = re.compile(
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         """
         # Try SNMP first

@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import MikroTikRouterOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_version"
     cache = True
-    interface = IGetVersion
 
     # Some versions of Mikrotik return parameter values in quotes
     rx_ver = re.compile(r"^\s+version: (?P<q>\"?)(?P<version>.*)(?P=q)\s*\n", re.MULTILINE)
@@ -29,7 +29,7 @@ class Script(BaseScript):
     rx_boot = re.compile(r"^\s+current-firmware: (?P<q>\"?)(?P<boot>\S+?)(?P=q)\s*\n", re.MULTILINE)
     rx_platform_snmp = re.compile(r"RouterOS\s+(?P<platform>.*)")
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("/system resource print")
         version = self.rx_ver.search(v).group("version")
         if " " in version:
@@ -54,7 +54,7 @@ class Script(BaseScript):
                 r["attributes"]["Arch"] = arch
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         try:
             p = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:

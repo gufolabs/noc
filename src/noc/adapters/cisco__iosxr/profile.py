@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class CiscoIOSXRProfile(BaseProfile):
     name = "Cisco.IOSXR"
 
     pattern_more = [(rb"^ --More--", b"\r")]

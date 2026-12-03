@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # SKS.SKS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[SKSSKSProfile]):
     name = "SKS.SKS.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_e1_part_no = re.compile(r"^sysType\s+(?P<part_no>.+?)\s*\n", re.MULTILINE)
@@ -56,7 +56,7 @@ class Script(BaseScript):
                 ]
         return []
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         v = self.cli("show version", cached=True)
         if "Unit" in v:
             stack = {}

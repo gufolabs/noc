@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_switchport"
     cache = True
-    interface = IGetSwitchport
 
     rx_cont = re.compile(r",\s*$\s+", re.MULTILINE)
     rx_line = re.compile(r"\n+Name:\s+", re.MULTILINE)
@@ -58,7 +58,7 @@ class Script(BaseScript):
             )
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         try:
             v = self.cli("show interface switchport")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.DCMD9902.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoDCMProfile
 
 rx_version = re.compile(r"BUILD=(?P<ver>.*?)$", re.DOTALL | re.MULTILINE)
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoDCMProfile]):
     name = "Cisco.DCM.get_version"
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         version = ""
         data = self.cli("cat /app/bin/versions")
         match = rx_version.search(data)

@@ -10,8 +10,9 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZyxelZyNOSProfile
 
 #
 # SNMP OIDs to get FW version for some platforms
@@ -37,17 +38,16 @@ FW_OIDS = {
 }
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_fwver = re.compile(r"^ZyNOS F/W Version\s+:\s+V?(?P<version>\S+).+$", re.MULTILINE)
     rx_platform = re.compile(r"^Product Model\s+:\s+(?P<platform>\S+)$", re.MULTILINE)
     rx_prom = re.compile(r"^Bootbase Version\s+:\s+V?(?P<bootprom>\S+).+$", re.MULTILINE)
     rx_serial = re.compile(r"^Serial Number\s+:\s+V?(?P<serial>\S+).+$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         r = {"vendor": "Zyxel", "version": "Unsupported", "platform": "Unsupported"}
         attributes = {}
         cmd = self.cli("show system-information", cached=True)

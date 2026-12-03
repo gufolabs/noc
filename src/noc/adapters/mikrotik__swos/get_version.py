@@ -9,16 +9,16 @@
 import codecs
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import MikroTikSwOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         sys_info = self.profile.parseBrokenJson(self.http.get("/sys.b", cached=True, eof_mark=b"}"))
         return {
             "vendor": "MikroTik",

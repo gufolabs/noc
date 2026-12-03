@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import IskratelVOIPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[IskratelVOIPProfile]):
     name = "Iskratel.VOIP.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+\S+\s*\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         return [match.groupdict() for match in self.rx_line.finditer(self.cli("show arp"))]

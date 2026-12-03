@@ -10,21 +10,22 @@ import operator
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import OpticinOSProfile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[OpticinOSProfile]):
     name = "Opticin.OS.get_vlans"
     cache = True
-    interface = IGetVlans
     rx_vlan_line = re.compile(
         r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S*\s+\S*)",
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetVlansItem]:
         oids = {}
         # Get OID -> VLAN ID mapping
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.2.1.3", bulk=True):  # dot1qVlanFdbId
@@ -38,7 +39,7 @@ class Script(BaseScript):
             result.append({"vlan_id": int(oids[o]), "name": v.strip().rstrip("\x00")})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return [
             {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}

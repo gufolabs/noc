@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_version"
-    interface = IGetVersion
     cache = True
 
     # Version until ROS_4.15.1086.ISCOM2128EA-MA-AC.002.20151224
@@ -171,7 +171,7 @@ class Script(BaseScript):
         return match.groupdict()
 
     # NPK Rotek some Chinese vendor
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         vendor = "Raisecom"
         if self.rx_ver_rotek.search(v):

@@ -5,18 +5,17 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^\s*Packets: Sent =\s*(?P<count>\d+), Received =\s*(?P<success>\d+), Lost =\s*\d+",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
@@ -30,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self, address, count=None):
+    def execute(self, address, count=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" times {int(count)}"

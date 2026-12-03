@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_mode = re.compile(r"^Standard\s+:\s+IEEE (?P<mode>\S+)", re.MULTILINE)
     rx_inst_id = re.compile(r"^#+ Instance (?P<inst_id>\d+) #+", re.MULTILINE)
@@ -31,7 +31,7 @@ class Script(BaseScript):
     rx_p2p = re.compile(r"^Link type\s+: (?P<p2p>.+)$", re.MULTILINE)
     rx_mst_conf = re.compile(r"Name\s+(?P<name>\S+)\nRevision\s+(?P<rev>\d+)")
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         def q_port(s):
             if "." in s:
                 x, y = [int(k) for k in s.split(".")]

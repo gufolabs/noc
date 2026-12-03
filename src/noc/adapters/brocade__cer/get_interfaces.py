@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BrocadeCERProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BrocadeCERProfile]):
     name = "Brocade.CER.get_interfaces"
-    interface = IGetInterfaces
     rx_sh_int = re.compile(
         "^(?P<interface>.+?)\\s+is\\s+(?P<admin_status>up|down),\\s+line\\s+protocol\\s+is\\s+(?P<oper_status>up|down)",
         re.MULTILINE | re.IGNORECASE,
@@ -33,7 +33,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         rip = []
         try:
             c = self.cli("show ip rip int | inc ^Interface")

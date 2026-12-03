@@ -9,16 +9,16 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import HP1905Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[HP1905Profile]):
     name = "HP.1905.get_arp"
-    interface = IGetARP
     cache = True
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

@@ -14,10 +14,7 @@ from django.db.models.fields import BooleanField, CharField, FloatField, Integer
 from django.db.utils import IntegrityError
 
 # NOC modules
-from noc.core.comp import smart_text
-from noc.core.model.fields import TextArrayField
-from noc.core.validators import is_int
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     FloatParameter,
     IntParameter,
@@ -26,6 +23,9 @@ from noc.sa.interfaces.base import (
     StringListParameter,
     TagsParameter,
 )
+from noc.core.comp import smart_text
+from noc.core.model.fields import TextArrayField
+from noc.core.validators import is_int
 
 
 class ModelInline[T: type[Model]]:

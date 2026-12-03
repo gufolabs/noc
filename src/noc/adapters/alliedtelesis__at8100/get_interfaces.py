@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8100.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlliedTelesisAT8100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlliedTelesisAT8100Profile]):
     name = "AlliedTelesis.AT8100.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_interface = re.compile(
         r"^Interface (?P<ifname>port\S+)\s*\n"
@@ -32,7 +32,7 @@ class Script(BaseScript):
         r"^(?P<ifname>vlan\d+)\s+(?P<ip>\S+)\s+admin (?P<admin_status>up|down).+\n", re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         v = self.cli("show interface")
         ifaces = []
         for match in self.rx_interface.finditer(v):

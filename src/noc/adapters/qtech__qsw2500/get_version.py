@@ -1,21 +1,21 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2500.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import QtechQSW2500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQSW2500Profile]):
     name = "Qtech.QSW2500.get_version"
-    interface = IGetVersion
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
         match = self.profile.rx_ver.search(ver)
         return {

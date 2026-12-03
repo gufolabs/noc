@@ -12,6 +12,7 @@ from contextlib import suppress
 from pymongo.errors import PyMongoError
 
 # NOC modules
+from noc.core.adapters.base import MACAddressParameter
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,
     LLDP_CHASSIS_SUBTYPE_MAC,
@@ -28,7 +29,6 @@ from noc.core.validators import is_int, is_ipv4
 from noc.inv.models.interface import Interface
 from noc.inv.models.macblacklist import MACBlacklist
 from noc.inv.models.subinterface import SubInterface
-from noc.sa.interfaces.base import MACAddressParameter
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 

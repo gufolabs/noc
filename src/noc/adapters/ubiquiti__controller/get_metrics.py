@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.Controller.get_metrics
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,6 +11,7 @@ import time
 # NOC modules
 from noc.adapters.generic__host.get_metrics import ProfileMetricConfig
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 
 NS = 1_000_000_000
@@ -22,6 +23,7 @@ class Script(GetMetricsScript):
     """
 
     name = "Ubiquiti.Controller.get_metrics"
+    interface = IGetMetrics
     CPE_METRICS_CONFIG = {
         "Radio | TxRetries | Ratio": ProfileMetricConfig(
             metric="Radio | TxRetries | Ratio",

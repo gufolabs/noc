@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import AlentisNetPingProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[AlentisNetPingProfile]):
     name = "Alentis.NetPing.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_snmp = re.compile(r"^(?P<platform>\S+), FW \S+$")
@@ -25,7 +25,7 @@ class Script(BaseScript):
 
     rx_rev = re.compile(r"^var hwmodel=\d+;var hwver=(?P<revision>\d+);", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         # Try SNMP first
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

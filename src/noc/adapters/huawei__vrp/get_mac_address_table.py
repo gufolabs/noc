@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_vrp3line = re.compile(
         r"^(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+(?P<type>Learned|Config static)\s+(?P<interfaces>[^ ]+)\s{2,}"
@@ -33,7 +33,7 @@ class Script(BaseScript):
         r"(?P<type>dynamic|static|security|sticky|authen|sec-config)\s+"
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetMACAddressTableItem]:
         r = []
         interface_mappings = {
             x["ifindex"]: x["interface"]
@@ -58,7 +58,9 @@ class Script(BaseScript):
             )
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         cmd = "display mac-address"
         if mac is not None:
             cmd += f" {self.profile.convert_mac(mac)}"

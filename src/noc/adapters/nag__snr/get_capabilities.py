@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NAG.SNR.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,15 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.validators import is_int
 
+from .profile import NAGSNRProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[NAGSNRProfile]):
     name = "NAG.SNR.get_capabilities"
 
     rx_lldp_en = re.compile(r"LLDP has been enabled globally?")

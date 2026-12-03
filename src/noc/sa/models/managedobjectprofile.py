@@ -28,6 +28,12 @@ from pydantic import BaseModel, RootModel, field_validator, model_validator
 # NOC modules
 from noc.cm.models.objectvalidationpolicy import ObjectValidationPolicy
 from noc.config import config
+from noc.core.adapters.base import (
+    BooleanParameter,
+    DictListParameter,
+    IntParameter,
+    ObjectIdParameter,
+)
 from noc.core.bi.decorator import bi_sync
 from noc.core.cache.base import cache
 from noc.core.change.decorator import change
@@ -70,12 +76,6 @@ from noc.main.models.style import Style
 from noc.main.models.template import Template
 from noc.peer.models.peer import PeerProfile
 from noc.pm.models.metrictype import MetricType
-from noc.sa.interfaces.base import (
-    BooleanParameter,
-    DictListParameter,
-    IntParameter,
-    ObjectIdParameter,
-)
 from noc.vc.models.vlanfilter import VLANFilter
 from noc.vc.models.vpnprofile import VPNProfile
 from noc.wf.models.workflow import Workflow

@@ -34,6 +34,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
+from noc.core.adapters.igetslaprobes import IGetSLAProbes
 from noc.core.bi.decorator import bi_sync
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
@@ -47,7 +48,6 @@ from noc.inv.models.capsitem import CapsItem
 from noc.main.models.label import Label
 from noc.pm.models.agent import Agent
 from noc.pm.models.metricrule import MetricRule
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
 from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 

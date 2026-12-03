@@ -11,9 +11,10 @@ import re
 from typing import Any
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.validators import is_int, is_ipv6, is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import NSNTIMOSProfile
 
 
 class IfType(enum.Enum):
@@ -25,9 +26,8 @@ class IfType(enum.Enum):
     ies = ": IES"
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_interfaces"
-    interface = IGetInterfaces
 
     re_int = re.compile(r"-{79}\nInterface\n-{79}", re.MULTILINE)
     re_int_desc_vprn = re.compile(
@@ -543,7 +543,7 @@ class Script(BaseScript):
 
         return interfaces
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         result = []
         # Mgmt Router Ifaces
         mgmt_ifaces = self.get_managment_router()

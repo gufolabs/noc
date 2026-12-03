@@ -6,14 +6,14 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatusex import IGetInterfaceStatusEx
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatusEx[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_interface_status_ex"
-    interface = IGetInterfaceStatusEx
     requires = []
 
     def get_iftable(self, oid):
@@ -81,5 +81,5 @@ class Script(BaseScript):
             self.logger.info("%d unknown interfaces has been ignored", len(unknown_interfaces))
         return list(r.values())
 
-    def execute_snmp(self, interfaces=None, **kwargs):
+    def execute_snmp(self, interfaces=None, **kwargs) -> list[GetInterfaceStatusEx]:
         return self.get_data()

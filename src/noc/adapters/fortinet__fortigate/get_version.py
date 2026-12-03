@@ -10,19 +10,19 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import FortinetFortigateProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[FortinetFortigateProfile]):
     name = "Fortinet.Fortigate.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(r"Version:\s+(?P<platform>\S+)\ (?P<version>\S+)", re.MULTILINE | re.DOTALL)
     rx_snmp_ver = re.compile(r"(?P<platform>\S+)\ (?P<version>\S+)")
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         with suppress(self.snmp.TimeOutError):
             serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.1", cached=True)
             v = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
@@ -34,7 +34,7 @@ class Script(BaseScript):
                 "attributes": {"Serial Number": serial},
             }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         v = self.cli("get system status")
         match = self.re_search(self.rx_ver, v)
         return {

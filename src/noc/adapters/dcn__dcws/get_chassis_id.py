@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DCN.DCWS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DCNDCWSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DCNDCWSProfile]):
     name = "DCN.DCWS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_first = re.compile(r"^\s*CPU\s+MAC\s+(?P<fmac>\S+)\n", re.MULTILINE)
     rx_last = re.compile(r"^\s*VLAN\s+MAC\s+(?P<lmac>\S+)\n", re.MULTILINE)

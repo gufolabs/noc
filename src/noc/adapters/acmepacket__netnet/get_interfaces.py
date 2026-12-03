@@ -1,18 +1,20 @@
 # ---------------------------------------------------------------------
 # AcmePacket.NetNet.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
+
+from .profile import AcmePacketNetNetProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AcmePacketNetNetProfile]):
     name = "AcmePacket.NetNet.get_interfaces"
-    interface = IGetInterfaces
 
     MAX_REPETITIONS = 20
     MAX_GETNEXT_RETIRES = 1

@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import ZyxelMSANProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZyxelMSANProfile]):
     name = "Zyxel.MSAN.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_slot = re.compile(
@@ -128,7 +128,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         slots = self.profile.get_slots_n(self)
         version = self.scripts.get_version()

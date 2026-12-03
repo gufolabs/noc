@@ -5,25 +5,24 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>(\d{1,3}\.){3}\d{1,3})\s+\S+\s+(?P<mac>\S+)\s+(?P<interface>\S+)",
         re.MULTILINE,
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show ip arp vrf {vrf} | no-more")
         else:

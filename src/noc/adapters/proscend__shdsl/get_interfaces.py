@@ -9,15 +9,17 @@
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import ProscendSHDSLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ProscendSHDSLProfile]):
     name = "Proscend.SHDSL.get_interfaces"
-    interface = IGetInterfaces
     cache = True
 
     INTERFACE_TYPES = {
@@ -31,7 +33,7 @@ class Script(BaseScript):
     def get_interface_type(cls, name):
         return cls.INTERFACE_TYPES.get(name[:3].lower())
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
         mac = []
         # Try SNMP first

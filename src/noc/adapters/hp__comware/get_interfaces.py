@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[HPComwareProfile]):
     name = "HP.Comware.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mtu = re.compile(r"The Maximum Frame Length is (?P<mtu>\d+)")
     rx_ip = re.compile(r"Internet Address is (?P<ip>\S+) Primary")
@@ -106,7 +106,7 @@ class Script(BaseScript):
             return False
         return self.keep_cli_session
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         isis = self.get_isis_interfaces()
 
         # Get portchannels

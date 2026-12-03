@@ -9,6 +9,11 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    IPv4Parameter,
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -28,15 +33,13 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NETWORK_ADDRESS,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import IPv4Parameter, MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import NateksNetXpertProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[NateksNetXpertProfile]):
     name = "Nateks.NetXpert.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_summary_split = re.compile(r"^Device-ID.+?\n", re.MULTILINE | re.IGNORECASE)
     rx_s_line = re.compile(r"^\S+\s*(?P<local_if>(?:Fas|Gig)\S+)\s+.+$")
@@ -60,7 +63,7 @@ class Script(BaseScript):
         "Local": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

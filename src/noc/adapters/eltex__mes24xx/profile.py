@@ -14,7 +14,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.validators import is_int
 
 
-class Profile(BaseProfile):
+class EltexMES24xxProfile(BaseProfile):
     name = "Eltex.MES24xx"
 
     pattern_more = [(rb"--More--", b" ")]
@@ -88,9 +88,9 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name_cisco("gi1/0/1")
+        >>> EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1")
         'Gi 1/0/1'
-        >>> Profile().convert_interface_name_cisco("gi1/0/1?")
+        >>> EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1?")
         'Gi 1/0/1'
         """
         if s.startswith("Slot"):

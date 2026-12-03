@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     split_re = re.compile(r"(\S+)'s state information is:", re.IGNORECASE)
     system_id = re.compile(r"System MAC\s*:\s*(?P<system_id>\S+)")
 
@@ -26,7 +26,7 @@ class Script(BaseScript):
             return int("{}0{}".format(*tuple(port_name.split(":"))))
         return int(port_name)
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         bundle = []
 

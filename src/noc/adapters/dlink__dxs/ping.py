@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[DLinkDxSProfile]):
     name = "DLink.DxS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^\s*Packets: Sent =\s*(?P<count>\d+), Received =\s*(?P<success>\d+), Lost =\s*\d+",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
@@ -28,7 +28,7 @@ class Script(BaseScript):
 
     def execute(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" times {int(count)}"

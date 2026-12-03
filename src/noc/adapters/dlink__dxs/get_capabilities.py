@@ -10,11 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error, false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[DLinkDxSProfile]):
     name = "DLink.DxS.get_capabilities"
 
     rx_lldp = re.compile(r"LLDP Status\s+: Enabled?")

@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import DLinkDxSSmartProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^\s*(?P<count>\d+) Packets Transmitted, (?P<success>\d+) "
         r"Packets Received, \d+% Packets Loss",
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self, address):
+    def execute_cli(self, address) -> Ping:
         if self.is_has_cli:
             cmd = f"ping {address}"
             match = self.rx_result.search(self.cli(cmd))

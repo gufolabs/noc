@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 #  Lucent.Stinger.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import LucentStingerProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[LucentStingerProfile]):
     name = "Lucent.Stinger.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Software version\s*(?P<version>\S+)\n(\n|)"
@@ -25,7 +25,7 @@ class Script(BaseScript):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         r = {}
         v = self.cli("version")
         match = self.rx_ver.match(v)

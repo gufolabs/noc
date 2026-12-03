@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetresolverconfig import IGetResolverConfig
+from noc.core.adapters.igetresolverconfig import BaseGetResolverConfig, GetResolverConfig
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetResolverConfig[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_resolver_config"
-    interface = IGetResolverConfig
     rx_domain = re.compile(r"^\s*domain\s+(?P<domain>\S+)")
     rx_search = re.compile(r"^\s*search\s+(?P<search>.+)")
     rx_nameserver = re.compile(r"^\s*nameserver\s+(?P<server>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetResolverConfig:
         try:
             s = self.cli("cat /etc/resolv.conf")
         except self.CLISyntaxError as e:

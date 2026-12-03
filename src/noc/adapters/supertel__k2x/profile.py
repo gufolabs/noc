@@ -2,7 +2,7 @@
 # Vendor: Supertel
 # OS:     K2X
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SupertelK2XProfile(BaseProfile):
     name = "Supertel.K2X"
 
     pattern_more = [

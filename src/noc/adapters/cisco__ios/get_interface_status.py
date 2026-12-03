@@ -10,8 +10,9 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+
+from .profile import CiscoIOSProfile
 
 rx_interface_status = re.compile(
     r"^(?P<interface>.+?)\s+is\s+\S+,\s+line\s+protocol\s+is\s+(?P<status>up|down).*$",
@@ -19,11 +20,10 @@ rx_interface_status = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[CiscoIOSProfile]):
     name = "Cisco.IOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 r = []

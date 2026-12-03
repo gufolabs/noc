@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[CiscoIOSProfile]):
     name = "Cisco.IOS.get_portchannel"
-    interface = IGetPortchannel
 
     rx_iface = re.compile(r"^(\S+)\(", re.MULTILINE)
 
@@ -24,7 +24,7 @@ class Script(BaseScript):
         match = self.rx_iface.search(i)
         return match.group(1)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         r = []
         try:
             s = self.cli("show etherchannel summary")

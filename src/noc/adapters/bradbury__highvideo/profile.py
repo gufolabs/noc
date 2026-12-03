@@ -2,5 +2,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class BradburyHighVideoProfile(BaseProfile):
     name = "Bradbury.HighVideo"

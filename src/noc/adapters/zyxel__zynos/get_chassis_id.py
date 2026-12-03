@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_chassis_id = re.compile(r"Ethernet Address\s+:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 

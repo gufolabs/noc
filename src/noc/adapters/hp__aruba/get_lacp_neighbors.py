@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[HPArubaProfile]):
     name = "HP.Aruba.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_system_id = re.compile(r"System-ID\s+:\s*(?P<system_id>\S+)")
     rx_actor_detail = re.compile(r"Actor details of all interfaces:")
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLACPNeighbors]:
         v = self.cli("show lacp configuration")
         sid = self.rx_system_id.search(v).group("system_id")
         v = self.cli("show lacp interfaces")

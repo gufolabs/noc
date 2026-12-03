@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Ericsson.SEOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import EricssonSEOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[EricssonSEOSProfile]):
     name = "Ericsson.SEOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^Active SBL\s+:\s+CXP:\s+(?P<version>\S+.*)\s+"
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
         active_rev = self.snmp.get("1.3.6.1.4.1.193.81.2.7.1.3.0", cached=True)
         version = self.snmp.get(f"1.3.6.1.4.1.193.81.2.7.1.2.1.3.{active_rev}", cached=True)
@@ -38,7 +38,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
         for match in self.rx_ver.finditer(ver):
             version = match.group("version")

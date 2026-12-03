@@ -13,11 +13,13 @@ import re
 # NOC Modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.mib import mib
 
 
 class Script(GetMetricsScript):
     name = "Eltex.MES24xx.get_metrics"
+    interface = IGetMetrics
     rx_te = re.compile(r"Te")
 
     @metrics(

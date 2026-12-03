@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Extreme.Summit200.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ExtremeSummit200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ExtremeSummit200Profile]):
     name = "Extreme.Summit200.get_arp"
-    interface = IGetARP
     rx_line = re.compile(
         r"^(?P<ip>\d+\.\S+)\s+(?P<mac>[0-9a-f]\S+)\s+\d+\s+\S+\s+(?P<interface>\S+)\s+",
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         return self.cli("show iparp", list_re=self.rx_line)

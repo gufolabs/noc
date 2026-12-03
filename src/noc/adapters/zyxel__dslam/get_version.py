@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Zyxel.DSLAM.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ZyxelDSLAMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ZyxelDSLAMProfile]):
     name = "Zyxel.DSLAM.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -30,7 +29,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         match = self.rx_ver.search(self.cli("sys info show"))
         return {
             "vendor": "ZyXEL",

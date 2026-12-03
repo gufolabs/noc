@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW8200.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_version"
-    interface = IGetVersion
     cache = True
 
     always_prefer = "S"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # Try SNMP first
         sysdesr = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         if "##" in sysdesr:
@@ -66,7 +66,7 @@ class Script(BaseScript):
             "attributes": {"Boot PROM": bootprom.strip(), "Serial Number": serial},
         }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         ver = self.cli("show version", cached=True)
         match = self.rx_ver.search(ver)
         platform = match.group("platform")

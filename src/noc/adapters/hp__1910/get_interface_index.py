@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindex import IGetIfIndex
+from noc.core.adapters.igetifindex import BaseGetIfIndex
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfIndex[HP1910Profile]):
     name = "HP.1910.get_interface_index"
-    interface = IGetIfIndex
     rx_line = re.compile(r"Interface = \S+, Ifindex = (?P<index>\d+)")
 
     def execute(self, interface):

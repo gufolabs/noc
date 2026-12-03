@@ -2,7 +2,7 @@
 # InfiNet.WANFlexX.get_version
 # Izya12@gmail.com
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,18 +10,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import InfiNetWANFlexXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[InfiNetWANFlexXProfile]):
     name = "InfiNet.WANFlexX.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(r"^.*WANFleX\s+(?P<version>\S+).+SN:(?P<sn>\d+)", re.MULTILINE)
     rx_platform = re.compile(r"PN:(?P<platform>.+)\/(?P<hardware>.+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("system version", cached=True)
         v_match = self.rx_ver.search(v)
         version = v_match.group("version")

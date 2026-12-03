@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Angtel.Topaz.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.iping import BasePing
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.iping import IPing
+
+from .profile import AngtelTopazProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[AngtelTopazProfile]):
     name = "Angtel.Topaz.ping"
-    interface = IPing
     rx_result1 = re.compile(
         r"(?P<count>\d+) packets transmitted, (?P<success>\d+) packets received, \d+% packet loss\n"
         r"round-trip \(ms\) min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)",

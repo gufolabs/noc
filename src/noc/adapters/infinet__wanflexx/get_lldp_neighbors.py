@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # InfiNet.WANFlexX.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_REPEATER,
@@ -27,13 +28,12 @@ from noc.core.lldp import (
     LLDP_PORT_SUBTYPE_NAME,
     lldp_caps_to_bits,
 )
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import InfiNetWANFlexXProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[InfiNetWANFlexXProfile]):
     name = "InfiNet.WANFlexX.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_int = re.compile(r"Table on\s*(?P<interface>\S+)")
     rx_ChassisID = re.compile(
@@ -43,7 +43,7 @@ class Script(BaseScript):
     rx_PortDescr = re.compile(r"PortDescr:\s+\|\s*(?P<port_descr>.+?)\|")
     rx_Caps = re.compile(r"Caps:\s+\|\s*(?P<caps>[^\n]*)\|")
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         result = []
         lldp = self.cli("lldp report")
         for match in self.rx_int.finditer(lldp):

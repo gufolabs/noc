@@ -6,10 +6,12 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[CiscoIOSProfile]):
     name = "Cisco.IOS.get_interface_properties"
 
     def interface_filter(self, interface):

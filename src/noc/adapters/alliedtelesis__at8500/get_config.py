@@ -1,22 +1,20 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT8500.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # coded by azhur
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import AlliedTelesisAT8500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[AlliedTelesisAT8500Profile]):
     name = "AlliedTelesis.AT8500.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
-        # self.cli("terminal datadump")
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:  # self.cli("terminal datadump")
         config = self.cli("show config dynamic")
         return self.cleaned_config(config)

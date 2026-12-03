@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Supertel.K2X.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import SupertelK2XProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[SupertelK2XProfile]):
     name = "Supertel.K2X.get_interfaces"
-    interface = IGetInterfaces
 
     TIMEOUT = 240
 
@@ -43,7 +43,7 @@ class Script(BaseScript):
         "v": "SVI",  # Vlan interface
     }
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         switchports = {}  # interface -> (untagged, tagged)
         for sp in self.scripts.get_switchport():

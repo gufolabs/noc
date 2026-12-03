@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Huawei.VRP.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import HuaweiVRPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_arp"
-    interface = IGetARP
 
     rx_arp_line_vrp5 = re.compile(
         r"^(?P<ip>(\d+\.){3}\d+)\s+(?P<mac>[0-9a-f\-]+)\s+\d*\s*.{3}\s+(?P<interface>\S+)",
@@ -49,7 +48,7 @@ class Script(BaseScript):
             for match in self.rx_arp_line_vrp3.finditer(arp)
         ]
 
-    def execute_cli(self, vrf=None):
+    def execute_cli(self, vrf=None) -> list[GetARPItem]:
         if self.is_kernel_3:
             return self.execute_vrp3(vrf)
         if self.is_kernelgte_5:

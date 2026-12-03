@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_portchannel import Script as BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_portchannel"
-    interface = IGetPortchannel
     cache = True
 
     rx_chan_line_3526 = re.compile(
@@ -29,7 +29,7 @@ class Script(BaseScript):
         r"\n\d+\s+(?P<member>\S+)\s+(?P<mode>[^\n]+)", re.IGNORECASE | re.DOTALL | re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetPortchannelItem]:
         if self.is_platform_4626:
             channels = self.cli("show port-group brief")
             r = []

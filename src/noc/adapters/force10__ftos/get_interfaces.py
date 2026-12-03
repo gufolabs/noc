@@ -9,11 +9,12 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import Force10FTOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Force10FTOSProfile]):
     """
     Force10.FTOS.get_interfaces
 
@@ -28,7 +29,6 @@ class Script(BaseScript):
     """
 
     name = "Force10.FTOS.get_interfaces"
-    interface = IGetInterfaces
 
     types = {
         "gi": "physical",
@@ -56,7 +56,7 @@ class Script(BaseScript):
         r"^Interface index is (?P<ifindex>\d+)", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)
         for pc in self.scripts.get_portchannel():

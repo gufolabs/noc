@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import HPComwareProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[HPComwareProfile]):
     name = "HP.Comware.get_inventory"
-    interface = IGetInventory
 
     rx_item = re.compile(
         r"^(?P<type>Unit|Slot| Subslot) (?P<slot>\d+):?\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_name = re.compile(r"^(?P<name>.+) (?P<part_no>\S+)?")
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("display device manuinfo", cached=True)

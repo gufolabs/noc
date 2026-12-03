@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import DLinkDxSCiscoCLIProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_chassis_id"
-    interface = IGetChassisID
     rx_ver = re.compile(
         r"^Hardware is\s+VLAN, address is (?P<id>\S+)\s+", re.IGNORECASE | re.MULTILINE
     )

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTP16N.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2024-2024 The NOC Project
+# Copyright (C) 2024-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_chassis_id"
-    interface = IGetChassisID
     cache = True
     always_prefer = "S"
 

@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetdomstatus import IGetDOMStatus
+
+from .profile import HuaweiMA5600TProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetDOMStatus[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_dom_status"
-    interface = IGetDOMStatus
 
     splitter = re.compile(r"\s*-{3}-+\n")
 
-    def execute_cli(self, interface=None, **kwargs):
+    def execute_cli(self, interface=None, **kwargs) -> list[GetDOMStatusItem]:
         interfaces = [interface] if interface else []
         if not interface:
             _, boards = self.profile.get_board(self)
@@ -61,7 +61,7 @@ class Script(BaseScript):
             self.cli("quit")
         return r
 
-    def execute_snmp(self, interface=None, **kwargs):
+    def execute_snmp(self, interface=None, **kwargs) -> list[GetDOMStatusItem]:
         r = []
         names = {v: k for k, v in self.scripts.get_ifindexes(name_oid="IF-MIB::ifName").items()}
         for (

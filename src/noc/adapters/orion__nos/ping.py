@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Orion.NOS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import OrionNOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[OrionNOSProfile]):
     name = "Orion.NOS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^(?P<count>\d+) packets transmitted,\s*\n"
         r"^(?P<success>\d+) packets received, Success rate is .+\n"
@@ -25,7 +24,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute_cli(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {int(count)}"

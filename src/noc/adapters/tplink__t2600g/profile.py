@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class TPLinkT2600GProfile(BaseProfile):
     name = "TPLink.T2600G"
 
     pattern_username = rb"^User:"
@@ -41,11 +41,11 @@ class Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("gigabitEthernet 1/0/24 : copper")
+        >>> TPLinkT2600GProfile().convert_interface_name("gigabitEthernet 1/0/24 : copper")
         'Gi1/0/24'
-        >>> Profile().convert_interface_name("24")
+        >>> TPLinkT2600GProfile().convert_interface_name("24")
         'Gi1/0/24'
-        >>> Profile().convert_interface_name("ten-gigabitEthernet 1/0/25")
+        >>> TPLinkT2600GProfile().convert_interface_name("ten-gigabitEthernet 1/0/25")
         'Te1/0/25
         """
         match = self.rx_ifname.match(s)

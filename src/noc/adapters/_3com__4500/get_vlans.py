@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[_3Com4500Profile]):
     name = "3Com.4500.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^\s*VLAN ID: (?P<vlan>\d+)$")
     rx_name = re.compile(r"^\s*Description: (?P<name>.+)$")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         r = []
 
         vlans = self.cli("display vlan all")

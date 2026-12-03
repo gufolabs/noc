@@ -10,13 +10,14 @@ import re
 import time
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.comp import smart_text
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
     """
     Juniper.JUNOS.get_interfaces
 
@@ -26,7 +27,6 @@ class Script(BaseScript):
     """
 
     name = "Juniper.JUNOS.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 240
     BULK = False
 
@@ -78,7 +78,7 @@ class Script(BaseScript):
             return "physical"
         return self.profile.get_interface_type(ifname)
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         untagged = {}
         tagged = {}
         l3_ids = {}

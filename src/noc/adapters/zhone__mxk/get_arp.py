@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zhone.MXK.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import ZhoneMXKProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[ZhoneMXKProfile]):
     name = "Zhone.MXK.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\d\S+)\s+(?P<mac>\S+)\s+\d+\s+\d+\s+\d+\s+(?P<interface>\S+)\s*\n", re.MULTILINE
     )
 
-    def execute(self, vrf=None):
+    def execute(self, vrf=None) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("ip arpshow")):
             if match.group("mac") == "<incomplete>" or match.group("interface") == "coreEnd":

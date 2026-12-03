@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2011 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^\s+(?P<count>\d+)\s+(?P<success>\d+)\s+\d+\s+"
         r"\d+\s+(?P<avg>\d+)\s+\d+\s+(?P<max>\d+)\s+"
@@ -24,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self, address, size=None, *args, **kwargs):
+    def execute(self, address, size=None, *args, **kwargs) -> Ping:
         cmd = f"ping {address}"
         if size:
             cmd += f" size {int(size)}"

@@ -3,7 +3,7 @@
 # HW:     7302/7330
 # Author: scanbox@gmail.com
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class Alcatel7302Profile(BaseProfile):
     name = "Alcatel.7302"
     pattern_prompt = rb"^(?:typ:|leg:|)\S+(?:>|#)"
     pattern_syntax_error = rb"invalid token"

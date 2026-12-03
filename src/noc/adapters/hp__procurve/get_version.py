@@ -5,20 +5,19 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import HPProCurveProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HPProCurveProfile]):
     name = "HP.ProCurve.get_version"
     cache = True
-    interface = IGetVersion
     always_prefer = "S"
 
     rx_ver = re.compile(
@@ -37,7 +36,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         if v.startswith("Aruba Instant On"):
             match = self.rx_aruba_instant_on.search(v)
@@ -52,7 +51,7 @@ class Script(BaseScript):
             "attributes": {"Boot PROM": match.group("bootprom")},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         try:
             v = self.cli("walkMIB sysDescr", cached=True).replace("sysDescr.0 = ", "")
         except self.CLISyntaxError as e:

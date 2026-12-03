@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(r"\n\n\s*Port ID\s+:\s+", re.MULTILINE)
     rx_id = re.compile(r"^(?P<port_id>\S+)", re.MULTILINE)
@@ -35,7 +35,7 @@ class Script(BaseScript):
         r"System Capabilities\s+: (?P<capabilities>.+)", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote_ports mode normal")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.IOS.get_sla_probes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,15 +10,15 @@ import re
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
-from noc.sa.interfaces.igetslaprobes import IGetSLAProbes
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSLAProbes[CiscoIOSProfile]):
     name = "Cisco.IOS.get_sla_probes"
-    interface = IGetSLAProbes
 
     CAP_SLA_SYNTAX = "Cisco | IOS | Syntax | IP SLA"
 
@@ -62,7 +62,7 @@ class Script(BaseScript):
         "tcp-connect": "tcp-connect",
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetSLAProbes]:
         if not self.has_capability(self.CAP_SLA_SYNTAX, allow_zero=True):
             return []
         cfg = self.cli(self.SYNTAX_SLA_CONFIG[self.capabilities[self.CAP_SLA_SYNTAX]])
@@ -115,7 +115,7 @@ class Script(BaseScript):
         9: "udp-jitter",
     }
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetSLAProbes]:
         probes = defaultdict(dict)
         for index, owner, tag, rtt_type, status in self.snmp.get_tables(
             [

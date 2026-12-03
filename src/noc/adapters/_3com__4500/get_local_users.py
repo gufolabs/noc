@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[_3Com4500Profile]):
     name = "3Com.4500.get_local_users"
-    interface = IGetLocalUsers
 
     rx_name = re.compile(r"^\S+\s+The contents of local user\s+(?P<username>\S+):$", re.MULTILINE)
     rx_status = re.compile(r"^\s+State:\s+(?P<status>\S+)")
     rx_priv = re.compile(r"^\s+User Privilege:\s+(?P<privilege>\d+)$")
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("display local-user")
         r = []
         data = data.split("\n")

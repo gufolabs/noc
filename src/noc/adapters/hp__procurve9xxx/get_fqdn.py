@@ -1,31 +1,30 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import HPProCurve9xxxProfile
 
 
 #
 # Get switch FQDN
 # @todo: find more clean way
 #
-class Script(BaseScript):
+class Script(BaseGetFQDN[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_fqdn"
-    interface = IGetFQDN
 
     rx_hostname = re.compile(r"^hostname\s+(?P<hostname>\S+)", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain-name\s+(?P<domain>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> str:
         v = self.cli("show running-config | include ^(hostname|ip domain-name)")
         fqdn = []
         match = self.rx_hostname.search(v)

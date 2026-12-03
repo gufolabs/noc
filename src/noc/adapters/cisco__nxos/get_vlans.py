@@ -1,26 +1,25 @@
 # ---------------------------------------------------------------------
 # Cisco.NXOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import CiscoNXOSProfile
 
 rx_vlan_line = re.compile(r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+active")
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_vlans"
-    interface = IGetVlans
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         vlans = self.cli("show vlan brief | no-more")
         r = []
         for l in vlans.split("\n"):

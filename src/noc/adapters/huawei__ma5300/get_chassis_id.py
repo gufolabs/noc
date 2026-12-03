@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5300.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+from noc.core.adapters.igetchassisid import BaseGetChassisID
+
+from .profile import HuaweiMA5300Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[HuaweiMA5300Profile]):
     name = "Huawei.MA5300.get_chassis_id"
     reuse_cli_session = False
-    interface = IGetChassisID
 
     rx_mac = re.compile(
         r"^\s*The bridge has priority \d+, MAC address:\s+(?P<mac>\S+)", re.MULTILINE

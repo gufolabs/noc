@@ -2,7 +2,7 @@
 # Vendor: HP
 # OS:     OfficeConnect
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,16 +11,16 @@ from noc.core.lldp import LLDP_PORT_SUBTYPE_MAC
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HPOfficeConnectProfile(BaseProfile):
     name = "HP.OfficeConnect"
 
     def convert_interface_name(self, s):
         """
-        >>> Profile().convert_interface_name("TRK 1")
+        >>> HPOfficeConnectProfile().convert_interface_name("TRK 1")
         'trk 1'
-        >>> Profile().convert_interface_name("1 Gigabit - Level")
+        >>> HPOfficeConnectProfile().convert_interface_name("1 Gigabit - Level")
         'Gi 12'
-        >>> Profile().convert_interface_name("CPU Interface")
+        >>> HPOfficeConnectProfile().convert_interface_name("CPU Interface")
         'cpu'
         """
         s = s.lower()

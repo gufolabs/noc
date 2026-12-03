@@ -13,26 +13,26 @@ from collections import OrderedDict
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetbeef import BaseGetBeef, GetBeef
 from noc.core.comp import smart_bytes, smart_text
-from noc.core.script.base import BaseScript
 from noc.core.snmp.error import SNMPError
-from noc.sa.interfaces.igetbeef import IGetBeef
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetBeef[GenericHostProfile]):
     """
     Enter a configuration mode and execute a list of CLI commands.
     return a list of results
     """
 
     name = "Generic.Host.get_beef"
-    interface = IGetBeef
     requires = []
     BEEF_FORMAT = "1"
     CLI_ENCODING = "quopri"
     MIB_ENCODING = "base64"
 
-    def execute(self, spec):
+    def execute(self, spec) -> GetBeef:
         result = {
             "version": self.BEEF_FORMAT,
             "uuid": str(uuid.uuid4()),

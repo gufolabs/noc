@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.TAU.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexTAUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexTAUProfile]):
     name = "Eltex.TAU.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_sh_int = re.compile(
         r"^(?P<ifname>\S+)\s+Link\sencap:(?P<itype>\S+)\s+(?:HWaddr\s+(?P<mac>\S+)|Loopback)\s*\n"
@@ -28,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("ifconfig", cached=True)
         for line in v.split("\n\n"):

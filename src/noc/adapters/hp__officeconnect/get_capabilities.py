@@ -1,17 +1,19 @@
 # ---------------------------------------------------------------------
 # HP.OfficeConnect.get_capabilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
 from noc.adapters.generic__host.get_capabilities import false_on_snmp_error
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 
+from .profile import HPOfficeConnectProfile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[HPOfficeConnectProfile]):
     name = "HP.OfficeConnect.get_capabilities"
 
     @false_on_snmp_error

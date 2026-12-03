@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rubytech.l2ms.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 """
@@ -10,7 +10,6 @@ Test on:
 - ES-2310C
 
 > show
-
 
 Model Name                   : ES-2310C
 System Description           : 8 Fast Ethernet + 2 Gigabit L2 Managed Switch
@@ -29,24 +28,20 @@ Device Port                  : UART * 1  TP *8  Fiber * 2
 RAM Size                     : 16 M
 Flash Size                   : 2 M
 
-
-
-
-
 """
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Rubytechl2msProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Rubytechl2msProfile]):
     name = "Rubytech.l2ms.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Model Name\s+:\s(?P<platform>[^, ]+)\n"
@@ -57,7 +52,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         ver = ""
         self.cli("system", cached=True)
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.LTE.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import EltexLTEProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[EltexLTEProfile]):
     name = "Eltex.LTE.get_vlans"
-    interface = IGetVlans
 
     rx_vlan = re.compile(r"^VLAN (?P<vlan_id>\d+)\s+\(name: (?P<name>\S+)\)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         with self.profile.switch(self):
             c = self.cli("show vlan", cached=True)

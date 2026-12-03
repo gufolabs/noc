@@ -2,7 +2,7 @@
 # Vendor: DLink
 # OS:     DVG
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class DLinkDVGProfile(BaseProfile):
     name = "DLink.DVG"
 
     submit_command = b"\r"

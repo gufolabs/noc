@@ -7,14 +7,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[CiscoIOSProfile]):
     name = "Cisco.IOS.get_mac_address_table"
-    interface = IGetMACAddressTable
     rx_line = re.compile(
         r"^(?:\*\s+)?(?P<vlan_id>\d+)\s+(?P<mac>\S+)\s+(?P<type>\S+)\s+"
         r"(?:\S+\s+){0,2}(?P<interfaces>.*)$"
@@ -45,7 +45,7 @@ class Script(BaseScript):
             return True
         return bool(is_int(i))
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         def qn(s):
             s = s.strip()
             if s.startswith("Eth VLAN "):

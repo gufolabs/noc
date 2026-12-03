@@ -1,17 +1,17 @@
 # ----------------------------------------------------------------------
 # Generic.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaceproperties import IGetInterfaceProperties
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_interface_properties"
-    interface = IGetInterfaceProperties
 
     SNMP_NAME_TABLE = "IF-MIB::ifName"

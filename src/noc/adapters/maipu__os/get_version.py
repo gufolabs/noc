@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Maipu.OS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 """
@@ -14,14 +14,14 @@ Maipu NSS3530-30TXF(V1)
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import MaipuOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[MaipuOSProfile]):
     name = "Maipu.OS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver1 = re.compile(
         r"(?P<platform>[^ ,]+) Device.*\n"
@@ -43,7 +43,7 @@ class Script(BaseScript):
         re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         regexp = self.find_re([self.rx_ver1, self.rx_ver2], v)
 

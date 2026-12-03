@@ -9,21 +9,21 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import AlcatelOS62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[AlcatelOS62xxProfile]):
     name = "Alcatel.OS62xx.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     blank_line = re.compile(r"^\s{77,79}\n", re.MULTILINE)
     rx_sysdescr = re.compile(r"^System description: (?P<descr>.+)\n", re.MULTILINE)
     rx_portdescr = re.compile(r"^Port description: (?P<descr>.+)\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

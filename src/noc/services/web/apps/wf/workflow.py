@@ -13,16 +13,16 @@ from copy import deepcopy
 from django.http import HttpRequest
 
 # NOC modules
-from noc.core.i18n import t
-from noc.main.models.label import Label
-from noc.models import get_model
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     DictListParameter,
     IntParameter,
     StringListParameter,
     StringParameter,
 )
+from noc.core.i18n import t
+from noc.main.models.label import Label
+from noc.models import get_model
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.wf.models.state import State
 from noc.wf.models.transition import Transition, TransitionVertex

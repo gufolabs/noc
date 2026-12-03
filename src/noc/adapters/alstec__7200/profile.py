@@ -2,7 +2,7 @@
 # Vendor: Alstec
 # OS:     7200
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class Alstec7200Profile(BaseProfile):
     name = "Alstec.7200"
     pattern_username = rb"^User:"
     pattern_unprivileged_prompt = rb"^\S+ >"

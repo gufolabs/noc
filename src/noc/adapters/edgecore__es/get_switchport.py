@@ -9,11 +9,12 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetswitchport import IGetSwitchport
+from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+
+from .profile import EdgeCoreESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSwitchport[EdgeCoreESProfile]):
     """
     EdgeCore.ES.get_switchport
     @todo: ES4626 support
@@ -21,7 +22,6 @@ class Script(BaseScript):
     """
 
     name = "EdgeCore.ES.get_switchport"
-    interface = IGetSwitchport
     cache = True
 
     rx_interface_3526 = re.compile(
@@ -50,7 +50,7 @@ class Script(BaseScript):
     rx_agg_member = re.compile(r"Type :Aggregation member")
     rx_trunk = re.compile(r"Trunk allowed Vlan: (?P<tagged>[^\n]+?)(\n|$)")
 
-    def execute(self):
+    def execute(self) -> list[GetSwitchportItem]:
         r = []
         # Get portchannels
         portchannel_members = {}  # member -> (portchannel, type)

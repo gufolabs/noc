@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_interfaces"
-    interface = IGetInterfaces
     rx_if_name = re.compile(
         r"^(?P<ifname>\S+): flags=[0-9a-f]+<(?P<flags>\S+)>( metric \d+)? mtu (?P<mtu>\d+)$"
     )
@@ -55,7 +55,7 @@ class Script(BaseScript):
         self.subiface = {}
         self.parent = ""
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         self.portchannel = self.scripts.get_portchannel()
         self.if_stp = []
         self.interfaces = []

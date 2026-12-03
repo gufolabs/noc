@@ -2,7 +2,7 @@
 # Vendor: Qtech
 # OS:     QSW8200
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class QtechQSW8200Profile(BaseProfile):
     name = "Qtech.QSW8200"
 
     pattern_more = [(rb"^ --More-- $", b" ")]

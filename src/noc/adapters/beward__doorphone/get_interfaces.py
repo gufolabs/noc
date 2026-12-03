@@ -6,16 +6,16 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import BewardDoorphoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     iftype_map = {6: "physical", 24: "loopback"}
 
@@ -55,7 +55,7 @@ class Script(BaseScript):
             result[index] = mac
         return result
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInterfaces]:
         names = self.get_correct_result(mib["IF-MIB::ifDescr"])
         types = self.get_correct_result(mib["IF-MIB::ifType"], mapper=self.iftype_map)
         mac_address = self.get_correct_mac(mib["IF-MIB::ifPhysAddress"])

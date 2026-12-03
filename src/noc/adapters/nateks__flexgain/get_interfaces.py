@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mac = re.compile(r"(?P<ifname>.+):\s*MAC Address\s+:(?P<mac>\S+)", re.MULTILINE)
     rx_vlan = re.compile(r"(?P<vlan_id>\d+)\s+(?P<ifname>\S+)\s+(?P<state>Tagged|unTagged)")
@@ -35,7 +35,7 @@ class Script(BaseScript):
     rx_ip = re.compile(r"Management Port IP Address\s*:\s*(?P<ip>\S+)\s*/\s*(?P<mask>\S+)")
     rx_mgmt_vlan = re.compile(r"management allow VLAN ID\s*:\s*(?P<vlan_id>\d+)")
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         ifmacs = {}
         for l in self.cli("show system information", cached=True).split("\n"):
             match = self.rx_mac.search(l)

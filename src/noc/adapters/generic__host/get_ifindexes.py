@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[GenericHostProfile]):
     name = "Generic.Host.get_ifindexes"
-    interface = IGetIfindexes
     cache = True
     requires = []
 
@@ -26,7 +26,7 @@ class Script(BaseScript):
     def get_getnext_retires(self):
         return self.MAX_GETNEXT_RETIRES
 
-    def execute_snmp(self, name_oid=None):
+    def execute_snmp(self, name_oid=None) -> dict[str, Any]:
         if not name_oid:
             name_oid = self.get_interface_name_oid()
         r = {}

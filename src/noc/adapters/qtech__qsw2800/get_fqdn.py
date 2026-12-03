@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW2800.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
+from noc.core.adapters.igetfqdn import BaseGetFQDN
 from noc.core.comp import smart_text
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_fqdn"
-    interface = IGetFQDN
     always_prefer = "S"
 
     rx_hostname = re.compile(r"^hostname (?P<hostname>\S+)$", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         # Getting pattern prompt
         v = self.get_cli_stream()
         pattern = smart_text(v.patterns["prompt"].pattern)

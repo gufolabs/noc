@@ -2,7 +2,7 @@
 # Vendor: DCN
 # OS:     DCWS
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,14 +10,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import DCNDCWSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[DCNDCWSProfile]):
     name = "DCN.DCWS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_platform = re.compile(r"\s*(?P<platform>\S+)\s+Device.", re.MULTILINE)
     rx_ver = re.compile(r"^\s*Soft[Ww]are\s+Version\s+(?P<version>\S+)\n", re.MULTILINE)
@@ -25,7 +25,7 @@ class Script(BaseScript):
     rx_hver = re.compile(r"^\s*Hard[Ww]are\s+Version\s+(?P<hversion>\S+)\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial\s+No\s+(?P<serial>\S+)\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
         match = self.re_search(self.rx_platform, ver)
         vmatch = self.re_search(self.rx_ver, ver)

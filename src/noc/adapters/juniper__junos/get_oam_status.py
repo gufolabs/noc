@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOS.get_oam_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetoamstatus import IGetOAMStatus
+from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetOAMStatus[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_oam_status"
-    interface = IGetOAMStatus
 
     rx_line = re.compile(r"^  Interface:\s+", re.MULTILINE)
     rx_interface = re.compile(r"^(?P<interface>\S+)", re.MULTILINE)
@@ -37,7 +37,7 @@ class Script(BaseScript):
         r"Variable requests: (?P<caps_V>supported|unsupported)", re.IGNORECASE | re.MULTILINE
     )
 
-    def execute(self, **kwargs):
+    def execute(self, **kwargs) -> list[GetOAMStatusItem]:
         r = []
         if not self.profile.command_exist(self, "oam"):
             return []

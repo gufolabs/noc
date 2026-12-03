@@ -10,13 +10,13 @@ import re
 from typing import Any
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import VyOSVyOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[VyOSVyOSProfile]):
     name = "VyOS.VyOS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_int = re.compile(
         r"^(?P<name>.+?):\s+<(?P<flags>.+?)> mtu (?P<mtu>\d+) .+state (?P<state>\S+)"
@@ -37,7 +37,7 @@ class Script(BaseScript):
             for match in self.rx_ifindex.finditer(out)
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         def update_ifindex(x: dict[str, Any]) -> None:
             name = x.get("name")
             if not name:

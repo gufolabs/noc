@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # OS.FreeBSD.get_ntp_status
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetntpstatus import IGetNTPStatus
+from noc.core.adapters.igetntpstatus import BaseGetNTPStatus, GetNTPStatus
+
+from .profile import OSFreeBSDProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetNTPStatus[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_ntp_status"
     cache = True
-    interface = IGetNTPStatus
     rx_line = re.compile(
         r"^(?P<status>[\+\*\- ])(?P<address>\d+\.\d+\.\d+\.\d+)\s+"
         r"(?P<ref_id>\S+)\s+(?P<stratum>\d+)",
@@ -24,7 +24,7 @@ class Script(BaseScript):
     )
     status_map = client_map = {" ": "unknown", "-": "sane", "+": "selected", "*": "master"}
 
-    def execute(self):
+    def execute(self) -> list[GetNTPStatus]:
         s = self.cli("ntpq --command=peers -n")
         return [
             {

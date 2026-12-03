@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Force10.FTOS.get_lldp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,8 +9,9 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import Force10FTOSProfile
 
 rx_sep = re.compile(r"^===+\n", re.MULTILINE)
 rx_local_interface = re.compile(
@@ -33,11 +34,10 @@ rx_remote_capabilities = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[Force10FTOSProfile]):
     name = "Force10.FTOS.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors detail")

@@ -6,14 +6,14 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import C3SolutionPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[C3SolutionPDUProfile]):
     name = "C3Solution.PDU.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         return {"vendor": "C3Solution", "platform": "RPDU A", "version": "1.5.2"}

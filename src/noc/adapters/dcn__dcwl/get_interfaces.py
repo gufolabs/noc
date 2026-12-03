@@ -9,15 +9,15 @@
 import codecs
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import DCNDCWLProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[DCNDCWLProfile]):
     name = "DCN.DCWL.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     BLOCK_SPLITTER = "-" * 15
     BSS_DESCRIPTION_TEMPLATE = (
@@ -63,7 +63,7 @@ class Script(BaseScript):
         if value.get("radio"):
             return value
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = {}
         wres = self.get_radio_detail()
 

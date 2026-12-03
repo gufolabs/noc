@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # 3Com.4500.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import _3Com4500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[_3Com4500Profile]):
     name = "3Com.4500.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     always_prefer = "C"
 
@@ -24,7 +24,9 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None, **kwargs):
+    def execute_snmp(
+        self, interface=None, vlan=None, mac=None, **kwargs
+    ) -> list[GetMACAddressTableItem]:
         # No mac adresses....
         raise NotImplementedError
 

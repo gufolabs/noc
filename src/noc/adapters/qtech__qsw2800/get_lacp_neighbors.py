@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
     split_re = re.compile(r"Port-group\snumber:\s*(?P<p_id>\d+).+", re.IGNORECASE)
     split2_re = re.compile(
         r"\s*Port-group\snumber:\s*(?P<p_id>\d+),"
@@ -26,7 +26,7 @@ class Script(BaseScript):
 
     port_id = re.compile(r"\s*(?P<port_name>\S+).+index\sis\s(\d+)(\s*|\n)", re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         try:
             v = self.cli("show port-group detail")

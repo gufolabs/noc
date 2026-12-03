@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import AlliedTelesisAT8000SProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     rx_mac = re.compile(r"^System MAC Address:\s+(?P<mac>\S+)", re.MULTILINE)
 

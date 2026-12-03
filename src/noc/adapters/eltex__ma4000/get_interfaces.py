@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,16 +9,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_interfaces"
-    interface = IGetInterfaces
 
     rx_mgmt = re.compile(
         r"^\s+ip\s+(?P<ip>\S+)\s*\n"
@@ -50,7 +50,7 @@ class Script(BaseScript):
             iface["subinterfaces"][0]["tagged_vlans"] = tagged
         return iface
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         interfaces = []
 
         lldp = []

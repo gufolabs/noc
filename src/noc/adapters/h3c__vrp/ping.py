@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # H3C.VRP.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import H3CVRPProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[H3CVRPProfile]):
     name = "H3C.VRP.ping"
-    interface = IPing
     rx_rtt = re.compile(r"round-trip min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+) ms")
     rx_count = re.compile(
         r"(?P<count>\d+) packet\(s\) transmitted.+(?P<success>\d+) packet\(s\) received",
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = "ping -q"
         if count:
             cmd += f" -c {int(count)}"

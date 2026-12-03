@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Harmonic.ProStream1000.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import HarmonicProStream1000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[HarmonicProStream1000Profile]):
     name = "Harmonic.ProStream1000.get_version"
-    interface = IGetVersion
 
     rx_version = re.compile(r" SwVersion=\"(?P<ver>.*?)\"", re.DOTALL | re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         version = ""
         data = self.scripts.get_config()
         match = self.rx_version.search(data)

@@ -9,15 +9,15 @@
 import codecs
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import MikroTikSwOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_inventory"
-    interface = IGetInventory
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = []
         v = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")

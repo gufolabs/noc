@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import RaisecomRCIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^\s*(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+(:?D|S|P)\s+\S+\s+\S+\s+(:?R|S|D|P)\s+\S+\s+(?P<interface>\S+)?",
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         return [
             {
                 "ip": match.group("ip"),

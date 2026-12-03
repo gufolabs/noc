@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class SKSSKSProfile(BaseProfile):
     name = "SKS.SKS"
 
     pattern_unprivileged_prompt = rb"^(?P<hostname>\S+)\s*>"

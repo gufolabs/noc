@@ -13,7 +13,7 @@ from typing import Any, Concatenate
 from django.http import HttpRequest
 
 # NOC modules
-from noc.sa.interfaces.base import DictParameter
+from noc.core.adapters.base import DictParameter
 
 from .access import Deny, HasPerm, Permission, Permit
 

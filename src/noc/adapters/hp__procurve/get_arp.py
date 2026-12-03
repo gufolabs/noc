@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,17 +9,17 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_arp import Script as BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import HPProCurveProfile
 
 rx_line = re.compile(
     r"^\s*(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>[0-9a-f]{6}-[0-9a-f]{6})\s+(?:[Dd]ynamic|[Ss]tatic)\s+(?P<interface>\S+)"
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[HPProCurveProfile]):
     name = "HP.ProCurve.get_arp"
-    interface = IGetARP
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetARPItem]:
         return self.cli("show arp", list_re=rx_line)

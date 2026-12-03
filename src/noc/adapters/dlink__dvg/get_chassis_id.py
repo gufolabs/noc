@@ -10,14 +10,14 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mib import mib
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import DLinkDVGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[DLinkDVGProfile]):
     name = "DLink.DVG.get_chassis_id"
-    interface = IGetChassisID
     # Always try SNMP first
     always_prefer = "S"
 

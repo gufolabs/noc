@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Nateks\s*\n"
@@ -27,7 +27,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         match = self.rx_ver.search(self.cli("show version"))
         return {
             "vendor": "Nateks",

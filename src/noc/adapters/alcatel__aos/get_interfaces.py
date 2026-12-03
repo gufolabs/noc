@@ -10,9 +10,10 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4, IPv6
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import AlcatelAOSProfile
 
 
 def ranges_to_list_str(s):
@@ -39,9 +40,8 @@ def ranges_to_list_str(s):
     return r
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_interfaces"
-    interface = IGetInterfaces
     TIMEOUT = 300
 
     rx_line = re.compile(r"\w*Slot/Port", re.MULTILINE)
@@ -97,7 +97,7 @@ class Script(BaseScript):
     )
     rx_udld = re.compile(r"\n\s+(?P<port>.\S+\d+)\s+enabled\s+\S+", re.IGNORECASE)
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         try:
             c = self.cli("show ip protocols")
         except self.CLISyntaxError:

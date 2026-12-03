@@ -11,13 +11,15 @@ import itertools
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetcapabilities import Any, BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.script.snmp.base import SNMP
 from noc.core.snmp.error import SNMPError
 from noc.core.snmp.version import SNMP_v1, SNMP_v2c, SNMP_v3
 from noc.core.text import filter_non_printable
-from noc.sa.interfaces.igetcapabilities import IGetCapabilities
+
+from .profile import GenericHostProfile
 
 
 def false_on_cli_error(f):
@@ -46,9 +48,8 @@ def false_on_snmp_error(f):
     return wrapper_snmp
 
 
-class Script(BaseScript):
+class Script(BaseGetCapabilities[GenericHostProfile]):
     name = "Generic.Host.get_capabilities"
-    interface = IGetCapabilities
     requires = []
     cache = True
     reuse_snmpv3_engine_id = False
@@ -394,7 +395,7 @@ class Script(BaseScript):
             return section in self.requested
         return True
 
-    def execute(self, only=None):
+    def execute(self, only=None) -> dict[str, Any]:
         # Requested capabilities
         if only:
             self.requested = set(only)

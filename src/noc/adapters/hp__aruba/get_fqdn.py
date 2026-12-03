@@ -1,25 +1,27 @@
 # ---------------------------------------------------------------------
 # HP.Aruba.get_chassis_id
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+from .profile import HPArubaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[HPArubaProfile]):
     name = "HP.Aruba.get_fqdn"
-    interface = IGetFQDN
 
     parse_map = {
         "hostname": "hostname",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> str:
         v = self.cli("show system", cached=True)
         v = parse_kv(self.parse_map, v)
         return v["hostname"]

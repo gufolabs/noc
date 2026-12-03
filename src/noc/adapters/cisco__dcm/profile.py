@@ -2,7 +2,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class CiscoDCMProfile(BaseProfile):
     name = "Cisco.DCM"
 
     pattern_username = rb"^((?!Last)\S+ login|[Ll]ogin):"

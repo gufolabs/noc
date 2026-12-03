@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # APC.AOS.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,15 +9,15 @@
 import datetime as dt
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import APCAOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[APCAOSProfile]):
     name = "APC.AOS.get_inventory"
     cache = True
-    interface = IGetInventory
 
     @staticmethod
     def part_no_detect(model):
@@ -25,7 +25,7 @@ class Script(BaseScript):
             return "SRT6KRMXLI"
         return None
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         ups_map = {
             "model": "model",

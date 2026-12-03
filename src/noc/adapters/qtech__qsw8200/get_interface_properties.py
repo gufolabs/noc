@@ -1,17 +1,19 @@
 # ----------------------------------------------------------------------
 # Qtech.QSW8200.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
-from noc.sa.interfaces.igetinterfaceproperties import IGetInterfaceProperties
+
+# NOC modules
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
+
+from .profile import QtechQSW8200Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[QtechQSW8200Profile]):
     name = "Qtech.QSW8200.get_interface_properties"
-    interface = IGetInterfaceProperties
 
     SNMP_NAME_TABLE = "IF-MIB::ifName"

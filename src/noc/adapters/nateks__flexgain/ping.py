@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Nateks.FlexGain.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import NateksFlexGainProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[NateksFlexGainProfile]):
     name = "Nateks.FlexGain.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^\s*(?P<count>\d+) packets transmitted, (?P<success>\d+) packets "
         r"received, \d+\.\d+% packet loss\nround-trip min/avg/max/stddev = "
@@ -29,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if count:
             cmd += f" count {int(count)}"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Mellanox.Onyx.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import MellanoxOnyxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[MellanoxOnyxProfile]):
     name = "Mellanox.Onyx.get_inventory"
-    interface = IGetInventory
 
     rx_trans = re.compile(
         r"^Port 1/(?P<number>\d+) state\s*\n"
@@ -30,7 +30,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [
             {

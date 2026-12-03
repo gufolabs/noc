@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # Alstec.24xx.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[Alstec24xxProfile]):
     name = "Alstec.24xx.get_config"
-    interface = IGetConfig
     cache = True
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         config = self.cli("show running-config", cached=True)
         return self.cleaned_config(config)

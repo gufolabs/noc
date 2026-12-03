@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DLink.DGS3100.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import DLinkDGS3100Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[DLinkDGS3100Profile]):
     name = "DLink.DGS3100.get_inventory"
-    interface = IGetInventory
 
     rx_dev = re.compile(
         r"Device Type\s+:\s+(?P<part_no>\S+).+Boot PROM Version\s+:\s+"
@@ -28,7 +28,7 @@ class Script(BaseScript):
     )
     rx_des = re.compile(r"Device Type\s+:\s+(?P<descr>.+?)\n")
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         s = self.cli("show switch", cached=True)
         match = self.rx_dev.search(s)
         part_no = match.group("part_no")

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import AlcatelTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[AlcatelTIMOSProfile]):
     name = "Alcatel.TIMOS.get_inventory"
-    interface = IGetInventory
 
     rx_iom = re.compile(
         r"^(?P<number>\d+)\s+(?P<name>iom\S+)\s+(?:up|down)\s+(?:up|down)\s+"
@@ -63,7 +63,7 @@ class Script(BaseScript):
         y = match.group("y")
         return f"{y}-{m}-{d}"
 
-    def execute(self):
+    def execute(self) -> list[GetInventory]:
         r = []
         try:
             v = self.cli("show chassis detail")

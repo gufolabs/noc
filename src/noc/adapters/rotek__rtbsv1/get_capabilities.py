@@ -9,12 +9,14 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_capabilities import Script as BaseScript
+from noc.core.adapters.igetcapabilities import BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.snmp.error import SNMPError
 
+from .profile import RotekRTBSv1Profile
 
-class Script(BaseScript):
+
+class Script(BaseGetCapabilities[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_capabilities"
     cache = True
 

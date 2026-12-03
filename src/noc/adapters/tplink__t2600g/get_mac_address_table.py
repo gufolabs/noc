@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # TPLink.T2600G.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_mac_address_table import Script as BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable
+from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+
+from .profile import TPLinkT2600GProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_mac_address_table"
-    interface = IGetMACAddressTable
     rx_line = re.compile(
         r"^(?P<mac>[:0-9a-fA-F]+)\s+(?P<vlan_id>\d+)\s+(?P<interfaces>\S+)\s+"
         r"(?P<type>\w+)\s+\S+",
@@ -34,7 +34,7 @@ class Script(BaseScript):
                 continue
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None):
+    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "show mac address-table"
         if mac is not None:
             cmd += f" address {self.profile.convert_mac(mac)}"

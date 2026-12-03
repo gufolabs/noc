@@ -6,13 +6,15 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_inventory import Script as BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+# NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import C3SolutionPDUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[C3SolutionPDUProfile]):
     name = "C3Solution.PDU.get_inventory"
-    interface = IGetInventory
 
     def get_chassis_sensors(self):
         r = []
@@ -55,7 +57,7 @@ class Script(BaseScript):
             ]
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         # productModelNumber
         platform = self.snmp.get("1.3.6.1.4.1.30966.6.1.1.2.0")
         part_no = f"RPDU={platform.strip()}"

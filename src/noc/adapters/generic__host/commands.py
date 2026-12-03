@@ -10,19 +10,19 @@ import re
 from threading import Lock
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.icommands import ICommands
+from noc.core.adapters.icommands import BaseCommands, Commands
+
+from .profile import GenericHostProfile
 
 rx_lock = Lock()
 
 
-class Script(BaseScript):
+class Script(BaseCommands[GenericHostProfile]):
     """
     Execute a list of CLI commands and return a list of results
     """
 
     name = "Generic.Host.commands"
-    interface = ICommands
     requires = []
     ERROR_PREFIX = "%ERROR: "
     CMD_SEP = "\n\n"
@@ -34,7 +34,7 @@ class Script(BaseScript):
         include_commands: bool = False,
         config_mode: bool = False,
         dry_run: bool = False,
-    ):
+    ) -> Commands:
         if dry_run:
             self.logger.info("[%s][DRY_RUN] Execute commands: %s", config_mode, commands)
         else:

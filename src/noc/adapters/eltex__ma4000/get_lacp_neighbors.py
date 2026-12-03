@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Eltex.MA4000.get_lacp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import EltexMA4000Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_cg = re.compile(r"^Channel group \d+\s*\n^\s*Mode: LACP\s*\n", re.MULTILINE)
     rx_members = re.compile(
@@ -32,7 +32,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLACPNeighbors]:
         r = []
         for cg in range(1, 9):
             c = self.cli(f"show channel-group lacp {cg}")

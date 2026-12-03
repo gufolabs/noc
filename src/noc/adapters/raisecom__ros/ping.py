@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Raisecom.ROS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[RaisecomROSProfile]):
     name = "Raisecom.ROS.ping"
-    interface = IPing
     rx_result = re.compile(
         r"^(?P<success>\d+)\s+packets transmitted,\s+"
         r"(?P<count>\d+)\s+packets received,.+"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self, address, count=None, source_address=None, size=None, df=None):
+    def execute_cli(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         if self.is_iscom2624g:
             if count:

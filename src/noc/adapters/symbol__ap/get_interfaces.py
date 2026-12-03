@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Symbol.AP.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import SymbolAPProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[SymbolAPProfile]):
     name = "Symbol.AP.get_interfaces"
-    interface = IGetInterfaces
 
     rx_iface = re.compile(
         r"^Interface (?P<ifname>\S+) is (?P<oper_status>UP|DOWN)\s*\n"
@@ -40,7 +40,7 @@ class Script(BaseScript):
     )
     rx_native = re.compile(r"(\d+)\*")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         interfaces = []
         c = self.cli("show interface")
         for match in self.rx_iface.finditer(c):

@@ -9,20 +9,22 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
+
+from .profile import CiscoSCOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[CiscoSCOSProfile]):
     """
     SNMP-only implementation
     """
 
     name = "Cisco.SCOS.get_interface_status"
-    interface = IGetInterfaceStatus
 
-    def execute_snmp(self, interface=None):
+    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus

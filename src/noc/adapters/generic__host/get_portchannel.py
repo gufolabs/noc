@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generic.Host.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[GenericHostProfile]):
     name = "Generic.Host.get_portchannel"
-    interface = IGetPortchannel
     cache = True
     requires = []
 
     MAX_GETNEXT_RETIRES = 0
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetPortchannelItem]:
         r = defaultdict(list)
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         for ifindex, sel_pc, att_pc in self.snmp.get_tables(

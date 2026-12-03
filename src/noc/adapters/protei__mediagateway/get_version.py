@@ -1,15 +1,15 @@
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import ProteiMediaGatewayProfile
 
 rx_ver = re.compile(
     r"ProductCode (?P<version>\S+) build.*Hardware type: (?P<platform>\S+)",
@@ -17,12 +17,11 @@ rx_ver = re.compile(
 )
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[ProteiMediaGatewayProfile]):
     name = "Protei.MediaGateway.get_version"
     cache = True
-    interface = IGetVersion
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("_version full")
         match = rx_ver.search(v)
         return {

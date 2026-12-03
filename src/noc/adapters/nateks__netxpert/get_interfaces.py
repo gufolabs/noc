@@ -10,17 +10,17 @@ from collections import defaultdict
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import NateksNetXpertProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[NateksNetXpertProfile]):
     name = "Nateks.NetXpert.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     MAX_REPETITIONS = 20
 
@@ -104,7 +104,7 @@ class Script(BaseScript):
             r[ip] = (ip_iface[ip], ip_mask[ip_iface[ip]])
         return r
 
-    def execute_snmp(self, interface=None, last_ifname=None):
+    def execute_snmp(self, interface=None, last_ifname=None) -> list[GetInterfaces]:
         last_ifname = self.collect_ifnames()
         # v = self.scripts.get_interface_status_ex()
         index = self.scripts.get_ifindexes()

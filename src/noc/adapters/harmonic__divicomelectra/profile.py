@@ -2,5 +2,5 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HarmonicDiviComElectraProfile(BaseProfile):
     name = "Harmonic.DiviComElectra"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QOS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import QtechQOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[QtechQOSProfile]):
     name = "Qtech.QOS.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -35,7 +35,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
         match = self.rx_ver.search(ver)
         return {

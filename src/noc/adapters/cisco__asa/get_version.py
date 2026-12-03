@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Cisco.ASA.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoASAProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoASAProfile]):
     name = "Cisco.ASA.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Cisco (?:Adaptive|PIX) Security Appliance Software Version (?P<version>\S+)"
@@ -27,7 +27,7 @@ class Script(BaseScript):
         r".+System image file is \".+?:/(?P<image>.+?)\"", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):
             if self.capabilities["Cisco | ASA | Security | Context | Mode"] == "multiple":
                 self.cli("changeto system")

@@ -10,14 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetinterfacestatus import IGetInterfaceStatus
+from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
+
+from .profile import ExtremeXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
     name = "Extreme.XOS.get_interface_status"
-    interface = IGetInterfaceStatus
     cache = True
 
     rx_snmp_name_eth = re.compile(
@@ -26,7 +28,7 @@ class Script(BaseScript):
     rx_port = re.compile(r"^\s*(?P<port>\d+(\:\d+)?)(?P<descr>.*)\n", re.MULTILINE)
     rx_port_status = re.compile(r"^\s*(?P<port>\S+)\s+[ED]\S+\s+(?P<state>\S+)", re.MULTILINE)
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):

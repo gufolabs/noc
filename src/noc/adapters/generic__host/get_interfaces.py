@@ -16,19 +16,19 @@ from typing import (
 )
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.comp import smart_text
 from noc.core.ip import IPv4
 from noc.core.mac import MAC
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_bin
 from noc.core.validators import is_mac, is_vlan
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[GenericHostProfile]):
     name = "Generic.Host.get_interfaces"
-    interface = IGetInterfaces
     MAX_REPETITIONS = 30
     MAX_GETNEXT_RETIRES = 1
     MAX_TIMEOUT = 20
@@ -229,7 +229,7 @@ class Script(BaseScript):
         if "." in iface:
             return True
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         ifaces = {}  # For interfaces
         subifaces = {}  # For subinterfaces like Fa 0/1.XXX
         switchports = self.get_switchport()

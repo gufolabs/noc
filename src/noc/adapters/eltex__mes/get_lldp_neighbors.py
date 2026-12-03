@@ -10,7 +10,10 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -31,13 +34,12 @@ from noc.core.lldp import (
 )
 from noc.core.text import parse_table
 from noc.core.validators import is_int, is_ipv4, is_ipv6, is_mac
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[EltexMESProfile]):
     name = "Eltex.MES.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_detail = re.compile(
         r"^Device ID: (?P<dev_id>\S+)\s*\n"
@@ -52,7 +54,7 @@ class Script(BaseScript):
     rx_header_start = re.compile(r"^\s*[-=]+[\s\+]+[-=]+")
     rx_col = re.compile(r"^([\s\+]*)([\-]+|[=]+)")
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         lldp = self.cli("show lldp neighbors")

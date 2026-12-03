@@ -10,13 +10,13 @@ import re
 import time
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetcoppertdrdiag import IGetCopperTDRDiag
+from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+
+from .profile import CiscoIOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCopperTDRDiag[CiscoIOSProfile]):
     name = "Cisco.IOS.get_copper_tdr_diag"
-    interface = IGetCopperTDRDiag
     rx_link = re.compile(
         r"^(?P<interface>\S+)\s+(auto|10M|100M|1000M)\s+Pair (?P<pair>A|B|C|D)\s+(?P<length>\d+)\s+\+/\- (?P<variance>\d+)\s+meters (?:Pair (?:A|B|C|D)|N/A)\s+(?P<status>Normal|Open|Short)"
     )
@@ -49,7 +49,7 @@ class Script(BaseScript):
             }
         return {"pair": p, "status": st, "distance_cm": int(distance) * 100}
 
-    def execute(self, interface=None):
+    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
         r = []
         if interface is None:
             raise self.NotSupportedError

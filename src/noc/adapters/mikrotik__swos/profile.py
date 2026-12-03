@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MikroTik.SwOS profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ import orjson
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class MikroTikSwOSProfile(BaseProfile):
     name = "MikroTik.SwOS"
     http_request_middleware = [("digestauth", {"eof_mark": "</h1>"})]
 

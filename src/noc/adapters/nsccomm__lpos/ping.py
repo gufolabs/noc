@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NSCComm.LPOS.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"^\s*Packets: Sent (?P<count>\d+), Received (?P<success>\d+), Lost.+\n"
@@ -29,7 +29,7 @@ class Script(BaseScript):
 
     def execute(
         self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
-    ):
+    ) -> Ping:
         if not count:
             count = 3
         cmd = f"ping -t {int(count)} {address} "

@@ -9,15 +9,15 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.snmp.render import render_mac
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_ifname = re.compile(r"^Aggregated interface: (ae\d+)\s*\n", re.MULTILINE)
     rx_neighbor = re.compile(
@@ -34,7 +34,7 @@ class Script(BaseScript):
         "partner_sysid": mib["IEEE8023-LAG-MIB::dot3adAggPortPartnerOperSystemID"],
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLACPNeighbors]:
         try:
             v = self.cli("show lacp interfaces")
         except self.CLISyntaxError as e:
@@ -88,7 +88,7 @@ class Script(BaseScript):
             )
         return res
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetLACPNeighbors]:
         res = []
         port_actor_admin_keys = self.get_port_actor_admin_keys()
 

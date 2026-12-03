@@ -10,21 +10,23 @@ import orjson
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
+from noc.core.interface.parameter import (
+    IntParameter,
+    StringParameter,
+)
 from noc.core.script.base import BaseScript
 from noc.core.script.error import ScriptError
 from noc.core.script.http.base import HTTPError
-from noc.sa.interfaces.base import IntParameter, StringParameter
 
 
 class ISetParam(BaseInterface):
-    # Chassis id
+    """Set a device parameter via REST API."""
+
     chassis = IntParameter(default=1)
-    # Card id
     card = IntParameter(required=True)
-    # Param name
     name = StringParameter(required=True)
-    # Param value
     value = StringParameter()
+    returns = None
 
 
 class Script(BaseScript):

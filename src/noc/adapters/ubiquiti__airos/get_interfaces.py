@@ -1,19 +1,21 @@
 # ---------------------------------------------------------------------
 # Ubiquiti.AirOS.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+
+# NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces
 from noc.core.mib import mib
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import UbiquitiAirOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[UbiquitiAirOSProfile]):
     name = "Ubiquiti.AirOS.get_interfaces"
-    interface = IGetInterfaces
     BULK = False
 
     def clean_iftype(self, ifname, ifindex):

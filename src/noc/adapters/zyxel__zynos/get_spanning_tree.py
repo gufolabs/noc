@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zyxel.ZyNOS.get_spanning_tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetspanningtree import IGetSpanningTree
+from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+
+from .profile import ZyxelZyNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetSpanningTree[ZyxelZyNOSProfile]):
     name = "Zyxel.ZyNOS.get_spanning_tree"
-    interface = IGetSpanningTree
 
     rx_config = re.compile(
         r"Configuration Name:\s+(?P<region>\S+)$\s+Reve?ision Number:\s+(?P<revision>\d+)",
@@ -198,7 +198,7 @@ class Script(BaseScript):
             ],
         }
 
-    def execute(self):
+    def execute(self) -> GetSpanningTree:
         cmd = self.cli("show mstp", cached=True)
         if "MSTP Disabled" not in cmd:
             r = self.process_mstp()

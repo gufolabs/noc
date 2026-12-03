@@ -1,22 +1,22 @@
 # ---------------------------------------------------------------------
 # Telecom.FXS.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2024 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import TelecomFXSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[TelecomFXSProfile]):
     name = "Telecom.FXS.get_version"
-    interface = IGetVersion
     cache = True
     always_prefer = "S"
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         # mgCommonConfigPOTS
         platform = self.snmp.get("1.3.6.1.4.1.40248.4.1.87")
         # mgCommonConfigSoftwareVersion

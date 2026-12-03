@@ -2,7 +2,7 @@
 # Vendor: Alcatel
 # OS:     AOS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlcatelAOSProfile(BaseProfile):
     name = "Alcatel.AOS"
     pattern_username = rb"[Ll]ogin :"
     pattern_password = rb"[Pp]assword :"

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+
+from .profile import DellPowerconnect62xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[DellPowerconnect62xxProfile]):
     name = "Dell.Powerconnect62xx.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
 
     rx_line = re.compile(
         r"^(?P<interface>\d+\S+)\s+(?P<rem_id>\d+)\s+(?P<chassis_id>\S+)\s+"
@@ -23,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp remote-device all")

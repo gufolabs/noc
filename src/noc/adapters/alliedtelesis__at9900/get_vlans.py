@@ -1,25 +1,24 @@
 # ---------------------------------------------------------------------
 # AlliedTelesis.AT9900.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import AlliedTelesisAT9900Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[AlliedTelesisAT9900Profile]):
     name = "AlliedTelesis.AT9900.get_vlans"
-    interface = IGetVlans
     rx_vlan = re.compile(r"Name \.+ (?P<vlanname>\S+)\n Identifier \.+ (?P<vlanid>\d+)\n")
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         return [
             {"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")}
             for match in self.rx_vlan.finditer(self.cli("show vlan"))

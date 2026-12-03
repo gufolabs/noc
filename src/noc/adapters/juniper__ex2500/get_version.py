@@ -1,22 +1,21 @@
 # ----------------------------------------------------------------------
 # Juniper.EX2500.get_version
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import JuniperEX2500Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[JuniperEX2500Profile]):
     name = "Juniper.EX2500.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_platform = re.compile(r"Juniper Networks (?P<platform>\S+) .+ Switch")
@@ -24,7 +23,7 @@ class Script(BaseScript):
     rx_serial = re.compile(r"Serial Number:\s+(?P<serial>\S+)")
     rx_hardware = re.compile(r"Hardware Revision:\s+(?P<hardware>\S+)")
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show sys-info", cached=True)
         match = self.rx_platform.search(v)
         platform = match.group("platform")

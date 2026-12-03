@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HP.1910.get_local_users
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,19 +9,19 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlocalusers import IGetLocalUsers
+from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+
+from .profile import HP1910Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetLocalUsers[HP1910Profile]):
     name = "HP.1910.get_local_users"
-    interface = IGetLocalUsers
 
     rx_name = re.compile(r"^The contents of local user\s+(?P<username>\S+):$")
     rx_status = re.compile(r"^\s+State:\s+(?P<status>\S+)\s*$")
     rx_priv = re.compile(r"^\s+User Privilege:\s+(?P<privilege>\d+)$")
 
-    def execute(self):
+    def execute(self) -> list[GetLocalUsersItem]:
         data = self.cli("display local-user")
         r = []
         data = data.split("\n")

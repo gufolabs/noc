@@ -1,28 +1,27 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_portchannel
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2010 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetportchannel import IGetPortchannel
+from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetPortchannel[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_portchannel"
-    interface = IGetPortchannel
 
     rx_trunk = re.compile(
         r"Trunk\sID\:\s(\d+)\nType:\s(\S+)\n.*\n.*\n.*\nPorts((\s+\d\/\d)+)", re.MULTILINE
     )
 
-    def execute(self):
+    def execute(self) -> list[GetPortchannelItem]:
         r = []
         # Get trunks
         st = self.cli("show trunk")

@@ -9,9 +9,9 @@
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.base import IntParameter
 from noc.core.i18n import t
 from noc.main.models.label import Label
-from noc.sa.interfaces.base import IntParameter
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.vc.models.vlanfilter import VLANFilter
 

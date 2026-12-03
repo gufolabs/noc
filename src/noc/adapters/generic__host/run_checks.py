@@ -9,26 +9,26 @@
 from typing import Any
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.idiagnosticheck import BaseDiagnosticCheck, DiagnosticCheck
+from noc.core.adapters.iping import IPing
 from noc.core.validators import is_ipv4
-from noc.sa.interfaces.idiagnosticheck import IDiagnosticCheck
-from noc.sa.interfaces.iping import IPing
+
+from .profile import GenericHostProfile
 
 
-class Script(BaseScript):
+class Script(BaseDiagnosticCheck[GenericHostProfile]):
     """
     Execute a script with check option
     """
 
     name = "Generic.Host.run_checks"
-    interface = IDiagnosticCheck
 
     def get_script_by_check(self, check) -> str | None:
         if check == IPing.check:
             return IPing.check_script
         return None
 
-    def execute(self, checks: list[dict[str, Any]]):
+    def execute(self, checks: list[dict[str, Any]]) -> list[DiagnosticCheck]:
         r = []
         for c in checks:
             if not is_ipv4(c["address"]):

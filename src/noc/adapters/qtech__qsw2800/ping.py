@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Qtech.QSW.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,20 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import QtechQSW2800Profile
 
 
-class Script(BaseScript):
+class Script(BasePing[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.ping"
-    interface = IPing
 
     rx_stat = re.compile(
         r"Success rate is \d+ percent \((?P<success>\d+)/(?P<count>\d+)\), round-trip min/avg/max = (?P<min>.+)/(?P<avg>.+)/(?P<max>.+) ms",
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = "ping"
         cmd += f" {address}"
         ping = self.cli(cmd)

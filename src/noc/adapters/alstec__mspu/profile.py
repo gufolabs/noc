@@ -2,7 +2,7 @@
 # Vendor: Alstec
 # OS:     MSPU
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class AlstecMSPUProfile(BaseProfile):
     name = "Alstec.MSPU"
 
     pattern_prompt = rb"^\S+\s*\$> "

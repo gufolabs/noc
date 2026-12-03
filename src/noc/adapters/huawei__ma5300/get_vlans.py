@@ -1,30 +1,30 @@
 # ---------------------------------------------------------------------
 # Huawei.MA5300.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import HuaweiMA5300Profile
+
 # NOC Modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[HuaweiMA5300Profile]):
     name = "Huawei.MA5300.get_vlans"
-    interface = IGetVlans
     cache = True
 
     rx_vlan = re.compile(
         r"Now, the following vlan exist\(s\):\s*\n\s*(?P<vlans>.+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         match = self.rx_vlan.search(self.cli("show vlan\n\n", cached=True))
         vlans = match.group("vlans").strip().replace("(default)", "")

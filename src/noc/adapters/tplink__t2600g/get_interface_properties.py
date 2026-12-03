@@ -1,15 +1,17 @@
 # ----------------------------------------------------------------------
 # TPLink.T2600G.get_interface_properties script
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_interface_properties import Script as BaseScript
+from noc.core.adapters.igetinterfaceproperties import BaseGetInterfaceProperties
+
+from .profile import TPLinkT2600GProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaceProperties[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_interface_properties"
 
     # SNMP_NAME_TABLE = "IF-MIB::ifName"

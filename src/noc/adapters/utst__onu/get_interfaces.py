@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+
+from .profile import UTSTONUProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[UTSTONUProfile]):
     name = "UTST.ONU.get_interfaces"
     cache = True
-    interface = IGetInterfaces
 
     rx_int1 = re.compile(r"(?P<ifname>lan\d|ge|uplink)", re.MULTILINE)
 
@@ -24,7 +24,7 @@ class Script(BaseScript):
         r"^(?P<ifname>\d+):\s+(?P<admin_status>\S+)\s+(?P<oper_status>\S+)?", re.MULTILINE
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show port")
         if self.is_version_2_0_3_6:

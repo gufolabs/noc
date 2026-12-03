@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import RotekBTProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[RotekBTProfile]):
     name = "Rotek.BT.get_version"
     cache = True
-    interface = IGetVersion
     reuse_cli_session = False
     keep_cli_session = False
 
@@ -54,7 +54,7 @@ class Script(BaseScript):
             raise self.NotSupportedError(msg)
         return platform, version, hw_ver
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.http.get("/info.cgi?_", json=True, cached=True, eof_mark=b"}")
         platform = v["model"]
         if "," in platform:
@@ -69,7 +69,7 @@ class Script(BaseScript):
             "attributes": {"Serial Number": v["serno"]},
         }
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         oid = self.snmp.get("1.3.6.1.2.1.1.1.0")
         platform, version, hw_rev = self.normalize_platform(oid)
         r = {

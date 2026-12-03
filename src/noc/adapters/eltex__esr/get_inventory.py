@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # Eltex.ESR.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2023-2023 The NOC Project
+# Copyright (C) 2023-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import EltexESRProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexESRProfile]):
     name = "Eltex.ESR.get_inventory"
-    interface = IGetInventory
     cache = True
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         entity = self.scripts.get_version()
         res = []
         res.append(
@@ -33,7 +32,7 @@ class Script(BaseScript):
                 r.update({"sensors": self.get_chassis_sensors()})
         return res
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         entity = self.scripts.get_version()
         res = []
         res.append(

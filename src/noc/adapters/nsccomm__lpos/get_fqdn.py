@@ -1,15 +1,17 @@
 # ---------------------------------------------------------------------
 # NSCComm.LPOS.get_fqdn
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_fqdn import Script as BaseScript
-from noc.sa.interfaces.igetfqdn import IGetFQDN
+
+# NOC modules
+from noc.core.adapters.igetfqdn import BaseGetFQDN
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFQDN[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_fqdn"
-    interface = IGetFQDN

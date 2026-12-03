@@ -3,13 +3,13 @@ import re
 from xml.dom.minidom import parseString
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import CiscoDCMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[CiscoDCMProfile]):
     name = "Cisco.DCM.get_config"
-    interface = IGetConfig
     TIMEOUT = 240
     CLI_TIMEOUT = 240
 
@@ -27,7 +27,7 @@ class Script(BaseScript):
 """
     bottom_str = """</boost_serialization>"""
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         config = self.cli("python /app/zabbix/config_fetcher.py")
         config = self.strip_first_lines(config, 1)
         result = self.head_str

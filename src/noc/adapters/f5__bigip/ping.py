@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # f5.BIGIP.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iping import IPing
+from noc.core.adapters.iping import BasePing, Ping
+
+from .profile import f5BIGIPProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[f5BIGIPProfile]):
     name = "f5.BIGIP.ping"
-    interface = IPing
 
     rx_result = re.compile(
         r"(?P<count>\d+) packets transmitted, "
@@ -24,7 +24,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None):
+    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = ["run /util ping"]
         cmd.append(f"-c {int(count or 5)}")
         if size:

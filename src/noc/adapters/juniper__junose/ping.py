@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Juniper.JUNOSe.ping
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,20 +9,22 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.iping import BasePing, Ping
 from noc.core.validators import is_ipv4
-from noc.sa.interfaces.iping import IPing
+
+from .profile import JuniperJUNOSeProfile
 
 
-class Script(BaseScript):
+class Script(BasePing[JuniperJUNOSeProfile]):
     name = "Juniper.JUNOSe.ping"
-    interface = IPing
     rx_result = re.compile(
         r"Success rate = \d+% \((?P<success>\d+)/(?P<count>\d+)\), "
         r"round-trip min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+) ms"
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+    ) -> Ping:
         cmd = "ping"
         if is_ipv4(address):
             cmd += " ip"

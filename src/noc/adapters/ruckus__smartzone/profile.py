@@ -2,7 +2,7 @@
 # Vendor: Ruckus
 # OS:     SmartZone
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class RuckusSmartZoneProfile(BaseProfile):
     name = "Ruckus.SmartZone"
 
     pattern_more = [(rb"^Login as:$", b"\n")]

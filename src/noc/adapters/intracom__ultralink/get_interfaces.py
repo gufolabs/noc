@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Intracom.UltraLink.get_interfaces
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,14 +10,14 @@ import re
 from collections import defaultdict
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import IntracomUltraLinkProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[IntracomUltraLinkProfile]):
     name = "Intracom.UltraLink.get_interfaces"
-    interface = IGetInterfaces
 
     rx_modem_link = re.compile(r"\s+Link Status : (?P<status>\S+)")
     rx_eth_port = re.compile(
@@ -45,7 +45,7 @@ class Script(BaseScript):
         r"(?P<frame_type>\S+)\s+(?:Incoming C Tag|Default)\s+\S+\s+\S+"
     )
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         ifaces = []
         port_vlan = defaultdict(list)
         port_pvid = defaultdict()

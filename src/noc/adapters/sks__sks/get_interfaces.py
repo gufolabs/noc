@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import SKSSKSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[SKSSKSProfile]):
     name = "SKS.SKS.get_interfaces"
-    interface = IGetInterfaces
     reuse_cli_session = (
         False  # Fix stuck CLI after execute command show interface vlan GigaEthernet1/0/20
     )
@@ -259,7 +259,7 @@ class Script(BaseScript):
             interfaces.append(iface)
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         if self.is_sks_achtung:
             return self.get_sks_achtung()
         return self.get_sks()

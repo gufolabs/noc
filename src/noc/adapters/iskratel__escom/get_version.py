@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"^\s*SW version\s+(?P<version>\S+).*\n"
@@ -41,7 +41,7 @@ class Script(BaseScript):
     rx_platform1 = re.compile(r"^\s+1\s+(?P<platform>\S+)\s*\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial number : (?P<serial>\S+)", re.MULTILINE)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show version", cached=True)
         for platform, ver in [
             ("ESCOM L", self.rx_ver_escom_l),

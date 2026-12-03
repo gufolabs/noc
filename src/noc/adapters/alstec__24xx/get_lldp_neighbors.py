@@ -9,7 +9,10 @@
 import re
 
 # NOC modules
-from noc.adapters.generic__host.get_lldp_neighbors import Script as BaseScript
+from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.interface.parameter import (
+    MACAddressParameter,
+)
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,
     LLDP_CAP_DOCSIS_CABLE_DEVICE,
@@ -28,13 +31,12 @@ from noc.core.lldp import (
 )
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.sa.interfaces.base import MACAddressParameter
-from noc.sa.interfaces.igetlldpneighbors import IGetLLDPNeighbors
+
+from .profile import Alstec24xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLLDPNeighbors[Alstec24xxProfile]):
     name = "Alstec.24xx.get_lldp_neighbors"
-    interface = IGetLLDPNeighbors
     always_prefer = "S"
 
     rx_line = re.compile(
@@ -55,7 +57,7 @@ class Script(BaseScript):
         "H": LLDP_CAP_STATION_ONLY,
     }
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetLLDPNeighbors]:
         r = []
         data = []
         try:

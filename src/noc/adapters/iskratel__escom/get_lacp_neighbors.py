@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetlacpneighbors import IGetLACPNeighbors
+from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+
+from .profile import IskratelESCOMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetLACPNeighbors[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_lacp_neighbors"
-    interface = IGetLACPNeighbors
 
     rx_group_split = re.compile(r"\s+Group:\s+")
     rx_kv_search = re.compile(
@@ -31,7 +31,7 @@ class Script(BaseScript):
         r"\s*(?P<partner_port>\d+)\s*\d+\s*([aldpseg]+)\s*(?P<partner>\d+-\S+)"
     )
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetLACPNeighbors]:
         """
 
         # Exmple output:

@@ -1,16 +1,18 @@
 # ---------------------------------------------------------------------
 # DLink.DVG.get_ifindexes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.adapters.generic__host.get_ifindexes import Script as BaseScript
-from noc.sa.interfaces.igetifindexes import IGetIfindexes
+
+# NOC modules
+from noc.core.adapters.igetifindexes import BaseGetIfindexes
+
+from .profile import DLinkDVGProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetIfindexes[DLinkDVGProfile]):
     name = "DLink.DVG.get_ifindexes"
-    interface = IGetIfindexes
     requires = []

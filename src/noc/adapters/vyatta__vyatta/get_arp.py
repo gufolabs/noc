@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vyatta.Vyatta.get_arp
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetarp import IGetARP
+from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+
+from .profile import VyattaVyattaProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetARP[VyattaVyattaProfile]):
     name = "Vyatta.Vyatta.get_arp"
-    interface = IGetARP
 
     rx_line = re.compile(
         r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+\S+\s+"
@@ -23,5 +23,5 @@ class Script(BaseScript):
         r"(?P<interface>\S+)$"
     )
 
-    def execute(self):
+    def execute(self) -> list[GetARPItem]:
         return self.cli("show arp", list_re=self.rx_line)

@@ -10,15 +10,15 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_chassis_id import Script as BaseScript
+from noc.core.adapters.igetchassisid import BaseGetChassisID
 from noc.core.mac import MAC
-from noc.sa.interfaces.igetchassisid import IGetChassisID
+
+from .profile import JuniperJUNOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetChassisID[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.get_chassis_id"
     cache = True
-    interface = IGetChassisID
 
     SNMP_GETNEXT_OIDS = {"SNMP": ["1.3.6.1.4.1.2636.3.40.1.4.1.1.1.4"]}
 

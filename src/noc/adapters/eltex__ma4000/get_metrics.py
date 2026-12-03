@@ -12,12 +12,14 @@ from collections import defaultdict
 # NOC modules
 from noc.adapters.generic__host.get_metrics import ProfileMetricConfig
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
+from noc.core.adapters.igetmetrics import IGetMetrics
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.text import list_to_ranges, parse_kv
 
 
 class Script(GetMetricsScript):
     name = "Eltex.MA4000.get_metrics"
+    interface = IGetMetrics
 
     splitter = re.compile(r"\s*-+\n")
 

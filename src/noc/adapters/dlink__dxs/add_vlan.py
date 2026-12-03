@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DxS.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import DLinkDxSProfile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[DLinkDxSProfile]):
     name = "DLink.DxS.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports):
+    def execute(self, vlan_id, name, tagged_ports) -> bool:
         with self.configure():
             self.cli(f"create vlan {name} tag {int(vlan_id)}")
             if tagged_ports:

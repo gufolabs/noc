@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # DLink.DES21xx.add_vlan
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.iaddvlan import IAddVlan
+from noc.core.adapters.iaddvlan import BaseAddVlan
+
+from .profile import DLinkDES21xxProfile
 
 
-class Script(BaseScript):
+class Script(BaseAddVlan[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.add_vlan"
-    interface = IAddVlan
 
-    def execute(self, vlan_id, name, tagged_ports):
+    def execute(self, vlan_id, name, tagged_ports) -> bool:
         v = self.scripts.get_version()
         cmd = f"create vlan tag {int(vlan_id)}"
         if v["version"][0] >= "5":  # sofrware version 5.0.0 or above

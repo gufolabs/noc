@@ -6,14 +6,14 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import BewardDoorphoneProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_version"
-    interface = IGetVersion
     cache = True
 
     def normalize(self, responce: str) -> tuple:
@@ -31,7 +31,7 @@ class Script(BaseScript):
         b = b.split("_")[1]
         return a.strip(), b.strip(), c.strip()
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> GetVersion:
         responce = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         if responce:
             platform, version, image = self.normalize(responce)

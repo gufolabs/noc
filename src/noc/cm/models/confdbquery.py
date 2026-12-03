@@ -20,11 +20,11 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
+from noc.core.adapters.base import BooleanParameter, IntParameter, StringParameter
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.sa.interfaces.base import BooleanParameter, IntParameter, StringParameter
 
 
 class IPParameter:

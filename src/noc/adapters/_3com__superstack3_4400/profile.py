@@ -2,7 +2,7 @@
 # Vendor: 3Com
 # OS:     SuperStack3_4400
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.core.profile.base import BaseProfile
 from noc.core.validators import is_int
 
 
-class Profile(BaseProfile):
+class _3ComSuperStack34400Profile(BaseProfile):
     name = "3Com.SuperStack3_4400"
     pattern_prompt = rb"^Select menu option.*:"
     pattern_more = [(rb"(|-- )Enter <CR> for more or 'q' to quit(--|\s--):", b"\r\n")]

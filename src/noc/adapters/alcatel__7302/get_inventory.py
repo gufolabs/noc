@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alcatel.7302.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import Alcatel7302Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[Alcatel7302Profile]):
     name = "Alcatel.7302.get_inventory"
-    interface = IGetInventory
 
     rx_split = re.compile(
         r"^slot\s*\n^-{100,}\s*\n(?P<data>(?:.+\n)+?)^-{100,}\s*\n",
@@ -35,7 +35,7 @@ class Script(BaseScript):
         21: "7302",
     }  # show equipment slot for 7302 with one control plate return 19 slots
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         r = []
         v = self.scripts.get_version()
         r.append({"type": "CHASSIS", "vendor": "ALCATEL", "part_no": [v["platform"]]})
@@ -67,7 +67,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInventory]:
         r = []
         slots = 0
         for b_index, b_type, b_revision, b_serial in self.snmp.get_tables(

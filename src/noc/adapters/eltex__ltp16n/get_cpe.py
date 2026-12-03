@@ -9,14 +9,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
 from noc.core.text import parse_kv, parse_table
-from noc.sa.interfaces.igetcpe import IGetCPE
+
+from .profile import EltexLTP16NProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetCPE[EltexLTP16NProfile]):
     name = "Eltex.LTP16N.get_cpe"
-    interface = IGetCPE
 
     splitter = re.compile(r"\s*-+\n")
 
@@ -62,7 +62,7 @@ class Script(BaseScript):
 
         return pon_ports_active
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetCPE]:
         r = []
         active_pon_ports = self.get_active_pon_ports()
         for iface in active_pon_ports:
@@ -94,7 +94,7 @@ class Script(BaseScript):
                             )
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = []
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.35265.1.209.4.1.1.1.5.1"):
             iface = oid[len("1.3.6.1.4.1.35265.1.209.4.1.1.1.5.1") + 1 :].split(".")[0]

@@ -10,16 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
 from noc.core.text import ranges_to_list
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import RaisecomROSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[RaisecomROSProfile]):
     name = "Raisecom.ROS.get_interfaces"
-    interface = IGetInterfaces
 
     rx_vlans = re.compile(
         r"^\s*(?:Interface: |: |Port: )?(?P<name>\d+|gigaethernet1/1/\d+)\s*\n"
@@ -331,7 +331,7 @@ class Script(BaseScript):
 
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInterfaces]:
         if self.is_iscom2624g:
             return self.execute_iscom2624g()
         if self.is_iscom2924g:

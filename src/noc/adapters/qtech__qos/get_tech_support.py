@@ -5,16 +5,15 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
+from noc.core.adapters.igettechsupport import BaseGetTechSupport
 from noc.core.comp import smart_text
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igettechsupport import IGetTechSupport
+
+from .profile import QtechQOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetTechSupport[QtechQOSProfile]):
     name = "Qtech.QOS.get_tech_support"
-    interface = IGetTechSupport
 
     def execute(self):
         try:

@@ -1,20 +1,20 @@
 # ---------------------------------------------------------------------
 # OS.Linux.get_version
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
 from noc.core.text import parse_kv
-from noc.sa.interfaces.igetversion import IGetVersion
+
+from .profile import OSLinuxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[OSLinuxProfile]):
     name = "OS.Linux.get_version"
     cache = True
-    interface = IGetVersion
 
     ver_map = {
         "name": "distr",
@@ -24,7 +24,7 @@ class Script(BaseScript):
         "version_codename": "codename",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         version = None
         codename = ""
         distr = ""

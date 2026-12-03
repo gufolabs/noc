@@ -13,13 +13,13 @@ from django.http import HttpRequest, HttpResponse
 from mongoengine import Q
 
 # NOC modules
+from noc.core.adapters.base import DocumentParameter, IntParameter, StringParameter
 from noc.core.cache.decorator import cachedmethod
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.resourcepool import ResourcePool
 from noc.inv.models.subinterface import SubInterface
-from noc.sa.interfaces.base import DocumentParameter, IntParameter, StringParameter
 from noc.sa.models.managedobject import ManagedObject
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.state import StateMixin

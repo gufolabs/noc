@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NSCComm.LPOS.get_vlans
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,18 +9,18 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetvlans import IGetVlans
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_vlans"
-    interface = IGetVlans
     cache = True
 
     rx_vlan = re.compile(r"^\s*(?P<vlan_id>\d+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self) -> list[GetVlansItem]:
         r = []
         v = self.cli("vlan", cached=True)
         for match in self.rx_vlan.finditer(v):

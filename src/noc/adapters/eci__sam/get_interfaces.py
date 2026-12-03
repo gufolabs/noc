@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ECI.SAM.get_interfaces
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # -------------------------------------------------------------------
 
@@ -10,16 +10,16 @@
 import re
 
 # NOC modules
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 
+from .profile import ECISAMProfile
+
 # NOC module
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[ECISAMProfile]):
     name = "ECI.SAM.get_interfaces"
-    interface = IGetInterfaces
     reuse_cli_session = False
     keep_cli_session = False
 
@@ -48,7 +48,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self) -> list[GetInterfaces]:
         self.cli("IFSHOW ?")
         cmd = self.cli("IFSHOW")
         interfaces = []

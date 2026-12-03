@@ -1,22 +1,25 @@
 # ---------------------------------------------------------------------
 # Opticin.OS.get_mac_address_table
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetmacaddresstable import IGetMACAddressTable, MACAddressParameter
+from noc.core.adapters.igetmacaddresstable import (
+    BaseGetMACAddressTable,
+    GetMACAddressTableItem,
+    MACAddressParameter,
+)
+
+from .profile import OpticinOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetMACAddressTable[OpticinOSProfile]):
     name = "Opticin.OS.get_mac_address_table"
-    interface = IGetMACAddressTable
 
     rx_macs = re.compile(
         r"^(?P<mac>\S+)\s+(?P<type>\S+)$", re.MULTILINE | re.IGNORECASE | re.DOTALL
@@ -31,7 +34,7 @@ class Script(BaseScript):
         "cpu": "S",
     }
 
-    def execute(self, interface=None, vlan=None, mac=None):
+    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
         cmd = "sh port mac-learning"
         if interface is not None:
             cmd += f" {int(interface.replace('Port', ''))}"

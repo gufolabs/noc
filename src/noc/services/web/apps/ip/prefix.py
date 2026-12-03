@@ -12,12 +12,12 @@ from operator import attrgetter
 from django.http import HttpRequest, HttpResponse
 
 # NOC modules
+from noc.core.adapters.base import ModelParameter, PrefixParameter
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.prefixaccess import PrefixAccess
 from noc.ip.models.vrf import VRF
-from noc.sa.interfaces.base import ModelParameter, PrefixParameter
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.mixins.state import StateMixin
 

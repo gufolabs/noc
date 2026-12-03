@@ -2,7 +2,7 @@
 # Vendor: ZTE
 # OS:     ZXA10
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ import re
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class ZTEZXA10Profile(BaseProfile):
     name = "ZTE.ZXA10"
 
     pattern_more = [(rb"^ --More--", b"\n")]

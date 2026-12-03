@@ -5,14 +5,14 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Force10FTOSProfile
 
 #
 # A list of known F10 chasiss type from FORCE10-TC
@@ -40,10 +40,9 @@ F10_CHASSIS = {
 }
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Force10FTOSProfile]):
     name = "Force10.FTOS.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Force10 Application Software Version: (?P<version>\S+).*(?:System|Chassis) Type: (?P<platform>\S+)",
@@ -54,7 +53,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         if self.has_snmp():
             with suppress(self.snmp.TimeOutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)

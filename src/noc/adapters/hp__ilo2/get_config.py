@@ -1,19 +1,18 @@
 # ---------------------------------------------------------------------
 # HP.iLO2.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import HPiLO2Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[HPiLO2Profile]):
     name = "HP.iLO2.get_config"
-    interface = IGetConfig
 
     EXCLUDE_TARGETS = {"/map1/firmware1", "/map1/log1"}
 
@@ -45,7 +44,7 @@ class Script(BaseScript):
             result += self.walk(path)
         return result
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         r = []
         for dir, args in self.walk("/map1"):
             if not args:

@@ -16,6 +16,13 @@ from django.http import HttpRequest
 from mongoengine.errors import NotUniqueError
 
 # NOC modules
+from noc.core.adapters.base import (
+    OBJECT_ID,
+    BooleanParameter,
+    DictParameter,
+    ObjectIdParameter,
+    StringParameter,
+)
 from noc.core.feature import Feature
 from noc.core.resource import resource_label
 from noc.core.techdomain.controller.base import (
@@ -29,13 +36,6 @@ from noc.inv.models.channel import Channel
 from noc.inv.models.endpoint import Endpoint as DBEndpoint
 from noc.inv.models.object import Object
 from noc.main.models.favorites import Favorites
-from noc.sa.interfaces.base import (
-    OBJECT_ID,
-    BooleanParameter,
-    DictParameter,
-    ObjectIdParameter,
-    StringParameter,
-)
 from noc.sa.models.job import Job
 
 from .base import InvPlugin

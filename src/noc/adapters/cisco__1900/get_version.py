@@ -5,19 +5,18 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import Cisco1900Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[Cisco1900Profile]):
     name = "Cisco.1900.get_version"
     cache = True
-    interface = IGetVersion
 
     rx_ver = re.compile(
         r"Version (?P<version>\S+).+cisco (?P<platform>Catalyst \d+? \S+? processor)",
@@ -29,7 +28,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.match(v)
         if match:

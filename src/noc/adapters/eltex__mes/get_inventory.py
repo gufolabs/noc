@@ -10,16 +10,16 @@ import re
 from contextlib import suppress
 
 # NOC modules
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
 from noc.core.mib import mib
-from noc.core.script.base import BaseScript
 from noc.core.text import parse_table
 from noc.core.validators import is_int
-from noc.sa.interfaces.igetinventory import IGetInventory
+
+from .profile import EltexMESProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[EltexMESProfile]):
     name = "Eltex.MES.get_inventory"
-    interface = IGetInventory
     cache = True
 
     rx_hardware = re.compile(r"^HW version+\s+(?P<hardware>\S+)$", re.MULTILINE)
@@ -317,7 +317,7 @@ class Script(BaseScript):
 
         return r
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInventory]:
         res = []
 
         ports = self.get_optical_ports()

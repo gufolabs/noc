@@ -2,7 +2,7 @@
 # Vendor: Eltex
 # OS:     LTE
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class EltexLTEProfile(BaseProfile):
     name = "Eltex.LTE"
 
     pattern_username = rb"(?<!Last )login: "

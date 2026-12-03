@@ -2,7 +2,7 @@
 # Vendor: 3Com
 # OS:     4500
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class _3Com4500Profile(BaseProfile):
     name = "3Com.4500"
     pattern_username = rb"^Username:"
     pattern_password = rb"^(Password:|Please input password:)"

@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import NSCCommLPOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[NSCCommLPOSProfile]):
     name = "NSCComm.LPOS.get_version"
-    interface = IGetVersion
     cache = True
 
     rx_ver = re.compile(
@@ -26,7 +26,7 @@ class Script(BaseScript):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         version = self.snmp.get("1.3.6.1.4.1.42926.2.3.1.2.0")
         version = " ".join(version.split()[1:3])
         hw_version = self.snmp.get("1.3.6.1.4.1.42926.2.3.1.1.0")
@@ -37,7 +37,7 @@ class Script(BaseScript):
             "attributes": {"HW version": hw_version},
         }
 
-    def execute_cli(self):
+    def execute_cli(self) -> GetVersion:
         try:
             v = self.cli("stats", cached=True)
         except self.CLISyntaxError as e:

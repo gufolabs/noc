@@ -6,17 +6,17 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.script.base import BaseScript
+from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
 from noc.core.validators import is_vlan
-from noc.sa.interfaces.igetvlans import IGetVlans
+
+from .profile import MellanoxCumulusProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVlans[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_vlans"
-    interface = IGetVlans
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetVlansItem]:
         a = []
         v = self.cli("net show bridge vlan", cached=True)
         for i in parse_table(v):

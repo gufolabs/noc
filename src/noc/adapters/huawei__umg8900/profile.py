@@ -2,7 +2,7 @@
 # Vendor: Huawei
 # OS:     UMG8900 media gateway
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 from noc.core.profile.base import BaseProfile
 
 
-class Profile(BaseProfile):
+class HuaweiUMG8900Profile(BaseProfile):
     name = "Huawei.UMG8900"
 
     pattern_username = b"Login :"

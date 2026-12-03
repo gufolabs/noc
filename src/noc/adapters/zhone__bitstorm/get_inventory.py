@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Zhone.Bitstorm.get_inventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,13 +9,13 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import ZhoneBitstormProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[ZhoneBitstormProfile]):
     name = "Zhone.Bitstorm.get_inventory"
-    interface = IGetInventory
 
     rx_card = re.compile(
         r"^(?P<part_no>\S+ [Cc]ard)\s*\n"
@@ -60,7 +60,7 @@ class Script(BaseScript):
         "4239-A3-532": "24p ADSL2+ Annex B, GigE Uplink, w/Internal ISDN Splitters",
     }
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = {"type": "CHASSIS", "vendor": "ZHONE", "part_no": [v["platform"]]}
         serial = self.capabilities.get("Chassis | Serial Number")

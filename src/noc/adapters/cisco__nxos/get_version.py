@@ -7,14 +7,14 @@
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+
+from .profile import CiscoNXOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetVersion[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_version"
     cache = True
-    interface = IGetVersion
     rx_ver = re.compile(
         r"^Cisco Nexus Operating System \(NX-OS\) Software.+?"
         r"Software.+?(?:system|NXOS):\s+version\s+"
@@ -30,7 +30,7 @@ class Script(BaseScript):
     rx_snmp_platform = re.compile(r"^Nexus\s+(?P<platform>\S+).+Chassis$", re.IGNORECASE)
     rx_snmp_platform1 = re.compile(r"^(?P<platform>N\dK-C\d\d\d\d\S+)$")
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> GetVersion:
         r = {"vendor": "Cisco", "version": "Unsupported", "platform": "Unsupported"}
         try:
             v = self.snmp.get("1.3.6.1.2.1.1.1.0")  # sysDescr.0
@@ -51,7 +51,7 @@ class Script(BaseScript):
         except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
             raise self.NotSupportedError from e
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> GetVersion:
         r = {"vendor": "Cisco", "version": "Unsupported", "platform": "Unsupported"}
         v = self.cli("show version | no-more")
         match = self.rx_ver.search(v)

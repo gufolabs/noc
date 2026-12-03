@@ -11,16 +11,16 @@ from collections import defaultdict
 from itertools import chain
 
 # NOC modules
-from noc.adapters.generic__host.get_interfaces import Script as BaseScript
+from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
 from noc.core.text import parse_table
-from noc.sa.interfaces.igetinterfaces import IGetInterfaces
+
+from .profile import Alcatel7302Profile
 
 
-class Script(BaseScript):
+class Script(BaseGetInterfaces[Alcatel7302Profile]):
     name = "Alcatel.7302.get_interfaces"
-    interface = IGetInterfaces
 
     rx_bridge_port = re.compile(
         r"^(?P<ifname>\S+)\s+(?P<bridge_port>\d+)\s+(?P<pvid>\d+)\s+\d+\s*\n", re.MULTILINE
@@ -151,7 +151,7 @@ class Script(BaseScript):
                 )
         return sub
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         self.cli(
             "environment inhibit-alarms mode batch terminal-timeout timeout:360", ignore_errors=True
         )
@@ -346,7 +346,7 @@ class Script(BaseScript):
             r[slot] = self.avail_status_map[v] in self.collected_slots_status
         return r
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         ifaces = {}  # For interfaces
         subifaces = defaultdict(list)  # For subinterfaces like Fa 0/1.XXX
         ethernet = {}

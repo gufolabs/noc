@@ -1,22 +1,21 @@
 # ---------------------------------------------------------------------
 # HP.ProCurve9xxx.get_fdp_neighbors
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
-
 
 # Python modules
 import re
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetfdpneighbors import IGetFDPNeighbors
+from noc.core.adapters.igetfdpneighbors import BaseGetFDPNeighbors, GetFDPNeighbors
+
+from .profile import HPProCurve9xxxProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetFDPNeighbors[HPProCurve9xxxProfile]):
     name = "HP.ProCurve9xxx.get_fdp_neighbors"
-    interface = IGetFDPNeighbors
 
     rx_entry = re.compile(
         r"Device ID: (?P<device_id>\S+).+?"
@@ -24,7 +23,7 @@ class Script(BaseScript):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self):
+    def execute(self) -> GetFDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = [

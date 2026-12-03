@@ -10,13 +10,13 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetinventory import IGetInventory
+from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+
+from .profile import NSNTIMOSProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetInventory[NSNTIMOSProfile]):
     name = "NSN.TIMOS.get_inventory"
-    interface = IGetInventory
 
     rx_iom = re.compile(
         r"^(?P<number>\d+)\s+(?P<name>iom\S+)\s+(?:up|down)\s+(?:up|down)\s+"
@@ -87,7 +87,7 @@ class Script(BaseScript):
         y = match.group("y")
         return f"{y}-{m}-{d}"
 
-    def execute_snmp(self):
+    def execute_snmp(self) -> list[GetInventory]:
         r = []
         with suppress(self.snmp.TimeOutError):
             for v in self.snmp.get_tables(
@@ -116,7 +116,7 @@ class Script(BaseScript):
                     r.append(p)
         return r
 
-    def execute_cli(self):
+    def execute_cli(self) -> list[GetInventory]:
         r = []
         try:
             v = self.cli("show chassis detail ")

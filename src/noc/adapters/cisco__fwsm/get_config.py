@@ -1,21 +1,20 @@
 # ---------------------------------------------------------------------
 # Cisco.FWSM.get_config
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-
 # NOC modules
-from noc.core.script.base import BaseScript
-from noc.sa.interfaces.igetconfig import IGetConfig
+from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+
+from .profile import CiscoFWSMProfile
 
 
-class Script(BaseScript):
+class Script(BaseGetConfig[CiscoFWSMProfile]):
     name = "Cisco.FWSM.get_config"
-    interface = IGetConfig
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> list[GetConfigItem] | str:
         if self.access_profile.path:
             context = self.access_profile.path
             context = context.removeprefix("/")

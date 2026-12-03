@@ -9,13 +9,13 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.inv.models.capability import Capability
-from noc.sa.interfaces.base import (
+from noc.core.adapters.base import (
     BooleanParameter,
     IntParameter,
     StringListParameter,
     StringParameter,
 )
+from noc.inv.models.capability import Capability
 
 from ..api import api
 from .base import WebAppHost
