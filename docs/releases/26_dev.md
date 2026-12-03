@@ -48,6 +48,10 @@ NOC 26 adds and improves support for a broad range of network equipment, includi
 
 A new `./noc adapter` command family helps with device adapter development. `./noc adapter mangle <name>` prints the flat adapter directory name for a profile name (e.g. `./noc adapter mangle 3Com.4500` → `_3com__4500`), so custom adapter directories are always named exactly as the profile and script loaders expect.
 
+### Fully Typed Device Adapters
+
+NOC 26 makes device adapters fully typed. Every script inherits from a dedicated base class that declares its interface and return type, so the IDE and type checkers validate script output while you write it. Mistakes are caught at development time instead of in production, code reviews are faster, and typed scripts are easier to maintain and refactor. Writing a new adapter script or updating an existing one takes only a few lines — see the documentation for the current script conventions.
+
 ### Authentication and Security Enhancements
 
 New capabilities include mutual TLS (mTLS), API-key authorization, protection against repeated failed login attempts, and forced password changes. Authentication and secret management have also been refined.
