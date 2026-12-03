@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -23,7 +23,7 @@ class ConfigPolicy(StrEnum):
     STARTUP = "s"  # Prefer startup config
 
 
-class GetConfigItem(TypedDict):
+class GetConfigItem(TypedDict, total=False):
     """Named configuration block.
 
     Attributes:
@@ -31,8 +31,8 @@ class GetConfigItem(TypedDict):
         config: configuration text
     """
 
-    name: str
-    config: str
+    name: NotRequired[str]
+    config: NotRequired[str]
 
 
 class IGetConfig(BaseInterface):

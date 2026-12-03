@@ -5,10 +5,8 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 """
-Compatibility module: parameter classes moved to
-``noc.core.interface.parameter``. Kept so that scripts and web
-applications importing from ``noc.core.adapters.base`` keep working
-until they are migrated to the new import path.
+Re-exports of the parameter classes from ``noc.core.interface.parameter``
+at the ``noc.core.adapters.base`` path.
 """
 
 # NOC modules

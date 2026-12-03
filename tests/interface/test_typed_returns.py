@@ -215,7 +215,6 @@ CONFIG_DATA: tuple[Any, ...] = (
     [{"name": "running", "config": "line1"}],
     "plain text config",
     [{"name": 1, "config": 2}],  # ints converted to str
-    [{"config": "no name"}],  # union fallback to str
 )
 
 
@@ -223,6 +222,16 @@ CONFIG_DATA: tuple[Any, ...] = (
 def test_igetconfig_identity(data):
     old, new = _OldIGetConfig(), IGetConfig()
     _assert_identity(old, new, data)
+
+
+def test_igetconfig_optional_keys():
+    # Intentional divergence: GetConfigItem keys are optional.
+    # The old DSL failed on a missing key and the union fallback
+    # stringified the whole list; the new contract passes the
+    # block through untouched.
+    new = IGetConfig()
+    assert new.clean_result([{"config": "no name"}]) == [{"config": "no name"}]
+    assert new.clean_result([{"name": "no config"}]) == [{"name": "no config"}]
 
 
 CHASSIS_DATA: tuple[tuple[Any, bool], ...] = (
