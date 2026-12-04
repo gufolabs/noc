@@ -1,6 +1,4 @@
 * [Overview](index.md)
-* [Suggest SNMP](suggestsnmp.md)
-* [Suggest CLI](suggestcli.md)
 * [Profile](profile.md)
 * [Version](version.md)
 * [Caps](caps.md)
