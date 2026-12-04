@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Vlan check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -219,14 +219,14 @@ class VLANCheck(PolicyDiscoveryCheck):
         :param vlans:
         :return:
         """
-        r = []
-        processed = []
+        r: list["DiscoveryVLAN"] = []
+        processed: set[int] = set()
         for v in vlans:
             if v.id in processed:
                 continue
             r.append(v)
-            processed.append(v.id)
-        return vlans
+            processed.add(v.id)
+        return r
 
     def refresh_discovery_timestamps(self, vlans: list["VLAN"]):
         """
