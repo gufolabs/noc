@@ -217,14 +217,14 @@ class VLANCheck(PolicyDiscoveryCheck):
         """
         Merge object vlans with artifactory ones
         """
-        r = []
-        processed = []
+        r: list[DiscoveryVLAN] = []
+        processed: set[int] = set()
         for v in vlans:
             if v.id in processed:
                 continue
             r.append(v)
-            processed.append(v.id)
-        return vlans
+            processed.add(v.id)
+        return r
 
     def refresh_discovery_timestamps(self, vlans: list[VLAN]):
         """
