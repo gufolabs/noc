@@ -101,23 +101,26 @@ class DiagnosticCheck(DiscoveryCheck):
 
     def run_checks(self, checks: tuple[Check, ...]) -> list[CheckResult]:
         self.logger.debug("Call checks on activator: %s", checks)
+        # Separate script and activator checks
         script_checks, do_checks = [], []
-        r = []
         for c in checks:
             if c.script or loader.is_script(c.name):
                 script_checks.append(c)
             else:
                 do_checks.append(c)
+        # Run script checks
+        r = []
         if script_checks:
             try:
                 r += self.object.scripts.run_checks(script_checks)
             except RPCError as e:
                 self.logger.error("RPC Error: %s", e)
+        # Run activator checks
         if do_checks:
             try:
                 r += open_sync_rpc(
                     "activator", pool=self.object.pool.name, calling_service="discovery"
-                ).run_checks(checks)
+                ).run_checks(do_checks)
             except RPCError as e:
                 self.logger.error("RPC Error: %s", e)
         return [CheckResult.from_dict(c) for c in r]
