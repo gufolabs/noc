@@ -1012,13 +1012,10 @@ class AssetCheck(DiscoveryCheck):
         for mm in ModelMapping.objects.filter(vendor=vendor, is_active=True):
             if mm.part_no and mm.part_no != part_no:
                 continue
-            if mm.from_serial and mm.to_serial:
-                # if mm.from_serial <= serial and serial <= mm.to_serial:
-                if mm.from_serial >= serial <= mm.to_serial:
-                    return mm.model
-            else:
-                self.logger.debug("Mapping %s %s %s to %s", vendor, part_no, serial, mm.model.name)
-                return mm.model
+            if (mm.from_serial and mm.to_serial) and not (mm.from_serial <= serial <= mm.to_serial):
+                continue
+            self.logger.debug("Mapping %s %s %s to %s", vendor, part_no, serial, mm.model.name)
+            return mm.model
         if cpe_id:
             # Try Resolve by Generic Model
             m = f"Generic | CPE | {self.cpes[cpe_id][1].upper()}"
