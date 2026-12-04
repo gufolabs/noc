@@ -54,7 +54,7 @@ class AssetCheck(DiscoveryCheck):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.unknown_part_no: dict[str, set[str]] = {}  # part_no -> list of variants
+        self.unknown_part_no: defaultdict[str, set[str]] = defaultdict(set)  # part_no -> list of variants
         self.pn_description: dict[str, str] = {}  # part_no -> Description
         self.vendors: dict[str, Vendor] = {}  # code -> Vendor instance
         self.objects: list[
@@ -796,7 +796,7 @@ class AssetCheck(DiscoveryCheck):
                 )
 
     def register_unknown_part_no(
-        self, vendor: Vendor, part_no: list[str] | str, descripton: str | None
+        self, vendor: Vendor, part_no: list[str] | str, description: str | None
     ):
         """
         Register missed part number
@@ -804,11 +804,9 @@ class AssetCheck(DiscoveryCheck):
         if not isinstance(part_no, list):
             part_no = [part_no]
         for p in part_no:
-            if p not in self.unknown_part_no:
-                self.unknown_part_no[p] = set()
             for pp in part_no:
                 self.unknown_part_no[p].add(pp)
-            UnknownModel.mark_unknown(vendor.code[0], self.object, p, descripton)
+            UnknownModel.mark_unknown(vendor.code[0], self.object, p, description)
 
     def register_sensors(self, sensors: list[dict[str, Any]], t_object: Object | None = None):
         """"""
