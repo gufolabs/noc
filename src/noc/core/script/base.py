@@ -65,7 +65,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
     # during lifetime of parent script
     cache = False
     # Implemented interface
-    interface: ClassVar[type[BaseInterface] | None] = None
+    interface: ClassVar[type[BaseInterface[T]] | None] = None
     # Scripts required by generic script.
     # For common scripts - empty list
     # For generics - list of pairs (script_name, interface)
@@ -276,7 +276,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
 
     def clean_output(self, result: T) -> T:
         """Clean script result against interface"""
-        return cast("T", self._interface.script_clean_result(self.profile, result))
+        return self._interface.script_clean_result(self.profile, result)
 
     def clean_streaming_result(self, result: T) -> T:
         """

@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -74,24 +74,24 @@ class GetMPLSVPNItem(TypedDict, total=False):
     interfaces: Required[list[IfName]]
 
 
-class IGetMPLSVPN(BaseInterface):
+class IGetMPLSVPN(BaseInterface[list[GetMPLSVPNItem]]):
     """MPLS VPN records."""
 
     returns = list[GetMPLSVPNItem]
     preview = "NOC.sa.managedobject.scripts.ShowMPLSVPN"
 
-    def _inject_vpn_id(self, result):
+    def _inject_vpn_id(self, result: list[GetMPLSVPNItem]) -> list[GetMPLSVPNItem]:
         """
         Inject vpn_id
         """
         for vpn in result:
-            vpn["vpn_id"] = get_vpn_id(vpn)
+            vpn["vpn_id"] = get_vpn_id(dict(vpn))
         return result
 
-    def clean_result(self, result):
+    def clean_result(self, result: Any) -> list[GetMPLSVPNItem]:
         return self._inject_vpn_id(super().clean_result(result))
 
-    def script_clean_result(self, __profile, /, result):
+    def script_clean_result(self, __profile: Any, /, result: Any) -> list[GetMPLSVPNItem]:
         return self._inject_vpn_id(super().script_clean_result(__profile, result))
 
 

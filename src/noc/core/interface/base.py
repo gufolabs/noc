@@ -47,12 +47,12 @@ class BaseInterfaceMetaclass(type):
         return n
 
 
-class BaseInterface(metaclass=BaseInterfaceMetaclass):
+class BaseInterface[T = Any](metaclass=BaseInterfaceMetaclass):
     form: list[dict[str, Any]] | None = None
     preview: str | None = None
     check: Any = None
     check_script: Any = None
-    returns: Parameter | type | None
+    returns: Parameter | type[T] | None
     # Populated by the metaclass
     _INPUT_PARAMS: list[tuple[str, Parameter]]
     _INPUT_MAP: dict[str, Parameter]
@@ -100,7 +100,7 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
             raise ValueError(msg)
         return out
 
-    def clean_result(self, result: Any) -> Any:
+    def clean_result(self, result: Any) -> T:
         """
         Clean up returned result
         """
@@ -112,13 +112,13 @@ class BaseInterface(metaclass=BaseInterfaceMetaclass):
     def script_clean_input(self, __profile: Any, /, **kwargs: Any) -> dict[str, Any]:
         return self.clean(__profile, **kwargs)
 
-    def script_clean_result(self, __profile: Any, /, result: Any) -> Any:
+    def script_clean_result(self, __profile: Any, /, result: Any) -> T:
         rp = getattr(self, "returns", None)
         if rp:
             return rp.script_clean_result(__profile, result)
         return result
 
-    def template_clean_result(self, __profile: Any, /, result: Any) -> Any:
+    def template_clean_result(self, __profile: Any, /, result: Any) -> T:
         return result
 
     def requires_input(self) -> bool:
