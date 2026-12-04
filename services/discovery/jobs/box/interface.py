@@ -700,7 +700,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
                 unit["ipv4_addresses"] = d["ipv4_addresses"]
             if "ipv6_addresses" in d:
                 unit["enabled_afi"] += ["IPv6"]
-                unit["ipv6_addresses"] = d["ipv4_addresses"]
+                unit["ipv6_addresses"] = d["ipv6_addresses"]
             if "tagged" in d or "untagged" in d:
                 unit["enabled_afi"] += ["BRIDGE"]
             if "untagged" in d:
