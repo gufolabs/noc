@@ -54,7 +54,9 @@ class AssetCheck(DiscoveryCheck):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.unknown_part_no: defaultdict[str, set[str]] = defaultdict(set)  # part_no -> list of variants
+        self.unknown_part_no: defaultdict[str, set[str]] = defaultdict(
+            set
+        )  # part_no -> list of variants
         self.pn_description: dict[str, str] = {}  # part_no -> Description
         self.vendors: dict[str, Vendor] = {}  # code -> Vendor instance
         self.objects: list[
