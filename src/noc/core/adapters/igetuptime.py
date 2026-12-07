@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.profile.base import BaseProfile
@@ -22,7 +25,7 @@ class IGetUptime(BaseInterface):
 class BaseGetUptime[Q: BaseProfile = BaseProfile](BaseScript[None | float, Q]):
     """Base class for get_uptime scripts"""
 
-    def execute(self) -> float | None:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> float | None:
+        return super().execute(**kwargs)
 
     interface = IGetUptime

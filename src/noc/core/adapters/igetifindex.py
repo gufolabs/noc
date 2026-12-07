@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import InterfaceNameParameter
@@ -25,7 +28,7 @@ class BaseGetIfIndex[Q: BaseProfile = BaseProfile](BaseScript[int | None, Q]):
     Result is the ifIndex (int) or None if the interface is not found.
     """
 
-    def execute(self, *, interface: str) -> int | None:
-        raise NotImplementedError
+    def execute(self, *, interface: str, **kwargs: Any) -> int | None:
+        return super().execute(interface=interface, **kwargs)
 
     interface = IGetIfIndex

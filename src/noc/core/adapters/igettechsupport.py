@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -40,7 +40,7 @@ class BaseGetTechSupport[Q: BaseProfile = BaseProfile](
     of the dump.
     """
 
-    def execute(self) -> list[GetTechSupportItem] | str:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetTechSupportItem] | str:
+        return super().execute(**kwargs)
 
     interface = IGetTechSupport

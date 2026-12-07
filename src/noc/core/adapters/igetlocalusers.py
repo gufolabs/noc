@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, Required, TypedDict
+from typing import Annotated, Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -45,7 +45,7 @@ class BaseGetLocalUsers[Q: BaseProfile = BaseProfile](BaseScript[list[GetLocalUs
     (superuser, operator) and active state.
     """
 
-    def execute(self) -> list[GetLocalUsersItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
+        return super().execute(**kwargs)
 
     interface = IGetLocalUsers

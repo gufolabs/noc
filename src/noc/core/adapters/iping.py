@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -86,7 +86,16 @@ class BasePing[Q: BaseProfile = BaseProfile](BaseScript[Ping, Q]):
         size: int | None = None,
         df: bool | None = None,
         vrf: str | None = None,
+        **kwargs: Any,
     ) -> Ping:
-        raise NotImplementedError
+        return super().execute(
+            address=address,
+            count=count,
+            source_address=source_address,
+            size=size,
+            df=df,
+            vrf=vrf,
+            **kwargs,
+        )
 
     interface = IPing

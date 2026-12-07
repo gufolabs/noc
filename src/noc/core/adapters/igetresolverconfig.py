@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -43,7 +43,7 @@ class BaseGetResolverConfig[Q: BaseProfile = BaseProfile](BaseScript[GetResolver
     name servers.
     """
 
-    def execute(self) -> GetResolverConfig:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> GetResolverConfig:
+        return super().execute(**kwargs)
 
     interface = IGetResolverConfig

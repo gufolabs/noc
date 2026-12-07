@@ -49,8 +49,8 @@ class BaseSyncVlans[Q: BaseProfile = BaseProfile](BaseScript[SyncVlans, Q]):
     """
 
     def execute(
-        self, *, vlans: list[dict[str, Any]], tagged_ports: list[str] | None = None
+        self, *, vlans: list[dict[str, Any]], tagged_ports: list[str] | None = None, **kwargs: Any
     ) -> SyncVlans:
-        raise NotImplementedError
+        return super().execute(vlans=vlans, tagged_ports=tagged_ports, **kwargs)
 
     interface = ISyncVlans

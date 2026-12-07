@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, TypedDict
+from typing import Annotated, Any, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -49,7 +49,7 @@ class BaseGetChassisID[Q: BaseProfile = BaseProfile](BaseScript[list[GetChassisI
     topology.
     """
 
-    def execute(self) -> list[GetChassisID]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetChassisID]:
+        return super().execute(**kwargs)
 
     interface = IGetChassisID

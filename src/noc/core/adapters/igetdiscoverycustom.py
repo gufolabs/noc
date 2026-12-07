@@ -30,7 +30,7 @@ class BaseGetDiscoveryCustom[Q: BaseProfile = BaseProfile](BaseScript[dict[str, 
     by the custom script.
     """
 
-    def execute(self, *, instance: Any, managed_object: Any) -> dict[str, Any]:
-        raise NotImplementedError
+    def execute(self, *, instance: Any, managed_object: Any, **kwargs: Any) -> dict[str, Any]:
+        return super().execute(instance=instance, managed_object=managed_object, **kwargs)
 
     interface = IGetDiscoveryCustom

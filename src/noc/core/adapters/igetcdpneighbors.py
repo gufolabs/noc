@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -58,7 +58,7 @@ class BaseGetCDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[GetCDPNeighbo
     build physical topology links.
     """
 
-    def execute(self) -> GetCDPNeighbors:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
+        return super().execute(**kwargs)
 
     interface = IGetCDPNeighbors

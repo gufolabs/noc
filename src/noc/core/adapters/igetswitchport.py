@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -50,7 +50,7 @@ class IGetSwitchport(BaseInterface):
 class BaseGetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[list[GetSwitchportItem], Q]):
     """Base class for get_switchport scripts"""
 
-    def execute(self) -> list[GetSwitchportItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
+        return super().execute(**kwargs)
 
     interface = IGetSwitchport

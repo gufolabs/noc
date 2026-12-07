@@ -41,7 +41,9 @@ class BaseGetObjectsStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetObje
     Supports the "objects" (list of NOC object IDs) filter.
     """
 
-    def execute(self, *, objects: list[Any] | None = None) -> list[GetObjectsStatusItem]:
-        raise NotImplementedError
+    def execute(
+        self, *, objects: list[Any] | None = None, **kwargs: Any
+    ) -> list[GetObjectsStatusItem]:
+        return super().execute(objects=objects, **kwargs)
 
     interface = IGetObjectsStatus

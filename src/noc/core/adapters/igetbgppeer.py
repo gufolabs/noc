@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -83,7 +83,7 @@ class BaseGetBGPPeer[Q: BaseProfile = BaseProfile](BaseScript[list[GetBGPPeer], 
     sessions (local/remote AS, filters).
     """
 
-    def execute(self) -> list[GetBGPPeer]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetBGPPeer]:
+        return super().execute(**kwargs)
 
     interface = IGetBGPPeer

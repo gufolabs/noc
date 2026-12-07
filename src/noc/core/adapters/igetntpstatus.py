@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -68,7 +68,7 @@ class BaseGetNTPStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetNTPStatu
     source, selection state and synchronization flag.
     """
 
-    def execute(self) -> list[GetNTPStatus]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetNTPStatus]:
+        return super().execute(**kwargs)
 
     interface = IGetNTPStatus

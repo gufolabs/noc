@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated
+from typing import Annotated, Any
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -24,7 +24,7 @@ class IAuthenticationBackend(BaseInterface):
 class BaseAuthenticationBackend[Q: BaseProfile = BaseProfile](BaseScript[object, Q]):
     """Base class for authentication_backend scripts"""
 
-    def execute(self) -> object:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> object:
+        return super().execute(**kwargs)
 
     interface = IAuthenticationBackend

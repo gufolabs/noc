@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import IntParameter
@@ -22,7 +25,7 @@ class IPeriodicTask(BaseInterface):
 class BasePeriodicTask[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for periodic_task scripts"""
 
-    def execute(self, *, timeout: int | None = None) -> bool:
-        raise NotImplementedError
+    def execute(self, *, timeout: int | None = None, **kwargs: Any) -> bool:
+        return super().execute(timeout=timeout, **kwargs)
 
     interface = IPeriodicTask

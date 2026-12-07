@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -152,7 +152,7 @@ class BaseGetInventory[Q: BaseProfile = BaseProfile](BaseScript[list[GetInventor
     Discovery syncs the HardwareInventory CMDB from the result.
     """
 
-    def execute(self) -> list[GetInventory]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
+        return super().execute(**kwargs)
 
     interface = IGetInventory

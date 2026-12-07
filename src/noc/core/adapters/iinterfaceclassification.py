@@ -28,7 +28,7 @@ class IInterfaceClassification(BaseInterface):
 class BaseInterfaceClassification[Q: BaseProfile = BaseProfile](BaseScript[None | str, Q]):
     """Base class for interface_classification scripts"""
 
-    def execute(self, *, interface: Any) -> str | None:
-        raise NotImplementedError
+    def execute(self, *, interface: Any, **kwargs: Any) -> str | None:
+        return super().execute(interface=interface, **kwargs)
 
     interface = IInterfaceClassification

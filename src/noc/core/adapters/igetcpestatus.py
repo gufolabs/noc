@@ -53,7 +53,9 @@ class BaseGetCPEStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPEStatu
     the controller interface they are connected to.
     """
 
-    def execute(self, *, cpes: list[dict[str, Any]] | None = None) -> list[GetCPEStatus]:
-        raise NotImplementedError
+    def execute(
+        self, *, cpes: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetCPEStatus]:
+        return super().execute(cpes=cpes, **kwargs)
 
     interface = IGetCPEStatus

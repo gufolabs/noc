@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -55,7 +55,7 @@ class BaseGetFDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[GetFDPNeighbo
     Discovery uses the result to build physical topology links.
     """
 
-    def execute(self) -> GetFDPNeighbors:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> GetFDPNeighbors:
+        return super().execute(**kwargs)
 
     interface = IGetFDPNeighbors

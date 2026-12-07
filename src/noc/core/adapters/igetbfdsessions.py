@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -96,7 +96,7 @@ class BaseGetBFDSessions[Q: BaseProfile = BaseProfile](BaseScript[list[GetBFDSes
     state, client protocols and timing parameters.
     """
 
-    def execute(self) -> list[GetBFDSessions]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetBFDSessions]:
+        return super().execute(**kwargs)
 
     interface = IGetBFDSessions

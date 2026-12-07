@@ -118,7 +118,8 @@ class BaseGetMetrics[Q: BaseProfile = BaseProfile](BaseScript[list[GetMetrics], 
         *,
         metrics: list[dict[str, Any]] | None = None,
         collected: list[dict[str, Any]] | None = None,
+        **kwargs: Any,
     ) -> list[GetMetrics]:
-        raise NotImplementedError
+        return super().execute(metrics=metrics, collected=collected, **kwargs)
 
     interface = IGetMetrics

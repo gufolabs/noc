@@ -26,7 +26,7 @@ class IDispositionCondition(BaseInterface):
 class BaseDispositionCondition[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for disposition_condition scripts"""
 
-    def execute(self, *, rule_name: str, event: Any) -> bool:
-        raise NotImplementedError
+    def execute(self, *, rule_name: str, event: Any, **kwargs: Any) -> bool:
+        return super().execute(rule_name=rule_name, event=event, **kwargs)
 
     interface = IDispositionCondition

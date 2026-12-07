@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -74,7 +74,7 @@ class BaseGetIPDiscovery[Q: BaseProfile = BaseProfile](BaseScript[list[GetIPDisc
     (per VRF, per address family).
     """
 
-    def execute(self) -> list[GetIPDiscoveryItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetIPDiscoveryItem]:
+        return super().execute(**kwargs)
 
     interface = IGetIPDiscovery

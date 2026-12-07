@@ -56,7 +56,9 @@ class BaseGetBGPPeerStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetBGPP
     admin state, status duration, last error).
     """
 
-    def execute(self, *, peers: list[dict[str, Any]] | None = None) -> list[GetBGPPeerStatus]:
-        raise NotImplementedError
+    def execute(
+        self, *, peers: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetBGPPeerStatus]:
+        return super().execute(peers=peers, **kwargs)
 
     interface = IGetBGPPeerStatus

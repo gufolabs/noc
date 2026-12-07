@@ -111,7 +111,7 @@ class BaseDiagnosticCheck[Q: BaseProfile = BaseProfile](BaseScript[list[Diagnost
     corresponding to the requested checks.
     """
 
-    def execute(self, *, checks: list[dict[str, Any]]) -> list[DiagnosticCheck]:
-        raise NotImplementedError
+    def execute(self, *, checks: list[dict[str, Any]], **kwargs: Any) -> list[DiagnosticCheck]:
+        return super().execute(checks=checks, **kwargs)
 
     interface = IDiagnosticCheck

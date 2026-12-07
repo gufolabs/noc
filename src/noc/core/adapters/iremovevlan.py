@@ -3,6 +3,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import VLANIDParameter
@@ -20,7 +23,7 @@ class IRemoveVlan(BaseInterface):
 class BaseRemoveVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for remove_vlan scripts"""
 
-    def execute(self, *, vlan_id: int) -> bool:
-        raise NotImplementedError
+    def execute(self, *, vlan_id: int, **kwargs: Any) -> bool:
+        return super().execute(vlan_id=vlan_id, **kwargs)
 
     interface = IRemoveVlan

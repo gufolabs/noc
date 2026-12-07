@@ -67,8 +67,8 @@ class BaseGetInterfaceStatusEx[Q: BaseProfile = BaseProfile](
     """
 
     def execute(
-        self, *, interfaces: list[dict[str, Any]] | None = None
+        self, *, interfaces: list[dict[str, Any]] | None = None, **kwargs: Any
     ) -> list[GetInterfaceStatusEx]:
-        raise NotImplementedError
+        return super().execute(interfaces=interfaces, **kwargs)
 
     interface = IGetInterfaceStatusEx

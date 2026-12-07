@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import (
@@ -42,7 +45,15 @@ class BaseGetSNMPGetNext[Q: BaseProfile = BaseProfile](BaseScript[None | list[tu
         bulk: bool | None = None,
         min_index: int | None = None,
         max_index: int | None = None,
+        **kwargs: Any,
     ) -> list[tuple[OID, str]] | None:
-        raise NotImplementedError
+        return super().execute(
+            oid=oid,
+            community_suffix=community_suffix,
+            bulk=bulk,
+            min_index=min_index,
+            max_index=max_index,
+            **kwargs,
+        )
 
     interface = IGetSNMPGetNext

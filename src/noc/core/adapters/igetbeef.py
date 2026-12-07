@@ -179,7 +179,7 @@ class BaseGetBeef[Q: BaseProfile = BaseProfile](BaseScript[GetBeef, Q]):
     in a single transferable package for expert analysis.
     """
 
-    def execute(self, *, spec: dict[str, Any]) -> GetBeef:
-        raise NotImplementedError
+    def execute(self, *, spec: dict[str, Any], **kwargs: Any) -> GetBeef:
+        return super().execute(spec=spec, **kwargs)
 
     interface = IGetBeef

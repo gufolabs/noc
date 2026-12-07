@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -73,7 +73,7 @@ class BaseGetActivatorInfo[Q: BaseProfile = BaseProfile](BaseScript[list[GetActi
     scripts and counters.
     """
 
-    def execute(self) -> list[GetActivatorInfo]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetActivatorInfo]:
+        return super().execute(**kwargs)
 
     interface = IGetActivatorInfo

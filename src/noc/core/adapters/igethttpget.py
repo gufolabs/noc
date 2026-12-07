@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import StringParameter
@@ -25,7 +28,7 @@ class BaseGetHTTPGet[Q: BaseProfile = BaseProfile](BaseScript[str, Q]):
     Result is the response body as a string.
     """
 
-    def execute(self, *, url: str) -> str:
-        raise NotImplementedError
+    def execute(self, *, url: str, **kwargs: Any) -> str:
+        return super().execute(url=url, **kwargs)
 
     interface = IGetHTTPGet

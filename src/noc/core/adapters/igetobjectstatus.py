@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -40,7 +40,7 @@ class BaseGetObjectStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetObjec
     operational status.
     """
 
-    def execute(self) -> list[GetObjectStatusItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetObjectStatusItem]:
+        return super().execute(**kwargs)
 
     interface = IGetObjectStatus

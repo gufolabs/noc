@@ -56,7 +56,9 @@ class BaseSyncPrefixLists[Q: BaseProfile = BaseProfile](BaseScript[list[SyncPref
     Result is a list of prefix-lists with their sync status.
     """
 
-    def execute(self, *, changed_prefix_lists: list[Any]) -> list[SyncPrefixListsItem]:
-        raise NotImplementedError
+    def execute(
+        self, *, changed_prefix_lists: list[Any], **kwargs: Any
+    ) -> list[SyncPrefixListsItem]:
+        return super().execute(changed_prefix_lists=changed_prefix_lists, **kwargs)
 
     interface = ISyncPrefixLists

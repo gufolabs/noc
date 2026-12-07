@@ -26,7 +26,7 @@ class IConfigDiffFilter(BaseInterface):
 class BaseConfigDiffFilter[Q: BaseProfile = BaseProfile](BaseScript[str, Q]):
     """Base class for config_diff_filter scripts"""
 
-    def execute(self, *, managed_object: Any, config: str) -> str:
-        raise NotImplementedError
+    def execute(self, *, managed_object: Any, config: str, **kwargs: Any) -> str:
+        return super().execute(managed_object=managed_object, config=config, **kwargs)
 
     interface = IConfigDiffFilter

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -51,7 +51,9 @@ class BaseGetInterfaceStatus[Q: BaseProfile = BaseProfile](
     including port channels and SVIs. Supports the "interface" filter.
     """
 
-    def execute(self, *, interface: str | None = None) -> list[GetInterfaceStatusItem]:
-        raise NotImplementedError
+    def execute(
+        self, *, interface: str | None = None, **kwargs: Any
+    ) -> list[GetInterfaceStatusItem]:
+        return super().execute(interface=interface, **kwargs)
 
     interface = IGetInterfaceStatus

@@ -81,7 +81,14 @@ class BaseSetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[SetSwitchport, 
         protect_switchport: bool | None = None,
         protect_type: bool | None = None,
         debug: bool | None = None,
+        **kwargs: Any,
     ) -> SetSwitchport:
-        raise NotImplementedError
+        return super().execute(
+            configs=configs,
+            protect_switchport=protect_switchport,
+            protect_type=protect_type,
+            debug=debug,
+            **kwargs,
+        )
 
     interface = ISetSwitchport

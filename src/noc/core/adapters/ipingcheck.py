@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -44,7 +44,9 @@ class BasePingCheck[Q: BaseProfile = BaseProfile](BaseScript[list[PingCheckItem]
     Result is a list of addresses with their reachability status.
     """
 
-    def execute(self, *, activator_name: str, addresses: list[str]) -> list[PingCheckItem]:
-        raise NotImplementedError
+    def execute(
+        self, *, activator_name: str, addresses: list[str], **kwargs: Any
+    ) -> list[PingCheckItem]:
+        return super().execute(activator_name=activator_name, addresses=addresses, **kwargs)
 
     interface = IPingCheck

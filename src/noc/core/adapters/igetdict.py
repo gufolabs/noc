@@ -26,7 +26,7 @@ class BaseGetDict[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any], Q]):
     Result is an unstructured dict with device-specific keys and values.
     """
 
-    def execute(self) -> dict[str, Any]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
+        return super().execute(**kwargs)
 
     interface = IGetDict

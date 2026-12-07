@@ -5,7 +5,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -70,8 +70,13 @@ class BaseGetMACAddressTable[Q: BaseProfile = BaseProfile](
     """
 
     def execute(
-        self, *, interface: str | None = None, vlan: int | None = None, mac: str | None = None
+        self,
+        *,
+        interface: str | None = None,
+        vlan: int | None = None,
+        mac: str | None = None,
+        **kwargs: Any,
     ) -> list[GetMACAddressTableItem]:
-        raise NotImplementedError
+        return super().execute(interface=interface, vlan=vlan, mac=mac, **kwargs)
 
     interface = IGetMACAddressTable

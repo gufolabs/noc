@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -60,7 +60,7 @@ class BaseGetDOMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetDOMStatu
     Supports the "interface" filter.
     """
 
-    def execute(self, *, interface: str | None = None) -> list[GetDOMStatusItem]:
-        raise NotImplementedError
+    def execute(self, *, interface: str | None = None, **kwargs: Any) -> list[GetDOMStatusItem]:
+        return super().execute(interface=interface, **kwargs)
 
     interface = IGetDOMStatus

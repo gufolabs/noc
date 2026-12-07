@@ -87,7 +87,7 @@ class BaseGetCapabilities[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any
     select applicable discovery checks.
     """
 
-    def execute(self, *, only: list[str] | None = None) -> dict[str, Any]:
-        raise NotImplementedError
+    def execute(self, *, only: list[str] | None = None, **kwargs: Any) -> dict[str, Any]:
+        return super().execute(only=only, **kwargs)
 
     interface = IGetCapabilities

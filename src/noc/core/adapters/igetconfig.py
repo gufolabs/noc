@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -53,7 +53,7 @@ class BaseGetConfig[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfigItem]
     Result is a list of named configuration blocks or a plain configuration text.
     """
 
-    def execute(self, *, policy: str | None = None) -> list[GetConfigItem] | str:
-        raise NotImplementedError
+    def execute(self, *, policy: str | None = None, **kwargs: Any) -> list[GetConfigItem] | str:
+        return super().execute(policy=policy, **kwargs)
 
     interface = IGetConfig

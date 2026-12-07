@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -40,7 +40,7 @@ class BaseGetDot11Associations[Q: BaseProfile = BaseProfile](
     Result is a list of associated wireless clients (MAC, IP).
     """
 
-    def execute(self) -> list[GetDot11AssociationsItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetDot11AssociationsItem]:
+        return super().execute(**kwargs)
 
     interface = IGetDot11Associations

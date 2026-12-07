@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -46,7 +46,7 @@ class BaseGetDHCPBinding[Q: BaseProfile = BaseProfile](BaseScript[list[GetDHCPBi
     expiration, type).
     """
 
-    def execute(self) -> list[GetDHCPBindingItem]:
-        raise NotImplementedError
+    def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
+        return super().execute(**kwargs)
 
     interface = IGetDHCPBinding
