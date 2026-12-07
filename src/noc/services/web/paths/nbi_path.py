@@ -318,7 +318,7 @@ class PathAPI(NBIAPI):
         finder = KSPFinder(
             start, goal, constraint=constraints, max_depth=max_depth, n_shortest=n_shortest
         )
-        for path in finder.iter_shortest_paths():  # type: List[PathInfo]
+        for path in finder.iter_shortest_paths():
             last: dict[str, ManagedObject] = {"obj": start}
             r: dict[str, Any] = {"path": [], "cost": {"l2": 0}}
             if start_iface:

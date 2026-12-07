@@ -161,13 +161,13 @@ class KSPFinder:
                     yield link
 
         def reconstruct_path(goal_mo: ManagedObject) -> list[PathInfo]:
-            obj_path = [goal_mo]  # type: List[ManagedObject]
+            obj_path: list[ManagedObject] = [goal_mo]
             while True:
                 goal_mo = came_from.get(goal_mo)
                 if not goal_mo:
                     break
                 obj_path.insert(0, goal_mo)
-            full_path = []  # type: List[PathInfo]
+            full_path: list[PathInfo] = []
             for mo1, mo2 in itertools.pairwise(obj_path):
                 links = [link for link in self.mo_links[mo1.id] if mo2.id in link.linked_objects]
                 cost = min(link.l2_cost or 1 for link in links)
@@ -185,22 +185,22 @@ class KSPFinder:
         # Effective search depth limitation
         max_depth = min(max_depth, self.max_depth)
         # Already evaluated nodes, contains MO ids
-        closed_set = set()  # type: Set[int]
+        closed_set: set[int] = set()
         # Currently discovered nodes than are not evaluated yet.
         # Start node is already known
-        open_set = {start}  # type: Set[ManagedObject]
+        open_set: set[ManagedObject] = {start}
         # For each node, which node it can most efficiently be reached from.
         # If a node can be reached from many nodes, came_from will eventually contain the
         # most efficient previous step.
-        came_from = {}  # type: Dict[ManagedObject, ManagedObject]
+        came_from: dict[ManagedObject, ManagedObject] = {}
         # For each node, the cost of getting from the start node to that node.
         # Default value is infinity
-        g_score = defaultdict(max_path_length)  # type: DefaultDict[ManagedObject, int]
+        g_score: defaultdict[ManagedObject, int] = defaultdict(max_path_length)
         # The cost of going from start to start is zero.
         g_score[start] = 0
         # For each node, the total cost of getting from the start node to the goal
         # by passing by that node. That value is partly known, partly heuristic.
-        f_score = defaultdict(max_path_length)  # type: Dict[ManagedObject, int]
+        f_score: defaultdict[ManagedObject, int] = defaultdict(max_path_length)
         # For the first node, that value is completely heuristic.
         f_score[start] = self.goal.cost_estimate(start)
         # Find solution
@@ -220,8 +220,8 @@ class KSPFinder:
             if current_path_len(current) >= max_depth:
                 continue
             # Get neighbors of current and their distances
-            seen_neighbors = set()  # type: Set[int]
-            dist = {}  # type: Dict[int, int]
+            seen_neighbors: set[int] = set()
+            dist: dict[int, int] = {}
             for ll in iter_links(current):
                 new_neighbors = (
                     set(ll.linked_objects) - closed_set
