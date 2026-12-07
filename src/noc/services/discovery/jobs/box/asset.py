@@ -919,9 +919,13 @@ class AssetCheck(DiscoveryCheck):
     @staticmethod
     def is_generic_transceiver(t_name: str) -> bool:
         """
-        Checking transceiver part_no can be Generic or not
+        Check whether a transceiver part number is generic.
+        Args:
+            t_name: Transceiver part number.
+        Returns:
+            True if the transceiver is generic, False for empty or unknown names.
         """
-        return t_name and not t_name.startswith("Unknown | Transceiver")
+        return bool(t_name) and not t_name.startswith("Unknown | Transceiver")
 
     def get_unresolved_object_model_name(self, name: str, ff: str) -> str:
         """
