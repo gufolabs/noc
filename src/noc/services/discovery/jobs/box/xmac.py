@@ -106,7 +106,7 @@ class XMACCheck(TopologyDiscoveryCheck):
         if len(macs) == 1:
             return self.process_direct_downlink(iface, macs, name)
         # Get all downlink objects
-        chain = []  # type: List[ManagedObject]
+        chain: list[ManagedObject] = []
         for mac in macs:
             ro = self.get_neighbor_by_mac(mac)
             if not ro:
@@ -117,7 +117,7 @@ class XMACCheck(TopologyDiscoveryCheck):
             self.logger.info("[%s][%s] Neighbor %s is found for %s", name, iface.name, ro.name, mac)
             chain.append(ro)
         # Check all objects has different levels
-        levels = {}  # type: Dict[int, ManagedObject]
+        levels: dict[int, ManagedObject] = {}
         for ro in chain:
             level = ro.object_profile.level
             if level in levels:
@@ -136,7 +136,7 @@ class XMACCheck(TopologyDiscoveryCheck):
         # Check uplinks/downlinks
         ports = self.find_direct_uplinks_downlinks(chain)
         ports[self.object] = ([], [iface])
-        links = []  # type: List[Tuple[Interface, Interface]]
+        links: list[tuple[Interface, Interface]] = []
         for p, n in zip([self.object, *chain], chain):
             if len(ports[p][1]) != 1:
                 self.logger.info(
@@ -186,7 +186,7 @@ class XMACCheck(TopologyDiscoveryCheck):
         """
         name = name or "cloud"
         # Get all downlink objects
-        cloud = []  # type: List[ManagedObject]
+        cloud: list[ManagedObject] = []
         for mac in macs:
             ro = self.get_neighbor_by_mac(mac)
             if not ro:
@@ -210,7 +210,7 @@ class XMACCheck(TopologyDiscoveryCheck):
         # Get all cloud uplinks
         ports = self.find_direct_uplinks_downlinks(cloud)
         # Connect all interfaces to cloud link
-        cloud_ifaces = []  # type: List[Interface]
+        cloud_ifaces: list[Interface] = []
         for ro in cloud:
             if ro in ports:
                 uplinks = ports[ro][0]
