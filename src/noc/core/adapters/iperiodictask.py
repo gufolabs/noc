@@ -22,4 +22,7 @@ class IPeriodicTask(BaseInterface):
 class BasePeriodicTask[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for periodic_task scripts"""
 
+    def execute(self, *, timeout: int | None = None) -> bool:
+        raise NotImplementedError
+
     interface = IPeriodicTask

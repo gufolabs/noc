@@ -183,4 +183,7 @@ class BaseGetRoutingTable[Q: BaseProfile = BaseProfile](BaseScript[list[GetRouti
     and their route entries (next hops, protocols, attributes).
     """
 
+    def execute(self) -> list[GetRoutingTable]:
+        raise NotImplementedError
+
     interface = IGetRoutingTable

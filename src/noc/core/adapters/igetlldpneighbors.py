@@ -110,4 +110,7 @@ class BaseGetLLDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetLLDP
     interfaces.
     """
 
+    def execute(self) -> list[GetLLDPNeighbors]:
+        raise NotImplementedError
+
     interface = IGetLLDPNeighbors

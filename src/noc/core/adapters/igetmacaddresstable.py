@@ -69,4 +69,9 @@ class BaseGetMACAddressTable[Q: BaseProfile = BaseProfile](
     Supports "interface", "vlan" and "mac" filters.
     """
 
+    def execute(
+        self, *, interface: str | None = None, vlan: int | None = None, mac: str | None = None
+    ) -> list[GetMACAddressTableItem]:
+        raise NotImplementedError
+
     interface = IGetMACAddressTable

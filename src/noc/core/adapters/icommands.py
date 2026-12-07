@@ -69,4 +69,15 @@ class BaseCommands[Q: BaseProfile = BaseProfile](BaseScript[Commands, Q]):
     and per-command details (skipped/error/code).
     """
 
+    def execute(
+        self,
+        *,
+        commands: list[str],
+        ignore_cli_errors: bool | None = None,
+        include_commands: bool | None = None,
+        config_mode: bool | None = None,
+        dry_run: bool | None = None,
+    ) -> Commands:
+        raise NotImplementedError
+
     interface = ICommands

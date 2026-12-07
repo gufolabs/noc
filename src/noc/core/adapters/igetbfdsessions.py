@@ -96,4 +96,7 @@ class BaseGetBFDSessions[Q: BaseProfile = BaseProfile](BaseScript[list[GetBFDSes
     state, client protocols and timing parameters.
     """
 
+    def execute(self) -> list[GetBFDSessions]:
+        raise NotImplementedError
+
     interface = IGetBFDSessions

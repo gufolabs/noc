@@ -40,4 +40,7 @@ class BaseGetTechSupport[Q: BaseProfile = BaseProfile](
     of the dump.
     """
 
+    def execute(self) -> list[GetTechSupportItem] | str:
+        raise NotImplementedError
+
     interface = IGetTechSupport

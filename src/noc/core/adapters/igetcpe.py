@@ -114,4 +114,7 @@ class BaseGetCPE[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPE], Q]):
     Discovery syncs the CPE CMDB (inv.Cpe) from the result.
     """
 
+    def execute(self) -> list[GetCPE]:
+        raise NotImplementedError
+
     interface = IGetCPE

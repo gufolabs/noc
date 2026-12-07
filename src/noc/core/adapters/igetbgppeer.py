@@ -83,4 +83,7 @@ class BaseGetBGPPeer[Q: BaseProfile = BaseProfile](BaseScript[list[GetBGPPeer], 
     sessions (local/remote AS, filters).
     """
 
+    def execute(self) -> list[GetBGPPeer]:
+        raise NotImplementedError
+
     interface = IGetBGPPeer

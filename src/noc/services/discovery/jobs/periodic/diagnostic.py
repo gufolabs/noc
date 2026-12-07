@@ -112,7 +112,7 @@ class DiagnosticCheck(DiscoveryCheck):
         r = []
         if script_checks:
             try:
-                r += self.object.scripts.run_checks(script_checks)
+                r += self.object.scripts.run_checks(checks=script_checks)
             except RPCError as e:
                 self.logger.error("RPC Error: %s", e)
         # Run activator checks

@@ -25,4 +25,7 @@ class BaseGetHTTPGet[Q: BaseProfile = BaseProfile](BaseScript[str, Q]):
     Result is the response body as a string.
     """
 
+    def execute(self, *, url: str) -> str:
+        raise NotImplementedError
+
     interface = IGetHTTPGet

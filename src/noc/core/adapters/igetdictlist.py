@@ -27,4 +27,7 @@ class BaseGetDictList[Q: BaseProfile = BaseProfile](BaseScript[list[dict[str, An
     keys and values.
     """
 
+    def execute(self) -> list[dict[str, Any]]:
+        raise NotImplementedError
+
     interface = IGetDictList

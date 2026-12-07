@@ -8,7 +8,7 @@
 # NOC modules
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -55,5 +55,8 @@ class BaseSyncPrefixLists[Q: BaseProfile = BaseProfile](BaseScript[list[SyncPref
 
     Result is a list of prefix-lists with their sync status.
     """
+
+    def execute(self, *, changed_prefix_lists: list[Any]) -> list[SyncPrefixListsItem]:
+        raise NotImplementedError
 
     interface = ISyncPrefixLists

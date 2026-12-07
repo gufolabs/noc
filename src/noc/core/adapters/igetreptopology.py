@@ -95,4 +95,7 @@ class BaseGetREPTopology[Q: BaseProfile = BaseProfile](BaseScript[list[GetREPTop
     edge roles and states.
     """
 
+    def execute(self) -> list[GetREPTopology]:
+        raise NotImplementedError
+
     interface = IGetREPTopology

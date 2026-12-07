@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -110,5 +110,8 @@ class BaseDiagnosticCheck[Q: BaseProfile = BaseProfile](BaseScript[list[Diagnost
     Result is a list of check outcomes (status, error, data, metrics)
     corresponding to the requested checks.
     """
+
+    def execute(self, *, checks: list[dict[str, Any]]) -> list[DiagnosticCheck]:
+        raise NotImplementedError
 
     interface = IDiagnosticCheck

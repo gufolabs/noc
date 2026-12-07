@@ -23,4 +23,7 @@ class IGetSNMPGet(BaseInterface):
 class BaseGetSNMPGet[Q: BaseProfile = BaseProfile](BaseScript[None | str, Q]):
     """Base class for get_snmp_get scripts"""
 
+    def execute(self, *, oid: str, community_suffix: str | None = None) -> str | None:
+        raise NotImplementedError
+
     interface = IGetSNMPGet

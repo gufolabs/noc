@@ -39,4 +39,7 @@ class BaseGetVlans[Q: BaseProfile = BaseProfile](BaseScript[list[GetVlansItem], 
     Result is a list of VLANs (ID and name).
     """
 
+    def execute(self) -> list[GetVlansItem]:
+        raise NotImplementedError
+
     interface = IGetVlans

@@ -186,4 +186,7 @@ class BaseGetSpanningTree[Q: BaseProfile = BaseProfile](BaseScript[GetSpanningTr
     port states/roles.
     """
 
+    def execute(self) -> GetSpanningTree:
+        raise NotImplementedError
+
     interface = IGetSpanningTree

@@ -37,4 +37,7 @@ class BaseLogin[Q: BaseProfile = BaseProfile](BaseScript[Login, Q]):
     Result contains the success flag and, on failure, an error message.
     """
 
+    def execute(self) -> Login:
+        raise NotImplementedError
+
     interface = ILogin

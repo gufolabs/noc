@@ -66,4 +66,7 @@ class BaseGetIPv6Neighbor[Q: BaseProfile = BaseProfile](BaseScript[list[GetIPv6N
     addresses, interfaces and ND state. Supports the "vrf" filter.
     """
 
+    def execute(self, *, vrf: str | None = None) -> list[GetIPv6NeighborItem]:
+        raise NotImplementedError
+
     interface = IGetIPv6Neighbor

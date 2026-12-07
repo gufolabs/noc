@@ -41,4 +41,7 @@ class BaseAuthenticationForm[Q: BaseProfile = BaseProfile](
     must fill in to authenticate.
     """
 
+    def execute(self) -> list[AuthenticationFormItem]:
+        raise NotImplementedError
+
     interface = IAuthenticationForm

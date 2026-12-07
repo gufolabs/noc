@@ -22,4 +22,7 @@ class IGetUptime(BaseInterface):
 class BaseGetUptime[Q: BaseProfile = BaseProfile](BaseScript[None | float, Q]):
     """Base class for get_uptime scripts"""
 
+    def execute(self) -> float | None:
+        raise NotImplementedError
+
     interface = IGetUptime

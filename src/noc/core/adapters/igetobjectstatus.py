@@ -40,4 +40,7 @@ class BaseGetObjectStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetObjec
     operational status.
     """
 
+    def execute(self) -> list[GetObjectStatusItem]:
+        raise NotImplementedError
+
     interface = IGetObjectStatus

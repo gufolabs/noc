@@ -74,4 +74,7 @@ class BaseGetIPDiscovery[Q: BaseProfile = BaseProfile](BaseScript[list[GetIPDisc
     (per VRF, per address family).
     """
 
+    def execute(self) -> list[GetIPDiscoveryItem]:
+        raise NotImplementedError
+
     interface = IGetIPDiscovery

@@ -20,4 +20,7 @@ class IHasVlan(BaseInterface):
 class BaseHasVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for has_vlan scripts"""
 
+    def execute(self, *, vlan_id: int) -> bool:
+        raise NotImplementedError
+
     interface = IHasVlan

@@ -44,4 +44,7 @@ class BasePingCheck[Q: BaseProfile = BaseProfile](BaseScript[list[PingCheckItem]
     Result is a list of addresses with their reachability status.
     """
 
+    def execute(self, *, activator_name: str, addresses: list[str]) -> list[PingCheckItem]:
+        raise NotImplementedError
+
     interface = IPingCheck

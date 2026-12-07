@@ -73,4 +73,7 @@ class BaseGetActivatorInfo[Q: BaseProfile = BaseProfile](BaseScript[list[GetActi
     scripts and counters.
     """
 
+    def execute(self) -> list[GetActivatorInfo]:
+        raise NotImplementedError
+
     interface = IGetActivatorInfo

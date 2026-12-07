@@ -50,4 +50,7 @@ class IGetSwitchport(BaseInterface):
 class BaseGetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[list[GetSwitchportItem], Q]):
     """Base class for get_switchport scripts"""
 
+    def execute(self) -> list[GetSwitchportItem]:
+        raise NotImplementedError
+
     interface = IGetSwitchport

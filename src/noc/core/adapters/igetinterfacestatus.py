@@ -51,4 +51,7 @@ class BaseGetInterfaceStatus[Q: BaseProfile = BaseProfile](
     including port channels and SVIs. Supports the "interface" filter.
     """
 
+    def execute(self, *, interface: str | None = None) -> list[GetInterfaceStatusItem]:
+        raise NotImplementedError
+
     interface = IGetInterfaceStatus

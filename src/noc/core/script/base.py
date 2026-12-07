@@ -406,7 +406,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             self.version = self.scripts.get_version()
         return self.compile_match_filter(*args, **kwargs)(self, self.version)
 
-    def execute(self, **kwargs):
+    def execute(self, *args: Any, **kwargs: Any) -> Any:
         """Default script behavior:
         Dispatch between CLI and SNMP access methods
         """

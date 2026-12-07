@@ -25,4 +25,7 @@ class BaseGetIfIndex[Q: BaseProfile = BaseProfile](BaseScript[int | None, Q]):
     Result is the ifIndex (int) or None if the interface is not found.
     """
 
+    def execute(self, *, interface: str) -> int | None:
+        raise NotImplementedError
+
     interface = IGetIfIndex

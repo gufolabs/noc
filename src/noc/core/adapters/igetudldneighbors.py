@@ -58,4 +58,7 @@ class BaseGetUDLDNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetUDLD
     interfaces and the UDLD link state.
     """
 
+    def execute(self) -> list[GetUDLDNeighbors]:
+        raise NotImplementedError
+
     interface = IGetUDLDNeighbors

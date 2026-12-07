@@ -59,4 +59,7 @@ class BaseGetHuaweiNDPNeighbors[Q: BaseProfile = BaseProfile](
     Discovery uses the result to build physical topology links.
     """
 
+    def execute(self) -> list[GetHuaweiNDPNeighbors]:
+        raise NotImplementedError
+
     interface = IGetHuaweiNDPNeighbors

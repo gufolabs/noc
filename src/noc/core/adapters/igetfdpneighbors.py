@@ -55,4 +55,7 @@ class BaseGetFDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[GetFDPNeighbo
     Discovery uses the result to build physical topology links.
     """
 
+    def execute(self) -> GetFDPNeighbors:
+        raise NotImplementedError
+
     interface = IGetFDPNeighbors

@@ -77,4 +77,16 @@ class BasePing[Q: BaseProfile = BaseProfile](BaseScript[Ping, Q]):
     min/avg/max RTT in milliseconds.
     """
 
+    def execute(
+        self,
+        *,
+        address: str,
+        count: int | None = None,
+        source_address: str | None = None,
+        size: int | None = None,
+        df: bool | None = None,
+        vrf: str | None = None,
+    ) -> Ping:
+        raise NotImplementedError
+
     interface = IPing

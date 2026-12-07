@@ -27,4 +27,7 @@ class BaseGetLicense[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any], Q]
     status and expiration data.
     """
 
+    def execute(self) -> dict[str, Any]:
+        raise NotImplementedError
+
     interface = IGetLicense

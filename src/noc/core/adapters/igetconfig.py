@@ -53,4 +53,7 @@ class BaseGetConfig[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfigItem]
     Result is a list of named configuration blocks or a plain configuration text.
     """
 
+    def execute(self, *, policy: str | None = None) -> list[GetConfigItem] | str:
+        raise NotImplementedError
+
     interface = IGetConfig

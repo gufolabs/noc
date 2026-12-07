@@ -23,4 +23,7 @@ class BaseGetList[Q: BaseProfile = BaseProfile](BaseScript[list, Q]):
     Result is an unstructured list with device-specific items.
     """
 
+    def execute(self) -> list:
+        raise NotImplementedError
+
     interface = IGetList

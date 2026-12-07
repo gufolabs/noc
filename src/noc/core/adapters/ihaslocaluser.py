@@ -22,4 +22,7 @@ class IHasLocalUser(BaseInterface):
 class BaseHasLocalUser[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for has_local_user scripts"""
 
+    def execute(self, *, username: str) -> bool:
+        raise NotImplementedError
+
     interface = IHasLocalUser

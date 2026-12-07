@@ -40,4 +40,7 @@ class BaseGetDot11Associations[Q: BaseProfile = BaseProfile](
     Result is a list of associated wireless clients (MAC, IP).
     """
 
+    def execute(self) -> list[GetDot11AssociationsItem]:
+        raise NotImplementedError
+
     interface = IGetDot11Associations

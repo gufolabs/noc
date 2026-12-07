@@ -6,6 +6,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import Parameter
@@ -24,5 +27,8 @@ class IInterfaceClassification(BaseInterface):
 
 class BaseInterfaceClassification[Q: BaseProfile = BaseProfile](BaseScript[None | str, Q]):
     """Base class for interface_classification scripts"""
+
+    def execute(self, *, interface: Any) -> str | None:
+        raise NotImplementedError
 
     interface = IInterfaceClassification

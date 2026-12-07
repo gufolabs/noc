@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -178,5 +178,8 @@ class BaseGetBeef[Q: BaseProfile = BaseProfile](BaseScript[GetBeef, Q]):
     Collects a box snapshot, CLI command replies and MIB values
     in a single transferable package for expert analysis.
     """
+
+    def execute(self, *, spec: dict[str, Any]) -> GetBeef:
+        raise NotImplementedError
 
     interface = IGetBeef

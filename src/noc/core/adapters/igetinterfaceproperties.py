@@ -55,4 +55,15 @@ class BaseGetInterfaceProperties[Q: BaseProfile = BaseProfile](
     Supports "interface" filter and per-property enable flags.
     """
 
+    def execute(
+        self,
+        *,
+        interface: str | None = None,
+        enable_ifindex: bool | None = None,
+        enable_interface_mac: bool | None = None,
+        enable_admin_status: bool | None = None,
+        enable_oper_status: bool | None = None,
+    ) -> list[GetInterfaceProperties]:
+        raise NotImplementedError
+
     interface = IGetInterfaceProperties

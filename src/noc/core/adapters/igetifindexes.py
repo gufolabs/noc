@@ -26,4 +26,7 @@ class BaseGetIfindexes[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any], 
     Result is a dict mapping interface names to their ifIndex.
     """
 
+    def execute(self) -> dict[str, Any]:
+        raise NotImplementedError
+
     interface = IGetIfindexes

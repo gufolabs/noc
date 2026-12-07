@@ -113,4 +113,7 @@ class BaseGetCopperTDRDiag[Q: BaseProfile = BaseProfile](BaseScript[list[GetCopp
     (open/short/terminated, distance to the fault).
     """
 
+    def execute(self, *, interface: str | None = None) -> list[GetCopperTDRDiagItem]:
+        raise NotImplementedError
+
     interface = IGetCopperTDRDiag

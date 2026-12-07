@@ -46,4 +46,7 @@ class BaseGetDHCPBinding[Q: BaseProfile = BaseProfile](BaseScript[list[GetDHCPBi
     expiration, type).
     """
 
+    def execute(self) -> list[GetDHCPBindingItem]:
+        raise NotImplementedError
+
     interface = IGetDHCPBinding

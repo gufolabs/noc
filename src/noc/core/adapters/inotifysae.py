@@ -22,4 +22,7 @@ class INotifySAE(BaseInterface):
 class BaseNotifySAE[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for notify_sae scripts"""
 
+    def execute(self, *, event: str) -> bool:
+        raise NotImplementedError
+
     interface = INotifySAE

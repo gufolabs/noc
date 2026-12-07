@@ -45,4 +45,7 @@ class BaseGetLocalUsers[Q: BaseProfile = BaseProfile](BaseScript[list[GetLocalUs
     (superuser, operator) and active state.
     """
 
+    def execute(self) -> list[GetLocalUsersItem]:
+        raise NotImplementedError
+
     interface = IGetLocalUsers

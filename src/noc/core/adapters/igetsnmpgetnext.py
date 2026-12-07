@@ -34,4 +34,15 @@ class IGetSNMPGetNext(BaseInterface):
 class BaseGetSNMPGetNext[Q: BaseProfile = BaseProfile](BaseScript[None | list[tuple[OID, str]], Q]):
     """Base class for get_snmp_get_next scripts"""
 
+    def execute(
+        self,
+        *,
+        oid: str,
+        community_suffix: str | None = None,
+        bulk: bool | None = None,
+        min_index: int | None = None,
+        max_index: int | None = None,
+    ) -> list[tuple[OID, str]] | None:
+        raise NotImplementedError
+
     interface = IGetSNMPGetNext

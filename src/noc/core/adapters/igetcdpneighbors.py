@@ -58,4 +58,7 @@ class BaseGetCDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[GetCDPNeighbo
     build physical topology links.
     """
 
+    def execute(self) -> GetCDPNeighbors:
+        raise NotImplementedError
+
     interface = IGetCDPNeighbors

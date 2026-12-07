@@ -54,4 +54,7 @@ class BaseGetConfigParam[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfig
     Result is a list of parameters with values (optionally per scope).
     """
 
+    def execute(self) -> list[GetConfigParam]:
+        raise NotImplementedError
+
     interface = IGetConfigParam

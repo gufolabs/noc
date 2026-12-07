@@ -46,4 +46,7 @@ class BaseGetPortchannel[Q: BaseProfile = BaseProfile](BaseScript[list[GetPortch
     and aggregation type.
     """
 
+    def execute(self) -> list[GetPortchannelItem]:
+        raise NotImplementedError
+
     interface = IGetPortchannel

@@ -61,4 +61,7 @@ class BaseGetOAMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetOAMStatu
     ("L" capability) to build physical topology links.
     """
 
+    def execute(self) -> list[GetOAMStatusItem]:
+        raise NotImplementedError
+
     interface = IGetOAMStatus

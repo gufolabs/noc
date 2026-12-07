@@ -24,4 +24,7 @@ class IAuthenticationBackend(BaseInterface):
 class BaseAuthenticationBackend[Q: BaseProfile = BaseProfile](BaseScript[object, Q]):
     """Base class for authentication_backend scripts"""
 
+    def execute(self) -> object:
+        raise NotImplementedError
+
     interface = IAuthenticationBackend

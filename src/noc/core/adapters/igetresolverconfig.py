@@ -43,4 +43,7 @@ class BaseGetResolverConfig[Q: BaseProfile = BaseProfile](BaseScript[GetResolver
     name servers.
     """
 
+    def execute(self) -> GetResolverConfig:
+        raise NotImplementedError
+
     interface = IGetResolverConfig

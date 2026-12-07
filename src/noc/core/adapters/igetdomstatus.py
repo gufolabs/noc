@@ -60,4 +60,7 @@ class BaseGetDOMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetDOMStatu
     Supports the "interface" filter.
     """
 
+    def execute(self, *, interface: str | None = None) -> list[GetDOMStatusItem]:
+        raise NotImplementedError
+
     interface = IGetDOMStatus

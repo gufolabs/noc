@@ -152,4 +152,7 @@ class BaseGetInventory[Q: BaseProfile = BaseProfile](BaseScript[list[GetInventor
     Discovery syncs the HardwareInventory CMDB from the result.
     """
 
+    def execute(self) -> list[GetInventory]:
+        raise NotImplementedError
+
     interface = IGetInventory

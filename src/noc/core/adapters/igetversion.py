@@ -46,4 +46,7 @@ class BaseGetVersion[Q: BaseProfile = BaseProfile](BaseScript[GetVersion, Q]):
     firmware policy from the result.
     """
 
+    def execute(self) -> GetVersion:
+        raise NotImplementedError
+
     interface = IGetVersion

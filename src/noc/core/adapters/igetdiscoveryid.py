@@ -56,4 +56,7 @@ class BaseGetDiscoveryID[Q: BaseProfile = BaseProfile](BaseScript[GetDiscoveryID
     Used to identify the device during discovery.
     """
 
+    def execute(self) -> GetDiscoveryID:
+        raise NotImplementedError
+
     interface = IGetDiscoveryID

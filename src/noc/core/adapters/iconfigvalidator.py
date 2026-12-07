@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import InstanceOfParameter, StringParameter
@@ -22,5 +25,8 @@ class IConfigValidator(BaseInterface):
 
 class BaseConfigValidator[Q: BaseProfile = BaseProfile](BaseScript[list[str], Q]):
     """Base class for config_validator scripts"""
+
+    def execute(self, *, managed_object: Any, config: str) -> list[str]:
+        raise NotImplementedError
 
     interface = IConfigValidator

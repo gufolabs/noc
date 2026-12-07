@@ -68,4 +68,7 @@ class BaseGetNTPStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetNTPStatu
     source, selection state and synchronization flag.
     """
 
+    def execute(self) -> list[GetNTPStatus]:
+        raise NotImplementedError
+
     interface = IGetNTPStatus

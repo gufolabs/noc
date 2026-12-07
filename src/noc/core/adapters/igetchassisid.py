@@ -49,4 +49,7 @@ class BaseGetChassisID[Q: BaseProfile = BaseProfile](BaseScript[list[GetChassisI
     topology.
     """
 
+    def execute(self) -> list[GetChassisID]:
+        raise NotImplementedError
+
     interface = IGetChassisID

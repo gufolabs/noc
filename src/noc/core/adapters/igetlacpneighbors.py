@@ -61,4 +61,7 @@ class BaseGetLACPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetLACP
     and remote system/port IDs.
     """
 
+    def execute(self) -> list[GetLACPNeighbors]:
+        raise NotImplementedError
+
     interface = IGetLACPNeighbors

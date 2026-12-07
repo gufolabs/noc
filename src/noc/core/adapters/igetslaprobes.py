@@ -88,4 +88,7 @@ class BaseGetSLAProbes[Q: BaseProfile = BaseProfile](BaseScript[list[GetSLAProbe
     from the result.
     """
 
+    def execute(self) -> list[GetSLAProbes]:
+        raise NotImplementedError
+
     interface = IGetSLAProbes

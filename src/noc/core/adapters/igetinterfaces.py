@@ -740,4 +740,7 @@ class BaseGetInterfaces[Q: BaseProfile = BaseProfile](BaseScript[list[GetInterfa
     instances and interface labels from the result.
     """
 
+    def execute(self) -> list[GetInterfaces]:
+        raise NotImplementedError
+
     interface = IGetInterfaces

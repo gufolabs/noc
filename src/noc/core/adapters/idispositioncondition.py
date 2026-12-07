@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import InstanceOfParameter, StringParameter
@@ -22,5 +25,8 @@ class IDispositionCondition(BaseInterface):
 
 class BaseDispositionCondition[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for disposition_condition scripts"""
+
+    def execute(self, *, rule_name: str, event: Any) -> bool:
+        raise NotImplementedError
 
     interface = IDispositionCondition

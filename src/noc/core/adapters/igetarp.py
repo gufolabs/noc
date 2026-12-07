@@ -47,4 +47,7 @@ class BaseGetARP[Q: BaseProfile = BaseProfile](BaseScript[list[GetARPItem], Q]):
     Supports "vrf" and "interface" filters.
     """
 
+    def execute(self, *, vrf: str | None = None, interface: str | None = None) -> list[GetARPItem]:
+        raise NotImplementedError
+
     interface = IGetARP

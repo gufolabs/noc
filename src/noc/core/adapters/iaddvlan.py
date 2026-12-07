@@ -22,4 +22,7 @@ class IAddVlan(BaseInterface):
 class BaseAddVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for add_vlan scripts"""
 
+    def execute(self, *, vlan_id: int, name: str, tagged_ports: list[str] | None = None) -> bool:
+        raise NotImplementedError
+
     interface = IAddVlan

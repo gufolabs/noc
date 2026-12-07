@@ -51,4 +51,7 @@ class BaseGetAlarms[Q: BaseProfile = BaseProfile](BaseScript[list[GetAlarms], Q]
     code, component path and message.
     """
 
+    def execute(self) -> list[GetAlarms]:
+        raise NotImplementedError
+
     interface = IGetAlarms
