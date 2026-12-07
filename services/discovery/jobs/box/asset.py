@@ -149,18 +149,21 @@ class AssetCheck(DiscoveryCheck):
         # Check the vendor and the serial are sane
         # OEM transceivers return binary trash often
         if vendor:
-            # Possible dead code
             try:
                 vendor.encode("utf-8")
-            except UnicodeDecodeError:
-                self.logger.info("Trash submitted as vendor id: %s", vendor.encode("hex"))
+            except UnicodeEncodeError:
+                self.logger.info(
+                    "Trash submitted as vendor id: %s",
+                    vendor.encode("utf-8", "surrogatepass").hex(),
+                )
                 return
         if serial:
-            # Possible dead code
             try:
                 serial.encode("utf-8")
-            except UnicodeDecodeError:
-                self.logger.info("Trash submitted as serial: %s", serial.encode("hex"))
+            except UnicodeEncodeError:
+                self.logger.info(
+                    "Trash submitted as serial: %s", serial.encode("utf-8", "surrogatepass").hex()
+                )
                 return
         data, constant_data = self.clean_sa_data(sa_data)
         is_unknown_xcvr = not builtin and part_no[0].startswith("Unknown | Transceiver | ")
