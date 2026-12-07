@@ -157,13 +157,13 @@ class AssetCheck(DiscoveryCheck):
             try:
                 vendor.encode("utf-8")
             except UnicodeEncodeError:
-                self.logger.info("Trash submitted as vendor id: %s", vendor.encode("hex"))
+                self.logger.info("Trash submitted as vendor id: %s", vendor.encode("utf-8", "surrogatepass").hex())
                 return
         if serial:
             try:
                 serial.encode("utf-8")
             except UnicodeEncodeError:
-                self.logger.info("Trash submitted as serial: %s", serial.encode("hex"))
+                self.logger.info("Trash submitted as serial: %s", serial.encode("utf-8", "surrogatepass").hex())
                 return
         data, constant_data = self.clean_sa_data(sa_data)
         is_unknown_xcvr = not builtin and part_no[0].startswith("Unknown | Transceiver | ")
