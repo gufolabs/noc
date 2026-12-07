@@ -96,8 +96,9 @@ class CapsCheck(PolicyDiscoveryCheck):
             r = self.object.scripts.get_capabilities(
                 only=list(set(self.sections).intersection({"snmp", "snmp_v1", "snmp_v2c"}))
             )
-            if r is not None:
+            if r is None:
                 self.logger.error("Failed to get SNMP capabilities")
+            else:
                 caps.update(r)
         return caps
 
