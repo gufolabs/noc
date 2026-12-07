@@ -86,7 +86,7 @@ class CapsCheck(PolicyDiscoveryCheck):
         if self.is_requested("ldp") and self.confdb_has_ldp():
             caps["Network | LDP"] = True
         if self.is_requested("ospf") and self.confdb_has_ospf():
-            caps["Network | OSFP | v2"] = True
+            caps["Network | OSPF | v2"] = True
         if self.object.get_caps_discovery_policy() in {"C", "S"} and set(
             self.sections
         ).intersection({"snmp", "snmp_v1", "snmp_v2c"}):

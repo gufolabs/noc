@@ -237,7 +237,7 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
 
     def get_ospfint(self):
         if not (
-            self.has_capability("Network | OSFP | v2") or self.has_capability("Network | OSFP | v3")
+            self.has_capability("Network | OSPF | v2") or self.has_capability("Network | OSPF | v3")
         ):
             return []
         try:
