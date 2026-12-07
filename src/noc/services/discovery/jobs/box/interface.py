@@ -73,7 +73,6 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         # self.get_interface_profile = partial(Label.get_instance_profile, InterfaceProfile)
         self.get_interface_profile = InterfaceProfile.get_profiles_matcher()
         self.get_subinterface_profile = InterfaceProfile.get_profiles_matcher(subinterface=True)
-        self.confd_interface_profile_map = list[tuple[str, InterfaceProfile]]
         self.interface_macs: set[str] = set()
         self.seen_interfaces = []
         self.vrf_artefact: dict[str, dict[str, Any]] = {}  # name -> {name:, type:, rd:}
