@@ -11,6 +11,7 @@ from typing import Any, Protocol
 
 # NOC modules
 from noc.core.adapters.commands import Commands
+from noc.core.adapters.get_alarms import GetAlarms
 from noc.core.adapters.get_arp import GetARPItem
 from noc.core.adapters.get_beef import GetBeef
 from noc.core.adapters.get_bfd_sessions import GetBFDSessions
@@ -102,6 +103,7 @@ class ScriptsProto(Protocol):
         config_mode: bool | None = None,
         dry_run: bool | None = None,
     ) -> Commands: ...
+    def get_alarms(self, /) -> list[GetAlarms]: ...
     def get_arp(
         self, /, *, vrf: str | None = None, interface: str | None = None
     ) -> list[GetARPItem]: ...
