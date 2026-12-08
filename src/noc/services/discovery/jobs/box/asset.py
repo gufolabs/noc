@@ -29,7 +29,7 @@ from noc.inv.models.error import ConnectionError
 from noc.inv.models.modelinterface import ModelDataError, ModelInterface
 from noc.inv.models.modelmapping import ModelMapping
 from noc.inv.models.object import Object, ObjectAttr
-from noc.inv.models.objectmodel import ConnectionRule, Crossing, ObjectModel
+from noc.inv.models.objectmodel import ConnectionRule, ContainerType, Crossing, ObjectModel
 from noc.inv.models.sensor import Sensor
 from noc.inv.models.sensorprofile import SensorProfile
 from noc.inv.models.unknownmodel import UnknownModel
@@ -40,6 +40,7 @@ from noc.services.discovery.jobs.base import DiscoveryCheck
 
 # Class-level cache locks shared across all AssetCheck instances
 _generic_models_cache_lock = Lock()
+_lost_and_found_models_cache_lock = Lock()
 
 
 class AssetCheck(DiscoveryCheck):
@@ -55,6 +56,9 @@ class AssetCheck(DiscoveryCheck):
     # IDs of the generic object models, cached for 60 seconds
     # and shared across all check instances
     _generic_models_cache: cachetools.TTLCache = cachetools.TTLCache(1, ttl=60)
+    # IDs of the Lost&Found object models, cached indefinitely
+    # and shared across all check instances
+    _lost_and_found_models_cache: cachetools.LRUCache = cachetools.LRUCache(1)
     _builtin_interfaces = {"asset", "stack", "management"}
 
     fatal_errors = {}
@@ -89,7 +93,7 @@ class AssetCheck(DiscoveryCheck):
         self.stack_member: dict[Object, str] = {}  # object -> stack member numbers
         self.managed: set[str] = set()  # Object ids
         self.unk_model: dict[str, ObjectModel] = {}  # name -> model
-        self.lost_and_found = self.get_lost_and_found(self.object)
+        self._lost_and_found: dict[ObjectId | None, Object | None] = {}  # container -> L&F attached
         # CPEs
         self.cpes: dict[str, tuple[str, str, str, str, str]] = self.load_cpe()
         self.object_param_artifacts: dict[str, list[dict[str, Any]]] = {}  # oid: [Data]
@@ -280,7 +284,7 @@ class AssetCheck(DiscoveryCheck):
             o = Object(
                 model=m,
                 data=o_data,
-                parent=self.object.container or self.lost_and_found,
+                parent=self.object.container or self.get_lost_and_found(None),
                 mode=mode,
             )
             o.save()
@@ -992,7 +996,7 @@ class AssetCheck(DiscoveryCheck):
         o = Object(
             model=model,
             data=[ObjectAttr(scope="", interface="asset", attr="serial", value=serial), *data],
-            parent=self.object.container or self.lost_and_found,
+            parent=self.object.container or self.get_lost_and_found(None),
         )
         o.save()
         o.log(
@@ -1034,16 +1038,75 @@ class AssetCheck(DiscoveryCheck):
             return ObjectModel.get_by_name(m)
         return None
 
-    def get_lost_and_found(self, object) -> Object:
-        lfm = ObjectModel.objects.filter(name="Lost&Found").first()
-        if not lfm:
-            self.logger.error("Lost&Found model not found")
+    @classmethod
+    @cachetools.cachedmethod(
+        operator.attrgetter("_lost_and_found_models_cache"),
+        lock=lambda _: _lost_and_found_models_cache_lock,
+    )
+    def get_lost_and_found_models(cls) -> list[ObjectId]:
+        """
+        Get the IDs of the Lost&Found object models.
+
+        The result is cached indefinitely and shared across all
+        check instances, since the models themselves do not change.
+
+        Returns:
+            List of Lost&Found object model IDs.
+        """
+        return list(
+            ObjectModel.objects.filter(container_type=ContainerType.LOST_AND_FOUND).values_list(
+                "id"
+            )
+        )
+
+    def get_lost_and_found(self, obj: Object | None) -> Object | None:
+        """
+        Get the Lost&Found container closest to the object.
+
+        Walks the object's path from its parent upward and takes the
+        first Lost&Found object directly attached to any container on
+        the path. The object itself is not considered a container,
+        otherwise moving it into its own Lost&Found child would create
+        a parent cycle.
+
+        The Lost&Found objects for all uncached containers on the path
+        are fetched in a single query and cached on the instance, so
+        repeated lookups (e.g. for many detached modules) do not hit
+        the database again. If the object is None or no attached
+        Lost&Found is found, the root (global) Lost&Found is returned.
+
+        Args:
+            obj: The object to find the Lost&Found container for,
+                or None to get the root Lost&Found container.
+
+        Returns:
+            The closest Lost&Found object, or None if not found.
+        """
+        model_ids = self.get_lost_and_found_models()
+        if not model_ids:
+            self.logger.error("Lost&Found models not found")
             return None
-        lf = Object.objects.filter(model=lfm.id).first()
-        if not lf:
-            self.logger.error("Lost&Found not found")
-            return None
-        return lf
+        if obj:
+            # Start from the object's parent, see the docstring
+            path = obj.get_path()[:-1]
+            # Pre-cache the L&F attached to all uncached containers
+            # on the path in a single query
+            missing = [p for p in path if p not in self._lost_and_found]
+            if missing:
+                for lf in Object.objects.filter(model__in=model_ids, parent__in=missing):
+                    self._lost_and_found.setdefault(lf.parent.id, lf)
+                for p in missing:
+                    self._lost_and_found.setdefault(p, None)
+            # Walk from the object's parent upward
+            for p in reversed(path):
+                if lf := self._lost_and_found[p]:
+                    return lf
+        # Fallback: root Lost&Found
+        if None not in self._lost_and_found:
+            self._lost_and_found[None] = Object.objects.filter(
+                model__in=model_ids, parent=None
+            ).first()
+        return self._lost_and_found[None]
 
     @classmethod
     @cachetools.cachedmethod(
@@ -1129,7 +1192,7 @@ class AssetCheck(DiscoveryCheck):
                 op="DISCONNECT",
             )
             # Move o2 to lost&found
-            o2.put_into(self.lost_and_found)
+            o2.put_into(self.get_lost_and_found(o2))
 
     def clean_serial(self, model: ObjectModel, number: str | None, serial: str | None):
         # Empty value
