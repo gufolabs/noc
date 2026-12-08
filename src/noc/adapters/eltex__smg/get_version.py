@@ -18,7 +18,9 @@ class Script(BaseGetVersion[EltexSMGProfile]):
     def execute_snmp(self) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.35265.1.29.3.0", cached=True)
         if v:
-            match = self.re_search(r"^V\.(?P<version>\S+)\s(?P<platform>\d+)", v)
+            # Example of received version info:
+            # ECSS-10 V.3.407.1.6865 3016/S/DEMO [2026-03-16 - 2026-05-31] Build: Jul 14 2025 17:45:03
+            match = self.re_search(r"V\.(?P<version>\S+)\s(?P<platform>\d+)", v)
             version = match.group("version")
             platform = "SMG-" + match.group("platform")
             return {"vendor": "Eltex", "platform": platform, "version": version}
