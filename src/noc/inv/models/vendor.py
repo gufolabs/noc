@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 import uuid
 from pathlib import Path
@@ -77,12 +76,12 @@ class Vendor(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Vendor | None:
         return Vendor.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Vendor | None:
         return Vendor.objects.filter(bi_id=bi_id).first()
 
@@ -95,7 +94,7 @@ class Vendor(Document):
         return Vendor.objects.filter(code=code).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code):
         return cls._get_by_code(code)
 
@@ -134,7 +133,7 @@ class Vendor(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_ensure_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_ensure_cache, lock=id_lock)
     def ensure_vendor(cls, code):
         """
         Get or create vendor by code

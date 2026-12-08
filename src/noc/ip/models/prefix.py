@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections import defaultdict
 from collections.abc import Iterable
 from threading import Lock
@@ -207,7 +206,7 @@ class Prefix(NOCModel):
         return f"{self.vrf.name}({self.afi}): {self.prefix}"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> Prefix | None:
         return Prefix.objects.filter(id=oid).first()
 

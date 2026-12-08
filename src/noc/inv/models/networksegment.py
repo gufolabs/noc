@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from contextlib import suppress
 from threading import Lock
 
@@ -177,19 +176,19 @@ class NetworkSegment(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> NetworkSegment | None:
         return NetworkSegment.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> NetworkSegment | None:
         return NetworkSegment.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def _reset_caches(cls, id):
         with suppress(KeyError):
-            del cls._id_cache[str(id),]  # Tuple
+            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):
@@ -464,7 +463,7 @@ class NetworkSegment(Document):
         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_border_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_border_cache, lock=id_lock)
     def get_border_segment(cls, segment):
         """
         Proceed up until vlan border
@@ -496,7 +495,7 @@ class NetworkSegment(Document):
         yield from iter_segments(root)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_vlan_domains_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_vlan_domains_cache, lock=id_lock)
     def get_vlan_domain_segments(cls, segment):
         """
         Get list of all segments related to same VLAN domains
@@ -504,7 +503,7 @@ class NetworkSegment(Document):
         return list(cls.iter_vlan_domain_segments(segment))
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_vlan_domains_mo_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_vlan_domains_mo_cache, lock=id_lock)
     def get_vlan_domain_object_ids(cls, segment):
         """
         Get list of all managed object ids belonging to

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Technology
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 from pathlib import Path
 
@@ -65,17 +64,17 @@ class Technology(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Technology | None:
         return Technology.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Technology | None:
         return Technology.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Technology | None:
         return Technology.objects.filter(name=name).first()
 

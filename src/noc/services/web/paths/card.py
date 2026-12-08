@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import operator
 from threading import Lock
 from urllib.parse import unquote
 
@@ -73,7 +72,7 @@ class CardAPI(BaseAPI):
         super().__init__(router)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_user_cache"), lock=lambda _: user_lock)
+    @cachetools.cached(_user_cache, lock=user_lock)
     def get_user_by_name(cls, name):
         try:
             return User.objects.get(username=name)

@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from collections import defaultdict
 from collections.abc import Iterable
 from threading import Lock
@@ -158,12 +157,12 @@ class Sensor(Document):
         return f"{self.units}: {self.local_id}"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Sensor | None:
         return Sensor.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Sensor | None:
         return Sensor.objects.filter(bi_id=bi_id).first()
 

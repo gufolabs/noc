@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections import defaultdict
 from pathlib import Path
 from threading import Lock
@@ -278,17 +277,17 @@ class Report(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Report | None:
         return Report.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Report | None:
         return Report.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> Report | None:
         return Report.objects.filter(code=code).first()
 
@@ -481,7 +480,7 @@ class Report(Document):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_effective_perm_cache"), lock=lambda _: perm_lock)
+    @cachetools.cached(_effective_perm_cache, lock=perm_lock)
     def get_effective_permissions(cls, user) -> set[str]:
         """
         Returns a set of effective user permissions,

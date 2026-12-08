@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any, Self
@@ -119,24 +118,22 @@ class MeasurementUnits(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> MeasurementUnits | None:
         return MeasurementUnits.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> MeasurementUnits | None:
         return MeasurementUnits.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> MeasurementUnits | None:
         return MeasurementUnits.objects.filter(code=code).first()
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_code_cache"), lock=lambda _: id_lock, key=lambda x: "default"
-    )
+    @cachetools.cached(_code_cache, key=lambda x: "default", lock=id_lock)
     def get_default_measurement_units(cls) -> Self:
         return MeasurementUnits.objects.filter(name=cls.DEFAULT_MU_NAME).first()
 

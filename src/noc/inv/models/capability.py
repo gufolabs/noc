@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -74,12 +73,12 @@ class Capability(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Capability | None:
         return Capability.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Capability | None:
         return Capability.objects.filter(name=name).first()
 

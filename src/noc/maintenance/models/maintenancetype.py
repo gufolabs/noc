@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MaintenanceType
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -45,11 +44,11 @@ class MaintenanceType(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> MaintenanceType | None:
         return MaintenanceType.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> MaintenanceType | None:
         return MaintenanceType.objects.filter(name=name).first()

@@ -1,12 +1,11 @@
 # ---------------------------------------------------------------------
 # Alarm heatmap
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
-import operator
 from collections import defaultdict
 from typing import Any
 
@@ -66,7 +65,7 @@ class AlarmHeatCard(BaseCard):
         }
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_layer_cache"))
+    @cachetools.cached(_layer_cache)
     def get_pop_layers(cls):
         return list(Layer.objects.filter(code__startswith="pop_"))
 

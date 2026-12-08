@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 from typing import TYPE_CHECKING
 
@@ -101,12 +100,12 @@ class AdministrativeDomain(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> AdministrativeDomain | None:
         return AdministrativeDomain.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> AdministrativeDomain | None:
         return AdministrativeDomain.objects.filter(bi_id=bi_id).first()
 
@@ -140,7 +139,7 @@ class AdministrativeDomain(NOCModel):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_nested_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_nested_cache, lock=id_lock)
     def get_nested_ids(cls, administrative_domain):
         # Third-party modules
         from django.db import connection

@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-import operator
 from dataclasses import dataclass
 from threading import Lock
 
@@ -158,7 +157,7 @@ class CredentialCheckRule(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
+    @cachetools.cached(_rules_cache, lock=rules_lock)
     def get_suggest_rules(cls) -> list[SuggestItem]:
         r = []
         for rule in (

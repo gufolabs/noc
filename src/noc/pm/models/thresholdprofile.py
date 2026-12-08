@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 
@@ -153,7 +152,7 @@ class ThresholdProfile(Document):
         return self.name or str(self.uuid)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ThresholdProfile | None:
         return ThresholdProfile.objects.filter(id=oid).first()
 

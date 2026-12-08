@@ -8,7 +8,6 @@
 # Python modules
 import codecs
 import logging
-import operator
 import threading
 from pathlib import Path
 
@@ -50,7 +49,7 @@ class SSHStream(BaseStream):
         self.session = None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_key_cache"), lock=lambda _: key_lock)
+    @cachetools.cached(_key_cache, lock=key_lock)
     def get_publickey(cls, pool: str) -> tuple[bytes | None, bytes | None]:
         """Return public, private key pair
 

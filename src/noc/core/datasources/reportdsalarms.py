@@ -7,7 +7,6 @@
 
 # Python modules
 import datetime as dt
-import operator
 from collections.abc import AsyncIterable, Iterable
 from typing import Any
 
@@ -176,7 +175,7 @@ class ReportDsAlarms(BaseDataSource):
     _object_location_cache = cachetools.TTLCache(maxsize=1000, ttl=600)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_object_location_cache"))
+    @cachetools.cached(_object_location_cache)
     def get_object_location(cls, oid: str) -> str:
         loc = AlarmApplication(None)
         return ", ".join(loc.location(oid))

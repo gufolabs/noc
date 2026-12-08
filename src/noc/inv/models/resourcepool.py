@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 import random
 import string
 import threading
@@ -97,7 +96,7 @@ class ResourcePool(Document):
         return f"{self.type}: {self.name}"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ResourcePool | None:
         return ResourcePool.objects.filter(id=oid).first()
 

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 from collections.abc import Iterable
 from threading import Lock
 
@@ -79,7 +78,7 @@ class VLANTemplate(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLANTemplate | None:
         return VLANTemplate.objects.filter(id=oid).first()
 

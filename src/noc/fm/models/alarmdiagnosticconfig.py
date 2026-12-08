@@ -7,7 +7,6 @@
 
 # Python modules
 import logging
-import operator
 from collections import defaultdict
 from threading import Lock
 
@@ -78,7 +77,7 @@ class AlarmDiagnosticConfig(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_ac_cache"), lock=lambda _: ac_lock)
+    @cachetools.cached(_ac_cache, lock=ac_lock)
     def get_class_diagnostics(cls, alarm_class):
         return list(
             AlarmDiagnosticConfig.objects.filter(alarm_class=alarm_class.id, is_active=True)

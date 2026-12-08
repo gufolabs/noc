@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import NamedTuple
@@ -113,7 +112,7 @@ class MACBlacklist(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_list_cache"), lock=lambda _: _list_lock)
+    @cachetools.cached(_list_cache, lock=_list_lock)
     def _get_blacklist(cls) -> list[ListItem]:
         return [
             ListItem(

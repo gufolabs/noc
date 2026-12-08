@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Division object
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -73,7 +72,7 @@ class Division(Document):
     _id_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Division | None:
         return Division.objects.filter(id=oid).first()
 

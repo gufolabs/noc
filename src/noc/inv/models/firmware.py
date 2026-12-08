@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 import uuid
 from contextlib import suppress
@@ -123,12 +122,12 @@ class Firmware(Document):
         super().clean()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Firmware | None:
         return Firmware.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Firmware | None:
         return Firmware.objects.filter(bi_id=bi_id).first()
 
@@ -148,11 +147,7 @@ class Firmware(Document):
         return safe_json_path(self.vendor.code[0], self.profile.name, self.version)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_ensure_cache"),
-        key=lambda s, p, v, vv: f"{p.id}-{v.id}-{vv}",
-        lock=lambda _: id_lock,
-    )
+    @cachetools.cached(_ensure_cache, key=lambda s, p, v, vv: f"{p.id}-{v.id}-{vv}", lock=id_lock)
     def ensure_firmware(cls, profile, vendor, version) -> Firmware | None:
         """
         Get or create firmware by profile, vendor and version

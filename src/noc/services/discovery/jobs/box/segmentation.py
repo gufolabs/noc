@@ -88,7 +88,7 @@ class SegmentationCheck(DiscoveryCheck):
                         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("tpl_cache"), lock=lambda _: tpl_lock)
+    @cachetools.cached(tpl_cache, lock=tpl_lock)
     def get_template(self, tpl):
         return jinja2.Template(tpl)
 

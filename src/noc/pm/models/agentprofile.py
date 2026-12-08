@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from functools import partial
 from threading import Lock
 from typing import Self, cast
@@ -50,12 +49,12 @@ class AgentProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> AgentProfile | None:
         return AgentProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         sp = AgentProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
         if not sp:

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-import operator
 from threading import Lock
 from typing import Any
 
@@ -299,7 +298,7 @@ class EscalationProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> EscalationProfile | None:
         return EscalationProfile.objects.filter(id=oid).first()
 

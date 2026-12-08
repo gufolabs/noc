@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 import threading
 from contextlib import suppress
 
@@ -156,19 +155,19 @@ class ResourceGroup(Document):
         return f"{self.name} ({self.technology.name})"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ResourceGroup | None:
         return ResourceGroup.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> ResourceGroup | None:
         return ResourceGroup.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def _reset_caches(cls, id):
         with suppress(KeyError):
-            del cls._id_cache[str(id),]  # Tuple
+            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):
@@ -188,7 +187,7 @@ class ResourceGroup(Document):
         return bool(ResourceGroup.objects.filter(parent=self.id).only("id").first())
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_nested_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_nested_cache, lock=id_lock)
     def get_nested_ids(cls, resource_group, convert_oid=False):
         """
         Return id of this and all nested segments
@@ -465,11 +464,7 @@ class ResourceGroup(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_lazy_labels_cache"),
-        key=lambda s, x: tuple(x),
-        lock=lambda _: rx_labels_lock,
-    )
+    @cachetools.cached(_lazy_labels_cache, key=lambda s, x: tuple(x), lock=rx_labels_lock)
     def get_lazy_labels(cls, resource_groups: list[str]) -> list[str]:
         match_rg = []
         for rg in resource_groups:

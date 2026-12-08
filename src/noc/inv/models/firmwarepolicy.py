@@ -102,7 +102,7 @@ class FirmwarePolicy(Document):
         return f"{self.platform}: {self.condition} {self.firmware.version}"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> FirmwarePolicy | None:
         return FirmwarePolicy.objects.filter(id=oid).first()
 

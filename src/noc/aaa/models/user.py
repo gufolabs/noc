@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -123,7 +122,7 @@ class User(NOCModel):
         return self.username
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> User | None:
         return User.objects.filter(id=oid).first()
 
@@ -132,7 +131,7 @@ class User(NOCModel):
         return User.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_username(cls, name: str) -> User | None:
         return User.objects.filter(username=name).first()
 
@@ -141,7 +140,7 @@ class User(NOCModel):
         return User.objects.filter(username=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_contact_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_contact_cache, lock=id_lock)
     def get_by_contact(cls, contact) -> User | None:
         from .usercontact import UserContact
 

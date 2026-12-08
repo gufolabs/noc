@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 from typing import Any
 
@@ -144,7 +143,7 @@ class MessageRoute(Document):
     _id_cache = cachetools.TTLCache(100, ttl=60)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> MessageRoute | None:
         return MessageRoute.objects.filter(id=oid).first()
 

@@ -1,13 +1,12 @@
 # ----------------------------------------------------------------------
 # Profile checker
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import logging
-import operator
 import re
 from collections import defaultdict
 from collections.abc import Iterable
@@ -130,7 +129,7 @@ class ProfileChecker:
         return self.error
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
+    @cachetools.cached(_rules_cache, lock=rules_lock)
     def get_profile_check_rules(cls):
         return list(
             ProfileCheckRule.objects.all()
@@ -173,7 +172,7 @@ class ProfileChecker:
             yield list(d[p].items())
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_re_cache"))
+    @cachetools.cached(_re_cache)
     def get_re(cls, regexp):
         return re.compile(regexp)
 

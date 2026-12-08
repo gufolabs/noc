@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 from typing import Any
 
@@ -289,12 +288,12 @@ class ModelTemplate(Document):
         return f"{self.name} ({self.type})"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ModelTemplate | None:
         return ModelTemplate.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> ModelTemplate | None:
         return ModelTemplate.objects.filter(code=code).first()
 

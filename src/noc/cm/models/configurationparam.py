@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 import threading
 from dataclasses import dataclass
@@ -265,12 +264,12 @@ class ConfigurationParam(Document):
         return self.code
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ConfigurationParam | None:
         return ConfigurationParam.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code) -> ConfigurationParam | None:
         return ConfigurationParam.objects.filter(code=code).first()
 

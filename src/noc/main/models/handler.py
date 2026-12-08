@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Approved handlers
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -144,7 +143,7 @@ class Handler(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Handler | None:
         return Handler.objects.filter(id=oid).first()
 

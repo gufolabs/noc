@@ -60,7 +60,7 @@ class IfDescPatterns(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> IfDescPatterns | None:
         return IfDescPatterns.objects.filter(id=oid).first()
 

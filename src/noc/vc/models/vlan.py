@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # VLAN
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-import operator
 import random
 from collections.abc import Iterable
 from threading import Lock
@@ -104,17 +103,17 @@ class VLAN(Document):
         return f"{self.l2_domain}:{self.vlan} ({self.name})"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLAN | None:
         return VLAN.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> VLAN | None:
         return VLAN.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_domain_vlan_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_domain_vlan_cache, lock=id_lock)
     def get_by_vlan_num(cls, l2_domain: str, vlan_num: int) -> VLAN | None:
         return VLAN.objects.filter(l2_domain=l2_domain, vlan=vlan_num).first()
 

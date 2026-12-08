@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 from collections.abc import Iterable
 from contextlib import suppress
@@ -234,24 +233,24 @@ class Protocol(Document):
         return self.code
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Protocol | None:
         return Protocol.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Protocol | None:
         return Protocol.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code) -> Protocol | None:
         return Protocol.objects.filter(code=code).first()
 
     @classmethod
     def _reset_caches(cls, id):
         with suppress(KeyError):
-            del cls._id_cache[str(id),]  # Tuple
+            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
     def get_data(self, interface: str, key: str, **kwargs) -> Any:
         for item in self.data:

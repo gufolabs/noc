@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 from typing import Any
 
@@ -118,12 +117,12 @@ class AS(NOCModel):
         return f"AS{int(self.asn)} ({self.description})"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> AS | None:
         return AS.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_asn_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_asn_cache, lock=id_lock)
     def get_by_asn(cls, asn):
         return AS.objects.filter(asn=asn).first()
 

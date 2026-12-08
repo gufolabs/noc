@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 from contextlib import suppress
 from pathlib import Path
 from threading import Lock
@@ -133,17 +132,17 @@ class Workflow(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Workflow | None:
         return Workflow.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Workflow | None:
         return Workflow.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Workflow | None:
         return Workflow.objects.filter(name=name).first()
 
@@ -172,7 +171,7 @@ class Workflow(Document):
         return State.objects.filter(workflow=self.id, is_wiping=True).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_wiping_states_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_wiping_states_cache, lock=id_lock)
     def get_wiping_states(cls, model: str | None = None):
         from .state import State
 
@@ -183,9 +182,7 @@ class Workflow(Document):
         return [s.id for s in w_states]
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_productive_states_cache"), lock=lambda _: id_lock
-    )
+    @cachetools.cached(_productive_states_cache, lock=id_lock)
     def get_productive_states(cls, model: str | None = None):
         from .state import State
 

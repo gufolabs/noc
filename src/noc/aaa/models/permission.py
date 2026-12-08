@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -56,12 +55,12 @@ class Permission(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> Permission | None:
         return Permission.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Permission | None:
         return Permission.objects.filter(name=name).first()
 
@@ -137,7 +136,7 @@ class Permission(NOCModel):
             Permission.objects.get(name=p).groups.remove(group)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_effective_perm_cache"), lock=lambda _: perm_lock)
+    @cachetools.cached(_effective_perm_cache, lock=perm_lock)
     def get_effective_permissions(cls, user):
         """
         Returns a set of effective user permissions,

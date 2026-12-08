@@ -13,7 +13,6 @@ from __future__ import annotations
 import asyncio
 import datetime as dt
 import enum
-import operator
 import os
 import re
 import socket
@@ -150,7 +149,7 @@ class ClassifierService(BaseService):
         self.cable_abduct_ecls: EventClass | None = None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_interface_cache"))
+    @cachetools.cached(_interface_cache)
     def get_interface(
         cls, managed_object_id, name, ifindex: int | None = None
     ) -> tuple[str, Any] | None:

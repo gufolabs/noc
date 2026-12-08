@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable
@@ -333,19 +332,19 @@ class Label(Document):
         return self.name[-1] in MATCH_OPS
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Label | None:
         return Label.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Label | None:
         return Label.objects.filter(name=name).first()
 
     @classmethod
     def _reset_caches(cls, name):
         with suppress(KeyError):
-            del cls._name_cache[name,]  # Tuple
+            del cls._name_cache[cls, name]  # Key is (cls, name)
 
     @classmethod
     def from_names(self, labels: list[str]) -> list[Label]:
@@ -471,7 +470,7 @@ class Label(Document):
         ]
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_setting_cache"), lock=lambda _: allow_model_lock)
+    @cachetools.cached(_setting_cache, lock=allow_model_lock)
     def has_model(cls, label: str, model_id: str) -> bool:
         coll = cls._get_collection()
         wildcards = cls.get_wildcards(label)
@@ -489,7 +488,7 @@ class Label(Document):
         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_setting_cache"), lock=lambda _: setting_lock)
+    @cachetools.cached(_setting_cache, lock=setting_lock)
     def get_effective_setting(cls, label: str, setting: str) -> bool:
         """
         # has_effective_settings
@@ -1323,11 +1322,7 @@ class Label(Document):
         return [label.name for label in Label.objects.filter(name__in=labels) if pred(label)]
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_rx_cache"),
-        key=lambda c, ri: getattr(ri, "regexp", None),
-        lock=lambda _: re_lock,
-    )
+    @cachetools.cached(_rx_cache, key=lambda c, ri: getattr(ri, "regexp", None), lock=re_lock)
     def _get_re(cls, rxi: RegexItem) -> re.Pattern | None:
         flags = 0
         if rxi.flag_multiline:
@@ -1388,7 +1383,7 @@ class Label(Document):
         return list(Label.objects.filter(mq).values_list("name"))
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rx_labels_cache"), lock=lambda _: rx_labels_lock)
+    @cachetools.cached(_rx_labels_cache, lock=rx_labels_lock)
     def get_regex_labels(cls, scope: str) -> tuple[re.Pattern, str]:
         """
         Args:

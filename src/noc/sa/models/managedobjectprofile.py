@@ -809,12 +809,12 @@ class ManagedObjectProfile(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> ManagedObjectProfile | None:
         return ManagedObjectProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> ManagedObjectProfile | None:
         return ManagedObjectProfile.objects.filter(bi_id=bi_id).first()
 
@@ -1165,9 +1165,7 @@ class ManagedObjectProfile(NOCModel):
         yield f"noc::managedobjectprofile::{object_profile.name}::="
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_object_profile_metrics"), lock=lambda _: metrics_lock
-    )
+    @cachetools.cached(_object_profile_metrics, lock=metrics_lock)
     def get_object_profile_metrics(cls, p_id: int) -> dict[str, MetricConfig]:
         r = {}
         opr = ManagedObjectProfile.get_by_id(p_id)
@@ -1211,11 +1209,7 @@ class ManagedObjectProfile(NOCModel):
         return matcher(ctx)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_object_profile_rules"),
-        key=lambda x: "ruleset",
-        lock=lambda _: rule_lock,
-    )
+    @cachetools.cached(_object_profile_rules, key=lambda x: "ruleset", lock=rule_lock)
     def get_profiles_matcher(cls) -> tuple[tuple[str, tuple[Callable, ...]], ...]:
         """Build matcher based on Profile Match Rules"""
         r = defaultdict(list)
