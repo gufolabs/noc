@@ -77,7 +77,7 @@ class BaseSetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[SetSwitchport, 
     def execute(
         self,
         *,
-        configs: list[Any],
+        configs: list[dict[str, Any]],
         protect_switchport: bool | None = None,
         protect_type: bool | None = None,
         debug: bool | None = None,
