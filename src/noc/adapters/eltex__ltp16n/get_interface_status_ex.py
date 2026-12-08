@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 
 from .profile import EltexLTP16NProfile
 

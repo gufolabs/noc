@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetdot11associations import (
+from noc.core.adapters.get_dot11_associations import (
     BaseGetDot11Associations,
     GetDot11AssociationsItem,
 )

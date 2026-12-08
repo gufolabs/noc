@@ -9,7 +9,7 @@
 
 # NOC modules
 from noc.core import lldp
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.ip import IP
 from noc.core.lldp import (
     LLDP_CHASSIS_SUBTYPE_LOCAL,

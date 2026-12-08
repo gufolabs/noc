@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetinventory import IGetInventory
+from noc.core.adapters.get_inventory import IGetInventory
 
 from ..vim import VIMScript
 

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 from noc.core.comp import smart_bytes, smart_text
 from noc.core.text import parse_kv
 

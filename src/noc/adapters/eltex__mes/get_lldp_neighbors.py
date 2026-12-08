@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.interface.parameter import (
     MACAddressParameter,
 )

@@ -7,7 +7,7 @@
 
 # NOC Modules
 # NOC modules
-from noc.core.adapters.igetfqdn import IGetFQDN
+from noc.core.adapters.get_fqdn import IGetFQDN
 
 from ..vim import VIMScript
 

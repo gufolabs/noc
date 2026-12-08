@@ -11,7 +11,7 @@ import itertools
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetcapabilities import Any, BaseGetCapabilities
+from noc.core.adapters.get_capabilities import Any, BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.script.snmp.base import SNMP

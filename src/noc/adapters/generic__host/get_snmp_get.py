@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetsnmpget import BaseGetSNMPGet
+from noc.core.adapters.get_snmp_get import BaseGetSNMPGet
 
 from .profile import GenericHostProfile
 

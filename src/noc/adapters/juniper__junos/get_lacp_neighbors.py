@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 from noc.core.mib import mib
 from noc.core.snmp.render import render_mac
 

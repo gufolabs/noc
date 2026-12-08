@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igethuaweindpneighbors import (
+from noc.core.adapters.get_huawei_ndp_neighbors import (
     BaseGetHuaweiNDPNeighbors,
     GetHuaweiNDPNeighbors,
 )

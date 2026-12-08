@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.ireboot import IReboot
+from noc.core.adapters.reboot import IReboot
 from noc.core.script.base import BaseScript
 
 

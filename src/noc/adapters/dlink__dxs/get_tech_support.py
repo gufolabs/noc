@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igettechsupport import BaseGetTechSupport
+from noc.core.adapters.get_tech_support import BaseGetTechSupport
 from noc.core.comp import smart_text
 
 from .profile import DLinkDxSProfile

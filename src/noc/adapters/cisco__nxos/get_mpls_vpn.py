@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
 
 from .profile import CiscoNXOSProfile
 

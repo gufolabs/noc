@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 from noc.core.text import parse_table
 
 from .profile import EltexMA4000Profile

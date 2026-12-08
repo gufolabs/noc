@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
+from noc.core.adapters.get_sla_probes import BaseGetSLAProbes, GetSLAProbes
 
 from .profile import OneAccessTDREProfile
 

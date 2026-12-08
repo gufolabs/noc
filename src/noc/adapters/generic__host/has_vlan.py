@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.ihasvlan import BaseHasVlan
+from noc.core.adapters.has_vlan import BaseHasVlan
 
 from .profile import GenericHostProfile
 

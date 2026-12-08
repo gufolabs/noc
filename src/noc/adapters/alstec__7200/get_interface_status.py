@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetinterfacestatus import BaseGetInterfaceStatus, GetInterfaceStatusItem
+from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 
 from .profile import Alstec7200Profile
 

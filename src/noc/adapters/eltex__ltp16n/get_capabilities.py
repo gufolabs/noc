@@ -9,7 +9,7 @@
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import false_on_snmp_error
-from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+from noc.core.adapters.get_capabilities import BaseGetCapabilities
 from noc.core.mib import mib
 
 from .profile import EltexLTP16NProfile

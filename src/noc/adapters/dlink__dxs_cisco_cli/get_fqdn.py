@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetfqdn import BaseGetFQDN
+from noc.core.adapters.get_fqdn import BaseGetFQDN
 
 from .profile import DLinkDxSCiscoCLIProfile
 

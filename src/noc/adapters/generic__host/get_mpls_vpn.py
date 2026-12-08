@@ -9,7 +9,7 @@
 import string
 
 # NOC modules
-from noc.core.adapters.igetmplsvpn import BaseGetMPLSVPN, GetMPLSVPNItem
+from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
 from noc.core.mib import mib
 
 from .profile import GenericHostProfile

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 
 from .profile import CiscoNXOSProfile
 

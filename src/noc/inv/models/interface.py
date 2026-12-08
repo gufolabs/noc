@@ -37,7 +37,7 @@ from pymongo import ReadPreference
 # NOC Modules
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
-from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.bi.decorator import bi_hash
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change

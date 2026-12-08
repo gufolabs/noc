@@ -34,7 +34,7 @@ Flash Size                   : 2 M
 import re
 
 # NOC modules
-from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
 from .profile import Rubytechl2msProfile
 

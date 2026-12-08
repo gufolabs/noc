@@ -11,7 +11,7 @@ from collections import defaultdict
 from typing import Any
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
 from .profile import NAGSNReNOSProfile
 

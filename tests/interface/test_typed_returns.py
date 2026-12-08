@@ -16,10 +16,10 @@ from typing import Annotated, Any, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.adapters.igetbgppeer import IGetBGPPeer
-from noc.core.adapters.igetchassisid import IGetChassisID
-from noc.core.adapters.igetconfig import IGetConfig
-from noc.core.adapters.igetversion import IGetVersion
+from noc.core.adapters.get_bgp_peer import IGetBGPPeer
+from noc.core.adapters.get_chassis_id import IGetChassisID
+from noc.core.adapters.get_config import IGetConfig
+from noc.core.adapters.get_version import IGetVersion
 from noc.core.interface.parameter import (
     ASNParameter,
     BooleanParameter,
@@ -203,7 +203,7 @@ VERSION_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), VERSION_DATA)
-def test_igetversion_identity(data, should_fail):
+def test_get_version_identity(data, should_fail):
     old, new = _OldIGetVersion(), IGetVersion()
     if should_fail:
         _assert_both_fail(old, new, data)
@@ -219,12 +219,12 @@ CONFIG_DATA: tuple[Any, ...] = (
 
 
 @pytest.mark.parametrize("data", CONFIG_DATA)
-def test_igetconfig_identity(data):
+def test_get_config_identity(data):
     old, new = _OldIGetConfig(), IGetConfig()
     _assert_identity(old, new, data)
 
 
-def test_igetconfig_optional_keys():
+def test_get_config_optional_keys():
     # Intentional divergence: GetConfigItem keys are optional.
     # The old DSL failed on a missing key and the union fallback
     # stringified the whole list; the new contract passes the
@@ -254,7 +254,7 @@ CHASSIS_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), CHASSIS_DATA)
-def test_igetchassisid_identity(data, should_fail):
+def test_get_chassis_id_identity(data, should_fail):
     old, new = _OldIGetChassisID(), IGetChassisID()
     if should_fail:
         _assert_both_fail(old, new, data)
@@ -290,7 +290,7 @@ BGP_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), BGP_DATA)
-def test_igetbgppeer_identity(data, should_fail):
+def test_get_bgp_peer_identity(data, should_fail):
     old, new = _OldIGetBGPPeer(), IGetBGPPeer()
     profile = _Profile()
     if should_fail:

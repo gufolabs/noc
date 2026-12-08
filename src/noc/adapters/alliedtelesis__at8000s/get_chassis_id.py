@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetchassisid import BaseGetChassisID
+from noc.core.adapters.get_chassis_id import BaseGetChassisID
 from noc.core.text import parse_table
 
 from .profile import AlliedTelesisAT8000SProfile

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 
 from .profile import OrionNOSProfile
 

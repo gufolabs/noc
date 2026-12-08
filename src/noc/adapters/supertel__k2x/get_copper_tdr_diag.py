@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
 
 from .profile import SupertelK2XProfile
 

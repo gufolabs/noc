@@ -10,7 +10,7 @@ import datetime as dt
 import re
 
 # NOC modules
-from noc.core.adapters.igetdhcpbinding import BaseGetDHCPBinding, GetDHCPBindingItem
+from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
 
 from .profile import CiscoIOSProfile
 

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetreptopology import BaseGetREPTopology, GetREPTopology
+from noc.core.adapters.get_rep_topology import BaseGetREPTopology, GetREPTopology
 
 from .profile import CiscoIOSProfile
 

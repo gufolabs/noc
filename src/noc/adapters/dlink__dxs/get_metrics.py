@@ -11,7 +11,7 @@ from contextlib import suppress
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
-from noc.core.adapters.igetmetrics import IGetMetrics
+from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.mib import mib
 from noc.core.script.metrics import scale
 

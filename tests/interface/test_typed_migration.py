@@ -42,7 +42,7 @@ def _interface_classes(mod):
 
 def _modules():
     old_dir = pathlib.Path(__file__).parent / "old"
-    return sorted(p.stem for p in old_dir.glob("i*.py"))
+    return sorted(p.stem for p in old_dir.glob("*.py") if p.stem not in {"__init__", "base"})
 
 
 def _get_cls(mod):

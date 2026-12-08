@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetbfdsessions import BaseGetBFDSessions, GetBFDSessions
+from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
 
 from .profile import CiscoIOSProfile
 

@@ -17,6 +17,106 @@ from typing import cast
 # NOC modules
 from noc.core.profile.names import mangle_profile_name
 
+# Legacy core adapter interface module names (noc.core.adapters.i*) and
+# their current flat names. Custom scripts written for the 26-dev
+# pre-rename layout import the legacy names; the rename removed them,
+# so the conversion rewrites these references as well. Keep in sync
+# with the rename commit (core: Rename adapter interface modules to
+# script names).
+LEGACY_CORE_ADAPTER_MODULES: dict[str, str] = {
+    "iaddvlan": "add_vlan",
+    "ialarmtrigger": "alarm_trigger",
+    "iauthenticationbackend": "authentication_backend",
+    "iauthenticationform": "authentication_form",
+    "icommands": "commands",
+    "iconfigdifffilter": "config_diff_filter",
+    "iconfigfilter": "config_filter",
+    "iconfigvalidator": "config_validator",
+    "idbpostdelete": "db_post_delete",
+    "idbpostsave": "db_post_save",
+    "idbpredelete": "db_pre_delete",
+    "idbpresave": "db_pre_save",
+    "idiagnosticheck": "run_checks",
+    "idispositioncondition": "disposition_condition",
+    "ievent": "event",
+    "ieventtrigger": "event_trigger",
+    "igetactivatorinfo": "get_activator_info",
+    "igetalarms": "get_alarms",
+    "igetarp": "get_arp",
+    "igetbeef": "get_beef",
+    "igetbfdsessions": "get_bfd_sessions",
+    "igetbgppeer": "get_bgp_peer",
+    "igetbgppeerstatus": "get_bgp_peer_status",
+    "igetcapabilities": "get_capabilities",
+    "igetcdpneighbors": "get_cdp_neighbors",
+    "igetchassisid": "get_chassis_id",
+    "igetconfig": "get_config",
+    "igetconfigparam": "get_config_param",
+    "igetcoppertdrdiag": "get_copper_tdr_diag",
+    "igetcpe": "get_cpe",
+    "igetcpestatus": "get_cpe_status",
+    "igetdhcpbinding": "get_dhcp_binding",
+    "igetdict": "get_params",
+    "igetdictlist": "get_dict_list",
+    "igetdiscoverycustom": "get_discovery_custom",
+    "igetdiscoveryid": "get_discovery_id",
+    "igetdomstatus": "get_dom_status",
+    "igetdot11associations": "get_dot11_associations",
+    "igetfdpneighbors": "get_fdp_neighbors",
+    "igetfqdn": "get_fqdn",
+    "igethttpget": "get_http_get",
+    "igethuaweindpneighbors": "get_huawei_ndp_neighbors",
+    "igetifindex": "get_interface_index",
+    "igetifindexes": "get_ifindexes",
+    "igetinterfaceproperties": "get_interface_properties",
+    "igetinterfaces": "get_interfaces",
+    "igetinterfacestatus": "get_interface_status",
+    "igetinterfacestatusex": "get_interface_status_ex",
+    "igetinventory": "get_inventory",
+    "igetipdiscovery": "get_ip_discovery",
+    "igetipv6neighbor": "get_ipv6_neighbor",
+    "igetlacpneighbors": "get_lacp_neighbors",
+    "igetlicense": "get_license",
+    "igetlist": "get_list",
+    "igetlldpneighbors": "get_lldp_neighbors",
+    "igetlocalusers": "get_local_users",
+    "igetmacaddresstable": "get_mac_address_table",
+    "igetmetrics": "get_metrics",
+    "igetmplsvpn": "get_mpls_vpn",
+    "igetntpstatus": "get_ntp_status",
+    "igetoamstatus": "get_oam_status",
+    "igetobjectsstatus": "get_objects_status",
+    "igetobjectstatus": "get_object_status",
+    "igetportchannel": "get_portchannel",
+    "igetreptopology": "get_rep_topology",
+    "igetresolverconfig": "get_resolver_config",
+    "igetroutingtable": "get_routing_table",
+    "igetslaprobes": "get_sla_probes",
+    "igetsnmpget": "get_snmp_get",
+    "igetsnmpgetnext": "get_snmp_getnext",
+    "igetspanningtree": "get_spanning_tree",
+    "igetswitchport": "get_switchport",
+    "igettechsupport": "get_tech_support",
+    "igetudldneighbors": "get_udld_neighbors",
+    "igetuptime": "get_uptime",
+    "igetversion": "get_version",
+    "igetvlans": "get_vlans",
+    "ihaslocaluser": "has_local_user",
+    "ihasvlan": "has_vlan",
+    "iinterfaceclassification": "interface_classification",
+    "ilogin": "login",
+    "inotifysae": "notify_sae",
+    "iperiodictask": "periodic_task",
+    "iping": "ping",
+    "ipingcheck": "ping_check",
+    "ireboot": "reboot",
+    "ireducetask": "reduce_task",
+    "iremovevlan": "remove_vlan",
+    "isetswitchport": "set_switchport",
+    "isyncprefixlists": "sync_prefix_lists",
+    "isyncvlans": "sync_vlans",
+}
+
 
 def _legacy_unmangle(name: str) -> str:
     """
@@ -78,14 +178,16 @@ def _ensure_profile_name(profile_py: Path, name: str) -> None:
 
 def _report_leftovers(base: Path) -> None:
     """
-    Warn about legacy ``sa.profiles`` references the fix could not map.
+    Warn about legacy references the fix could not map.
 
     References to built-in profiles (``noc.sa.profiles.Cisco.IOS.*``, ...)
-    are not rewritten automatically: guessing the original profile name
-    from a flat module path would be lossy, so unmapped references are
-    left in place and reported for a manual fix (see ``./noc adapter mangle``).
+    and to core adapter interface modules not in
+    ``LEGACY_CORE_ADAPTER_MODULES`` (``noc.core.adapters.i*``) are not
+    rewritten automatically: guessing the original name would be lossy,
+    so unmapped references are left in place and reported for a manual
+    fix (see ``./noc adapter mangle``).
     """
-    left = re.compile(r"sa\.profiles[.\w-]*")
+    left = re.compile(r"sa\.profiles[.\w-]*|noc\.core\.adapters\.i\w+")
     found = 0
     for f in sorted(base.rglob("*.py")):
         text = f.read_text()
@@ -97,7 +199,7 @@ def _report_leftovers(base: Path) -> None:
                 )
     if found:
         print(
-            f"WARNING: {found} legacy sa.profiles reference(s) left unmapped; "
+            f"WARNING: {found} legacy reference(s) left unmapped; "
             "fix them manually (see ./noc adapter mangle)",
             flush=True,
         )
@@ -111,6 +213,9 @@ def convert_base(base: str | Path) -> None:
       ``<base>/adapters/<mangled profile name>``;
     - rewrites legacy ``noc.sa.profiles.`` imports to the flat
       ``noc.adapters.<mangled>`` modules;
+    - rewrites legacy ``noc.core.adapters.i*`` interface module
+      imports to their current names (see
+      ``LEGACY_CORE_ADAPTER_MODULES``);
     - adds the required ``name`` attribute to profile classes;
     - removes the now-empty legacy directories.
 
@@ -185,11 +290,16 @@ def convert_base(base: str | Path) -> None:
         subs = re.compile(
             r"noc\.sa\.profiles\."
             "(" + "|".join(re.escape(old) for old, _ in order) + ")" + r"(?![\w-])"
+            r"|noc\.core\.adapters\.(i\w+)"
         )
         newmap = dict(order)
 
         def _sub(m: re.Match) -> str:
-            return f"noc.adapters.{newmap[m.group(1)]}"
+            if m.lastindex == 1:
+                return f"noc.adapters.{newmap[m.group(1)]}"
+            old = m.group(2)
+            new = LEGACY_CORE_ADAPTER_MODULES.get(old)
+            return f"noc.core.adapters.{new}" if new else m.group(0)
 
         rewritten: set[str] = set()
         for f in sorted(adapters_dir.rglob("*.py")):

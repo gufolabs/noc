@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
 
 from .profile import BrocadeCERADVProfile
 

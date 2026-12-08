@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetchassisid import BaseGetChassisID
+from noc.core.adapters.get_chassis_id import BaseGetChassisID
 from noc.core.snmp.error import SNMPError
 
 from .profile import Alstec24xxProfile

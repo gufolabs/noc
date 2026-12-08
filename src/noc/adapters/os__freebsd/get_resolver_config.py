@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetresolverconfig import BaseGetResolverConfig, GetResolverConfig
+from noc.core.adapters.get_resolver_config import BaseGetResolverConfig, GetResolverConfig
 
 from .profile import OSFreeBSDProfile
 

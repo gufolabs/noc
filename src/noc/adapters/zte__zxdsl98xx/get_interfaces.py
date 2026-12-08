@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 
 from .profile import ZTEZXDSL98xxProfile

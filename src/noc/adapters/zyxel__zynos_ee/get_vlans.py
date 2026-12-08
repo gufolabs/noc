@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 
 from .profile import ZyxelZyNOSEEProfile
 

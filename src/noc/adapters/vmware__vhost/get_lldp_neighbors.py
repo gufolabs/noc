@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import IGetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import IGetLLDPNeighbors
 
 from ..vim import VIMScript
 

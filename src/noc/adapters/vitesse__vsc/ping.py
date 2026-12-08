@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.iping import BasePing, Ping
+from noc.core.adapters.ping import BasePing, Ping
 from noc.core.validators import is_ipv4, is_ipv6
 
 from .profile import VitesseVSCProfile

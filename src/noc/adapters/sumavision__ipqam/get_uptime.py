@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetuptime import BaseGetUptime
+from noc.core.adapters.get_uptime import BaseGetUptime
 
 from .profile import SumavisionIPQAMProfile
 

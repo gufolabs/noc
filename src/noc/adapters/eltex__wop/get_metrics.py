@@ -12,7 +12,7 @@ from collections import defaultdict
 # NOC modules
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
-from noc.core.adapters.igetmetrics import IGetMetrics
+from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.validators import is_ipv4
 
 

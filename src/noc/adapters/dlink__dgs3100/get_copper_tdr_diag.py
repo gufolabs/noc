@@ -10,7 +10,7 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
-from noc.core.adapters.igetcoppertdrdiag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
+from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
 
 from .profile import DLinkDGS3100Profile
 

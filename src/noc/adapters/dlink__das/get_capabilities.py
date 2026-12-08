@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+from noc.core.adapters.get_capabilities import BaseGetCapabilities
 from noc.core.mib import mib
 
 from .profile import DLinkDASProfile

@@ -13,7 +13,7 @@ import pytest
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetdict import IGetDict
+from noc.core.adapters.get_params import IGetDict
 from noc.core.script.base import BaseScript
 from noc.core.script.cli.error import CLIAuthFailed, CLIConnectionRefused
 

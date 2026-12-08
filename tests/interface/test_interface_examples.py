@@ -41,14 +41,14 @@ class _Profile:
 PROFILE = _Profile()
 
 # NOC modules
-from noc.core.adapters import igetarp, igetchassisid, igetconfig, igetversion
+from noc.core.adapters import get_arp, get_chassis_id, get_config, get_version
 
 from .samples import drop_required, minimal, sample
 
 
 def _modules():
     old_dir = pathlib.Path(__file__).parent / "old"
-    return sorted(p.stem for p in old_dir.glob("i*.py"))
+    return sorted(p.stem for p in old_dir.glob("*.py") if p.stem not in {"__init__", "base"})
 
 
 def _get_cls(mod):
@@ -91,7 +91,7 @@ def test_bad_example(mod):
         p.script_clean_result(PROFILE, bad)
 
 
-def test_igetcversion_example():
+def test_get_version_example():
     data = {
         "vendor": "Cisco",
         "platform": "ios",
@@ -99,36 +99,36 @@ def test_igetcversion_example():
         "image": "c2800-advipsk9-mz.152-7.E4.bin",
         "attributes": {"arch": "IOS"},
     }
-    assert igetversion.IGetVersion().clean_result(data) == data
+    assert get_version.IGetVersion().clean_result(data) == data
 
 
-def test_igetcversion_example_missing_required():
+def test_get_version_example_missing_required():
     with pytest.raises(ValueError):
-        igetversion.IGetVersion().clean_result({"vendor": "Cisco"})
+        get_version.IGetVersion().clean_result({"vendor": "Cisco"})
 
 
-def test_igetarp_example():
+def test_get_arp_example():
     data = [
         {"ip": "10.0.0.1", "mac": "00:11:22:33:44:55", "interface": "Gi 1/0/1"},
         {"ip": "10.0.0.2", "mac": "AA:BB:CC:DD:EE:FF", "interface": "Gi 1/0/2"},
     ]
-    assert igetarp.IGetARP().clean_result(data) == data
+    assert get_arp.IGetARP().clean_result(data) == data
 
 
-def test_igetcconfig_example_string():
-    result = igetconfig.IGetConfig().clean_result("hostname r1\n")
+def test_get_config_example_string():
+    result = get_config.IGetConfig().clean_result("hostname r1\n")
     assert result == "hostname r1\n"
 
 
-def test_igetcconfig_example_named():
+def test_get_config_example_named():
     data = [{"name": "running", "config": "hostname r1\n"}, {"name": "startup", "config": ""}]
-    assert igetconfig.IGetConfig().clean_result(data) == data
+    assert get_config.IGetConfig().clean_result(data) == data
 
 
-def test_igetchassisid_example_mac_hex():
+def test_get_chassis_id_example_mac_hex():
     """MAC without separators is normalized to colon form"""
     data = [{"first_chassis_mac": "001122334455", "last_chassis_mac": "001122334456"}]
-    result = igetchassisid.IGetChassisID().clean_result(data)
+    result = get_chassis_id.IGetChassisID().clean_result(data)
     assert result == [
         {"first_chassis_mac": "00:11:22:33:44:55", "last_chassis_mac": "00:11:22:33:44:56"}
     ]

@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.iremovevlan import BaseRemoveVlan
+from noc.core.adapters.remove_vlan import BaseRemoveVlan
 
 from .profile import AlliedTelesisAT8000SProfile
 

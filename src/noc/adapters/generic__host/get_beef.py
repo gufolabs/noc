@@ -13,7 +13,7 @@ from collections import OrderedDict
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetbeef import BaseGetBeef, GetBeef
+from noc.core.adapters.get_beef import BaseGetBeef, GetBeef
 from noc.core.comp import smart_bytes, smart_text
 from noc.core.snmp.error import SNMPError
 

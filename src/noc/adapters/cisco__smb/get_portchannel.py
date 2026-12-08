@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetportchannel import BaseGetPortchannel
+from noc.core.adapters.get_portchannel import BaseGetPortchannel
 from noc.core.text import split_alnum
 
 from .profile import CiscoSMBProfile

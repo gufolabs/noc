@@ -19,7 +19,7 @@ from mongoengine.fields import IntField, ListField, StringField
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField

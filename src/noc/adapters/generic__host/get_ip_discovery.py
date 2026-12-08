@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetipdiscovery import BaseGetIPDiscovery, GetIPDiscoveryItem
+from noc.core.adapters.get_ip_discovery import BaseGetIPDiscovery, GetIPDiscoveryItem
 
 from .profile import GenericHostProfile
 

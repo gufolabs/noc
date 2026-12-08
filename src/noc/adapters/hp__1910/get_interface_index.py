@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetifindex import BaseGetIfIndex
+from noc.core.adapters.get_interface_index import BaseGetIfIndex
 
 from .profile import HP1910Profile
 

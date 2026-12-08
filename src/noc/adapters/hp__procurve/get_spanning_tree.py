@@ -9,7 +9,7 @@
 import operator
 
 # NOC modules
-from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.text import list_to_ranges
 
 from .profile import HPProCurveProfile

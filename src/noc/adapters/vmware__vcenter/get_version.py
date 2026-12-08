@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetversion import IGetVersion
+from noc.core.adapters.get_version import IGetVersion
 
 from ..vim import VIMScript
 

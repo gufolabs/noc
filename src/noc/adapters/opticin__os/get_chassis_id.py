@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetchassisid import BaseGetChassisID, MACAddressParameter
+from noc.core.adapters.get_chassis_id import BaseGetChassisID, MACAddressParameter
 from noc.core.mib import mib
 
 from .profile import OpticinOSProfile

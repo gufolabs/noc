@@ -10,7 +10,7 @@ from copy import copy
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.adapters.igetlocalusers import BaseGetLocalUsers, GetLocalUsersItem
+from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 
 from .profile import HikvisionDSKV8Profile
 

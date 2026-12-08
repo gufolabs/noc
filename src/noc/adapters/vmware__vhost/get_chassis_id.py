@@ -7,7 +7,7 @@
 
 # NOC Modules
 # NOC modules
-from noc.core.adapters.igetchassisid import IGetChassisID
+from noc.core.adapters.get_chassis_id import IGetChassisID
 
 from ..vim import VIMScript
 

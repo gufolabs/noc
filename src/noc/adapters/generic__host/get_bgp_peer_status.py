@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetbgppeerstatus import BaseGetBGPPeerStatus, GetBGPPeerStatus
+from noc.core.adapters.get_bgp_peer_status import BaseGetBGPPeerStatus, GetBGPPeerStatus
 from noc.core.bgp import BGPState
 from noc.core.mib import mib
 

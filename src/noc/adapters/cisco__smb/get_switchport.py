@@ -10,7 +10,7 @@ import re
 from time import sleep
 
 # NOC modules
-from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.validators import is_int
 
 from .profile import CiscoSMBProfile

@@ -9,7 +9,7 @@
 import orjson
 
 # NOC modules
-from noc.core.adapters.igetconfig import BaseGetConfig
+from noc.core.adapters.get_config import BaseGetConfig
 
 from .profile import BradburyHighVideoProfile
 

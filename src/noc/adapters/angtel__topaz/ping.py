@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.iping import BasePing
+from noc.core.adapters.ping import BasePing
 from noc.core.validators import is_ipv4, is_ipv6
 
 from .profile import AngtelTopazProfile

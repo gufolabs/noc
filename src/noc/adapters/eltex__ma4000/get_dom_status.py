@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.text import parse_table
 
 from .profile import EltexMA4000Profile

@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 
 from .profile import DLinkDGS3100Profile
 

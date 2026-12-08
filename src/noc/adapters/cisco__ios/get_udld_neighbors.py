@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetudldneighbors import BaseGetUDLDNeighbors, GetUDLDNeighbors
+from noc.core.adapters.get_udld_neighbors import BaseGetUDLDNeighbors, GetUDLDNeighbors
 
 from .profile import CiscoIOSProfile
 

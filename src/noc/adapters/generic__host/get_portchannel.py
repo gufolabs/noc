@@ -9,7 +9,7 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.mib import mib
 
 from .profile import GenericHostProfile

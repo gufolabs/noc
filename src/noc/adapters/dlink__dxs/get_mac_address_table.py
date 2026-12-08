@@ -18,7 +18,7 @@ from noc.adapters.dlink__dxs.profile import (
     DGS3600,
     DGS3620,
 )
-from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 
 from .profile import DLinkDxSProfile
 

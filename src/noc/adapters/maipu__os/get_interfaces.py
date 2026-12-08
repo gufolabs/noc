@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces
 
 from .profile import MaipuOSProfile
 

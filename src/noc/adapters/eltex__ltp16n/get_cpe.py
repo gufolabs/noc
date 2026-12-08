@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
 from noc.core.text import parse_kv, parse_table
 
 from .profile import EltexLTP16NProfile

@@ -10,7 +10,7 @@ import re
 from typing import Any
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.validators import is_int, is_ipv6, is_vlan
 
 from .profile import AlcatelTIMOSProfile

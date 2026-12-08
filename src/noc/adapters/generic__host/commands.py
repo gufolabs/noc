@@ -10,7 +10,7 @@ import re
 from threading import Lock
 
 # NOC modules
-from noc.core.adapters.icommands import BaseCommands, Commands
+from noc.core.adapters.commands import BaseCommands, Commands
 
 from .profile import GenericHostProfile
 

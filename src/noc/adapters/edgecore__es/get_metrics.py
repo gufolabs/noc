@@ -16,7 +16,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
-from noc.core.adapters.igetmetrics import IGetMetrics
+from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.text import parse_kv, parse_table
 
 

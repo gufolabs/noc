@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetfqdn import BaseGetFQDN
+from noc.core.adapters.get_fqdn import BaseGetFQDN
 from noc.core.comp import smart_text
 
 from .profile import Alstec24xxProfile
