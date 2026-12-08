@@ -367,12 +367,26 @@ class Object(Document):
                 {
                     "$project": {
                         "_id": 0,
-                        "_path": {"$map": {"input": "$_path", "as": "o", "in": "$$o._id"}},
+                        "_path": {
+                            "$map": {
+                                "input": "$_path",
+                                "as": "o",
+                                "in": {"id": "$$o._id", "parent": "$$o.parent"},
+                            }
+                        },
                     }
                 },
             ]
         ):
-            return [*reversed(d["_path"]), self.id]
+            # $graphLookup does not guarantee the order of the results,
+            # so walk the parent pointers in memory
+            nodes = {p["id"]: p["parent"] for p in d["_path"]}
+            path = [self.id]
+            cur = self.parent
+            while cur is not None and cur not in path:
+                path.append(cur)
+                cur = nodes.get(cur)
+            return list(reversed(path))
         # Fallback for not-yet-persisted documents
         return [*self.parent.get_path(), self.id]
 
