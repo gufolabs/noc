@@ -6,16 +6,20 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+import logging
 import yaml
 from collections import defaultdict
+from types import SimpleNamespace
 
 # Third-party modules
 import cachetools
 import pytest
+from bson import ObjectId
 from gufo.blob.sync import open_blob
 
 # NOC modules
 from noc.config import config
+from noc.core.log import PrefixLoggerAdapter
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.script.beef import Beef
@@ -24,6 +28,8 @@ from noc.core.script.scheme import BEEF
 from noc.inv.models.discoveryid import DiscoveryID
 from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.networksegmentprofile import NetworkSegmentProfile
+from noc.inv.models.object import Object
+from noc.inv.models.objectmodel import ContainerType, ObjectModel
 from noc.main.models.pool import Pool
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
@@ -252,6 +258,81 @@ def test_box_basic(discovery_object) -> None:
 def test_get_generic_models(db_mongo) -> None:
     models = AssetCheck.get_generic_models()
     assert isinstance(models, list)
+
+
+def make_asset_check() -> AssetCheck:
+    """
+    Create an AssetCheck instance bound to a stub job
+    """
+    job = SimpleNamespace(
+        service=None,
+        object=SimpleNamespace(id=ObjectId()),
+        logger=PrefixLoggerAdapter(logging.getLogger("test"), ""),
+        is_box=True,
+        is_periodic=False,
+    )
+    return AssetCheck(job)
+
+
+def test_get_lost_and_found_models(db_mongo) -> None:
+    AssetCheck._lost_and_found_models_cache.clear()
+    m = ObjectModel(name="Test L&F Model", description="")
+    m.container_type = ContainerType.LOST_AND_FOUND
+    m.save()
+    models = AssetCheck.get_lost_and_found_models()
+    assert m.id in models
+
+
+def test_get_lost_and_found(db_mongo) -> None:
+    AssetCheck._lost_and_found_models_cache.clear()
+    # Remove leftovers from previous runs (bypass on_delete handlers,
+    # which require Postgres)
+    for name in [
+        "test-lf-dev",
+        "test-lf-mid-lfs",
+        "test-lf-mid-grp",
+        "test-lf-root-grp",
+        "test-lf-lfs",
+    ]:
+        Object._get_collection().delete_many({"name": name})
+    for name in ["Test L&F", "Test L&F Group", "Test L&F Device"]:
+        ObjectModel._get_collection().delete_many({"name": name})
+    m_lf = ObjectModel(name="Test L&F", description="")
+    m_lf.container_type = ContainerType.LOST_AND_FOUND
+    m_lf.save()
+    m_grp = ObjectModel(name="Test L&F Group", description="")
+    m_grp.container_type = ContainerType.GROUP
+    m_grp.save()
+    m_dev = ObjectModel(name="Test L&F Device", description="")
+    m_dev.save()
+
+    # Hierarchy: root_grp -> mid_grp -> dev
+    # Lost&Found objects are attached to mid_grp and to the root
+    root_grp = Object(name="test-lf-root-grp", model=m_grp)
+    root_grp.save()
+    mid_grp = Object(name="test-lf-mid-grp", model=m_grp, parent=root_grp)
+    mid_grp.save()
+    dev = Object(name="test-lf-dev", model=m_dev, parent=mid_grp)
+    dev.save()
+    lf_mid = Object(name="test-lf-mid-lfs", model=m_lf, parent=mid_grp)
+    lf_mid.save()
+    lf_root = Object(name="test-lf-lfs", model=m_lf)
+    lf_root.save()
+
+    check = make_asset_check()
+    # The closest Lost&Found wins
+    assert check.get_lost_and_found(dev).id == lf_mid.id
+    # The instance cache is populated for every container on the path
+    assert check._lost_and_found[mid_grp.id].id == lf_mid.id
+    assert check._lost_and_found[root_grp.id] is None
+    # Repeated lookups are served from the instance cache
+    assert check.get_lost_and_found(dev).id == lf_mid.id
+    # A container must not be matched against its own Lost&Found child,
+    # otherwise moving it there would create a parent cycle
+    assert check.get_lost_and_found(mid_grp).id == lf_root.id
+    # Fall back to the root Lost&Found
+    assert check.get_lost_and_found(root_grp).id == lf_root.id
+    assert check.get_lost_and_found(None).id == lf_root.id
 
 
 def test_version_vendor(discovery_object) -> None:

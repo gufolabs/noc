@@ -1063,9 +1063,12 @@ class AssetCheck(DiscoveryCheck):
         """
         Get the Lost&Found container closest to the object.
 
-        Walks the object's path from the object itself upward (including
-        the object itself as a potential container) and takes the first
-        Lost&Found object directly attached to any container on the path.
+        Walks the object's path from its parent upward and takes the
+        first Lost&Found object directly attached to any container on
+        the path. The object itself is not considered a container,
+        otherwise moving it into its own Lost&Found child would create
+        a parent cycle.
+
         The Lost&Found objects for all uncached containers on the path
         are fetched in a single query and cached on the instance, so
         repeated lookups (e.g. for many detached modules) do not hit
@@ -1084,7 +1087,8 @@ class AssetCheck(DiscoveryCheck):
             self.logger.error("Lost&Found models not found")
             return None
         if obj:
-            path = obj.get_path()
+            # Start from the object's parent, see the docstring
+            path = obj.get_path()[:-1]
             # Pre-cache the L&F attached to all uncached containers
             # on the path in a single query
             missing = [p for p in path if p not in self._lost_and_found]
@@ -1093,7 +1097,7 @@ class AssetCheck(DiscoveryCheck):
                     self._lost_and_found.setdefault(lf.parent.id, lf)
                 for p in missing:
                     self._lost_and_found.setdefault(p, None)
-            # Walk from the object itself upward
+            # Walk from the object's parent upward
             for p in reversed(path):
                 if lf := self._lost_and_found[p]:
                     return lf
