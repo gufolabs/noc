@@ -134,5 +134,5 @@ The legacy `sa/profiles/<vendor>/<software>/` layout is no longer supported for 
 ./noc fix apply convert_custom_adapters
 ```
 
-The fix moves each profile to `<custom root>/adapters/<flat name>/`, adds the required `name` attribute to profile classes, and rewrites legacy `noc.sa.profiles.` imports of the moved profiles (and of `Generic`/`Generic.Host`) to the flat `noc.adapters.<flat name>` module paths. References to other built-in profiles are not rewritten automatically — they are left in place and reported with a warning, so fix them manually with the help of `./noc adapter mangle`. It is idempotent and safe to rerun after an interrupted conversion.
+The fix moves each profile to `<custom root>/adapters/<flat name>/`, adds the required `name` attribute to profile classes, and rewrites legacy `noc.sa.profiles.` imports of the moved profiles (and of `Generic`/`Generic.Host`) to the flat `noc.adapters.<flat name>` module paths, as well as legacy `noc.core.adapters.i*` interface module names to their current names. References to other built-in profiles or to unmapped interface modules are not rewritten automatically — they are left in place and reported with a warning, so fix them manually with the help of `./noc adapter mangle`. It is idempotent and safe to rerun after an interrupted conversion.
 

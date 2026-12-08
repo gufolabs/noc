@@ -196,6 +196,32 @@ def test_interrupted_run_converges(tmp_path, capsys):
     assert not (legacy / "CERION").exists()
 
 
+def test_legacy_core_adapter_module_reference(tmp_path, capsys):
+    # Custom scripts import the core interface modules dotted; the legacy
+    # i* names were removed by the module rename, so the conversion
+    # rewrites them. An i* name outside the known map is left in place
+    # and reported for a manual fix.
+    _make_legacy_base(tmp_path)
+    (tmp_path / "adapters" / "acme__router").mkdir(parents=True)
+    (tmp_path / "adapters" / "acme__router" / "profile.py").write_text(
+        _profile_py('    name = "Acme.Router"\n')
+    )
+    (tmp_path / "adapters" / "acme__router" / "get_version.py").write_text(
+        "from noc.core.adapters.igetversion import BaseGetVersion  # noqa: F401\n"
+        "from noc.core.adapters.igetarp import BaseGetARP  # noqa: F401\n"
+        "from noc.core.adapters.iunknown import IUnknown  # noqa: F401\n"
+    )
+    convert_base(tmp_path)
+    text = (tmp_path / "adapters" / "acme__router" / "get_version.py").read_text()
+    assert "noc.core.adapters.get_version" in text
+    assert "noc.core.adapters.get_arp" in text
+    # The unmapped name is left in place and reported
+    assert "noc.core.adapters.iunknown" in text
+    out = capsys.readouterr().out
+    assert "unmapped legacy reference" in out
+    assert "noc.core.adapters.iunknown" in out
+
+
 def test_no_legacy(tmp_path, capsys):
     (tmp_path / "adapters" / "acme__router").mkdir(parents=True)
     (tmp_path / "adapters" / "acme__router" / "profile.py").write_text(
