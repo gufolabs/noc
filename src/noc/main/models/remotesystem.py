@@ -234,22 +234,22 @@ class RemoteSystem(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> RemoteSystem | None:
         return RemoteSystem.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> RemoteSystem | None:
         return RemoteSystem.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> RemoteSystem | None:
         return RemoteSystem.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_api_key_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_api_key_cache, lock=id_lock)
     def get_by_api_key(cls, api_key: str) -> RemoteSystem | None:
         api_key = APIKey.get_by_api_key(api_key)
         if api_key:
@@ -257,7 +257,7 @@ class RemoteSystem(Document):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_active_collector"), lock=lambda _: id_lock)
+    @cachetools.cached(_active_collector, lock=id_lock)
     def has_active_remote_collector(cls) -> bool:
         """Check active remote collector"""
         return bool(RemoteSystem.objects.filter(remote_collectors_policy="E").first())

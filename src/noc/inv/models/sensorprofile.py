@@ -149,17 +149,17 @@ class SensorProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> SensorProfile | None:
         return SensorProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> SensorProfile | None:
         return SensorProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         sp = SensorProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
         if not sp:
@@ -214,11 +214,7 @@ class SensorProfile(Document):
         return matcher(ctx)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_sensor_profile_rules"),
-        key=lambda x: "ruleset",
-        lock=lambda _: rule_lock,
-    )
+    @cachetools.cached(_sensor_profile_rules, key=lambda x: "ruleset", lock=rule_lock)
     def get_profiles_matcher(cls) -> tuple[tuple[str, tuple[Callable, ...]], ...]:
         """Build matcher based on Profile Match Rules"""
         r = defaultdict(list)

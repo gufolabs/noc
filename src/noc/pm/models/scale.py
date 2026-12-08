@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import bisect
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any, Self
@@ -70,12 +69,12 @@ class Scale(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Scale | None:
         return Scale.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> Scale | None:
         return Scale.objects.filter(code=code).first()
 

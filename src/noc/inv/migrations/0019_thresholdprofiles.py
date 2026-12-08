@@ -1,13 +1,12 @@
 # ----------------------------------------------------------------------
 # Migrate InterfaceProfile threshold profiles
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import itertools
-import operator
 
 # Third-party modules
 import bson
@@ -109,7 +108,7 @@ class Migration(BaseMigration):
         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_ac_cache"))
+    @cachetools.cached(_ac_cache)
     def get_alarm_class_id(cls, name):
         db = get_db()
         ac_coll = db["noc.alarmclasses"]

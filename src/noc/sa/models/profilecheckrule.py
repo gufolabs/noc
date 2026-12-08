@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-import operator
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,7 +41,7 @@ class SuggestProfile:
     _re_cache: ClassVar[dict[str, str]] = {}
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_re_cache"))
+    @cachetools.cached(_re_cache)
     def get_re(cls, regexp):
         return re.compile(regexp)
 
@@ -143,7 +142,7 @@ class ProfileCheckRule(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
+    @cachetools.cached(_rules_cache, lock=rules_lock)
     def get_profile_check_rules(cls):
         return [
             SuggestProfile(

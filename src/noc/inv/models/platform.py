@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-import operator
 import threading
 import uuid
 from pathlib import Path
@@ -113,12 +112,12 @@ class Platform(Document):
                 self.merge_platform(a)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Platform | None:
         return Platform.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Platform | None:
         return Platform.objects.filter(bi_id=bi_id).first()
 
@@ -164,10 +163,8 @@ class Platform(Document):
         return safe_json_path(self.vendor.code[0], self.name)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_ensure_cache"),
-        key=lambda c, v, n, strict=False, labels=None: f"{v.id}-{n}",
-        lock=lambda _: id_lock,
+    @cachetools.cached(
+        _ensure_cache, key=lambda c, v, n, strict=False, labels=None: f"{v.id}-{n}", lock=id_lock
     )
     def ensure_platform(cls, vendor, name, strict=False, labels=None):
         """

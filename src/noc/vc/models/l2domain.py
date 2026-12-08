@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import itertools
 import logging
-import operator
 from collections.abc import Iterable
 from threading import Lock
 from typing import Any
@@ -129,12 +128,12 @@ class L2Domain(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> L2Domain | None:
         return L2Domain.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> L2Domain | None:
         return L2Domain.objects.filter(bi_id=bi_id).first()
 
@@ -271,7 +270,7 @@ class L2Domain(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_l2_domains_mo_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_l2_domains_mo_cache, lock=id_lock)
     def get_l2_domain_object_ids(cls, l2_domain: str):
         """Get list of all managed object ids belonging to same L2 domain"""
         # Third-party modules

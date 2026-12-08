@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 from typing import Self, cast
 
@@ -93,12 +92,12 @@ class VLANProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLANProfile | None:
         return VLANProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> VLANProfile | None:
         return VLANProfile.objects.filter(bi_id=bi_id).first()
 
@@ -107,7 +106,7 @@ class VLANProfile(Document):
         return Label.get_effective_setting(label, "enable_vlan")
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         vp = VLANProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
         if not vp:

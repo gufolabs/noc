@@ -7,7 +7,6 @@
 
 # Python modules
 import itertools
-import operator
 from collections import defaultdict
 
 # Third-party modules
@@ -90,7 +89,7 @@ class MonMapCard(BaseCard):
         }
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_layer_cache"))
+    @cachetools.cached(_layer_cache)
     def get_pop_layers(cls):
         return list(Layer.objects.filter(code__startswith="pop_"))
 

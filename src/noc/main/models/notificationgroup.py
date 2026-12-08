@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from collections.abc import Iterable
 from pathlib import Path
 from threading import Lock
@@ -260,12 +259,12 @@ class NotificationGroup(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> NotificationGroup | None:
         return NotificationGroup.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> NotificationGroup | None:
         return NotificationGroup.objects.filter(name=name).first()
 

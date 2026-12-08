@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 import re
 import time
 from contextlib import suppress
@@ -119,12 +118,12 @@ class DNSZone(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> DNSZone | None:
         return DNSZone.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> DNSZone | None:
         return DNSZone.objects.filter(name=name).first()
 

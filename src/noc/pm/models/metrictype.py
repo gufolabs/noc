@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections.abc import Callable
 from pathlib import Path
 from threading import Lock
@@ -242,17 +241,17 @@ class MetricType(Document):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> MetricType | None:
         return MetricType.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> MetricType | None:
         return MetricType.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_field_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_field_cache, lock=id_lock)
     def get_by_field_name(cls, fname, scope: str | None = None) -> MetricType | None:
         if scope:
             scope = MetricScope.get_by_table_name(scope)
@@ -260,7 +259,7 @@ class MetricType(Document):
         return MetricType.objects.filter(field_name=fname).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> MetricType | None:
         return MetricType.objects.filter(bi_id=bi_id).first()
 

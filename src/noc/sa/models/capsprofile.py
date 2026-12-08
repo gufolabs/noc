@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 
 # Third-party modules
@@ -264,12 +263,12 @@ class CapsProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> CapsProfile | None:
         return CapsProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls):
         return CapsProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
 

@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -151,12 +150,12 @@ class VRF(NOCModel):
     _vpn_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> VRF | None:
         return VRF.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_vpn_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_vpn_id_cache, lock=id_lock)
     def get_by_vpn_id(cls, vpn_id: str) -> VRF | None:
         return VRF.objects.filter(vpn_id=vpn_id).first()
 

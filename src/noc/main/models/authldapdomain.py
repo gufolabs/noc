@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AuthLDAPDomain model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -131,17 +130,17 @@ class AuthLDAPDomain(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> AuthLDAPDomain | None:
         return AuthLDAPDomain.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> AuthLDAPDomain | None:
         return AuthLDAPDomain.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_domain(cls) -> AuthLDAPDomain | None:
         return AuthLDAPDomain.objects.filter(is_default=True).first()
 

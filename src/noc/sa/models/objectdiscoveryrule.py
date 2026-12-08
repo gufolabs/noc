@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ObjectDiscovery Rule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -276,7 +276,7 @@ class ObjectDiscoveryRule(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ObjectDiscoveryRule | None:
         return ObjectDiscoveryRule.objects.filter(id=oid).first()
 
@@ -293,7 +293,7 @@ class ObjectDiscoveryRule(Document):
         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
+    @cachetools.cached(_rules_cache, lock=rules_lock)
     def get_rules_by_source(cls, sources: frozenset[str] | None = None):
         """
         Return list rules match Instance for sources

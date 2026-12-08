@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmEscalation model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -95,7 +94,7 @@ class AlarmEscalation(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> AlarmEscalation | None:
         return AlarmEscalation.objects.filter(id=oid).first()
 
@@ -111,7 +110,7 @@ class AlarmEscalation(Document):
         return self._prc.get(tt_system.id)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_ac_cache"), lock=lambda _: ac_lock)
+    @cachetools.cached(_ac_cache, lock=ac_lock)
     def get_class_escalations(cls, alarm_class):
         if hasattr(alarm_class, "id"):
             alarm_class = alarm_class.id

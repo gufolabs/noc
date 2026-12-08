@@ -1039,10 +1039,7 @@ class AssetCheck(DiscoveryCheck):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_lost_and_found_models_cache"),
-        lock=lambda _: _lost_and_found_models_cache_lock,
-    )
+    @cachetools.cached(_lost_and_found_models_cache, lock=_lost_and_found_models_cache_lock)
     def get_lost_and_found_models(cls) -> list[ObjectId]:
         """
         Get the IDs of the Lost&Found object models.
@@ -1109,10 +1106,7 @@ class AssetCheck(DiscoveryCheck):
         return self._lost_and_found[None]
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_generic_models_cache"),
-        lock=lambda _: _generic_models_cache_lock,
-    )
+    @cachetools.cached(_generic_models_cache, lock=_generic_models_cache_lock)
     def get_generic_models(cls) -> list[ObjectId]:
         """
         Get the IDs of the generic object models.

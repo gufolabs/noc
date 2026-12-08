@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 from collections.abc import Iterable
 
@@ -60,7 +59,7 @@ class ObjectValidationPolicy(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ObjectValidationPolicy | None:
         return ObjectValidationPolicy.objects.filter(id=oid).first()
 

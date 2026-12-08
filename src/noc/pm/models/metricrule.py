@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from threading import Lock
@@ -197,12 +196,12 @@ class MetricRule(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> MetricRule | None:
         return MetricRule.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rule_cache"), lock=lambda _: rule_lock)
+    @cachetools.cached(_rule_cache, lock=rule_lock)
     def get_rules_matcher(cls) -> tuple[tuple[tuple[str, str], frozenset[str], Callable], ...]:
         """Build matcher based on Profile Match Rules"""
         r = {}
@@ -306,7 +305,7 @@ class MetricRule(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rules_cache"), lock=lambda _: rules_lock)
+    @cachetools.cached(_rules_cache, lock=rules_lock)
     def get_rules(cls) -> dict[set[str], list[MetricActionItem]]:
         r = defaultdict(list)
         for rid, match, actions in MetricRule.objects.filter(is_active=True).scalar(

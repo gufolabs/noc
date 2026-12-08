@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -134,17 +133,17 @@ class Template(NOCModel):
         return safe_json_path(self.name)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> Template | None:
         return Template.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> Template | None:
         return Template.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_message_type_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_message_type_cache, lock=id_lock)
     def get_by_message_type(
         cls, m_type: MessageType, language: str | None = None
     ) -> Template | None:

@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 import re
 from collections.abc import Iterable
 from typing import Any
@@ -184,7 +183,7 @@ class Interface(DocumentCapsMixin, Document):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_component_cache"))
+    @cachetools.cached(_component_cache)
     def get_component(
         cls, managed_object: ManagedObject, interface=None, ifindex=None, **kwargs
     ) -> Interface | None:

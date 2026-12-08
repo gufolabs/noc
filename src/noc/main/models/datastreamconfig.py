@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # DataStreamConfig Model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections.abc import Callable, Iterable
 from threading import Lock
 from typing import Any
@@ -50,12 +49,12 @@ class DataStreamConfig(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> DataStreamConfig | None:
         return DataStreamConfig.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> DataStreamConfig | None:
         return DataStreamConfig.objects.filter(name=name).first()
 

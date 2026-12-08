@@ -1973,7 +1973,7 @@ class CorrelatorService(BaseService):
         ActiveAlarm._get_collection().bulk_write(bulk)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_reference_cache"), lock=lambda _: ref_lock)
+    @cachetools.cached(_reference_cache, lock=ref_lock)
     def get_by_reference(cls, reference: str) -> ActiveAlarm | None:
         return ActiveAlarm.objects.filter(reference=cls.get_reference_hash(reference)).first()
 

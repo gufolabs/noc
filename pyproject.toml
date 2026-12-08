@@ -25,7 +25,7 @@ dependencies = [
   "atomicl==0.1.1",
   "blinker==1.9.0",
   "bsdiff4==1.4.3",
-  "cachetools==5.5.2",
+  "cachetools==8.0.5",
   "crontab==1.0.1",
   "demjson3==3.0.6",
   "Django==4.2.30",
@@ -105,13 +105,12 @@ docs = [
   "mkdocs-gen-files==0.5.0",
   "mkdocs-literate-nav==0.6.2",
   "minify_html==0.18.1",
-  "cachetools==5.5.2", # For {{ config_param() }}
+  "cachetools==8.0.5", # For {{ config_param() }}
 ]
 lint = [
   "ruff==0.17.2",
   "mypy==2.4.0",
   "mongo-types==0.15.1",
-  "types-cachetools==5.5.0.20240820",
 ]
 supervisor = [
   "supervisor==4.3.0",

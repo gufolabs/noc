@@ -12,7 +12,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 import re
 from threading import Lock
 from typing import Any
@@ -177,7 +176,7 @@ class Maintenance(Document):
         return f"[{'V' if self.is_completed else ' '}] {self.start}-{self.stop}: {self.subject}"
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Maintenance | None:
         return Maintenance.objects.filter(id=oid).first()
 

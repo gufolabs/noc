@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from functools import partial
 from threading import Lock, RLock
 from typing import Any, Self, cast
@@ -111,12 +110,12 @@ class PeerProfile(NOCModel):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> PeerProfile | None:
         return PeerProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         pp = PeerProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
         if not pp:
@@ -125,9 +124,7 @@ class PeerProfile(NOCModel):
         return cast("Self", pp)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_status_discovery_cache"), lock=lambda _: ips_lock
-    )
+    @cachetools.cached(_status_discovery_cache, lock=ips_lock)
     def get_with_status_discovery(cls):
         """Get list of peer profile ids with status_discovery = True"""
         return list(

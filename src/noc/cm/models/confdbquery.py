@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import threading
 from pathlib import Path
 
@@ -101,7 +100,7 @@ class ConfDBQuery(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ConfDBQuery | None:
         return ConfDBQuery.objects.filter(id=oid).first()
 

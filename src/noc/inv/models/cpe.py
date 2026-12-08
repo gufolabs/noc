@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from collections.abc import Iterable
 from contextlib import suppress
 from threading import Lock
@@ -156,12 +155,12 @@ class CPE(DocumentCapsMixin, Document):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> CPE | None:
         return CPE.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> CPE | None:
         return CPE.objects.filter(bi_id=bi_id).first()
 
@@ -195,7 +194,7 @@ class CPE(DocumentCapsMixin, Document):
     @classmethod
     def _reset_caches(cls, cpe_id: int):
         with suppress(KeyError):
-            del cls._id_cache[str(cpe_id),]
+            del cls._id_cache[cls, str(cpe_id)]  # Key is (cls, id)
 
     def seen(
         self,

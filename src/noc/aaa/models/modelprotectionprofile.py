@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-import operator
 from collections import defaultdict
 from threading import Lock
 
@@ -90,7 +89,7 @@ class ModelProtectionProfile(Document):
         super().save()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_effective_perm_cache"), lock=lambda _: perm_lock)
+    @cachetools.cached(_effective_perm_cache, lock=perm_lock)
     def get_effective_permissions(cls, model_id, user):
         """
         Returns a set of effective user permissions,

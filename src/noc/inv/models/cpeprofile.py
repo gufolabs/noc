@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections import defaultdict
 from collections.abc import Callable
 from contextlib import suppress
@@ -182,17 +181,17 @@ class CPEProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> CPEProfile | None:
         return CPEProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> CPEProfile | None:
         return CPEProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         sp = CPEProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
         if not sp:
@@ -204,9 +203,7 @@ class CPEProfile(Document):
         return cast("Self", sp)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_status_discovery_cache"), lock=lambda _: ips_lock
-    )
+    @cachetools.cached(_status_discovery_cache, lock=ips_lock)
     def get_with_status_discovery(cls):
         """
         Get list of interface profile ids with status_discovery = True
@@ -225,7 +222,7 @@ class CPEProfile(Document):
     @classmethod
     def _reset_caches(cls, id):
         with suppress(KeyError):
-            del cls._id_cache[str(id),]  # Tuple
+            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
     def iter_changed_datastream(self, changed_fields=None):
         # NOC modules
@@ -271,11 +268,7 @@ class CPEProfile(Document):
         return matcher(ctx)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_cpe_profile_rules"),
-        key=lambda x: "ruleset",
-        lock=lambda _: rule_lock,
-    )
+    @cachetools.cached(_cpe_profile_rules, key=lambda x: "ruleset", lock=rule_lock)
     def get_profiles_matcher(cls) -> tuple[tuple[str, tuple[Callable, ...]], ...]:
         """Build matcher based on Profile Match Rules"""
         r = defaultdict(list)

@@ -8,7 +8,6 @@
 
 # Python modules
 import datetime as dt
-import operator
 from threading import Lock
 
 # Third-party modules
@@ -58,7 +57,7 @@ class ObjectStatus(Document):
         return True
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_failed_object_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_failed_object_cache, lock=id_lock)
     def get_failed_objects(cls) -> set[int]:
         r = next(
             ObjectStatus._get_collection().aggregate(

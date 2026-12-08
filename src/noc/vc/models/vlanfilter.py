@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # L2 Filter
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 from collections import defaultdict
 from threading import Lock
@@ -65,7 +64,7 @@ class VLANFilter(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLANFilter | None:
         return VLANFilter.objects.filter(id=oid).first()
 
@@ -101,7 +100,7 @@ class VLANFilter(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_match_cache"), lock=lambda _: match_lock)
+    @cachetools.cached(_match_cache, lock=match_lock)
     def get_matcher(cls) -> dict[tuple[frozenset[int], frozenset[int]], list[VLANFilter]]:
         r = defaultdict(list)
         for vlan_filter in VLANFilter.objects.filter():

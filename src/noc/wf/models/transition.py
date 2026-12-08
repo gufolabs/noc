@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import logging
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -191,12 +190,12 @@ class Transition(Document):
         return str(self)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Transition | None:
         return Transition.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Transition | None:
         return Transition.objects.filter(bi_id=bi_id).first()
 
@@ -242,8 +241,6 @@ class Transition(Document):
                     )
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_active_transition_cache"), lock=lambda _: id_lock
-    )
+    @cachetools.cached(_active_transition_cache, lock=id_lock)
     def get_active_transitions(cls, state: str, event: str) -> list[Transition]:
         return list(Transition.objects.filter(from_state=state, event=event, is_active=True))

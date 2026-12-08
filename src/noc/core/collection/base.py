@@ -7,7 +7,6 @@
 
 # Python modules
 import hashlib
-import operator
 import sys
 import threading
 import zlib
@@ -240,7 +239,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         )
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_state_cache"), lock=lambda _: state_lock)
+    @cachetools.cached(_state_cache, lock=state_lock)
     def get_builtins(cls, name: str) -> set[str]:
         """Return the set of UUIDs stored in the collection state."""
         return set(cls.get_by_name(name).get_state())

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import bisect
-import operator
 from collections.abc import Iterable
 from threading import Lock
 from typing import Self
@@ -101,7 +100,7 @@ class DiscoveryID(Document):
         return self.object.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> DiscoveryID | None:
         return DiscoveryID.objects.filter(id=oid).first()
 
@@ -204,7 +203,7 @@ class DiscoveryID(Document):
                 cache.delete_many([f"discovery-id-{m}" for m in set(old_macs) - set(macs)])
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_udld_cache"), lock=lambda _: mac_lock)
+    @cachetools.cached(_udld_cache, lock=mac_lock)
     def get_by_udld_id(cls, device_id):
         return cls._get_collection().find_one({"udld_id": device_id}, {"_id": 0, "object": 1})
 

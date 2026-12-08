@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # NumberCategory model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 from threading import Lock
 
@@ -52,12 +51,12 @@ class NumberCategory(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> NumberCategory | None:
         return NumberCategory.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_rule_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_rule_cache, lock=id_lock)
     def get_rules(cls):
         r = []
         for nc in NumberCategory.objects.filter(is_active=True).order_by("order"):

@@ -7,7 +7,6 @@
 
 # Python modules
 import datetime as dt
-import operator
 import threading
 import uuid
 import zlib
@@ -175,12 +174,12 @@ class BIAPI(JSONRPCAPI):
         return result
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_ds_cache"), lock=lambda _: ds_lock)
+    @cachetools.cached(_ds_cache, lock=ds_lock)
     def get_datasources(cls):
         return cls.get_bi_datasources() + cls.get_pm_datasources()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_model_cache"), lock=lambda _: model_lock)
+    @cachetools.cached(_model_cache, lock=model_lock)
     def get_model(cls, name):
         # Static datasource
         model = loader[name]

@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 from collections.abc import Iterable
 from enum import Enum
@@ -536,17 +535,17 @@ class ObjectModel(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ObjectModel | None:
         return ObjectModel.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> ObjectModel | None:
         return ObjectModel.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_uuid_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_uuid_cache, lock=id_lock)
     def get_by_uuid(cls, uuid: UUID) -> ObjectModel | None:
         return ObjectModel.objects.filter(uuid=uuid).first()
 
@@ -683,7 +682,7 @@ class ObjectModel(Document):
         return cls._get_model(vendor, part_no)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_model_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_model_cache, lock=id_lock)
     def _get_model(cls, vendor: Vendor, part_no: str) -> ObjectModel | None:
         """
         Get ObjectModel by part part_no,

@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 import re
 from collections import defaultdict
 from collections.abc import Iterable
@@ -472,12 +471,12 @@ class ServiceProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ServiceProfile | None:
         return ServiceProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> ServiceProfile | None:
         return ServiceProfile.objects.filter(code=code).first()
 
@@ -593,7 +592,7 @@ class ServiceProfile(Document):
         return Status.UNKNOWN
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_alarm_rule_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_alarm_rule_cache, lock=id_lock)
     def get_alarm_rules(cls) -> list[tuple[str, tuple[AlarmStatusRule, ...] | None, str]]:
         """
         Getting rules by policy
@@ -649,7 +648,7 @@ class ServiceProfile(Document):
     @classmethod
     def _reset_caches(cls, id):
         with suppress(KeyError):
-            del cls._id_cache[id,]  # Tuple
+            del cls._id_cache[cls, id]  # Key is (cls, id)
 
     def iter_configured_instances(self) -> Iterable[ServiceInstanceConfig]:
         """Get configuration"""

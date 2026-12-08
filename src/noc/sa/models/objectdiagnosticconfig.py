@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # DiagnosticConfig model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -167,24 +167,22 @@ class ObjectDiagnosticConfig(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ObjectDiagnosticConfig | None:
         return ObjectDiagnosticConfig.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> ObjectDiagnosticConfig | None:
         return ObjectDiagnosticConfig.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> ObjectDiagnosticConfig | None:
         return ObjectDiagnosticConfig.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_active_diagnostic_cache"), lock=lambda _: id_lock
-    )
+    @cachetools.cached(_active_diagnostic_cache, lock=id_lock)
     def get_active_diagnostics(cls) -> list[ObjectDiagnosticConfig]:
         return list(ObjectDiagnosticConfig.objects.filter())
 
@@ -288,11 +286,7 @@ class ObjectDiagnosticConfig(Document):
         return matcher(ctx)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_diagnostic_rules"),
-        key=lambda x: "ruleset",
-        lock=lambda _: rule_lock,
-    )
+    @cachetools.cached(_diagnostic_rules, key=lambda x: "ruleset", lock=rule_lock)
     def get_diagnostics_matcher(cls) -> tuple[tuple[str, tuple[Callable, ...]], ...]:
         """Build matcher based on Profile Match Rules"""
         r = defaultdict(list)

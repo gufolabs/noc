@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-import operator
 from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import suppress
@@ -398,22 +397,22 @@ class Service(DocumentCapsMixin, Document):
     _mapping_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Service | None:
         return Service.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> Service | None:
         return Service.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_bi_id_map_cache"))
+    @cachetools.cached(_id_bi_id_map_cache)
     def get_bi_id_by_id(cls, sid):
         return Service.objects.filter(id=sid).scalar("bi_id").first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_instance_cache"))
+    @cachetools.cached(_instance_cache)
     def get_by_instance(cls, address, port: str | None = None) -> Service | None:
         if port:
             # Service.objects.filter(static_instances__match={"address": address, "port": port})
@@ -425,7 +424,7 @@ class Service(DocumentCapsMixin, Document):
         return si.service if si else None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_mapping_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_mapping_cache, lock=id_lock)
     def get_by_mapping(cls, remote_system: RemoteSystem, remote_id: str) -> Service | None:
         return Service.objects.filter(
             m_q(remote_system=str(remote_system.id), remote_id=remote_id)

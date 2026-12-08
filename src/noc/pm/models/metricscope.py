@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -141,12 +140,12 @@ class MetricScope(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> MetricScope | None:
         return MetricScope.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_table_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_table_cache, lock=id_lock)
     def get_by_table_name(cls, tname) -> MetricScope | None:
         return MetricScope.objects.filter(table_name=tname).first()
 

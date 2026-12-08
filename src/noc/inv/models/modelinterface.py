@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -134,12 +133,12 @@ class ModelInterface(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ModelInterface | None:
         return ModelInterface.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> ModelInterface | None:
         return ModelInterface.objects.filter(name=name).first()
 
@@ -203,7 +202,7 @@ class ModelInterface(Document):
         return r
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_attr_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_attr_cache, lock=id_lock)
     def get_interface_attr(cls, interface: str, key: str) -> ModelInterfaceAttr:
         mi = ModelInterface.objects.filter(name=interface).first()
         if not mi:

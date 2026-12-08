@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-import operator
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
@@ -286,29 +285,27 @@ class InterfaceProfile(Document):
         return self.name
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> InterfaceProfile | None:
         return InterfaceProfile.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> InterfaceProfile | None:
         return InterfaceProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_name_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> InterfaceProfile | None:
         return InterfaceProfile.objects.filter(name=name).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_default_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_default_cache, lock=id_lock)
     def get_default_profile(cls) -> Self:
         return InterfaceProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_status_discovery_cache"), lock=lambda _: ips_lock
-    )
+    @cachetools.cached(_status_discovery_cache, lock=ips_lock)
     def get_with_status_discovery(cls):
         """
         Get list of interface profile ids with status_discovery = True
@@ -330,9 +327,7 @@ class InterfaceProfile(Document):
         return MetricConfig(m.metric_type, m.is_stored, m.interval or profile_interval)
 
     @classmethod
-    @cachetools.cachedmethod(
-        operator.attrgetter("_interface_profile_metrics"), lock=lambda _: metrics_lock
-    )
+    @cachetools.cached(_interface_profile_metrics, lock=metrics_lock)
     def get_interface_profile_metrics(cls, p_id: ObjectId) -> dict[str, MetricConfig]:
         r = {}
         ipr = InterfaceProfile.get_by_id(p_id)

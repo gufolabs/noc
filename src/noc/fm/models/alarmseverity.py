@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import itertools
-import operator
 from pathlib import Path
 from threading import Lock
 
@@ -79,12 +78,12 @@ class AlarmSeverity(Document):
         return self.severity == other.severity
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> AlarmSeverity | None:
         return AlarmSeverity.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_code_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> AlarmSeverity | None:
         return AlarmSeverity.objects.filter(code=code).first()
 
@@ -102,7 +101,7 @@ class AlarmSeverity(Document):
         return None
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_order_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_order_cache, lock=id_lock)
     def get_ordered(cls) -> list[AlarmSeverity]:
         """
         Returns list of severities ordered in acvending order
@@ -110,7 +109,7 @@ class AlarmSeverity(Document):
         return list(AlarmSeverity.objects.order_by("severity"))
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_weight_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_weight_cache, lock=id_lock)
     def get_weights(cls):
         """
         Returns list of (weight, alpha)
@@ -135,7 +134,7 @@ class AlarmSeverity(Document):
         return s
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_css_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_css_cache, lock=id_lock)
     def get_severity_css_class_name(cls, severity):
         return cls.get_severity(severity).style.css_class_name
 

@@ -1044,12 +1044,12 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
         return ManagedObject.objects.filter(id=oid).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_bi_id_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_bi_id_cache, lock=id_lock)
     def get_by_bi_id(cls, bi_id: int) -> ManagedObject | None:
         return ManagedObject.objects.filter(bi_id=bi_id).first()
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_mapping_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_mapping_cache, lock=id_lock)
     def get_by_mapping(cls, remote_system: RemoteSystem, remote_id: str) -> ManagedObject | None:
         return ManagedObject.objects.filter(
             Q(remote_system=str(remote_system.id), remote_id=remote_id)

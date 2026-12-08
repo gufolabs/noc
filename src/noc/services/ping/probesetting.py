@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Probe Setting
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -157,7 +157,7 @@ class ProbeSetting:
         )
 
     @classmethod
-    @cachetools.cachedmethod(lambda _: tp_cache)
+    @cachetools.cached(tp_cache)
     def compile(cls, src: str) -> CodeType | None:
         if src:
             try:

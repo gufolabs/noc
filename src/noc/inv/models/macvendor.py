@@ -1,13 +1,12 @@
 # ---------------------------------------------------------------------
 # MAC Vendor
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # Python modules
 import logging
-import operator
 import threading
 
 # Third-party modules
@@ -56,7 +55,7 @@ class MACVendor(Document):
         return cls.get_vendor_by_oiu(oui)
 
     @classmethod
-    @cachetools.cachedmethod(operator.attrgetter("_oui_cache"), lock=lambda _: id_lock)
+    @cachetools.cached(_oui_cache, lock=id_lock)
     def get_vendor_by_oiu(cls, oui: str) -> str | None:
         d = MACVendor._get_collection().find_one({"_id": oui}, {"_id": 0, "vendor": 1})
         if d:
