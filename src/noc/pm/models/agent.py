@@ -164,10 +164,11 @@ class Agent(DocumentCapsMixin, Document):
         return self.profile.zk_check_interval
 
     def _invalidate_cache(self):
+        cls = type(self)
         with id_lock:
-            self._id_cache[self.id] = self
-            self._id_cache[str(self.id)] = self
-            self._bi_id_cache[self.bi_id] = self
+            self._id_cache[cls, self.id] = self
+            self._id_cache[cls, str(self.id)] = self
+            self._bi_id_cache[cls, self.bi_id] = self
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:
