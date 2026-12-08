@@ -68,6 +68,7 @@ class ContainerType(Enum):
     Attributes:
         NONE: Not a container.
         GROUP: Groupping element with no additional logic.
+        LOST_AND_FOUND: Lost and found storage.
         LOCALITY: Inhabited locality.
         POP: Point of presence (of any level).
         RACK: Rack shelf.
@@ -77,6 +78,7 @@ class ContainerType(Enum):
 
     NONE = "none"
     GROUP = "group"
+    LOST_AND_FOUND = "l&f"
     LOCALITY = "locality"
     POP = "pop"
     RACK = "rack"
@@ -90,6 +92,10 @@ class ContainerType(Enum):
     def is_group(self) -> bool:
         """Check if object is group."""
         return self == ContainerType.GROUP
+
+    def is_lost_and_found(self) -> bool:
+        """Check if object is lost and found storage."""
+        return self == ContainerType.LOST_AND_FOUND
 
     def is_locality(self) -> bool:
         """Check if object is inhabited locality."""

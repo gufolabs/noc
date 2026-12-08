@@ -4,7 +4,7 @@
     "uuid": "b0fae773-b214-4edf-be35-3468b53b03f2",
     "vendor__code": "NOC",
     "description": "Lost&Found Storage",
-    "container_type": "group",
+    "container_type": "l&f",
     "connections": [],
     "data": [],
     "glyph__name": "question"
