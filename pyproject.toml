@@ -20,7 +20,7 @@ classifiers = [
 ]
 # Keep this list in alphabet order
 dependencies = [
-  "aiokafka[lz4,snappy,zstd]==0.14.0",
+  "aiokafka[lz4,snappy,zstd]==0.15.0",
   "asgiref==3.12.1",
   "atomicl==0.1.1",
   "blinker==1.9.0",
