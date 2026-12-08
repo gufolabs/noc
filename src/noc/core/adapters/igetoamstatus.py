@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -60,5 +60,8 @@ class BaseGetOAMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetOAMStatu
     and supported OAM capabilities. Discovery uses the peer MAC
     ("L" capability) to build physical topology links.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetOAMStatusItem]:
+        return super().execute(**kwargs)
 
     interface = IGetOAMStatus

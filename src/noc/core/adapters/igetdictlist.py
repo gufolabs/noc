@@ -27,4 +27,7 @@ class BaseGetDictList[Q: BaseProfile = BaseProfile](BaseScript[list[dict[str, An
     keys and values.
     """
 
+    def execute(self, **kwargs: Any) -> list[dict[str, Any]]:
+        return super().execute(**kwargs)
+
     interface = IGetDictList

@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -54,5 +54,24 @@ class BaseGetInterfaceProperties[Q: BaseProfile = BaseProfile](
     Result is a list of interfaces with the requested properties.
     Supports "interface" filter and per-property enable flags.
     """
+
+    def execute(
+        self,
+        *,
+        interface: str | None = None,
+        enable_ifindex: bool | None = None,
+        enable_interface_mac: bool | None = None,
+        enable_admin_status: bool | None = None,
+        enable_oper_status: bool | None = None,
+        **kwargs: Any,
+    ) -> list[GetInterfaceProperties]:
+        return super().execute(
+            interface=interface,
+            enable_ifindex=enable_ifindex,
+            enable_interface_mac=enable_interface_mac,
+            enable_admin_status=enable_admin_status,
+            enable_oper_status=enable_oper_status,
+            **kwargs,
+        )
 
     interface = IGetInterfaceProperties

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -68,5 +68,24 @@ class BaseCommands[Q: BaseProfile = BaseProfile](BaseScript[Commands, Q]):
     Result contains the overall error flag, per-command output
     and per-command details (skipped/error/code).
     """
+
+    def execute(
+        self,
+        *,
+        commands: list[str],
+        ignore_cli_errors: bool | None = None,
+        include_commands: bool | None = None,
+        config_mode: bool | None = None,
+        dry_run: bool | None = None,
+        **kwargs: Any,
+    ) -> Commands:
+        return super().execute(
+            commands=commands,
+            ignore_cli_errors=ignore_cli_errors,
+            include_commands=include_commands,
+            config_mode=config_mode,
+            dry_run=dry_run,
+            **kwargs,
+        )
 
     interface = ICommands

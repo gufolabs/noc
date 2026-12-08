@@ -102,4 +102,7 @@ class BaseGetMPLSVPN[Q: BaseProfile = BaseProfile](BaseScript[list[GetMPLSVPNIte
     Discovery syncs the Vpn CMDB from the result.
     """
 
+    def execute(self, **kwargs: Any) -> list[GetMPLSVPNItem]:
+        return super().execute(**kwargs)
+
     interface = IGetMPLSVPN

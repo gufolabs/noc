@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -57,5 +57,8 @@ class BaseGetUDLDNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetUDLD
     Result is a list of links with local/remote devices and
     interfaces and the UDLD link state.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetUDLDNeighbors]:
+        return super().execute(**kwargs)
 
     interface = IGetUDLDNeighbors

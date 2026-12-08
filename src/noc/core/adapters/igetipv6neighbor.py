@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -65,5 +65,8 @@ class BaseGetIPv6Neighbor[Q: BaseProfile = BaseProfile](BaseScript[list[GetIPv6N
     Result is a list of IPv6 neighbors with their link-layer
     addresses, interfaces and ND state. Supports the "vrf" filter.
     """
+
+    def execute(self, *, vrf: str | None = None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
+        return super().execute(vrf=vrf, **kwargs)
 
     interface = IGetIPv6Neighbor

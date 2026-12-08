@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -39,5 +39,8 @@ class BaseGetTechSupport[Q: BaseProfile = BaseProfile](
     Result is a list of files (name and section) or the raw text
     of the dump.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetTechSupportItem] | str:
+        return super().execute(**kwargs)
 
     interface = IGetTechSupport

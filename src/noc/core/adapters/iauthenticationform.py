@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -40,5 +40,8 @@ class BaseAuthenticationForm[Q: BaseProfile = BaseProfile](
     Result is a list of form fields (type and name) the user
     must fill in to authenticate.
     """
+
+    def execute(self, **kwargs: Any) -> list[AuthenticationFormItem]:
+        return super().execute(**kwargs)
 
     interface = IAuthenticationForm

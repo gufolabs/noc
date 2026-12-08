@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, TypedDict
+from typing import Annotated, Any, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -55,5 +55,8 @@ class BaseGetDiscoveryID[Q: BaseProfile = BaseProfile](BaseScript[GetDiscoveryID
     Result contains the chassis MAC ranges, hostname and router ID.
     Used to identify the device during discovery.
     """
+
+    def execute(self, **kwargs: Any) -> GetDiscoveryID:
+        return super().execute(**kwargs)
 
     interface = IGetDiscoveryID

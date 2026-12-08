@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -112,5 +112,8 @@ class BaseGetCopperTDRDiag[Q: BaseProfile = BaseProfile](BaseScript[list[GetCopp
     Result is a list of interfaces with per-pair cable test results
     (open/short/terminated, distance to the fault).
     """
+
+    def execute(self, *, interface: str | None = None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
+        return super().execute(interface=interface, **kwargs)
 
     interface = IGetCopperTDRDiag

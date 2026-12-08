@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import StringParameter
@@ -21,5 +24,8 @@ class INotifySAE(BaseInterface):
 
 class BaseNotifySAE[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for notify_sae scripts"""
+
+    def execute(self, *, event: str, **kwargs: Any) -> bool:
+        return super().execute(event=event, **kwargs)
 
     interface = INotifySAE

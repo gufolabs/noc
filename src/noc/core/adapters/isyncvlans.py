@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -47,5 +47,10 @@ class BaseSyncVlans[Q: BaseProfile = BaseProfile](BaseScript[SyncVlans, Q]):
 
     Result contains the lists of created and removed VLAN IDs.
     """
+
+    def execute(
+        self, *, vlans: list[dict[str, Any]], tagged_ports: list[str] | None = None, **kwargs: Any
+    ) -> SyncVlans:
+        return super().execute(vlans=vlans, tagged_ports=tagged_ports, **kwargs)
 
     interface = ISyncVlans

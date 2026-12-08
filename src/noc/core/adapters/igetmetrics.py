@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -112,5 +112,14 @@ class BaseGetMetrics[Q: BaseProfile = BaseProfile](BaseScript[list[GetMetrics], 
     Request lists metrics (or collectors) to fetch; result is a
     list of metric samples. Used by the PM subsystem for telemetry.
     """
+
+    def execute(
+        self,
+        *,
+        metrics: list[dict[str, Any]] | None = None,
+        collected: list[dict[str, Any]] | None = None,
+        **kwargs: Any,
+    ) -> list[GetMetrics]:
+        return super().execute(metrics=metrics, collected=collected, **kwargs)
 
     interface = IGetMetrics

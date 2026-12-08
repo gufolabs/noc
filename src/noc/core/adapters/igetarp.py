@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -46,5 +46,10 @@ class BaseGetARP[Q: BaseProfile = BaseProfile](BaseScript[list[GetARPItem], Q]):
     Result is a list of ARP entries (IP, MAC, interface).
     Supports "vrf" and "interface" filters.
     """
+
+    def execute(
+        self, *, vrf: str | None = None, interface: str | None = None, **kwargs: Any
+    ) -> list[GetARPItem]:
+        return super().execute(vrf=vrf, interface=interface, **kwargs)
 
     interface = IGetARP

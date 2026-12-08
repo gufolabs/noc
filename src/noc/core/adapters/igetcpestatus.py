@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -52,5 +52,10 @@ class BaseGetCPEStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPEStatu
     Result is a list of CPEs with their operational state and
     the controller interface they are connected to.
     """
+
+    def execute(
+        self, *, cpes: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetCPEStatus]:
+        return super().execute(cpes=cpes, **kwargs)
 
     interface = IGetCPEStatus

@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -182,5 +182,8 @@ class BaseGetRoutingTable[Q: BaseProfile = BaseProfile](BaseScript[list[GetRouti
     Result is a list of routing tables (per VRF/VPLS) with prefixes
     and their route entries (next hops, protocols, attributes).
     """
+
+    def execute(self, **kwargs: Any) -> list[GetRoutingTable]:
+        return super().execute(**kwargs)
 
     interface = IGetRoutingTable

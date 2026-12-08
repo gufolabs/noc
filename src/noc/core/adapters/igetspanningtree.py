@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -185,5 +185,8 @@ class BaseGetSpanningTree[Q: BaseProfile = BaseProfile](BaseScript[GetSpanningTr
     Result contains the STP mode, configuration and per-instance
     port states/roles.
     """
+
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
+        return super().execute(**kwargs)
 
     interface = IGetSpanningTree

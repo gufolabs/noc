@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -53,5 +53,8 @@ class BaseGetConfigParam[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfig
 
     Result is a list of parameters with values (optionally per scope).
     """
+
+    def execute(self, **kwargs: Any) -> list[GetConfigParam]:
+        return super().execute(**kwargs)
 
     interface = IGetConfigParam

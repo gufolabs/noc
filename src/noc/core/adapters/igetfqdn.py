@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.profile.base import BaseProfile
@@ -22,5 +25,8 @@ class BaseGetFQDN[Q: BaseProfile = BaseProfile](BaseScript[str, Q]):
 
     Result is the device FQDN as a string.
     """
+
+    def execute(self, **kwargs: Any) -> str:
+        return super().execute(**kwargs)
 
     interface = IGetFQDN

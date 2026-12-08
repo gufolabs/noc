@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, Required, TypedDict
+from typing import Annotated, Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -36,5 +36,8 @@ class BaseLogin[Q: BaseProfile = BaseProfile](BaseScript[Login, Q]):
 
     Result contains the success flag and, on failure, an error message.
     """
+
+    def execute(self, **kwargs: Any) -> Login:
+        return super().execute(**kwargs)
 
     interface = ILogin

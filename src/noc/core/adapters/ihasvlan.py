@@ -3,6 +3,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import VLANIDParameter
@@ -19,5 +22,8 @@ class IHasVlan(BaseInterface):
 
 class BaseHasVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for has_vlan scripts"""
+
+    def execute(self, *, vlan_id: int, **kwargs: Any) -> bool:
+        return super().execute(vlan_id=vlan_id, **kwargs)
 
     interface = IHasVlan

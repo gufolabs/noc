@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, TypedDict
+from typing import Annotated, Any, NotRequired, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -48,5 +48,8 @@ class BaseGetChassisID[Q: BaseProfile = BaseProfile](BaseScript[list[GetChassisI
     Used to identify the device by MAC and to build MAC-based
     topology.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetChassisID]:
+        return super().execute(**kwargs)
 
     interface = IGetChassisID

@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -94,5 +94,8 @@ class BaseGetREPTopology[Q: BaseProfile = BaseProfile](BaseScript[list[GetREPTop
     Result is a list of segments with their ring topology nodes,
     edge roles and states.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetREPTopology]:
+        return super().execute(**kwargs)
 
     interface = IGetREPTopology

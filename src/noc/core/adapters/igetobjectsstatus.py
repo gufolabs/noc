@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -40,5 +40,10 @@ class BaseGetObjectsStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetObje
     Result is a list of object IDs with their operational status.
     Supports the "objects" (list of NOC object IDs) filter.
     """
+
+    def execute(
+        self, *, objects: list[Any] | None = None, **kwargs: Any
+    ) -> list[GetObjectsStatusItem]:
+        return super().execute(objects=objects, **kwargs)
 
     interface = IGetObjectsStatus

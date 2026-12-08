@@ -5,7 +5,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -68,5 +68,15 @@ class BaseGetMACAddressTable[Q: BaseProfile = BaseProfile](
     Result is a list of MAC entries (VLAN, MAC, interfaces, type).
     Supports "interface", "vlan" and "mac" filters.
     """
+
+    def execute(
+        self,
+        *,
+        interface: str | None = None,
+        vlan: int | None = None,
+        mac: str | None = None,
+        **kwargs: Any,
+    ) -> list[GetMACAddressTableItem]:
+        return super().execute(interface=interface, vlan=vlan, mac=mac, **kwargs)
 
     interface = IGetMACAddressTable

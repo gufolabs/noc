@@ -3,6 +3,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import StringListParameter, StringParameter, VLANIDParameter
@@ -21,5 +24,10 @@ class IAddVlan(BaseInterface):
 
 class BaseAddVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     """Base class for add_vlan scripts"""
+
+    def execute(
+        self, *, vlan_id: int, name: str, tagged_ports: list[str] | None = None, **kwargs: Any
+    ) -> bool:
+        return super().execute(vlan_id=vlan_id, name=name, tagged_ports=tagged_ports, **kwargs)
 
     interface = IAddVlan

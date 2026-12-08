@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -73,5 +73,22 @@ class BaseSetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[SetSwitchport, 
 
     Result contains the success flag, message and the changes log.
     """
+
+    def execute(
+        self,
+        *,
+        configs: list[dict[str, Any]],
+        protect_switchport: bool | None = None,
+        protect_type: bool | None = None,
+        debug: bool | None = None,
+        **kwargs: Any,
+    ) -> SetSwitchport:
+        return super().execute(
+            configs=configs,
+            protect_switchport=protect_switchport,
+            protect_type=protect_type,
+            debug=debug,
+            **kwargs,
+        )
 
     interface = ISetSwitchport

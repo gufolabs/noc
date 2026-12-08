@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -87,5 +87,8 @@ class BaseGetSLAProbes[Q: BaseProfile = BaseProfile](BaseScript[list[GetSLAProbe
     (type, target, group, status). Discovery syncs SLA probes
     from the result.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetSLAProbes]:
+        return super().execute(**kwargs)
 
     interface = IGetSLAProbes

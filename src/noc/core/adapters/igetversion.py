@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -45,5 +45,8 @@ class BaseGetVersion[Q: BaseProfile = BaseProfile](BaseScript[GetVersion, Q]):
     matching. Discovery syncs vendor, platform, firmware and
     firmware policy from the result.
     """
+
+    def execute(self, **kwargs: Any) -> GetVersion:
+        return super().execute(**kwargs)
 
     interface = IGetVersion

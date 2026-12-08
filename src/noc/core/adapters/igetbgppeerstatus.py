@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.bgp import BGPState
@@ -55,5 +55,10 @@ class BaseGetBGPPeerStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetBGPP
     Result is a list of peer connection states (BGP FSM state,
     admin state, status duration, last error).
     """
+
+    def execute(
+        self, *, peers: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetBGPPeerStatus]:
+        return super().execute(peers=peers, **kwargs)
 
     interface = IGetBGPPeerStatus

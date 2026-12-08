@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.interface.base import BaseInterface
 from noc.core.profile.base import BaseProfile
@@ -22,5 +25,8 @@ class BaseGetList[Q: BaseProfile = BaseProfile](BaseScript[list, Q]):
 
     Result is an unstructured list with device-specific items.
     """
+
+    def execute(self, **kwargs: Any) -> list:
+        return super().execute(**kwargs)
 
     interface = IGetList

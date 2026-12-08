@@ -7,7 +7,7 @@
 # NOC modules
 
 # Python modules
-from typing import NotRequired, Required, TypedDict
+from typing import Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -65,5 +65,10 @@ class BaseGetInterfaceStatusEx[Q: BaseProfile = BaseProfile](
     Result is a list of interfaces (including port channels and SVIs)
     with extended status data.
     """
+
+    def execute(
+        self, *, interfaces: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetInterfaceStatusEx]:
+        return super().execute(interfaces=interfaces, **kwargs)
 
     interface = IGetInterfaceStatusEx

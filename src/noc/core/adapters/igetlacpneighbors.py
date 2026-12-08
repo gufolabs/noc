@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Required, TypedDict
+from typing import Any, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -60,5 +60,8 @@ class BaseGetLACPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetLACP
     Result is a list of aggregation groups with their member ports
     and remote system/port IDs.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
+        return super().execute(**kwargs)
 
     interface = IGetLACPNeighbors

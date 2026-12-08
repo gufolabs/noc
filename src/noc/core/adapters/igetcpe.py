@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import Annotated, NotRequired, Required, TypedDict
+from typing import Annotated, Any, NotRequired, Required, TypedDict
 
 # NOC modules
 from noc.core.interface.base import BaseInterface
@@ -113,5 +113,8 @@ class BaseGetCPE[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPE], Q]):
     cable modems, WiFi APs, DSL modems) with identification data.
     Discovery syncs the CPE CMDB (inv.Cpe) from the result.
     """
+
+    def execute(self, **kwargs: Any) -> list[GetCPE]:
+        return super().execute(**kwargs)
 
     interface = IGetCPE
