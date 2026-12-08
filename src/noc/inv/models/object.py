@@ -362,7 +362,6 @@ class Object(Document):
                         "connectToField": "_id",
                         "as": "_path",
                         "maxDepth": 50,
-                        "restrictSearchOnMatch": {"_id": {"$ne": self.id}},
                     }
                 },
                 {
