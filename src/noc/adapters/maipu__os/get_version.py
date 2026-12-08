@@ -14,7 +14,7 @@ Maipu NSS3530-30TXF(V1)
 import re
 
 # NOC modules
-from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
 from .profile import MaipuOSProfile
 

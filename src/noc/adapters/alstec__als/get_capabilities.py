@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error
-from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+from noc.core.adapters.get_capabilities import BaseGetCapabilities
 
 from .profile import AlstecALSProfile
 

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.isyncprefixlists import BaseSyncPrefixLists, SyncPrefixListsItem
+from noc.core.adapters.sync_prefix_lists import BaseSyncPrefixLists, SyncPrefixListsItem
 
 from .profile import JuniperJUNOSProfile
 

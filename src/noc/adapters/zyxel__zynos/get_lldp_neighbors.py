@@ -11,7 +11,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.validators import is_int, is_ipv4, is_mac
 
 from .profile import ZyxelZyNOSProfile

@@ -9,7 +9,7 @@
 import operator
 
 # NOC modules
-from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
 
 from .profile import Force10FTOSProfile

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.ilogin import BaseLogin, Login
+from noc.core.adapters.login import BaseLogin, Login
 
 from .profile import QtechQFCProfile
 

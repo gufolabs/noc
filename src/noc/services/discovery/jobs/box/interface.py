@@ -14,7 +14,7 @@ from typing import Any
 from pymongo import ReadPreference
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.service.rpc import RPCError
 from noc.core.text import ranges_to_list
 from noc.core.vpn import get_vpn_id

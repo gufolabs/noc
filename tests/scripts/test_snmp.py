@@ -13,7 +13,7 @@ import pytest
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetdict import IGetDict
+from noc.core.adapters.get_params import IGetDict
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
 from noc.core.script.snmp.base import SNMP

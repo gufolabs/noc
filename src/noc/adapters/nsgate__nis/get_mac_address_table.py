@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable
+from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable
 
 from .profile import NSGATENISProfile
 

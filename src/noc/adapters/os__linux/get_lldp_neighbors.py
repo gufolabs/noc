@@ -38,7 +38,7 @@ dump CDP traffic
 import re
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 
 from .profile import OSLinuxProfile
 

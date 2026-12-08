@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetarp import BaseGetARP
+from noc.core.adapters.get_arp import BaseGetARP
 
 from .profile import DLinkDVGProfile
 

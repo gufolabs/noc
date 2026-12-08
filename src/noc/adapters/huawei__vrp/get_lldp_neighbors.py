@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import (
+from noc.core.adapters.get_lldp_neighbors import (
     BaseGetLLDPNeighbors,
     GetLLDPNeighbors,
     MACAddressParameter,

@@ -8,7 +8,7 @@
 # Python modules
 
 # NOC modules
-from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.snmp.render import render_bin
 
 from .profile import DLinkDxSSmartProfile

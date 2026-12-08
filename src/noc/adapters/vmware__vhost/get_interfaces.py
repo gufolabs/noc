@@ -7,7 +7,7 @@
 
 # NOC Modules
 # NOC modules
-from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.ip import IPv4
 
 from ..vim import VIMScript

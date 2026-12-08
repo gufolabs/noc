@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetcapabilities import BaseGetCapabilities
+from noc.core.adapters.get_capabilities import BaseGetCapabilities
 
 from ..vim import VIMScript
 from .profile import VMWarevMachineProfile

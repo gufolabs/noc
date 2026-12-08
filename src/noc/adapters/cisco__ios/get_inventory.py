@@ -11,7 +11,7 @@ from contextlib import suppress
 from itertools import groupby
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 from noc.core.validators import is_int
 
 from .profile import CiscoIOSProfile

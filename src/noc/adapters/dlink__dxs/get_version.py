@@ -10,7 +10,7 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import get_platform
-from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
 
 from .profile import DLinkDxSProfile

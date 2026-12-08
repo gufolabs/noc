@@ -10,7 +10,7 @@ import re
 from xml.dom.minidom import parseString
 
 # NOC modules
-from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 
 from .profile import HarmonicDiviComElectraProfile
 

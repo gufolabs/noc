@@ -16,7 +16,7 @@ from typing import NamedTuple
 from dateutil.parser import parse
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 from noc.core.mib import mib
 from noc.core.text import parse_kv
 

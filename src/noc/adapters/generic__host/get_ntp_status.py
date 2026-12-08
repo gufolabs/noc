@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetntpstatus import BaseGetNTPStatus, GetNTPStatus
+from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
 from noc.core.interface.parameter import (
     IPv4Parameter,
     IPv6Parameter,

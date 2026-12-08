@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetvlans import IGetVlans
+from noc.core.adapters.get_vlans import IGetVlans
 from noc.core.text import list_to_ranges
 from noc.inv.models.resourcepool import ResourcePool
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck

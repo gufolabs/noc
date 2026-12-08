@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetlacpneighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 
 from .profile import AlcatelAOSProfile
 

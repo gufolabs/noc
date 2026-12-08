@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
 from noc.core.snmp.render import render_mac
 

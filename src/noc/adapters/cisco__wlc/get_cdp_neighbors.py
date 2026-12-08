@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetcdpneighbors import BaseGetCDPNeighbors
+from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors
 
 from .profile import CiscoWLCProfile
 

@@ -26,8 +26,8 @@ from typing import Any
 import pytest
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import IGetInterfaces
-from noc.core.adapters.igetslaprobes import IGetSLAProbes
+from noc.core.adapters.get_interfaces import IGetInterfaces
+from noc.core.adapters.get_sla_probes import IGetSLAProbes
 from noc.core.interface.base import BaseInterface
 from noc.core.interface.parameter import (
     DiscriminatorParameter,

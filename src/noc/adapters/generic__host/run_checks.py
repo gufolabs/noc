@@ -9,8 +9,8 @@
 from typing import Any
 
 # NOC modules
-from noc.core.adapters.idiagnosticheck import BaseDiagnosticCheck, DiagnosticCheck
-from noc.core.adapters.iping import IPing
+from noc.core.adapters.ping import IPing
+from noc.core.adapters.run_checks import BaseDiagnosticCheck, DiagnosticCheck
 from noc.core.validators import is_ipv4
 
 from .profile import GenericHostProfile

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
+from noc.core.adapters.get_ifindexes import Any, BaseGetIfindexes
 
 from .profile import EltexLTP16NProfile
 

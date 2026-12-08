@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.isetswitchport import BaseSetSwitchport, SetSwitchport
+from noc.core.adapters.set_switchport import BaseSetSwitchport, SetSwitchport
 from noc.core.text import list_to_ranges
 
 from .profile import CiscoIOSProfile

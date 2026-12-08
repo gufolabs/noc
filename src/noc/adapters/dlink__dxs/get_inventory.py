@@ -11,7 +11,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
 from .profile import DLinkDxSProfile
 

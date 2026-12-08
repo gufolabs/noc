@@ -8,7 +8,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
 
 from .profile import JuniperJUNOSProfile

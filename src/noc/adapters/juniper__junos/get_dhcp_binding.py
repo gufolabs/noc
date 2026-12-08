@@ -11,7 +11,7 @@ import re
 import time
 
 # NOC modules
-from noc.core.adapters.igetdhcpbinding import BaseGetDHCPBinding, GetDHCPBindingItem
+from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
 
 from .profile import JuniperJUNOSProfile
 

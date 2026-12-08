@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetifindexes import Any, BaseGetIfindexes
+from noc.core.adapters.get_ifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
 
 from .profile import EltexMES5448Profile

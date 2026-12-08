@@ -10,7 +10,7 @@ import codecs
 import re
 
 # NOC modules
-from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
+from noc.core.adapters.get_cpe_status import BaseGetCPEStatus, GetCPEStatus
 from noc.core.comp import smart_text
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin

@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetinterfaceproperties import (
+from noc.core.adapters.get_interface_properties import (
     BaseGetInterfaceProperties,
     GetInterfaceProperties,
 )

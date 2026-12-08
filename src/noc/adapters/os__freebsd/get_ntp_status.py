@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetntpstatus import BaseGetNTPStatus, GetNTPStatus
+from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
 
 from .profile import OSFreeBSDProfile
 

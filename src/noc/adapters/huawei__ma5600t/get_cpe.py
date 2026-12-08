@@ -12,7 +12,7 @@ import time
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
 from noc.core.comp import smart_text
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin

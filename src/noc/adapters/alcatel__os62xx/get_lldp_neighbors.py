@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.text import parse_table
 from noc.core.validators import is_ipv4, is_ipv6, is_mac
 

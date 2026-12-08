@@ -14,7 +14,7 @@ from typing import Any
 from pydantic import BaseModel
 
 # NOC modules
-from noc.core.adapters.igetbgppeer import IGetBGPPeer
+from noc.core.adapters.get_bgp_peer import IGetBGPPeer
 from noc.core.ip import IP
 from noc.core.perf import metrics
 from noc.peer.models.asn import AS

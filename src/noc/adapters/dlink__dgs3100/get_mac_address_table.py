@@ -10,7 +10,7 @@ import re
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
-from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 
 from .profile import DLinkDGS3100Profile
 

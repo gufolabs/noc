@@ -16,7 +16,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
-from noc.core.adapters.igetmetrics import IGetMetrics
+from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.ip import IPv4, IPv6
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig

@@ -11,7 +11,7 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory, GetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
 from noc.core.validators import is_int
 

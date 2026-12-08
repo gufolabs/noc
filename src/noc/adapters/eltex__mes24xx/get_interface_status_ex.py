@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetinterfacestatusex import BaseGetInterfaceStatusEx
+from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx
 
 from .profile import EltexMES24xxProfile
 

@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetfdpneighbors import BaseGetFDPNeighbors, GetFDPNeighbors
+from noc.core.adapters.get_fdp_neighbors import BaseGetFDPNeighbors, GetFDPNeighbors
 
 from .profile import BrocadeCERADVProfile
 

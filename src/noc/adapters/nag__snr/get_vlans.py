@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetvlans import BaseGetVlans
+from noc.core.adapters.get_vlans import BaseGetVlans
 
 from .profile import NAGSNRProfile
 

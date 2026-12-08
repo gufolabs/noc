@@ -11,7 +11,7 @@ from copy import copy
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.adapters.igetconfig import BaseGetConfig, GetConfigItem
+from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 from noc.core.script.http.base import HTTPError
 
 from .profile import HikvisionDSKV8Profile

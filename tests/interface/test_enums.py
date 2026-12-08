@@ -31,14 +31,14 @@ import copy
 import pytest
 
 # NOC modules
-from noc.core.adapters.igetbfdsessions import BfdClient, BfdState, IGetBFDSessions
-from noc.core.adapters.igetbgppeer import BgpPeerType, IGetBGPPeer
-from noc.core.adapters.igetcapabilities import Capability, IGetCapabilities
-from noc.core.adapters.igetconfig import ConfigPolicy, IGetConfig
-from noc.core.adapters.igetcpe import CpeState, CpeType, IGetCPE
-from noc.core.adapters.igetmplsvpn import IGetMPLSVPN, VpnType
-from noc.core.adapters.igetroutingtable import IGetRoutingTable, RouteProtocol
-from noc.core.adapters.igetslaprobes import IGetSLAProbes, ProbeType
+from noc.core.adapters.get_bfd_sessions import BfdClient, BfdState, IGetBFDSessions
+from noc.core.adapters.get_bgp_peer import BgpPeerType, IGetBGPPeer
+from noc.core.adapters.get_capabilities import Capability, IGetCapabilities
+from noc.core.adapters.get_config import ConfigPolicy, IGetConfig
+from noc.core.adapters.get_cpe import CpeState, CpeType, IGetCPE
+from noc.core.adapters.get_mpls_vpn import IGetMPLSVPN, VpnType
+from noc.core.adapters.get_routing_table import IGetRoutingTable, RouteProtocol
+from noc.core.adapters.get_sla_probes import IGetSLAProbes, ProbeType
 
 CASES = [
     pytest.param(

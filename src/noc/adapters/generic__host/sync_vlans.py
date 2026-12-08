@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.isyncvlans import BaseSyncVlans, SyncVlans
+from noc.core.adapters.sync_vlans import BaseSyncVlans, SyncVlans
 
 from .profile import GenericHostProfile
 

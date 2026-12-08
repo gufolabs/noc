@@ -8,7 +8,7 @@
 # Python modules
 
 # NOC modules
-from noc.core.adapters.igetspanningtree import BaseGetSpanningTree, GetSpanningTree
+from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
 from noc.core.mac import MAC
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin

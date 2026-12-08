@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetversion import IGetVersion
+from noc.core.adapters.get_version import IGetVersion
 from noc.core.error import ERR_CLI_AUTH_FAILED, NOCError
 
 from ..vim import VIMScript

@@ -10,7 +10,7 @@ import re
 import time
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_table
 from noc.core.validators import is_int
 

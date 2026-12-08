@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterable
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetinterfaceproperties import (
+from noc.core.adapters.get_interface_properties import (
     BaseGetInterfaceProperties,
     GetInterfaceProperties,
 )

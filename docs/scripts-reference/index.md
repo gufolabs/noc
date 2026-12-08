@@ -30,7 +30,7 @@ Example script file:
 
 ```python
 from noc.core.script.base import BaseScript
-from noc.core.adapters.igetversion import IGetVersion
+from noc.core.adapters.get_version import IGetVersion
 import re
 
 
@@ -209,7 +209,7 @@ A set of scripts is already implemented in a generic form using SNMP. They are a
 ```python
 # NOC modules
 from noc.adapters.generic__host.get_interfaces import Script as BaseScript
-from noc.core.adapters.igetinterfaces import IGetInterfaces
+from noc.core.adapters.get_interfaces import IGetInterfaces
 
 
 class Script(BaseScript):
@@ -260,39 +260,39 @@ The profile sends data to the main system through a data exchange interface. The
 
 `IGetInterfaces`
 
-.. automodule:: noc.core.adapters.igetversion
+.. automodule:: noc.core.adapters.get_version
     :members:
     
-.. automodule:: noc.core.adapters.igetcapabilities
+.. automodule:: noc.core.adapters.get_capabilities
     :members:
 
-.. automodule:: noc.core.adapters.igetinterfaces
+.. automodule:: noc.core.adapters.get_interfaces
     :members:
     :show-inheritance:
 
-.. automodule:: noc.core.adapters.igetchassisid
+.. automodule:: noc.core.adapters.get_chassis_id
     :members:
 
-.. automodule:: noc.core.adapters.igetfqdn
+.. automodule:: noc.core.adapters.get_fqdn
     :members:
 
-.. automodule:: noc.core.adapters.igetlldpneighbors
+.. automodule:: noc.core.adapters.get_lldp_neighbors
     :members:
 
-.. automodule:: noc.core.adapters.igetcdpneighbors
+.. automodule:: noc.core.adapters.get_cdp_neighbors
     
     .. autoclass:: IGetCDPNeighbors
     
-.. automodule:: noc.core.adapters.igetarp
+.. automodule:: noc.core.adapters.get_arp
     :members:
 
-.. automodule:: noc.core.adapters.igetmacaddresstable
+.. automodule:: noc.core.adapters.get_mac_address_table
     :members:
 
-.. automodule:: noc.core.adapters.igetconfig
+.. automodule:: noc.core.adapters.get_config
     :members:
 
-.. automodule:: noc.core.adapters.igetinventory
+.. automodule:: noc.core.adapters.get_inventory
     :members:
 
 .. _rst-interface-data-type-label:

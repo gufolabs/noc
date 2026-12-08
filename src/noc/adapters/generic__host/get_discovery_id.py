@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetdiscoveryid import BaseGetDiscoveryID, GetDiscoveryID
+from noc.core.adapters.get_discovery_id import BaseGetDiscoveryID, GetDiscoveryID
 
 from .profile import GenericHostProfile
 

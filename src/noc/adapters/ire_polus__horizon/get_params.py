@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetdict import Any, BaseGetDict
+from noc.core.adapters.get_params import Any, BaseGetDict
 
 from .profile import IREPolusHorizonProfile
 

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.iaddvlan import BaseAddVlan
+from noc.core.adapters.add_vlan import BaseAddVlan
 
 from .profile import EltexLTEProfile
 

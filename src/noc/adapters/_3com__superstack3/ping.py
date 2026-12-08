@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.iping import BasePing, Ping
+from noc.core.adapters.ping import BasePing, Ping
 
 from .profile import _3ComSuperStack3Profile
 

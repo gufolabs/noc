@@ -8,7 +8,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetchassisid import BaseGetChassisID
+from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
 from .profile import TPLinkT2600GProfile
 

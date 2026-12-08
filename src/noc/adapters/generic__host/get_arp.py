@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 from noc.core.mac import MAC
 from noc.core.mib import mib
 from noc.core.snmp.render import render_mac

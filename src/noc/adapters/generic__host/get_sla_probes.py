@@ -9,7 +9,7 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.core.adapters.igetslaprobes import BaseGetSLAProbes, GetSLAProbes
+from noc.core.adapters.get_sla_probes import BaseGetSLAProbes, GetSLAProbes
 from noc.core.mib import mib
 
 from .profile import GenericHostProfile

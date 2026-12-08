@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetuptime import BaseGetUptime
+from noc.core.adapters.get_uptime import BaseGetUptime
 from noc.core.mib import mib
 from noc.core.validators import is_float
 

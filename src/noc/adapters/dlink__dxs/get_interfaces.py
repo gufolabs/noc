@@ -12,7 +12,7 @@ from contextlib import suppress
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DGS3120, DGS3420, DGS3620, DxS_L2
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin

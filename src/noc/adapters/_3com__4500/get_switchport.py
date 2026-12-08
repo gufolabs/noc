@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 
 from .profile import _3Com4500Profile
 

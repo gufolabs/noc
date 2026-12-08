@@ -10,7 +10,7 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetarp import BaseGetARP, GetARPItem
+from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 
 from .profile import LinksysSPS2xxProfile
 

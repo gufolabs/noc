@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
 from noc.core.mib import mib
 
 from .profile import CiscoWLCProfile

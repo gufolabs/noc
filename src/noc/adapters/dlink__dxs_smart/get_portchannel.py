@@ -8,7 +8,7 @@
 # Python modules
 
 # NOC modules
-from noc.core.adapters.igetportchannel import BaseGetPortchannel, GetPortchannelItem
+from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.snmp.render import render_bin
 
 from .profile import DLinkDxSSmartProfile

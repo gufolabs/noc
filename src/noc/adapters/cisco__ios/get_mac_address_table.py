@@ -7,7 +7,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetmacaddresstable import BaseGetMACAddressTable, GetMACAddressTableItem
+from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.validators import is_int
 
 from .profile import CiscoIOSProfile

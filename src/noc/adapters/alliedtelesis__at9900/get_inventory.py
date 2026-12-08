@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetinventory import BaseGetInventory
+from noc.core.adapters.get_inventory import BaseGetInventory
 
 from .profile import AlliedTelesisAT9900Profile
 

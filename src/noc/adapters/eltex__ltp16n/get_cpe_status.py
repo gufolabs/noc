@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetcpestatus import BaseGetCPEStatus, GetCPEStatus
+from noc.core.adapters.get_cpe_status import BaseGetCPEStatus, GetCPEStatus
 
 from .profile import EltexLTP16NProfile
 

@@ -9,7 +9,7 @@
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.adapters.igetchassisid import BaseGetChassisID
+from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
 from .profile import HikvisionDSKV8Profile
 

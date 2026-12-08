@@ -13,7 +13,7 @@ Important see: https://ru.wikipedia.org/w/index.php?oldid=75745192
 import re
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
 from .profile import MeinbergLANTIMEProfile
 

@@ -10,7 +10,7 @@ import re
 
 # NOC modules
 # NOC Modules
-from noc.core.adapters.igetvlans import BaseGetVlans, GetVlansItem
+from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 
 from .profile import H3CVRPProfile
 

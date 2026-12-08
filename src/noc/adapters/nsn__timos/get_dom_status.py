@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.adapters.igetdomstatus import BaseGetDOMStatus, GetDOMStatusItem
+from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
 
 from .profile import NSNTIMOSProfile
 

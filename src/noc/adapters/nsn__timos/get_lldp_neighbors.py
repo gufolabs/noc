@@ -10,7 +10,7 @@ import codecs
 import re
 
 # NOC modules
-from noc.core.adapters.igetlldpneighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
+from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.comp import smart_text
 from noc.core.lldp import (
     LLDP_CAP_BRIDGE,

@@ -10,7 +10,7 @@ import re
 from xml.etree import ElementTree as ET
 
 # NOC modules
-from noc.core.adapters.igetversion import BaseGetVersion, GetVersion
+from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
 from .profile import HikvisionDSKV8Profile
 

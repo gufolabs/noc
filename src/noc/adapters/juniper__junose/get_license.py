@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetlicense import Any, BaseGetLicense
+from noc.core.adapters.get_license import Any, BaseGetLicense
 
 from .profile import JuniperJUNOSeProfile
 

@@ -8,7 +8,7 @@
 # NOC modules
 
 # NOC modules
-from noc.core.adapters.igetifindexes import BaseGetIfindexes
+from noc.core.adapters.get_ifindexes import BaseGetIfindexes
 
 from .profile import IskratelMBANProfile
 

@@ -10,7 +10,7 @@ import re
 from collections import defaultdict
 
 # NOC modules
-from noc.core.adapters.igetswitchport import BaseGetSwitchport, GetSwitchportItem
+from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.text import parse_table
 
 from .profile import Alcatel7324RUProfile

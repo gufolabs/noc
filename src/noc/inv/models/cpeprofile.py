@@ -37,7 +37,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetcpe import IGetCPE
+from noc.core.adapters.get_cpe import IGetCPE
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField

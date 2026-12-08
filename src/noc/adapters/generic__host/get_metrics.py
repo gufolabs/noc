@@ -21,7 +21,7 @@ import orjson
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.igetmetrics import GetMetrics, IGetMetrics
+from noc.core.adapters.get_metrics import GetMetrics, IGetMetrics
 from noc.core.mib import mib
 from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.perf import metrics as noc_metrics

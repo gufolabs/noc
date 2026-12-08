@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetcpe import BaseGetCPE, GetCPE
+from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
 from noc.core.interface.parameter import (
     MACAddressParameter,
 )

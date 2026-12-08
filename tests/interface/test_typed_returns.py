@@ -16,10 +16,10 @@ from typing import Annotated, Any, Literal, NotRequired, Required, TypedDict
 import pytest
 
 # NOC modules
-from noc.core.adapters.igetbgppeer import IGetBGPPeer
-from noc.core.adapters.igetchassisid import IGetChassisID
-from noc.core.adapters.igetconfig import IGetConfig
-from noc.core.adapters.igetversion import IGetVersion
+from noc.core.adapters.get_bgp_peer import IGetBGPPeer
+from noc.core.adapters.get_chassis_id import IGetChassisID
+from noc.core.adapters.get_config import IGetConfig
+from noc.core.adapters.get_version import IGetVersion
 from noc.core.interface.parameter import (
     ASNParameter,
     BooleanParameter,

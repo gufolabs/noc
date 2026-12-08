@@ -9,7 +9,7 @@
 import re
 
 # NOC modules
-from noc.core.adapters.igetoamstatus import BaseGetOAMStatus, GetOAMStatusItem
+from noc.core.adapters.get_oam_status import BaseGetOAMStatus, GetOAMStatusItem
 
 from .profile import CiscoIOSProfile
 

@@ -11,7 +11,7 @@ import time
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.igetinterfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.comp import smart_text
 from noc.core.interface.parameter import (
     MACAddressParameter,
