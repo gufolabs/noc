@@ -382,7 +382,7 @@ class Object(Document):
             # so walk the parent pointers in memory
             nodes = {p["id"]: p.get("parent") for p in d["_path"]}
             path = [self.id]
-            cur = self.parent
+            cur = self.parent.id
             while cur is not None and cur not in path:
                 path.append(cur)
                 cur = nodes.get(cur)
