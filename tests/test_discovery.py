@@ -328,11 +328,16 @@ def test_get_lost_and_found(db_mongo) -> None:
     # Repeated lookups are served from the instance cache
     assert check.get_lost_and_found(dev).id == lf_mid.id
     # A container must not be matched against its own Lost&Found child,
-    # otherwise moving it there would create a parent cycle
-    assert check.get_lost_and_found(mid_grp).id == lf_root.id
-    # Fall back to the root Lost&Found
-    assert check.get_lost_and_found(root_grp).id == lf_root.id
-    assert check.get_lost_and_found(None).id == lf_root.id
+    # otherwise moving it there would create a parent cycle.
+    # It must fall back to a root Lost&Found instead.
+    # (The root object is not asserted by identity: the test database may
+    # already contain a pre-existing root Lost&Found created by migrations)
+    for o in (mid_grp, root_grp, None):
+        lf = check.get_lost_and_found(o)
+        assert lf is not None
+        assert lf.id != lf_mid.id
+        assert lf.parent is None
+        assert lf.model.container_type == ContainerType.LOST_AND_FOUND
 
 
 def test_version_vendor(discovery_object) -> None:
