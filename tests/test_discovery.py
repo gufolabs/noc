@@ -276,11 +276,16 @@ def make_asset_check() -> AssetCheck:
 
 def test_get_lost_and_found_models(db_mongo) -> None:
     AssetCheck._lost_and_found_models_cache.clear()
+    # Remove leftovers from previous runs (bypass on_delete handlers,
+    # which require Postgres)
+    ObjectModel._get_collection().delete_many({"name": "Test L&F Model"})
     m = ObjectModel(name="Test L&F Model", description="")
     m.container_type = ContainerType.LOST_AND_FOUND
     m.save()
     models = AssetCheck.get_lost_and_found_models()
     assert m.id in models
+    # Keep the shared test database clean for future exact-count assertions
+    ObjectModel._get_collection().delete_many({"name": "Test L&F Model"})
 
 
 def test_get_lost_and_found(db_mongo) -> None:
