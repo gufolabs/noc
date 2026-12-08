@@ -343,13 +343,52 @@ class Object(Document):
                     new_pop.update_pop_links()
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self) -> list[str]:
+    def get_path(self) -> list[ObjectId]:
         """
-        Returns list of parent segment ids
+        Returns:
+            List of object ids from the root to this object (inclusive)
         """
-        if self.parent:
-            return [*self.parent.get_path(), self.id]
-        return [self.id]
+        if not self.parent:
+            return [self.id]
+        coll = Object._get_collection()
+        for d in coll.aggregate(
+            [
+                {"$match": {"_id": self.id}},
+                {
+                    "$graphLookup": {
+                        "from": Object._get_collection_name(),
+                        "startWith": "$parent",
+                        "connectFromField": "parent",
+                        "connectToField": "_id",
+                        "as": "_path",
+                        "maxDepth": 50,
+                    }
+                },
+                {
+                    "$project": {
+                        "_id": 0,
+                        "_path": {
+                            "$map": {
+                                "input": "$_path",
+                                "as": "o",
+                                "in": {"id": "$$o._id", "parent": "$$o.parent"},
+                            }
+                        },
+                    }
+                },
+            ]
+        ):
+            # $graphLookup does not guarantee the order of the results,
+            # so walk the parent pointers in memory
+            nodes = {p["id"]: p.get("parent") for p in d["_path"]}
+            path = [self.id]
+            cur = self.parent.id
+            while cur is not None and cur not in path:
+                path.append(cur)
+                cur = nodes.get(cur)
+            return list(reversed(path))
+        # Fallback for not-yet-persisted documents
+        return [*self.parent.get_path(), self.id]
 
     @property
     def level(self) -> int:
