@@ -29,6 +29,7 @@ from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.managedobjectprofile import ManagedObjectProfile
 from noc.sa.models.profile import Profile
+from noc.services.discovery.jobs.box.asset import AssetCheck
 from noc.services.discovery.jobs.box.job import BoxDiscoveryJob
 
 _root_ad_cache = {}
@@ -246,6 +247,11 @@ def run_job(jcls, mo, checks):
 
 def test_box_basic(discovery_object) -> None:
     run_job(BoxDiscoveryJob, discovery_object, ["version", "caps", "id", "interface"])
+
+
+def test_get_generic_models(db_mongo) -> None:
+    models = AssetCheck.get_generic_models()
+    assert isinstance(models, list)
 
 
 def test_version_vendor(discovery_object) -> None:

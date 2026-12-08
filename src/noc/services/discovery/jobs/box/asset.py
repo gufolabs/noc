@@ -1061,10 +1061,8 @@ class AssetCheck(DiscoveryCheck):
         Returns:
             List of generic object model IDs.
         """
-        vendor_ids = list(
-            Vendor.objects.filter(code__in=["GENERIC", "NONAME"]).values_list("id", flat=True)
-        )
-        return list(ObjectModel.objects.filter(vendor__in=vendor_ids).values_list("id", flat=True))
+        vendor_ids = list(Vendor.objects.filter(code__in=["GENERIC", "NONAME"]).values_list("id"))
+        return list(ObjectModel.objects.filter(vendor__in=vendor_ids).values_list("id"))
 
     def load_cpe(self) -> dict[str, tuple[str, str, str, str, str]]:
         """
