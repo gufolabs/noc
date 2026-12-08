@@ -1793,6 +1793,11 @@ class Object(Document):
         return self.model.container_type and self.model.container_type.is_group()
 
     @property
+    def is_lost_and_found(self) -> bool:
+        """Check if object is lost and found storage."""
+        return self.model.container_type and self.model.container_type.is_lost_and_found()
+
+    @property
     def is_locality(self) -> bool:
         """Check if object is inhabited locality."""
         return self.model.container_type and self.model.container_type.is_locality()
