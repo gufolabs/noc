@@ -380,7 +380,7 @@ class Object(Document):
         ):
             # $graphLookup does not guarantee the order of the results,
             # so walk the parent pointers in memory
-            nodes = {p["id"]: p["parent"] for p in d["_path"]}
+            nodes = {p["id"]: p.get("parent") for p in d["_path"]}
             path = [self.id]
             cur = self.parent
             while cur is not None and cur not in path:
