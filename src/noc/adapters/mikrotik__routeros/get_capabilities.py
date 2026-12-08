@@ -55,4 +55,4 @@ class Script(BaseGetCapabilities[MikroTikRouterOSProfile]):
         """
         Check box has lldp enabled
         """
-        return bool(self.cli_detail("/ipv6 nd print detail without-paging"))
+        return "disable-ipv6: no" in self.cli("/ipv6/settings/print without-paging")
