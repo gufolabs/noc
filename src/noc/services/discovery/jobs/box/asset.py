@@ -20,6 +20,7 @@ from typing import Any
 
 # Third-party modules
 import cachetools
+from bson import ObjectId
 
 # NOC modules
 from noc.core.text import str_dict
@@ -37,6 +38,9 @@ from noc.main.models.label import Label
 from noc.pm.models.measurementunits import DEFAULT_UNITS_NAME, MeasurementUnits
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
+# Class-level cache locks shared across all AssetCheck instances
+_generic_models_cache_lock = Lock()
+
 
 class AssetCheck(DiscoveryCheck):
     """
@@ -48,6 +52,9 @@ class AssetCheck(DiscoveryCheck):
 
     _serial_masks = {}
     _serial_masks_lock = Lock()
+    # IDs of the generic object models, cached for 60 seconds
+    # and shared across all check instances
+    _generic_models_cache: cachetools.TTLCache = cachetools.TTLCache(1, ttl=60)
     _builtin_interfaces = {"asset", "stack", "management"}
 
     fatal_errors = {}
@@ -83,9 +90,6 @@ class AssetCheck(DiscoveryCheck):
         self.managed: set[str] = set()  # Object ids
         self.unk_model: dict[str, ObjectModel] = {}  # name -> model
         self.lost_and_found = self.get_lost_and_found(self.object)
-        self.generic_vendor = Vendor.get_by_code("GENERIC")
-        self.noname_vendor = Vendor.get_by_code("NONAME")
-        self.generic_models: list[str] = self.get_generic_models()
         # CPEs
         self.cpes: dict[str, tuple[str, str, str, str, str]] = self.load_cpe()
         self.object_param_artifacts: dict[str, list[dict[str, Any]]] = {}  # oid: [Data]
@@ -255,7 +259,7 @@ class AssetCheck(DiscoveryCheck):
                     self.set_context(scope, number)
         # Find existing object or create new
         o: Object | None = Object.objects.filter(
-            model__in=[m.id, *self.generic_models],
+            model__in=[m.id, *self.get_generic_models()],
             data__match={"interface": "asset", "attr": "serial", "value": serial},
         ).first()
         if not o:
@@ -1041,13 +1045,24 @@ class AssetCheck(DiscoveryCheck):
             return None
         return lf
 
-    def get_generic_models(self) -> list[str]:
-        return [
-            om.id
-            for om in ObjectModel.objects.filter(
-                vendor__in=[self.generic_vendor, self.noname_vendor]
-            )
-        ]
+    @classmethod
+    @cachetools.cachedmethod(
+        operator.attrgetter("_generic_models_cache"),
+        lock=lambda _: _generic_models_cache_lock,
+    )
+    def get_generic_models(cls) -> list[ObjectId]:
+        """
+        Get the IDs of the generic object models.
+
+        The result is cached for 60 seconds and shared across all
+        check instances, so the collection is queried at most once
+        per TTL window instead of once per check.
+
+        Returns:
+            List of generic object model IDs.
+        """
+        vendor_ids = list(Vendor.objects.filter(code__in=["GENERIC", "NONAME"]).values_list("id"))
+        return list(ObjectModel.objects.filter(vendor__in=vendor_ids).values_list("id"))
 
     def load_cpe(self) -> dict[str, tuple[str, str, str, str, str]]:
         """
