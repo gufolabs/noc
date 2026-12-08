@@ -58,7 +58,7 @@ class AssetCheck(DiscoveryCheck):
     _generic_models_cache: cachetools.TTLCache = cachetools.TTLCache(1, ttl=60)
     # IDs of the Lost&Found object models, cached indefinitely
     # and shared across all check instances
-    _lost_and_found_models_cache: cachetools.Cache = cachetools.Cache()
+    _lost_and_found_models_cache: cachetools.LRUCache = cachetools.LRUCache(1)
     _builtin_interfaces = {"asset", "stack", "management"}
 
     fatal_errors = {}
