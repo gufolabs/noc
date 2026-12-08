@@ -367,7 +367,7 @@ class Object(Document):
                 {
                     "$project": {
                         "_id": 0,
-                        "_path": {"$map": {"input": "$_path", "as": "o", "in": "$o._id"}},
+                        "_path": {"$map": {"input": "$_path", "as": "o", "in": "$$o._id"}},
                     }
                 },
             ]
