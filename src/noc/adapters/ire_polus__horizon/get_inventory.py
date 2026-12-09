@@ -40,48 +40,6 @@ class FRU:
     vendor: str = "IRE-Polus"
     is_rbs: bool = False
 
-    # def parse_sensors(self, params: List[PolusParam]):
-    #     r = {}
-    #     thresholds: List[PolusParam] = []
-    #     port_states = {}
-    #     for p in params:
-    #         if p.is_threshold:
-    #             thresholds.append(p)
-    #             continue
-    #         elif p.port and p.name == "State":
-    #             port_states[p.port] = p.value != "Отсутствует"
-    #             continue
-    #         elif not p.is_metric:
-    #             continue
-    #         labels = []
-    #         status = True
-    #         if p.port:
-    #             labels.append(f"port::{p.port}")
-    #             labels.append(f"slot::{p.port}")
-    #             status = port_states.get(p.port) or True
-    #         if p.channel:
-    #             labels.append(f"channel::{p.port}")
-    #         if p.module:
-    #             labels.append(f"module::{p.port}")
-    #         r[(p.prefix, p.name)] = {
-    #             "name": f"{p.prefix or ''}{p.name}",
-    #             "status": status,
-    #             "description": p.description,
-    #             "measurement": p.get_measurement_unit,
-    #             "labels": labels,
-    #             "thresholds": [],
-    #         }
-    #     # print("TH", thresholds)
-    #     for th in thresholds:
-    #         if (th.prefix, th.name[:-4]) in r:
-    #             r[(th.prefix, th.name[:-4])]["thresholds"] += [{
-    #                 "id": f"{th.prefix or ''}{th.name}",
-    #                 "value": th.value,
-    #                 "realtion": "<=" if th.name.endswith("Min") else ">=",
-    #                 "description": th.description,
-    #             }]
-    #     return list(r.values())
-
 
 class Script(BaseGetInventory[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_inventory"
@@ -233,14 +191,11 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
             return r
         return None
 
-    def get_sensors(
-        self, c: Component, slot_num: str
-    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    def get_sensors(self, c: Component, slot_num: str) -> list[dict[str, Any]]:
         """
         Getting Sensors from component metrics
         """
         r = []
-        cfg_thresholds = []
         for p in c.metrics:
             labels, status = [], True
             if p.port:
@@ -250,19 +205,6 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
             #     labels.append(f"channel::{p.channel}")
             if p.module:
                 labels.append(f"noc::module::{p.module}")
-            cfg_thresholds.extend(
-                {
-                    "param": tp.threshold_param,
-                    "value": tp.value,
-                    "scopes": [{"scope": "Sensor", "value": p.name}],
-                    # "id": tp.name,
-                    # "value": tp.value,
-                    # "realtion": "<=" if tp.name.endswith("Min") else ">=",
-                    # "description": tp.description,
-                }
-                for tp in c.cfg_thresholds
-                if tp.name.startswith(p.name)
-            )
             r.append(
                 {
                     "name": p.name,
@@ -270,10 +212,9 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                     "description": p.description,
                     "measurement": p.get_measurement_unit,
                     "labels": labels,
-                    # "thresholds": thresholds,
                 }
             )
-        return r, cfg_thresholds
+        return r
 
     def parse_table(self, v):
         r = {}
@@ -712,17 +653,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
             components = Component.get_components(params=params)
             common = components["common"]
             c_fru = self.get_fru(common)
-            sensors, cfgs = self.get_sensors(common, slot)
-            for cc in common.cfg_params:
-                if not cc.get_param_code():
-                    continue
-                cfgs.append(
-                    {
-                        "param": cc.get_param_code(),
-                        "value": cc.value,
-                        "scopes": cc.get_param_scopes(),
-                    }
-                )
+            sensors = self.get_sensors(common, slot)
             card = {
                 "type": "LINECARD",
                 "number": num,
@@ -731,13 +662,11 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                 "serial": c_fru.serial,
                 "revision": c_fru.revision,
                 "sensors": sensors,
-                "param_data": cfgs,
                 "data": [
                     {"interface": "hw_path", "attr": "slot", "value": str(slot)},
                     {"interface": "asset", "attr": "fw_version", "value": c_fru.fw_version},
                 ],
                 "crossing": crossings,
-                # "param_data": self.get_cfg_param_data(common),
             }
             if card_mode:
                 card["mode"] = card_mode
@@ -763,9 +692,8 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                 if c.is_common:
                     continue
                 if not fru:
-                    sensors, cfgs = self.get_sensors(c, slot)
+                    sensors = self.get_sensors(c, slot)
                     card["sensors"] += sensors
-                    card["param_data"] += cfgs
                     if c.crossing:
                         for cross in c.crossing.values():
                             c_in, c_out = cross[:2]
@@ -778,32 +706,10 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                                     # "gain":
                                 }
                             )
-                    for cc in c.cfg_params:
-                        if not cc.get_param_code():
-                            continue
-                        card["param_data"].append(
-                            {
-                                "param": cc.get_param_code(),
-                                "value": cc.value,
-                                "scopes": cc.get_param_scopes(),
-                            }
-                        )
                     continue
                 self.logger.debug("[%s] Parse FRU", fru)
-                # card["param_data"] += self.get_cfg_param_data(c)
-                sensors, cfgs = self.get_sensors(c, slot)
+                sensors = self.get_sensors(c, slot)
                 card["sensors"] += sensors
-                card["param_data"] += cfgs
-                for cc in c.cfg_params:
-                    if not cc.get_param_code():
-                        continue
-                    card["param_data"].append(
-                        {
-                            "param": cc.get_param_code(),
-                            "value": cc.value,
-                            "scopes": cc.get_param_scopes(),
-                        }
-                    )
                 r.append(
                     {
                         "type": fru.type,
@@ -812,8 +718,6 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                         "part_no": fru.part_no,
                         "serial": fru.serial,
                         "revision": fru.revision,
-                        # "sensors": sensors,
-                        # "param_data": cfgs,
                     }
                 )
         return r

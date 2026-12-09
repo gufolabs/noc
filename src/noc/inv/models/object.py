@@ -22,8 +22,6 @@ from bson import ObjectId
 from mongoengine import signals
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
-    BooleanField,
-    DateTimeField,
     DynamicField,
     EmbeddedDocumentListField,
     ListField,
@@ -35,8 +33,6 @@ from mongoengine.queryset.queryset import QuerySet
 from pymongo import ReadPreference
 
 # NOC modules
-from noc.cm.models.configurationparam import ConfigurationParam, ParamData, ScopeVariant
-from noc.cm.models.configurationscope import ConfigurationScope
 from noc.config import config
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
@@ -98,65 +94,6 @@ class ObjectAttr(EmbeddedDocument):
         return f"{self.interface}.{self.attr} = {self.value}"
 
 
-class ObjectConfigurationScope(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    scope: ConfigurationScope = PlainReferenceField(ConfigurationScope, required=True)
-    value: str = StringField(required=False)
-
-    def __str__(self):
-        return f"@{self.code}"
-
-    @property
-    def code(self) -> str:
-        if not self.value:
-            return self.scope.name
-        return f"{self.scope.name}::{self.value}"
-
-    def __hash__(self):
-        return hash(self.code)
-
-    def __eq__(self, other) -> bool:
-        if self.scope.id != other.scope.id:
-            return False
-        if not self.value:
-            return True
-        return self.value == other.value
-
-    @classmethod
-    def from_code(cls, code: str) -> list[ObjectConfigurationScope]:
-        """
-        Getting ObjectConfigurationScope from code.
-        Args:
-            code: Format @code1@code2...
-        """
-        r = []
-        for s in code[1:].split("@"):
-            sv = ScopeVariant.from_code(s)
-            r.append(ObjectConfigurationScope(scope=sv.scope, value=sv.value))
-        return r
-
-
-class ObjectConfigurationData(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    param: ConfigurationParam = PlainReferenceField(ConfigurationParam, required=True)
-    value = DynamicField()
-    is_dirty = BooleanField(default=False)
-    is_conflicted = BooleanField(default=False)
-    conflicted_value = DynamicField(required=False)
-    last_seen = DateTimeField()
-    # Scope Code
-    contexts = EmbeddedDocumentListField(ObjectConfigurationScope, required=False)
-
-    def __str__(self):
-        if self.contexts:
-            return f"{self.param.code}{self.scope} = {self.value}"
-        return f"{self.param.code} = {self.value}"
-
-    @property
-    def scope(self) -> str:
-        return "".join(f"@{s.code}" for s in self.contexts)
-
-
 class ObjectQuerySet(QuerySet):
     """Fix Object.container usage"""
 
@@ -214,8 +151,6 @@ class Object(Document):
     parent_connection = StringField(required=False)
     additional_connections = ListField(StringField(), required=False)
     comment = GridVCSField("object_comment")
-    # Configuration Param
-    cfg_data = EmbeddedDocumentListField(ObjectConfigurationData)
     # Map
     layer: Layer | None = PlainReferenceField(Layer)
     point = PointField(auto_index=True)
@@ -585,168 +520,6 @@ class Object(Document):
             or (scope and item.scope != scope)
             or item.attr not in kset
         ]
-
-    def has_cfg_scope(self, param: ConfigurationParam, scope: str) -> bool:
-        """
-        Check Configuration Scope exists on Object
-        """
-        return True
-
-    def get_cfg_data(self, param: ConfigurationParam, scope: str | None = None) -> Any:
-        """
-        Getting Configuration Param Data. Scope - scope string
-        """
-        # Check Required Slot
-        # if param.has_scopes(scope) and not scope:
-        #     raise ValueError("Required Scope")
-        scope = ConfigurationParam.clean_scope(param, scope)
-        for item in self.cfg_data:
-            if item.param == param:
-                if not scope or item.scope == scope:
-                    return item.value
-        return None
-
-    def set_cfg_data(
-        self,
-        param: ConfigurationParam,
-        value: Any,
-        scope: str | None = None,
-        is_conflicted: bool = False,
-        is_dirty: bool = False,
-    ) -> None:
-        """
-        Set ConfigurationParam value, and check is_dirty for provisioning
-        @todo check is_dirty provisioned, when reset (remove)?
-        @todo Catch lock for protect when provisioned, is_dirty ?
-        Args:
-            param: Changed Configured Param
-            value: Param Value
-            scope: Param scope
-            is_conflicted: Param conflicted with current
-            is_dirty: Param is dirty and needed provisioned
-        """
-        scope = ConfigurationParam.clean_scope(param, scope)
-        schema = param.get_schema(self)
-        # value = param.clean(value)
-        for item in self.cfg_data:
-            if item.param == param:
-                if not scope or item.scope == scope:
-                    item.value = schema.clean(value)
-                    break
-        else:
-            # Insert new item
-            self.cfg_data.append(
-                ObjectConfigurationData(
-                    param=param,
-                    value=value,
-                    is_dirty=is_dirty,
-                    contexts=ObjectConfigurationScope.from_code(scope),
-                )
-            )
-
-    def reset_cfg_data(
-        self, param: ConfigurationParam | list[ConfigurationParam], scope: str | None
-    ):
-        """
-        Remove Configuration Data for param from scope
-        Args:
-            param: List param for reset
-            scope: Configuration Scope from removed
-        """
-        if not isinstance(param, list):
-            param = [param]
-        r = []
-        for cd in self.cfg_data:
-            scope = ConfigurationParam.clean_scope(cd.param, scope)
-            if cd.param in param and cd.scope == scope:
-                continue
-            r.append(cd)
-        self.cfg_data = r
-
-    def reset_cfg_scopes(self, scopes: list[str]):
-        """
-        Remove all Configuration Param for scopes
-        Args:
-            scopes:
-        """
-        self.cfg_data = [cd for cd in self.cfg_data if cd.scope not in scopes]
-
-    def get_effective_cfg_params(self) -> list[ParamData]:
-        """
-        Get all objects param with schema
-        """
-        # Getting param data
-        param_data: dict[tuple[str, str], Any] = {}
-        for d in self.cfg_data:
-            param_data[(d.param.code, d.scope)] = d.value
-        r: list[ParamData] = []
-        seen: set[tuple[str, str]] = set()
-        if not self.model.configuration_rule:
-            return r
-        # Processed configurations param
-        for pr in self.model.configuration_rule.param_rules:
-            if not pr.param.has_required_scopes or pr.param.is_common:
-                if (
-                    pr.dependency_param
-                    and self.get_cfg_data(pr.dependency_param) not in pr.dependency_param_values
-                ):
-                    continue
-                schema = pr.param.get_schema(self)
-                if pr.choices:
-                    schema.choices = pr.choices
-                r.append(
-                    ParamData(
-                        code=pr.param.code,
-                        scopes=[],
-                        schema=schema,
-                        value=param_data.pop((pr.param.code, ""), None),
-                    )
-                )
-                continue
-            for scope in self.iter_configuration_scopes(pr.param):
-                if (pr.param.code, scope.code) in seen:
-                    continue
-                if (
-                    pr.dependency_param
-                    and self.get_cfg_data(pr.dependency_param, scope.code)
-                    not in pr.dependency_param_values
-                ):
-                    continue
-                if pr.scope and pr.scope != scope.scope:
-                    continue
-                schema = pr.param.get_schema(self)
-                # Getting param from connection model (for transceiver)
-                if pr.choices:
-                    schema.choices = pr.choices
-                r.append(
-                    ParamData(
-                        code=pr.param.code,
-                        scopes=[scope],
-                        schema=schema,
-                        value=param_data.pop((pr.param.name, scope.code), None),
-                    )
-                )
-                seen.add((pr.param.code, scope.code))
-        for key, value in param_data.items():
-            param, *scopes = key
-            param = ConfigurationParam.get_by_code(param)
-            r.append(
-                ParamData(
-                    code=param.code,
-                    scopes=[ScopeVariant.from_code(s) for s in scopes if s],
-                    schema=param.get_schema(self),
-                    value=value,
-                )
-            )
-        # Add from data
-        return r
-
-    def iter_configuration_scopes(self, param: ConfigurationParam) -> Iterable[ScopeVariant]:
-        for c in self.model.connections:
-            scope = self.model.configuration_rule.get_scope(param, c)
-            if not scope or not param.has_scope(scope.name) or scope.is_common:
-                continue
-            yield ScopeVariant(scope=scope, value=c.name)
 
     def get_effective_connection_data(self, name) -> ConnectionData:
         """

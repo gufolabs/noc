@@ -14,12 +14,9 @@ import orjson
 from django.http import HttpRequest
 
 # NOC modules
-from noc.cm.models.configurationparam import ConfigurationParam
-from noc.core.adapters.base import DictListParameter, FloatParameter, StringParameter
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.inv.models.sensor import Sensor
-from noc.pm.models.metrictype import MetricType
 
 from .base import InvPlugin
 
@@ -54,34 +51,6 @@ class MetricPlugin(InvPlugin):
         """
         relative_value = value / (a_end - a_start) * 100
         return round(p_start + ((p_end - p_start) * relative_value) / 100, 2)
-
-    def get_sensor_thresholds(self, o, sensor: Sensor):
-        """
-        disabled, ok, warning (degraded), critical
-        # value
-        # position (percent)
-        # is_readonly
-        # name
-        # description
-        """
-        r = []
-        mt = MetricType.get_by_name("Sensor | Value")
-        for p in ConfigurationParam.objects.filter(metric_type=mt):
-            d = o.get_cfg_data(param=p, scope=f"Sensor::{sensor.local_id}")
-            if not d:
-                continue
-            r.append(
-                {
-                    "value": d,
-                    "relative_position": 10,  # Percent
-                    "op": p.threshold_op,
-                    "is_readonly": False,
-                    "name": f"{p.code}@Sensor::{sensor.local_id}",
-                    "label": f"{sensor.local_id}{p.code}",
-                    "description": "Threshold for Sensor",
-                }
-            )
-        return r
 
     def get_threshold_ranges(
         self, thresholds, value
@@ -210,9 +179,8 @@ class MetricPlugin(InvPlugin):
             components = list(s.labels)
             if s.object != o:
                 components.insert(0, f"object::{o.name}")
-            thresholds = self.get_sensor_thresholds(o, s)
             value = values.get(s.bi_id)
-            min_value, max_value, position, ranges = self.get_threshold_ranges(thresholds, value)
+            min_value, max_value, position, ranges = self.get_threshold_ranges([], value)
             r.append(
                 {
                     "bi_id": str(s.bi_id),
@@ -231,8 +199,6 @@ class MetricPlugin(InvPlugin):
                     "oper_state": "ok",
                     "oper_state__label": t("status-ok"),
                     # "description": s.description,
-                    # disabled, ok, warning (degraded), critical
-                    "thresholds": thresholds,
                     "ranges": ranges,
                 }
             )
@@ -240,30 +206,3 @@ class MetricPlugin(InvPlugin):
 
     def init_plugin(self):
         super().init_plugin()
-        self.add_view(
-            f"api_plugin_{self.name}_set_metric_threshold",
-            self.api_set_metric_threshold,
-            url=f"^(?P<id>[0-9a-f]{{24}})/plugin/{self.name}/(?P<sid>[0-9a-f]{{24}})/set_threshold/$",
-            method=["POST"],
-            validate={
-                "thresholds": DictListParameter(
-                    required=True,
-                    attrs={
-                        "name": StringParameter(required=True),
-                        "value": FloatParameter(required=True),
-                        "op": StringParameter(required=False),
-                    },
-                ),
-            },
-        )
-
-    def api_set_metric_threshold(self, request: HttpRequest, id, sid, thresholds):
-        s = self.app.get_object_or_404(Sensor, id=sid)
-        for threshold in thresholds:
-            param, scope = threshold["name"].split("@", 1)
-            param = ConfigurationParam.get_by_code(param)
-            print("Set Threshold", param, f"Sensor::{s.local_id}", t["value"])
-            if t["value"] != s.object.get_cfg_data(param, scope=scope):
-                s.object.set_cfg_data(param, t["value"], scope=scope)
-        s.object.save()
-        return {"success": True}

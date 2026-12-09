@@ -8,7 +8,6 @@
     "cr_context": "LINECARDH4",
     "plugins": ["pconf"],
     "labels": ["noc::inv::lc"],
-    "configuration_rule__name": "OM/OD Rules",
     "connections": [
         {
             "name": "in",
