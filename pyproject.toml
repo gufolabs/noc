@@ -65,7 +65,7 @@ dependencies = [
   "python-dateutil==2.9.0",
   "python-multipart==0.0.32", # Used by FastAPI to process form data
   "python-pam==1.8.4",
-  "PyYAML==6.0.2",
+  "PyYAML==6.0.4",
   "redis==4.6.0",
   "setproctitle==1.3.5",
   "siphash24==1.9",
