@@ -188,8 +188,6 @@ class InvApplication(ExtApplication):
             if o.model.sensors or Sensor.objects.filter(object=o.id).first():
                 plugins.append("sensor")
                 plugins.append("metric")
-            if o.model.configuration_rule:
-                plugins.append("param")
             # Append model's plugins
             plugins += [p for p in model_plugins if not p.startswith("-")]
             # Common plugins

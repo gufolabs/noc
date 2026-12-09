@@ -160,8 +160,6 @@ app-title-config-fetching: Configuração alterada
 app-title-config-handler: Configuração alterada
 app-title-config-policy: Violação na política de configuração
 app-title-config-validation: Validação de Configuração pyRule
-app-title-configurationparam: Configuration Param
-app-title-configurationscope: Configuration Scope
 app-title-configuredmap: Configured Map
 app-title-confirm-reset: Configurar
 app-title-connectionrule: Regras de Conexão
@@ -215,7 +213,6 @@ app-title-dnszoneprofile: Perfis de Zona
 app-title-edit: Editar
 app-title-edit-item: Editar {name}
 app-title-edit-items: "{count, plural, one {Editar # {name}} other {Editar # {name}}}"
-app-title-edit-thresholds: Até o IP
 app-title-edit-value: Desabilitar
 app-title-effective-labels: Configurações Efetivas
 app-title-endpoint: Nível Superior
@@ -312,7 +309,6 @@ app-title-math-rule: Regras de Correspondência
 app-title-measurementunits: MeasurementUnits
 app-title-merge-downlinks: Limpar links
 app-title-messageroute: Message Route
-app-title-metric-threshold-bind: Tipo de Métrica
 app-title-metricaction: Notificação
 app-title-metricrule: Metric Rule
 app-title-metricscope: MetricScope
@@ -340,7 +336,6 @@ app-title-notificationgroup: Grupo de Notificação
 app-title-numbercategory: Number Category
 app-title-object-connections: Conexões
 app-title-object-inspector: Inspeto de Objeto
-app-title-objectconfigurationrule: Configuration Rules
 app-title-objectdiagnosticconfig: Object Diagnostic Config
 app-title-objectdiscoveryrule: Object Discovered Rules
 app-title-objectgroup-inspector: Inspeto de Objeto
@@ -689,7 +684,6 @@ btn-magic: Domínio
 btn-map: Map
 btn-mapping: Domínio
 btn-mark-to-favorites: Mark to favorites
-btn-mass: Tarefas
 btn-match-condition: Condição de Correspondência
 btn-match-level: Regras de Correspondência
 btn-match-state: Tipo de Correspondência
@@ -899,7 +893,6 @@ header-allocated-c249df: Ocupado até
 header-allow-children: Allow Children
 header-allow-fail: Allow Fail
 header-allow-manual: Parâmetro
-header-allow-params: Parâmetro
 header-allow-part: Allow Part.
 header-allow-subscribe: Ocupado até
 header-api: Formato
@@ -909,7 +902,6 @@ header-asn: ASN
 header-assigned-user: Assigned User
 header-att: Padrão
 header-attachments: Padrões
-header-attribute: Attribute
 header-auth-profile: AUTH_PROFILE
 header-auto-confirm: Auto-confirm
 header-avail-059853: AVAIL
@@ -997,9 +989,6 @@ header-default-action: Seção
 header-default-expression: Expressão
 header-default-value: Intervalo (s)
 header-delayed: Atrasar
-header-deny-params: Parâmetro
-header-dependency-param: Dependency Param
-header-dependency-param-values: Dependency Param Values
 header-depends-on: Depends on
 header-description: Descrição
 header-detail: Detail
@@ -1084,7 +1073,6 @@ header-first-home: First Home
 header-first-mac: Primeira Entrada
 header-first-name: Primeira Entrada
 header-floors: Pisos
-header-format: Plataforma
 header-fqdn: FQDN
 header-free: Free
 header-free-blocks: Free Blocks
@@ -1239,7 +1227,6 @@ header-masters: Masters
 header-match-ack: Match Ack
 header-match-connection: Conexão de Correspondência
 header-match-expression: Expressão
-header-match-slot-ctx: Conexão de Correspondência
 header-match-type: Tipo de Correspondência
 header-max-links: Limpar links
 header-max-load-in-mbps: MAX_LOAD_IN, Mbps
@@ -1443,7 +1430,6 @@ header-racks: Racks
 header-range: Intervalo
 header-ranges: Modificar
 header-rd: RD
-header-read-only: Razão Inicial
 header-reason: Razão Inicial
 header-reboots: Reboots
 header-recommended-actions: Ações Recomendadas
@@ -2082,7 +2068,6 @@ label-commands: Comandos
 label-company: Companhia
 label-compare: Comparar
 label-compatible-groups: Grupos compatíveis
-label-component-scope: Recursos
 label-compose-expression: Expressão
 label-compose-metric-type: Tipo de Métrica
 label-condition: Condição
@@ -2097,8 +2082,6 @@ label-config-filter-handler: Filtro de Configuração pyRule
 label-config-mode: Modo de Configuração
 label-config-policy-violation: Violação na política de configuração
 label-config-validation-handler: Validação de Configuração pyRule
-label-configuration-rule: Regra de Conexão
-label-configuration-scopes: Modificar a configuração
 label-configured-map-container: "Contêiner do mapa configurado: {name}"
 label-confirm-new-password: Nova Senha
 label-connect-to: Conectar a
@@ -2324,7 +2307,6 @@ label-has-preview: Visualizar
 label-header: Gênero
 label-header-remarks: Header Remarks
 label-headers-match: Headers Match
-label-helper-modelid: Modelo
 label-hide: Escondido
 label-hide-enabled: Hide enabled
 label-hide-report-from-ui: Hide Report from UI
@@ -2538,11 +2520,7 @@ label-overlay-glyph: Overlay Glyph
 label-packet-size-bytes: Packet size, bytes
 label-packets: Packets
 label-packets-count: Packets count
-label-param-name: Abreviação
-label-param-rules: Parâmetro
-label-parameter-choices: Parâmetro
 label-parameters: Parâmetro
-label-parameters-schema: Parâmetro
 label-params: Parâmetro
 label-params-form: Parâmetro
 label-password: Senha
@@ -2779,7 +2757,6 @@ label-tech-c: Tech-c
 label-telemetry-sample: Telemetry Sample
 label-tememetry-sample: Tememetry Sample
 label-test-cases: última mudança
-label-threshold-type: Estilo de Linha
 label-time-params: Time Params
 label-time-pattern: Padrão de Tempo
 label-timeout: Timeout
@@ -3370,9 +3347,7 @@ msg-mappings-only: Mappings Only
 msg-matched: Seguir
 msg-matched-nbsp-value0: Seguir:&nbsp;{value0}
 msg-matching-row: "Matching row:"
-msg-max-critical: Máximo de Scripts
 msg-max-level: Max level
-msg-max-warning: Duração
 msg-maximum-load-in: Maximum Load In
 msg-maximum-load-in-time: Maximum Load In Time
 msg-maximum-load-out: Maximum Load Out
@@ -3382,9 +3357,7 @@ msg-merge: Merge
 msg-mib-value0: "MIB #{value0}"
 msg-mibs-has-been-uploaded: Credenciais alteradas  com sucesso
 msg-migrate-ts: Migrate TS
-msg-min-critical: Duração
 msg-min-level: Min level
-msg-min-warning: Peso mínimo
 msg-mirror-on-change: Versão alterada
 msg-model-lookup: Model Lookup
 msg-model-multi-choice: Model Multi Choice
@@ -3672,8 +3645,6 @@ msg-there-is-unsaved-data-do-you-really-want-to-close-the-applicatio: There is u
 msg-there-is-unsaved-data-do-you-really-want-to-load-the-object: There is unsaved data, do you really want to load the object?
 msg-there-was-an-error-sharing-your-contribution: There was an error sharing your contribution.
 msg-this-message-will-automatically-close-in-5-seconds: This message will automatically close in 5 seconds.
-msg-thresholds-has-been-updated: Credenciais alteradas  com sucesso
-msg-thresholds-update-failed: Falha no script
 msg-time-interval: Time Interval
 msg-to-interface-down: Mostrar carga de interface
 msg-to-interface-name: Mostrar carga de interface
@@ -3801,8 +3772,6 @@ nav-commandsnippet: Comando Snippet
 nav-community: Comunidades
 nav-communitytype: Tipos de Comunidade
 nav-confdbquery: ConfDB Queries
-nav-configurationparam: Configuration Params
-nav-configurationscope: Configuration Scope
 nav-configuredmap: Configured Maps
 nav-connectionrule: Regras de Conexão
 nav-connectiontype: Tipos de Conexão
@@ -3887,7 +3856,6 @@ nav-networksegment: Segmentos de Rede
 nav-networksegmentprofile: Network Segment Profiles
 nav-notificationgroup: Grupos de Notificação
 nav-numbercategory: Number Categories
-nav-objectconfigurationrule: Configuration Rules
 nav-objectdiagnosticconfig: Object Diagnostic Configs
 nav-objectdiscoveryrule: Object Discovered Rules
 nav-objectmodel: Modelos de Objeto

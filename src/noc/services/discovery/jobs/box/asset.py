@@ -96,7 +96,6 @@ class AssetCheck(DiscoveryCheck):
         self._lost_and_found: dict[ObjectId | None, Object | None] = {}  # container -> L&F attached
         # CPEs
         self.cpes: dict[str, tuple[str, str, str, str, str]] = self.load_cpe()
-        self.object_param_artifacts: dict[str, list[dict[str, Any]]] = {}  # oid: [Data]
 
     def handler(self):
         self.logger.info("Checking assets")
@@ -118,7 +117,6 @@ class AssetCheck(DiscoveryCheck):
                 description=o.get("description"),
                 sensors=o.get("sensors"),
                 sa_data=o.get("data"),
-                param_data=o.get("param_data"),
                 crossing=o.get("crossing"),
                 mode=o.get("mode"),
             )
@@ -139,7 +137,6 @@ class AssetCheck(DiscoveryCheck):
                 serial=sn,
                 cpe_id=cpe_id,
             )
-        self.set_artefact("object_param_artifacts", self.object_param_artifacts)
 
     def submit(
         self,
@@ -154,7 +151,6 @@ class AssetCheck(DiscoveryCheck):
         description: str | None = None,
         sensors: list[dict[str, Any]] | None = None,
         sa_data: list[dict[str, Any]] | None = None,
-        param_data: list[dict[str, Any]] | None = None,
         cpe_id: str | None = None,
         crossing: list[dict[str, str]] | None = None,
         mode: str | None = None,
@@ -390,8 +386,6 @@ class AssetCheck(DiscoveryCheck):
         if number and o.get_data("stack", "stackable"):
             self.stack_member[o] = number
         self.sync_data(o, data)
-        if param_data:
-            self.object_param_artifacts[str(o.id)] = param_data
         self.sync_crossing(o, crossing)
 
     def clean_sa_data(

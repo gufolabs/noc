@@ -22,7 +22,6 @@ from .bgppeer import BGPPeerCheck
 from .caps import CapsCheck
 from .cdp import CDPCheck
 from .config import ConfigCheck
-from .configparam import ConfigParamCheck
 from .configvalidation import ConfigValidationCheck
 from .cpe import CPECheck
 from .fdp import FDPCheck
@@ -144,8 +143,6 @@ class BoxDiscoveryJob(MODiscoveryJob):
             SLACheck(self).run()
         if self.object.object_profile.enable_box_discovery_hk:
             HouseKeepingCheck(self).run()
-        if self.object.object_profile.enable_box_discovery_param_data:
-            ConfigParamCheck(self).run()
         DiagnosticCheck(self, run_order="E").run()
 
     def get_running_policy(self):

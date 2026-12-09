@@ -73,34 +73,6 @@ class GetInventoryData(TypedDict, total=False):
     slot: NotRequired[str]
 
 
-class GetInventoryParamDataScopes(TypedDict, total=False):
-    """Module parameter value per scope.
-
-    Attributes:
-        scope: scope name
-        value: parameter value in the scope
-    """
-
-    scope: Required[str]
-    value: NotRequired[str]
-
-
-class GetInventoryParamData(TypedDict, total=False):
-    """Module parameter record.
-
-    Attributes:
-        param: parameter name
-        value: parameter value
-        scopes: values per scope
-        measurement: measurement (units)
-    """
-
-    param: Required[str]
-    value: Required[str]
-    scopes: Required[list[GetInventoryParamDataScopes]]
-    measurement: NotRequired[str]
-
-
 class GetInventory(TypedDict, total=False):
     """Hardware inventory module (card/slot) record.
 
@@ -118,7 +90,6 @@ class GetInventory(TypedDict, total=False):
         crossing: optical power crossing records
         sensors: hardware sensors
         data: free-form module data
-        param_data: module parameters
     """
 
     type: NotRequired[str]
@@ -134,7 +105,6 @@ class GetInventory(TypedDict, total=False):
     crossing: NotRequired[list[GetInventoryCrossing]]
     sensors: NotRequired[list[GetInventorySensors]]
     data: NotRequired[list[GetInventoryData]]
-    param_data: NotRequired[list[GetInventoryParamData]]
 
 
 class IGetInventory(BaseInterface):

@@ -99,7 +99,6 @@ class CollectorMappingItem(EmbeddedDocument):
 @on_delete_check(
     check=[
         ("sa.ManagedObjectProfile", "metrics__metric_type"),
-        ("cm.ConfigurationParam", "metric_type"),
         ("inv.InterfaceProfile", "metrics__metric_type"),
         ("inv.SensorProfile", "metric_type"),
         ("sla.SLAProfile", "metrics__metric_type"),

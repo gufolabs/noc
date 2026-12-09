@@ -50,7 +50,6 @@ from noc.pm.models.measurementunits import MeasurementUnits
 from .connectionrule import ConnectionRule
 from .connectiontype import ConnectionType
 from .facade import Facade
-from .objectconfigurationrule import ObjectConfigurationRule
 from .protocol import Protocol
 from .unknownmodel import UnknownModel
 from .vendor import Vendor
@@ -504,15 +503,10 @@ class ObjectModel(Document):
     vendor: Vendor = PlainReferenceField(Vendor)
     container_type = EnumField(ContainerType, default=ContainerType.NONE, required=False)
     connection_rule: ConnectionRule = PlainReferenceField(ConnectionRule, required=False)
-    configuration_rule: ObjectConfigurationRule = PlainReferenceField(
-        ObjectConfigurationRule, required=False
-    )
     # Connection rule context
     cr_context = StringField(required=False)
     # Modes
     modes = EmbeddedDocumentListField(ModeItem, required=False)
-    # Configuration Context Param
-    # cfg_context_param = PlainReferenceField(ConfigurationParam, required=False)
     data = EmbeddedDocumentListField(ModelAttr)
     connections = EmbeddedDocumentListField(ObjectModelConnection)
     # Static crossings
@@ -584,7 +578,6 @@ class ObjectModel(Document):
             connection: Data for connection
             params: Data configuration context
         """
-        # Getting default context from ObjectConfigurationRule
         if connection:
             c = self.get_model_connection(connection)
             if not c:
@@ -762,8 +755,6 @@ class ObjectModel(Document):
             r["sensors"] = [s.json_data for s in self.sensors]
         if self.connection_rule:
             r["connection_rule__name"] = self.connection_rule.name
-        if self.configuration_rule:
-            r["configuration_rule__name"] = self.configuration_rule.name
         if self.cr_context:
             r["cr_context"] = self.cr_context
         if self.modes:

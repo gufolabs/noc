@@ -97,84 +97,6 @@ Ext.define("NOC.inv.inv.plugins.metric.MetricPanel", {
           viewConfig: {
             enableTextSelection: true,
           },
-          listeners: {
-            scope: me,
-            celldblclick: function(grid, td, cellIndex, record){
-              var metricPanel = this;
-              if(Ext.isEmpty(record.get("thresholds"))){
-                return;
-              }
-              var popupWindow = Ext.create("Ext.window.Window", {
-                title: t("app-title-edit-thresholds"),
-                modal: true,
-                items: [
-                  {
-                    xtype: "form",
-                    scrollable: "y",
-                    layout: "vbox",
-                    defaults: {
-                      xtype: "container",
-                    },
-                    tbar: [
-                      {
-                        text: t("btn-save"),
-                        handler: function(){
-                          var me = this,
-                            url = `/inv/inv/${record.get("object")}/plugin/metric/${record.get("id")}/set_threshold/`,
-                            values = me.up("form").getValues(),
-                            body = {thresholds: Ext.Object.getKeys(values).map(function(el){return {name: el, value: values[el]}})};
-
-                          NOC.api.requestLegacy({
-                            url: url,
-                            method: "POST",
-                            scope: me,
-                            jsonData: body,
-                            success: function(){
-                              metricPanel.refreshMetric();
-                              NOC.info(t("msg-thresholds-has-been-updated"));
-                              me.up("window").close();
-                            },
-                            failure: function(){
-                              NOC.error(t("msg-thresholds-update-failed"));
-                            },
-                          });
-                        },
-                      },
-                      {
-                        text: t("btn-cancel"),
-                        handler: function(){
-                          this.up("window").close();
-                        },
-                      },
-                    ],
-                    items: Ext.Array.map(record.get("thresholds"), function(threshold){
-                      return {
-                        layout: "column",
-                        padding: "10 10 0 10",
-                        defaults: {
-                          columnWidth: 0.5,
-                        },
-                        items: [
-                          {
-                            xtype: "displayfield",
-                            minWidth: 200,
-                            maxWidth: 500,
-                            value: threshold.label,
-                          },
-                          {
-                            xtype: "numberfield",
-                            name: threshold.name,
-                            value: threshold.value,
-                          },
-                        ],
-                      }
-                    }),
-                  },
-                ],
-              });
-              popupWindow.show();
-            },
-          },
         },
       ],
     });
@@ -235,12 +157,6 @@ Ext.define("NOC.inv.inv.plugins.metric.MetricPanel", {
         end = rangeStyle ? ((range.right - record.get("min_value")) / percent) : range.relative_position.right;
       result += "<div class='noc-metric-range' style='left: " + start + "%; width: " + (end - start) + "%; background: " + range.color + ";'></div>";
     });
-    if(!Ext.isEmpty(record.get("thresholds"))){
-      Ext.each(record.get("thresholds"), function(threshold){
-        var position = rangeStyle ? ((threshold.value - record.get("min_value")) / percent) : threshold.relative_position;
-        result += "<div class='noc-metric-tick' data-qtip='" + threshold.value + " : " + threshold.description + "' style='left: " + position + "%'></div>";
-      });
-    }
     result += "</div>";
     return result;
   },

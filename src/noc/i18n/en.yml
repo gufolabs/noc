@@ -160,8 +160,6 @@ app-title-config-fetching: Config Fetching
 app-title-config-handler: Config handler
 app-title-config-policy: Config Policy
 app-title-config-validation: Config Validation
-app-title-configurationparam: Configuration Param
-app-title-configurationscope: Configuration Scope
 app-title-configuredmap: Configured Map
 app-title-confirm-reset: Confirm Reset
 app-title-connectionrule: Connection Rules
@@ -215,7 +213,6 @@ app-title-dnszoneprofile: Zone Profiles
 app-title-edit: Edit
 app-title-edit-item: Edit {name}
 app-title-edit-items: "{count, plural, one {Edit # {name}} other {Edit # {name}}}"
-app-title-edit-thresholds: Edit Thresholds
 app-title-edit-value: Edit value
 app-title-effective-labels: Effective Labels
 app-title-endpoint: Endpoint
@@ -312,7 +309,6 @@ app-title-math-rule: Math rule
 app-title-measurementunits: MeasurementUnits
 app-title-merge-downlinks: Merge Downlinks
 app-title-messageroute: Message Route
-app-title-metric-threshold-bind: Metric Threshold bind
 app-title-metricaction: Metric Action
 app-title-metricrule: Metric Rule
 app-title-metricscope: MetricScope
@@ -340,7 +336,6 @@ app-title-notificationgroup: Notification Group
 app-title-numbercategory: Number Category
 app-title-object-connections: Object connections
 app-title-object-inspector: Object Inspector
-app-title-objectconfigurationrule: Configuration Rules
 app-title-objectdiagnosticconfig: Object Diagnostic Config
 app-title-objectdiscoveryrule: Object Discovered Rules
 app-title-objectgroup-inspector: ObjectGroup Inspector
@@ -689,7 +684,6 @@ btn-magic: Magic
 btn-map: Map
 btn-mapping: Mapping
 btn-mark-to-favorites: Mark to favorites
-btn-mass: Mass
 btn-match-condition: Match Condition
 btn-match-level: Match Level
 btn-match-state: Match State
@@ -899,7 +893,6 @@ header-allocated-c249df: Allocated
 header-allow-children: Allow Children
 header-allow-fail: Allow Fail
 header-allow-manual: Allow Manual
-header-allow-params: Allow Params
 header-allow-part: Allow Part.
 header-allow-subscribe: Allow Subscribe
 header-api: API
@@ -909,7 +902,6 @@ header-asn: ASN
 header-assigned-user: Assigned User
 header-att: ATT
 header-attachments: Attachments
-header-attribute: Attribute
 header-auth-profile: AUTH_PROFILE
 header-auto-confirm: Auto-confirm
 header-avail-059853: AVAIL
@@ -997,9 +989,6 @@ header-default-action: Default Action
 header-default-expression: Default expression
 header-default-value: Default Value
 header-delayed: Delayed
-header-deny-params: Deny Params
-header-dependency-param: Dependency Param
-header-dependency-param-values: Dependency Param Values
 header-depends-on: Depends on
 header-description: Description
 header-detail: Detail
@@ -1084,7 +1073,6 @@ header-first-home: First Home
 header-first-mac: First MAC
 header-first-name: First Name
 header-floors: Floors
-header-format: Format
 header-fqdn: FQDN
 header-free: Free
 header-free-blocks: Free Blocks
@@ -1239,7 +1227,6 @@ header-masters: Masters
 header-match-ack: Match Ack
 header-match-connection: Match Connection
 header-match-expression: Match Expression
-header-match-slot-ctx: Match Slot/Ctx
 header-match-type: Match Type
 header-max-links: Max Links
 header-max-load-in-mbps: MAX_LOAD_IN, Mbps
@@ -1443,7 +1430,6 @@ header-racks: Racks
 header-range: Range
 header-ranges: Ranges
 header-rd: RD
-header-read-only: Read Only
 header-reason: Reason
 header-reboots: Reboots
 header-recommended-actions: Recommended Actions
@@ -2082,7 +2068,6 @@ label-commands: Commands
 label-company: Company
 label-compare: Compare
 label-compatible-groups: Compatible groups
-label-component-scope: Component Scope
 label-compose-expression: Compose Expression
 label-compose-metric-type: Compose Metric Type
 label-condition: Condition
@@ -2097,8 +2082,6 @@ label-config-filter-handler: Config Filter Handler
 label-config-mode: Config. Mode
 label-config-policy-violation: Config policy violation
 label-config-validation-handler: Config Validation Handler
-label-configuration-rule: Configuration Rule
-label-configuration-scopes: Configuration Scopes
 label-configured-map-container: "Configured Map Container: {name}"
 label-confirm-new-password: Confirm New Password
 label-connect-to: Connect to
@@ -2324,7 +2307,6 @@ label-has-preview: Has Preview
 label-header: Header
 label-header-remarks: Header Remarks
 label-headers-match: Headers Match
-label-helper-modelid: Helper ModelID
 label-hide: Hide
 label-hide-enabled: Hide enabled
 label-hide-report-from-ui: Hide Report from UI
@@ -2538,11 +2520,7 @@ label-overlay-glyph: Overlay Glyph
 label-packet-size-bytes: Packet size, bytes
 label-packets: Packets
 label-packets-count: Packets count
-label-param-name: Param name
-label-param-rules: Param Rules
-label-parameter-choices: Parameter Choices
 label-parameters: Parameters
-label-parameters-schema: Parameters Schema
 label-params: Params
 label-params-form: Params Form
 label-password: Password
@@ -2779,7 +2757,6 @@ label-tech-c: Tech-c
 label-telemetry-sample: Telemetry Sample
 label-tememetry-sample: Tememetry Sample
 label-test-cases: Test cases
-label-threshold-type: Threshold Type
 label-time-params: Time Params
 label-time-pattern: Time Pattern
 label-timeout: Timeout
@@ -3370,9 +3347,7 @@ msg-mappings-only: Mappings Only
 msg-matched: Matched
 msg-matched-nbsp-value0: Matched:&nbsp;{value0}
 msg-matching-row: "Matching row:"
-msg-max-critical: Max. Critical
 msg-max-level: Max level
-msg-max-warning: Max. Warning
 msg-maximum-load-in: Maximum Load In
 msg-maximum-load-in-time: Maximum Load In Time
 msg-maximum-load-out: Maximum Load Out
@@ -3382,9 +3357,7 @@ msg-merge: Merge
 msg-mib-value0: "MIB #{value0}"
 msg-mibs-has-been-uploaded: MIBs has been uploaded
 msg-migrate-ts: Migrate TS
-msg-min-critical: Min. Critical
 msg-min-level: Min level
-msg-min-warning: Min. Warning
 msg-mirror-on-change: Mirror on Change
 msg-model-lookup: Model Lookup
 msg-model-multi-choice: Model Multi Choice
@@ -3672,8 +3645,6 @@ msg-there-is-unsaved-data-do-you-really-want-to-close-the-applicatio: There is u
 msg-there-is-unsaved-data-do-you-really-want-to-load-the-object: There is unsaved data, do you really want to load the object?
 msg-there-was-an-error-sharing-your-contribution: There was an error sharing your contribution.
 msg-this-message-will-automatically-close-in-5-seconds: This message will automatically close in 5 seconds.
-msg-thresholds-has-been-updated: Thresholds has been updated
-msg-thresholds-update-failed: Thresholds update failed
 msg-time-interval: Time Interval
 msg-to-interface-down: To Interface Down
 msg-to-interface-name: To Interface Name
@@ -3801,8 +3772,6 @@ nav-commandsnippet: Command Snippets
 nav-community: Communities
 nav-communitytype: Community Types
 nav-confdbquery: ConfDB Queries
-nav-configurationparam: Configuration Params
-nav-configurationscope: Configuration Scope
 nav-configuredmap: Configured Maps
 nav-connectionrule: Connection Rules
 nav-connectiontype: Connection Types
@@ -3887,7 +3856,6 @@ nav-networksegment: Network Segments
 nav-networksegmentprofile: Network Segment Profiles
 nav-notificationgroup: Notification Groups
 nav-numbercategory: Number Categories
-nav-objectconfigurationrule: Configuration Rules
 nav-objectdiagnosticconfig: Object Diagnostic Configs
 nav-objectdiscoveryrule: Object Discovered Rules
 nav-objectmodel: Object Models
