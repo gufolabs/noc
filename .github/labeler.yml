@@ -30,8 +30,6 @@ c-other:
       - any-glob-to-any-file:
           - "collections/bi.dashboardlayouts/**"
           - "collections/bi.dashboards/**"
-          - "collections/cm.configurationparams/**"
-          - "collections/cm.configurationscopes/**"
           - "collections/cm.errortypes/**"
           - "collections/dev.quiz/**"
           - "collections/dev.specs/**"

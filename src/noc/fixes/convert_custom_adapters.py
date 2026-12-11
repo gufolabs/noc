@@ -51,7 +51,6 @@ LEGACY_CORE_ADAPTER_MODULES: dict[str, str] = {
     "igetcdpneighbors": "get_cdp_neighbors",
     "igetchassisid": "get_chassis_id",
     "igetconfig": "get_config",
-    "igetconfigparam": "get_config_param",
     "igetcoppertdrdiag": "get_copper_tdr_diag",
     "igetcpe": "get_cpe",
     "igetcpestatus": "get_cpe_status",

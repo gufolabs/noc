@@ -7,7 +7,6 @@
     "connection_rule__name": "IRE-Polus | Horizon",
     "cr_context": "LINECARD",
     "plugins": ["pconf"],
-    "configuration_rule__name": "ADM-10",
     "connections": [
         {
             "name": "in",

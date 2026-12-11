@@ -44,7 +44,6 @@ rx_module = re.compile(
     r"^(Module)?(?P<module>Amp\d*|PreAmp|BstAmp|ASIC|FPGA|PIC\d*|TLA\d*|Pump\d*)(In|Out|OSC|Att|OutSig|Pump\d*)?"
 )
 rx_channel = re.compile(r"\S+Lane_(\d+)\S+")
-rx_threshold = re.compile(r"(?P<param>\S+)(?P<type>CMax|WMax|WMin|CMin)$")
 rx_num = re.compile(r"\D+(\d+)")
 rx_cross_dst = re.compile(
     r"(?:ODU\d+)?(?P<port>(?:Ln|Cl|IN)_?\d+)(_(?P<odu>ODU\d+)(?P<odu_idx>_\d+))?"
@@ -118,25 +117,6 @@ INFO_PARAMS = {
 
 STATE_MAP = {"Absent", "Ok"}
 
-THRESHOLD_PARAM_MAP = {
-    "CMax": "threshold_c_max",
-    "WMax": "threshold_w_max",
-    "WMin": "threshold_c_min",
-    "CMin": "threshold_w_min",
-}
-
-
-cfg_param_map = {
-    "Destination": "port_destination",
-    "SetTxFreqSp": "tx_frequency",
-    "SetTxPwr": "tx_power",
-    "EnableTx": "enable_tx",
-    "SetState": "optical_state",
-    "SetDataType": "otn_data_type",
-    "SetFECType": "otn_fec_type",
-    "SetPayload": "otn_payload",
-}
-
 
 @dataclass
 class PolusParam:
@@ -145,40 +125,6 @@ class PolusParam:
     code: str | None = None
     prefix: str | None = None
     description: str | None = None
-
-    def get_param_scopes(self) -> list[dict[str, str]] | None:
-        r = []
-        match = rx_param_match.match(self.name)
-        if not match:
-            return None
-        port, module, p_type, _code = match.groups()
-        if port and port.lower().startswith("ln"):
-            r.append({"scope": "OpticalLinePort", "value": f"LINE{port[3:]}"})
-        elif port and port.lower().startswith("cl"):
-            r.append({"scope": "OpticalPort", "value": f"CLIENT{port[3:]}"})
-        elif port and port.lower().startswith("po"):
-            r.append({"scope": "EthernetPort", "value": f"Port{port[4:]}"})
-        elif port and (
-            port.lower().startswith("h")
-            or port.lower().startswith("c")
-            or port.lower().startswith("out")
-        ):
-            r.append({"scope": "OpticalPort", "value": port})
-        if port and module:
-            r.append({"scope": "OTN", "value": module.strip("_")})
-        # if port and p_type:
-        #    r.append({"scope": "Module", "value": p_type.strip("_")})
-        elif not port and module:
-            r.append({"scope": "Module", "value": module.strip("_")})
-        elif not port and p_type:
-            r.append({"scope": "Module", "value": p_type.strip("_")})
-        return r
-
-    def get_param_code(self) -> str | None:
-        match = rx_param_match.match(self.name)
-        if not match or match.group("code") not in cfg_param_map:
-            return None
-        return cfg_param_map[match.group("code")]
 
     @property
     def is_info(self) -> bool:
@@ -244,16 +190,6 @@ class PolusParam:
         if self.name in METRIC_MAP:
             return True
         return bool(self.name.endswith("Alarms") or self.name.endswith("Temp"))
-
-    @property
-    def is_threshold(self) -> bool:
-        return bool(rx_threshold.match(self.name))
-
-    @property
-    def threshold_param(self) -> str | None:
-        if not self.is_threshold:
-            return None
-        return THRESHOLD_PARAM_MAP[rx_threshold.match(self.name).group("type")]
 
     @property
     def get_measurement_unit(self) -> str:
@@ -366,9 +302,7 @@ class Component:
     name: str
     state: bool
     metrics: list[PolusParam] = None
-    cfg_thresholds: list[PolusParam] = None
     info_params: list[PolusParam] = None
-    cfg_params: list[PolusParam] = None
     crossing: dict[str, list[tuple[str, str]]] = None
 
     @property
@@ -433,16 +367,12 @@ class Component:
                 continue
             c_name = p.component or "common"
             if c_name not in r:
-                r[c_name] = Component(p.component, True, [], [], [], [])
+                r[c_name] = Component(p.component, True, [], [])
             c = r[c_name]
             if p.is_info:
                 c.info_params.append(p)
-            elif p.is_threshold:
-                c.cfg_thresholds.append(p)
             # elif p.is_cross:
             #     c.add_cross(p)
-            elif p.is_config:
-                c.cfg_params.append(p)
             elif p.is_metric:
                 c.metrics.append(p)
             if p.code == "State" and not p.value and p.component:

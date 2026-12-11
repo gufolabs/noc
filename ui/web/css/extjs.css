@@ -688,13 +688,6 @@ table {
     background: green;
 }
 
-.noc-metric-tick {
-    background: gray;
-    height: 8px;
-    width: 5px;
-    border: 1px solid black;
-    position: absolute;
-}
 
 .noc-home-summary-select:hover {
     background-color: #f1c40f;
