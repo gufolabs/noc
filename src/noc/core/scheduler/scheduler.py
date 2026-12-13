@@ -325,47 +325,65 @@ class Scheduler:
             if rjobs:
                 jids = [j.attrs[Job.ATTR_ID] for j in rjobs]
                 self.logger.debug(
-                    "update({_id: {$in: %s}}, {$set: {%s: '%s'}})", jids, Job.ATTR_STATUS, Job.S_RUN
+                    "update({_id: {$in: %s}, %s: '%s'}, {$set: {%s: '%s'}})",
+                    jids,
+                    Job.ATTR_STATUS,
+                    Job.S_WAIT,
+                    Job.ATTR_STATUS,
+                    Job.S_RUN,
                 )
                 r = collection.update_many(
-                    {"_id": {"$in": jids}}, {"$set": {Job.ATTR_STATUS: Job.S_RUN}}
+                    {"_id": {"$in": jids}, Job.ATTR_STATUS: Job.S_WAIT},
+                    {"$set": {Job.ATTR_STATUS: Job.S_RUN}},
                 )
-                if r.acknowledged:
-                    if r.modified_count != len(jids):
-                        self.logger.error(
-                            "Failed to update all running statuses: %d of %d",
-                            r.modified_count,
-                            len(jids),
+                if not r.acknowledged:
+                    # Write state unknown: do not run jobs we could not claim, to avoid
+                    # double execution (job may still be "W" in database)
+                    self.logger.error("Failed to claim %d jobs: write unacknowledged", len(jids))
+                    metrics[f"{self.name}_jobs_claim_failed"] += 1
+                    rjobs = []
+                elif r.modified_count < len(jids):
+                    # Some jobs changed status between fetch and claim (e.g. suspended
+                    # or removed by operator); run only the ones we actually claimed
+                    status = {
+                        d[Job.ATTR_ID]: d[Job.ATTR_STATUS]
+                        for d in collection.find({"_id": {"$in": jids}}, {Job.ATTR_STATUS: 1})
+                    }
+                    unclaimed = [j for j in rjobs if status.get(j.attrs[Job.ATTR_ID]) != Job.S_RUN]
+                    if unclaimed:
+                        self.logger.warning(
+                            "Skipped %d unclaimed jobs (status changed before claim)",
+                            len(unclaimed),
                         )
-                else:
-                    self.logger.error("Failed to update running status")
-                # Fetch contexts
-                # version -> key -> job
-                cjobs = {}
-                for j in rjobs:
-                    if not j.context_version:
-                        continue
-                    if j.context_version not in cjobs:
-                        cjobs[j.context_version] = {}
-                    cjobs[j.context_version][j.get_context_cache_key()] = j
-                if cjobs:
-                    for v in cjobs:
-                        try:
-                            ctx = self.get_cache().get_many(cjobs[v], version=v) or {}
-                        except Exception as e:
-                            self.logger.error("Failed to restore context: %s", e)
-                            ctx = {}
-                        for k in cjobs[v]:
-                            cjobs[v][k].load_context(ctx.get(k, {}))
-                for job in rjobs:
-                    if job.is_retries_exceeded():
-                        metrics[f"{self.name}_jobs_retries_exceeded"] += 1
-                    in_label = None
-                    if config.features.forensic:
-                        in_label = f"{job.attrs[Job.ATTR_CLASS]}:{job.attrs[Job.ATTR_KEY]}"
-                    executor.submit(job.run, _in_label=in_label)
-                    metrics[f"{self.name}_jobs_started"] += 1
-                    n += 1
+                    rjobs = [j for j in rjobs if status.get(j.attrs[Job.ATTR_ID]) == Job.S_RUN]
+                if rjobs:
+                    # Fetch contexts
+                    # version -> key -> job
+                    cjobs = {}
+                    for j in rjobs:
+                        if not j.context_version:
+                            continue
+                        if j.context_version not in cjobs:
+                            cjobs[j.context_version] = {}
+                        cjobs[j.context_version][j.get_context_cache_key()] = j
+                    if cjobs:
+                        for v in cjobs:
+                            try:
+                                ctx = self.get_cache().get_many(cjobs[v], version=v) or {}
+                            except Exception as e:
+                                self.logger.error("Failed to restore context: %s", e)
+                                ctx = {}
+                            for k in cjobs[v]:
+                                cjobs[v][k].load_context(ctx.get(k, {}))
+                    for job in rjobs:
+                        if job.is_retries_exceeded():
+                            metrics[f"{self.name}_jobs_retries_exceeded"] += 1
+                        in_label = None
+                        if config.features.forensic:
+                            in_label = f"{job.attrs[Job.ATTR_CLASS]}:{job.attrs[Job.ATTR_KEY]}"
+                        executor.submit(job.run, _in_label=in_label)
+                        metrics[f"{self.name}_jobs_started"] += 1
+                        n += 1
             if jobs:
                 # Wait for next job within check_interval
                 njts = jobs[0].attrs[Job.ATTR_TS]
