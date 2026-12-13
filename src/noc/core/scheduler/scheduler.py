@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Scheduler Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -379,31 +379,30 @@ class Scheduler:
         return n
 
     def apply_bulk_ops(self):
-        if not self.bulk:
+        with self.bulk_lock:
+            ops, self.bulk = self.bulk, []
+        if not ops:
             return  # Nothing to apply
         t0 = perf_counter()
-        with self.bulk_lock:
-            try:
-                r = self.collection.bulk_write(self.bulk)
-                dt = perf_counter() - t0
-                self.logger.info(
-                    "%d bulk operations complete in %dms: inserted=%d, updated=%d, removed=%d",
-                    len(self.bulk),
-                    int(dt * 1000),
-                    r.inserted_count,
-                    r.modified_count,
-                    r.deleted_count,
-                )
-            except pymongo.errors.BulkWriteError as e:
-                self.logger.error("Cannot apply bulk operations: %s [%s]", e.details, e.code)
-                metrics[f"{self.name}_bulk_failed"] += 1
-                return
-            except Exception as e:
-                self.logger.error("Cannot apply bulk operations: %s", e)
-                metrics[f"{self.name}_bulk_failed"] += 1
-                return
-            finally:
-                self.bulk = []
+        try:
+            r = self.collection.bulk_write(ops)
+            dt = perf_counter() - t0
+            self.logger.info(
+                "%d bulk operations complete in %dms: inserted=%d, updated=%d, removed=%d",
+                len(ops),
+                int(dt * 1000),
+                r.inserted_count,
+                r.modified_count,
+                r.deleted_count,
+            )
+        except pymongo.errors.BulkWriteError as e:
+            self.logger.error("Cannot apply bulk operations: %s [%s]", e.details, e.code)
+            metrics[f"{self.name}_bulk_failed"] += 1
+            return
+        except Exception as e:
+            self.logger.error("Cannot apply bulk operations: %s", e)
+            metrics[f"{self.name}_bulk_failed"] += 1
+            return
 
     def remove_job(self, jcls, key=None):
         """
