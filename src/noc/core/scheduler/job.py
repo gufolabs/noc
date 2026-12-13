@@ -190,7 +190,21 @@ class Job:
             # Schedule next run
             if delay is None:
                 with Span(service="job.schedule_next"):
-                    self.schedule_next(status)
+                    try:
+                        self.schedule_next(status)
+                    except Exception:
+                        # A scheduling bug must not kill the job (eternal R):
+                        # fall back to a plain reschedule and report the error.
+                        # Floor 60s to avoid 1Hz hammering when interval is unset
+                        error_report()
+                        self.logger.error("Failed to schedule next run, rescheduling")
+                        delta = max(getattr(self, "interval", 300) or 300, 60)
+                        self.scheduler.set_next_run(
+                            self.attrs[self.ATTR_ID],
+                            status=self.E_EXCEPTION,
+                            delta=delta,
+                            duration=self.duration,
+                        )
             else:
                 with Span(service="job.schedule_retry"):
                     # Retry
