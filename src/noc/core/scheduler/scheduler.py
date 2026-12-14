@@ -285,9 +285,21 @@ class Scheduler:
                     self.logger.error("Invalid job class %s", job[Job.ATTR_CLASS])
                     self.logger.error("Error: %s", e)
                     if self.ignore_import_errors:
-                        self.postpone_job(job[job.ATTR_ID])
+                        self.postpone_job(job[Job.ATTR_ID])
                     else:
                         self.remove_job_by_id(job[Job.ATTR_ID])
+                except Exception as e:
+                    # A broken document (e.g. missing "key" field, wrong job
+                    # class type) must not block the whole pending queue:
+                    # quarantine it until next restart
+                    self.logger.error(
+                        "Poison document %s (class %s): %s, quarantining",
+                        job.get(Job.ATTR_ID),
+                        job.get(Job.ATTR_CLASS),
+                        e,
+                    )
+                    metrics[f"{self.name}_poison_docs"] += 1
+                    self.postpone_job(job[Job.ATTR_ID])
         except pymongo.errors.CursorNotFound:
             self.logger.info("Server cursor timed out. Waiting for next cycle")
         except pymongo.errors.OperationFailure as e:
