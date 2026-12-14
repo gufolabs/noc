@@ -17,7 +17,6 @@ from time import perf_counter
 # Third-party modules
 import pymongo.errors
 from gufo.loader import ImportPathResolver
-from pymongo import DeleteOne, UpdateOne
 
 # NOC modules
 from noc.config import config
@@ -25,6 +24,7 @@ from noc.core.mongo.connection import get_db
 from noc.core.perf import metrics
 from noc.core.threadpool import ThreadPoolExecutor
 
+from .intent import IntentStorage
 from .job import Job
 
 get_job_handler = ImportPathResolver[type[Job]]()
@@ -81,10 +81,9 @@ class Scheduler:
         if pool:
             self.collection_name += f".{pool}"
         self.to_reset_running = reset_running
-        self.running_groups = set()
+        self.running_groups: set[str] = set()
         self.collection = None
-        self.bulk = []
-        self.bulk_lock = threading.Lock()
+        self.pending = IntentStorage()
         self.max_threads = max_threads
         self.executor: ThreadPoolExecutor | None = None
         self.scheduler_task: asyncio.Task[None] | None = None
@@ -102,10 +101,10 @@ class Scheduler:
         self.filter = filter
         self.to_shutdown = False
         self.min_sleep = float(check_time) / self.UPDATES_PER_CHECK / 1000.0
-        self.jobs_burst = []
+        self.jobs_burst: list[Job] = []
         self.cache = None
         self.cache_lock = threading.Lock()
-        self.cache_set_ops = {}
+        self.cache_set_ops: dict[str, dict[str, object]] = {}
         self.service = service
         if self.service:
             self.scheduler_id = (
@@ -154,7 +153,7 @@ class Scheduler:
         if self.collection is None:
             self.logger.debug("Open collection %s", self.collection_name)
             self.collection = get_db()[self.collection_name]
-            self.bulk = []
+            self.pending.clear()
         return self.collection
 
     def get_executor(self) -> ThreadPoolExecutor:
@@ -409,8 +408,7 @@ class Scheduler:
         return n
 
     def apply_bulk_ops(self):
-        with self.bulk_lock:
-            ops, self.bulk = self.bulk, []
+        ops = self.pending.drain()
         if not ops:
             return  # Nothing to apply
         t0 = perf_counter()
@@ -446,16 +444,14 @@ class Scheduler:
         Remove job from schedule
         """
         self.logger.info("Remove job: %s", jid)
-        with self.bulk_lock:
-            self.bulk.append(DeleteOne({Job.ATTR_ID: jid}))
+        self.pending.delete(jid)
 
     def postpone_job(self, jid: str) -> None:
         """
         Postpone job execution until next restart.
         """
         self.logger.info("Postpoing job until restart: %s", jid)
-        with self.bulk_lock:
-            self.bulk.append(UpdateOne({Job.ATTR_ID: jid}, {Job.ATTR_STATUS: Job.S_POSTPONED}))
+        self.pending.postpone(jid)
 
     def submit(
         self,
@@ -541,41 +537,17 @@ class Scheduler:
             context: Stored job context
             context_key: Cache key for context
         """
-        # Build increase/set operations
-        now = dt.datetime.now()
-        set_op = {Job.ATTR_STATUS: Job.S_WAIT, Job.ATTR_LAST: now}
-        inc_op = {}
-        if status:
-            set_op[Job.ATTR_LAST_STATUS] = status
-        if ts:
-            set_op[Job.ATTR_TS] = ts
-        elif delta:
-            set_op[Job.ATTR_TS] = now + dt.timedelta(seconds=delta)
-        else:
-            set_op[Job.ATTR_TS] = now
-        if duration:
-            set_op[Job.ATTR_LAST_DURATION] = duration
-        if status:
-            inc_op[Job.ATTR_RUNS] = 1
-            set_op[Job.ATTR_LAST_STATUS] = status
-            if status == Job.E_SUCCESS:
-                set_op[Job.ATTR_LAST_SUCCESS] = now
-                set_op[Job.ATTR_FAULTS] = 0
-            elif status == Job.E_EXCEPTION:
-                inc_op[Job.ATTR_FAULTS] = 1
         if context_version is not None:
             self.cache_set(key=context_key, value=context, version=context_version)
-        op = {}
-        if set_op:
-            op["$set"] = set_op
-        if inc_op:
-            op["$inc"] = inc_op
-
-        if op:
-            q = {Job.ATTR_ID: jid, Job.ATTR_STATUS: {"$ne": Job.S_SUSPEND}}
-            self.logger.debug("update(%s, %s)", q, op)
-            with self.bulk_lock:
-                self.bulk.append(UpdateOne(q, op))
+        self.logger.debug(
+            "reschedule(%s, status=%s, ts=%s, delta=%s, duration=%s)",
+            jid,
+            status,
+            ts,
+            delta,
+            duration,
+        )
+        self.pending.reschedule(jid, status=status, ts=ts, delta=delta, duration=duration)
 
     def apply_cache_ops(self):
         with self.cache_lock:
