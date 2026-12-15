@@ -52,7 +52,7 @@ Tests requiring the `database` fixture are deferred until after init tests compl
 ### Infrastructure containers (in CI)
 The py-tests workflow spins up these services via --mount tmpfs for data:
 - PostgreSQL 16 (port 5432): creds noc/noc/noc
-- MongoDB 4.4 (port 27017): user noc, password noc, auth source admin
+- MongoDB 9.0 (port 27017): user noc, password noc, auth source admin
 - ClickHouse 23 (port 8123): tmpfs-backed data dir
 - Kafka 3.9.2 (port 9092/9093): single-node cluster
 - testdropbear: SSH server for protocol tests port 10001
