@@ -17,6 +17,7 @@ from time import perf_counter
 # Third-party modules
 import pymongo.errors
 from gufo.loader import ImportPathResolver
+from pymongo import IndexModel
 
 # NOC modules
 from noc.config import config
@@ -28,6 +29,11 @@ from .intent import IntentStorage
 from .job import Job
 
 get_job_handler = ImportPathResolver[type[Job]]()
+
+# CallJob documents legitimately share (jcls, key) with different arguments,
+# so they are excluded from the unique index.
+# Mirrors noc.core.defer.DEFAULT_JOB_CLASS
+CALLJOB_JCLS = "noc.core.scheduler.calljob.CallJob"
 
 
 class Scheduler:
@@ -198,15 +204,54 @@ class Scheduler:
 
     def ensure_indexes(self):
         """
-        Create all nesessary indexes
+        Create all necessary indexes
         """
         self.logger.debug("Check indexes")
-        self.get_collection().create_index([("ts", 1)], partialFilterExpression={"s": "W"})
-        self.get_collection().create_index(
-            [("ts", 1), ("shard", 1)], partialFilterExpression={"s": "W"}
+        c = self.get_collection()
+        # The CallJob exclusion is expressed as a string range around
+        # CALLJOB_JCLS instead of $ne: $ne is not supported in
+        # partialFilterExpression on MongoDB 4.4 (CI test environment), only
+        # on newer servers (NOC runs MongoDB 9). If backporting to 4.4,
+        # keep this form; on 9+ it may be simplified to {"$ne": CALLJOB_JCLS}.
+        # Jobs without a key field are excluded: they are corrupt and are not
+        # protected by the unique constraint.
+        unique_jcls_key = IndexModel(
+            [(Job.ATTR_CLASS, 1), (Job.ATTR_KEY, 1)],
+            unique=True,
+            partialFilterExpression={
+                "$and": [
+                    {
+                        "$or": [
+                            {Job.ATTR_CLASS: {"$lt": CALLJOB_JCLS}},
+                            {Job.ATTR_CLASS: {"$gt": CALLJOB_JCLS}},
+                        ]
+                    },
+                    {Job.ATTR_KEY: {"$exists": True}},
+                ]
+            },
         )
-        self.get_collection().create_index([("jcls", 1)])
-        self.get_collection().create_index([("key", 1)])
+        if self.filter:
+            # Distributed mode: pending jobs are fetched by (shard, ts) slot query
+            ts_index = IndexModel(
+                [(Job.ATTR_SHARD, 1), (Job.ATTR_TS, 1)], partialFilterExpression={"s": Job.S_WAIT}
+            )
+            to_drop = ("ts_1", "ts_1_shard_1", "jcls_1")
+        else:
+            ts_index = IndexModel([(Job.ATTR_TS, 1)], partialFilterExpression={"s": Job.S_WAIT})
+            to_drop = ("ts_1_shard_1", "shard_1_ts_1", "jcls_1")
+        c.create_indexes(
+            [
+                ts_index,
+                unique_jcls_key,
+                IndexModel([(Job.ATTR_KEY, 1)]),
+            ]
+        )
+        # Mode may change between restarts: drop indexes not used by this mode
+        existing = {i["name"] for i in c.list_indexes()}
+        for name in to_drop:
+            if name in existing:
+                self.logger.info("Drop unused index %s", name)
+                c.drop_index(name)
         self.logger.debug("Indexes are ready")
 
     def get_query(self, q):
