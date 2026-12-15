@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CLI Errors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ class CLIError(NOCError):
     default_msg = "Unspecified CLI error"
 
 
-class CLIConnectionRefused(CLIError):
+class CLIConnectionRefused(CLIError, ConnectionRefusedError):
     default_code = ERR_CLI_CONNECTION_REFUSED
     default_msg = "Connection refused"
 
@@ -55,41 +55,41 @@ class CLISSHProtocolError(CLIError):
     default_msg = "SSH Protocol error"
 
 
-class CLIConnectionReset(CLIError):
+class CLIConnectionReset(CLIError, ConnectionResetError):
     default_code = ERR_CLI_CONNECTION_RESET
     default_msg = "Connection reset"
 
 
-class CLIStartTimeout(CLIError):
+class CLIStartTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_START_TIMEOUT
     default_msg = "Start timeout"
 
 
-class CLISetupTimeout(CLIError):
+class CLISetupTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_SETUP_TIMEOUT
     default_msg = "Setup timeout"
 
 
-class CLIUsernameTimeout(CLIError):
+class CLIUsernameTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_USERNAME_TIMEOUT
     default_msg = "Username timeout"
 
 
-class CLIPasswordTimeout(CLIError):
+class CLIPasswordTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_PASSWORD_TIMEOUT
     default_msg = "Password timeout"
 
 
-class CLISuperTimeout(CLIError):
+class CLISuperTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_SUPER_TIMEOUT
     default_msg = "Super timeout"
 
 
-class CLISuperUsernameTimeout(CLIError):
+class CLISuperUsernameTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_SUPER_USERNAME_TIMEOUT
     default_msg = "Super username timeout"
 
 
-class CLISuperPasswordTimeout(CLIError):
+class CLISuperPasswordTimeout(CLIError, TimeoutError):
     default_code = ERR_CLI_SUPER_PASSWORD_TIMEOUT
     default_msg = "Super password timeout"

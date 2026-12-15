@@ -63,7 +63,7 @@ class SNMP:
         default_code = ERR_SNMP_TIMEOUT
         default_msg = "SNMP Timeout"
 
-    class FatalTimeoutError(NOCError):
+    class FatalTimeoutError(NOCError, TimeoutError):
         default_code = ERR_SNMP_FATAL_TIMEOUT
         default_msg = "Fatal SNMP Timeout"
 

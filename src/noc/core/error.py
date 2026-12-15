@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Base Error class and error codes
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -100,7 +100,7 @@ ERR_AUTH_CRED_CHANGE = 10801
 
 
 class NOCError(Exception):
-    default_msg = None
+    default_msg: str | None = None
     default_code = ERR_UNKNOWN
 
     def __init__(self, msg=None, code=None) -> None:
