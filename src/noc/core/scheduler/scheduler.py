@@ -209,12 +209,9 @@ class Scheduler:
         self.logger.debug("Check indexes")
         c = self.get_collection()
         # The CallJob exclusion is expressed as a string range around
-        # CALLJOB_JCLS instead of $ne: $ne is not supported in
-        # partialFilterExpression on MongoDB 4.4 (CI test environment), only
-        # on newer servers (NOC runs MongoDB 9). If backporting to 4.4,
-        # keep this form; on 9+ it may be simplified to {"$ne": CALLJOB_JCLS}.
-        # Jobs without a key field are excluded: they are corrupt and are not
-        # protected by the unique constraint.
+        # CALLJOB_JCLS: $ne is not supported in partialFilterExpression
+        # (verified on MongoDB 9.0). Jobs without a key field are excluded:
+        # they are corrupt and are not protected by the unique constraint.
         unique_jcls_key = IndexModel(
             [(Job.ATTR_CLASS, 1), (Job.ATTR_KEY, 1)],
             unique=True,
