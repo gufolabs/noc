@@ -272,6 +272,7 @@ class Scheduler:
             n = self.run_pending()
         except Exception as e:
             self.logger.error("Failed to schedule next tasks: %s", e)
+            metrics[f"{self.name}_ticks_failed"] += 1
         self.apply_ops()
         return n
 
@@ -292,6 +293,10 @@ class Scheduler:
                     n = await executor.submit(self.scheduler_tick)
                 except Exception as e:
                     self.logger.error("Failed to execute scheduler tick: %s", e)
+                    metrics[f"{self.name}_ticks_failed"] += 1
+            else:
+                # Executor pool is saturated: this cycle is missed
+                metrics[f"{self.name}_ticks_skipped"] += 1
             dt = self.check_time - (perf_counter() - t0) * 1000
             if dt > 0:
                 if n:
@@ -431,6 +436,10 @@ class Scheduler:
                     for job in rjobs:
                         if job.is_retries_exceeded():
                             metrics[f"{self.name}_jobs_retries_exceeded"] += 1
+                        lag = int((now - job.attrs[Job.ATTR_TS]).total_seconds())
+                        if lag > 0:
+                            metrics[f"{self.name}_jobs_lagged"] += 1
+                            metrics[f"{self.name}_jobs_lag_seconds"] += lag
                         in_label = None
                         if config.features.forensic:
                             in_label = f"{job.attrs[Job.ATTR_CLASS]}:{job.attrs[Job.ATTR_KEY]}"
