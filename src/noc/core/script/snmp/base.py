@@ -59,7 +59,7 @@ PRIV_PROTO_MAP = {
 class SNMP:
     name = "snmp"
 
-    class TimeOutError(NOCError):
+    class TimeOutError(NOCError, TimeoutError):
         default_code = ERR_SNMP_TIMEOUT
         default_msg = "SNMP Timeout"
 
