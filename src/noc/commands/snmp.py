@@ -14,8 +14,9 @@ from pathlib import Path
 from time import perf_counter
 
 # Third-party modules
-from gufo.snmp import SnmpAuthError, SnmpSession, SnmpVersion
+from gufo.snmp import SnmpAuthError, SnmpVersion
 from gufo.snmp import SnmpError as GSNMPError
+from gufo.snmp.aio import SnmpSession
 from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
 # NOC modules

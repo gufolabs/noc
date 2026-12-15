@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BH endpoints
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ import asyncio
 # Third-party modules
 from fastapi import APIRouter
 from gufo.ping import Ping
-from gufo.snmp import SnmpSession
+from gufo.snmp.aio import SnmpSession
 from gufo.traceroute import Traceroute
 
 # NOC modules
