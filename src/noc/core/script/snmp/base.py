@@ -20,7 +20,7 @@ from gufo.snmp import (
 from gufo.snmp import (
     SnmpError as GSNMPError,
 )
-from gufo.snmp.aio import SnmpSession
+from gufo.snmp.sync import SnmpSession
 from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
 # NOC modules
@@ -33,7 +33,6 @@ from noc.core.error import (
     NOCError,
 )
 from noc.core.ioloop.udp import UDPSocket
-from noc.core.ioloop.util import run_sync
 from noc.core.log import PrefixLoggerAdapter
 from noc.core.mib import mib
 from noc.core.snmp.error import BAD_VALUE, TIMED_OUT, SNMPError
@@ -131,7 +130,7 @@ class SNMP:
             )
         return User(name=str(self.script.credentials["snmp_username"]))
 
-    async def get_session(self, version=None) -> SnmpSession:
+    def get_session(self, version=None) -> SnmpSession:
         if not self.socket:
             self.logger.debug("Create UDP Session")
             version = self._get_snmp_version(version)
@@ -151,7 +150,7 @@ class SNMP:
                 config["engine_id"] = self._get_engine_id()
             self.socket = SnmpSession(**config)
             try:
-                await self.socket.refresh()
+                self.socket.refresh()
             except TimeoutError as e:
                 raise self.SNMPError(code=TIMED_OUT) from e
         return self.socket
@@ -239,49 +238,6 @@ class SNMP:
         Return: eigther result scalar or dict of name -> value
         """
 
-        async def run():
-            address = self.script.credentials["address"]
-            self.logger.debug("[%s] SNMP GET %s", address, oids)
-            session = await self.get_session(version)
-            try:
-                data = await session.get_many(oids)
-            except TimeoutError as e:
-                if self.timeouts_limit:
-                    self.timeouts -= 1
-                    if not self.timeouts:
-                        raise self.FatalTimeoutError from e
-                raise self.TimeOutError from e
-            except SnmpAuthError as e:
-                self.logger.error("SNMPv3 Authentication error")
-                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
-            except NoSuchInstance as e:
-                self.logger.error("SNMP No Such Name")
-                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
-            except GSNMPError as e:
-                self.logger.error("SNMP error code %s", e)
-                raise self.SNMPError(code=str(e)) from e
-            # Render data if it has display hint
-            for k in data:
-                if isinstance(data[k], bytes):
-                    data[k] = mib.render(k, data[k], display_hints)
-            # Transform result to common format
-            if oid_map:
-                result = {}
-                for k, v in data.items():
-                    if k in oid_map:
-                        result[oid_map[k]] = v
-                    else:
-                        self.logger.error("[%s] Invalid oid %s returned in reply", address, k)
-            elif data:
-                result = data[oids[0]]
-            elif not strict_value:
-                return None
-            else:
-                # Device return empty varbinds, perhaps need more info
-                raise SNMPError(code=BAD_VALUE, oid=oids)
-            self.logger.debug("[%s] GET result: %r", address, result)
-            return result
-
         if raw_varbinds:
             msg = "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
             raise NotImplementedError(msg)
@@ -297,7 +253,48 @@ class SNMP:
             raise ValueError(msg)
         if display_hints is None:
             display_hints = self._get_display_hints()
-        return run_sync(run())
+
+        address = self.script.credentials["address"]
+        self.logger.debug("[%s] SNMP GET %s", address, oids)
+        session = self.get_session(version)
+        try:
+            data = session.get_many(oids)
+        except TimeoutError as e:
+            if self.timeouts_limit:
+                self.timeouts -= 1
+                if not self.timeouts:
+                    raise self.FatalTimeoutError from e
+            raise self.TimeOutError from e
+        except SnmpAuthError as e:
+            self.logger.error("SNMPv3 Authentication error")
+            raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+        except NoSuchInstance as e:
+            self.logger.error("SNMP No Such Name")
+            raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
+        except GSNMPError as e:
+            self.logger.error("SNMP error code %s", e)
+            raise self.SNMPError(code=str(e)) from e
+        # Render data if it has display hint
+        for k in data:
+            if isinstance(data[k], bytes):
+                data[k] = mib.render(k, data[k], display_hints)
+        # Transform result to common format
+        if oid_map:
+            result = {}
+            for k, v in data.items():
+                if k in oid_map:
+                    result[oid_map[k]] = v
+                else:
+                    self.logger.error("[%s] Invalid oid %s returned in reply", address, k)
+        elif data:
+            result = data[oids[0]]
+        elif not strict_value:
+            return None
+        else:
+            # Device return empty varbinds, perhaps need more info
+            raise SNMPError(code=BAD_VALUE, oid=oids)
+        self.logger.debug("[%s] GET result: %r", address, result)
+        return result
 
     def set(self, *args):
         """Perform SNMP GET request by gufo_snmp library
@@ -318,33 +315,31 @@ class SNMP:
             timeout: Timeout for SNMP Response
         """
 
-        async def run(filter: Callable):
-            address = self.script.credentials["address"]
-            self.logger.debug("[%s] SNMP COUNT %s", address, oid)
-            session = await self.get_session(version)
-            result = 0
-            oids_iter = session.getnext(oid)
-            if self.script.has_snmp_bulk():
-                oids_iter = session.getbulk(oid, max_repetitions=self.get_max_repetitions())
-            try:
-                async for oid_, v in oids_iter:
-                    if filter(oid_, v):
-                        result += 1
-            except TimeoutError as e:
-                raise self.TimeOutError from e
-            except SnmpAuthError as e:
-                self.logger.error("SNMPv3 Authentication error")
-                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
-            except NoSuchInstance as e:
-                self.logger.error("SNMP No Such Name")
-                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
-            except GSNMPError as e:
-                self.logger.error("SNMP error code %s", str(e))
-                raise self.SNMPError(code=str(e)) from e
-            self.logger.debug("[%s] COUNT result: %s", address, result)
-            return result
-
-        return run_sync(run(filter or (lambda x, y: True)))
+        filter = filter or (lambda x, y: True)
+        address = self.script.credentials["address"]
+        self.logger.debug("[%s] SNMP COUNT %s", address, oid)
+        session = self.get_session(version)
+        result = 0
+        oids_iter = session.getnext(oid)
+        if self.script.has_snmp_bulk():
+            oids_iter = session.getbulk(oid, max_repetitions=self.get_max_repetitions())
+        try:
+            for oid_, v in oids_iter:
+                if filter(oid_, v):
+                    result += 1
+        except TimeoutError as e:
+            raise self.TimeOutError from e
+        except SnmpAuthError as e:
+            self.logger.error("SNMPv3 Authentication error")
+            raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+        except NoSuchInstance as e:
+            self.logger.error("SNMP No Such Name")
+            raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
+        except GSNMPError as e:
+            self.logger.error("SNMP error code %s", str(e))
+            raise self.SNMPError(code=str(e)) from e
+        self.logger.debug("[%s] COUNT result: %s", address, result)
+        return result
 
     def get_max_repetitions(self, max_repetitions: int | None = None) -> int | None:
         """Return max_repetition on SNMP Bulk Request"""
@@ -393,56 +388,55 @@ class SNMP:
             result in list of tuples (name, value)
         """
 
-        async def run(max_retries, filter):
-            address = self.script.credentials["address"]
-            self.logger.debug(
-                "[%s] SNMP GETNEXT%s %s",
-                address,
-                "(With Bulk)" if bulk else "",
-                oid,
-            )
-            session = await self.get_session(version)
-            oids_iter = session.getnext(oid)
-            if bulk:
-                oids_iter = session.getbulk(
-                    oid, max_repetitions=self.get_max_repetitions(max_repetitions)
-                )
-            result = []
-            while True:
-                try:
-                    async for oid_, v in oids_iter:
-                        if not filter(oid_, v):
-                            continue
-                        if isinstance(v, bytes):
-                            v = mib.render(oid_, v, display_hints)
-                        result.append((oid_, v))
-                        if only_first:
-                            break
-                        if max_records and len(result) >= max_records:
-                            break
-                    self.logger.debug("[%s] GETNEXT result: %s", address, result)
-                    return result
-                except TimeoutError as e:
-                    if not max_retries:
-                        raise self.TimeOutError from e
-                    max_retries -= 1
-                except SnmpAuthError as e:
-                    self.logger.error("SNMPv3 Authentication error")
-                    raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
-                except NoSuchInstance as e:
-                    self.logger.error("SNMP No Such Name")
-                    raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
-                except GSNMPError as e:
-                    self.logger.error("SNMP error code %s", str(e))
-                    raise self.SNMPError(code=str(e)) from e
-
         if raw_varbinds:
             msg = "`raw_varbinds` parameter is not supported in gufo SNMP implementation."
             raise NotImplementedError(msg)
         bulk = self.script.has_snmp_bulk() if bulk is None else bulk
         if display_hints is None:
             display_hints = self._get_display_hints()
-        return run_sync(run(max_retries, filter or (lambda x, y: True)))
+
+        filter = filter or (lambda x, y: True)
+        address = self.script.credentials["address"]
+        self.logger.debug(
+            "[%s] SNMP GETNEXT%s %s",
+            address,
+            "(With Bulk)" if bulk else "",
+            oid,
+        )
+        session = self.get_session(version)
+        oids_iter = session.getnext(oid)
+        if bulk:
+            oids_iter = session.getbulk(
+                oid, max_repetitions=self.get_max_repetitions(max_repetitions)
+            )
+        result = []
+        while True:
+            try:
+                for oid_, v in oids_iter:
+                    if not filter(oid_, v):
+                        continue
+                    if isinstance(v, bytes):
+                        v = mib.render(oid_, v, display_hints)
+                    result.append((oid_, v))
+                    if only_first:
+                        break
+                    if max_records and len(result) >= max_records:
+                        break
+                self.logger.debug("[%s] GETNEXT result: %s", address, result)
+                return result
+            except TimeoutError as e:
+                if not max_retries:
+                    raise self.TimeOutError from e
+                max_retries -= 1
+            except SnmpAuthError as e:
+                self.logger.error("SNMPv3 Authentication error")
+                raise self.SNMPError(code=ERR_SNMP_AUTH_FAILED) from e
+            except NoSuchInstance as e:
+                self.logger.error("SNMP No Such Name")
+                raise self.SNMPError(code=ERR_SNMP_NO_SUCH_NAME) from e
+            except GSNMPError as e:
+                self.logger.error("SNMP error code %s", str(e))
+                raise self.SNMPError(code=str(e)) from e
 
     def get_table(self, oid, community_suffix=None, cached=False, display_hints=None):
         """GETNEXT wrapper. Returns a hash of <index> -> <value>"""
@@ -578,14 +572,10 @@ class SNMP:
 
     def get_engine_id(self, *args):
         """Getting SNMPv3 EngineId from address"""
-
-        async def run():
-            address = self.script.credentials["address"]
-            self.logger.debug("[%s] SNMP GET EngineID", address)
-            session = await self.get_session(SNMP_v3)
-            try:
-                return session.get_engine_id()
-            except self.TimeOutError:
-                return None
-
-        return run_sync(run())
+        address = self.script.credentials["address"]
+        self.logger.debug("[%s] SNMP GET EngineID", address)
+        session = self.get_session(SNMP_v3)
+        try:
+            return session.get_engine_id()
+        except self.TimeOutError:
+            return None
