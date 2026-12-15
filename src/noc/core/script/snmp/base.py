@@ -151,7 +151,7 @@ class SNMP:
             self.socket = SnmpSession(**config)
             try:
                 self.socket.refresh()
-            except TimeoutError as e:
+            except (TimeoutError, BlockingIOError) as e:
                 raise self.SNMPError(code=TIMED_OUT) from e
         return self.socket
 
