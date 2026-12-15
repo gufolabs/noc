@@ -262,7 +262,8 @@ class ActivatorAPI(JSONRPCAPI):
             Result as a string, or None, when no response
         """
         # Third-party modules
-        from gufo.snmp import SnmpError, SnmpSession, SnmpVersion
+        from gufo.snmp import SnmpError, SnmpVersion
+        from gufo.snmp.aio import SnmpSession
         from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
         auth_proto_map = {"SHA": Sha1Key, "MD5": Md5Key}

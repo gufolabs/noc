@@ -15,12 +15,12 @@ from typing import Any
 from gufo.snmp import (
     NoSuchInstance,
     SnmpAuthError,
-    SnmpSession,
     SnmpVersion,
 )
 from gufo.snmp import (
     SnmpError as GSNMPError,
 )
+from gufo.snmp.aio import SnmpSession
 from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
 # NOC modules

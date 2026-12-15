@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP checker
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ from typing import Any
 # Third-party modules
 from gufo.snmp import SnmpAuthError, SnmpVersion
 from gufo.snmp import SnmpError as GSNMPError
-from gufo.snmp.async_client import SnmpSession
+from gufo.snmp.aio import SnmpSession
 from gufo.snmp.user import Aes128Key, DesKey, KeyType, Md5Key, Sha1Key, User
 
 # NOC modules
