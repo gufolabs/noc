@@ -17,11 +17,25 @@ from typing import Any
 from noc.core.comp import smart_text
 from noc.core.debug import error_report
 from noc.core.log import PrefixLoggerAdapter
+from noc.core.perf import metrics
 from noc.core.span import Span
 
 from .error import RetryAfter
 
 logger = logging.getLogger(__name__)
+
+
+def status_metric_name(name: str, status: str) -> str:
+    """
+    Build the completion metric name for a job run status
+
+    Args:
+        name: Scheduler name
+        status: Job run status code (one of Job.E_*)
+    Returns:
+        Metric name, e.g. "scheduler_jobs_failed"
+    """
+    return f"{name}_jobs_{Job.STATUS_MAP.get(status, status).lower()}"
 
 
 class Job:
@@ -181,6 +195,9 @@ class Job:
             elif ds is not None:
                 self.logger.info("Cannot dereference")
                 status = self.E_DEREFERENCE
+            # Count completion for every job class (rescheduled and one-shot):
+            # this is the single point where the final status is known
+            metrics[status_metric_name(self.scheduler.name, status)] += 1
             self.duration = perf_counter() - self.start_time
             self.logger.info(
                 "Completed. Status: %s (%.2fms)",
