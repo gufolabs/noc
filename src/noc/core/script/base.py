@@ -462,11 +462,11 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                     )
                 else:
                     return r
-            except TimeoutError as e:
+            except self.snmp.TimeOutError as e:
                 self.logger.info("SNMP timeout. Passing to next method")
                 if access_preference == "S*":
                     self.logger.info("Last S method break by timeout.")
-                    raise TimeoutError from e
+                    raise self.snmp.TimeOutError from e
             except NotImplementedError:
                 self.logger.debug(
                     "Access method '%s' is not implemented. Passing to next method", m
@@ -740,7 +740,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         """Check object responses to oid"""
         try:
             return bool(self.snmp.get(oid))
-        except TimeoutError:
+        except self.snmp.TimeOutError:
             return False
 
     def get_timeout(self):

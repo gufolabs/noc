@@ -25,7 +25,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
         s = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         oid = self.snmp.get(mib["SNMPv2-MIB::sysObjectID.0"], cached=True)
         if oid == "":
-            raise TimeoutError  # Fallback to CLI
+            raise self.snmp.TimeOutError  # Fallback to CLI
         if ", " in oid:
             oid = oid[1:-1].replace(", ", ".")
         if oid[-3:] == "2.4":
@@ -41,7 +41,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
             # 4626-Style OID
             v = self.snmp.get(oid + ".100.1.3.0", cached=True)
             if v == "":
-                raise TimeoutError  # Fallback to CLI
+                raise self.snmp.TimeOutError  # Fallback to CLI
         if self.rx_sys_4.search(s):
             return self.get_version_4xxx(s, v)
         return self.get_version_35xx("System description : " + s, v)
