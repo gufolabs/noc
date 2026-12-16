@@ -43,7 +43,7 @@ class Script(BaseGetVersion[VectorLambdaProfile]):
                 "version": version,
                 "attributes": {"Serial Number": serial},
             }
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise NotImplementedError from e
 
     def execute_cli(self, **kwargs) -> GetVersion:

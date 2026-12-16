@@ -46,7 +46,7 @@ class Script(BaseGetVersion[PlanarSDO3000Profile]):
                     "HW version": hw_ver.strip("\x00"),
                 },
             }
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs) -> GetVersion:

@@ -53,7 +53,7 @@ class Script(BaseGetVersion[EltexPONProfile]):
                             "Serial Number": serial
                             }
                         }
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

@@ -70,7 +70,7 @@ class Script(BaseGetVersion[ZyxelZyNOSProfile]):
             or "Serial Number" not in attributes
         ):
             if self.has_snmp():
-                with suppress(self.snmp.TimeOutError):
+                with suppress(TimeoutError):
                     platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                     if r["platform"] == "Unsupported":
                         r["platform"] = platform
@@ -90,7 +90,7 @@ class Script(BaseGetVersion[ZyxelZyNOSProfile]):
                             attributes["Serial Number"] = fwser
                     else:
                         self.logger.error("Cannot find base OID for model '%s'", platform)
-                        raise self.snmp.TimeOutError  # Fallback to CLI
+                        raise TimeoutError  # Fallback to CLI
 
         if attributes:
             r["attributes"] = attributes

@@ -55,7 +55,7 @@ class Script(BaseGetPortchannel[PlanetWGSDProfile]):
                             "members": members,
                             })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
             """
 

@@ -26,7 +26,7 @@ class Script(BaseGetInterfaceStatus[DLinkDxSCiscoCLIProfile]):
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         # Not tested. Must be identical in different vendors
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 # IF-MIB::ifName, IF-MIB::ifOperStatus
                 for n, s in self.snmp.join_tables("1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"):

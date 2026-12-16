@@ -31,7 +31,7 @@ class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         r = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for i, n, s, d, m in self.join_four_tables(
                     self.snmp,
                     "1.3.6.1.2.1.2.2.1.2",

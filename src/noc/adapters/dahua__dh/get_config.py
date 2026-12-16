@@ -10,6 +10,7 @@ from contextlib import suppress
 
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
+from noc.core.script.http.base import HTTPError
 
 from .profile import DahuaDHProfile
 
@@ -40,7 +41,7 @@ class Script(BaseGetConfig[DahuaDHProfile]):
         ptz = ""
         if not self.is_rvi:
             # Ptz check
-            with suppress(self.http.HTTPError):
+            with suppress(HTTPError):
                 ptz = self.http.get("/cgi-bin/configManager.cgi?action=getConfig&name=Ptz")
         users_info = self.http.get("/cgi-bin/userManager.cgi?action=getUserInfoAll")
 

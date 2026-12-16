@@ -38,7 +38,7 @@ class Script(BaseGetInterfaces[ProscendSHDSLProfile]):
         mac = []
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for v in self.snmp.getnext("1.3.6.1.2.1.2.2.1.1", cached=True):
                     i = v[1]
                     name = self.snmp.get(mib["IF-MIB::ifDescr", i])

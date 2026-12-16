@@ -54,7 +54,7 @@ class Script(BaseGetSwitchport[HP1910Profile]):
 
         # Try snmp first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 interface_status = {}
                 for s in self.scripts.get_interface_status():
                     interface_status[s["interface"]] = s["status"]

@@ -44,7 +44,7 @@ class Script(BaseGetInterfaceStatus[EltexPONProfile]):
                             "status": int(s) == 1
                             })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

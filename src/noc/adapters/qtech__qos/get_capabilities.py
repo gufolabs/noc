@@ -37,5 +37,5 @@ class Script(BaseGetCapabilities[QtechQOSProfile]):
             r = self.snmp.get(mib["LLDP-MIB::lldpStatsRemTablesInserts", 0])
             if r:
                 return True
-        except self.snmp.TimeOutError:
+        except TimeoutError:
             return False

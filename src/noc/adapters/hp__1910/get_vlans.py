@@ -35,7 +35,7 @@ class Script(BaseGetVlans[HP1910Profile]):
                         "name": name
                         })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

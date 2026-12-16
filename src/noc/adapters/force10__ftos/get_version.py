@@ -55,7 +55,7 @@ class Script(BaseGetVersion[Force10FTOSProfile]):
 
     def execute(self) -> GetVersion:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 match = self.re_search(self.rx_snmp_ver, v)
                 version = match.group("version")
@@ -65,7 +65,7 @@ class Script(BaseGetVersion[Force10FTOSProfile]):
                     v = self.snmp.get("1.3.6.1.4.1.6027.3.1.1.1.1.0")
                     # F10-CHASSIS-MIB seems to be unsupported on C-series
                     if v == "":
-                        raise self.snmp.TimeOutError  # Fallback to CLI
+                        raise TimeoutError  # Fallback to CLI
                     platform = F10_CHASSIS[int(v)]
                 return {"vendor": "Force10", "platform": platform, "version": version}
 

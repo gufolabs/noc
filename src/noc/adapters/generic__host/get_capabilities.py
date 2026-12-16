@@ -14,7 +14,6 @@ from contextlib import suppress
 from noc.core.adapters.get_capabilities import Any, BaseGetCapabilities
 from noc.core.mib import mib
 from noc.core.script.base import BaseScript
-from noc.core.script.snmp.base import SNMP
 from noc.core.snmp.error import SNMPError
 from noc.core.snmp.version import SNMP_v1, SNMP_v2c, SNMP_v3
 from noc.core.text import filter_non_printable
@@ -41,7 +40,7 @@ def false_on_snmp_error(f):
         # fmt: off
         try:
             return f(*args, **kwargs)
-        except (SNMPError, SNMP.TimeOutError):
+        except (SNMPError, TimeoutError):
             return False
         # fmt: on
 
@@ -83,7 +82,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
         """
         Check SNMP GET response to oid
         """
-        with suppress(self.snmp.TimeOutError, SNMPError):
+        with suppress(TimeoutError, SNMPError):
             r = self.snmp.get(oid, version=version)
             if r is not None and oid == mib["SNMPv2-MIB::sysObjectID", 0]:
                 # For EnterpriseID Caps
@@ -99,7 +98,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
         try:
             r = self.snmp.getnext(oid, bulk=bulk, only_first=only_first, version=version)
             return r and any(r)
-        except (self.snmp.TimeOutError, SNMPError):
+        except (TimeoutError, SNMPError):
             return False
         # fmt: on
 
@@ -318,7 +317,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
         Returns EnterpriseID number from sysObjectID
         """
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError, SNMPError):
+            with suppress(TimeoutError, SNMPError):
                 r = getattr(self, "_ent_id", None)
                 if r is None:
                     r = self.snmp.get(mib["SNMPv2-MIB::sysObjectID", 0], version=version)

@@ -26,7 +26,7 @@ class Script(BaseGetVlans[SupertelK2XProfile]):
         r = []
         # Try snmp first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r.extend(
                     {"vlan_id": vlan, "name": name}
                     for vlan, name in self.snmp.join_tables(

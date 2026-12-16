@@ -18,5 +18,5 @@ class Script(BaseGetSNMPGet[GenericHostProfile]):
     def execute(self, oid):
         try:
             return self.snmp.get(oid)
-        except self.snmp.TimeOutError:
+        except TimeoutError:
             return None

@@ -40,7 +40,7 @@ class Script(BaseGetVersion[CiscoIOSXRProfile]):
 
     def execute(self) -> GetVersion:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
                 match = self.rx_snmp_ver.search(v)
                 if not match:

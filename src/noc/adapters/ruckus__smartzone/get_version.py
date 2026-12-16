@@ -21,7 +21,7 @@ class Script(BaseGetVersion[RuckusSmartZoneProfile]):
     def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 serial = self.snmp.get("1.3.6.1.4.1.25053.1.4.1.1.1.15.13.0", cached=True)
                 return {

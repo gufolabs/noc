@@ -43,7 +43,7 @@ class Script(BaseGetVlans[QtechQSWProfile]):
                         "name": name
                         })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

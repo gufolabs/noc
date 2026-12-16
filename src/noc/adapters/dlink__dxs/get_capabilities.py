@@ -46,7 +46,7 @@ class Script(BaseGetCapabilities[DLinkDxSProfile]):
             r = self.snmp.get("1.0.8802.1.1.2.1.2.2.0")
             if r:
                 return True
-        except self.snmp.TimeOutError:
+        except TimeoutError:
             return False
 
     @false_on_cli_error

@@ -21,7 +21,7 @@ class Script(BaseGetInterfaceStatus[RotekRTBSProfile]):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for i, n, s in self.snmp.join(["1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.2.2.1.8"]):
                     iface = n
                     if interface is not None:

@@ -22,7 +22,7 @@ class Script(BaseGetIfIndex[HP1910Profile]):
     def execute(self, interface):
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 interface = interface.replace("Gi ", "GigabitEthernet")
                 interface = interface.replace("Vl ", "Vlan-interface")
                 for iface in self.snmp.get_tables(["1.3.6.1.2.1.31.1.1.1.1"], bulk=True):

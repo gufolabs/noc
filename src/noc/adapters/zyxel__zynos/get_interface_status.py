@@ -27,7 +27,7 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSProfile]):
 
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 if interface is None:
                     # Get all interfaces

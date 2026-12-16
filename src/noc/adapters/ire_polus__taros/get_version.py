@@ -36,5 +36,5 @@ class Script(BaseGetVersion[IREPolusTarosProfile]):
                 "version": version,
                 "attributes": {"Serial Number": serial, "HW version": hw_ver},
             }
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.NotSupportedError from e

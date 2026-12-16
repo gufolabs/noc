@@ -25,7 +25,7 @@ class Script(BaseGetCapabilities[RotekRTBSv1Profile]):
         Returns EnterpriseID number from sysObjectID
         """
         if self.credentials.get("snmp_ro"):
-            with suppress(self.snmp.TimeOutError, SNMPError):
+            with suppress(TimeoutError, SNMPError):
                 r = self.snmp.get(mib["SNMPv2-MIB::sysORID", 4], version=version)
                 if r is None:
                     r = getattr(self, "_ent_id", None)

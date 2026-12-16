@@ -7,6 +7,7 @@
 
 # NOC modules
 from noc.core.adapters.get_discovery_id import BaseGetDiscoveryID, GetDiscoveryID
+from noc.core.snmp.error import SNMPError
 
 from .profile import GenericHostProfile
 
@@ -26,7 +27,7 @@ class Script(BaseGetDiscoveryID[GenericHostProfile]):
                 self.CLISyntaxError,
                 self.NotSupportedError,
                 self.UnexpectedResultError,
-                self.snmp.SNMPError,
+                SNMPError,
             )
             # Get Chassis Id
             with self.ignored_exceptions(x_list):

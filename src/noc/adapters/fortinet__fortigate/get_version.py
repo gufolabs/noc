@@ -23,7 +23,7 @@ class Script(BaseGetVersion[FortinetFortigateProfile]):
     rx_snmp_ver = re.compile(r"(?P<platform>\S+)\ (?P<version>\S+)")
 
     def execute_snmp(self) -> GetVersion:
-        with suppress(self.snmp.TimeOutError):
+        with suppress(TimeoutError):
             serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.1", cached=True)
             v = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
             match = self.re_search(self.rx_snmp_ver, v)

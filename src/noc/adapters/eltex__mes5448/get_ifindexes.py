@@ -23,7 +23,7 @@ class Script(BaseGetIfindexes[EltexMES5448Profile]):
         r = {}
         unknown_interfaces = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for oid, name in self.snmp.getnext(mib["IF-MIB::ifName"]):
                     try:
                         v = self.profile.convert_interface_name(name)

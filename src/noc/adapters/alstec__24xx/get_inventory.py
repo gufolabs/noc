@@ -10,6 +10,7 @@ from contextlib import suppress
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
+from noc.core.snmp.error import SNMPError
 
 from .profile import Alstec24xxProfile
 
@@ -64,7 +65,7 @@ class Script(BaseGetInventory[Alstec24xxProfile]):
         # PUM (control and monitoring module)
         # BP (battery pack module)
         v = None
-        with suppress(self.snmp.SNMPError):
+        with suppress(SNMPError):
             v = self.snmp.get("1.3.6.1.4.1.27142.1.2.45.1.4.9.0")
         if v:
             r += [
@@ -136,7 +137,7 @@ class Script(BaseGetInventory[Alstec24xxProfile]):
         }
         if serial and len(serial) > 5:
             r["serial"] = serial
-        with suppress(self.snmp.SNMPError):
+        with suppress(SNMPError):
             revision = self.snmp.get("1.3.6.1.4.1.27142.1.1.1.1.1.14.0")
             if revision:
                 r["revision"] = revision

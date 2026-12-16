@@ -27,7 +27,7 @@ class Script(BaseGetChassisID[PlanetWGSDProfile]):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 macs = set()
                 for v in self.snmp.getnext(mib["IF-MIB::ifPhysAddress"]):
                     macs.add(int(MAC(v[1])))

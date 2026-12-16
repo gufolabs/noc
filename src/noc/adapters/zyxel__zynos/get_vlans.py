@@ -23,7 +23,7 @@ class Script(BaseGetVlans[ZyxelZyNOSProfile]):
 
     def execute(self) -> list[GetVlansItem]:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 for i, vid, name in self.snmp.join(
                     ["1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"]

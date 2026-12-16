@@ -28,7 +28,7 @@ class Script(BaseGetCapabilities[QtechQFCProfile]):
         """
         if self.credentials.get("snmp_ro"):
             for value in self.CHECK_OID:
-                with suppress(self.snmp.TimeOutError, SNMPError):
+                with suppress(TimeoutError, SNMPError):
                     r = self.snmp.get(oid + value, version=version)
                     return r is not None
         return False

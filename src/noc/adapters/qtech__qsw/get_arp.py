@@ -48,7 +48,7 @@ class Script(BaseGetARP[QtechQSWProfile]):
                             "interface": iface,
                             })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

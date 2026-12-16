@@ -22,7 +22,7 @@ class Script(BaseGetVlans[EltexMES5448Profile]):
         r = []
         # Try snmp first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r.extend(
                     {"vlan_id": vlan, "name": name}
                     for vlan, name in self.snmp.join_tables(

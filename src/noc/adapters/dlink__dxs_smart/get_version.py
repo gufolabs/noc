@@ -35,7 +35,7 @@ class Script(BaseGetVersion[DLinkDxSSmartProfile]):
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
             match = self.rx_snmp_ver.search(v)
             r["platform"] = match.group("platform")
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.NotSupportedError from e
         try:
             s = self.cli("show switch", cached=True)

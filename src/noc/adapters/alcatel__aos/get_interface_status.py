@@ -25,7 +25,7 @@ class Script(BaseGetInterfaceStatus[AlcatelAOSProfile]):
 
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 # IF-MIB::ifName, IF-MIB::ifOperStatus
                 for i, n, s in self.snmp.join([mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]]):

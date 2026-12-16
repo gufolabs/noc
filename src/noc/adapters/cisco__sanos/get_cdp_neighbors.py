@@ -29,7 +29,7 @@ class Script(BaseGetCDPNeighbors[CiscoSANOSProfile]):
         # Get neighbors
         neighbors = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 res = {}
                 vif = self.snmp.get_table("1.3.6.1.2.1.31.1.1.1.1")
                 r = self.snmp.getnext(self.oid_cdp)

@@ -12,6 +12,7 @@ from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.comp import smart_text
 from noc.core.mib import mib
 from noc.core.script.cli.error import CLIError
+from noc.core.snmp.error import SNMPError
 
 from .profile import HuaweiVRPProfile
 
@@ -107,7 +108,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
         """
         Extended detect platfrom name for old releases
         """
-        with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
+        with suppress(TimeoutError, SNMPError):
             r = self.snmp.getnext(
                 mib["HUAWEI-ENTITY-EXTENT-MIB::hwEntityBomEnDesc"], only_first=True
             )
@@ -121,7 +122,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
         r = []
         if self.has_snmp_access():
             # Trying SNMP
-            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
+            with suppress(TimeoutError, SNMPError):
                 for oid, x in self.snmp.getnext(mib["ENTITY-MIB::entPhysicalSerialNum"]):
                     if not x:
                         continue
@@ -148,7 +149,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
         r = []
         if self.has_snmp_access():
             # Trying SNMP
-            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
+            with suppress(TimeoutError, SNMPError):
                 for oid, x in self.snmp.getnext(mib["HUAWEI-SYS-MAN-MIB::hwPatchVersion", 0]):
                     if not x:
                         continue
@@ -217,7 +218,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
         # fmt: off
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
-        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+        except (TimeoutError, SNMPError) as e:
             raise NotImplementedError from e
         # fmt: on
         platform, version, image = self.parse_version(v)

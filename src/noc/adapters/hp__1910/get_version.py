@@ -38,7 +38,7 @@ class Script(BaseGetVersion[HP1910Profile]):
     def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 vendor = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.12.1", cached=True)
                 version = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
                 bootprom = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.9.1", cached=True)

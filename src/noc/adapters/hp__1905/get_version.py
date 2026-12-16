@@ -21,7 +21,7 @@ class Script(BaseGetVersion[HP1905Profile]):
     def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 plat = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 plat = plat.split(" ")
                 platform = plat[1]

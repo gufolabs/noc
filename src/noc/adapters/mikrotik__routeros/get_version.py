@@ -11,6 +11,7 @@ import re
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import MikroTikRouterOSProfile
 
@@ -57,7 +58,7 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
     def execute_snmp(self) -> GetVersion:
         try:
             p = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
-        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+        except (TimeoutError, SNMPError) as e:
             raise NotImplementedError from e
 
         match = self.rx_platform_snmp.search(p)

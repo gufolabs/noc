@@ -133,7 +133,7 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
 
                 return [{"interfaces": interfaces}]
 
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass  # Fallback to CLI
         """
 
