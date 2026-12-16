@@ -12,6 +12,7 @@ from contextlib import suppress
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 from noc.core.text import parse_kv
 
 from .profile import QtechQSW2800Profile
@@ -131,7 +132,7 @@ class Script(BaseGetVersion[QtechQSW2800Profile]):
 
     def fix_hw_serial(self):
         serial, hw_ver = None, None
-        with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
+        with suppress(TimeoutError, SNMPError):
             serial = self.snmp.get(mib["1.3.6.1.4.1.27514.1.1.1.1.1.4.0"])
             hw_ver = self.snmp.get(mib["1.3.6.1.4.1.27514.1.1.1.1.1.6.0"])
         return serial, hw_ver

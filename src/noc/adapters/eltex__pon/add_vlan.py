@@ -39,7 +39,7 @@ class Script(BaseAddVlan[EltexPONProfile]):
                             binports = binports + '0'
                     # TODO: bin_to_hex
                     self.snmp.set(oid, self.bin_to_hex(binports))
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

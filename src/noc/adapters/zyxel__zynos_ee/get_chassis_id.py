@@ -26,7 +26,7 @@ class Script(BaseGetChassisID[ZyxelZyNOSEEProfile]):
     def execute(self):
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 mac = self.snmp.get("1.3.6.1.2.1.17.1.1.0", cached=True)
                 return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 

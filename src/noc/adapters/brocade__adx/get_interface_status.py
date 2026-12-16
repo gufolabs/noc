@@ -22,7 +22,7 @@ class Script(BaseGetInterfaceStatus[BrocadeADXProfile]):
 
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.snmp and self.access_profile.snmp_ro:
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 for n, s in self.snmp.join_tables("1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"):
                     r.append({"interface": n, "status": int(s) == 1})

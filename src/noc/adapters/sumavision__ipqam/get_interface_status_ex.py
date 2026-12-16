@@ -7,6 +7,7 @@
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
+from noc.core.snmp.error import SNMPError
 
 from .profile import SumavisionIPQAMProfile
 
@@ -40,7 +41,7 @@ class Script(BaseGetInterfaceStatusEx[SumavisionIPQAMProfile]):
                     m_ostatus = True
                 else:
                     m_ostatus = False
-            except self.snmp.SNMPError:
+            except SNMPError:
                 m_ostatus = False
             result.append(
                 {

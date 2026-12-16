@@ -33,7 +33,7 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
     def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
                 platform = platform.split(".")[-1]
                 platform = self.platforms.get(platform.split(")")[0])

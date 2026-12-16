@@ -42,7 +42,7 @@ class Script(BaseGetInterfaceStatus[_3Com4500Profile]):
                                 "status": int(s) == 1
                                 })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
 
         """

@@ -39,7 +39,7 @@ class Script(BaseGetSwitchport[SupertelK2XProfile]):
 
         # Try snmp first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 iface_name = {}
                 iface_descr = {}
                 interface_status = {}

@@ -100,7 +100,7 @@ class Script(BaseGetSwitchport[HP1905Profile]):
                     "1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.31.1.1.1.18"
                 ):
                     port_descr.update({iface: description})
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 time.sleep(2)
                 port_descr = {}
                 try:
@@ -108,11 +108,11 @@ class Script(BaseGetSwitchport[HP1905Profile]):
                         "1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.2.2.1.2"
                     ):
                         port_descr.update({iface: description})
-                except self.snmp.TimeOutError as e:
+                except TimeoutError as e:
                     msg = "Not implemented"
                     raise Exception(msg) from e
 
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 swp = {}
                 write = False

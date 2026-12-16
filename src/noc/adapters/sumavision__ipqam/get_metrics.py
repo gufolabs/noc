@@ -12,6 +12,7 @@ import re
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.adapters.generic__host.get_metrics import metrics
 from noc.core.adapters.get_metrics import IGetMetrics
+from noc.core.snmp.error import SNMPError
 
 
 class Script(GetMetricsScript):
@@ -165,7 +166,7 @@ class Script(GetMetricsScript):
                     m_ostatus = 1
                 else:
                     m_ostatus = 0
-            except self.snmp.SNMPError:
+            except SNMPError:
                 m_ostatus = -1
 
             self.set_metric(
@@ -200,7 +201,7 @@ class Script(GetMetricsScript):
                     f"1.3.6.1.4.1.32285.2.2.10.3008.4.6.1.18.1.1.{channel}.{index}"
                 )
                 input = float(input.rstrip("Mbps"))
-            except self.snmp.SNMPError:
+            except SNMPError:
                 input = 0
             self.set_metric(
                 id=("Multicast | Group | Bitrate | In", [f"noc::interface::{channel}/{mname}"]),
@@ -234,7 +235,7 @@ class Script(GetMetricsScript):
                     f"1.3.6.1.4.1.32285.2.2.10.3008.5.6.1.24.1.1.{channel}.{index}"
                 )
                 input = float(input.rstrip("Mbps"))
-            except self.snmp.SNMPError:
+            except SNMPError:
                 input = 0
             self.set_metric(
                 id=("Multicast | Group | Bitrate | Out", [f"noc::interface::{channel}/{mname}"]),

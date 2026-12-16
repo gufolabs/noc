@@ -71,7 +71,7 @@ class Script(BaseGetInterfaces[ExtremeXOSProfile]):
                     if match:
                         vv = match.group("port")
                         ifidxs[vv] = int(oid.split(".")[-1])
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 ifidxs = {}
         # Get port-to-vlan mappings
         switchports = {}  # interface -> (untagged, tagged)

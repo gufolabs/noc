@@ -21,7 +21,7 @@ class Script(BaseGetVersion[TelindusSHDSLProfile]):
     def execute(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 c = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 v = c.split("$")
                 pr = v[1].split()

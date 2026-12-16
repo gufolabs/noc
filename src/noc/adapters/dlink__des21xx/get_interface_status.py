@@ -39,7 +39,7 @@ class Script(BaseGetInterfaceStatus[DLinkDES21xxProfile]):
                     n = self.snmp.get("1.3.6.1.2.1.31.1.1.1.1.%d" % int(interface))
                     s = self.snmp.get("1.3.6.1.2.1.2.2.1.8.%d" % int(interface))
                     return [{"interface": n, "status": int(s) == 1}]
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         # Fallback to CLI
         """

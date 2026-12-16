@@ -31,7 +31,7 @@ class Script(BaseGetChassisID[EltexPONProfile]):
                     "last_chassis_mac": mac
                 }
                 return mac
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

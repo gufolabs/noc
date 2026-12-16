@@ -41,5 +41,5 @@ class Script(BaseGetIfIndex[ExtremeXOSProfile]):
                     v = match.group("port")
                     if v == interface:
                         return int(oid.split(".")[-1])
-        except self.snmp.TimeOutError:
+        except TimeoutError:
             return None

@@ -21,7 +21,7 @@ class Script(BaseGetVlans[NAGSNReNOSProfile]):
         r = []
         # Try snmp first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for vlan, name in self.snmp.join_tables(
                     "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                 ):

@@ -48,7 +48,7 @@ class Script(BaseGetPortchannel[HP1905Profile]):
                         p += bin[int(c[i], 16)]
                 return p
 
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for v in self.snmp.get_tables(
                     [
                         "1.2.840.10006.300.43.1.1.1.1.6",

@@ -52,7 +52,7 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
             )
             if serial:
                 _, serial = serial[0]
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.UnexpectedResultError from e
 
         v_match = self.rx_version.search(version)

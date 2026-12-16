@@ -59,7 +59,7 @@ class Script(BaseGetPortchannel[SupertelK2XProfile]):
                             "members": members,
                             })
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

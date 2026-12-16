@@ -51,7 +51,7 @@ class Script(BaseGetInterfaces[NateksNetXpertProfile]):
         r = {}
         unknown_interfaces = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for oid, name in self.snmp.getnext(
                     mib["IF-MIB::ifDescr"],
                     max_repetitions=self.get_max_repetitions(),

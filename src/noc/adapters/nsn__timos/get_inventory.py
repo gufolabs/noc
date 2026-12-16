@@ -89,7 +89,7 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
 
     def execute_snmp(self) -> list[GetInventory]:
         r = []
-        with suppress(self.snmp.TimeOutError):
+        with suppress(TimeoutError):
             for v in self.snmp.get_tables(
                 [
                     "1.3.6.1.4.1.6527.3.1.2.2.1.8.1.4",  # part_no

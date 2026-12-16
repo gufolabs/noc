@@ -28,7 +28,7 @@ class Script(BaseGetInterfaceStatus[SupertelK2XProfile]):
         r = []
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for n, s in self.snmp.join_tables("1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"):
                     if n[:1] == "g":
                         if interface:

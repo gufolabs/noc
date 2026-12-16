@@ -70,7 +70,7 @@ class Script(BaseGetInterfaces[PlanetWGSDProfile]):
         d = {}
 
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for s in self.snmp.getnext("1.3.6.1.2.1.31.1.1.1.1"):
                     n = s[1]
                     sifindex = s[0][len("1.3.6.1.2.1.31.1.1.1.1") + 1 :]

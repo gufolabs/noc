@@ -28,7 +28,7 @@ class Script(BaseGetVersion[IBMNOSProfile]):
     rx_pla = re.compile(r"^IBM\s.*(?P<platform>(EN|CN|SI|G)\d{4}\w?)\s+", re.MULTILINE)
 
     def execute_snmp(self) -> GetVersion:
-        with suppress(self.snmp.TimeOutError):
+        with suppress(TimeoutError):
             p = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
             match = self.rx_pla.search(p)
             platform = match.group("platform")

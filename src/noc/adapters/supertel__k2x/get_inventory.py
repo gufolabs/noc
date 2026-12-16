@@ -27,7 +27,7 @@ class Script(BaseGetInventory[SupertelK2XProfile]):
     def execute(self) -> list[GetInventory]:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 platform = self.snmp.get("1.3.6.1.2.1.1.2.0", cached=True)
                 platform = self.profile.platforms[platform.split(".")[8]]
                 description = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)

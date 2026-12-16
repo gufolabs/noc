@@ -44,7 +44,7 @@ class Script(BaseGetConfig[EltexMESProfile]):
                 conf_file.close()
                 config = self.strip_first_lines(config, 0)
                 return self.cleaned_config(config)
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

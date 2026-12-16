@@ -81,7 +81,7 @@ class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
                         p += bin[int(c[i], 16)]
                 return p
 
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 port_vlans = {}
                 for v in self.snmp.get_tables(
                     [

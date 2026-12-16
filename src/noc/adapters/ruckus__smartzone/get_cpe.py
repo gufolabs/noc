@@ -25,7 +25,7 @@ class Script(BaseGetCPE[RuckusSmartZoneProfile]):
     def execute(self, mac=None) -> list[GetCPE]:
         r = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for v in self.snmp.getnext("1.3.6.1.4.1.25053.1.4.2.1.1.2.2.1.5", cached=True):
                     cpename = v[1]
                     cpeid = v[0][len("1.3.6.1.4.1.25053.1.2.2.4.1.1.1.1.5") + 1 :]

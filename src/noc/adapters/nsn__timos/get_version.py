@@ -11,6 +11,7 @@ import re
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import NSNTIMOSProfile
 
@@ -42,7 +43,7 @@ class Script(BaseGetVersion[NSNTIMOSProfile]):
     def execute_snmp(self) -> GetVersion:
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
-        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+        except (TimeoutError, SNMPError) as e:
             raise NotImplementedError from e
         if "TiMOS" in v:
             match = self.re_search(self.rx_ver_snmp, v)

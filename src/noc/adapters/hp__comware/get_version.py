@@ -12,6 +12,7 @@ from contextlib import suppress
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import HPComwareProfile
 
@@ -64,7 +65,7 @@ class Script(BaseGetVersion[HPComwareProfile]):
                         s = match.group("serial")
         r = {"vendor": vendor, "platform": platform.strip(), "version": version, "attributes": {}}
         if not s and self.has_snmp():
-            with suppress(self.snmp.TimeOutError, self.snmp.SNMPError):
+            with suppress(TimeoutError, SNMPError):
                 for oid, s in self.snmp.getnext(mib["ENTITY-MIB::entPhysicalSerialNum"]):
                     if s:
                         break

@@ -29,7 +29,7 @@ class Script(BaseGetVersion[BrocadeCERADVProfile]):
 
     def execute(self) -> GetVersion:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0")
                 match = self.re_search(self.rx_snmp_ver, v)
                 return {

@@ -8,6 +8,7 @@
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
+from noc.core.script.http.base import HTTPError
 
 from .profile import BewardBDProfile
 
@@ -22,7 +23,7 @@ class Script(BaseGetInterfaces[BewardBDProfile]):
         r = {}
         if "Permission denied" in res:
             msg = "Permission denied"
-            raise self.http.HTTPError(msg)
+            raise HTTPError(msg)
         for x in res.splitlines():
             if not x:
                 continue

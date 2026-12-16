@@ -12,6 +12,7 @@ import re
 from noc.adapters.generic__host.get_capabilities import false_on_cli_error, false_on_snmp_error
 from noc.core.adapters.get_capabilities import BaseGetCapabilities
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 from noc.core.text import alnum_key
 
 from .profile import HuaweiVRPProfile
@@ -80,7 +81,7 @@ class Script(BaseGetCapabilities[HuaweiVRPProfile]):
         # fmt: off
         try:
             r = self.snmp.get("1.3.6.1.4.1.2011.5.25.134.1.1.1.0")
-        except (self.snmp.TimeOutError, self.snmp.SNMPError):
+        except (TimeoutError, SNMPError):
             r = 0
         # fmt: on
         return bool(r)

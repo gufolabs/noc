@@ -25,7 +25,7 @@ class Script(BaseGetChassisID[PlanarSDO3000Profile]):
             # PLANAR-sdo3002-MIB::macAddress
             mac = self.snmp.get("1.3.6.1.4.1.32108.1.7.1.4.0")
             return [{"first_chassis_mac": mac, "last_chassis_mac": mac}]
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs):

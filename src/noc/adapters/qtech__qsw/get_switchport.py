@@ -169,7 +169,7 @@ class Script(BaseGetSwitchport[QtechQSWProfile]):
                         r.append(swp)
                         write = False
                 return r
-            except self.snmp.TimeOutError:
+            except TimeoutError:
                 pass
         """
 

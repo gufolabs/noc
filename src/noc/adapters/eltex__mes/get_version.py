@@ -11,6 +11,7 @@ import re
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import EltexMESProfile
 
@@ -41,11 +42,11 @@ class Script(BaseGetVersion[EltexMESProfile]):
             version = self.snmp.get(mib["ENTITY-MIB::entPhysicalSoftwareRev", 67108992])
             try:
                 bootprom = self.snmp.get(mib["ENTITY-MIB::entPhysicalFirmwareRev", 67108992])
-            except self.snmp.SNMPError:
+            except SNMPError:
                 bootprom = None
             try:
                 hardware = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 67108992])
-            except self.snmp.SNMPError:
+            except SNMPError:
                 hardware = None
             serial = self.snmp.get(mib["ENTITY-MIB::entPhysicalSerialNum", 67108992])
             if not version:
@@ -69,7 +70,7 @@ class Script(BaseGetVersion[EltexMESProfile]):
             if revision:
                 r["attributes"]["revision"] = revision
             return r
-        except self.snmp.TimeOutError as e:
+        except TimeoutError as e:
             raise self.UnexpectedResultError from e
 
     def execute_cli(self, **kwargs) -> GetVersion:

@@ -22,7 +22,7 @@ class Script(BaseGetInterfaceStatus[BrocadeCERADVProfile]):
 
     def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 r = []
                 for i, n, s in self.snmp.join(["1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"]):
                     r.append({"interface": n, "status": int(s) == 1})

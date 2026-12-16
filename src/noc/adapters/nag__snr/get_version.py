@@ -11,6 +11,7 @@ import re
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import NAGSNRProfile
 
@@ -82,7 +83,7 @@ class Script(BaseGetVersion[NAGSNRProfile]):
                     "Serial Number": vv["serial"],
                 },
             }
-        except (self.snmp.TimeOutError, self.snmp.SNMPError):
+        except (TimeoutError, SNMPError):
             self.logger.info("ENTITY-MIB not supported. Try next")
         # fmt: on
         match = self.rx_platform_ioss_v2.search(v)

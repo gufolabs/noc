@@ -49,7 +49,7 @@ class Script(BaseGetVersion[AlliedTelesisAT9900Profile]):
 
     def execute_cli(self) -> GetVersion:
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 pl = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.6.1")
                 ver = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.5.1")
                 if pl and ver:

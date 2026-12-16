@@ -59,7 +59,7 @@ class Script(BaseGetVersion[DLinkDVGProfile]):
     def execute_cli(self) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 return self.execute_snmp()
 
         # Fallback to CLI

@@ -152,7 +152,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
         """
         m = {}
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 t = self.snmp.get_table("1.3.6.1.2.1.2.2.1.2")
                 for i in t:
                     if t[i].startswith("ControlEthernet"):

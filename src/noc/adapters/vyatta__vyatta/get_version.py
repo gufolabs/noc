@@ -26,7 +26,7 @@ class Script(BaseGetVersion[VyattaVyattaProfile]):
     def execute(self) -> GetVersion:
         version = None
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 # Fallback to CLI
                 v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
                 match = self.re_match(self.rx_snmp_ver, v)

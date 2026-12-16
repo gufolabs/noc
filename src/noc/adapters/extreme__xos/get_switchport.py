@@ -40,7 +40,7 @@ class Script(BaseGetSwitchport[ExtremeXOSProfile]):
     def get_description(self):
         r = []
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 for pr in self.snmp.get_tables(
                     ["1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.31.1.1.1.18"]
                 ):  # 1.3.6.1.2.1.31.1.1.1.1

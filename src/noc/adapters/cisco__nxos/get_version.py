@@ -8,6 +8,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.snmp.error import SNMPError
 
 from .profile import CiscoNXOSProfile
 
@@ -48,7 +49,7 @@ class Script(BaseGetVersion[CiscoNXOSProfile]):
                     r["platform"] = match.group("platform")
                     break
             return r
-        except (self.snmp.TimeOutError, self.snmp.SNMPError) as e:
+        except (TimeoutError, SNMPError) as e:
             raise self.NotSupportedError from e
 
     def execute_cli(self, **kwargs) -> GetVersion:

@@ -11,6 +11,7 @@ import re
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
+from noc.core.snmp.error import SNMPError
 
 from .profile import EltexWOPProfile
 
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[EltexWOPProfile]):
     def execute_snmp(self, **kwargs) -> GetVersion:
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
-        except self.snmp.SNMPError as e:
+        except SNMPError as e:
             raise NotImplementedError from e
         match = self.rx_snmp_ver.search(v)
         if match:

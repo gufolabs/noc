@@ -27,7 +27,7 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSEEProfile]):
 
         # Try SNMP first
         if self.has_snmp():
-            with suppress(self.snmp.TimeOutError):
+            with suppress(TimeoutError):
                 if interface is None:
                     # Join # IF-MIB::ifIndex, IF-MIB::ifOperStatus
                     for n, s in self.snmp.join_tables(
