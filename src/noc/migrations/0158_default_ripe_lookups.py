@@ -1,0 +1,29 @@
+# ----------------------------------------------------------------------
+# default ripe lookups
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# NOC modules
+from noc.core.migration.base import BaseMigration
+
+
+class Migration(BaseMigration):
+    aliases = ["peer.0022_default_ripe_lookups"]
+
+    def migrate(self) -> None:
+        if (
+            self.db.execute("SELECT COUNT(*) FROM peer_whoisdatabase WHERE name=%s", ["RIPE"])[0][0]
+            == 0
+        ):
+            self.db.execute("INSERT INTO peer_whoisdatabase(name) VALUES(%s)", ["RIPE"])
+        ripe_id = self.db.execute("SELECT id FROM peer_whoisdatabase WHERE name=%s", ["RIPE"])[0][0]
+        for url, direction, key, value in [
+            ("ftp://ftp.ripe.net/ripe/dbase/split/ripe.db.as-set.gz", "F", "as-set", "members"),
+            ("ftp://ftp.ripe.net/ripe/dbase/split/ripe.db.route.gz", "R", "origin", "route"),
+        ]:
+            self.db.execute(
+                "INSERT INTO peer_whoislookup(whois_database_id,url,direction,key,value) values(%s,%s,%s,%s,%s)",
+                [ripe_id, url, direction, key, value],
+            )

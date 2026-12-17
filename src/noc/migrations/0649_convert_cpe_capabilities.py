@@ -1,0 +1,39 @@
+# ----------------------------------------------------------------------
+# Clean CPE.caps scope
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Third-party modules
+from pymongo import UpdateOne
+
+# NOC modules
+from noc.core.migration.base import BaseMigration
+
+
+class Migration(BaseMigration):
+    aliases = ["inv.0042_convert_cpe_capabilities"]
+
+    def migrate(self) -> None:
+        db = self.mongo_db
+        # Migrate profiles
+        cpe_coll = db["cpes"]
+        bulk = []
+        # DropIndex
+        for cpe in cpe_coll.find({"caps": {"$exists": True}}, {"caps": 1}):
+            caps = []
+            for c in cpe.get("caps") or []:
+                if c.get("scope") == "cpe":
+                    c.pop("scope", None)
+                    c["source"] = "discovery"
+                else:
+                    c["source"] = "database"
+                caps.append(c)
+            if caps:
+                bulk.append(UpdateOne({"_id": cpe["_id"]}, {"$set": {"caps": caps}}))
+            if len(bulk) > 500:
+                cpe_coll.bulk_write(bulk)
+                bulk = []
+        if bulk:
+            cpe_coll.bulk_write(bulk)
