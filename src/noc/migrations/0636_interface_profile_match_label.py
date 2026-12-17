@@ -1,0 +1,78 @@
+# ----------------------------------------------------------------------
+# Add InterfaceProfile match label to interfaces
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Third-party modules
+import bson
+from pymongo import InsertOne, UpdateMany
+
+# NOC modules
+from noc.core.migration.base import BaseMigration
+
+
+class Migration(BaseMigration):
+    aliases = ["inv.0029_interface_profile_match_label"]
+
+    def migrate(self) -> None:
+        bulk = []
+        labels = []
+        labels_bulk = [
+            InsertOne(
+                {
+                    "_id": bson.ObjectId(),
+                    "name": "noc::interface_profile::*",
+                    "description": "Match Label for InterfaceProfile",
+                    "bg_color1": 15105570,
+                    "bg_color2": 15965202,
+                    "is_protected": False,
+                    "propagate": True,
+                }
+            )
+        ]
+        for ip in self.mongo_db["noc.interface_profiles"].find({}, {"_id": 1, "name": 1}):
+            labels.append(f"noc::interface_profile::{ip['name']}::=")
+            bulk.append(
+                UpdateMany(
+                    {"profile": ip["_id"]},
+                    {"$addToSet": {"effective_labels": f"noc::interface_profile::{ip['name']}::="}},
+                )
+            )
+        labels_bulk.extend(
+            InsertOne(
+                {
+                    "_id": bson.ObjectId(),
+                    "name": ll,
+                    "description": "Match Label for InterfaceProfile",
+                    "bg_color1": 15105570,
+                    "bg_color2": 15965202,
+                    "is_protected": False,
+                    # Label scope
+                    "enable_agent": False,
+                    "enable_service": False,
+                    "enable_serviceprofile": False,
+                    "enable_managedobject": False,
+                    "enable_managedobjectprofile": False,
+                    "enable_administrativedomain": False,
+                    "enable_authprofile": False,
+                    "enable_commandsnippet": False,
+                    "enable_allocationgroup": False,
+                    "enable_networksegment": False,
+                    "enable_object": False,
+                    "enable_objectmodel": False,
+                    "enable_platform": False,
+                    "enable_resourcegroup": False,
+                    "enable_sensorprofile": False,
+                    # Exposition scope
+                    "expose_metric": False,
+                    "expose_managedobject": False,
+                }
+            )
+            for ll in labels
+        )
+        if bulk:
+            self.mongo_db["noc.interfaces"].bulk_write(bulk)
+        if labels_bulk:
+            self.mongo_db["labels"].bulk_write(labels_bulk)

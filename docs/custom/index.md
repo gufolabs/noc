@@ -16,6 +16,7 @@ The following extensions are supported for the system:
     * `loader` - Custom loaders.
     * `portmappers` - Adapters for mapping interfaces with external systems.
 * `handlers` - Directory with handlers [Handlers](../handlers-reference/index.md).
+* `migrations` - Custom migrations [Migrations](#migrations).
 * `sa` - Interaction with devices.
     * `profiles` - SA (Service Activation) profiles [SA Profile](../profiles-reference/index.md).
     * `interfaces` - SA interfaces [SA Interface](../concepts/sa-profile/index.md#SA-Interfaces).
@@ -50,6 +51,7 @@ Extensions are stored separately from the main code and are dynamically loaded b
 │   ├── alarms
 ├── lib
 │   └── app
+├── migrations
 ├── sa
 │   └── interfaces
 ├── adapters
@@ -68,3 +70,31 @@ Extensions are stored separately from the main code and are dynamically loaded b
 !!! note
 
     To apply changes in the custom code, it is essential to restart the process (or the entire NOC).
+
+## Migrations
+
+Custom code can extend the flat migrations catalog with its own migrations. `./noc migrate` applies them in the same run, after all repository migrations.
+
+### Numbering Convention
+
+* Repository migrations use numbers `0001`–`8999`.
+* Custom migrations use numbers `9000` and above.
+* A custom file with the exact same file name as a repository migration **shadows** it — the repository version is skipped. Use this to replace a repository migration while it is still in development.
+
+### Writing a Custom Migration
+
+Create `<custom_path>/migrations/9001_my_change.py`:
+
+```python
+from noc.core.migration.base import BaseMigration
+
+
+class Migration(BaseMigration):
+    def migrate(self) -> None: ...
+```
+
+A migration is applied exactly once; the history is tracked by file name in the `migrations` collection of the NOC database. There is no reverse operation — to undo a migration, write another one.
+
+`./noc migrate` logs a warning when the numbering convention is violated: a custom file with a sub-9000 number that does not shadow a repository file, or a repository file with a 9000+ number.
+
+See also the [migrate](../man/migrate.md) command reference.

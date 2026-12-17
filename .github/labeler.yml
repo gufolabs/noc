@@ -67,7 +67,7 @@ github:
 migrations:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/noc/*/migrations/*.py"
+          - "src/noc/migrations/*.py"
 setup:
   - changed-files:
       - any-glob-to-any-file:
