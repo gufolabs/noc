@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Interface Detail Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ class InterfaceDetailDS(BaseDataSource):
                     {"$match": match},
                     {
                         "$lookup": {
-                            "from": "noc.subinterfaces",
+                            "from": "subinterfaces",
                             "localField": "_id",
                             "foreignField": "interface",
                             "as": "subs",

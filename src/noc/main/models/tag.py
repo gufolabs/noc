@@ -12,7 +12,7 @@ from mongoengine.fields import IntField, ListField, StringField
 
 class Tag(Document):
     meta = {
-        "collection": "noc.tags",
+        "collection": "tags",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["models"],

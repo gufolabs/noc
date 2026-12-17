@@ -22,7 +22,7 @@ from .base import BaseReportColumn
 class ReportObjectCaps(BaseReportColumn):
     """
     Report caps for MO
-    Query: db.noc.sa.objectcapabilities.aggregate([{$unwind: "$caps"},
+    Query: db.objectcapabilities.aggregate([{$unwind: "$caps"},
     {$match: {"caps.source" : "caps"}},
     {$project: {key: "$caps.capability", value: "$caps.value"} },
     {$group: {"_id": "$_id", "cap": {$push: { item: "$key", quantity: "$value" } }}}])
@@ -53,7 +53,7 @@ class ReportObjectCaps(BaseReportColumn):
             chunk, mo_ids = mo_ids[: self.CHUNK_SIZE], mo_ids[self.CHUNK_SIZE :]
             match = {"_id": {"$in": chunk}}
             value = (
-                get_db()["noc.sa.objectcapabilities"]
+                get_db()["objectcapabilities"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(
                     [

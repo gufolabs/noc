@@ -41,7 +41,7 @@ class AlarmSeverity(Document):
     """
 
     meta = {
-        "collection": "noc.alarmseverities",
+        "collection": "alarmseverities",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["severity", "code"],

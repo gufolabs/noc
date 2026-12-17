@@ -268,7 +268,7 @@ class ServiceDependency(EmbeddedDocument):
 )
 class Service(DocumentCapsMixin, Document):
     meta = {
-        "collection": "noc.services",
+        "collection": "services",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -465,7 +465,7 @@ class Service(DocumentCapsMixin, Document):
                 {"$project": {"resources": 1, "service": 1}},
                 {
                     "$lookup": {
-                        "from": "noc.services",
+                        "from": "services",
                         "let": {"si_service": "$service"},
                         "pipeline": [
                             {

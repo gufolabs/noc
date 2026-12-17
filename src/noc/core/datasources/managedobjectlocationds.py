@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Location Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ class ManagedObjectLocationDS(BaseDataSource):
                     },
                     {
                         "$lookup": {
-                            "from": "noc.objects",
+                            "from": "objects",
                             "localField": "_id",
                             "foreignField": "container",
                             "as": "child_cont",

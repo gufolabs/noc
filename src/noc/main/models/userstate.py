@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # UserState model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from mongoengine.fields import IntField, StringField
 
 class UserState(Document):
     meta = {
-        "collection": "noc.userstate",
+        "collection": "userstate",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("user_id", "key")],

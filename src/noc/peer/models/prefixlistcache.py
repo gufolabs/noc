@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Peer module models
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ class PrefixListCache(Document):
     Prefixes are stored sorted
     """
 
-    meta = {"collection": "noc.prefix_list_cache", "strict": False, "auto_create_index": False}
+    meta = {"collection": "prefix_list_cache", "strict": False, "auto_create_index": False}
 
     peering_point = ForeignKeyField(PeeringPoint)
     name = StringField()

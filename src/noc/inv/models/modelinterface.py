@@ -113,7 +113,7 @@ class ModelInterface(Document):
     """
 
     meta = {
-        "collection": "noc.modelinterfaces",
+        "collection": "modelinterfaces",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.modelinterfaces",

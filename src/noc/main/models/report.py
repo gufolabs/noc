@@ -233,7 +233,7 @@ class Permission(EmbeddedDocument):
 
 class Report(Document):
     meta = {
-        "collection": "noc.reports",
+        "collection": "reports",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "main.reports",

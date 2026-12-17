@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Topology received from external NRI system
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ class ExtNRILink(Document):
     """
 
     meta = {
-        "collection": "noc.extnrilinks",
+        "collection": "extnrilinks",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["src_mo", "dst_mo", "link"],

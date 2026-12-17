@@ -107,7 +107,7 @@ class MaintenanceSegment(EmbeddedDocument):
 @on_delete
 class Maintenance(Document):
     meta = {
-        "collection": "noc.maintenance",
+        "collection": "maintenance",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

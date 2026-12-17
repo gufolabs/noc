@@ -484,7 +484,7 @@ class ObjectModel(Document):
     """
 
     meta = {
-        "collection": "noc.objectmodels",
+        "collection": "objectmodels",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -985,7 +985,7 @@ class ObjectModel(Document):
 
 class ModelConnectionsCache(Document):
     meta = {
-        "collection": "noc.inv.objectconnectionscache",
+        "collection": "objectconnectionscache",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["model", ("type", "gender")],

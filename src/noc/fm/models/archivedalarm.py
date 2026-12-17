@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ArchivedAlarm model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ from .pathitem import HAS_FGALARMS, PathItem, _is_required_index
 @change(audit=False)
 class ArchivedAlarm(Document):
     meta = {
-        "collection": "noc.alarms.archived",
+        "collection": "alarms.archived",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

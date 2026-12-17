@@ -726,3 +726,4 @@ ip.0048_prefix_vc_vlan
 ip.0049_ip_remote_system_integration
 ip.0050_add_resource_pool_settings
 main.0081_reset_glyphs
+mongo.rename_collections

@@ -165,7 +165,7 @@ class CapabilitiesIsolator(IsolatorClass):
             {"$unwind": "$interfaces"},
             {
                 "$lookup": {
-                    "from": "noc.interfaces",
+                    "from": "interfaces",
                     "localField": "interfaces",
                     "foreignField": "_id",
                     "as": "int",
@@ -304,7 +304,7 @@ class StatusIsolator(IsolatorClass):
 
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }
@@ -326,7 +326,7 @@ class ProblemIsolator(IsolatorClass):
         match = {"problems": {"$exists": True}}
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }
@@ -349,7 +349,7 @@ class ProblemIsolator(IsolatorClass):
         }
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }
@@ -382,7 +382,7 @@ class ProblemIsolator(IsolatorClass):
         }
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }
@@ -406,7 +406,7 @@ class ProblemIsolator(IsolatorClass):
         }
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }
@@ -419,7 +419,7 @@ class ProblemIsolator(IsolatorClass):
         match = {"problems.profile.": {"$regex": r"Not find profile for OID"}}
         c = {
             int(r["_id"].rsplit("-")[-1])
-            for r in get_db()["noc.joblog"]
+            for r in get_db()["joblog"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find(match)
         }

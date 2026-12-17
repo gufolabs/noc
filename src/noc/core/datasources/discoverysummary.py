@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Discovery Stats Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ MOS_METRICS_PIPELINE = [
     {"$match": {"type": "physical"}},
     {
         "$lookup": {
-            "from": "noc.interface_profiles",
+            "from": "interface_profiles",
             "localField": "profile",
             "foreignField": "_id",
             "as": "profile",

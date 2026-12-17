@@ -70,7 +70,7 @@ class SLAProfile(Document):
     SLA profile and settings
     """
 
-    meta = {"collection": "noc.sla_profiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "sla_profiles", "strict": False, "auto_create_index": False}
     name = StringField(unique=True)
     description = StringField()
     workflow: Workflow = PlainReferenceField(

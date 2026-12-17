@@ -41,7 +41,7 @@ id_lock = Lock()
 )
 class Division(Document):
     meta = {
-        "collection": "noc.divisions",
+        "collection": "divisions",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["parent", "data", "name", "remote_id", "labels", "effective_labels"],

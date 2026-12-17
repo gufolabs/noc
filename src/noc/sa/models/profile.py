@@ -45,7 +45,7 @@ id_lock = threading.Lock()
 )
 class Profile(Document):
     meta = {
-        "collection": "noc.profiles",
+        "collection": "profiles",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.profiles",

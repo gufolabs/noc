@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Fill missed bi_id
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,11 +17,11 @@ BI_COLLECTIONS = [
     "addressprofiles",
     "prefixprofiles",
     "vpnprofiles",
-    "noc.firmwares",
-    "noc.platforms",
-    "noc.vendors",
+    "firmwares",
+    "platforms",
+    "vendors",
     "technologies",
-    "noc.profiles",
+    "profiles",
 ]
 
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Layer Settings
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from mongoengine.fields import BooleanField, IntField, ObjectIdField
 
 
 class LayerUserSettings(Document):
-    meta = {"collection": "noc.layerusersettings", "strict": False, "auto_create_index": False}
+    meta = {"collection": "layerusersettings", "strict": False, "auto_create_index": False}
     # User Id
     user = IntField()
     # Layer Id

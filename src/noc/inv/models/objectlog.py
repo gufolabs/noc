@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ObjectLog model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2013 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from mongoengine.fields import DateTimeField, ObjectIdField, StringField
 
 class ObjectLog(Document):
     meta = {
-        "collection": "noc.objectlog",
+        "collection": "objectlog",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object"],

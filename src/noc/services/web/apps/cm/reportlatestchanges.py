@@ -50,7 +50,7 @@ class ReportLatestChangesApplication(SimpleReport):
         self, request, repo="config", days=1, adm_domain=None, managed_object=None, **kwargs
     ):
         baseline = dt.datetime.now() - dt.timedelta(days=days)
-        coll = get_db()[f"noc.gridvcs.{repo}.files"].with_options(
+        coll = get_db()[f"gridvcs.{repo}.files"].with_options(
             read_preference=ReadPreference.SECONDARY_PREFERRED
         )
         pipeline = [

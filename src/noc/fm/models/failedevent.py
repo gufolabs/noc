@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # FailedEvent model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class FailedEvent(Document):
     Events that caused noc-classifier traceback
     """
 
-    meta = {"collection": "noc.events.failed", "strict": False, "auto_create_index": False}
+    meta = {"collection": "events.failed", "strict": False, "auto_create_index": False}
     status = "F"
     # Fields
     timestamp = DateTimeField(required=True)

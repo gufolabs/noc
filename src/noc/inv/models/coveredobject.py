@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Covered Objects
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ from .coverage import Coverage
 
 class CoveredObject(Document):
     meta = {
-        "collection": "noc.coveredobjects",
+        "collection": "coveredobjects",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["coverage", "object"],

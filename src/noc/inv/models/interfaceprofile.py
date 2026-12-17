@@ -128,7 +128,7 @@ class InterfaceProfile(Document):
     """
 
     meta = {
-        "collection": "noc.interface_profiles",
+        "collection": "interface_profiles",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

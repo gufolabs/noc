@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ManagedObject Availability Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -174,7 +174,7 @@ class ManagedObjectAvailabilityDS(BaseDataSource):
                 {"$project": {"_id": True}},
             ]
             data = (
-                get_db()["noc.interfaces"]
+                get_db()["interfaces"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(pipeline)
             )

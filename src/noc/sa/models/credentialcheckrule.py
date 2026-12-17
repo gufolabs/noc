@@ -85,7 +85,7 @@ class SuggestAuthProfile(EmbeddedDocument):
 
 class CredentialCheckRule(Document):
     meta = {
-        "collection": "noc.credentialcheckrules",
+        "collection": "credentialcheckrules",
         "strict": False,
         "auto_create_index": False,
     }

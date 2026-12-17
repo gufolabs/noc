@@ -30,7 +30,7 @@ id_lock = Lock()
 
 @on_delete_check(check=[("phone.PhoneRange", "profile")])
 class PhoneRangeProfile(Document):
-    meta = {"collection": "noc.phonerangeprofiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "phonerangeprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

@@ -30,7 +30,7 @@ class ReportDiscoveryProblem:
             status = ManagedObject.get_statuses(self.mo_ids)
             self.mo_ids = [s for s in status if status[s]]
         self.mos_pools = [Pool.get_by_id(p) for p in set(mos.values_list("pool", flat=True))]
-        self.coll_name = "noc.schedules.discovery.%s"
+        self.coll_name = "schedules.discovery.%s"
         # @todo Good way for pipelines fill
         self.pipelines = {}
         self.match = match
@@ -53,7 +53,7 @@ class ReportDiscoveryProblem:
             },
             {
                 "$lookup": {
-                    "from": "noc.joblog",
+                    "from": "joblog",
                     "localField": "j_id",
                     "foreignField": "_id",
                     "as": "job",

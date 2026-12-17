@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectCaps datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ class ReportObjectsHostname2(BaseReportColumn):
     builtin_sorted = True
 
     def extract(self):
-        db = get_db()["noc.objectfacts"]
+        db = get_db()["objectfacts"]
         mos_filter = {"label": "system"}
         if self.sync_ids:
             mos_filter["object"] = {"$in": list(self.sync_ids)}
@@ -59,7 +59,7 @@ class ReportObjectsHostname2(BaseReportColumn):
 #
 #     @staticmethod
 #     def load_facts(mos_ids):
-#         db = get_db()["noc.objectfacts"]
+#         db = get_db()["objectfacts"]
 #         mos_filter = {"label": "system"}
 #         if mos_ids:
 #             mos_filter["object"] = {"$in": mos_ids}
@@ -69,7 +69,7 @@ class ReportObjectsHostname2(BaseReportColumn):
 #
 #     @staticmethod
 #     def load_discovery(mos_ids):
-#         db = get_db()["noc.inv.discovery_id"]
+#         db = get_db()["discovery_id"]
 #         mos_filter = {}
 #         if mos_ids:
 #             mos_filter["object"] = {"$in": mos_ids}

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # LinkDetail Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -110,14 +110,14 @@ class LinkDetailDS(BaseDataSource):
             },
         }
         data = (
-            get_db()["noc.links"]
+            get_db()["links"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [
                     {"$unwind": "$interfaces"},
                     {
                         "$lookup": {
-                            "from": "noc.interfaces",
+                            "from": "interfaces",
                             "localField": "interfaces",
                             "foreignField": "_id",
                             "as": "int",

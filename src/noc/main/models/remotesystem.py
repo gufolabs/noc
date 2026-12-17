@@ -115,7 +115,7 @@ class EnvItem(EmbeddedDocument):
 )
 class RemoteSystem(Document):
     meta = {
-        "collection": "noc.remotesystem",
+        "collection": "remotesystem",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["remote_collectors_policy"],

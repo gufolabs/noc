@@ -20,7 +20,7 @@ from noc.core.comp import smart_bytes
 
 class AlarmDiagnostic(Document):
     meta = {
-        "collection": "noc.alarmdiagnostic",
+        "collection": "alarmdiagnostic",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["alarm"],

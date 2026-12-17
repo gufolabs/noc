@@ -109,7 +109,7 @@ class CollectorMappingItem(EmbeddedDocument):
 )
 class MetricType(Document):
     meta = {
-        "collection": "noc.metrictypes",
+        "collection": "metrictypes",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "pm.metrictypes",

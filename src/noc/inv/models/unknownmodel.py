@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # UnknownModel model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ class UnknownModel(Document):
     """
 
     meta = {
-        "collection": "noc.unknown_models",
+        "collection": "unknown_models",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("vendor", "managed_object", "part_no")],

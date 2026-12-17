@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MAC Database History
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ class MACLog(Document):
     """
 
     meta = {
-        "collection": "noc.mac_log",
+        "collection": "mac_log",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["mac", "-timestamp"],

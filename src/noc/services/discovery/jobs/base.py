@@ -107,7 +107,7 @@ class MODiscoveryJob(PeriodicJob):
                 # p["path"] == ""
                 problems[p.check][path] += f"; {p.message}"
 
-        get_db()["noc.joblog"].update_one(
+        get_db()["joblog"].update_one(
             {"_id": key},
             {
                 "$set": {

@@ -143,7 +143,7 @@ class AlarmClass(Document):
     """
 
     meta = {
-        "collection": "noc.alarmclasses",
+        "collection": "alarmclasses",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.alarmclasses",

@@ -26,7 +26,7 @@ id_lock = Lock()
 @on_delete_check(check=[("maintenance.Maintenance", "type")])
 class MaintenanceType(Document):
     meta = {
-        "collection": "noc.maintenancetype",
+        "collection": "maintenancetype",
         "strict": False,
         "auto_create_index": False,
         "legacy_collections": ["noc.maintainancetype"],

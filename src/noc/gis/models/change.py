@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Object changes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,5 +16,5 @@ from .normativedocument import NormativeDocument
 
 
 class Change(Document):
-    meta = {"collection": "noc.changes", "strict": False, "auto_create_index": False}
+    meta = {"collection": "changes", "strict": False, "auto_create_index": False}
     document = PlainReferenceField(NormativeDocument)

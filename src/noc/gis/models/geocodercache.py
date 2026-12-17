@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 class GeocoderCache(Document):
     meta = {
-        "collection": "noc.geocodercache",
+        "collection": "geocodercache",
         "indexes": [{"fields": ["expires"], "expireAfterSeconds": 0}],
     }
 

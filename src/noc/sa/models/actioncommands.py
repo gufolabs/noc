@@ -91,7 +91,7 @@ class Scope(EmbeddedDocument):
 
 class ActionCommands(Document):
     meta = {
-        "collection": "noc.actioncommands",
+        "collection": "actioncommands",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.actioncommands",

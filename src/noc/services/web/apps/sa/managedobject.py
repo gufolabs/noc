@@ -959,9 +959,9 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         o = self.get_object_or_404(ManagedObject, id=id)
         if not o.has_access(request.user):
             return self.response_forbidden("Access denied")
-        # fs = gridfs.GridFS(get_db(), "noc.joblog")
+        # fs = gridfs.GridFS(get_db(), "joblog")
         key = f"discovery-{job}-{o.id}"
-        d = get_db()["noc.joblog"].find_one({"_id": key})
+        d = get_db()["joblog"].find_one({"_id": key})
         if d and d["log"]:
             return self.render_plain_text(zlib.decompress(smart_bytes(d["log"])))
         return self.render_plain_text("No data")

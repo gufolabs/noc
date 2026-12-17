@@ -46,7 +46,7 @@ class AuthLDAPGroup(EmbeddedDocument):
 
 @on_save
 class AuthLDAPDomain(Document):
-    meta = {"collection": "noc.authldapdomain", "strict": False, "auto_create_index": False}
+    meta = {"collection": "authldapdomain", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     is_active = BooleanField()

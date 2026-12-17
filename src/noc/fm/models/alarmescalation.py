@@ -77,7 +77,7 @@ class AlarmEscalation(Document):
     Alarm escalations
     """
 
-    meta = {"collection": "noc.alarmescalatons", "strict": False, "auto_create_index": False}
+    meta = {"collection": "alarmescalatons", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

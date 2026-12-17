@@ -30,7 +30,7 @@ id_lock = Lock()
     check=[("phone.PhoneNumber", "profile"), ("phone.PhoneRangeProfile", "default_number_profile")]
 )
 class PhoneNumberProfile(Document):
-    meta = {"collection": "noc.phonenumberprofiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "phonenumberprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

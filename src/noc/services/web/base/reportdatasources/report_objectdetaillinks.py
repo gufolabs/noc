@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectDetailLinks datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,14 +36,14 @@ class ReportObjectDetailLinks(BaseReportColumn):
             },
         }
         value = (
-            get_db()["noc.links"]
+            get_db()["links"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [
                     {"$unwind": "$interfaces"},
                     {
                         "$lookup": {
-                            "from": "noc.interfaces",
+                            "from": "interfaces",
                             "localField": "interfaces",
                             "foreignField": "_id",
                             "as": "int",

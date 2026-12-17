@@ -45,7 +45,7 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 @change(audit=False)
 class SubInterface(Document):
     meta = {
-        "collection": "noc.subinterfaces",
+        "collection": "subinterfaces",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

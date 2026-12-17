@@ -38,7 +38,7 @@ id_lock = Lock()
 @workflow
 class Subscriber(Document):
     meta = {
-        "collection": "noc.subscribers",
+        "collection": "subscribers",
         "indexes": ["name", "labels", "effective_labels"],
         "strict": False,
         "auto_create_index": False,

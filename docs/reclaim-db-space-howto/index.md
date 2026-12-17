@@ -141,10 +141,10 @@ For example, Before and After cleaning:
 ``` 
 ./noc mongo – идём в монгу
  
-db.noc.events.active.count()
+db["events.active"].count()
 562620
  
-db.noc.events.active.count()
+db["events.active"].count()
 427573
 ```
 Everything is ready.
@@ -210,8 +210,8 @@ db.runCommand({ compact: "ds_alarm", force:true })
 ```
 1.5 GB was freed in this example. This operation can be helpful in critical situations. The most effective compaction can be performed on the following collections:
 
-* `noc.alarms.archived`
-* `noc.events.active`
+* `alarms.archived`
+* `events.active`
 * `ds_*` - if data is updated frequently.
 
 ## PostgreSQL

@@ -15,7 +15,7 @@ from mongoengine.fields import DateTimeField, IntField
 
 class Outage(Document):
     meta = {
-        "collection": "noc.fm.outages",
+        "collection": "outages",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object", ("object", "-start")],

@@ -19,7 +19,7 @@ class ObjectFile(Document):
     """
 
     meta = {
-        "collection": "noc.objectfiles",
+        "collection": "objectfiles",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object"],

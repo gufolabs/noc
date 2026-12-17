@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # pendinglinksds datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ class PendingLinksDS(BaseDataSource):
         while mo_jobs[(0 + n) : (JOBS_LIMIT + n)]:
             # Get one chunk
             job_logs = (
-                get_db()["noc.joblog"]
+                get_db()["joblog"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(
                     [

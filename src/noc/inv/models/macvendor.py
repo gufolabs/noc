@@ -32,7 +32,7 @@ class MACVendor(Document):
     IEEE OUI database
     """
 
-    meta = {"collection": "noc.macvendors", "strict": False, "auto_create_index": False}
+    meta = {"collection": "macvendors", "strict": False, "auto_create_index": False}
 
     # 3 octets, hexadecimal, upper
     oui = StringField(primary_key=True)

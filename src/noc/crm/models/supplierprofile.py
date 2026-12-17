@@ -33,7 +33,7 @@ id_lock = Lock()
 @bi_sync
 @on_delete_check(check=[("crm.Supplier", "profile")])
 class SupplierProfile(Document):
-    meta = {"collection": "noc.supplierprofiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "supplierprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

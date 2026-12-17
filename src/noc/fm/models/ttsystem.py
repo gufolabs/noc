@@ -48,7 +48,7 @@ CHECK_TT_JOB = "noc.services.escalator.jobs.check_tt.CheckTTJob"
     clean_lazy_labels="ttsystem",
 )
 class TTSystem(Document):
-    meta = {"collection": "noc.ttsystem", "strict": False, "auto_create_index": False}
+    meta = {"collection": "ttsystem", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     is_active = BooleanField(default=False)

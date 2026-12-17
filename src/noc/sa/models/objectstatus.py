@@ -25,7 +25,7 @@ id_lock = Lock()
 
 class ObjectStatus(Document):
     meta = {
-        "collection": "noc.cache.object_status",
+        "collection": "object_status",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object", "status"],

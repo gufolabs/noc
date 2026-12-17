@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Mongo backend
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ from .base import BaseCache
 
 
 class MongoCache(BaseCache):
-    collection_name = "noc.caches.mongo"
+    collection_name = "caches"
     KEY_FIELD = "_id"
     VALUE_FIELD = "v"
     EXPIRES_FIELD = "x"

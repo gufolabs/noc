@@ -15,7 +15,7 @@ class WhoisASSetMembers(Document):
     as-set -> members lookup
     """
 
-    meta = {"collection": "noc.whois.asset.members", "strict": False, "auto_create_index": False}
+    meta = {"collection": "members", "strict": False, "auto_create_index": False}
 
     as_set = StringField(primary_key=True)
     members = ListField(StringField())

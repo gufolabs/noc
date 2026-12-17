@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 @on_save
 @on_delete
 class ReportSubscription(Document):
-    meta = {"collection": "noc.reportsubscriptions", "strict": False, "auto_create_index": False}
+    meta = {"collection": "reportsubscriptions", "strict": False, "auto_create_index": False}
 
     # File name without extension
     file_name = StringField(unique=True)

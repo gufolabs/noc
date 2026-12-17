@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Enumeration model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ from noc.core.prettyjson import to_json
 
 class Enumeration(Document):
     meta = {
-        "collection": "noc.enumerations",
+        "collection": "enumerations",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.enumerations",

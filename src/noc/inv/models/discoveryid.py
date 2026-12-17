@@ -79,7 +79,7 @@ class DiscoveryID(Document):
     """
 
     meta = {
-        "collection": "noc.inv.discovery_id",
+        "collection": "discovery_id",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object", "hostname", "hostname_id", "udld_id", "router_id", "macs"],

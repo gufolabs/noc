@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Slow operations registry
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 class SlowOp(Document):
     meta = {
-        "collection": "noc.slowops",
+        "collection": "slowops",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ["expire"], "expireAfterSeconds": 0}],

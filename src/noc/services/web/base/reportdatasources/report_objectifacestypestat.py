@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectIfacesTypeStat datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class ReportObjectIfacesTypeStat(BaseReportColumn):
             # @todo Very large list slowest encode, need research
             match = {"type": i_type, "managed_object": {"$in": self.sync_ids}}
         value = (
-            get_db()["noc.interfaces"]
+            get_db()["interfaces"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [

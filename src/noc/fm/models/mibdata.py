@@ -20,7 +20,7 @@ from .mib import MIB
 
 class MIBData(Document):
     meta = {
-        "collection": "noc.mibdata",
+        "collection": "mibdata",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["name", "mib", "aliases"],

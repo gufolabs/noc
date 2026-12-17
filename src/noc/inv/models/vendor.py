@@ -48,7 +48,7 @@ class Vendor(Document):
     """
 
     meta = {
-        "collection": "noc.vendors",
+        "collection": "vendors",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.vendors",

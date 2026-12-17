@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 class TextIndex(Document):
     meta = {
-        "collection": "noc.textindex",
+        "collection": "textindex",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

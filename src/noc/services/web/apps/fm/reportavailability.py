@@ -166,7 +166,7 @@ class ReportAvailabilityApplication(SimpleReport):
             ]
             # data = Interface.objects._get_collection().aggregate(pipeline,
             data = (
-                get_db()["noc.interfaces"]
+                get_db()["interfaces"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(pipeline)
             )

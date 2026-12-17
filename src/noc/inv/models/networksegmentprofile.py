@@ -179,7 +179,7 @@ class BioCollisionPolicy(EmbeddedDocument):
 )
 @on_save
 class NetworkSegmentProfile(Document):
-    meta = {"collection": "noc.networksegmentprofiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "networksegmentprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField(required=False)

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Load Metrics max DataSource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -106,14 +106,14 @@ class LoadMetricsMaxDS(BaseDataSource):
     def get_links(mos):
         def load(mo_ids):
             data = (
-                get_db()["noc.links"]
+                get_db()["links"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(
                     [
                         {"$unwind": "$interfaces"},
                         {
                             "$lookup": {
-                                "from": "noc.interfaces",
+                                "from": "interfaces",
                                 "localField": "interfaces",
                                 "foreignField": "_id",
                                 "as": "int",
