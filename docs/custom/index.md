@@ -90,8 +90,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    def migrate(self) -> None:
-        ...
+    def migrate(self) -> None: ...
 ```
 
 A migration is applied exactly once; the history is tracked by file name in the `migrations` collection of the NOC database. There is no reverse operation — to undo a migration, write another one.

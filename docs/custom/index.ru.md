@@ -95,8 +95,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    def migrate(self) -> None:
-        ...
+    def migrate(self) -> None: ...
 ```
 
 Миграция применяется ровно один раз; история хранится по имени файла в коллекции `migrations` базы данных НОКа. Операции отката нет — чтобы отменить миграцию, напишите другую.
