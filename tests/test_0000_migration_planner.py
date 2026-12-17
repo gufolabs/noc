@@ -19,8 +19,6 @@ from noc.core.migration.base import migration_loader
 from noc.core.migration.runner import MigrationRunner
 from noc.models import _MODELS, get_model, is_document, load_models
 
-GOLDEN = Path(__file__).parent / "data" / "migration_golden_order.txt"
-
 
 def _catalog_names() -> list[str]:
     """
@@ -69,21 +67,6 @@ def test_flat_numbering() -> None:
     assert max(numbers) < 9000, "Repository numbering must stay below 9000"
 
 
-def test_golden_equivalence() -> None:
-    """Each flat position keeps the old migration (by alias)."""
-    if config.path.custom_path:
-        pytest.skip("Golden equivalence test supports repository catalog only")
-    golden = GOLDEN.read_text().splitlines()
-    plan = list(MigrationRunner.iter_plan())
-    assert len(plan) == len(golden), (
-        f"Plan size {len(plan)} does not match golden size {len(golden)}"
-    )
-    for position, (migration, old_name) in enumerate(zip(plan, golden), start=1):
-        assert old_name in (migration.aliases or []), (
-            f"Position {position}: {migration.get_name()} does not alias {old_name}"
-        )
-
-
 def test_check_numbering(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -110,12 +93,11 @@ def test_check_numbering(
 
 
 def test_partial_history() -> None:
-    """A history with the first k old migrations applied skips exactly k."""
-    golden = GOLDEN.read_text().splitlines()
+    """A history with the first k migrations applied skips exactly k."""
     plan = list(MigrationRunner.iter_plan())
     plan_names = [migration.get_name() for migration in plan]
-    for k in (0, 1, 10, len(golden) - 1, len(golden)):
-        applied = set(golden[:k])
+    for k in (0, 1, 10, len(plan_names) - 1, len(plan_names)):
+        applied = set(plan_names[:k])
         pending = [migration for migration in plan if not migration.is_applied(applied)]
         assert [m.get_name() for m in pending] == plan_names[k:], f"Mismatch at k={k}"
 

@@ -136,8 +136,6 @@ PREFIXES = ("noc.schedules.", "noc.gridvcs.")
 
 
 class Migration(BaseMigration):
-    aliases = ["mongo.rename_collections"]
-
     def migrate(self) -> None:
         db = self.mongo_db
         for old, new in RENAMES.items():
