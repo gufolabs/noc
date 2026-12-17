@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the parameter data discovery flag.
+
+    Add the parameter data box discovery flag and conflict resolution policy to
+    managed object profiles.
+    """
+
     aliases = ["sa.0253_managedobjectprofile_paramdata_discovery"]
 
     def migrate(self) -> None:

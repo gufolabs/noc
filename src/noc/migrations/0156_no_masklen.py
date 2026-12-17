@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Append the prefix length to peer addresses.
+
+    Append the prefix length to the local and remote IP addresses of peers and
+    drop the separate masklen column.
+    """
+
     aliases = ["peer.0020_no_masklen"]
 
     def migrate(self) -> None:

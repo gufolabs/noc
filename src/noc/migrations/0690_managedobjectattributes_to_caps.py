@@ -21,6 +21,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert object attributes to capabilities.
+
+    Convert managed object attribute key values into capability entries,
+    creating standard and custom capability records in MongoDB.
+    """
+
     aliases = ["sa.0238_managedobjectattributes_to_caps"]
 
     def migrate(self) -> None:

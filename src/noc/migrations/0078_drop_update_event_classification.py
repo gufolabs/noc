@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the update_event_classification function.
+
+    Drop the obsolete update_event_classification PostgreSQL function.
+    """
+
     aliases = ["fm.0022_drop_update_event_classification"]
 
     def migrate(self) -> None:

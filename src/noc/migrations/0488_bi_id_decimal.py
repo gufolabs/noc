@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the sa bi_id columns to decimal.
+
+    Convert the bi_id columns of sa tables to decimal(20,0).
+    """
+
     aliases = ["sa.0146_bi_id_decimal"]
 
     def migrate(self) -> None:

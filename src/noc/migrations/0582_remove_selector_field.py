@@ -10,6 +10,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the notification selector references.
+
+    Replace the selector reference of object notifications and command snippets
+    with a resource group reference and drop the selector columns from access
+    tables.
+    """
+
     aliases = ["sa.0220_remove_selector_field"]
 
     def migrate(self) -> None:

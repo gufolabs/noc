@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the RIR, Person and Maintainer tables.
+
+    Create the RIR, Person and Maintainer tables with the Maintainer.admins
+    many-to-many table and populate the five RIRs.
+    """
+
     aliases = ["peer.0015_maintainer"]
 
     def migrate(self) -> None:

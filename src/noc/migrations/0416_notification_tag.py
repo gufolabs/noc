@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the tag field to notifications.
+
+    Add a tag field to notifications.
+    """
+
     aliases = ["main.0050_notification_tag"]
 
     def migrate(self) -> None:

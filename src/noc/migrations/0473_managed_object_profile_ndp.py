@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the NDP discovery flags to profiles.
+
+    Add the Huawei and Mikrotik NDP discovery flags to managed object profiles.
+    """
+
     aliases = ["sa.0131_managed_object_profile_ndp"]
 
     def migrate(self) -> None:

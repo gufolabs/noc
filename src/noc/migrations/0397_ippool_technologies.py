@@ -11,6 +11,11 @@ from noc.core.model.fields import TextArrayField
 
 
 class Migration(BaseMigration):
+    """Add the technologies array to IPv4 pools.
+
+    Add the technologies array to IPv4 address pools, defaulting to IPoE.
+    """
+
     aliases = ["ip.0030_ippool_technologies"]
 
     def migrate(self) -> None:

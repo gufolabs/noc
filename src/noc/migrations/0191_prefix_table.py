@@ -14,6 +14,12 @@ from noc.core.model.fields import CIDRField
 
 
 class Migration(BaseMigration):
+    """Create the PrefixTable and PrefixTablePrefix tables.
+
+    Create the PrefixTable and PrefixTablePrefix tables for custom prefix
+    lists.
+    """
+
     aliases = ["main.0035_prefix_table"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the domain, object group and managed object tables.
+
+    Create the AdministrativeDomain, ObjectGroup, ManagedObject and UserAccess
+    tables with the ManagedObject.groups many-to-many table.
+    """
+
     aliases = ["sa.0007_managed_object"]
 
     def migrate(self) -> None:

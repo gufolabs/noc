@@ -14,6 +14,13 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the ConfDB discovery settings.
+
+    Add ConfDB box discovery flags, per-source profile references and
+    interface, caps and VLAN discovery policies to managed object profiles and
+    managed objects.
+    """
+
     aliases = ["sa.0195_discovery_confdb"]
 
     def migrate(self) -> None:

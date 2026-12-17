@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the service workflow and states.
+
+    Initialize the state and workflow fields of service records and profiles in
+    MongoDB from the legacy logical status.
+    """
+
     aliases = ["sa.0215_service_workflow"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the neighbor cache TTL to profiles.
+
+    Add the neighbor cache TTL to managed object profiles.
+    """
+
     aliases = ["sa.0168_managedobjectprofile_neighbor_cache"]
 
     def migrate(self) -> None:

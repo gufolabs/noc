@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the affected maintenances index.
+
+    Create a GIN index on the affected maintenances field of the managed object
+    table.
+    """
+
     aliases = ["sa.0244_managedobject_affected_index"]
 
     def migrate(self) -> None:

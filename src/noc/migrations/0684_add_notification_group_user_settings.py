@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the user subscription settings columns.
+
+    Add the delivery policy, title tag and method columns to notification group
+    user subscriptions.
+    """
+
     aliases = ["main.0077_add_notification_group_user_settings"]
 
     def migrate(self) -> None:

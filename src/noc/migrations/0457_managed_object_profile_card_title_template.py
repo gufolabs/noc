@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the card title template to profiles.
+
+    Add the card title template setting to managed object profiles.
+    """
+
     aliases = ["sa.0115_managed_object_profile_card_title_template"]
 
     def migrate(self) -> None:

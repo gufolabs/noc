@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the uplinks index.
+
+    Create a GIN index on the uplinks field of the managed object table and
+    reset diagnostics with the legacy config section.
+    """
+
     aliases = ["sa.0249_managedobject_uplinks_index"]
 
     def migrate(self) -> None:

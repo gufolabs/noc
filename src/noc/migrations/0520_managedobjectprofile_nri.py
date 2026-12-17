@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the NRI port and service discovery flags.
+
+    Add the NRI port map and service discovery flags to managed object
+    profiles.
+    """
+
     aliases = ["sa.0178_managedobjectprofile_nri"]
 
     def migrate(self) -> None:

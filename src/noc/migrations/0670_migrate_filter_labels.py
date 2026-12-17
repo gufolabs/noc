@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the filter matching labels.
+
+    Create matching labels for VLAN filters and prefix filters in MongoDB and
+    update the match rules of interface profiles to use them.
+    """
+
     aliases = ["main.0063_migrate_filter_labels"]
 
     def migrate(self) -> None:

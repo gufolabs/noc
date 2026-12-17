@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the dns_dnsserver table.
+
+    Create the dns_dnsserver table and the DNSZoneProfile.ns_servers many-to-
+    many table.
+    """
+
     aliases = ["dns.0005_dns_server_and_type"]
 
     def migrate(self) -> None:

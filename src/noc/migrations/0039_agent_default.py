@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the Agent Default workflow.
+
+    Create the "Agent Default" workflow with its states, transitions and
+    authentication labels in MongoDB.
+    """
+
     aliases = ["wf.0012_agent_default"]
 
     def migrate(self) -> None:

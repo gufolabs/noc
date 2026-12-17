@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the inv.prefix_discovery notification.
+
+    Register the inv.prefix_discovery system notification if it is not defined
+    yet.
+    """
+
     aliases = ["main.0041_inv_prefix_discovery_notification"]
 
     def migrate(self) -> None:

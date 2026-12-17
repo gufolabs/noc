@@ -46,6 +46,11 @@ RECORD_TYPES = [
 
 
 class Migration(BaseMigration):
+    """Populate the DNS zone record types.
+
+    Populate the DNS zone record type table with the standard DNS record types.
+    """
+
     aliases = ["dns.0003_dnszonerecordtype_initial_data"]
 
     def migrate(self) -> None:

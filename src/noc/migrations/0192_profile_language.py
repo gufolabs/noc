@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the profile language reference with a code field.
+
+    Replace the user profile language reference with a plain language code
+    field.
+    """
+
     aliases = ["main.0036_profile_language"]
 
     def migrate(self) -> None:

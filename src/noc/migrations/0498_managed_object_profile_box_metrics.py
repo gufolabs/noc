@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the box metrics discovery flag to profiles.
+
+    Add the box metrics discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0156_managed_object_profile_box_metrics"]
 
     def migrate(self) -> None:

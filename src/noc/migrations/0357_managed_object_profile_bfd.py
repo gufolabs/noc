@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the BFD discovery settings to profiles.
+
+    Add the BFD discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0058_managed_object_profile_bfd"]
     d_types = ["bfd"]
 

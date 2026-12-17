@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the project field to virtual circuits.
+
+    Add the project field to virtual circuits.
+    """
+
     aliases = ["vc.0016_vc_project"]
 
     def migrate(self) -> None:

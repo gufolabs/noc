@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the CLI privilege policy.
+
+    Add the CLI privilege raising policy to managed object profiles and managed
+    objects.
+    """
+
     aliases = ["sa.0159_managed_object_cli_privelege"]
 
     def migrate(self) -> None:

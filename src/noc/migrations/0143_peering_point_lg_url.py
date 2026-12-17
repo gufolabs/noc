@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the lg_rcmd field to peering points.
+
+    Add the lg_rcmd field to the peer_peeringpoint table.
+    """
+
     aliases = ["peer.0007_peering_point_lg_url"]
 
     def migrate(self) -> None:

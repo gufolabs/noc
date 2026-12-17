@@ -17,6 +17,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize metric type bi_id values.
+
+    Initialize the bi_id field of metric type documents missing it in MongoDB.
+    """
+
     aliases = ["pm.0009_set_bi_id"]
 
     def migrate(self) -> None:

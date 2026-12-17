@@ -11,6 +11,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the default pool to administrative domains.
+
+    Add a default pool reference to administrative domains.
+    """
+
     aliases = ["sa.0122_administrativedomain_pool"]
 
     def migrate(self) -> None:

@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the biosegmentation settings to domains.
+
+    Add the biological segmentation name template and parent segment to
+    administrative domains.
+    """
+
     aliases = ["sa.0208_administrativedomain_bioseg"]
 
     def migrate(self) -> None:

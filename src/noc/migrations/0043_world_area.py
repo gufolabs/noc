@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the World area.
+
+    Create the "World" area in the GIS areas collection if it does not exist.
+    """
+
     aliases = ["gis.0002_world_area"]
 
     def migrate(self) -> None:

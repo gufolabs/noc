@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the report_ping_rtt flag to profiles.
+
+    Add the report_ping_rtt flag to managed object profiles.
+    """
+
     aliases = ["sa.0118_managed_object_profile_report_rtt"]
 
     def migrate(self) -> None:

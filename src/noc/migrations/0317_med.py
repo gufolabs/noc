@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add MED and local preference to peers.
+
+    Add local preference and import/export MED fields to peers and peer groups.
+    """
+
     aliases = ["peer.0032_med"]
 
     def migrate(self) -> None:

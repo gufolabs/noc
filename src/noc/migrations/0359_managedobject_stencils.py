@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the shape field to profiles and objects.
+
+    Add the shape field to managed object profiles and managed objects.
+    """
+
     aliases = ["sa.0060_managedobject_stencils"]
 
     def migrate(self) -> None:

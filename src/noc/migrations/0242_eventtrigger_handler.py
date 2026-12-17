@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the handler field to event triggers.
+
+    Add the handler field to the fm_eventtrigger table.
+    """
+
     aliases = ["fm.0043_eventtrigger_handler"]
 
     def migrate(self) -> None:

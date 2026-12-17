@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add remote system fields to projects.
+
+    Add the remote_system, remote_id and bi_id columns to the project_project
+    table for integration with remote systems.
+    """
+
     aliases = ["project.0003_project_integration"]
 
     def migrate(self) -> None:

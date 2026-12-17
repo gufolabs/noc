@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the drop_event column.
+
+    Remove the obsolete drop_event column from the fm_eventclassificationrule
+    table.
+    """
+
     aliases = ["fm.0020_drop_eventclassificationrule_drop_event"]
 
     def migrate(self) -> None:

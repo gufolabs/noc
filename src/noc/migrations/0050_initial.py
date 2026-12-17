@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_task table.
+
+    Create the sa_task table for the Task model.
+    """
+
     aliases = ["sa.0001_initial"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Populate the default resource states.
+
+    Populate the resource state table with the default ALLOCATED, EXPIRED,
+    PLANNED, RESERVED and SUSPEND states.
+    """
+
     aliases = ["main.0043_default_resourcestates"]
 
     def migrate(self) -> None:

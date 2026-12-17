@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the activator IP range with a prefix table.
+
+    Replace the ip and to_ip range of activators with a prefix table, building
+    it from the existing ranges.
+    """
+
     aliases = ["sa.0067_activator_prefixtable"]
 
     def migrate(self) -> None:

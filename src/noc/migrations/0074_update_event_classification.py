@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Extend the classification function with event logging.
+
+    Replace the update_event_classification function with a version that also
+    accepts the classification rule and writes an event log entry.
+    """
+
     aliases = ["fm.0018_update_event_classification"]
 
     def migrate(self) -> None:

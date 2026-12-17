@@ -11,6 +11,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the container reference to managed objects.
+
+    Add a container reference to managed objects.
+    """
+
     aliases = ["sa.0112_managedobject_container"]
 
     def migrate(self) -> None:

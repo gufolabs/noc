@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the interface status discovery to profiles.
+
+    Add the interface status discovery enable flag and interval settings to
+    managed object profiles.
+    """
+
     aliases = ["sa.0097_objectprofile_interface_status_discovery"]
 
     def migrate(self) -> None:

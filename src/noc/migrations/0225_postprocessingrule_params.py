@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Extend event post-processing rule references.
+
+    Add the managed object selector, time pattern and notification group
+    references to event post-processing rules.
+    """
+
     aliases = ["fm.0026_postprocessingrule_params"]
 
     def migrate(self) -> None:

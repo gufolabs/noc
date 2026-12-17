@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace legacy selector filter tags with arrays.
+
+    Replace the legacy filter tags column of managed object selectors with the
+    new tag array.
+    """
+
     aliases = ["sa.0065_managedobjectselector_finish_tags_migration"]
 
     def migrate(self) -> None:

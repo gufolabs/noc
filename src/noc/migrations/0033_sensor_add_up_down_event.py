@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add up and down events to the Sensor Default workflow.
+
+    Set the "down" and "up" events on the Sensor Default workflow transitions
+    to Non-operational and back to Ok.
+    """
+
     aliases = ["wf.0003_sensor_add_up_down_event"]
 
     def migrate(self) -> None:

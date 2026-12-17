@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove manual modification columns from IPv4 tables.
+
+    Remove the manual last_modified and modified_by columns from IPv4 block and
+    address tables.
+    """
+
     aliases = ["ip.0009_no_last_modified"]
 
     def migrate(self) -> None:

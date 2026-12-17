@@ -206,15 +206,16 @@ class ManagedObjectSelectorLabels:
 
 
 class Migration(BaseMigration):
-    """
-    selector -> labels
-    selector -> ManagedObject
-    field -> label_wildcard
-    label_wildcard -> [labels]
-    1. Crate labels for classifiactions
-    2. Create filter
-    3. Create ResourceGroup with Match Rules
-    4. Fill ResourceGroup to ManagedOject Client Group
+    """Convert selectors into resource groups.
+
+    Convert selector filter fields into labels and create a
+    resource group per selector with match rules:
+
+    1. Create labels for the selector classifications.
+    2. Create filters.
+    3. Create a resource group with match rules.
+    4. Fill the resource group into the managed object client
+       group.
     """
 
     aliases = ["sa.0219_managed_object_selector_resource_group"]

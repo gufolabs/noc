@@ -28,6 +28,12 @@ DIAGNOSTICS = ["Access", PROFILE_DIAG, SNMP_DIAG, CLI_DIAG, SNMPTRAP_DIAG, SYSLO
 
 
 class Migration(BaseMigration):
+    """Add the diagnostic state labels.
+
+    Replace the legacy diagnostic labels of managed objects with the new
+    diagnostic state label scope and register the builtin labels in MongoDB.
+    """
+
     aliases = ["sa.0240_add_diagnostic_labels"]
 
     def migrate(self) -> None:

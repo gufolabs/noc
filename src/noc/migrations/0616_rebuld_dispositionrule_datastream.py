@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the disposition rule data stream.
+
+    Schedule a data stream rebuild job for the event class model.
+    """
+
     aliases = ["fm.0065_rebuld_dispositionrule_datastream"]
 
     def migrate(self) -> None:

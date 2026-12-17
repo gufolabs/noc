@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the SLA discovery flag to profiles.
+
+    Add the SLA box discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0128_managed_object_profile_sla"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the asset discovery settings to profiles.
+
+    Add the asset discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0078_managedobjectprofile_asset_discovery"]
     d_types = ["asset"]
 

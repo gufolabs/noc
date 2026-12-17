@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the preview theme to user profiles.
+
+    Add the preview theme setting to user profiles.
+    """
+
     aliases = ["main.0051_profile_preview_theme"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the script_timeout field to map tasks.
+
+    Add the script_timeout field to map tasks.
+    """
+
     aliases = ["sa.0086_maptask_script_timeout"]
 
     def migrate(self) -> None:

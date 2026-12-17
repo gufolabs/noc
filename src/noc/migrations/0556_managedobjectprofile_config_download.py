@@ -13,6 +13,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the config download settings.
+
+    Add config download storage and template settings and the config fetch
+    policy to managed object profiles and managed objects.
+    """
+
     aliases = ["sa.0194_managedobjectprofile_config_download"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the check_link_interval setting to profiles.
+
+    Add the check_link_interval setting to managed object profiles.
+    """
+
     aliases = ["sa.0085_managedobjectprofile_check_link_interval"]
 
     def migrate(self) -> None:

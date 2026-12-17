@@ -84,6 +84,11 @@ Context variables are
 
 
 class Migration(BaseMigration):
+    """Create the object notification templates.
+
+    Create the default managed object notification system templates.
+    """
+
     aliases = ["sa.0236_objectnotification_templates"]
 
     def migrate(self) -> None:

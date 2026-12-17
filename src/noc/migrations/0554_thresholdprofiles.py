@@ -21,6 +21,13 @@ from noc.core.mongo.connection import get_db
 
 
 class Migration(BaseMigration):
+    """Extract the profile metric threshold profiles.
+
+    Extract the inline threshold settings of managed object profile metrics
+    from the pickled bytea column into separate threshold profile documents in
+    MongoDB.
+    """
+
     aliases = ["sa.0192_thresholdprofiles"]
     _ac_cache = cachetools.TTLCache(maxsize=5, ttl=60)
 

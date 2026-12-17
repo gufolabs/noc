@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the classify_event function.
+
+    Create the classify_event PostgreSQL function for updating an event
+    classification and its data.
+    """
+
     aliases = ["fm.0033_classify_event"]
     CREATE_CLASSIFY_EVENT = """
     CREATE OR REPLACE

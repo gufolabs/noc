@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the pool reference mandatory.
+
+    Make the pool reference mandatory on managed objects.
+    """
+
     aliases = ["sa.0101_managedobject_pool_not_null"]
 
     def migrate(self) -> None:

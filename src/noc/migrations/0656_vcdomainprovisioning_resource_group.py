@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add resource groups to VC provisioning.
+
+    Add the resource group column to VC domain provisioning configurations.
+    """
+
     aliases = ["vc.0026_vcdomainprovisioning_resource_group"]
 
     def migrate(self) -> None:

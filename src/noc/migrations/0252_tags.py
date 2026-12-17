@@ -11,6 +11,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add the tags field to object notification rules.
+
+    Add the tags field to object notification rules.
+    """
+
     aliases = ["cm.0015_tags"]
     TAG_MODELS = ["cm_objectnotify"]
 

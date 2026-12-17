@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the CPE reference to managed objects.
+
+    Add the CPE reference to managed objects and drop the legacy CPE
+    identification columns and profile CPE settings.
+    """
+
     aliases = ["sa.0242_add_cpe_id_managedobject"]
 
     def migrate(self) -> None:

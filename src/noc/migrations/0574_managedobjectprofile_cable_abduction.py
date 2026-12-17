@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the cable abduction settings.
+
+    Add the cable abduction detection window and threshold to managed object
+    profiles.
+    """
+
     aliases = ["sa.0212_managedobjectprofile_cable_abduction"]
 
     def migrate(self) -> None:

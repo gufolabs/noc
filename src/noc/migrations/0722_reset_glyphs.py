@@ -11,6 +11,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Reset the shape overlay glyphs.
+
+    Reset the shape overlay glyph of managed object profiles and managed
+    objects.
+    """
+
     aliases = ["sa.0269_reset_glyphs"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add an index on ip_address addresses.
+
+    Add an index on the address column of the ip_address table.
+    """
+
     aliases = ["ip.0027_ip_address_index_address"]
 
     def migrate(self) -> None:

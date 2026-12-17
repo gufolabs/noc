@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the config filter rule to managed objects.
+
+    Add the config filter and config validation PyRule references to managed
+    objects.
+    """
+
     aliases = ["sa.0031_management_object_rules"]
 
     def migrate(self) -> None:

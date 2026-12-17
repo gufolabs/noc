@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the trigger selector references.
+
+    Replace selector references of event triggers, alarm triggers and
+    diagnostic configurations with resource group references.
+    """
+
     aliases = ["fm.0049_remove_selector_field"]
 
     def migrate(self) -> None:

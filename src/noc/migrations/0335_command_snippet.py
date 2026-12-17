@@ -14,6 +14,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Create the CommandSnippet table.
+
+    Create the CommandSnippet table for reusable configuration snippets.
+    """
+
     aliases = ["sa.0036_command_snippet"]
 
     def migrate(self) -> None:

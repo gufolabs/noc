@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert selector filter tags to arrays.
+
+    Convert the comma-separated filter tags of managed object selectors into
+    the new tags array format.
+    """
+
     aliases = ["sa.0064_managedobjectselector_migrate_tags"]
 
     def migrate(self) -> None:

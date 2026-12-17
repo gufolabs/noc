@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the affected maintenances field.
+
+    Add the affected maintenances JSON field to managed objects.
+    """
+
     aliases = ["sa.0231_managedobject_affected_maintenances"]
 
     def migrate(self) -> None:

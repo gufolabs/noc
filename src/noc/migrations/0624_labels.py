@@ -19,6 +19,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace KB tags with labels.
+
+    Replace tags with labels on knowledge base entries, registering label
+    settings in MongoDB.
+    """
+
     aliases = ["kb.0010_labels"]
 
     TAG_MODELS = [("kb_kbentry", "kbentry")]

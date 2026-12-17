@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy object data to the managed object fields.
+
+    Copy object data from the MongoDB object data collection into the new
+    managed object fields.
+    """
+
     aliases = ["sa.0226_managedobject_objectdata_migrate"]
 
     def migrate(self) -> None:

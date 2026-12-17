@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the reference book tables.
+
+    Create the RefBook, RefBookField and RefBookData tables for reference
+    books.
+    """
+
     aliases = ["main.0009_refbook"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the plpgsql language.
+
+    Create the plpgsql language in PostgreSQL if it is not present.
+    """
+
     aliases = ["main.0001_initial"]
 
     def migrate(self) -> None:

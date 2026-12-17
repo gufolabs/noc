@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Recreate the managed object address index.
+
+    Recreate the managed object address index using a safe cast function to
+    inet.
+    """
+
     aliases = ["sa.0141_managedobject_address_cust_index"]
 
     def migrate(self) -> None:

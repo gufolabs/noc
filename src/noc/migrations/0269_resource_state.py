@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add resource states to VRFs, prefixes and addresses.
+
+    Add a resource state reference to VRFs, prefixes and addresses.
+    """
+
     aliases = ["ip.0016_resource_state"]
 
     def migrate(self) -> None:

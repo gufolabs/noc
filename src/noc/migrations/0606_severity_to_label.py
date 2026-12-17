@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the alarm severity with labels.
+
+    Replace the default severity of alarm classes with severity labels,
+    creating builtin severity labels and per-severity alarm rules in MongoDB.
+    """
+
     aliases = ["fm.0056_severity_to_label"]
 
     def migrate(self) -> None:

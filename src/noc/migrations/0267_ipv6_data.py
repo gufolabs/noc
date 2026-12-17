@@ -10,6 +10,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Migrate IPv4 data to the unified tables.
+
+    Copy IPv4 blocks, addresses, access rules and bookmarks into the new
+    unified prefix and address tables and migrate the ipmanage permission to
+    ipam.
+    """
+
     aliases = ["ip.0014_ipv6_data"]
     GET_PARENT_SQL = """
         SELECT id

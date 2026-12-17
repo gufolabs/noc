@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the Service Default workflow.
+
+    Create the "Service Default" workflow with its states and transitions in
+    MongoDB.
+    """
+
     aliases = ["wf.0004_service_default"]
 
     def migrate(self) -> None:

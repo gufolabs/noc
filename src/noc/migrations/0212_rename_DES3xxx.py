@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the DLink.DES35xx profile.
+
+    Rename the DLink.DES35xx managed object profile to DLink.DES3xxx.
+    """
+
     aliases = ["sa.0013_rename_DES3xxx"]
 
     def migrate(self) -> None:

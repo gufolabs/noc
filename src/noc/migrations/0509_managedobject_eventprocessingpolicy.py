@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the event processing policy.
+
+    Add the event processing policy to managed object profiles and managed
+    objects.
+    """
+
     aliases = ["sa.0167_managedobject_eventprocessingpolicy"]
 
     def migrate(self) -> None:

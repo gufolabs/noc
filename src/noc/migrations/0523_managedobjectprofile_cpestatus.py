@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the CPE status discovery to profiles.
+
+    Add the CPE status box and periodic discovery settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0181_managedobjectprofile_cpestatus"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the is_expression flag to classification rules.
+
+    Add the is_expression flag to the fm_eventclassificationre table.
+    """
+
     aliases = ["fm.0023_eventclassificationre_expression"]
 
     def migrate(self) -> None:

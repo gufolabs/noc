@@ -24,6 +24,11 @@ ZONE_CHANGE_BODY = """Zone has been changed: {{ name }}
 
 
 class Migration(BaseMigration):
+    """Create the DNS zone system templates.
+
+    Create the system templates for DNS zone creation and change notifications.
+    """
+
     aliases = ["dns.0031_zone_templates"]
 
     def migrate(self) -> None:

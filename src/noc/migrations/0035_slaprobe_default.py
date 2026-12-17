@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the SLAProbe Default workflow.
+
+    Create the "SLAProbe Default" workflow with its states and transitions in
+    MongoDB.
+    """
+
     aliases = ["wf.0005_slaprobe_default"]
 
     def migrate(self) -> None:

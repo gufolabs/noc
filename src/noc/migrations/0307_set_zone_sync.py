@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create DNS zone sync cache entries.
+
+    Create sync cache entries in MongoDB for auto-generated DNS zones of
+    synchronized servers.
+    """
+
     aliases = ["dns.0039_set_zone_sync"]
 
     def migrate(self) -> None:

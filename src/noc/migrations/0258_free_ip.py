@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the free_ip function.
+
+    Create the free_ip PostgreSQL function that finds the first free IP address
+    in a prefix.
+    """
+
     aliases = ["ip.0005_free_ip"]
 
     def migrate(self) -> None:

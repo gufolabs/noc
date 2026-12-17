@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default VC domain.
+
+    Create the default VC domain if it does not exist.
+    """
+
     aliases = ["vc.0002_default_vc_domain"]
 
     def migrate(self) -> None:

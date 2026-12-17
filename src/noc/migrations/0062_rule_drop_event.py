@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the drop_event flag to classification rules.
+
+    Add the drop_event flag to the fm_eventclassificationrule table.
+    """
+
     aliases = ["fm.0006_rule_drop_event"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the platform and firmware policies.
+
+    Add the new platform creation policy to profiles and the denied firmware
+    policy to profiles and managed objects.
+    """
+
     aliases = ["sa.0193_managedobjectprofile_denied_policy"]
 
     def migrate(self) -> None:

@@ -18,6 +18,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize the uuid on label records.
+
+    Initialize the uuid field of label records in MongoDB.
+    """
+
     aliases = ["main.0070_add_labels_collection"]
 
     def migrate(self) -> None:

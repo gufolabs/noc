@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the auth profile suggestion tables.
+
+    Create tables for suggested SNMP and CLI credentials of auth profiles.
+    """
+
     aliases = ["sa.0121_authprofile_suggest"]
 
     def migrate(self) -> None:

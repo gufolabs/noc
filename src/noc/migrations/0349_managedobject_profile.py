@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the profile reference to managed objects.
+
+    Add a managed object profile reference to managed objects.
+    """
+
     aliases = ["sa.0050_managedobject_profile"]
 
     def migrate(self) -> None:

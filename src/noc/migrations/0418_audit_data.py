@@ -21,6 +21,12 @@ logger = logging.getLogger("migration")
 
 
 class Migration(BaseMigration):
+    """Migrate the audit trail to MongoDB.
+
+    Migrate the legacy audit trail rows into the MongoDB audit trail collection
+    with parsed change fields.
+    """
+
     aliases = ["main.0052_audit_data"]
     rx_field = re.compile("^[a-zA-Z0-9_]+$")
 

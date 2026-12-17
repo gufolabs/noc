@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Enlarge the administrative domain name.
+
+    Extend the name column of the administrative domain table to 255
+    characters.
+    """
+
     aliases = ["sa.0124_enlarge_administrative_domain"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add event lifecycle fields.
+
+    Add event lifecycle support: the status, active_till, close_timestamp and
+    root columns to the fm_event table.
+    """
+
     aliases = ["fm.0013_event_lifecycle"]
 
     def migrate(self) -> None:

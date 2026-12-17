@@ -11,6 +11,12 @@ from noc.sa.models.managedobjectprofile import ManagedObjectProfile
 
 
 class Migration(BaseMigration):
+    """Convert the profile metric is_active flag.
+
+    Convert the is_active flag of profile metric settings into the
+    enable_periodic and enable_box flags.
+    """
+
     aliases = ["sa.0169_cleanup_metric_is_active"]
 
     def migrate(self) -> None:

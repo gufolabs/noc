@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the action command profiles to references.
+
+    Convert the profile names of action commands in MongoDB to profile record
+    references.
+    """
+
     aliases = ["sa.0155_actioncommands_profile"]
 
     def migrate(self) -> None:

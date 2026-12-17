@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the user access selector mandatory.
+
+    Make the selector reference of user access rows mandatory.
+    """
+
     aliases = ["sa.0024_alter_useraccess"]
 
     def migrate(self) -> None:

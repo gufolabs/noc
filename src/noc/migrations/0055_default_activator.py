@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default local activator.
+
+    Create the default local activator (127.0.0.1) if no activator exists yet.
+    """
+
     aliases = ["sa.0006_default_activator"]
 
     def migrate(self) -> None:

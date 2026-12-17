@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the capabilities collection.
+
+    Rebuild the object capabilities collection in the new format with the
+    discovery source for each capability.
+    """
+
     aliases = ["sa.0130_convert_caps"]
 
     def migrate(self) -> None:

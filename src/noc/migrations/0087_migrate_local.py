@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Split metric names into local and parent fields.
+
+    Split metric names into local and parent fields in the noc.ts.metrics
+    collection.
+    """
+
     aliases = ["pm.0006_migrate_local"]
 
     def migrate(self) -> None:

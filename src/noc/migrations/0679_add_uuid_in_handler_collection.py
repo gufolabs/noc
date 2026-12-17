@@ -16,6 +16,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the uuid on handler records.
+
+    Initialize the uuid field of handler records in MongoDB.
+    """
+
     aliases = ["main.0072_add_uuid_in_handler_collection"]
 
     def migrate(self) -> None:

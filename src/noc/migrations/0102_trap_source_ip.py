@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add trap source fields to configs.
+
+    Add the trap_source_ip and trap_community columns to the cm_config table.
+    """
+
     aliases = ["cm.0010_trap_source_ip"]
 
     def migrate(self) -> None:

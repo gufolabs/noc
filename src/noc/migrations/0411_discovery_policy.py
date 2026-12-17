@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the IP discovery flag with policies.
+
+    Replace the IP discovery flag of prefixes with separate prefix and address
+    discovery policies that can follow the profile default.
+    """
+
     aliases = ["ip.0044_discovery_policy"]
 
     def migrate(self) -> None:

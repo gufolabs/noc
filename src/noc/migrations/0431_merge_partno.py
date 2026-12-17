@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Consolidate object model part numbers.
+
+    Consolidate multiple part number fields of object models into part_no and
+    order_part_no arrays.
+    """
+
     aliases = ["inv.0009_merge_partno"]
 
     def migrate(self) -> None:

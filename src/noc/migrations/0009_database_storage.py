@@ -14,6 +14,12 @@ from noc.core.model.fields import BinaryField
 
 
 class Migration(BaseMigration):
+    """Create the main_databasestorage table.
+
+    Create the main_databasestorage table for storing binary database-backed
+    storage records.
+    """
+
     aliases = ["main.0006_database_storage"]
 
     def migrate(self) -> None:

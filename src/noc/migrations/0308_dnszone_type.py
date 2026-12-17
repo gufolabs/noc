@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the zone type to DNS zones.
+
+    Add the zone type field to DNS zones, marking in-addr.arpa and ip6.arpa
+    zones as reverse.
+    """
+
     aliases = ["dns.0040_dnszone_type"]
 
     def migrate(self) -> None:

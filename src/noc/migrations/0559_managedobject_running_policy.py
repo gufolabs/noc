@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the discovery running policies.
+
+    Add the box and periodic discovery running policies to managed object
+    profiles and managed objects.
+    """
+
     aliases = ["sa.0197_managedobject_running_policy"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert built-in PyRules to handlers.
+
+    Convert built-in PyRules to handler-based rules and create missing ones.
+    """
+
     aliases = ["main.0054_migrate_pyrule"]
     PMAP = [
         ("drop_event", "IEventTrigger"),

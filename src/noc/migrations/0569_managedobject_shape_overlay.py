@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the shape overlay settings.
+
+    Add the shape overlay glyph, position and form to managed object profiles
+    and managed objects.
+    """
+
     aliases = ["sa.0207_managedobject_shape_overlay"]
 
     def migrate(self) -> None:

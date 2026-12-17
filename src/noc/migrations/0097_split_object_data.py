@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy legacy configuration objects into the new tables.
+
+    Copy the rows of the legacy cm_object table into the new cm_config, cm_dns
+    and cm_prefixlist tables based on the handler class.
+    """
+
     aliases = ["cm.0005_split_object_data"]
 
     def migrate(self) -> None:

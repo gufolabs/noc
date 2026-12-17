@@ -18,6 +18,12 @@ from noc.core.mongo.connection import get_db
 
 
 class Migration(BaseMigration):
+    """Extract the interface metric threshold profiles.
+
+    Extract the inline threshold settings of interface profile metrics in
+    MongoDB into separate threshold profile documents.
+    """
+
     aliases = ["inv.0019_thresholdprofiles"]
     _ac_cache = cachetools.TTLCache(maxsize=5, ttl=60)
 

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the peering tables.
+
+    Create the LIR, AS, ASSet, PeeringPointType, PeeringPoint, PeerGroup and
+    Peer tables for the peering application.
+    """
+
     aliases = ["peer.0001_initial"]
 
     def migrate(self) -> None:

@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the password policy fields to users.
+
+    Add the password validity dates and history to user accounts.
+    """
+
     aliases = ["aaa.0009_user_password_policy"]
 
     def migrate(self) -> None:

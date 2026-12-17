@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add resource groups to notifications and snippets.
+
+    Add the resource group column to object notifications and command snippets.
+    """
+
     aliases = ["sa.0218_command_snippet_obj_notification_resource_group"]
 
     def migrate(self) -> None:

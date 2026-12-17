@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the trigger column to event classes.
+
+    Add the trigger column to the fm_eventclass table.
+    """
+
     aliases = ["fm.0010_event_class_trigger"]
 
     def migrate(self) -> None:

@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the has_children flag on metrics.
+
+    Set the has_children flag on metric documents based on their names in the
+    noc.ts.metrics collection.
+    """
+
     aliases = ["pm.0007_set_has_children"]
 
     def migrate(self) -> None:

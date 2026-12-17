@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move selector filters to resource groups.
+
+    Move selector filters from termination groups to resource groups and drop
+    the legacy columns.
+    """
+
     aliases = ["sa.0186_managedobjectselector_migrate_terminationgroup"]
 
     def migrate(self) -> None:

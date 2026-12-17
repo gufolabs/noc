@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the Sensor Default workflow.
+
+    Create the "Sensor Default" workflow with its states and transitions in
+    MongoDB.
+    """
+
     aliases = ["wf.0002_sensor_default"]
 
     def migrate(self) -> None:

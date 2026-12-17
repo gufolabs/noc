@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the unhandled exception notification.
+
+    Register the main.unhandled_exception system notification if it is not
+    defined yet.
+    """
+
     aliases = ["main.0019_unhandled_exception"]
 
     def migrate(self) -> None:

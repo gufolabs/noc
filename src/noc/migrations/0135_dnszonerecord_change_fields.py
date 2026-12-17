@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename DNS record columns to name and content.
+
+    Rename the left and right columns of DNS zone records to name and content,
+    enlarge the content column and add a plain type field.
+    """
+
     aliases = ["dns.0028_dnszonerecord_change_fields"]
 
     def migrate(self) -> None:

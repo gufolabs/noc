@@ -11,6 +11,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add tags to AS numbers, assets and peers.
+
+    Add the tags field to AS numbers, assets and peers.
+    """
+
     aliases = ["peer.0033_tags"]
     TAG_MODELS = ["peer_as", "peer_asset", "peer_peer"]
 

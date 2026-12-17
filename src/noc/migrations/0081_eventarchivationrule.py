@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the fm_eventarchivationrule table.
+
+    Create the fm_eventarchivationrule table defining TTL-based archivation
+    rules per event class.
+    """
+
     aliases = ["fm.0025_eventarchivationrule"]
 
     def migrate(self) -> None:

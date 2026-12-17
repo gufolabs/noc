@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the SNMP rate limit.
+
+    Add the SNMP rate limit to managed object profiles and managed objects.
+    """
+
     aliases = ["sa.0211_managedobject_snmp_rate_limit"]
 
     def migrate(self) -> None:

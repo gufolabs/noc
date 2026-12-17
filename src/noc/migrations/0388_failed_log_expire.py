@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the expiration on the failed scripts log.
+
+    Set the expiration date for all documents in the failed scripts log
+    collection in MongoDB.
+    """
+
     aliases = ["sa.0089_failed_log_expire"]
 
     def migrate(self) -> None:

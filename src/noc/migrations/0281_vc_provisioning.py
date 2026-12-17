@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the VC provisioning config table.
+
+    Create the VCDomainProvisioningConfig table for provisioning virtual
+    circuits and enable the provisioning flag on VC domains.
+    """
+
     aliases = ["vc.0006_vc_provisioning"]
 
     def migrate(self) -> None:

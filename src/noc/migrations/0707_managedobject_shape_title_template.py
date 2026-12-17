@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the shape title template.
+
+    Add the shape title template to managed object profiles and managed
+    objects.
+    """
+
     aliases = ["sa.0254_managedobject_shape_title_template"]
 
     def migrate(self) -> None:

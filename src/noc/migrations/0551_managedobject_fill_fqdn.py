@@ -11,6 +11,12 @@ from noc.core.validators import is_ipv4, is_ipv6
 
 
 class Migration(BaseMigration):
+    """Fill the FQDN field of managed objects.
+
+    Move non-IP address values of managed objects into the FQDN field and
+    enable one-time address resolution for them.
+    """
+
     aliases = ["sa.0189_managedobject_fill_fqdn"]
 
     def migrate(self) -> None:

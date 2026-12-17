@@ -11,6 +11,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the prefix IPAM settings to profiles.
+
+    Add per-source prefix profile references to managed object profiles.
+    """
+
     aliases = ["sa.0175_managedobjectprofile_prefix_ipam"]
 
     def migrate(self) -> None:

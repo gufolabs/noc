@@ -21,6 +21,12 @@ CHINK = 500
 
 
 class Migration(BaseMigration):
+    """Replace periodic discovery jobs with interval jobs.
+
+    Replace periodic discovery jobs in the pool scheduler collections with
+    interval discovery jobs.
+    """
+
     aliases = ["sa.0245_discovery_interval_tasks"]
 
     def migrate(self) -> None:

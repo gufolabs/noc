@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the event class data streams.
+
+    Schedule data stream rebuild jobs for the event class and ignore pattern
+    models.
+    """
+
     aliases = ["fm.0060_rebuild_eventclass_datastream"]
 
     def migrate(self) -> None:

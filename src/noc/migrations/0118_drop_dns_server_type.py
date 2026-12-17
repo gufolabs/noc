@@ -10,6 +10,8 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Placeholder migration."""
+
     aliases = ["dns.0011_drop_dns_server_type"]
 
     def migrate(self) -> None:

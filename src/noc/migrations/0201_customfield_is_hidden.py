@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the is_hidden flag to custom fields.
+
+    Add the is_hidden flag to the main_customfield table.
+    """
+
     aliases = ["main.0045_customfield_is_hidden"]
 
     def migrate(self) -> None:

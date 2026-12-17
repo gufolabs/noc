@@ -104,6 +104,12 @@ class ThresholdProfile:
 
 
 class Migration(BaseMigration):
+    """Convert threshold profiles to metric rules.
+
+    Convert threshold profiles in MongoDB into metric action rules with window
+    functions and alarm activation settings.
+    """
+
     aliases = ["pm.0012_migrate_threshold_profile_metic_rules"]
 
     def get_metric_action(self, metric_type, settings, num=None):

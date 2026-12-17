@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the object model glyph field.
+
+    Remove the glyph field from object model records in MongoDB.
+    """
+
     aliases = ["inv.0044_reset_glyphs"]
 
     def migrate(self) -> None:

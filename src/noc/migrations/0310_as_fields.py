@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add RIR and organisation fields to AS records.
+
+    Create the Organisation model and add RIR, organisation, remarks and
+    contact reference fields to AS records, populating them with defaults.
+    """
+
     aliases = ["peer.0025_as_fields"]
 
     def migrate(self) -> None:

@@ -22,6 +22,12 @@ class ObjectEffect(models.TextChoices):
 
 
 class Migration(BaseMigration):
+    """Create the managed object watchers table.
+
+    Create the managed object watchers table with the effect, key and
+    scheduling fields, and add the watcher wait timestamp to managed objects.
+    """
+
     aliases = ["sa.0267_managedobject_watchers_table"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the KB bookmark tables.
+
+    Create the KBGlobalBookmark and KBUserBookmark tables for KB entry
+    bookmarks.
+    """
+
     aliases = ["kb.0004_bookmarks"]
 
     def migrate(self) -> None:

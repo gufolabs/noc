@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the resource state reference mandatory.
+
+    Make the resource state reference mandatory on VRFs, prefixes and
+    addresses.
+    """
+
     aliases = ["ip.0018_state_not_null"]
 
     def migrate(self) -> None:

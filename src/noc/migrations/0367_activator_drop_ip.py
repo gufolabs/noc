@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the IP columns from activators.
+
+    Remove the ip and to_ip columns from activators and make the prefix table
+    reference mandatory.
+    """
+
     aliases = ["sa.0068_activator_drop_ip"]
 
     def migrate(self) -> None:

@@ -20,6 +20,12 @@ SAVE_FIELDS = {"_id", "metric_type", "enable_periodic", "enable_box", "is_stored
 
 
 class Migration(BaseMigration):
+    """Migrate SLA metric thresholds to threshold profiles.
+
+    Migrate the threshold settings of SLA profile metrics into dedicated
+    threshold profile documents and link them back.
+    """
+
     aliases = ["sla.0002_thresholdprofiles"]
     _ac_cache = cachetools.TTLCache(maxsize=5, ttl=60)
 

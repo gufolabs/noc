@@ -11,6 +11,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the object container field to parent.
+
+    Rename the container field of object records in MongoDB to parent.
+    """
+
     aliases = ["inv.0039_object_container_to_parent"]
 
     def migrate(self) -> None:

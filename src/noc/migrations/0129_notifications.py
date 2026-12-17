@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add notification groups to DNS zones and profiles.
+
+    Add the notification_group field to DNS zone profiles and DNS zones.
+    """
+
     aliases = ["dns.0022_notifications"]
 
     def migrate(self) -> None:

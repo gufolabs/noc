@@ -18,6 +18,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert object notifications to message routes.
+
+    Convert object notification settings into message routes and configured
+    routes in MongoDB.
+    """
+
     aliases = ["sa.0237_objectnotification_routes"]
 
     def migrate(self) -> None:

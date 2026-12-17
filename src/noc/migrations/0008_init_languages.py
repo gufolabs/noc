@@ -197,6 +197,11 @@ LANGUAGES = [
 
 
 class Migration(BaseMigration):
+    """Populate the language table.
+
+    Populate the Language table with the ISO 639-1 language list.
+    """
+
     aliases = ["main.0005_init_languages"]
 
     def migrate(self) -> None:

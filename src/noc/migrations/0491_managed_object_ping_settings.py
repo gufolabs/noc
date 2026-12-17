@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the ping settings to profiles.
+
+    Add the ping policy, size, count and timeout settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0149_managed_object_ping_settings"]
 
     def migrate(self) -> None:

@@ -12,6 +12,12 @@ NAMES = ["Other Normal", "Other Extended"]
 
 
 class Migration(BaseMigration):
+    """Create the default community types.
+
+    Create the default Other Normal and Other Extended community types if they
+    do not exist.
+    """
+
     aliases = ["peer.0013_community_types"]
 
     def migrate(self) -> None:

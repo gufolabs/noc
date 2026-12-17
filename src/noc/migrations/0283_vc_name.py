@@ -19,6 +19,12 @@ rx_empty = re.compile(r"[^a-zA-Z0-9\-_]+")
 
 
 class Migration(BaseMigration):
+    """Add a unique name to virtual circuits.
+
+    Add a unique name to virtual circuits derived from the description and make
+    it mandatory.
+    """
+
     aliases = ["vc.0008_vc_name"]
 
     def migrate(self) -> None:

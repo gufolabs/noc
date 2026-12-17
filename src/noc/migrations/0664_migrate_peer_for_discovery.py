@@ -15,6 +15,13 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the discovery settings to peers.
+
+    Add discovery settings to peer records, including the managed object,
+    workflow state, state timestamps and operational status fields, dropping
+    the legacy status column.
+    """
+
     aliases = ["peer.0046_migrate_peer_for_discovery"]
     WF_DEFAULT_STATE = "67650a398db9f670c21e14d6"
 

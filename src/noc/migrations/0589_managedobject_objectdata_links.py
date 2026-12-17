@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the links array to managed objects.
+
+    Add the links array column to managed objects.
+    """
+
     aliases = ["sa.0227_managedobject_objectdata_links"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Allow a null reduce task in map tasks.
+
+    Allow the reduce task reference of map tasks to be null.
+    """
+
     aliases = ["sa.0066_map_task_reduce_null"]
 
     def migrate(self) -> None:

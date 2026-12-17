@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the confirmation flag to command snippets.
+
+    Add the require_confirmation flag to command snippets.
+    """
+
     aliases = ["sa.0043_snippet_confirmation"]
 
     def migrate(self) -> None:

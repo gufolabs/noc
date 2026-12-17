@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the CPE profile references to profiles.
+
+    Add the CPE profile and CPE auth profile references to managed object
+    profiles.
+    """
+
     aliases = ["sa.0134_managed_object_profile_cpe_profile"]
 
     def migrate(self) -> None:

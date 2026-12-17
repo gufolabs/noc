@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the project reference to assets.
+
+    Add a project record reference to assets.
+    """
+
     aliases = ["peer.0039_project_asset"]
 
     def migrate(self) -> None:

@@ -14,6 +14,12 @@ from noc.core.model.fields import TextArrayField
 
 
 class Migration(BaseMigration):
+    """Recreate the RefBookData table with array-based values.
+
+    Replace the RefBookData table with a new version that stores field values
+    as a text array, and schedule the refbooks for re-download.
+    """
+
     aliases = ["main.0010_refbook_data_array"]
 
     def migrate(self) -> None:

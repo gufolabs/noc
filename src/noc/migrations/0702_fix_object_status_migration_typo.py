@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Fix the misspelled status field.
+
+    Fix the misspelled status field in the object status cache collection in
+    MongoDB.
+    """
+
     aliases = ["sa.0250_fix_object_status_migration_typo"]
 
     def migrate(self) -> None:

@@ -17,6 +17,12 @@ PG_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Add remote system fields to IP tables.
+
+    Add the remote system, remote ID and bi_id columns to VRF, prefix and
+    address tables, filling in missing bi_id values.
+    """
+
     aliases = ["ip.0049_ip_remote_system_integration"]
 
     def migrate(self) -> None:

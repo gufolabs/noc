@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the rpsl_remark field to peers.
+
+    Add the rpsl_remark field to peers.
+    """
+
     aliases = ["peer.0026_peer_remark"]
 
     def migrate(self) -> None:

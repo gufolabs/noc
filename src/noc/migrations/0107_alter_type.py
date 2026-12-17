@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the type column from the VC table.
+
+    Remove the type column from the VC table and make the VC domain type
+    mandatory.
+    """
+
     aliases = ["vc.0005_alter_type"]
 
     def migrate(self) -> None:

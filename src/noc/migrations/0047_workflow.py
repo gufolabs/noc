@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign the Default workflow to profiles and objects.
+
+    Assign the Default workflow and its Ready state to all supplier and
+    subscriber profiles and objects.
+    """
+
     aliases = ["crm.0001_workflow"]
 
     def migrate(self) -> None:

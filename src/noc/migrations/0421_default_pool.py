@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default pools.
+
+    Create the default pool and per-activator pools in MongoDB.
+    """
+
     aliases = ["main.0055_default_pool"]
 
     def migrate(self) -> None:

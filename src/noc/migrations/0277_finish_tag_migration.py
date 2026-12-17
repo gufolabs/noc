@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace legacy IP tags columns with arrays.
+
+    Replace the legacy tags columns with the new tag arrays and add GIN indexes
+    on them.
+    """
+
     aliases = ["ip.0024_finish_tag_migration"]
     TAG_MODELS = ["ip_vrfgroup", "ip_vrf", "ip_prefix", "ip_address", "ip_addressrange"]
 

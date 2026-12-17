@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Apply the external ticket system mappings.
+
+    Apply the external trouble ticket system mappings from MongoDB to the
+    managed object ticket fields.
+    """
+
     aliases = ["sa.0145_upload_extnrittmap"]
 
     def migrate(self) -> None:

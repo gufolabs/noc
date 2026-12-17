@@ -11,6 +11,12 @@ from noc.core.model.fields import CIDRField
 
 
 class Migration(BaseMigration):
+    """Convert prefix columns to the NOC CIDR type.
+
+    Convert the prefix columns of IPv4 block tables to the NOC CIDR field type
+    and drop the separate prefix_cidr columns and triggers.
+    """
+
     aliases = ["ip.0003_nocidr"]
 
     def migrate(self) -> None:

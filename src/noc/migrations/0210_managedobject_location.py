@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the location field to managed objects.
+
+    Add the location field to the sa_managedobject table.
+    """
+
     aliases = ["sa.0011_managedobject_location"]
 
     def migrate(self) -> None:

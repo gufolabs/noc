@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the IPAM flags to the neighbor variants.
+
+    Rename the address and prefix discovery flags of managed object profiles to
+    the neighbor variants.
+    """
+
     aliases = ["sa.0176_managedobjectprofile_rename_ipam"]
 
     def migrate(self) -> None:

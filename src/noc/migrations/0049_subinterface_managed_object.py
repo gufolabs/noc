@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Populate subinterface managed objects.
+
+    Populate the managed_object field of SubInterface documents from their
+    parent Interface.
+    """
+
     aliases = ["inv.0001_subinterface_managed_object"]
 
     def migrate(self) -> None:

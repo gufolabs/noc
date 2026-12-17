@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add heatmap settings to user profiles.
+
+    Add heatmap location and zoom settings to user profiles.
+    """
+
     aliases = ["main.0056_userprofile_heatmap"]
 
     def migrate(self) -> None:

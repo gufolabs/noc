@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Point user access to managed object selectors.
+
+    Replace the administrative domain and group references of user access with
+    a managed object selector reference.
+    """
+
     aliases = ["sa.0021_useraccess_selector"]
 
     def migrate(self) -> None:

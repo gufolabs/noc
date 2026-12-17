@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the managed object profile table.
+
+    Create the managed object profile table with per-profile monitoring, config
+    polling and discovery settings.
+    """
+
     aliases = ["sa.0048_sa_managedobjectprofile"]
 
     def migrate(self) -> None:

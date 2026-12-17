@@ -10,6 +10,8 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Placeholder migration."""
+
     aliases = ["fm.0057_ararm_rule_severity_to_instance"]
 
     def migrate(self) -> None:

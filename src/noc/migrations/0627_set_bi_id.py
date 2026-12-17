@@ -17,6 +17,12 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on GIS collections.
+
+    Initialize bi_id values for the GIS address, division and street
+    collections in MongoDB.
+    """
+
     aliases = ["gis.0007_set_bi_id"]
 
     def migrate(self) -> None:

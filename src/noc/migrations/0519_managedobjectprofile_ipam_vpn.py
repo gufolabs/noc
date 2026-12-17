@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Rename the VRF discovery flag to VPN.
+
+    Rename the VRF discovery flag to the VPN interface flag and add the MPLS
+    VPN discovery flag and VPN profile references.
+    """
+
     aliases = ["sa.0177_managedobjectprofile_ipam_vpn"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the utility labels.
+
+    Create the builtin is_linked and is_fatal utility labels in MongoDB.
+    """
+
     aliases = ["main.0062_create_utility_labels"]
 
     def migrate(self) -> None:

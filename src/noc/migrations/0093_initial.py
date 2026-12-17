@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the ObjectCategory and Object tables.
+
+    Create the ObjectCategory and Object tables with the Object.categories
+    many-to-many table for configuration management objects.
+    """
+
     aliases = ["cm.0001_initial"]
 
     def migrate(self) -> None:

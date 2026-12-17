@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert VC tags to the array format.
+
+    Convert comma-separated VC tags into the new tags array format in a
+    temporary column.
+    """
+
     aliases = ["vc.0021_migrate_tags"]
     TAG_MODELS = ["vc_vc"]
 

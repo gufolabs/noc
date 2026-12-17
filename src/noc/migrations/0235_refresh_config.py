@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the Refresh Config trigger.
+
+    Create the refresh_config PyRule and the Refresh Config event trigger using
+    it.
+    """
+
     aliases = ["fm.0036_refresh_config"]
 
     def migrate(self) -> None:

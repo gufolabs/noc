@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Backfill the alarm reference lists.
+
+    Backfill the alarms list of event documents from the events field of alarm
+    documents and remove the redundant field.
+    """
+
     aliases = ["fm.0038_alarm_reference"]
 
     def migrate(self) -> None:

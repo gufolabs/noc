@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add notification groups to object notification rules.
+
+    Add a notification group reference to object notification rules.
+    """
+
     aliases = ["cm.0012_object_notify_add_notification_group"]
 
     def migrate(self) -> None:

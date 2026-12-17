@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move the VC type to the VC domain.
+
+    Move the VC type from individual VCs to the VC domain, splitting domains
+    that contain a mix of types into separate ones.
+    """
+
     aliases = ["vc.0004_move_type"]
 
     def migrate(self) -> None:

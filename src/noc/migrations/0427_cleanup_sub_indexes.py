@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the obsolete subinterface indexes.
+
+    Drop the obsolete is_* single-column indexes from the subinterfaces
+    collection in MongoDB.
+    """
+
     aliases = ["inv.0005_cleanup_sub_indexes"]
 
     def migrate(self) -> None:

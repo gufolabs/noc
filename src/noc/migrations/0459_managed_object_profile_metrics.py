@@ -11,6 +11,11 @@ from noc.core.model.fields import PickledField
 
 
 class Migration(BaseMigration):
+    """Add the metrics pickle settings to profiles.
+
+    Add the metrics pickled configuration to managed object profiles.
+    """
+
     aliases = ["sa.0117_managed_object_profile_metrics"]
 
     def migrate(self) -> None:

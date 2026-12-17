@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the config metric rules data stream.
+
+    Clear the configuration metric rules collection and schedule a data stream
+    rebuild job for metric rules.
+    """
+
     aliases = ["pm.0015_rebuild_cfgmetricrules_datastream"]
 
     def migrate(self) -> None:

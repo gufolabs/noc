@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Save user access as managed object selectors.
+
+    Create managed object selectors for each existing user access row to
+    preserve its administrative domain and group.
+    """
+
     aliases = ["sa.0020_save_useraccess"]
 
     def migrate(self) -> None:

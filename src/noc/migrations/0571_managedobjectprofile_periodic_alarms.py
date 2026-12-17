@@ -11,6 +11,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the alarm discovery flags to profiles.
+
+    Add the periodic and box discovery alarm flags to managed object profiles.
+    """
+
     aliases = ["sa.0209_managedobjectprofile_periodic_alarms"]
 
     def migrate(self) -> None:

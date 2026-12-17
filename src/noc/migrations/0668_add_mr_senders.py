@@ -15,6 +15,12 @@ senders = ["mailsender", "tgsender", "icqsender"]
 
 
 class Migration(BaseMigration):
+    """Create the default message route senders.
+
+    Create the default message routes for the mail, ticket and ICQ notification
+    senders in MongoDB.
+    """
+
     aliases = ["main.0061_add_mr_senders"]
 
     def migrate(self) -> None:

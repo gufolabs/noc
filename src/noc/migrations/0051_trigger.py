@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add a trigger for the new task notification.
+
+    Create the f_sa_task_insert function and the t_sa_task_insert trigger that
+    issue a sa_new_task notification on new task inserts.
+    """
+
     aliases = ["sa.0002_trigger"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add priority and ttl to DNS zone records.
+
+    Add the priority and ttl fields to the dns_dnszonerecord table.
+    """
+
     aliases = ["dns.0026_dnszonerecord_prio_ttl"]
 
     def migrate(self) -> None:

@@ -14,6 +14,13 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Replace the IPAM sync settings with the resolver.
+
+    Replace the IPAM sync and FQDN template settings of profiles with FQDN
+    suffix, resolution policy and resolver handler, and add the FQDN field to
+    managed objects.
+    """
+
     aliases = ["sa.0188_managedobject_resolver"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the VRF reference to managed objects.
+
+    Add a VRF reference to managed objects.
+    """
+
     aliases = ["sa.0047_managedobject_vrf"]
 
     def migrate(self) -> None:

@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add styles to VC domains and virtual circuits.
+
+    Add a style reference to VC domains and virtual circuits.
+    """
+
     aliases = ["vc.0015_vc_style"]
 
     def migrate(self) -> None:

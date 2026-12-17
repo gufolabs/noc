@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the MAC discovery flag with a policy.
+
+    Replace the boolean mac_discovery flag of interface profiles with a
+    mac_discovery_policy field.
+    """
+
     aliases = ["inv.0013_interfaceprofile_mac_discovery_policy"]
 
     def migrate(self) -> None:

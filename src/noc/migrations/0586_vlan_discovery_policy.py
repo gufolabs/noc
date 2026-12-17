@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the VLAN discovery flag with policies.
+
+    Replace the VLAN box discovery flag of managed object profiles with
+    separate VLAN database and interface discovery policies.
+    """
+
     aliases = ["sa.0224_vlan_discovery_policy"]
 
     def migrate(self) -> None:

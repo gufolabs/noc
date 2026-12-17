@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the DNS zone serial to an integer.
+
+    Convert the dns_dnszone serial column from a string to an integer with a
+    default value of 0.
+    """
+
     aliases = ["dns.0025_dnszone_serial"]
 
     def migrate(self) -> None:

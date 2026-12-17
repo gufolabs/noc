@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the periodic metrics discovery to profiles.
+
+    Add the periodic metrics discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0113_managed_object_profile_metrics"]
 
     def migrate(self) -> None:

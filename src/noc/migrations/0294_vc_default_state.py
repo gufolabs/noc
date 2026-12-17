@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the default state on virtual circuits.
+
+    Set the default resource state on all virtual circuit rows.
+    """
+
     aliases = ["vc.0019_vc_default_state"]
 
     def migrate(self) -> None:

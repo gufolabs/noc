@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert vertical connections to parents.
+
+    Convert vertical object connections in MongoDB into parent and parent
+    connection fields on the child objects and remove the connections.
+    """
+
     aliases = ["inv.0040_object_parent_connection"]
 
     def migrate(self) -> None:

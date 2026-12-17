@@ -13,6 +13,12 @@ from noc.core.password.hasher import make_password
 
 
 class Migration(BaseMigration):
+    """Create the default administrator user.
+
+    Create the default administrator user from the initial configuration
+    (username, email and password) if no user exists yet.
+    """
+
     aliases = ["aaa.0002_default_user"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the provisioning command to DNS servers.
+
+    Add the provisioning command field to DNS servers with a default rsync
+    command.
+    """
+
     aliases = ["dns.0008_dnsserver_provisioning"]
 
     def migrate(self) -> None:

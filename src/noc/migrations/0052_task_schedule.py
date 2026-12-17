@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_taskschedule table.
+
+    Create the sa_taskschedule table for the TaskSchedule model.
+    """
+
     aliases = ["sa.0003_task_schedule"]
 
     def migrate(self) -> None:

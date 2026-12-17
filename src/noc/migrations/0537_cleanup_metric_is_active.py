@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the interface metric is_active flag.
+
+    Convert the is_active flag of interface profile metric settings in MongoDB
+    into the enable_periodic and enable_box flags.
+    """
+
     aliases = ["inv.0016_cleanup_metric_is_active"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default shard.
+
+    Create the default shard if it does not exist.
+    """
+
     aliases = ["main.0034_default_shard"]
     NAME = "default"
 

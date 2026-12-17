@@ -14,6 +14,12 @@ from noc.core.model.fields import MACField
 
 
 class Migration(BaseMigration):
+    """Add MAC and managed object fields to IPv4 addresses.
+
+    Add the MAC address, managed object and auto_update_mac fields to IPv4
+    addresses.
+    """
+
     aliases = ["ip.0012_address_mac"]
 
     def migrate(self) -> None:

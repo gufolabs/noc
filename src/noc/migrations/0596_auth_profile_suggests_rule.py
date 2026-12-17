@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the suggest auth profiles to check rules.
+
+    Convert suggest-type auth profiles into credential check rules in MongoDB
+    and add suggestion settings to auth profiles.
+    """
+
     aliases = ["sa.0234_auth_profile_suggests_rule"]
 
     def migrate(self) -> None:

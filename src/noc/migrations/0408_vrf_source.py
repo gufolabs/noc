@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the source field to VRFs.
+
+    Add the source origin field to VRFs.
+    """
+
     aliases = ["ip.0041_vrf_source"]
 
     def migrate(self) -> None:

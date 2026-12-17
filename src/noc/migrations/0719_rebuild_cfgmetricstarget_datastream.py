@@ -15,6 +15,12 @@ MODEL_IDS = ["sa.ManagedObject", "pm.Agent", "sla.SLAProbe", "inv.Sensor", "inv.
 
 
 class Migration(BaseMigration):
+    """Rebuild the metric targets data stream.
+
+    Clear the configured metric targets collection and schedule data stream
+    rebuild jobs for metric target models.
+    """
+
     aliases = ["sa.0266_rebuild_cfgmetricstarget_datastream"]
 
     def migrate(self) -> None:

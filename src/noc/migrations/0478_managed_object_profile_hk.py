@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the home key discovery to profiles.
+
+    Add the MAC and home-key discovery flags and the home-key handler to
+    managed object profiles.
+    """
+
     aliases = ["sa.0136_managed_object_profile_hk"]
 
     def migrate(self) -> None:

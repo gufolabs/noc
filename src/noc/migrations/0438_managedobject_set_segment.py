@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign the first segment to managed objects.
+
+    Assign the first network segment to all existing managed objects.
+    """
+
     aliases = ["sa.0096_managedobject_set_segment"]
 
     def migrate(self) -> None:

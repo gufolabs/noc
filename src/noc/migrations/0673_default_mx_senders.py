@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the notification type routes.
+
+    Remove the notification type message routes and their configuration entries
+    from MongoDB.
+    """
+
     aliases = ["main.0066_default_mx_senders"]
 
     def migrate(self) -> None:

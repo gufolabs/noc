@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the noc-probe user and storage.
+
+    Create the noc-probe user and assign the probe a storage and credentials
+    when not configured yet.
+    """
+
     aliases = ["pm.0008_set_probe_credentials"]
 
     def migrate(self) -> None:

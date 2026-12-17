@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the time series and chart tables.
+
+    Create the TimeSeries, TimeSeriesData and Chart tables for the performance
+    management subsystem and the pm_timeseries_register PostgreSQL function.
+    """
+
     aliases = ["pm.0001_initial"]
 
     def migrate(self) -> None:

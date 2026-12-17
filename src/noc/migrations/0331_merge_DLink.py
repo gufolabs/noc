@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Merge the DLink.D_S3xxx profiles.
+
+    Merge the DLink.D_S3xxx managed object profiles into DLink.DxS.
+    """
+
     aliases = ["sa.0032_merge_DLink"]
 
     def migrate(self) -> None:

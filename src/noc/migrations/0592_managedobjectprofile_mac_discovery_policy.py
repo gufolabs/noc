@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Replace the MAC collection flags with policies.
+
+    Replace the MAC collection flags of managed object profiles with box and
+    periodic MAC filter policies and a VLAN filter reference.
+    """
+
     aliases = ["sa.0230_managedobjectprofile_mac_discovery_policy"]
 
     def migrate(self) -> None:

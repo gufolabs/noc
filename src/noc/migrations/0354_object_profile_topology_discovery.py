@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the topology discovery settings to profiles.
+
+    Add the LLDP, CDP, FDP and STP topology discovery settings to managed
+    object profiles.
+    """
+
     aliases = ["sa.0055_object_profile_topology_discovery"]
     d_types = ["lldp", "cdp", "fdp", "stp"]
 

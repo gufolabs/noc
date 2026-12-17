@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy configuration columns and tables.
+
+    Drop the legacy category, location and connection columns and tables left
+    over from the cm_config to managed object conversion.
+    """
+
     aliases = ["cm.0011_clean_up_config"]
 
     def migrate(self) -> None:

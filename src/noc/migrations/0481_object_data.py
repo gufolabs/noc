@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy uplinks to the object data collection.
+
+    Copy the uplinks data from the object uplinks collection into the object
+    data collection in MongoDB.
+    """
+
     aliases = ["sa.0139_object_data"]
 
     def migrate(self) -> None:

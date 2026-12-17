@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the lifecycle query tables.
+
+    Create the LGQueryType and LGQueryCommand tables for lifecycle management
+    query commands per peering point type.
+    """
+
     aliases = ["peer.0004_lg_query"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the message type fields to templates.
+
+    Add the system flag, message type and context data columns to templates and
+    make the body optional.
+    """
+
     aliases = ["main.0074_add_template_message_type_fields"]
 
     def migrate(self) -> None:

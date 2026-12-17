@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the dns_dnszonerecordtype table.
+
+    Remove the record type reference column and drop the dns_dnszonerecordtype
+    table.
+    """
+
     aliases = ["dns.0030_remove_dnszonerecordtype"]
 
     def migrate(self) -> None:

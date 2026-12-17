@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add implied permissions to permissions.
+
+    Add the implied permissions field to the main_permission table.
+    """
+
     aliases = ["main.0039_implied_permissions"]
 
     def migrate(self) -> None:

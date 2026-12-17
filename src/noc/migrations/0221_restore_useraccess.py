@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild user access from selectors.
+
+    Rebuild the user access rows from the previously saved managed object
+    selectors.
+    """
+
     aliases = ["sa.0022_restore_useraccess"]
 
     def migrate(self) -> None:

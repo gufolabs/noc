@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Normalize the selector filter column types.
+
+    Normalize the filter_profile and filter_name column types of managed object
+    selectors.
+    """
+
     aliases = ["sa.0161_fix_selector_fields"]
 
     def migrate(self) -> None:

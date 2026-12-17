@@ -11,6 +11,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add the tags field to KB entries and templates.
+
+    Add the tags field to KB entries and KB entry templates.
+    """
+
     aliases = ["kb.0006_tags"]
     TAG_MODELS = ["kb_kbentry", "kb_kbentrytemplate"]
 

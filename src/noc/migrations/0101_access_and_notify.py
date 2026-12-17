@@ -16,6 +16,14 @@ OBJECT_TYPE_CHOICES = [(x, x) for x in OBJECT_TYPES]
 
 
 class Migration(BaseMigration):
+    """Create per-object location, access and notification tables.
+
+    Replace the object category notification fields with per-object location,
+    access and notification tables: create ObjectLocation, ObjectAccess and
+    ObjectNotify and add the location column to all configuration object
+    tables.
+    """
+
     aliases = ["cm.0009_access_and_notify"]
 
     def migrate(self) -> None:

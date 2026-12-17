@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the ManagedObjectSelector tables.
+
+    Create the ManagedObjectSelector table with its filter groups and sources
+    many-to-many tables.
+    """
+
     aliases = ["sa.0015_managedobjectselector"]
 
     def migrate(self) -> None:

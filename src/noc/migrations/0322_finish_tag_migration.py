@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace legacy peer tags columns with arrays.
+
+    Replace the legacy peer tags columns with the new tag arrays and add GIN
+    indexes on them.
+    """
+
     aliases = ["peer.0037_finish_tag_migration"]
     TAG_MODELS = ["peer_as", "peer_asset", "peer_peer"]
 

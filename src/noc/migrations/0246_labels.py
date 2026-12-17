@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename alarm tags to labels.
+
+    Rename the tags field to labels in the active and archived alarm
+    collections.
+    """
+
     aliases = ["fm.0047_labels"]
     TAG_COLLETIONS = [("noc.alarms.active", ""), ("noc.alarms.archived", "")]
 

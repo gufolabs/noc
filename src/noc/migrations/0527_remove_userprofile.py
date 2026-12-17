@@ -14,6 +14,12 @@ from noc.settings import LANGUAGE_CODE
 
 
 class Migration(BaseMigration):
+    """Drop the user profile tables.
+
+    Move user profile settings and contacts to the user table and a new contact
+    table, then drop the user profile tables.
+    """
+
     aliases = ["aaa.0004_remove_userprofile"]
 
     def migrate(self) -> None:

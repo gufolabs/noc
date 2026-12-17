@@ -14,6 +14,12 @@ from noc.sla.models.slaprofile import SLAProfile
 
 
 class Migration(BaseMigration):
+    """Replace is_active with enable_periodic in SLA metrics.
+
+    Replace the is_active flag of SLA profile metrics with the enable_periodic
+    flag and disable the box.
+    """
+
     aliases = ["sla.0001_cleanup_metric_is_active"]
 
     def migrate(self) -> None:

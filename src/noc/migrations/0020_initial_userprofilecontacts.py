@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize user profile contacts.
+
+    Create the "Any" time pattern if missing and fill each user's profile with
+    an email contact derived from the user's email field.
+    """
+
     aliases = ["main.0017_initial_userprofilecontacts"]
 
     def migrate(self) -> None:

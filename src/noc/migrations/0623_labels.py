@@ -19,6 +19,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace DNS tags with labels.
+
+    Replace tags with labels on DNS zones and DNS zone records, registering
+    label settings in MongoDB.
+    """
+
     aliases = ["dns.0042_labels"]
 
     TAG_MODELS = [("dns_dnszone", "dnszone"), ("dns_dnszonerecord", "dnszonerecord")]

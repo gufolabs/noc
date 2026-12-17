@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert handler names to references.
+
+    Replace the handler name strings of profiles and managed objects with
+    MongoDB handler record references.
+    """
+
     aliases = ["sa.0198_migrate_handlers"]
 
     def migrate(self) -> None:

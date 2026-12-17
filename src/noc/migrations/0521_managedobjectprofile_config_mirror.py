@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the config mirror settings to profiles.
+
+    Add config mirror storage, template and policy settings and the config
+    validation policy to managed object profiles.
+    """
+
     aliases = ["sa.0179_managedobjectprofile_config_mirror"]
 
     def migrate(self) -> None:

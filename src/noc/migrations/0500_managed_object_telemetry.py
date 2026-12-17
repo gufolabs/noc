@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the telemetry sampling settings.
+
+    Add telemetry sampling policy and sample settings to managed object
+    profiles and managed objects.
+    """
+
     aliases = ["sa.0158_managed_object_telemetry"]
 
     def migrate(self) -> None:

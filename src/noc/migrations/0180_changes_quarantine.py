@@ -14,6 +14,12 @@ from noc.core.model.fields import PickledField
 
 
 class Migration(BaseMigration):
+    """Create the change quarantine tables.
+
+    Create the ChangeQuarantine and ChangeQuarantineRule tables for
+    quarantining model changes.
+    """
+
     aliases = ["main.0024_changes_quarantine"]
 
     def migrate(self) -> None:

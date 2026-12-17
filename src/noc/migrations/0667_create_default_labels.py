@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default and wildcard labels.
+
+    Create the default and scope wildcard labels in MongoDB for profiles,
+    domains, VRFs, VC domains, prefix filters, pools and ticket systems.
+    """
+
     aliases = ["main.0060_create_default_labels"]
 
     TAG_MODELS = [

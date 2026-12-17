@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the max_scripts limit to managed objects.
+
+    Add the max_scripts limit to managed objects.
+    """
+
     aliases = ["sa.0042_object_max_scripts"]
 
     def migrate(self) -> None:

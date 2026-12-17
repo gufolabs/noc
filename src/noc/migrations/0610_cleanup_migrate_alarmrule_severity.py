@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Delete the migrated severity alarm rules.
+
+    Delete migrated severity alarm rules in MongoDB that still carry the legacy
+    severity action setting.
+    """
+
     aliases = ["fm.0060_cleanup_migrate_alarmrule_severity"]
 
     def migrate(self) -> None:

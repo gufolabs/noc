@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the ignore_cli_errors flag to snippets.
+
+    Add the ignore_cli_errors flag to command snippets.
+    """
+
     aliases = ["sa.0045_snippet_ignore_errors"]
 
     def migrate(self) -> None:

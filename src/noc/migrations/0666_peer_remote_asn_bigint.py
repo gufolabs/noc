@@ -11,6 +11,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the peer remote ASN to bigint.
+
+    Change the remote ASN column of the peer table to bigint and make it
+    optional.
+    """
+
     aliases = ["peer.0048_peer_remote_asn_bigint"]
 
     def migrate(self) -> None:

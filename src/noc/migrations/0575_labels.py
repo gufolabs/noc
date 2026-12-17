@@ -19,6 +19,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace sa tags with labels.
+
+    Replace tags with labels on managed objects, profiles, domains, auth
+    profiles, snippets and service collections, registering label settings in
+    MongoDB.
+    """
+
     aliases = ["sa.0213_labels"]
     TAG_MODELS = [
         ("sa_managedobject", "managedobject"),

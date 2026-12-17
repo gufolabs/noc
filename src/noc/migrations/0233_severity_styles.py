@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default severity styles.
+
+    Create the default display styles for the FM alarm severity levels.
+    """
+
     aliases = ["fm.0034_severity_styles"]
 
     def migrate(self) -> None:

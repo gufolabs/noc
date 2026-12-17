@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the message routes data stream.
+
+    Clear the configured message routes collection and schedule data stream
+    rebuild jobs for notification groups and message routes.
+    """
+
     aliases = ["main.0079_rebuild_cfgmxrouter_datastream"]
 
     def migrate(self) -> None:

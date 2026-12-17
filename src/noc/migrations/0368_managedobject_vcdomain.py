@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the VC domain reference to managed objects.
+
+    Add a VC domain reference to managed objects.
+    """
+
     aliases = ["sa.0069_managedobject_vcdomain"]
 
     def migrate(self) -> None:

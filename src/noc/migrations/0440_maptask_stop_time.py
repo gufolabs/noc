@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the stop_time field to map tasks.
+
+    Add the stop_time field to map tasks, clearing existing task data.
+    """
+
     aliases = ["sa.0098_maptask_stop_time"]
 
     def migrate(self) -> None:

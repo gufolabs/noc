@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_activator table.
+
+    Create the sa_activator table for the Activator model.
+    """
+
     aliases = ["sa.0005_activator"]
 
     def migrate(self) -> None:

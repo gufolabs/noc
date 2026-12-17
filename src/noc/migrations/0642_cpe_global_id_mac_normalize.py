@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Normalize the CPE global ID MACs.
+
+    Normalize the global identifier MAC addresses of CPE records in MongoDB.
+    """
+
     aliases = ["inv.0035_cpe_global_id_mac_normalize"]
 
     def migrate(self) -> None:

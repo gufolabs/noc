@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Convert VRF states to workflow states.
+
+    Replace the legacy integer state of VRFs with a workflow state reference,
+    mapping known states and defaulting others to the free workflow state.
+    """
+
     aliases = ["ip.0042_vrf_state"]
     RSMAP = {
         1: "5a17f78d1bb6270001bd0346",  # Allocated

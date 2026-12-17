@@ -20,6 +20,12 @@ COLORS = {
 
 
 class Migration(BaseMigration):
+    """Set the default event priority colors.
+
+    Set the default font and background colors for the built-in event
+    priorities.
+    """
+
     aliases = ["fm.0005_default_colors"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the close_event function.
+
+    Create the close_event PostgreSQL function that sets an event to closed and
+    writes an event log entry.
+    """
+
     aliases = ["fm.0029_sp_close_event"]
 
     def migrate(self) -> None:

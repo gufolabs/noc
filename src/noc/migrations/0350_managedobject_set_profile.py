@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign the default profile to managed objects.
+
+    Assign the default managed object profile to all existing managed objects.
+    """
+
     aliases = ["sa.0051_managedobject_set_profile"]
 
     def migrate(self) -> None:

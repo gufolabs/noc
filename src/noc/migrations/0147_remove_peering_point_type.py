@@ -14,6 +14,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace peering point types with profile names.
+
+    Replace the peering point type reference with a profile_name field on
+    peering points and lifecycle queries, then drop the peer_peeringpointtype
+    table.
+    """
+
     aliases = ["peer.0011_remove_peering_point_type"]
 
     def migrate(self) -> None:

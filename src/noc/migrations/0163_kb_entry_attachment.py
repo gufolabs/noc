@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the KBEntryAttachment table.
+
+    Create the KBEntryAttachment table for files attached to KB entries.
+    """
+
     aliases = ["kb.0003_kb_entry_attachment"]
 
     def migrate(self) -> None:

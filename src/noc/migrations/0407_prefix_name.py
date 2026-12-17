@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the name field to IP prefixes.
+
+    Add the name field to IP prefixes.
+    """
+
     aliases = ["ip.0040_prefix_name"]
 
     def migrate(self) -> None:

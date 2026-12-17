@@ -11,6 +11,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add the tags field to DNS zones and records.
+
+    Add the tags field to DNS zones and DNS zone records.
+    """
+
     aliases = ["dns.0020_tags"]
     TAG_MODELS = ["dns_dnszone", "dns_dnszonerecord"]
 

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the knowledge base tables.
+
+    Create the KBCategory, KBEntry, KBEntryHistory tables with the
+    KBEntry.categories many-to-many table for the knowledge base.
+    """
+
     aliases = ["kb.0001_initial"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add resource states to virtual circuits.
+
+    Add a resource state reference to virtual circuits.
+    """
+
     aliases = ["vc.0018_vc_state"]
 
     def migrate(self) -> None:

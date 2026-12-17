@@ -19,6 +19,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the initial protocol records.
+
+    Create the initial protocol records in MongoDB for migration purposes.
+    """
+
     aliases = ["inv.0032_initial_protocols"]
     protocols = [
         {

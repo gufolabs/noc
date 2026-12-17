@@ -16,6 +16,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Migrate VRF styles to VRF profiles.
+
+    Create VRF VPN profiles in MongoDB from existing VRF styles, add a profile
+    reference to VRFs and drop the style column.
+    """
+
     aliases = ["ip.0033_vrf_profile"]
 
     def migrate(self) -> None:

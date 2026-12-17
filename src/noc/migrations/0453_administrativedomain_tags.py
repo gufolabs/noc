@@ -14,6 +14,11 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Add tags and parents to administrative domains.
+
+    Add the tags field and a parent reference to administrative domains.
+    """
+
     aliases = ["sa.0111_administrativedomain_tags"]
 
     def migrate(self) -> None:

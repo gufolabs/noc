@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the delete_event function.
+
+    Create the delete_event PostgreSQL function that removes an event together
+    with its data, repeats and log.
+    """
+
     aliases = ["fm.0027_sp_delete_event"]
 
     def migrate(self) -> None:

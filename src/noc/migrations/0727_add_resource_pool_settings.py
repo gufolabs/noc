@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the pool settings to IP prefixes.
+
+    Add the pools and default address profile fields to IP prefixes and the
+    allocated user field to IP addresses.
+    """
+
     aliases = ["ip.0050_add_resource_pool_settings"]
 
     def migrate(self) -> None:

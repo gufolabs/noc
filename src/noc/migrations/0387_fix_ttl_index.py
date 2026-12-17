@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the broken TTL index.
+
+    Remove the broken expire TTL index from the sa interaction log collection
+    in MongoDB.
+    """
+
     aliases = ["sa.0088_fix_ttl_index"]
 
     def migrate(self) -> None:

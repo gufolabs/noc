@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the profile and vendor filters to selectors.
+
+    Convert selector profile filters to profile references and add vendor,
+    platform, version and ticket system filter fields to selectors.
+    """
+
     aliases = ["sa.0153_managedobjectselector_profile"]
 
     def migrate(self) -> None:

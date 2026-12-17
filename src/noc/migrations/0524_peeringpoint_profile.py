@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Convert the peering point profile to a reference.
+
+    Replace the profile_name text of peering points with a reference to profile
+    records in MongoDB and drop the legacy column.
+    """
+
     aliases = ["peer.0040_peeringpoint_profile"]
 
     def migrate(self) -> None:

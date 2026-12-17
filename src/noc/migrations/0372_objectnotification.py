@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_objectnotification table.
+
+    Create the sa_objectnotification table mapping selectors and notification
+    groups to managed object events.
+    """
+
     aliases = ["sa.0073_objectnotification"]
 
     def migrate(self) -> None:

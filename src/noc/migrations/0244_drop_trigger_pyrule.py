@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace trigger PyRules with handlers.
+
+    Replace the PyRule references on event and alarm triggers with handler
+    names, preserving the rule name in the description, and drop the pyrule
+    columns.
+    """
+
     aliases = ["fm.0045_drop_trigger_pyrule"]
 
     def migrate(self) -> None:

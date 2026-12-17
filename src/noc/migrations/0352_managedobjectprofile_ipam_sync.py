@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the IPAM sync settings to profiles.
+
+    Add the IPAM synchronization flag and FQDN template to managed object
+    profiles.
+    """
+
     aliases = ["sa.0053_managedobjectprofile_ipam_sync"]
 
     def migrate(self) -> None:

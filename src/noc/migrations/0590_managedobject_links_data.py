@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy the link neighbors into the links field.
+
+    Copy the link neighbor lists from the MongoDB links collection into the
+    managed object links field.
+    """
+
     aliases = ["sa.0228_managedobject_links_data"]
 
     def migrate(self) -> None:

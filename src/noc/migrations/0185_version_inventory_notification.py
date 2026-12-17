@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the sa.version_inventory notification.
+
+    Register the sa.version_inventory system notification if it is not defined
+    yet.
+    """
+
     aliases = ["main.0029_version_inventory_notification"]
 
     def migrate(self) -> None:

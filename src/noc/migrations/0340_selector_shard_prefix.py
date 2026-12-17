@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add prefix and shard filters to selectors.
+
+    Add prefix table and shard filter references to managed object selectors.
+    """
+
     aliases = ["sa.0041_selector_shard_prefix"]
 
     def migrate(self) -> None:

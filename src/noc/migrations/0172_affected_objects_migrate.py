@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move affected objects to a dedicated collection.
+
+    Move the affected_objects field of maintenance documents into the dedicated
+    noc.affectedobjects collection.
+    """
+
     aliases = ["maintenance.0003_affected_objects_migrate"]
 
     def migrate(self) -> None:

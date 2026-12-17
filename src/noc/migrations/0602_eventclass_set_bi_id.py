@@ -17,6 +17,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize the event class bi_id values.
+
+    Initialize bi_id values for the event class collection in MongoDB.
+    """
+
     aliases = ["fm.0052_eventclass_set_bi_id"]
 
     def migrate(self) -> None:

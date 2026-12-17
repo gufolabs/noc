@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Normalize the watcher key values.
+
+    Normalize the key values of active alarm watchers to strings.
+    """
+
     aliases = ["fm.0062_migrate_notification_group_watch"]
 
     def migrate(self) -> None:

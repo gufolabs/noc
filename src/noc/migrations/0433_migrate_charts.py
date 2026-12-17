@@ -20,6 +20,12 @@ logger = logging.getLogger(__name__)
 
 
 class Migration(BaseMigration):
+    """Migrate network charts to segments.
+
+    Convert network chart definitions and their node positions into network
+    segments with map settings and drop the legacy tables.
+    """
+
     aliases = ["inv.0011_migrate_charts"]
 
     def migrate(self) -> None:

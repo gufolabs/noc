@@ -15,6 +15,11 @@ EVENT_STATUS_CHOICES = [("U", "Unclassified"), ("A", "Active"), ("C", "Closed")]
 
 
 class Migration(BaseMigration):
+    """Create the fm_eventlog table.
+
+    Create the fm_eventlog table tracking event status changes.
+    """
+
     aliases = ["fm.0017_event_log"]
 
     def migrate(self) -> None:

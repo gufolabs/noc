@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the activator, collector and shard tables.
+
+    Drop the activator, collector and shard tables after the microservice pool
+    migration.
+    """
+
     aliases = ["sa.0106_drop_activator"]
 
     def migrate(self) -> None:

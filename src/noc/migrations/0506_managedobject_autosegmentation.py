@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the autosegmentation override to objects.
+
+    Add the autosegmentation policy override to managed objects.
+    """
+
     aliases = ["sa.0164_managedobject_autosegmentation"]
 
     def migrate(self) -> None:

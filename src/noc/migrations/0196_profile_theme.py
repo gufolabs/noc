@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the theme field to user profiles.
+
+    Add the theme field to the main_userprofile table.
+    """
+
     aliases = ["main.0040_profile_theme"]
 
     def migrate(self) -> None:

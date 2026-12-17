@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the container index to managed objects.
+
+    Add an index on the container column of the managed object table.
+    """
+
     aliases = ["sa.0170_add_container_index"]
 
     def migrate(self) -> None:

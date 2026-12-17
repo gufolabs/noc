@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the VRF and address discovery flags.
+
+    Add VRF and address discovery flags to managed object profiles.
+    """
+
     aliases = ["sa.0165_managedobjectprofile_ip_discovery"]
 
     def migrate(self) -> None:

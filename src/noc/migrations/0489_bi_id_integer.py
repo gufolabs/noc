@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the sa bi_id columns to bigint.
+
+    Convert the bi_id columns of sa tables from decimal to bigint, clearing the
+    values for regeneration.
+    """
+
     aliases = ["sa.0147_bi_id_integer"]
 
     def migrate(self) -> None:
