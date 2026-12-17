@@ -32,7 +32,7 @@ DEFAULT_ZOOM = 11
 @on_delete_check(check=[("inv.Object", "layer"), ("inv.ObjectConnection", "layer")])
 class Layer(Document):
     meta = {
-        "collection": "noc.layers",
+        "collection": "layers",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "gis.layers",

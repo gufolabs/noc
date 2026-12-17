@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # CloneClassificationRule management
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class CloneClassificationRule(Document):
     """
 
     meta = {
-        "collection": "noc.cloneclassificationrules",
+        "collection": "cloneclassificationrules",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.cloneclassificationrules",

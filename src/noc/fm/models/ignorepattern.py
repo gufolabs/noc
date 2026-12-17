@@ -25,7 +25,7 @@ DATASTREAM_RULE_PREFIX = "ignore_pattern"
 @change
 class IgnorePattern(Document):
     meta = {
-        "collection": "noc.fm.ignorepatterns",
+        "collection": "ignorepatterns",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ("source", "pattern"), "unique": True}],

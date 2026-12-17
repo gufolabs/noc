@@ -79,7 +79,7 @@ class VLANTranslation(EmbeddedDocument):
 @on_save
 class NetworkSegment(Document):
     meta = {
-        "collection": "noc.networksegments",
+        "collection": "networksegments",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["parent", "sibling", "adm_domains"],

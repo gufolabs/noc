@@ -824,7 +824,7 @@ class InvApplication(ExtApplication):
                 {"$match": {"model": {"$nin": self.get_cable_ids()}}},
                 {
                     "$lookup": {
-                        "from": "noc.objectmodels",
+                        "from": "objectmodels",
                         "localField": "model",
                         "foreignField": "_id",
                         "as": "model_",

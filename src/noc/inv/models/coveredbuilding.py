@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Covered Buildings
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ from .coverage import Coverage
 
 class CoveredBuilding(Document):
     meta = {
-        "collection": "noc.coveredbuildings",
+        "collection": "coveredbuildings",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["building", "coverage"],

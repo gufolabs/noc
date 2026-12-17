@@ -179,7 +179,7 @@ class EventClass(Document):
     """
 
     meta = {
-        "collection": "noc.eventclasses",
+        "collection": "eventclasses",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.eventclasses",

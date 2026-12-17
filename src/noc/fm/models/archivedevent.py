@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ArchivedEvent model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ from .eventlog import EventLog
 
 class ArchivedEvent(Document):
     meta = {
-        "collection": "noc.events.archive",
+        "collection": "events.archive",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["timestamp", "alarms"],

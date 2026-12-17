@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Forwarding Instance model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ class ForwardingInstance(Document):
     """
 
     meta = {
-        "collection": "noc.forwardinginstances",
+        "collection": "forwardinginstances",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["managed_object", "name"],

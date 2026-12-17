@@ -193,7 +193,7 @@ class Object(Document):
     """
 
     meta = {
-        "collection": "noc.objects",
+        "collection": "objects",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -1353,7 +1353,7 @@ class Object(Document):
                 # Get all nested objects and put them into the _path field
                 {
                     "$graphLookup": {
-                        "from": "noc.objects",
+                        "from": "objects",
                         "connectFromField": "_id",
                         "connectToField": "parent",
                         "startWith": "$_id",

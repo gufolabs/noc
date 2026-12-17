@@ -40,7 +40,7 @@ id_lock = Lock()
 @workflow
 class PhoneNumber(Document):
     meta = {
-        "collection": "noc.phonenumbers",
+        "collection": "phonenumbers",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

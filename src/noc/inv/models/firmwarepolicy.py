@@ -54,7 +54,7 @@ class ManagementPolicy(EmbeddedDocument):
 @Label.model
 class FirmwarePolicy(Document):
     meta = {
-        "collection": "noc.firmwarepolicy",
+        "collection": "firmwarepolicy",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

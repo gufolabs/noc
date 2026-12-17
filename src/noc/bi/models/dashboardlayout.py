@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Dashboard Layout
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ class DashboardCell(EmbeddedDocument):
 
 class DashboardLayout(Document):
     meta = {
-        "collection": "noc.dashboardlayouts",
+        "collection": "dashboardlayouts",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "bi.dashboardlayouts",

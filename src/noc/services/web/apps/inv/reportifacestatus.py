@@ -80,7 +80,7 @@ class ReportInterfaceStatus:
             def_prof = [pr.id for pr in InterfaceProfile.objects.filter(name__contains="default")]
             match["profile"] = {"$nin": def_prof}
         lookup = {
-            "from": "noc.subinterfaces",
+            "from": "subinterfaces",
             "localField": "_id",
             "foreignField": "interface",
             "as": "subs",

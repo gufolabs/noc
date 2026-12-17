@@ -35,7 +35,7 @@ class GridVCS:
     DEFAULT_COMPRESS = "z"
 
     def __init__(self, repo: str) -> None:
-        self._bucket_name = f"noc.gridvcs.{repo}"
+        self._bucket_name = f"gridvcs.{repo}"
         self.fs = gridfs.GridFS(get_db(), collection=self._bucket_name)
 
     @property

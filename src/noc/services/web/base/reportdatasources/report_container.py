@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportObjectContainer datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ class ReportContainer(BaseReportColumn):
                 "data": {"$elemMatch": {"interface": "management", "value": {"$in": self.sync_ids}}}
             }
         value = (
-            get_db()["noc.objects"]
+            get_db()["objects"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [
@@ -88,7 +88,7 @@ class ReportContainer(BaseReportColumn):
                     {"$sort": {"managed_object": 1}},
                     {
                         "$lookup": {
-                            "from": "noc.objects",
+                            "from": "objects",
                             "localField": "container",
                             "foreignField": "_id",
                             "as": "cont",
@@ -125,7 +125,7 @@ class ReportContainerData(BaseReportColumn):
         # if self.sync_ids:
         #     match = {"data.management.managed_object": {"$in": self.sync_ids}}
         value = (
-            get_db()["noc.objects"]
+            get_db()["objects"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [
@@ -162,7 +162,7 @@ class ReportContainerData(BaseReportColumn):
                     },
                     {
                         "$lookup": {
-                            "from": "noc.objects",
+                            "from": "objects",
                             "localField": "_id",
                             "foreignField": "container",
                             "as": "child_cont",

@@ -25,7 +25,7 @@ id_lock = Lock()
 
 @on_delete_check(check=[("phone.PhoneRange", "dialplan"), ("phone.PhoneNumber", "dialplan")])
 class DialPlan(Document):
-    meta = {"collection": "noc.dialplans", "strict": False, "auto_create_index": False}
+    meta = {"collection": "dialplans", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

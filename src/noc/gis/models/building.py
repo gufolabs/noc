@@ -43,7 +43,7 @@ id_lock = Lock()
 @on_delete_check(check=[("gis.Address", "building"), ("inv.CoveredBuilding", "building")])
 class Building(Document):
     meta = {
-        "collection": "noc.buildings",
+        "collection": "buildings",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["adm_division", "data", "sort_order", "remote_id"],

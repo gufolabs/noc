@@ -49,7 +49,7 @@ _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 @on_delete_check(check=[("phone.PhoneNumber", "phone_range"), ("phone.PhoneRange", "parent")])
 class PhoneRange(Document):
     meta = {
-        "collection": "noc.phoneranges",
+        "collection": "phoneranges",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

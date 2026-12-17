@@ -36,7 +36,7 @@ class NumberCategoryRule(EmbeddedDocument):
 
 @on_delete_check(check=[("phone.PhoneNumber", "category")])
 class NumberCategory(Document):
-    meta = {"collection": "noc.numbercategories", "strict": False, "auto_create_index": False}
+    meta = {"collection": "numbercategories", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     is_active = BooleanField()

@@ -70,7 +70,7 @@ class DiscoveryProblemDS(BaseDataSource):
             },
             {
                 "$lookup": {
-                    "from": "noc.joblog",
+                    "from": "joblog",
                     "localField": "j_id",
                     "foreignField": "_id",
                     "as": "job",

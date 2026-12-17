@@ -134,7 +134,7 @@ class EventClassificationRule(Document):
     """
 
     meta = {
-        "collection": "noc.eventclassificationrules",
+        "collection": "eventclassificationrules",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.eventclassificationrules",

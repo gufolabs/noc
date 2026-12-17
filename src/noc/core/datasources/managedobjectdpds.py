@@ -25,7 +25,7 @@ class ManagedObjectDPDS(BaseDataSource):
     row_index = "managed_object_id"
 
     safe_output = False  # Convert output object to string
-    COLL_NAME = "noc.schedules.discovery.%s"
+    COLL_NAME = "schedules.discovery.%s"
     ATTRS = [
         "profile",
         "suggest_cli",
@@ -92,7 +92,7 @@ class ManagedObjectDPDS(BaseDataSource):
             },
             {
                 "$lookup": {
-                    "from": "noc.joblog",
+                    "from": "joblog",
                     "localField": "j_id",
                     "foreignField": "_id",
                     "as": "job",

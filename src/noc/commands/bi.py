@@ -75,14 +75,14 @@ class Command(BaseCommand):
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def get_last_extract(self, name):
-        coll = get_db()["noc.bi_timestamps"]
+        coll = get_db()["bi_timestamps"]
         d = coll.find_one({"_id": name})
         if d:
             return d["last_extract"]
         return None
 
     def set_last_extract(self, name, ts):
-        coll = get_db()["noc.bi_timestamps"]
+        coll = get_db()["bi_timestamps"]
         coll.update_one({"_id": name}, {"$set": {"last_extract": ts}}, upsert=True)
 
     def handle_extract(self, use_archive=False, *args, **options):

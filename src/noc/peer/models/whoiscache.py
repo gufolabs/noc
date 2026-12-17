@@ -24,7 +24,7 @@ class WhoisCache:
         Returns True if cache contains asset.members
         """
         db = get_db()
-        collection = db.noc.whois.asset.members
+        collection = db["members"]
         return bool(collection.count_documents({}))
 
     @classmethod
@@ -33,7 +33,7 @@ class WhoisCache:
         Returns True if cache contains origin.routes
         """
         db = get_db()
-        collection = db.noc.whois.origin.route
+        collection = db["route"]
         return bool(collection.count_documents({}))
 
     @classmethod
@@ -44,7 +44,7 @@ class WhoisCache:
         if is_asn(as_set[2:]):
             return True
         db = get_db()
-        collection = db.noc.whois.asset.members
+        collection = db["members"]
         return bool(collection.find_one({"_id": as_set}, {"_id": 1}))
 
     @classmethod
@@ -54,7 +54,7 @@ class WhoisCache:
             seen = set()
         if collection is None:
             db = get_db()
-            collection = db.noc.whois.asset.members
+            collection = db["members"]
         for a in as_set.split():
             a = a.upper()
             seen.add(a)
@@ -71,7 +71,7 @@ class WhoisCache:
     @classmethod
     def _resolve_as_set_prefixes(cls, as_set):
         db = get_db()
-        collection = db.noc.whois.origin.route
+        collection = db["route"]
         # Resolve
         prefixes = set()
         for a in cls.resolve_as_set(as_set):

@@ -55,7 +55,7 @@ class FieldAccess(EmbeddedDocument):
 
 class ModelProtectionProfile(Document):
     meta = {
-        "collection": "noc.modelprotectionprofile",
+        "collection": "modelprotectionprofile",
         "strict": False,
         "auto_create_index": False,
     }

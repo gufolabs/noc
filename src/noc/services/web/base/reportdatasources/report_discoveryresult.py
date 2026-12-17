@@ -24,7 +24,7 @@ class ReportDiscoveryResult(BaseReportColumn):
 
     builtin_sorted = True
     safe_output = False  # Convert outpur object to string
-    COLL_NAME = "noc.schedules.discovery.%s"
+    COLL_NAME = "schedules.discovery.%s"
     # @todo from managedobjectprofile
     ATTRS = [
         "profile",
@@ -89,7 +89,7 @@ class ReportDiscoveryResult(BaseReportColumn):
             },
             {
                 "$lookup": {
-                    "from": "noc.joblog",
+                    "from": "joblog",
                     "localField": "j_id",
                     "foreignField": "_id",
                     "as": "job",

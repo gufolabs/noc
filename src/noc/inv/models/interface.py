@@ -86,7 +86,7 @@ class Interface(DocumentCapsMixin, Document):
     """
 
     meta = {
-        "collection": "noc.interfaces",
+        "collection": "interfaces",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -294,7 +294,7 @@ class Interface(DocumentCapsMixin, Document):
                             },
                             {
                                 "$lookup": {
-                                    "from": "noc.links",
+                                    "from": "links",
                                     "localField": "_id",
                                     "foreignField": "interfaces",
                                     "as": "links",
@@ -723,7 +723,7 @@ class Interface(DocumentCapsMixin, Document):
                 {"$match": {"managed_object": mo.id}},
                 {
                     "$lookup": {
-                        "from": "noc.interface_profiles",
+                        "from": "interface_profiles",
                         "localField": "profile",
                         "foreignField": "_id",
                         "as": "profiles",

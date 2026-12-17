@@ -37,7 +37,7 @@ CALLJOB_JCLS = "noc.core.scheduler.calljob.CallJob"
 
 
 class Scheduler:
-    COLLECTION_BASE = "noc.schedules."
+    COLLECTION_BASE = "schedules."
 
     SUBMIT_THRESHOLD_FACTOR = config.scheduler.submit_threshold_factor
     MAX_CHUNK_FACTOR = config.scheduler.max_chunk_factor

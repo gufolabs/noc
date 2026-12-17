@@ -88,7 +88,7 @@ if HAS_FGALARMS:
 @change(audit=False)
 class ActiveAlarm(Document):
     meta = {
-        "collection": "noc.alarms.active",
+        "collection": "alarms.active",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -1073,7 +1073,7 @@ class ActiveAlarm(Document):
                 # Add to 'path' field all alarm upwards
                 {
                     "$graphLookup": {
-                        "from": "noc.alarms.active",
+                        "from": "alarms.active",
                         "connectFromField": "root",
                         "connectToField": "_id",
                         "startWith": "$root",
@@ -1123,7 +1123,7 @@ class ActiveAlarm(Document):
                 # Add all children alarms to 'children' field
                 {
                     "$lookup": {
-                        "from": "noc.alarms.active",
+                        "from": "alarms.active",
                         "localField": "_id",
                         "foreignField": "root",
                         "as": "children",

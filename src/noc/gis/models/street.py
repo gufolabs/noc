@@ -40,7 +40,7 @@ id_lock = Lock()
 @on_delete_check(check=[("gis.Address", "street")])
 class Street(Document):
     meta = {
-        "collection": "noc.streets",
+        "collection": "streets",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["parent", "data", "remote_id"],

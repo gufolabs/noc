@@ -117,7 +117,7 @@ class LabelItem(EmbeddedDocument):
 @on_save
 class MetricScope(Document):
     meta = {
-        "collection": "noc.metricscopes",
+        "collection": "metricscopes",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "pm.metricscopes",

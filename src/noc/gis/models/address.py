@@ -29,7 +29,7 @@ from .street import Street
 @bi_sync
 class Address(Document):
     meta = {
-        "collection": "noc.addresses",
+        "collection": "addresses",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["building", "street", "remote_id"],

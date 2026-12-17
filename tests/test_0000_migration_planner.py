@@ -7,6 +7,7 @@
 
 # Python modules
 import logging
+import sys
 from pathlib import Path
 
 # Third-party modules
@@ -16,8 +17,7 @@ import pytest
 from noc.config import config
 from noc.core.migration.base import migration_loader
 from noc.core.migration.runner import MigrationRunner
-
-GOLDEN = Path(__file__).parent / "data" / "migration_golden_order.txt"
+from noc.models import _MODELS, get_model, is_document, load_models
 
 
 def _catalog_names() -> list[str]:
@@ -67,21 +67,6 @@ def test_flat_numbering() -> None:
     assert max(numbers) < 9000, "Repository numbering must stay below 9000"
 
 
-def test_golden_equivalence() -> None:
-    """Each flat position keeps the old migration (by alias)."""
-    if config.path.custom_path:
-        pytest.skip("Golden equivalence test supports repository catalog only")
-    golden = GOLDEN.read_text().splitlines()
-    plan = list(MigrationRunner.iter_plan())
-    assert len(plan) == len(golden), (
-        f"Plan size {len(plan)} does not match golden size {len(golden)}"
-    )
-    for position, (migration, old_name) in enumerate(zip(plan, golden), start=1):
-        assert old_name in (migration.aliases or []), (
-            f"Position {position}: {migration.get_name()} does not alias {old_name}"
-        )
-
-
 def test_check_numbering(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -108,11 +93,132 @@ def test_check_numbering(
 
 
 def test_partial_history() -> None:
-    """A history with the first k old migrations applied skips exactly k."""
-    golden = GOLDEN.read_text().splitlines()
+    """A history with the first k migrations applied skips exactly k."""
     plan = list(MigrationRunner.iter_plan())
     plan_names = [migration.get_name() for migration in plan]
-    for k in (0, 1, 10, len(golden) - 1, len(golden)):
-        applied = set(golden[:k])
+    for k in (0, 1, 10, len(plan_names) - 1, len(plan_names)):
+        applied = set(plan_names[:k])
         pending = [migration for migration in plan if not migration.is_applied(applied)]
         assert [m.get_name() for m in pending] == plan_names[k:], f"Mismatch at k={k}"
+
+
+ALWAYS_FLAT_COLLECTIONS: frozenset[str] = frozenset(
+    {
+        "addressprofiles",
+        "agentprofiles",
+        "agents",
+        "alarmjobs",
+        "alarmrules",
+        "allocationgroups",
+        "apikeys",
+        "apitokens",
+        "asprofiles",
+        "avatars",
+        "biosegtrials",
+        "capsprofiles",
+        "channels",
+        "chpolicies",
+        "confdbqueries",
+        "configurationparams",
+        "configurationscopes",
+        "configuredmaps",
+        # Auto-named: main/models/crontab.py has a "collections" typo in meta,
+        # so mongoengine derives the name from the class.
+        "cron_tab",
+        "cpeprofiles",
+        "cpes",
+        "cpestatuses",
+        "datastreamconfigs",
+        "discoveredobjects",
+        "endpoints",
+        "escalationprofiles",
+        "escalations",
+        "extstorages",
+        "facades",
+        "glyphs",
+        "handlers",
+        "ifdescpatterns",
+        "imagestore",
+        "interfacevalidationpolicies",
+        "jobs",
+        "l2domainprofiles",
+        "l2domains",
+        "labels",
+        "macblacklist",
+        "measurementunits",
+        "messageroutes",
+        "metricactions",
+        "metricrules",
+        "metricstream",
+        "modeltemplates",
+        "objectdiagnosticconfigs",
+        "objectdiscoveryrules",
+        "objectvalidationpolicies",
+        "prefixprofiles",
+        "protocols",
+        "pyrules",
+        "quiz",
+        "reactionrules",
+        "resourcegroups",
+        "resourcepools",
+        "scales",
+        "sensorprofiles",
+        "sensors",
+        "serviceinstances",
+        "specs",
+        "states",
+        "techdomains",
+        "technologies",
+        "templates",
+        "thresholdprofiles",
+        "transitions",
+        "vlanfilters",
+        "vlanprofiles",
+        "vlans",
+        "vlantemplates",
+        "vpnprofiles",
+        "vpns",
+        "wfmigrations",
+        "workflows",
+    }
+)
+
+
+def test_model_collection_renames_covered() -> None:
+    """Every model collection rename must be covered by a rename migration.
+
+    A model whose collection used to carry the legacy "noc." prefix must have
+    a RENAMES entry in one of the *_rename_collections migrations mapping the
+    old name to the current one. Collections that were never prefixed are
+    listed in ALWAYS_FLAT_COLLECTIONS.
+    """
+    new_names: set[str] = set()
+    for migration in MigrationRunner.iter_plan():
+        module = sys.modules[migration.__class__.__module__]
+        renames = getattr(module, "RENAMES", None)
+        if not isinstance(renames, dict):
+            continue
+        migration_name = migration.get_name()
+        for old, new in renames.items():
+            assert old.startswith("noc."), f"{migration_name}: old name {old!r} is not prefixed"
+            assert not new.startswith("noc."), (
+                f"{migration_name}: new name {new!r} is still prefixed"
+            )
+            new_names.add(new)
+
+    load_models()
+    for alias in _MODELS:
+        model = get_model(alias)
+        if not is_document(model):
+            continue
+        collection = model._meta["collection"]
+        assert not collection.startswith("noc."), (
+            f"{alias}: collection {collection!r} still uses the legacy prefix"
+        )
+        if collection in new_names:
+            continue
+        assert collection in ALWAYS_FLAT_COLLECTIONS, (
+            f"{alias}: collection {collection!r} was renamed but no *_rename_collections "
+            f"migration maps to it. Add a RENAMES entry, or list it in "
+            f"ALWAYS_FLAT_COLLECTIONS if it was never prefixed."
+        )

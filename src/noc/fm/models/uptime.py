@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 class Uptime(Document):
     meta = {
-        "collection": "noc.fm.uptimes",
+        "collection": "uptimes",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("object", "stop")],

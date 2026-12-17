@@ -188,9 +188,9 @@ class WhoisCacheLoader:
             logger.info("Processed RADb as-set -> members: %s records", int(v))
         if r:
             # Upload to database
-            logger.info("Updating noc.whois.asset.members collection")
+            logger.info("Updating members collection")
             count = WhoisASSetMembers.upload(r)
-            logger.info("%s records written into noc.whois.asset.members collection", int(count))
+            logger.info("%s records written into members collection", int(count))
         else:
             logger.info("Nothing to update")
 
@@ -244,10 +244,10 @@ class WhoisCacheLoader:
             logger.info("Processed RADb origin -> route: %s records", int(v))
         if r:
             # Upload to database
-            logger.info("Updating noc.whois.origin.route collection")
+            logger.info("Updating route collection")
             self.require_db_connect()
             count = WhoisOriginRoute.upload(r)
-            logger.info("%s records written into noc.whois.origin.route collection", int(count))
+            logger.info("%s records written into route collection", int(count))
         if as_routes:
             self.require_db_connect()
             delay = 0

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MIBAlias model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class MIBAlias(Document):
     """
 
     meta = {
-        "collection": "noc.mibaliases",
+        "collection": "mibaliases",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "fm.mibaliases",

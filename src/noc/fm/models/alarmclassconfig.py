@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmClassConfig model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ class AlarmClassConfig(Document):
     Alarm class
     """
 
-    meta = {"collection": "noc.alarmclassconfigs", "strict": False, "auto_create_index": False}
+    meta = {"collection": "alarmclassconfigs", "strict": False, "auto_create_index": False}
 
     alarm_class = PlainReferenceField(AlarmClass, unique=True)
     notification_delay = IntField(required=False)

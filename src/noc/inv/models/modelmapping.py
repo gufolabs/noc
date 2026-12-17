@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ModelMapping model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from noc.inv.models.objectmodel import ObjectModel
 
 
 class ModelMapping(Document):
-    meta = {"collection": "noc.modelmappings", "strict": False, "auto_create_index": False}
+    meta = {"collection": "modelmappings", "strict": False, "auto_create_index": False}
 
     # Vendor, as returned by get_inventory
     vendor = StringField()

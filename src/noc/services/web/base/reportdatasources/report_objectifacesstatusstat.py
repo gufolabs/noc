@@ -56,7 +56,7 @@ class ReportObjectIfacesStatusStat(BaseReportColumn):
         if self.sync_ids:
             match = {"type": "physical", "managed_object": {"$in": self.sync_ids}}
         value = (
-            get_db()["noc.interfaces"]
+            get_db()["interfaces"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(
                 [{"$match": match}, {"$group": {"_id": group, "count": {"$sum": 1}}}],

@@ -102,7 +102,7 @@ class MonitorApplication(ObjectListApplication):
         r = []
         for job in self.job_map:
             key = f"discovery-{job}-{o.id}"
-            d = get_db()["noc.joblog"].find_one({"_id": key})
+            d = get_db()["joblog"].find_one({"_id": key})
             if d and d["log"]:
                 r += [b"\n", smart_bytes(job), b"\n"]
                 r.append(zlib.decompress(smart_bytes(d["log"])))

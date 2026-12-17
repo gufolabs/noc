@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Coverage
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ from noc.core.model.decorator import on_delete_check
     ]
 )
 class Coverage(Document):
-    meta = {"collection": "noc.coverage", "strict": False, "auto_create_index": False}
+    meta = {"collection": "coverage", "strict": False, "auto_create_index": False}
     # Subscriber name
     name = StringField(unique=True)
     # Arbitrary description

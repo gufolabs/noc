@@ -67,7 +67,7 @@ _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 )
 class SLAProbe(DocumentCapsMixin, Document):
     meta = {
-        "collection": "noc.sla_probes",
+        "collection": "sla_probes",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["managed_object", "labels", "effective_labels", ("managed_object", "target")],

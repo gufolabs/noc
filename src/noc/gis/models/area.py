@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # <describe module here>
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from mongoengine.fields import BooleanField, GeoPointField, IntField, StringFiel
 
 
 class Area(Document):
-    meta = {"strict": False, "auto_create_index": False, "collection": "noc.gis.areas"}
+    meta = {"strict": False, "auto_create_index": False, "collection": "areas"}
 
     name = StringField()
     is_active = BooleanField(default=True)

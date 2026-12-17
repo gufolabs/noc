@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Favorites model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 class Favorites(Document):
     meta = {
-        "collection": "noc.favorites",
+        "collection": "favorites",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("user", "app")],

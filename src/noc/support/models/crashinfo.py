@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 class Crashinfo(Document):
     meta = {
-        "collection": "noc.crashinfo",
+        "collection": "crashinfo",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("status", "timestamp")],

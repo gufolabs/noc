@@ -151,7 +151,7 @@ class ActionParameter(EmbeddedDocument):
 )
 class Action(Document):
     meta = {
-        "collection": "noc.actions",
+        "collection": "actions",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.actions",

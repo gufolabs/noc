@@ -15,7 +15,7 @@ class WhoisOriginRoute(Document):
     origin -> route
     """
 
-    meta = {"collection": "noc.whois.origin.route", "strict": False, "auto_create_index": False}
+    meta = {"collection": "route", "strict": False, "auto_create_index": False}
 
     origin = StringField(primary_key=True)
     routes = ListField(StringField())

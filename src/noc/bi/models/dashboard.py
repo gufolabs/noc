@@ -43,7 +43,7 @@ class DashboardAccess(EmbeddedDocument):
 
 class Dashboard(Document):
     meta = {
-        "collection": "noc.dashboards",
+        "collection": "dashboards",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["owner", "tags"],

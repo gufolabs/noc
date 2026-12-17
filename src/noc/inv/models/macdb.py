@@ -27,7 +27,7 @@ class MACDB(Document):
     """
 
     meta = {
-        "collection": "noc.macs",
+        "collection": "macs",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["mac", "interface"],

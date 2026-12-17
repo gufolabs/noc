@@ -65,7 +65,7 @@ class SuggestProfile:
 
 class ProfileCheckRule(Document):
     meta = {
-        "collection": "noc.profilecheckrules",
+        "collection": "profilecheckrules",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.profilecheckrules",

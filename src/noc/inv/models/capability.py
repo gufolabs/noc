@@ -47,7 +47,7 @@ TCapsValue = bool | str | int | float | list[Any]
 )
 class Capability(Document):
     meta = {
-        "collection": "noc.inv.capabilities",
+        "collection": "capabilities",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.capabilities",

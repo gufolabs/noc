@@ -45,7 +45,7 @@ DEFAULT_PREFERENCE = 999_999
 
 @on_delete_check(check=[("fm.MIBData", "mib")])
 class MIB(Document):
-    meta = {"collection": "noc.mibs", "strict": False, "auto_create_index": False}
+    meta = {"collection": "mibs", "strict": False, "auto_create_index": False}
     name = StringField(required=True, unique=True)
     description = StringField(required=False)
     last_updated = DateTimeField(required=True)

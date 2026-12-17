@@ -53,7 +53,7 @@ MAX_PLATFORM_LENGTH = 200
 )
 class Platform(Document):
     meta = {
-        "collection": "noc.platforms",
+        "collection": "platforms",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.platforms",

@@ -26,7 +26,7 @@ class L3Link(Document):
     """
 
     meta = {
-        "collection": "noc.links",
+        "collection": "links",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["subinterfaces", "linked_objects"],

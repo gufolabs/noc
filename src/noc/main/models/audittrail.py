@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AuditTrail model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ class FieldChange(EmbeddedDocument):
 
 class AuditTrail(Document):
     meta = {
-        "collection": "noc.audittrail",
+        "collection": "audittrail",
         "strict": False,
         "auto_create_index": False,
         "indexes": [

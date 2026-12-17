@@ -348,7 +348,7 @@ class ServiceProfile(Document):
     """
 
     meta = {
-        "collection": "noc.serviceprofiles",
+        "collection": "serviceprofiles",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["labels"],

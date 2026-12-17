@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Config Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -41,7 +41,7 @@ class ManagedObjectConfigDS(BaseDataSource):
         #     # @todo Very large list slowest encode, need research
         #     pipeline.insert(0, {"$match": {"object": {"$in": self.sync_ids}}})
         for data in (
-            get_db()["noc.gridvcs.config.files"]
+            get_db()["gridvcs.config.files"]
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .aggregate(pipeline, allowDiskUse=True)
         ):

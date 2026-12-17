@@ -72,7 +72,7 @@ class ReportPendingLinks:
             duplicate_macs = set(find["mos"])
         while mos_job[(0 + n) : (10000 + n)]:
             job_logs = (
-                get_db()["noc.joblog"]
+                get_db()["joblog"]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
                 .aggregate(
                     [

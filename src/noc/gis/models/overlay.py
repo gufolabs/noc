@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # gis.Overlay model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from mongoengine.fields import BooleanField, DictField, StringField
 
 
 class Overlay(Document):
-    meta = {"collection": "noc.gis.overlays", "strict": False, "auto_create_index": False}
+    meta = {"collection": "overlays", "strict": False, "auto_create_index": False}
 
     name = StringField(required=True)
     gate_id = StringField(unique=True)

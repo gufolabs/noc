@@ -36,7 +36,7 @@ PERIODIC_JOB_MAX_RUNS = 5
 
 class AlarmDiagnosticConfig(Document):
     meta = {
-        "collection": "noc.alarmdiagnosticconfig",
+        "collection": "alarmdiagnosticconfig",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["alarm_class"],

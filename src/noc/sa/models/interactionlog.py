@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Interaction Log
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from noc.core.models.cfginteractions import Interaction
 
 class InteractionLog(Document):
     meta = {
-        "collection": "noc.log.sa.interaction",
+        "collection": "interaction",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("object", "-timestamp"), {"fields": ["expire"], "expireAfterSeconds": 0}],

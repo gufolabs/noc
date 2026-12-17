@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ConnectionRule model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -81,7 +81,7 @@ class ConnectionRule(Document):
     """
 
     meta = {
-        "collection": "noc.connectionrules",
+        "collection": "connectionrules",
         "strict": False,
         "auto_create_index": False,
         "indexes": [],

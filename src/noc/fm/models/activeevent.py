@@ -46,7 +46,7 @@ class ActiveEvent(Document):
     """
 
     meta = {
-        "collection": "noc.events.active",
+        "collection": "events.active",
         "strict": False,
         "auto_create_index": False,
         "indexes": [
@@ -116,7 +116,7 @@ class ActiveEvent(Document):
 
     def mark_as_failed(self, version, traceback):
         """
-        Move event into noc.events.failed
+        Move event into events.failed
         """
         message = f"Failed to classify on NOC version {version}"
         log = [

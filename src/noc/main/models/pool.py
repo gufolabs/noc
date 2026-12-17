@@ -45,7 +45,7 @@ id_lock = threading.Lock()
     clean_lazy_labels="pool",
 )
 class Pool(Document):
-    meta = {"collection": "noc.pools", "strict": False, "auto_create_index": False}
+    meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, min_length=1, max_length=16, regex="^[0-9a-zA-Z]{1,16}$")
     description = StringField()

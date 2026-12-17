@@ -46,7 +46,7 @@ id_lock = threading.Lock()
 )
 class Firmware(Document):
     meta = {
-        "collection": "noc.firmwares",
+        "collection": "firmwares",
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.firmwares",

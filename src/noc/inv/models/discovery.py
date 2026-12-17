@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Discovery
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ from noc.sa.models.managedobject import ManagedObject
 
 class Discovery(Document):
     meta = {
-        "collection": "noc.schedules.inv.discovery",
+        "collection": "schedules.inv.discovery",
         "strict": False,
         "auto_create_index": False,
     }

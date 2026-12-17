@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # FM Collector
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -53,17 +53,17 @@ class FMObjectCollector(BaseCollector):
     def iter_metrics(self):
         db = get_db()
         now = time.time()
-        yield ("fm_events_active_total",), db.noc.events.active.estimated_document_count()
-        last_event = db.noc.events.active.find_one(sort=[("timestamp", -1)])
+        yield ("fm_events_active_total",), db["events.active"].estimated_document_count()
+        last_event = db["events.active"].find_one(sort=[("timestamp", -1)])
         if last_event:
             # yield ("events_active_first_ts", ), time.mktime(last_event["timestamp"].timetuple())
             yield (
                 ("fm_events_active_last_lag_seconds",),
                 self.calc_lag(time.mktime(last_event["timestamp"].timetuple()), now),
             )
-        yield ("fm_alarms_active_total",), db.noc.alarms.active.estimated_document_count()
-        yield ("fm_alarms_archived_total",), db.noc.alarms.archived.estimated_document_count()
-        last_alarm = db.noc.alarms.active.find_one(
+        yield ("fm_alarms_active_total",), db["alarms.active"].estimated_document_count()
+        yield ("fm_alarms_archived_total",), db["alarms.archived"].estimated_document_count()
+        last_alarm = db["alarms.active"].find_one(
             filter={"timestamp": {"$exists": True}}, sort=[("timestamp", -1)]
         )
         if last_alarm:
@@ -78,7 +78,7 @@ class FMObjectCollector(BaseCollector):
         alarms_discovery = set()
         alarms_other = set()
         broken_alarms = 0
-        for x in db.noc.alarms.active.find({}):
+        for x in db["alarms.active"].find({}):
             # @todo alarm source: Ping, Discovery, Syslog, SNMPTrap
             if "managed_object" not in x:
                 broken_alarms += 1
@@ -129,21 +129,21 @@ class FMObjectCollector(BaseCollector):
         for shard in set(TTSystem.objects.filter(is_active=True).values_list("shard_name")):
             yield (
                 ("fm_escalation_pool_count", ("shard", shard)),
-                db[f"noc.schedules.escalator.{shard}"].estimated_document_count(),
+                db[f"schedules.escalator.{shard}"].estimated_document_count(),
             )
             yield (
                 ("fm_escalation_queue_open_pool_count", ("shard", shard)),
-                db[f"noc.schedules.escalator.{shard}"].count_documents(
+                db[f"schedules.escalator.{shard}"].count_documents(
                     {"key": "noc.services.escalator.escalation.escalate"}
                 ),
             )
             yield (
                 ("fm_escalation_queue_close_pool_count", ("shard", shard)),
-                db[f"noc.schedules.escalator.{shard}"].count_documents(
+                db[f"schedules.escalator.{shard}"].count_documents(
                     {"key": "noc.services.escalator.escalation.notify_close"}
                 ),
             )
-            first_escalation = db[f"noc.schedules.escalator.{shard}"].find_one(sort=[("ts", -1)])
+            first_escalation = db[f"schedules.escalator.{shard}"].find_one(sort=[("ts", -1)])
             if first_escalation:
                 # yield ("escalation_last_ts", ("shard", shard)), time.mktime(last_escalation["ts"].timetuple())
                 yield (
@@ -151,7 +151,7 @@ class FMObjectCollector(BaseCollector):
                     self.calc_lag(time.mktime(first_escalation["ts"].timetuple()), now),
                 )
 
-            last_escalation = db[f"noc.schedules.escalator.{shard}"].find_one(sort=[("ts", 1)])
+            last_escalation = db[f"schedules.escalator.{shard}"].find_one(sort=[("ts", 1)])
             if last_escalation:
                 # yield ("escalation_last_ts", ("shard", shard)), time.mktime(last_escalation["ts"].timetuple())
                 yield (

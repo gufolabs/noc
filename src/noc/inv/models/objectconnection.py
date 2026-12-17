@@ -49,7 +49,7 @@ class ObjectConnection(Document):
     """
 
     meta = {
-        "collection": "noc.objectconnections",
+        "collection": "objectconnections",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("connection.object", "connection.name")],

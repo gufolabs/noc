@@ -37,7 +37,7 @@ id_lock = Lock()
 @change
 @on_delete_check(check=[("crm.Subscriber", "profile")])
 class SubscriberProfile(Document):
-    meta = {"collection": "noc.subscriberprofiles", "strict": False, "auto_create_index": False}
+    meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     description = StringField()

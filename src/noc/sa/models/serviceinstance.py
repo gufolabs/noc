@@ -629,7 +629,7 @@ class ServiceInstance(Document):
                 {"$project": {"service": 1, "resources": 1}},
                 {
                     "$lookup": {
-                        "from": "noc.services",
+                        "from": "services",
                         "let": {"i_service": "$service"},
                         "pipeline": [
                             {"$match": {"$expr": {"$eq": ["$_id", "$$i_service"]}}},

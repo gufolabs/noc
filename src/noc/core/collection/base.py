@@ -93,7 +93,7 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
     """
 
     PREFIX = "collections"
-    STATE_COLLECTION = "noc.collectionstates"
+    STATE_COLLECTION = "collectionstates"
     DEFAULT_API_VERSION = 1
 
     _api_version: int | str  # API version prefix for item hashes

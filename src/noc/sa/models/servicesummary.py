@@ -71,7 +71,7 @@ class ObjectSummaryItem(EmbeddedDocument):
 
 class ServiceSummary(Document):
     meta = {
-        "collection": "noc.servicesummary",
+        "collection": "servicesummary",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["managed_object", "interface"],
@@ -102,7 +102,7 @@ class ServiceSummary(Document):
                 {"$project": {"resources": 1, "service": 1}},
                 {
                     "$lookup": {
-                        "from": "noc.services",
+                        "from": "services",
                         "let": {"i_service": "$service"},
                         "pipeline": [
                             {"$match": {"$expr": {"$eq": ["$_id", "$$i_service"]}}},
@@ -115,7 +115,7 @@ class ServiceSummary(Document):
                 },
                 {
                     "$graphLookup": {
-                        "from": "noc.services",
+                        "from": "services",
                         "connectFromField": "_id",
                         "connectToField": "parent",
                         "startWith": "$service",

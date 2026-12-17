@@ -71,7 +71,7 @@ class LinkSettings(EmbeddedDocument):
 
 class MapSettings(Document):
     meta = {
-        "collection": "noc.mapsettings",
+        "collection": "mapsettings",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ["gen_type", "gen_id"], "unique": True}],

@@ -105,7 +105,7 @@ class ObjectConfigurationRule(Document):
     """
 
     meta = {
-        "collection": "noc.objectconfigurationrules",
+        "collection": "objectconfigurationrules",
         "strict": False,
         "auto_create_index": False,
         "indexes": [],
