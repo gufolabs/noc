@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # IGetInventory
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -100,21 +100,6 @@ class IGetInventory(BaseInterface):
                     "value": StringParameter(required=True),
                     # Slot name (if data for slot)
                     "slot": StringParameter(required=False),
-                },
-                required=False,
-            ),
-            # Configured Param
-            "param_data": DictListParameter(
-                attrs={
-                    "param": StringParameter(required=True),
-                    "value": StringParameter(),
-                    "scopes": DictListParameter(
-                        attrs={
-                            "scope": StringParameter(required=True),
-                            "value": StringParameter(required=False),
-                        }
-                    ),
-                    "measurement": StringParameter(required=False),
                 },
                 required=False,
             ),

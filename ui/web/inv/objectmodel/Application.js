@@ -1,7 +1,7 @@
 //---------------------------------------------------------------------
 // inv.objectmodel application
 //---------------------------------------------------------------------
-// Copyright (C) 2007-2025 The NOC Project
+// Copyright (C) 2007-2026 The NOC Project
 // See LICENSE for details
 //---------------------------------------------------------------------
 console.debug("Defining NOC.inv.objectmodel.Application");
@@ -17,10 +17,8 @@ Ext.define("NOC.inv.objectmodel.Application", {
     "NOC.inv.vendor.LookupField",
     "NOC.inv.connectiontype.LookupField",
     "NOC.inv.connectionrule.LookupField",
-    "NOC.cm.configurationparam.LookupField",
     "NOC.pm.measurementunits.LookupField",
     "NOC.inv.modelinterface.LookupField",
-    "NOC.inv.objectconfigurationrule.LookupField",
     "Ext.ux.form.GridField",
     "NOC.inv.facade.LookupField",
     "NOC.main.glyph.LookupField",
@@ -289,12 +287,6 @@ Ext.define("NOC.inv.objectmodel.Application", {
               handler: this.templateCheck,
             },
           ],
-        },
-        {
-          name: "configuration_rule",
-          xtype: "inv.objectconfigurationrule.LookupField",
-          fieldLabel: t("label-configuration-rule"),
-          allowBlank: true,
         },
         {
           name: "connection_rule",

@@ -160,8 +160,6 @@ app-title-config-fetching: Сбор конфигурации
 app-title-config-handler: Config handler
 app-title-config-policy: Политика сбора конф-ии
 app-title-config-validation: Валидация конфигурации
-app-title-configurationparam: Параметр конфигуарации
-app-title-configurationscope: Область конфигурации
 app-title-configuredmap: Пользовательская карта
 app-title-confirm-reset: Подтвердить удаление
 app-title-connectionrule: Правила соединения
@@ -215,7 +213,6 @@ app-title-dnszoneprofile: Профили зон
 app-title-edit: Редактировать
 app-title-edit-item: Изменить {name}
 app-title-edit-items: "{count, plural, one {Изменить # объект: {name}} few {Изменить # объекта: {name}} many {Изменить # объектов: {name}} other {Изменить # объекта: {name}}}"
-app-title-edit-thresholds: Редактировать Пороги
 app-title-edit-value: Редактировать значение
 app-title-effective-labels: Эффективный метки
 app-title-endpoint: Подключения
@@ -312,7 +309,6 @@ app-title-math-rule: Правила совпадения
 app-title-measurementunits: MeasurementUnits
 app-title-merge-downlinks: Merge Downlinks
 app-title-messageroute: Message Route
-app-title-metric-threshold-bind: Metric Threshold bind
 app-title-metricaction: Действия с метриками
 app-title-metricrule: Правило для метрик
 app-title-metricscope: MetricScope
@@ -340,7 +336,6 @@ app-title-notificationgroup: Группа уведомлений
 app-title-numbercategory: Number Category
 app-title-object-connections: Доступные слоты
 app-title-object-inspector: Свойства объекта
-app-title-objectconfigurationrule: Правила конфигурации
 app-title-objectdiagnosticconfig: Object Diagnostic Config
 app-title-objectdiscoveryrule: Правила сканирования сети
 app-title-objectgroup-inspector: Свойства группы устройств
@@ -689,7 +684,6 @@ btn-magic: Магия
 btn-map: Карта
 btn-mapping: Внешние ИД
 btn-mark-to-favorites: Добавить в избранные
-btn-mass: Групповой
 btn-match-condition: Критерий совпадения
 btn-match-level: Match Level
 btn-match-state: Состояния при совпадении
@@ -899,7 +893,6 @@ header-allocated-c249df: Размещен
 header-allow-children: Разрешить наследников
 header-allow-fail: Allow Fail
 header-allow-manual: Allow Manual
-header-allow-params: Разрешить параметры
 header-allow-part: Allow Part.
 header-allow-subscribe: Разрешить подписку
 header-api: Имя API
@@ -909,7 +902,6 @@ header-asn: ASN
 header-assigned-user: Assigned User
 header-att: ATT
 header-attachments: Вложения
-header-attribute: Атрибут
 header-auth-profile: AUTH_PROFILE
 header-auto-confirm: Авто-завершение
 header-avail-059853: AVAIL
@@ -997,9 +989,6 @@ header-default-action: Действие
 header-default-expression: Выражение по умолчанию
 header-default-value: Значение по умолчанию
 header-delayed: С задержкой
-header-deny-params: Запретить параметры
-header-dependency-param: Dependency Param
-header-dependency-param-values: Dependency Param Values
 header-depends-on: Depends on
 header-description: Описание
 header-detail: Ссылка на детализацию
@@ -1084,7 +1073,6 @@ header-first-home: Первая квартира
 header-first-mac: Первый MAC
 header-first-name: Имя
 header-floors: Этажи
-header-format: Формат
 header-fqdn: FQDN
 header-free: Free
 header-free-blocks: Free Blocks
@@ -1239,7 +1227,6 @@ header-masters: Основные
 header-match-ack: Match Ack
 header-match-connection: Шаблон подключения
 header-match-expression: Выражение для совпадения
-header-match-slot-ctx: Match Slot/Ctx
 header-match-type: Тип подключения
 header-max-links: Макс. линков
 header-max-load-in-mbps: Максимальная загрузка входящий, Мбит/с
@@ -1443,7 +1430,6 @@ header-racks: Racks
 header-range: Диапазон
 header-ranges: Диапазоны
 header-rd: RD
-header-read-only: Read Only
 header-reason: Причина
 header-reboots: Перезагрузки
 header-recommended-actions: Рекомендованные действия
@@ -2082,7 +2068,6 @@ label-commands: Команды
 label-company: Компания
 label-compare: Сравнить
 label-compatible-groups: Группы совместимости
-label-component-scope: Компоненты области
 label-compose-expression: Выражение преобразования
 label-compose-metric-type: Расчётная метрика
 label-condition: Условие
@@ -2097,8 +2082,6 @@ label-config-filter-handler: Обработчик для фильтрации к
 label-config-mode: Режим настройки
 label-config-policy-violation: Конфигурация не соответствует политике
 label-config-validation-handler: Обработчик для валидации конф-ии
-label-configuration-rule: Правило настроек
-label-configuration-scopes: Области конфигурации
 label-configured-map-container: "Контейнер пользовательской карты: {name}"
 label-confirm-new-password: Подтвердить
 label-connect-to: Подключить к
@@ -2324,7 +2307,6 @@ label-has-preview: Предпросмотр
 label-header: Заголовок
 label-header-remarks: Header Remarks
 label-headers-match: Заголовки
-label-helper-modelid: Модель
 label-hide: Скрыть
 label-hide-enabled: Hide enabled
 label-hide-report-from-ui: Скрыть отчёт от пользователя
@@ -2538,11 +2520,7 @@ label-overlay-glyph: Overlay Glyph
 label-packet-size-bytes: Размер пакета (байт)
 label-packets: Пакеты
 label-packets-count: Количество пакетов
-label-param-name: Название параметра
-label-param-rules: Param Rules
-label-parameter-choices: Варианты значения
 label-parameters: Параметры
-label-parameters-schema: Схема параметров
 label-params: Параметры
 label-params-form: Params Form
 label-password: Пароль
@@ -2779,7 +2757,6 @@ label-tech-c: Tech-c
 label-telemetry-sample: Частота трассировки
 label-tememetry-sample: Коэф. Отладки
 label-test-cases: Данные для проверки
-label-threshold-type: Threshold Type
 label-time-params: Time Params
 label-time-pattern: Маска времени
 label-timeout: Таймаут
@@ -3370,9 +3347,7 @@ msg-mappings-only: Только ИД
 msg-matched: Совпадение
 msg-matched-nbsp-value0: Совпадение:&nbsp;{value0}
 msg-matching-row: "Совпало строк:"
-msg-max-critical: Макс. ошибка
 msg-max-level: Максимальный уровень
-msg-max-warning: Макс. порог
 msg-maximum-load-in: Максимальная загрузка входящий
 msg-maximum-load-in-time: Время максимальной загрузки, входящий
 msg-maximum-load-out: Максимальная загрузка исходящий
@@ -3382,9 +3357,7 @@ msg-merge: Слить
 msg-mib-value0: "MIB #{value0}"
 msg-mibs-has-been-uploaded: MIB'ы будут загружены
 msg-migrate-ts: Время перемещения MACa
-msg-min-critical: Мин. ошибка
 msg-min-level: Минимальный уровень
-msg-min-warning: Мин. порог
 msg-mirror-on-change: Зеркалировать при изменении
 msg-model-lookup: Выбор инстанса
 msg-model-multi-choice: Выбор инстанса (неск.)
@@ -3672,8 +3645,6 @@ msg-there-is-unsaved-data-do-you-really-want-to-close-the-applicatio: Есть �
 msg-there-is-unsaved-data-do-you-really-want-to-load-the-object: Есть несохранённые данные, вы точно хотите изменить объект?
 msg-there-was-an-error-sharing-your-contribution: Ошибка во время публикации.
 msg-this-message-will-automatically-close-in-5-seconds: Это сообщение будет автоматически закрыто через 5 секунд.
-msg-thresholds-has-been-updated: Пороги обновлены
-msg-thresholds-update-failed: Ошибка обновления порогов
 msg-time-interval: Time Interval
 msg-to-interface-down: To Interface Down
 msg-to-interface-name: Конечный интерфейс
@@ -3801,8 +3772,6 @@ nav-commandsnippet: Сниппеты
 nav-community: Communities
 nav-communitytype: Community Types
 nav-confdbquery: Запросы к ConfDB
-nav-configurationparam: Параметры конфигурации
-nav-configurationscope: Область конфигурации
 nav-configuredmap: Пользовательские карты
 nav-connectionrule: Правила соединения
 nav-connectiontype: Типы соединения
@@ -3887,7 +3856,6 @@ nav-networksegment: Сегменты сети
 nav-networksegmentprofile: Профили сегментов
 nav-notificationgroup: Группы уведомлений
 nav-numbercategory: Категории номера
-nav-objectconfigurationrule: Правила конфигурации
 nav-objectdiagnosticconfig: Настройки диагностики устройств
 nav-objectdiscoveryrule: Правила сканирования сети
 nav-objectmodel: Модели объектов
