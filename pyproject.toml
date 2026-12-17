@@ -108,8 +108,8 @@ docs = [
   "cachetools==8.0.5", # For {{ config_param() }}
 ]
 lint = [
-  "ruff==0.17.2",
-  "mypy==2.4.0",
+  "ruff==0.17.7",
+  "mypy==2.5.0",
   "mongo-types==0.15.1",
 ]
 supervisor = [
