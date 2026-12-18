@@ -334,4 +334,5 @@ packages = [
 baseline = ".ty/baseline.json"
 
 [tool.ty.environment]
+python = "/usr/local/bin/python"
 extra-paths = ["src"]
