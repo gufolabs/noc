@@ -11,5 +11,14 @@ Copy of `mongoengine-stubs` from `mongo-types` (0.15.1) with local patches:
   and `Document.objects` (`QuerySet[Self]`) added. These members are created
   by `TopLevelDocumentMetaclass` at runtime and are missing from the upstream
   stubs.
+- `document.pyi`: nested `Document.MultipleObjectsReturned` added, mirroring
+  the per-model exception classes created by `TopLevelDocumentMetaclass`
+  for every concrete document.
+- `document.pyi`: `Document._meta` and `EmbeddedDocument._meta` typed as
+  `Any` instead of the upstream `_UnderMetaDict` TypedDict. At runtime
+  `_meta` is a `MetaDict` (a `dict` subclass with dynamic attributes),
+  and NOC code accesses Django-style keys such as `db_table` on model
+  unions that may also hold documents; the TypedDict made those unions
+  unresolvable.
 
 When upgrading `mongo-types`, re-copy the stubs and re-apply the patches.

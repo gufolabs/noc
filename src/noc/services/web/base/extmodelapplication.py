@@ -11,6 +11,7 @@ import uuid
 from collections import defaultdict
 from functools import reduce
 from pathlib import Path
+from typing import Any, cast
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -47,6 +48,7 @@ from noc.core.collection.config import get_collection_config, has_collection_con
 from noc.core.comp import smart_text
 from noc.core.debug import error_report
 from noc.core.middleware.tls import get_user
+from noc.core.model.base import NOCModel
 from noc.core.model.util import is_related_field
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int
@@ -62,7 +64,7 @@ __all__ = ["ExtModelApplication", "api", "view"]
 
 
 class ExtModelApplication(ExtApplication):
-    model = None  # Django model to expose
+    model: type[NOCModel] | None = None  # Django model to expose
     icon = "icon_application_view_list"
     query_fields = []  # Use all unique fields by default
     query_condition = "startswith"  # Match method for string fields
@@ -788,15 +790,21 @@ class ExtModelApplication(ExtApplication):
         """
         Expose JSON collection item when available
         """
-        o = self.get_object_or_404(self.model, id=id)
+        # Route is registered only for apps with a concrete model,
+        # where to_json and get_json_path are declared per model
+        assert self.model is not None
+        o = cast("Any", self.get_object_or_404(self.model, id=id))
         return o.to_json()
 
     def _api_share_info(self, request, id):
         """
         Additional information for JSON sharing process
         """
-        o = self.get_object_or_404(self.model, id=id)
-        coll_name = self.model._json_collection.name
+        # Route is registered only for apps with a concrete model,
+        # where to_json and get_json_path are declared per model
+        assert self.model is not None
+        o = cast("Any", self.get_object_or_404(self.model, id=id))
+        coll_name = get_collection_config(self.model).name
         return {
             "path": str(Path("collections", coll_name) / o.get_json_path()),
             "title": f"{coll_name}: {o!s}",

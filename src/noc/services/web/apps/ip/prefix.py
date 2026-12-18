@@ -85,6 +85,7 @@ class PrefixApplication(StateMixin, ExtModelApplication):
 
     @api.delete(r"^(?P<id>\d+)/recursive/$", access="delete")
     def api_delete_recursive(self, request: HttpRequest, id):
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:

@@ -11,6 +11,7 @@ from typing import Any, cast
 # Third-party modules
 from django.apps import apps
 from django.apps.config import AppConfig
+from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist
 from django.db.models.base import Model, ModelBase
 from django.db.models.manager import Manager
 
@@ -88,3 +89,11 @@ class NOCModel(Model, metaclass=NOCModelBase):
     # Annotate it so the type checker resolves id as int instead of the
     # AutoField class.
     id: int
+    # NOC patch: ModelBase adds per-model exception classes at
+    # class-creation time. Annotate them so the type checker resolves
+    # Model.DoesNotExist instead of reporting missing attributes.
+    DoesNotExist: type[ObjectDoesNotExist]
+    MultipleObjectsReturned: type[MultipleObjectsReturned]
+    # NOC patch: ModelBase adds the _meta options instance at
+    # class-creation time. django.db.models.options.Options is untyped.
+    _meta: Any

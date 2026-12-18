@@ -9,16 +9,20 @@
 import importlib
 import logging
 from collections.abc import Iterable
+from typing import cast
 
 # Third-party modules
 from bson import ObjectId
 from django.db.models import Model as DjangoModel
 from mongoengine.document import Document
 
+# NOC modules
+from noc.core.model.base import NOCModel
+
 logger = logging.getLogger(__name__)
 
 DB_MODEL_INSTANCE = DjangoModel | Document
-DB_MODEL_TYPE = type[DjangoModel] | type[Document]
+DB_MODEL_TYPE = type[NOCModel] | type[Document]
 
 
 def is_document(obj: DB_MODEL_INSTANCE | DB_MODEL_TYPE) -> bool:
@@ -49,8 +53,10 @@ def get_model_id(obj: DB_MODEL_INSTANCE | DB_MODEL_TYPE) -> str:
         app = obj.__module__.split(".")[1]
         model = obj._class_name
     else:
-        app = obj._meta.app_label if obj._meta.app_label != "auth" else "main"
-        model = obj._meta.object_name
+        # Django model (is_document is not complement-narrowable)
+        o = cast("NOCModel | type[NOCModel]", obj)
+        app = o._meta.app_label if o._meta.app_label != "auth" else "main"
+        model = o._meta.object_name
     return f"{app}.{model}"
 
 

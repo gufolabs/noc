@@ -7,19 +7,14 @@ from bson import ObjectId
 from mongoengine.base import BaseDocument
 from mongoengine.queryset.queryset import QuerySet
 from pymongo.collection import Collection
-from typing_extensions import TypedDict
 
 _U = TypeVar("_U", bound="Document")
 
 _MetaDict = Mapping[str, Any]
 
-class _UnderMetaDict(TypedDict):
-    strict: bool
-    collection: str
-
 class Document(BaseDocument):
     meta: _MetaDict
-    _meta: _UnderMetaDict
+    _meta: Any
     _fields: Dict[str, Any]
 
     # NOC patch: added by TopLevelDocumentMetaclass at runtime.
@@ -60,6 +55,9 @@ class Document(BaseDocument):
         signal_kwargs: Any = ...,
     ) -> _U: ...
     class DoesNotExist(errors.DoesNotExist): ...
+    # NOC patch: TopLevelDocumentMetaclass adds per-model exception
+    # classes to every concrete document at class-creation time.
+    class MultipleObjectsReturned(errors.MultipleObjectsReturned): ...
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def reload(self: _U) -> _U:
         """
@@ -69,7 +67,7 @@ class Document(BaseDocument):
 
 class EmbeddedDocument(BaseDocument):
     _fields: Dict[str, Any]
-    _meta: _UnderMetaDict
+    _meta: Any
     def __new__(cls, *args: Any, **kwargs: Any) -> EmbeddedDocument: ...
     def save(self) -> None: ...
     def __contains__(self, key: str) -> bool: ...
