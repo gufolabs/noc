@@ -90,14 +90,14 @@ class Command(BaseCommand):
     rx_int = re.compile(r"\d+")
     rx_volatile_date = re.compile(r"^.+?(?=%[A-Z])")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_json(self, option, events):
         return self.handle_show(option, events, show_json=True)
 
-    def handle_reclassify(self, options, events):
+    def handle_reclassify(self, options, events) -> None:
         limit = int(options["limit"])
         for e in events:
             e.mark_as_new("Reclassification requested via CLI")
@@ -115,7 +115,7 @@ class Command(BaseCommand):
         remote_system: str | None = None,
         paths: list[str] | None = None,
         **options,
-    ):
+    ) -> None:
         # Inject syslog messages
         if object:
             object = ManagedObject.objects.filter(name=object).first()
@@ -191,7 +191,7 @@ class Command(BaseCommand):
         )
         publish(orjson.dumps(e), stream, partition=partition)
 
-    def handle_test_rule(self, rules, **kwargs):
+    def handle_test_rule(self, rules: list[str], **kwargs) -> None:
         ruleset = RuleSet()
         ruleset.load()
         event_class_rules = EventClassificationRule.objects.filter(id__in=rules)

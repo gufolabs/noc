@@ -96,13 +96,20 @@ class Command(BaseCommand):
         run_parser.add_argument("job", nargs=1, choices=list(self.jcls), help="Job name")
         run_parser.add_argument("managed_objects", nargs=argparse.REMAINDER, help="Managed objects")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_run(
-        self, job, managed_objects, check=None, trace=False, dump_buffer=False, *args, **options
-    ):
+        self,
+        job,
+        managed_objects: list[str],
+        check: list[str],
+        trace: bool = False,
+        dump_buffer: bool = False,
+        *args,
+        **options,
+    ) -> None:
         self.trace = trace
         job = job[0]
         mos = []

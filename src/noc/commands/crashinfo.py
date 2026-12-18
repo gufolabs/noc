@@ -37,10 +37,10 @@ class Command(BaseCommand):
         clear_parser = subparsers.add_parser("clear")
         clear_parser.add_argument("clear_uuids", nargs=argparse.REMAINDER, help="Crashinfo UUIDs")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_list(self):
+    def handle_list(self) -> None:
         # Get last update timestamp
         if Path(".git/index").exists():
             uts = Path(".git/index").stat()[stat.ST_MTIME]
@@ -93,7 +93,7 @@ class Command(BaseCommand):
                 )
             )
 
-    def handle_view(self, view_uuids, *args, **options):
+    def handle_view(self, view_uuids: list[str], *args, **options) -> None:
         for u in view_uuids:
             path = Path(self.PREFIX) / f"{u}.json"
             if not path.exists():
@@ -106,7 +106,7 @@ class Command(BaseCommand):
             self.stdout.write(data["traceback"])
             self.stdout.write("\n\n")
 
-    def handle_clear(self, clear_uuids, *args, **options):
+    def handle_clear(self, clear_uuids, *args, **options) -> None:
         if not clear_uuids:
             self.stdout.write(
                 "Use './noc crashninfo clear all' for clear all crashinfo or"

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ./noc run command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ class Command(BaseCommand):
         # snippet_parser = subparsers.add_parser("snippet")
         # script_parser = subparsers.add_parser("script")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
     def iter_objects(self, objects):
@@ -42,7 +42,9 @@ class Command(BaseCommand):
                 r.add(o)
         yield from r
 
-    def handle_cli(self, limit, command, objects, *args, **options):
+    def handle_cli(
+        self, limit, command: list[str] | None, objects: list[str], *args, **options
+    ) -> None:
         def run_script(o, script, *args, **kwargs):
             s = getattr(o.scripts, script)
             try:

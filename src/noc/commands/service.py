@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         parser.add_argument("services", nargs=argparse.REMAINDER, help="Service names")
 
-    def handle(self, services=None, *args, **options):
+    def handle(self, services: list[str] | None = None, *args, **options):
         service = get_service()
 
         out = [["Service", "ID", "Address"]]

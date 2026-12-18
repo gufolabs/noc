@@ -42,11 +42,11 @@ class Command(BaseCommand):
             "close_alarms", nargs=argparse.REMAINDER, help="Close escalated TT"
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_check(self, check_alarms=None, *args, **kwargs):
+    def handle_check(self, check_alarms=None, *args, **kwargs) -> None:
         check_alarms = check_alarms or []
         for a_id in check_alarms:
             alarm = get_alarm(a_id)
@@ -55,7 +55,7 @@ class Command(BaseCommand):
             else:
                 self.print(f"ERROR: Alarm {alarm} is not found. Skipping")
 
-    def handle_run(self, run_alarms=None, limit=0, *args, **kwargs):
+    def handle_run(self, run_alarms=None, limit: int = 0, *args, **kwargs) -> None:
         run_alarms = run_alarms or []
         if limit:
             delay = 60.0 / limit
@@ -71,7 +71,7 @@ class Command(BaseCommand):
             else:
                 self.print(f"ERROR: Alarm {alarm} is not found. Skipping")
 
-    def handle_close(self, close_alarms=None, *args, **kwargs):
+    def handle_close(self, close_alarms=None, *args, **kwargs) -> None:
         close_alarms = close_alarms or []
         for a_id in close_alarms:
             alarm = get_alarm(a_id)

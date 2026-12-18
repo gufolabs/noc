@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Interface profile management
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -52,7 +52,7 @@ class Command(BaseCommand):
         )
         apply_parser.add_argument("mos", nargs=argparse.REMAINDER, help="List of object to showing")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         if "mos" not in options:
             options["mos"] = []
@@ -88,7 +88,7 @@ class Command(BaseCommand):
         el = ",".join(effective_labels or [])
         self.stdout.write(tpl % (i.name, i.status, d, status, el))
 
-    def handle_show(self, mos, *args, **options):
+    def handle_show(self, mos: list[str], *args, **options) -> None:
         if not mos:
             self.stdout.write("No ManagedObject for processed\n")
             return
@@ -104,7 +104,7 @@ class Command(BaseCommand):
             for i in ifaces:
                 self.show_interface(tps, i, i.profile.name if i.profile else "-", [])
 
-    def handle_reset(self, mos, *args, reset_locked: bool = False, **kwargs):
+    def handle_reset(self, mos: list[str], *args, reset_locked: bool = False, **kwargs) -> None:
         if reset_locked:
             self.stdout.write("Reset Locked Profile on Interfaces\n")
             for i in Interface.objects.filter(profile_locked=True):
@@ -128,7 +128,7 @@ class Command(BaseCommand):
                     i.profile_locked = False
                     i.save()
 
-    def handle_apply(self, mos, *args, **kwargs):
+    def handle_apply(self, mos: list[str], *args, **kwargs) -> None:
         # sol = config.get("interface_discovery", "get_interface_profile")
         if not mos:
             self.stdout.write("No ManagedObject for processed\n")

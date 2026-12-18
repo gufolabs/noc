@@ -32,7 +32,7 @@ class Command(BaseCommand):
             help="Static slot count (used for tests)",
         )
 
-    def handle(self, slots=None, *args, **options):
+    def handle(self, slots: int | None = None, *args, **options):
         # Apply settings
         changed = asyncio.run(self.apply_stream_settings(slots))
         if changed:

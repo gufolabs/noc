@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ class Command(BaseCommand):
             help="Device or selector list. Selectors starts with @",
         )
 
-    def handle(self, devices, *args, **options):
+    def handle(self, devices: list[str], *args, **options):
         devs = set()
         connect()
         for d in devices:

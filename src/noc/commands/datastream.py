@@ -77,10 +77,10 @@ class Command(BaseCommand):
         clean_parser = subparsers.add_parser("clean")
         clean_parser.add_argument("--datastream", help="Datastream name")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_list(self):
+    def handle_list(self) -> None:
         for ds_name in sorted(data_stream_loader.keys()):
             self.print(ds_name)
 
@@ -134,7 +134,7 @@ class Command(BaseCommand):
             self.die("Invalid model")
         return model
 
-    def handle_rebuild(self, datastream, jobs=0, *args, **kwargs):
+    def handle_rebuild(self, datastream, jobs: int = 0, *args, **kwargs):
         def update_object(obj_id):
             ds.update_object(obj_id)
             return obj_id
@@ -190,7 +190,7 @@ class Command(BaseCommand):
             n += 1
         self.print("Done")
 
-    def handle_get(self, datastream, objects, filter, *args, **kwargs):
+    def handle_get(self, datastream, objects: list[str], filter, *args, **kwargs) -> None:
         if not datastream:
             self.die(f"--datastream is not set. Set one from list: {', '.join(self.MODELS)}")
         connect()
@@ -209,7 +209,7 @@ class Command(BaseCommand):
             d = orjson.loads(data)
             self.print(orjson.dumps(d, option=orjson.OPT_INDENT_2).decode())
 
-    def handle_clean(self, datastream, *args, **options):
+    def handle_clean(self, datastream: str | None, *args, **options) -> None:
         if datastream not in self.MODELS:
             self.die(f"--datastream is not set. Set one from list: {', '.join(self.MODELS)}")
         connect()

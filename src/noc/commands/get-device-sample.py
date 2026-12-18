@@ -30,7 +30,15 @@ class Command(BaseCommand):
             help="List of fields to show (name, platform, profile, address, version)",
         )
 
-    def handle(self, sample=5, platform=None, profile=None, show=None, *args, **options):
+    def handle(
+        self,
+        sample: int = 5,
+        platform=None,
+        profile: str | None = None,
+        show: str | None = None,
+        *args,
+        **options,
+    ):
         fields = show.split(",")
         connect()
         mqs = {"is_managed": True}

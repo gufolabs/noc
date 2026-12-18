@@ -62,14 +62,20 @@ class Command(BaseCommand):
         )
         expire_parser.add_argument("--model", action="append", help="Models to expire")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
 
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_migrate(
-        self, dry_run=False, migration=None, profile=None, profiles=None, *args, **kwargs
-    ):
+        self,
+        dry_run: bool = False,
+        migration: str | None = None,
+        profile: str | None = None,
+        profiles: list[str] | None = None,
+        *args,
+        **kwargs,
+    ) -> None:
         if profile not in self.PROFILE_MAP:
             self.die(
                 "Invalid profile {}. Possible profiles:\n{}".format(
@@ -84,7 +90,7 @@ class Command(BaseCommand):
         if isinstance(models, str):
             models = [models]
         imodels = [get_model(model) for model in models]
-        for pid in profiles:
+        for pid in profiles or []:
             p = pmodel.get_by_id(pid)
             if not p:
                 self.die(f"Profile {pid} is not found")
@@ -107,7 +113,7 @@ class Command(BaseCommand):
                         for o in imodel.objects.filter(**kw):
                             o.set_state(tr[ostate])
 
-    def handle_expire(self, dry_run=False, model=None, *args, **kwargs):
+    def handle_expire(self, dry_run: bool = False, model=None, *args, **kwargs) -> None:
         model = model or self.EXPIRE_MODELS
         now = dt.datetime.now()
         for m in model:

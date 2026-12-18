@@ -21,7 +21,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         parser.add_argument("command", nargs=argparse.REMAINDER, help="Show command's help")
 
-    def handle(self, command=None, *args, **options):
+    def handle(self, command: list[str] | None = None, *args, **options):
         if command:
             return self.help_command(command[0])
         return self.list_commands()

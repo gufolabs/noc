@@ -83,33 +83,33 @@ class Command(BaseCommand):
 
     def handle(
         self,
-        inputs,
-        imports,
-        exclude,
-        addresses,
-        jobs,
+        inputs: list[str] | None,
+        imports: list[str] | None,
+        exclude: list[str] | None,
+        addresses: list[str],
+        jobs: int,
         community,
-        oid,
-        timeout,
-        version,
-        credential,
-        pool,
-        adm_domain,
-        segment,
-        obj_profile,
-        autoadd,
-        label,
-        mail,
-        email,
-        formats,
-        resolve_name_snmp,
-        resolve_name_dns,
+        oid: list[str],
+        timeout: int,
+        version: int | None,
+        credential: str | None,
+        pool: str,
+        adm_domain: str,
+        segment: str,
+        obj_profile: str,
+        autoadd: bool,
+        label: list[str] | None,
+        mail: str | None,
+        email: list[str] | None,
+        formats: str,
+        resolve_name_snmp: bool,
+        resolve_name_dns: bool,
         syslog_source,
         trap_source,
         *args,
         **options,
-    ):
-        async def enqueue_ping_addresses(queue):
+    ) -> None:
+        async def enqueue_ping_addresses(queue: asyncio.Queue[str | None]) -> None:
             # Read exclude addresses from files
             """
             file example
@@ -188,15 +188,15 @@ class Command(BaseCommand):
                 await queue.put(None)
             await queue.join()
 
-        async def ping_task():
-            queue = asyncio.Queue(maxsize=self.jobs)
+        async def ping_task() -> None:
+            queue = asyncio.Queue[str | None](maxsize=self.jobs)
             async with asyncio.TaskGroup() as task_group:
                 for _ in range(self.jobs):
                     task_group.create_task(self.ping_worker(queue))
                 task_group.create_task(enqueue_ping_addresses(queue))
 
-        async def snmp_task():
-            queue = asyncio.Queue(maxsize=self.jobs)
+        async def snmp_task() -> None:
+            queue = asyncio.Queue[str | None](maxsize=self.jobs)
             async with asyncio.TaskGroup() as task_group:
                 for _ in range(self.jobs):
                     task_group.create_task(
@@ -339,8 +339,9 @@ class Command(BaseCommand):
             x2 = "True"
             x12 = ipx
             if resolve_name_dns:
-                if self.get_domain_name(ipx):
-                    x12 = self.get_domain_name(ipx)
+                domain = self.get_domain_name(ipx)
+                if domain:
+                    x12 = domain
             if resolve_name_snmp:
                 if ipx in self.enable_snmp and "1.3.6.1.2.1.1.5.0" in self.snmp[ipx]:
                     x12 = self.snmp[ipx]["1.3.6.1.2.1.1.5.0"]
@@ -497,7 +498,7 @@ class Command(BaseCommand):
                 return True
         return False
 
-    async def ping_worker(self, queue):
+    async def ping_worker(self, queue: asyncio.Queue[str | None]) -> None:
         while True:
             a = await queue.get()
             if a and await self.ping_check(a):
@@ -506,7 +507,14 @@ class Command(BaseCommand):
             if not a:
                 break
 
-    async def snmp_worker(self, queue, community, oid, timeout, version):  # noqa: ASYNC109  # SNMP request timeout, passed to snmp_get
+    async def snmp_worker(
+        self,
+        queue: asyncio.Queue[str | None],
+        community,
+        oid: list[str],
+        timeout: int,  # noqa: ASYNC109  # SNMP request timeout, passed to snmp_get
+        version: list[int],
+    ) -> None:
         while True:
             a = await queue.get()
             if not a:
@@ -541,12 +549,12 @@ class Command(BaseCommand):
             queue.task_done()
 
     @staticmethod
-    def get_domain_name(ip_address):
+    def get_domain_name(ip_address: str) -> str | None:
         try:
             result = socket.gethostbyaddr(ip_address)
         except socket.gaierror, socket.herror:
             return None
-        return next(iter(result))
+        return result[0]
 
 
 if __name__ == "__main__":

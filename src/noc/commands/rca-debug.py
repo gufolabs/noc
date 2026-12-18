@@ -38,7 +38,7 @@ class Command(BaseCommand):
         )
         parser.add_argument("alarm", nargs=1, help="Alarm ID")
 
-    def handle(self, alarm, delta, trace=False, *args, **kwargs):
+    def handle(self, alarm: list[str], delta: int, trace: bool = False, *args, **kwargs):
         def nq(s):
             return s.split("#", 1)[0]
 

@@ -72,7 +72,7 @@ class Command(BaseCommand):
         for model, field in models:
             self.delete_label(model, field, label)
 
-    def handle(self, label, *args, **options):
+    def handle(self, label: str, *args, **options):
         connect()
         if Label.objects.filter(name=label).first():
             self.print(f"Label: {label}\n")

@@ -52,10 +52,10 @@ class Command(BaseCommand):
             help="Container object for importing objects. If not specified - it is root",
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_find_serial(self, serials):
+    def handle_find_serial(self, serials: list[str]) -> None:
         connect()
         for serial in serials:
             for obj in Object.objects.filter(
@@ -92,7 +92,7 @@ class Command(BaseCommand):
         for n, sr in enumerate(reversed(list(iter_obj(obj)))):
             self.print(f"{'  ' * n} * {sr}")
 
-    def handle_export(self, objects: list[str], output: str | None = None):
+    def handle_export(self, objects: list[str], output: str | None = None) -> None:
         connect()
         inv_data, result_info = encode(Object.objects.filter(id__in=objects))
         json_data = inv_data.model_dump_json(indent=2, by_alias=True, exclude_none=True)
@@ -114,7 +114,7 @@ class Command(BaseCommand):
         self.printbox(f"  - cable connections: {result_info.found_connections_cable}")
         self.printbox_border()
 
-    def handle_import(self, input: str, container_id: str | None = None):
+    def handle_import(self, input: str, container_id: str | None = None) -> None:
         connect()
         container = Object.get_by_id(container_id) if container_id else None
         with Path(input).open() as f:

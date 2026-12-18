@@ -27,7 +27,7 @@ class Command(BaseCommand):
         parser.add_argument("--user", action="store", dest="user", help="Username")
         parser.add_argument("--password", action="store", dest="password", help="Password")
 
-    def handle(self, backend, user, password, *args, **kwargs):
+    def handle(self, backend: str, user: str | None, password: str | None, *args, **kwargs):
         if not password:
             password = getpass.getpass()
         connect()

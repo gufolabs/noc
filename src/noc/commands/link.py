@@ -80,7 +80,7 @@ class Command(BaseCommand):
         rlink += os.linesep
         self.stdout.write(rlink)
 
-    def handle_show(self, *args, **options):
+    def handle_show(self, *args, **options) -> None:
         show_method = options.get("show_method")
         if args:
             # Show single link
@@ -95,7 +95,7 @@ class Command(BaseCommand):
             for link in Link.objects.all():
                 self.show_link(link, show_method)
 
-    def handle_add(self, *args, **options):
+    def handle_add(self, *args, **options) -> None:
         """
         Add link
         """
@@ -115,7 +115,7 @@ class Command(BaseCommand):
         except ValueError as why:
             raise CommandError(str(why)) from why
 
-    def handle_remove(self, *args, **options):
+    def handle_remove(self, *args, **options) -> None:
         """
         Remove link
         """
@@ -124,7 +124,9 @@ class Command(BaseCommand):
             if iface:
                 iface.unlink()
 
-    def handle_ttl_policy(self, ttl=10, dry_run=True, with_empty_ls=False, *args, **options):
+    def handle_ttl_policy(
+        self, ttl: int = 10, dry_run: bool = True, with_empty_ls: bool = False, *args, **options
+    ) -> None:
         # NOC modules
         from noc.fm.models.activealarm import ActiveAlarm
         from noc.fm.models.alarmclass import AlarmClass

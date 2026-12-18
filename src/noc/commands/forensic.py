@@ -45,10 +45,10 @@ class Command(BaseCommand):
         incomplete_parser = subparsers.add_parser("incomplete", help="Show incomplete operations")
         incomplete_parser.add_argument("--watch", action="store_true", help="Watch mode")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_incomplete(self, watch=False, *args, **kwargs):
+    def handle_incomplete(self, watch: bool = False, *args, **kwargs) -> None:
         def show():
             self.print(f"\x1b[2J\x1b[1;1H{time.strftime('%H:%M:%S')} Spans: {n_closed}/{n_open}")
             self.print(self.show_mask % ("Timestamp", "ID", "Server", "Service", "Label"))

@@ -85,7 +85,7 @@ class Command(BaseCommand):
         benchmark_subscriber_parser.add_argument("--name")
         benchmark_subscriber_parser.add_argument("--cursor")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_show_metadata(self, name: str | None = None, *args, **options):
@@ -136,7 +136,7 @@ class Command(BaseCommand):
         rf: int = 1,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         async def create():
             async with MessageStreamClient() as client:
                 await client.create_stream(
@@ -147,7 +147,7 @@ class Command(BaseCommand):
 
         asyncio.run(create())
 
-    def handle_delete_stream(self, name: str, *args, **kwargs):
+    def handle_delete_stream(self, name: str, *args, **kwargs) -> None:
         async def delete():
             async with MessageStreamClient() as client:
                 await client.delete_stream(name)
@@ -161,7 +161,7 @@ class Command(BaseCommand):
         rf: int = 1,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         async def alter():
             async with MessageStreamClient() as client:
                 meta = await client.fetch_metadata(name)
@@ -184,7 +184,7 @@ class Command(BaseCommand):
         start_ts: int | None = None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         async def subscribe():
             async with MessageStreamClient() as client:
                 async for msg in client.subscribe(
@@ -211,7 +211,7 @@ class Command(BaseCommand):
 
     def handle_set_cursor(
         self, name: str, stream: str, partition: int = 0, offset: int = 0, *args, **kwargs
-    ):
+    ) -> None:
         async def set_cursor():
             async with MessageStreamClient() as client:
                 await client.set_cursor(
@@ -220,7 +220,9 @@ class Command(BaseCommand):
 
         asyncio.run(set_cursor())
 
-    def handle_fetch_cursor(self, name: str, stream: str, partition: int = 0, *args, **kwargs):
+    def handle_fetch_cursor(
+        self, name: str, stream: str, partition: int = 0, *args, **kwargs
+    ) -> None:
         async def fetch_cursor():
             async with MessageStreamClient() as client:
                 cursor = await client.fetch_cursor(

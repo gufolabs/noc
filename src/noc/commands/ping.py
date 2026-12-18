@@ -29,7 +29,7 @@ class Command(BaseCommand):
         )
         parser.add_argument("addresses", nargs=argparse.REMAINDER, help="Object name")
 
-    def handle(self, input, addresses, jobs, *args, **options):
+    def handle(self, input: list[str] | None, addresses: list[str], jobs: int, *args, **options):
         async def runner():
             nonlocal lock
             lock = asyncio.Lock()
@@ -62,7 +62,7 @@ class Command(BaseCommand):
             f"Stat: down - {metrics.get('address_down').value}; up - {metrics.get('address_up').value}"
         )
 
-    def get_addresses(self, addresses: Iterable[str], input: Iterable[str]) -> list[str]:
+    def get_addresses(self, addresses: Iterable[str], input: Iterable[str] | None) -> list[str]:
         addresses = {a for a in addresses if is_ipv4(a)}
         # Read addresses from files
         if input:

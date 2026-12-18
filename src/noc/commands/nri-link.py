@@ -31,10 +31,10 @@ class Command(BaseCommand):
         # list command
         subparsers.add_parser("status")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_apply(self, *args, **options):
+    def handle_apply(self, *args, **options) -> None:
         connect()
         self.mo_cache = {}
         self.mc_cache = {}
@@ -162,7 +162,7 @@ class Command(BaseCommand):
         self.stderr.write(f"% {msg}\n")
         self.bulk_op(id, warn=None, error=msg)
 
-    def handle_status(self):
+    def handle_status(self) -> None:
         n_total = ExtNRILink.objects.count()
         if not n_total:
             self.stdout.write("No NRI links\n")

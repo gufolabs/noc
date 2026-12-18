@@ -84,17 +84,17 @@ class Command(BaseCommand):
             help="Export model vendors",
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_sync(self):
+    def handle_sync(self) -> None:
         connect()
         try:
             Collection.sync_all()
         except ValueError as e:
             self.die(str(e))
 
-    def handle_install(self, install_files=None, remove=False, load=False):
+    def handle_install(self, install_files=None, remove: bool = False, load: bool = False) -> None:
         connect()
         install_files = install_files or []
         for fp in install_files:
@@ -115,12 +115,12 @@ class Command(BaseCommand):
     def handle_export(
         self,
         list_collection=False,
-        export_path=None,
-        export_collections=None,
-        export_model_names=None,
-        export_model_uuids=None,
-        export_model_vendors=None,
-    ):
+        export_path: str | None = None,
+        export_collections: list[str] | None = None,
+        export_model_names: list[str] | None = None,
+        export_model_uuids: list[str] | None = None,
+        export_model_vendors: list[str] | None = None,
+    ) -> None:
         connect()
         MODELS = Collection.load_models()
         if list_collection is not None:

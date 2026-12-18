@@ -104,14 +104,14 @@ class Command(BaseCommand):
         subparsers.add_parser("system", help="Display system information")
         subparsers.add_parser("dependencies", help="Display dependencies")
 
-    def handle(self, ansi_symbols, *args, **options):
+    def handle(self, ansi_symbols: bool, *args, **options):
         if ansi_symbols:
             self.is_ansi = True
         cmd = options.pop("cmd")
         cmd = cmd or "total"
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_total(self, *args, **options):
+    def handle_total(self, *args, **options) -> None:
         self.handle_system(*args, **options)
         self.handle_dependencies(*args, **options)
 
@@ -121,7 +121,7 @@ class Command(BaseCommand):
             return _ANSI_FLAGS
         return _UNICODE_FLAGS
 
-    def handle_system(self, *args, **options):
+    def handle_system(self, *args, **options) -> None:
         OK = self.flags[LibStatus.OK]
         SKIPPED = self.flags[LibStatus.SKIPPED]
         self.print("System information")
