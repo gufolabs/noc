@@ -13,12 +13,12 @@ import orjson
 import pytest
 
 
-class CollectionTestHelper(object):
+class CollectionTestHelper:
     COLLECTIONS = "collections"
 
     def __init__(self, model) -> None:
         self.model = model
-        self.collection = model._meta["json_collection"]
+        self.collection = model._json_collection.name
         self.cache = None
         self._params = []
 

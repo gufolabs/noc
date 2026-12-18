@@ -26,6 +26,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.path import safe_json_path
@@ -50,9 +51,13 @@ class Capability(Document):
         "collection": "capabilities",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.capabilities",
-        "json_unique_fields": ["name", "uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.capabilities",
+        unique_fields=["name", "uuid"],
+    )
+
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField(required=False)
@@ -86,7 +91,7 @@ class Capability(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "type": self.type.value,

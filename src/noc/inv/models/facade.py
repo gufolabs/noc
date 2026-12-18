@@ -20,6 +20,7 @@ from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.facade.utils import SLOT_PREFIX_LEN, is_slot_id, slot_to_id
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
@@ -42,8 +43,11 @@ class Facade(Document):
         "collection": "facades",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.facades",
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.facades",
+    )
 
     name = StringField(unique=True, required=True)
     # Global ID
@@ -74,7 +78,7 @@ class Facade(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
         }
         if self.description:

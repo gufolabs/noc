@@ -14,6 +14,7 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -85,9 +86,12 @@ class ConnectionRule(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": [],
-        "json_collection": "inv.connectionrules",
-        "json_unique_fields": ["name", "uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.connectionrules",
+        unique_fields=["name", "uuid"],
+    )
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -102,7 +106,7 @@ class ConnectionRule(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "context": [c.json_data for c in self.context],

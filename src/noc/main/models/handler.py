@@ -20,6 +20,7 @@ from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
@@ -51,8 +52,12 @@ class Handler(Document):
         "collection": "handlers",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "main.handlers",
     }
+
+    _json_collection = CollectionConfig(
+        name="main.handlers",
+    )
+
     uuid = UUIDField(binary=True)
     handler = StringField()
     name = StringField()
@@ -87,7 +92,7 @@ class Handler(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "uuid": self.uuid,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "handler": self.handler,
             "name": self.name,
             "description": self.description,

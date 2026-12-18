@@ -23,6 +23,7 @@ from mongoengine.fields import ListField, LongField, StringField, URLField, UUID
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -51,9 +52,13 @@ class Vendor(Document):
         "collection": "vendors",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.vendors",
-        "json_unique_fields": ["name", "code"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.vendors",
+        unique_fields=["name", "code"],
+    )
+
     # Short vendor name, included as first part of platform
     name = StringField(unique=True, required=True)
     # Full vendor name
@@ -120,7 +125,7 @@ class Vendor(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "full_name": self.full_name,
                 "code": self.code,
                 "site": self.site,

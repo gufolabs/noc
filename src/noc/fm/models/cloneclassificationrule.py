@@ -13,6 +13,7 @@ from mongoengine import fields
 from mongoengine.document import Document
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -26,9 +27,12 @@ class CloneClassificationRule(Document):
         "collection": "cloneclassificationrules",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.cloneclassificationrules",
-        "json_depends_on": ["fm.eventclassificationrules"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.cloneclassificationrules",
+        depends_on=["fm.eventclassificationrules"],
+    )
 
     name = fields.StringField(unique=True, required=True)
     uuid = fields.UUIDField(binary=True)
@@ -45,7 +49,7 @@ class CloneClassificationRule(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "re": self.re,
                 "key_re": self.key_re,

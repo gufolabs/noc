@@ -25,6 +25,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 # NOC Modules
 from noc.config import config
 from noc.core.clickhouse.error import ClickhouseError
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -120,9 +121,12 @@ class MetricScope(Document):
         "collection": "metricscopes",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.metricscopes",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.metricscopes",
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -163,7 +167,7 @@ class MetricScope(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "table_name": self.table_name,
             "description": self.description,

@@ -13,6 +13,7 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -52,8 +53,11 @@ class DashboardLayout(Document):
         "collection": "dashboardlayouts",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "bi.dashboardlayouts",
     }
+
+    _json_collection = CollectionConfig(
+        name="bi.dashboardlayouts",
+    )
 
     name = StringField()
     uuid = UUIDField(binary=True)
@@ -68,7 +72,7 @@ class DashboardLayout(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "description": self.description,
                 "cells": [s.to_json() for s in self.cells],

@@ -25,6 +25,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
+from noc.core.collection.config import CollectionConfig
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -47,9 +48,12 @@ class Dashboard(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": ["owner", "tags"],
-        "json_collection": "bi.dashboards",
-        "json_unique_fields": ["uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="bi.dashboards",
+        unique_fields=["uuid"],
+    )
 
     title = StringField()
     # Username
@@ -161,7 +165,7 @@ class Dashboard(Document):
         return to_json(
             {
                 "title": self.title,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": str(self.uuid),
                 "description": self.description,
                 "format": self.format,

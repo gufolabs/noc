@@ -10,6 +10,7 @@ import re
 import uuid
 from functools import reduce
 from pathlib import Path
+from typing import Any
 
 # Third-party modules
 from django.http import HttpResponse
@@ -43,6 +44,7 @@ from noc.core.adapters.base import (
     ObjectIdParameter,
 )
 from noc.core.collection.base import Collection
+from noc.core.collection.config import get_collection_config, has_collection_config
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
 from noc.core.mongo.fields import (
@@ -146,6 +148,7 @@ class CategoryTreeMixin:
 
 
 class ExtDocApplication(ExtApplication):
+    model: Any  # Document model to expose, set by site at registration
     icon = "icon_application_view_list"
     query_fields = []  # Use all unique fields by default
     query_condition = "startswith"
@@ -217,7 +220,10 @@ class ExtDocApplication(ExtApplication):
                         self.query_fields.append(f"{name}__{self.query_condition}")
         self.unique_fields = [n for n, f in self.model._fields.items() if f.unique]
         # Install JSON API call when necessary
-        self.json_collection = self.model._meta.get("json_collection")
+        if has_collection_config(self.model):
+            self.json_collection = get_collection_config(self.model).name
+        else:
+            self.json_collection = None
         if (
             self.has_uuid
             and hasattr(self.model, "to_json")
@@ -673,7 +679,7 @@ class ExtDocApplication(ExtApplication):
         Overwrite json
         """
         o = self.get_object_or_404(self.model, id=id)
-        path = Path("collections", self.model._meta["json_collection"]) / o.get_json_path()
+        path = Path("collections", self.model._json_collection.name) / o.get_json_path()
         d = path.parent
         if d.name and not d.exists():
             d.mkdir(parents=True)
@@ -686,8 +692,8 @@ class ExtDocApplication(ExtApplication):
         Additional information for JSON sharing process
         """
         o = self.get_object_or_404(self.model, id=id)
-        path = Path("collections", self.model._meta["json_collection"]) / o.get_json_path()
-        coll_name = self.model._meta["json_collection"]
+        path = Path("collections", self.model._json_collection.name) / o.get_json_path()
+        coll_name = self.model._json_collection.name
         return {
             "path": str(path),
             "title": f"{coll_name}: {o!s}",
@@ -699,6 +705,8 @@ class ExtDocApplication(ExtApplication):
         """
         Apply is_builtin field
         """
+        # Only installed when json_collection is set
+        assert self.json_collection
         builtins = Collection.get_builtins(self.json_collection)
         for x in data:
             u = x.get("uuid")

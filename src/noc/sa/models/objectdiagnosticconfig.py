@@ -38,6 +38,7 @@ from mongoengine.queryset.base import NULLIFY
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.checkers.base import Check
+from noc.core.collection.config import CollectionConfig
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig, DiagnosticState
 from noc.core.matcher import build_matcher
 from noc.core.mongo.fields import PlainReferenceField
@@ -123,9 +124,12 @@ class ObjectDiagnosticConfig(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": ["match.labels", "match.exclude_labels"],
-        "json_collection": "sa.objectdiagnosticconfigs",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.objectdiagnosticconfigs",
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -200,7 +204,7 @@ class ObjectDiagnosticConfig(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "show_in_display": self.show_in_display,

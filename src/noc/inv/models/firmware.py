@@ -24,6 +24,7 @@ from mongoengine.fields import LongField, StringField, UUIDField
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -49,11 +50,15 @@ class Firmware(Document):
         "collection": "firmwares",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.firmwares",
-        "json_depends_on": ["sa.profiles"],
-        "json_unique_fields": ["profile", "vendor", "version"],
         "indexes": [{"fields": ["profile", "vendor", "version"], "unique": True}],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.firmwares",
+        depends_on=["sa.profiles"],
+        unique_fields=["profile", "vendor", "version"],
+    )
+
     # Global ID
     uuid = UUIDField(binary=True)
     profile = PlainReferenceField(Profile)
@@ -134,7 +139,7 @@ class Firmware(Document):
     def to_json(self) -> str:
         return to_json(
             {
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "profile__name": self.profile.name,
                 "vendor__code": self.vendor.code[0],
                 "version": self.version,

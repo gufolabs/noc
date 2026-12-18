@@ -38,6 +38,7 @@ from pymongo import DeleteOne, InsertOne
 
 # NOC modules
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.discriminator import discriminator
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import PlainReferenceField
@@ -491,10 +492,13 @@ class ObjectModel(Document):
             ("data.interface", "data.attr", "data.value"),
             "labels",
         ],
-        "json_collection": "inv.objectmodels",
-        "json_unique_fields": ["name", "uuid"],
-        "json_depends_on": ["inv.vendors", "inv.connectionrules", "pm.measurementunits"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.objectmodels",
+        depends_on=["inv.vendors", "inv.connectionrules", "pm.measurementunits"],
+        unique_fields=["name", "uuid"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -736,7 +740,7 @@ class ObjectModel(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "vendor__code": self.vendor.code[0],

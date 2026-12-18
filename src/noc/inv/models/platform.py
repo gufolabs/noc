@@ -27,6 +27,7 @@ from pymongo.collection import ReturnDocument
 # NOC modules
 from noc.core.bi.decorator import bi_sync, new_bi_id
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import DateField, PlainReferenceField
 from noc.core.path import safe_json_path
@@ -56,14 +57,18 @@ class Platform(Document):
         "collection": "platforms",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.platforms",
-        "json_unique_fields": [("vendor", "name")],
         "indexes": [
             {"fields": ["vendor", "name"], "unique": True},
             ("vendor", "aliases"),
             "labels",
         ],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.platforms",
+        unique_fields=[("vendor", "name")],
+    )
+
     vendor = PlainReferenceField(Vendor)
     name = StringField(max_length=MAX_PLATFORM_LENGTH)
     description = StringField(required=False)
@@ -123,7 +128,7 @@ class Platform(Document):
 
     def to_json(self) -> str:
         r = {
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "vendor__code": self.vendor.code[0],
             "name": self.name,
             "uuid": self.uuid,

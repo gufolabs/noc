@@ -32,6 +32,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.config import config
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.escape import fm_unescape
 from noc.core.fm.event import Event, EventSource, MessageType, Target
 from noc.core.mongo.fields import PlainReferenceField
@@ -137,10 +138,14 @@ class EventClassificationRule(Document):
         "collection": "eventclassificationrules",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.eventclassificationrules",
-        "json_depends_on": ["fm.eventclasses"],
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.eventclassificationrules",
+        depends_on=["fm.eventclasses"],
+        unique_fields=["name"],
+    )
+
     name = StringField(required=True, unique=True)
     uuid = UUIDField(binary=True)
     description = StringField(required=False)
@@ -176,7 +181,7 @@ class EventClassificationRule(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "event_class__name": self.event_class.name,
             "preference": self.preference,

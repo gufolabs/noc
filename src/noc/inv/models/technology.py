@@ -20,6 +20,7 @@ from mongoengine.fields import BooleanField, LongField, StringField, UUIDField
 
 # NOC modules
 from noc.core.bi.decorator import bi_sync
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -40,9 +41,12 @@ class Technology(Document):
         "collection": "technologies",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.technologies",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.technologies",
+        unique_fields=["name"],
+    )
 
     # Group | Name
     name = StringField(unique=True, required=True)
@@ -84,7 +88,7 @@ class Technology(Document):
     def to_json(self) -> str:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "single_service": self.single_service,
             "single_client": self.single_client,

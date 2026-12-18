@@ -27,6 +27,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -83,9 +84,12 @@ class ConnectionType(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": ["extend", "data", "c_group"],
-        "json_collection": "inv.connectiontypes",
-        "json_unique_fields": ["name", "uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.connectiontypes",
+        unique_fields=["name", "uuid"],
+    )
 
     name = StringField(unique=True, required=True)
     is_builtin = BooleanField(default=False)
@@ -137,7 +141,11 @@ class ConnectionType(Document):
 
     @property
     def json_data(self) -> dict[str, Any]:
-        r = {"name": self.name, "$collection": self._meta["json_collection"], "uuid": self.uuid}
+        r = {
+            "name": self.name,
+            "$collection": self._json_collection.name,
+            "uuid": self.uuid,
+        }
         if self.description:
             r["description"] = self.description
         r["genders"] = self.genders

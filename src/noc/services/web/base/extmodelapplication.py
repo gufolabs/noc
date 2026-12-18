@@ -43,6 +43,7 @@ from noc.core.adapters.base import (
     TagsParameter,
 )
 from noc.core.collection.base import Collection
+from noc.core.collection.config import get_collection_config, has_collection_config
 from noc.core.comp import smart_text
 from noc.core.debug import error_report
 from noc.core.middleware.tls import get_user
@@ -131,8 +132,8 @@ class ExtModelApplication(ExtApplication):
             f"{f.name}__{self.query_condition}" for f in self.get_custom_fields() if f.is_searchable
         ]
         # Install JSON API call when necessary
-        if hasattr(self.model, "_json_collection"):
-            self.json_collection = self.model._json_collection["json_collection"]
+        if has_collection_config(self.model):
+            self.json_collection = get_collection_config(self.model).name
         else:
             self.json_collection = None
         if (
@@ -795,7 +796,7 @@ class ExtModelApplication(ExtApplication):
         Additional information for JSON sharing process
         """
         o = self.get_object_or_404(self.model, id=id)
-        coll_name = self.model._json_collection["json_collection"]
+        coll_name = self.model._json_collection.name
         return {
             "path": str(Path("collections", coll_name) / o.get_json_path()),
             "title": f"{coll_name}: {o!s}",

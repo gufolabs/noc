@@ -20,6 +20,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -47,9 +48,13 @@ class WFMigration(Document):
         "collection": "wfmigrations",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "wf.wfmigrations",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="wf.wfmigrations",
+        unique_fields=["name"],
+    )
+
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
@@ -63,7 +68,7 @@ class WFMigration(Document):
         r = {
             "name": self.name,
             "uuid": self.uuid,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
         }
         if self.description:
             r["description"] = self.description

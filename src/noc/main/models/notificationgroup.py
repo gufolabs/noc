@@ -35,6 +35,7 @@ from pydantic import BaseModel, RootModel, model_validator
 from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
@@ -205,11 +206,10 @@ class NotificationGroup(NOCModel):
         db_table = "main_notificationgroup"
         ordering = ["name"]
 
-    _json_collection = {
-        "collection": "templates",
-        "json_collection": "main.notificationgroups",
-        "json_unique_fields": ["name"],
-    }
+    _json_collection = CollectionConfig(
+        name="main.notificationgroups",
+        unique_fields=["name"],
+    )
 
     name: str = CharField(max_length=64, unique=True)
     uuid = UUIDField()
@@ -830,7 +830,7 @@ class NotificationGroup(NOCModel):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._json_collection["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "message_register_policy": self.message_register_policy,

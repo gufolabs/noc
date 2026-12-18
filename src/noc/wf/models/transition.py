@@ -31,6 +31,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.bi.decorator import bi_sync
+from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -95,10 +96,14 @@ class Transition(Document):
         ],
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "wf.transitions",
-        "json_depends_on": ["wf.workflows", "wf.states"],
-        "json_unique_fields": [("workflow", "from_state", "to_state", "label")],
     }
+
+    _json_collection = CollectionConfig(
+        name="wf.transitions",
+        depends_on=["wf.workflows", "wf.states"],
+        unique_fields=[("workflow", "from_state", "to_state", "label")],
+    )
+
     workflow: Workflow = PlainReferenceField(Workflow)
     from_state: State = PlainReferenceField(State)
     to_state: State = PlainReferenceField(State)
@@ -144,7 +149,7 @@ class Transition(Document):
             "to_state__uuid": str(self.to_state.uuid),
             "uuid": self.uuid,
             "is_active": self.is_active,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "label": self.label,
             "enable_manual": self.enable_manual,
         }
