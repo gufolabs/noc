@@ -21,6 +21,7 @@
 		"vscode": {
 			"settings": {
 				"python.defaultInterpreterPath": "/usr/local/bin/python",
+				"python.languageServer": "None",
 				"python.testing.defaultTestFramework": "pytest",
 				"python.testing.cwd": "${workspaceFolder}",
 				"python.testing.pytestEnabled": true,
@@ -30,9 +31,6 @@
 					"tests"
 				],
 				"python.testing.autoTestDiscoverOnSaveEnabled": true,
-				"python.analysis.extraPaths": [
-					"src"
-				],
 				"[python]": {
 					"editor.defaultFormatter": "charliermarsh.ruff",
 					"editor.formatOnSave": true,
@@ -74,7 +72,8 @@
 				"be5invis.toml",
 				"redhat.vscode-yaml",
 				"charliermarsh.ruff",
-				"dbaeumer.vscode-eslint"
+				"dbaeumer.vscode-eslint",
+				"astral-sh.ty"
 			]
 		}
 	}

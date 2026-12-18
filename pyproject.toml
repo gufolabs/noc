@@ -109,7 +109,7 @@ docs = [
 ]
 lint = [
   "ruff==0.17.7",
-  "mypy==2.5.0",
+  "ty==1.5.0",
   "mongo-types==0.15.1",
 ]
 supervisor = [
@@ -329,3 +329,9 @@ packages = [
 # "build/docs" = "noc/docs"
 # "build/ui" = "noc/ui"
 "src/noc/services/login/backends/radius.dict" = "noc/services/login/backends/radius.dict"
+
+[tool.ty]
+baseline = ".ty/baseline.json"
+
+[tool.ty.environment]
+extra-paths = ["src"]
