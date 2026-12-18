@@ -244,7 +244,7 @@ class Credentials:
             return self.get_snmp_credential() == other
         if isinstance(other, CLICredential):
             return self.get_cli_credential() == other
-        super().__eq__(other)
+        return super().__eq__(other)
 
     def update_credential(
         self,
