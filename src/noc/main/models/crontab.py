@@ -23,7 +23,7 @@ from noc.core.scheduler.scheduler import Scheduler
 @on_save
 @on_delete
 class CronTab(Document):
-    meta = {"collections": "crontabs", "strict": False, "auto_create_index": False}
+    meta = {"collection": "crontabs", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True)
     is_active = BooleanField(default=True)
