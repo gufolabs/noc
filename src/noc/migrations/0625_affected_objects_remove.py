@@ -38,7 +38,7 @@ class Migration(BaseMigration):
                 "SELECT jsonb_object_keys(affected_maintenances) FROM sa_managedobject"
             )
         }
-        for ao in db.noc.affectedobjects.aggregate(
+        for ao in db["noc.affectedobjects"].aggregate(
             [
                 {"$match": {"maintenance": {"$exists": True}}},
                 {
@@ -49,7 +49,7 @@ class Migration(BaseMigration):
             m_id = ao["maintenance"]
             if not ao["objects"] or str(m_id) in processed:
                 continue
-            mai = db.noc.maintenance.find_one({"_id": m_id})
+            mai = db["noc.maintenance"].find_one({"_id": m_id})
             if not mai:
                 # Not Find Maintenance
                 continue
@@ -64,4 +64,4 @@ class Migration(BaseMigration):
                     ao["objects"],
                 ],
             )
-        db.noc.affectedobjects.drop()
+        db["noc.affectedobjects"].drop()

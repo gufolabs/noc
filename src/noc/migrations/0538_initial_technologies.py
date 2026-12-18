@@ -144,4 +144,4 @@ class Migration(BaseMigration):
                 upsert=True,
             ),
         ]
-        self.mongo_db.technologies.bulk_write(bulk)
+        self.mongo_db["technologies"].bulk_write(bulk)

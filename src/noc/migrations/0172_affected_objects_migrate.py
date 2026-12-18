@@ -24,9 +24,11 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         ao_coll = self.mongo_db["noc.affectedobjects"]
         db = self.mongo_db
-        for ao in db.noc.maintenance.find({"affected_objects": {"$exists": True}}):
+        for ao in db["noc.maintenance"].find({"affected_objects": {"$exists": True}}):
             affected_objects = ao["affected_objects"]
-            db.noc.maintenance.update_one({"_id": ao["_id"]}, {"$unset": {"affected_objects": 1}})
+            db["noc.maintenance"].update_one(
+                {"_id": ao["_id"]}, {"$unset": {"affected_objects": 1}}
+            )
             if not ao["is_completed"]:
                 ao_id = bson.ObjectId()
                 ao_data = {

@@ -7,6 +7,7 @@
 
 # Third-party modules
 import bson
+from bson.int64 import Int64
 from pymongo import InsertOne
 
 # NOC modules
@@ -40,7 +41,7 @@ class Migration(BaseMigration):
                     "parent": None,
                     "description": "Created from former termination groups",
                     "technology": bson.ObjectId("5b6d6819d706360001a0b716"),  # Group
-                    "bi_id": bson.Int64(bi_hash(root_id)),
+                    "bi_id": Int64(bi_hash(root_id)),
                 }
             )
         )
@@ -60,10 +61,10 @@ class Migration(BaseMigration):
                         ),  # Network | IPoE Termination
                         "remote_system": bson.ObjectId(remote_system) if remote_system else None,
                         "remote_id": remote_id,
-                        "bi_id": bson.Int64(bi_hash(new_id)),
+                        "bi_id": Int64(bi_hash(new_id)),
                         "_legacy_id": id,  # To be removed in future migrations
                     }
                 )
             )
         # Apply groups
-        self.mongo_db.resourcegroups.bulk_write(bulk)
+        self.mongo_db["resourcegroups"].bulk_write(bulk)

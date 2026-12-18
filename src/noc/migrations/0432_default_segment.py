@@ -20,7 +20,7 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         db = self.mongo_db
         # Initialize container models
-        collection = db.noc.networksegments
+        collection = db["noc.networksegments"]
 
         if collection.count_documents({}) == 0:
             collection.insert_one(

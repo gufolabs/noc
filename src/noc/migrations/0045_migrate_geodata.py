@@ -36,7 +36,7 @@ class Migration(BaseMigration):
             == 0
         ):
             return  # No PostGIS
-        c = self.mongo_db.noc.geodata
+        c = self.mongo_db["noc.geodata"]
         bulk = []
         for layer, label, object, data in self.db.execute(
             """

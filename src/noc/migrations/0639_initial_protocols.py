@@ -7,6 +7,7 @@
 
 # Python modules
 import base64
+from typing import Any, ClassVar
 from uuid import UUID
 
 # Third-party modules
@@ -25,7 +26,7 @@ class Migration(BaseMigration):
     """
 
     aliases = ["inv.0032_initial_protocols"]
-    protocols = [
+    protocols: ClassVar[list[dict[str, Any]]] = [
         {
             "name": "2.5GBASE-T",
             "code": "2.5GBASET",
@@ -891,7 +892,7 @@ class Migration(BaseMigration):
                 upsert=True,
             ),
         ]
-        self.mongo_db.technologies.bulk_write(bulk)
+        self.mongo_db["technologies"].bulk_write(bulk)
         # Protocols
         bulk = []
         for p in self.protocols:
@@ -904,4 +905,4 @@ class Migration(BaseMigration):
                 )
             )
         if bulk:
-            self.mongo_db.protocols.bulk_write(bulk)
+            self.mongo_db["protocols"].bulk_write(bulk)

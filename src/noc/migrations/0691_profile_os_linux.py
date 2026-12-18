@@ -28,10 +28,10 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        os_linux_profile_id = db.noc.profiles.find_one({"name": "OS.Linux"})
-        bulk = []
-        if os_linux_profile_id:
-            os_linux_profile_id = os_linux_profile_id["_id"]
+        os_linux_profile = db["noc.profiles"].find_one({"name": "OS.Linux"})
+        bulk: list[InsertOne | DeleteOne] = []
+        if os_linux_profile:
+            os_linux_profile_id = os_linux_profile["_id"]
         else:
             os_linux_profile_id = bson.ObjectId()
             bulk.append(
@@ -45,31 +45,34 @@ class Migration(BaseMigration):
                 )
             )
         old_profiles = set()
-        for profile in db.noc.profiles.find({"name": {"$regex": "^Linux.+"}}, {"_id": 1}):
+        for profile in db["noc.profiles"].find({"name": {"$regex": "^Linux.+"}}, {"_id": 1}):
             profile_id = profile["_id"]
             bulk.append(DeleteOne({"_id": profile_id}))
             old_profiles.add(profile_id)
         if old_profiles:
-            old_profiles = list(old_profiles)
+            old_profile_ids = list(old_profiles)
             self.db.execute(
                 """
                     UPDATE sa_managedobject
                     SET version = null, profile = %s
                     WHERE profile = ANY(ARRAY[%s]::CHAR(24)[])
                 """,
-                [str(os_linux_profile_id), [str(x) for x in old_profiles]],
+                [str(os_linux_profile_id), [str(x) for x in old_profile_ids]],
             )
-            db.noc.actioncommands.update_many(
-                {"profile": {"$in": old_profiles}}, {"$set": {"profile": os_linux_profile_id}}
+            db["noc.actioncommands"].update_many(
+                {"profile": {"$in": old_profile_ids}},
+                {"$set": {"profile": os_linux_profile_id}},
             )
-            db.noc.firmwares.update_many(
-                {"profile": {"$in": old_profiles}}, {"$set": {"profile": os_linux_profile_id}}
+            db["noc.firmwares"].update_many(
+                {"profile": {"$in": old_profile_ids}},
+                {"$set": {"profile": os_linux_profile_id}},
             )
-            db.noc.specs.update_many(
-                {"profile": {"$in": old_profiles}}, {"$set": {"profile": os_linux_profile_id}}
+            db["noc.specs"].update_many(
+                {"profile": {"$in": old_profile_ids}}, {"$set": {"profile": os_linux_profile_id}}
             )
-            db.noc.profilecheckrules.update_many(
-                {"profile": {"$in": old_profiles}}, {"$set": {"profile": os_linux_profile_id}}
+            db["noc.profilecheckrules"].update_many(
+                {"profile": {"$in": old_profile_ids}},
+                {"$set": {"profile": os_linux_profile_id}},
             )
         if bulk:
-            db.noc.profiles.bulk_write(bulk)
+            db["noc.profiles"].bulk_write(bulk)

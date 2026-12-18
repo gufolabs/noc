@@ -26,9 +26,10 @@ class Migration(BaseMigration):
         PROBEUSER = "noc-probe"
         mdb = self.mongo_db
         # Check probe has no storage and credentials
-        if mdb.noc.pm.probe.count_documents({}) != 1:
+        if mdb["noc.pm.probe"].count_documents({}) != 1:
             return
-        p = mdb.noc.pm.probe.find_one({})
+        p = mdb["noc.pm.probe"].find_one({})
+        assert p is not None
         if p.get("storage") or p.get("user"):
             return
         # Check user probe is not exists
@@ -59,5 +60,7 @@ class Migration(BaseMigration):
             sys.stderr.write("\nCannot create probe user. Terminating\n")
             sys.exit(1)
         uid = self.db.execute("SELECT id FROM auth_user WHERE username=%s", [PROBEUSER])[0][0]
-        sid = mdb.noc.pm.storages.find_one({})["_id"]
-        mdb.noc.pm.probe.update_many({}, {"$set": {"storage": sid, "user": uid}})
+        s = mdb["noc.pm.storages"].find_one({})
+        assert s is not None
+        sid = s["_id"]
+        mdb["noc.pm.probe"].update_many({}, {"$set": {"storage": sid, "user": uid}})

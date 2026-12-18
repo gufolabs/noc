@@ -41,8 +41,8 @@ class Migration(BaseMigration):
                 processed.add(tuple(ac["discriminator"]))
 
         bulk = []
-        active_alarms = db.noc.alarms.active
-        # archived_alarms = db.noc.alarms.archive
+        active_alarms = db["noc.alarms.active"]
+        # archived_alarms = db["noc.alarms.archive"]
         active_alarms.find({"vars": {}})
         for aa in (active_alarms,):
             for doc in aa.find(

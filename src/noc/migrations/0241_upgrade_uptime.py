@@ -29,12 +29,12 @@ class Migration(BaseMigration):
                 {"_id": d["_id"]},
                 {"$set": {"last_value": float((d["last"] - d["start"]).total_seconds())}},
             )
-            for d in db.noc.fm.uptimes.find({})
+            for d in db["noc.fm.uptimes"].find({})
         ]
         if bulk:
             print("Commiting changes to database")
             try:
-                db.noc.fm.uptimes.bulk_write(bulk)
+                db["noc.fm.uptimes"].bulk_write(bulk)
                 print("Database has been synced")
             except BulkWriteError as e:
                 print(("Bulk write error: '%s'", e.details))

@@ -18,7 +18,7 @@ class Migration(BaseMigration):
     aliases = ["main.0049_update_tags"]
 
     def migrate(self) -> None:
-        c = self.mongo_db.noc.tags
+        c = self.mongo_db["noc.tags"]
         for m in [
             "sa_activator",
             "sa_managedobject",

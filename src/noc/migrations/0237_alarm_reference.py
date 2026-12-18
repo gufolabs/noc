@@ -44,10 +44,10 @@ class Migration(BaseMigration):
             collection.save(doc)
 
         db = self.mongo_db
-        active_alarms = db.noc.alarms.active
-        archived_alarms = db.noc.alarms.archive
-        active_events = db.noc.events.active
-        archived_events = db.noc.events.archive
+        active_alarms = db["noc.alarms.active"]
+        archived_alarms = db["noc.alarms.archive"]
+        active_events = db["noc.events.active"]
+        archived_events = db["noc.events.archive"]
 
         for ac in (active_alarms, archived_alarms):
             for doc in ac.find():

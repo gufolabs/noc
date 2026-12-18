@@ -26,7 +26,7 @@ class Migration(BaseMigration):
         db = self.mongo_db
         rg_map = {
             x["_legacy_id"]: x["_id"]
-            for x in db.resourcegroups.find(
+            for x in db["resourcegroups"].find(
                 {"_legacy_id": {"$exists": True}}, {"_id": 1, "_legacy_id": 1}
             )
         }

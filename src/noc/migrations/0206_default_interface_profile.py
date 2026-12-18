@@ -20,7 +20,7 @@ class Migration(BaseMigration):
     aliases = ["inv.0003_default_interface_profile"]
 
     def migrate(self) -> None:
-        c = self.mongo_db.noc.interface_profiles
+        c = self.mongo_db["noc.interface_profiles"]
         if not c.count_documents({"name": DEFAULT_NAME}):
             c.insert_one(
                 {
