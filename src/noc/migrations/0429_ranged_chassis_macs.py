@@ -20,7 +20,7 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        c = db.noc.inv.discovery_id
+        c = db["noc.inv.discovery_id"]
         for r in c.find(
             {"first_chassis_mac": {"$exists": True}, "last_chassis_mac": {"$exists": True}}
         ):

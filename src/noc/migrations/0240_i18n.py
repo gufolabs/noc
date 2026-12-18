@@ -24,7 +24,7 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        for c in (db.noc.alarmclasses, db.noc.eventclasses):
+        for c in (db["noc.alarmclasses"], db["noc.eventclasses"]):
             bulk = []
             for d in c.find({}):
                 text = d["text"]["en"]
@@ -46,7 +46,7 @@ class Migration(BaseMigration):
             if bulk:
                 print("Commiting changes to database")
                 try:
-                    db.noc.fm.uptimes.bulk_write(bulk)
+                    db["noc.fm.uptimes"].bulk_write(bulk)
                     print("Database has been synced")
                 except BulkWriteError as e:
                     print(("Bulk write error: '%s'", e.details))

@@ -30,9 +30,9 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         mdb = self.mongo_db
-        segments = mdb.noc.networksegments
-        cstate = mdb.noc.inv.networkchartstate
-        msettings = mdb.noc.mapsettings
+        segments = mdb["noc.networksegments"]
+        cstate = mdb["noc.inv.networkchartstate"]
+        msettings = mdb["noc.mapsettings"]
         for cid, name, description, selector_id in self.db.execute(
             "SELECT id, name, description, selector_id FROM inv_networkchart"
         ):

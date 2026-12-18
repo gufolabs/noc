@@ -18,6 +18,6 @@ class Migration(BaseMigration):
     aliases = ["main.0047_default_stompaccess"]
 
     def migrate(self) -> None:
-        s = self.mongo_db.noc.stomp_access
+        s = self.mongo_db["noc.stomp_access"]
         if not s.count_documents({}):
             s.insert_one({"user": "noc", "password": "noc", "is_active": True})

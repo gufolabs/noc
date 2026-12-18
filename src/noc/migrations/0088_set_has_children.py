@@ -24,7 +24,7 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        metrics = db.noc.ts.metrics
+        metrics = db["noc.ts.metrics"]
         has_children = {}
         for m in metrics.find({}).sort("name", 1):
             has_children[m["name"]] = False

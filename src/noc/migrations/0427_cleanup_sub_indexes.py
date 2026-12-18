@@ -22,7 +22,7 @@ class Migration(BaseMigration):
     aliases = ["inv.0005_cleanup_sub_indexes"]
 
     def migrate(self) -> None:
-        c = self.mongo_db.noc.subinterfaces
+        c = self.mongo_db["noc.subinterfaces"]
         for i in ("is_ipv4_1", "is_ipv6_1", "is_bridge_1"):
             with suppress(Exception):
                 c.drop_index(i)

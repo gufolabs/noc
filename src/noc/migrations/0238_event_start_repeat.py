@@ -19,6 +19,6 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        for c in [db.noc.events.active, db.noc.events.archive]:
+        for c in [db["noc.events.active"], db["noc.events.archive"]]:
             # @todo: Set start_timestamp = timestamp
             c.update_many({"repeats": {"$exists": False}}, {"$set": {"repeats": 1}})

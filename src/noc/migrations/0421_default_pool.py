@@ -19,9 +19,9 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         mdb = self.mongo_db
-        mdb.noc.pools.insert_one({"name": "default", "description": "default"})
+        mdb["noc.pools"].insert_one({"name": "default", "description": "default"})
         for a_id, name in self.db.execute("SELECT id, name FROM sa_activator"):
-            mdb.noc.pools.insert_one({"name": f"P{int(a_id):04}", "description": name})
+            mdb["noc.pools"].insert_one({"name": f"P{int(a_id):04}", "description": name})
 
     def backwards(self):
         pass

@@ -20,7 +20,7 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         db = self.mongo_db
-        for om in db.noc.objectmodels.find():
+        for om in db["noc.objectmodels"].find():
             if "data" not in om:
                 continue
             if "asset" not in om["data"]:
@@ -42,4 +42,4 @@ class Migration(BaseMigration):
                 so["data.asset.part_no"] = part_no
             if order_part_no:
                 so["data.asset.order_part_no"] = order_part_no
-            db.noc.objectmodels.update_one({"_id": om["_id"]}, {"$set": so, "$unset": uso})
+            db["noc.objectmodels"].update_one({"_id": om["_id"]}, {"$set": so, "$unset": uso})

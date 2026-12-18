@@ -25,7 +25,7 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         phash = {}
         db = self.mongo_db
-        metrics = db.noc.ts.metrics
+        metrics = db["noc.ts.metrics"]
         bulk = []
         for m in metrics.find({}).sort("name", 1):
             phash[m["name"]] = m["hash"]
@@ -33,7 +33,7 @@ class Migration(BaseMigration):
                 pn = ".".join(m["name"].split(".")[:-1])
                 parent = phash[pn]
             else:
-                parent = Binary("\x00" * 8)
+                parent = Binary(b"\x00" * 8)
             bulk.append(
                 UpdateOne(
                     {"_id": m["_id"]},

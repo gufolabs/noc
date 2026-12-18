@@ -18,7 +18,7 @@ class Migration(BaseMigration):
     aliases = ["gis.0002_world_area"]
 
     def migrate(self) -> None:
-        areas = self.mongo_db.noc.gis.areas
+        areas = self.mongo_db["noc.gis.areas"]
         if not areas.count_documents({"name": "World"}):
             areas.insert_one(
                 {

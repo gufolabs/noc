@@ -22,10 +22,10 @@ class Migration(BaseMigration):
     aliases = ["fm.0053_escalation_document"]
 
     def migrate(self) -> None:
-        bulk = []
+        bulk: list[InsertOne] = []
         db = self.mongo_db
         # Alarm Class
-        active_alarms = db.noc.alarms.active
+        active_alarms = db["noc.alarms.active"]
         bulk.extend(
             InsertOne(
                 {

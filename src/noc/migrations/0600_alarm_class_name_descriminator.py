@@ -32,8 +32,8 @@ class Migration(BaseMigration):
             ac_map[ac["_id"]] = ac["name"]
 
         bulk = []
-        active_alarms = db.noc.alarms.active
-        # archived_alarms = db.noc.alarms.archive
+        active_alarms = db["noc.alarms.active"]
+        # archived_alarms = db["noc.alarms.archive"]
         active_alarms.find({"vars": {}})
         for ac in (active_alarms,):
             for doc in ac.aggregate(

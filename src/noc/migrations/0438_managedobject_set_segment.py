@@ -19,7 +19,8 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         # Get first segment
-        ns = self.mongo_db.noc.networksegments.find_one({}, sort=[("name", 1)])
+        ns = self.mongo_db["noc.networksegments"].find_one({}, sort=[("name", 1)])
+        assert ns is not None
         self.db.execute(
             """
             UPDATE sa_managedobject

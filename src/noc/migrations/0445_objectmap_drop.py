@@ -19,4 +19,4 @@ class Migration(BaseMigration):
     aliases = ["sa.0103_objectmap_drop"]
 
     def migrate(self) -> None:
-        self.mongo_db.noc.cache.object_map.drop()
+        self.mongo_db["noc.cache.object_map"].drop()
