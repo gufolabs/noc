@@ -120,9 +120,9 @@ ALWAYS_FLAT_COLLECTIONS: frozenset[str] = frozenset(
         "chpolicies",
         "confdbqueries",
         "configuredmaps",
-        # Auto-named: main/models/crontab.py has a "collections" typo in meta,
-        # so mongoengine derives the name from the class.
-        "cron_tab",
+        # Derived from the class name (main/models/crontab.py) and never
+        # prefixed. Renamed to crontabs by 0731_crontab_collection.
+        "crontabs",
         "cpeprofiles",
         "cpes",
         "cpestatuses",
