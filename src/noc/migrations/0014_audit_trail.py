@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_audittrail table.
 
-    Create the main_audittrail table recording user create, modify and delete
-    operations.
+    Records user create, modify and delete operations.
     """
 
     aliases = ["main.0011_audit_trail"]

@@ -12,7 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Drop the legacy is_staff column.
 
-    Drop the legacy is_staff column from the user table if present.
+    Applied to the user table if the column is present.
     """
 
     aliases = ["aaa.0005_user_clear_fields"]

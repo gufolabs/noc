@@ -13,10 +13,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    """Add the project field to VRFs, prefixes and addresses.
-
-    Add the project field to VRFs, prefixes and addresses.
-    """
+    """Add the project field to VRFs, prefixes and addresses."""
 
     aliases = ["ip.0021_project"]
 

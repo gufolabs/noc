@@ -12,7 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Placeholder migration.
 
-    Placeholder migration disabled because it conflicts with the later managed
+    The migration is disabled because it conflicts with the later managed
     object selector migration.
     """
 

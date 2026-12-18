@@ -13,7 +13,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Drop the object map cache collection.
 
-    Drop the object map cache collection in MongoDB.
+    The cache is stored in MongoDB.
     """
 
     aliases = ["sa.0103_objectmap_drop"]

@@ -13,7 +13,7 @@ from noc.core.model.fields import DocumentReferenceField
 class Migration(BaseMigration):
     """Add the object validation policy.
 
-    Add the object validation policy reference to managed object profiles.
+    A reference field is added to managed object profiles.
     """
 
     aliases = ["sa.0201_managedobjectprofile_object_validation_policy"]

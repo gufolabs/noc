@@ -13,10 +13,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    """Add the AFI field to VC bind filters.
-
-    Add the AFI field to VC bind filters.
-    """
+    """Add the AFI field to VC bind filters."""
 
     aliases = ["vc.0013_vcbindfilter_afi"]
 

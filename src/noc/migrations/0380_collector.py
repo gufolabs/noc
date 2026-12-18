@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the sa_collector table.
 
-    Create the sa_collector table for collector service instances.
+    Stores collector service instances.
     """
 
     aliases = ["sa.0081_collector"]

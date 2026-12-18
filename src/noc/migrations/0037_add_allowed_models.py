@@ -12,8 +12,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Placeholder migration.
 
-    Placeholder migration; the actual allowed_models update was moved to the
-    next migration to fix a typo.
+    The actual allowed_models update was moved to the next migration to fix a
+    typo.
     """
 
     aliases = ["wf.0008_add_allowed_models"]

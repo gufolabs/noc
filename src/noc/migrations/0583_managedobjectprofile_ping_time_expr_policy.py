@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Add the ping time expression policy.
 
-    Add the ping time expression policy to managed object profiles.
+    Applied to managed object profiles.
     """
 
     aliases = ["sa.0221_managedobjectprofile_ping_time_expr_policy"]

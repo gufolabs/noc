@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Add the handler field to PyRules.
 
-    Add the handler field to PyRules, drop the is_builtin flag and make the
-    text field nullable.
+    Also drops the is_builtin flag and makes the text field nullable.
     """
 
     aliases = ["main.0053_pyrule_handler"]

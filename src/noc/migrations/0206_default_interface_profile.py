@@ -14,7 +14,7 @@ DEFAULT_NAME = "default"
 class Migration(BaseMigration):
     """Create the default interface profile.
 
-    Create the default interface profile in MongoDB if it does not exist.
+    Created in MongoDB only if it does not exist.
     """
 
     aliases = ["inv.0003_default_interface_profile"]

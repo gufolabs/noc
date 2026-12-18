@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_language table.
 
-    Create the main_language table for the Language model.
+    Backs the Language model.
     """
 
     aliases = ["main.0004_language"]

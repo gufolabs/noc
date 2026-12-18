@@ -13,10 +13,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    """Add a virtual carrier reference to IPv4 blocks.
-
-    Add a virtual carrier reference to IPv4 blocks.
-    """
+    """Add a virtual carrier reference to IPv4 blocks."""
 
     aliases = ["ip.0008_ipv4block_vc"]
 

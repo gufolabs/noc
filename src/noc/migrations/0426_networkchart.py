@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the inv_networkchart table.
 
-    Create the inv_networkchart table for network chart definitions.
+    Stores network chart definitions.
     """
 
     aliases = ["inv.0004_networkchart"]

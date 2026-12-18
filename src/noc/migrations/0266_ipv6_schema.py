@@ -16,9 +16,8 @@ from noc.core.model.fields import AutoCompleteTagsField, CIDRField, INETField, M
 class Migration(BaseMigration):
     """Create the unified Prefix and Address tables.
 
-    Create the unified Prefix and Address tables for both IPv4 and IPv6 and
-    extend VRF and VRF group tables with AFI, address constraint and style
-    fields.
+    The tables serve both IPv4 and IPv6; VRF and VRF group tables are extended
+    with AFI, address constraint and style fields.
     """
 
     aliases = ["ip.0013_ipv6_schema"]

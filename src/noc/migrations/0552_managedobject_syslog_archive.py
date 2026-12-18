@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Add the syslog archive policy.
 
-    Add the syslog archive policy to managed object profiles and managed
-    objects.
+    Applied to managed object profiles and managed objects.
     """
 
     aliases = ["sa.0190_managedobject_syslog_archive"]

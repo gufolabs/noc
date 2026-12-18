@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the default network segment profile.
 
-    Create the default network segment profile and assign it to all existing
-    segments.
+    Also assigns it to all existing segments.
     """
 
     aliases = ["inv.0014_networksegmentprofile"]

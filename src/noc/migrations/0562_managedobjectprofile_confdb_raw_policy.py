@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Add the ConfDB raw collection policy.
 
-    Add the ConfDB raw collection policy to managed object profiles and managed
-    objects.
+    Applied to managed object profiles and managed objects.
     """
 
     aliases = ["sa.0200_managedobjectprofile_confdb_raw_policy"]

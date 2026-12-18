@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the fm_ignoreeventrules table.
 
-    Create the fm_ignoreeventrules table for ignoring matching events.
+    Stores the rules for ignoring matching events.
     """
 
     aliases = ["fm.0032_ingnore_event_rules"]

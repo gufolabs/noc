@@ -18,9 +18,9 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Convert configuration objects into managed objects.
 
-    Convert configuration objects into managed objects: copy cm_config rows
-    into sa_managedobject, map locations to administrative domains, categories
-    to object groups, and migrate user access and notification records.
+    Copies cm_config rows into sa_managedobject, maps locations to
+    administrative domains and categories to object groups, and migrates user
+    access and notification records.
     """
 
     aliases = ["sa.0008_copy_objects"]

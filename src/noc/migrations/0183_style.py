@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_style table.
 
-    Create the main_style table for text styling definitions.
+    Stores text styling definitions.
     """
 
     aliases = ["main.0027_style"]

@@ -12,7 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Empty the metrics log collection.
 
-    Empty the metrics log collection in MongoDB.
+    The collection lives in MongoDB.
     """
 
     aliases = ["pm.0014_cleanup_changelog"]

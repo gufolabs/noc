@@ -11,10 +11,7 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
-    """Add the tags field to virtual circuits.
-
-    Add the tags field to virtual circuits.
-    """
+    """Add the tags field to virtual circuits."""
 
     aliases = ["vc.0012_tags"]
     TAG_MODELS = ["vc_vc"]

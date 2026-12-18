@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_checkpoint table.
 
-    Create the main_checkpoint table for database checkpoints.
+    Stores database checkpoints.
     """
 
     aliases = ["main.0038_checkpoint"]

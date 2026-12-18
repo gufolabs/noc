@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the fm_mibdependency table.
 
-    Create the fm_mibdependency table tracking MIB to MIB dependencies.
+    Tracks MIB to MIB dependencies.
     """
 
     aliases = ["fm.0009_mib_dependency"]

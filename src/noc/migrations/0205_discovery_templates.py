@@ -36,8 +36,7 @@ ADDRESS_COLLISION_REPORT_BODY = """{{ count }} address collisions found
 class Migration(BaseMigration):
     """Create the discovery report templates.
 
-    Create the discovery report templates for new prefixes, new addresses and
-    address collisions.
+    Covers new prefixes, new addresses and address collisions.
     """
 
     aliases = ["inv.0002_discovery_templates"]

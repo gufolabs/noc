@@ -11,10 +11,7 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
-    """Add the L2 domain reference to managed objects.
-
-    Add the L2 domain reference to managed objects.
-    """
+    """Add the L2 domain reference to managed objects."""
 
     aliases = ["sa.0223_managed_object_l2domain"]
 

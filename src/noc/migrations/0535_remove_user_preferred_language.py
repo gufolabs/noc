@@ -12,7 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Remove the preferred_language column.
 
-    Remove the preferred_language column from user accounts.
+    Applied to user accounts.
     """
 
     aliases = ["aaa.0012_remove_user_preferred_language"]

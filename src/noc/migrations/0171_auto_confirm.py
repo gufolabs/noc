@@ -15,8 +15,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Initialize the auto_confirm field of maintenance windows.
 
-    Initialize the auto_confirm field of maintenance windows: mark already
-    finished ones as completed and enable auto-confirm for the remaining ones.
+    Already finished windows are marked as completed; auto-confirm is enabled
+    for the remaining ones.
     """
 
     aliases = ["maintenance.0002_auto_confirm"]

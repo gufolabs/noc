@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_schedule table.
 
-    Create the main_schedule table for task scheduling with time patterns.
+    Stores task schedules with time patterns.
     """
 
     aliases = ["main.0031_schedule"]

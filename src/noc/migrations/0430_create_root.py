@@ -12,8 +12,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Initialize the inventory container hierarchy.
 
-    Initialize the inventory container hierarchy with Root and Global
-    Lost&Found objects and assign unconnected objects to Lost&Found.
+    Creates Root and Global Lost&Found objects and assigns unconnected objects
+    to Lost&Found.
     """
 
     aliases = ["inv.0008_create_root"]

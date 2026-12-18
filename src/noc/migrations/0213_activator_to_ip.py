@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Add the to_ip field to activators.
 
-    Add the to_ip field to activators, initialized from the activator ip
-    address.
+    Initialized from the activator ip address.
     """
 
     aliases = ["sa.0014_activator_to_ip"]

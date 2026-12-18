@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the VCDomain and VC tables.
 
-    Create the VCDomain and VC tables for the virtual circuit application.
+    Backs the virtual circuit application models.
     """
 
     aliases = ["vc.0001_initial"]

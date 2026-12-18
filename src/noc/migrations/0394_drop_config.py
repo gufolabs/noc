@@ -12,7 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Drop the legacy cm_config table.
 
-    Drop the legacy cm_config table after the migration to managed objects.
+    The table is no longer used after the migration to managed objects.
     """
 
     aliases = ["cm.0017_drop_config"]

@@ -12,8 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Build the tag index collection.
 
-    Build the tag index collection in MongoDB from the tags of all managed
-    models.
+    Built in MongoDB from the tags of all managed models.
     """
 
     aliases = ["main.0049_update_tags"]

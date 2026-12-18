@@ -12,8 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Convert the segment field of map settings.
 
-    Convert the segment field of map settings in MongoDB into the generic
-    generator id and type fields.
+    Converted in MongoDB into the generic generator id and type fields.
     """
 
     aliases = ["inv.0030_mapsettins_add_generator_type"]

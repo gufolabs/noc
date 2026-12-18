@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_ordermap table.
 
-    Create the main_ordermap table for customizing object display order.
+    Stores the custom object display order.
     """
 
     aliases = ["main.0057_ordermap"]

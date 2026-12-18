@@ -10,10 +10,7 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
-    """Remove the activator reference from managed objects.
-
-    Remove the activator reference from managed objects.
-    """
+    """Remove the activator reference from managed objects."""
 
     aliases = ["sa.0104_managedobject_drop_activator"]
 

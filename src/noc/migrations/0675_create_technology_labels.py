@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the technology wildcard label.
 
-    Create the technology wildcard label in MongoDB.
+    The label is created in MongoDB.
     """
 
     aliases = ["main.0068_create_technology_labels"]

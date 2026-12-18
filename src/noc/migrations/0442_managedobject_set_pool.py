@@ -12,8 +12,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Assign pools to managed objects.
 
-    Assign pools to managed objects based on their activators and shift scheme
-    values for the microservice migration.
+    The pool is derived from the activator; scheme values are adjusted
+    for the microservice migration.
     """
 
     aliases = ["sa.0100_managedobject_set_pool"]

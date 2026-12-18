@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_mimetype table.
 
-    Create the main_mimetype table mapping file extensions to MIME types.
+    Maps file extensions to MIME types.
     """
 
     aliases = ["main.0007_mimetype"]

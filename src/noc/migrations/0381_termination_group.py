@@ -15,8 +15,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the TerminationGroup model.
 
-    Create the TerminationGroup model and add termination group and service
-    terminator references to managed objects and selectors.
+    Also adds termination group and service terminator references to managed
+    objects and selectors.
     """
 
     aliases = ["sa.0082_termination_group"]

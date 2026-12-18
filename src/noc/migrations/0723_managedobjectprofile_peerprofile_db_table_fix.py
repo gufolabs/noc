@@ -15,8 +15,8 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Recreate the BGP peer profile foreign key.
 
-    Recreate the BGP peer profile foreign key on the managed object profile
-    table pointing to the correct peer profile table.
+    The foreign key is recreated on the managed object profile table pointing
+    to the correct peer profile table.
     """
 
     aliases = ["sa.0270_managedobjectprofile_peerprofile_db_table_fix"]

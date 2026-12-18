@@ -15,8 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the main_dbtrigger table.
 
-    Create the main_dbtrigger table for database triggers referencing pre/post
-    save and delete PyRules.
+    Stores database triggers referencing pre/post save and delete PyRules.
     """
 
     aliases = ["main.0028_dbtrigger"]

@@ -12,8 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Drop the legacy collector_id column.
 
-    Drop the legacy collector_id column from the managed object table if
-    present.
+    Applied to the managed object table if the column is present.
     """
 
     aliases = ["sa.0199_managedobject_clear_fields"]

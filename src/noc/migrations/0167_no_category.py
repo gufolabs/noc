@@ -12,8 +12,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Drop the KB category table.
 
-    Drop the KB category table and its many-to-many links to entries and
-    templates.
+    Also drops the many-to-many links to entries and templates.
     """
 
     aliases = ["kb.0007_no_category"]

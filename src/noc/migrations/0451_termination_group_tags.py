@@ -11,10 +11,7 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
-    """Add the tags field to termination groups.
-
-    Add the tags field to termination groups.
-    """
+    """Add the tags field to termination groups."""
 
     aliases = ["sa.0109_termination_group_tags"]
 

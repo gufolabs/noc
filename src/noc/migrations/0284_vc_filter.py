@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the VCFilter table.
 
-    Create the VCFilter table and the Any VLAN default filter.
+    Also creates the Any VLAN default filter.
     """
 
     aliases = ["vc.0009_vc_filter"]

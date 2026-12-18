@@ -15,7 +15,7 @@ from noc.core.migration.base import BaseMigration
 class Migration(BaseMigration):
     """Create the KBEntryPreviewLog table.
 
-    Create the KBEntryPreviewLog table tracking KB entry previews.
+    Tracks KB entry previews.
     """
 
     aliases = ["kb.0002_kbentrypreviewlog"]
