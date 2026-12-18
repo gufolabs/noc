@@ -137,7 +137,7 @@ directory = "build/coverage"
 
 [tool.ruff]
 # Exclude a variety of commonly ignored directories.
-exclude = [".git", "build", "dist", "var", "share", "collections", "node_modules", "ansible"]
+exclude = [".git", "build", "dist", "var", "share", "collections", "node_modules", "ansible", "stubs"]
 line-length = 100
 # Assume Python 3.14
 target-version = "py314"
@@ -335,4 +335,4 @@ baseline = ".ty/baseline.json"
 
 [tool.ty.environment]
 python = "/usr/local/bin/python"
-extra-paths = ["src"]
+extra-paths = ["src", "stubs"]

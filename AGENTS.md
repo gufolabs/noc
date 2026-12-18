@@ -94,6 +94,9 @@ Data correction scripts for fixing database errors. These are NOT run automatica
 ### Compiled MIBs (`src/noc/cmibs/`)
 Python modules generated from raw SNMP MIB files. Produced by the CLI command `./noc mib make-cmib`. These allow symbolic variable names in code instead of raw OIDs; they are generated artifacts, NOT source files. Do not edit `cmibs/` manually — regenerate via CLI when original MIBs change.
 
+### Vendored type stubs (`stubs/`)
+PEP 561 stubs vendored for the `ty` type checker, wired in via `[tool.ty.environment] extra-paths`. `stubs/mongoengine-stubs/` is a patched copy of the `mongo-types` package stubs (adds runtime-added `Document.id`/`pk`/`objects`); see `stubs/README.md`. When upgrading `mongo-types`, re-copy the stubs from the package and re-apply the patches. Excluded from ruff.
+
 ### Collections (`collections/`)
 Data seeding mechanism for reference data (MIBs, model types, workflow definitions). Pushed to live installations via `./noc collection sync`. Sync compares collection contents against the database and adds/updates/deletes records. Do not manually edit under collections — these are meant to be imported into version control and pushed to environments.
 
