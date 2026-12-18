@@ -238,70 +238,74 @@ class Credentials:
 
     def __eq__(self, other):
         """Compare credential"""
-        if isinstance(other, SNMPCredential):
-            return self.get_snmp_credential() == other
-        if isinstance(other, SNMPv3Credential):
-            return self.get_snmp_credential() == other
-        if isinstance(other, CLICredential):
-            return self.get_cli_credential() == other
-        return super().__eq__(other)
+        match other:
+            case SNMPCredential():
+                return self.get_snmp_credential() == other
+            case SNMPv3Credential():
+                return self.get_snmp_credential() == other
+            case CLICredential():
+                return self.get_cli_credential() == other
+            case _:
+                return super().__eq__(other)
 
     def update_credential(
         self,
         credential: SNMPCredential | SNMPv3Credential | CLICredential,
     ):
         """Update Credential"""
-        if isinstance(credential, SNMPCredential):
-            return Credentials(
-                snmp_security_level="Community",
-                snmp_ro=credential.snmp_ro,
-                snmp_rw=credential.snmp_rw,
-                snmp_username=self.snmp_username,
-                snmp_auth_proto=self.snmp_auth_proto,
-                snmp_auth_key=self.snmp_auth_key,
-                snmp_priv_proto=self.snmp_priv_proto,
-                snmp_priv_key=self.snmp_priv_key,
-                snmp_ctx_name=self.snmp_ctx_name,
-                snmp_rate_limit=self.snmp_rate_limit,
-                user=self.user,
-                password=self.password,
-                super_password=self.super_password,
-            )
-            # snmp_v1_only
-        if isinstance(credential, SNMPv3Credential):
-            return Credentials(
-                snmp_ro=self.snmp_ro,
-                snmp_rw=self.snmp_rw,
-                snmp_security_level=credential.security_level,
-                snmp_username=credential.username,
-                snmp_auth_proto=credential.auth_proto,
-                snmp_auth_key=credential.auth_key,
-                snmp_priv_proto=credential.private_proto,
-                snmp_priv_key=credential.private_key,
-                snmp_ctx_name=self.snmp_ctx_name,
-                snmp_rate_limit=self.snmp_rate_limit,
-                user=self.user,
-                password=self.password,
-                super_password=self.super_password,
-            )
-        if isinstance(credential, CLICredential):
-            return Credentials(
-                snmp_ro=self.snmp_ro,
-                snmp_rw=self.snmp_rw,
-                snmp_security_level=self.snmp_security_level,
-                snmp_username=self.snmp_username,
-                snmp_auth_proto=self.snmp_auth_proto,
-                snmp_auth_key=self.snmp_auth_key,
-                snmp_priv_proto=self.snmp_priv_proto,
-                snmp_priv_key=self.snmp_priv_key,
-                snmp_ctx_name=self.snmp_ctx_name,
-                snmp_rate_limit=self.snmp_rate_limit,
-                user=credential.user,
-                password=credential.password,
-                super_password=credential.super_password,
-            )
-        msg = "Unknown Credential"
-        raise ValueError(msg)
+        match credential:
+            case SNMPCredential():
+                return Credentials(
+                    snmp_security_level="Community",
+                    snmp_ro=credential.snmp_ro,
+                    snmp_rw=credential.snmp_rw,
+                    snmp_username=self.snmp_username,
+                    snmp_auth_proto=self.snmp_auth_proto,
+                    snmp_auth_key=self.snmp_auth_key,
+                    snmp_priv_proto=self.snmp_priv_proto,
+                    snmp_priv_key=self.snmp_priv_key,
+                    snmp_ctx_name=self.snmp_ctx_name,
+                    snmp_rate_limit=self.snmp_rate_limit,
+                    user=self.user,
+                    password=self.password,
+                    super_password=self.super_password,
+                )
+                # snmp_v1_only
+            case SNMPv3Credential():
+                return Credentials(
+                    snmp_ro=self.snmp_ro,
+                    snmp_rw=self.snmp_rw,
+                    snmp_security_level=credential.security_level,
+                    snmp_username=credential.username,
+                    snmp_auth_proto=credential.auth_proto,
+                    snmp_auth_key=credential.auth_key,
+                    snmp_priv_proto=credential.private_proto,
+                    snmp_priv_key=credential.private_key,
+                    snmp_ctx_name=self.snmp_ctx_name,
+                    snmp_rate_limit=self.snmp_rate_limit,
+                    user=self.user,
+                    password=self.password,
+                    super_password=self.super_password,
+                )
+            case CLICredential():
+                return Credentials(
+                    snmp_ro=self.snmp_ro,
+                    snmp_rw=self.snmp_rw,
+                    snmp_security_level=self.snmp_security_level,
+                    snmp_username=self.snmp_username,
+                    snmp_auth_proto=self.snmp_auth_proto,
+                    snmp_auth_key=self.snmp_auth_key,
+                    snmp_priv_proto=self.snmp_priv_proto,
+                    snmp_priv_key=self.snmp_priv_key,
+                    snmp_ctx_name=self.snmp_ctx_name,
+                    snmp_rate_limit=self.snmp_rate_limit,
+                    user=credential.user,
+                    password=credential.password,
+                    super_password=credential.super_password,
+                )
+            case _:
+                msg = "Unknown Credential"
+                raise ValueError(msg)
 
     def iter_credential(
         self,
@@ -362,11 +366,13 @@ DiagnosticItems = RootModel[dict[str, DiagnosticValue]]
 
 
 def default(obj):
-    if isinstance(obj, BaseModel):
-        return obj.model_dump()
-    if isinstance(obj, dt.datetime):
-        return obj.replace(microsecond=0).isoformat(sep=" ")
-    raise TypeError
+    match obj:
+        case BaseModel():
+            return obj.model_dump()
+        case dt.datetime():
+            return obj.replace(microsecond=0).isoformat(sep=" ")
+        case _:
+            raise TypeError
 
 
 @dataclass(frozen=True)

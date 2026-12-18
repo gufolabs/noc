@@ -51,11 +51,13 @@ DEFER_CHANGE_STATE = "noc.core.diagnostic.decorator.change_state"
 
 
 def json_default(obj):
-    if isinstance(obj, BaseModel):
-        return obj.model_dump()
-    if isinstance(obj, dt.datetime):
-        return obj.replace(microsecond=0).isoformat(sep=" ")
-    raise TypeError
+    match obj:
+        case BaseModel():
+            return obj.model_dump()
+        case dt.datetime():
+            return obj.replace(microsecond=0).isoformat(sep=" ")
+        case _:
+            raise TypeError
 
 
 DIAGNOSTIC_CHECK_STATE: dict[bool, DiagnosticState] = {

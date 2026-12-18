@@ -283,12 +283,13 @@ class BooleanParameter(Parameter):
     def clean(self, value):
         if value is None and self.default is not None:
             return self.default
-        if isinstance(value, bool):
-            return value
-        if isinstance(value, int):
-            return value != 0
-        if isinstance(value, str):
-            return value.lower() in ("true", "t", "yes", "y")
+        match value:
+            case bool():
+                return value
+            case int():
+                return value != 0
+            case str():
+                return value.lower() in ("true", "t", "yes", "y")
         self.raise_error(value)
 
     def get_form_field(self, label=None):
@@ -675,15 +676,16 @@ class DateTimeParameter(StringParameter):
     def form_clean(self, value: Any) -> Any:
         if value is None and self.default is not None:
             value = self.default
-        if isinstance(value, str):
-            if "." in value:
-                dt_str, _, us_str = value.partition(".")
-                dt_obj = dt.datetime.strptime(dt_str, "%Y-%m-%dT%H:%M:%S")
-                us = int(us_str.rstrip("Z"), 10)
-                return dt_obj + dt.timedelta(microseconds=us)
-            return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
-        if isinstance(value, dt.datetime):
-            return value
+        match value:
+            case str():
+                if "." in value:
+                    dt_str, _, us_str = value.partition(".")
+                    dt_obj = dt.datetime.strptime(dt_str, "%Y-%m-%dT%H:%M:%S")
+                    us = int(us_str.rstrip("Z"), 10)
+                    return dt_obj + dt.timedelta(microseconds=us)
+                return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
+            case dt.datetime():
+                return value
         self.raise_error(value)
 
 
@@ -1137,20 +1139,21 @@ class ColorParameter(Parameter):
     def clean(self, value):
         if value is None and self.default is not None:
             return self.default
-        if isinstance(value, int):
-            return value
-        if isinstance(value, str):
-            if value.startswith("#"):
-                value = value[1:]
-                if len(value) == 6:
-                    try:
-                        return int(value, 16)
-                    except ValueError:
-                        self.raise_error(value)
-            try:
-                return int(value, 10)
-            except ValueError:
-                self.raise_error(value)
+        match value:
+            case int():
+                return value
+            case str():
+                if value.startswith("#"):
+                    value = value[1:]
+                    if len(value) == 6:
+                        try:
+                            return int(value, 16)
+                        except ValueError:
+                            self.raise_error(value)
+                try:
+                    return int(value, 10)
+                except ValueError:
+                    self.raise_error(value)
         self.raise_error(value)
 
 

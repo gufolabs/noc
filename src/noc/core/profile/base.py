@@ -967,11 +967,11 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         def compile(pattern):
             if not pattern:
                 return None
-            if isinstance(pattern, str):
-                return re.compile(pattern)
-            if isinstance(pattern, bytes):
-                return re.compile(pattern)
-            return pattern
+            match pattern:
+                case str() | bytes():
+                    return re.compile(pattern)
+                case _:
+                    return pattern
 
         cls.rx_pattern_syntax_error = compile(cls.pattern_syntax_error)
         cls.rx_pattern_operation_error = compile(cls.pattern_operation_error)

@@ -137,11 +137,13 @@ class Command(BaseCommand):
                 """
                 Convert python value to js
                 """
-                if isinstance(s, str):
-                    return f'"{s}"'
-                if isinstance(s, bool):
-                    return "true" if s else "false"
-                return str(s)
+                match s:
+                    case str():
+                        return f'"{s}"'
+                    case bool():
+                        return "true" if s else "false"
+                    case _:
+                        return str(s)
 
             n = len(data)
             r = ["{"]

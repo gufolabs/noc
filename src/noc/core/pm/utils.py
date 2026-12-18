@@ -242,11 +242,13 @@ class QuerySet:
 
     def has_field(self, field: str) -> bool:
         """Check field added to request"""
-        if isinstance(field, str):
-            return field in self.fields
-        if isinstance(field, QueryField):
-            return field.alias in self.fields
-        return False
+        match field:
+            case str():
+                return field in self.fields
+            case QueryField():
+                return field.alias in self.fields
+            case _:
+                return False
 
     def is_field_requested(self, field: str | None = None) -> bool:
         """Check fields in Query Cache"""

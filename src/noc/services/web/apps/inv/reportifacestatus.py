@@ -136,15 +136,15 @@ class ReportInterfaceStatusApplication(ExtApplication):
 
         def row(row):
             def qe(v):
-                if v is None:
-                    return ""
-                if isinstance(v, str):
-                    return smart_text(v)
-                if isinstance(v, dt.datetime):
-                    return v.strftime("%Y-%m-%d %H:%M:%S")
-                if not isinstance(v, str):
-                    return str(v)
-                return v
+                match v:
+                    case None:
+                        return ""
+                    case str():
+                        return smart_text(v)
+                    case dt.datetime():
+                        return v.strftime("%Y-%m-%d %H:%M:%S")
+                    case _:
+                        return str(v)
 
             return [qe(x) for x in row]
 
