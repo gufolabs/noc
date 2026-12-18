@@ -10,7 +10,6 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
-from noc.core.comp import smart_text
 
 from .profile import DLinkDxSCiscoCLIProfile
 
@@ -148,8 +147,6 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
 
             match = self.rx_descr.search(s)
             description = match.group("description")
-            if description:
-                description = smart_text(description, errors="ignore", encoding="ascii")
             if iface in portchannel_members:
                 ai, _is_lacp = portchannel_members[iface]
                 n["aggregated_interface"] = ai
@@ -204,7 +201,7 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
             mac = match.group("mac")
             match = self.rx_des.search(s)
             if match:
-                description = smart_text(match.group("des"), errors="ignore", encoding="ascii")
+                description = match.group("des")
 
             enabled_protocols = []
             if ospf_enable and iface in ospf:

@@ -366,7 +366,7 @@ class MIB(Document):
                         xv >>= 1
                     rv = f"({','.join(b)})"
                 elif syntax["base_type"] == "ObjectIdentifier":
-                    rv = smart_text(v)
+                    rv = v
                 else:
                     # Render according to TC
                     rv = render_tc(v, syntax["base_type"], syntax.get("display_hint", None))

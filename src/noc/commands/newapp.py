@@ -251,7 +251,7 @@ class Command(BaseCommand):
                         fd = {
                             "type": ft,
                             "name": n,
-                            "label": smart_text(n),
+                            "label": n,
                             "blank": not f.required,
                         }
                         if f.default:

@@ -13,7 +13,6 @@ from contextlib import suppress
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
-from noc.core.comp import smart_text
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
 from noc.core.text import parse_kv, parse_table_header
@@ -163,9 +162,9 @@ class Script(BaseGetCPE[HuaweiMA5600TProfile]):
                 "interface": names[int(ifindex)],
                 "status": "inactive",
                 "id": ont_id,
-                "global_id": smart_text(codecs.encode(ont_serial, "hex")).upper(),
+                "global_id": codecs.encode(ont_serial, "hex").upper(),
                 "type": "ont",
-                "serial": smart_text(codecs.encode(ont_serial, "hex")).upper(),
+                "serial": codecs.encode(ont_serial, "hex").upper(),
                 "description": ont_descr,
                 "location": "",
             }

@@ -11,7 +11,6 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_cpe_status import BaseGetCPEStatus, GetCPEStatus
-from noc.core.comp import smart_text
 from noc.core.mib import mib
 from noc.core.snmp.render import render_bin
 from noc.core.text import parse_table_header
@@ -113,7 +112,7 @@ class Script(BaseGetCPEStatus[HuaweiMA5600TProfile]):
                 "interface": names[int(ifindex)],
                 "oper_status": False,
                 "local_id": ont_id,
-                "global_id": smart_text(codecs.encode(ont_serial, "hex")).upper(),
+                "global_id": codecs.encode(ont_serial, "hex").upper(),
             }
         for ont_index, ont_status in self.snmp.get_tables(
             [mib["HUAWEI-XPON-MIB::hwGponDeviceOntControlRunStatus"]]

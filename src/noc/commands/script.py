@@ -20,7 +20,7 @@ from typing import NamedTuple
 import orjson
 
 # NOC modules
-from noc.core.comp import smart_bytes, smart_text
+from noc.core.comp import smart_bytes
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.script.beef import Beef
@@ -380,7 +380,7 @@ class Command(BaseCommand):
             result["box"] = script.version
         else:
             result["box"] = {
-                "vendor": smart_text(obj.vendor.name) if obj.vendor else "Unknown",
+                "vendor": obj.vendor.name if obj.vendor else "Unknown",
                 "platform": obj.platform.name if obj.platform else "Unknown",
                 "version": obj.version.version if obj.version else "Unknown",
             }

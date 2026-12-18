@@ -28,7 +28,7 @@ from django.utils.encoding import smart_str
 
 # NOC modules
 from noc.config import config
-from noc.core.comp import smart_bytes, smart_text
+from noc.core.comp import smart_bytes
 from noc.core.debug import error_report
 from noc.core.jsonutils import orjson_defaults
 from noc.core.service.base import BaseService
@@ -67,7 +67,7 @@ class URL:
             self.method = set(method)
 
     def __repr__(self):
-        return f"<URL {smart_text(self)}>"
+        return f"<URL {self}>"
 
     def __str__(self):
         s = self.url

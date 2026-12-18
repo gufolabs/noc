@@ -14,7 +14,6 @@ from noc.aaa.models.modelprotectionprofile import (
     FieldAccess,
     ModelProtectionProfile,
 )
-from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.models import get_model, is_document
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
@@ -51,8 +50,8 @@ class ModelProtectionProfileApplication(ExtDocApplication):
     def instance_to_dict(self, o, fields=None, nocustom=False):
         if isinstance(o, FieldAccess):
             return {
-                "name": smart_text(o.name),
-                "name__label": smart_text(o.name),
+                "name": o.name,
+                "name__label": o.name,
                 "permission": o.permission,
                 "permission__label": FIELD_PERMISSIONS[o.permission],
             }

@@ -11,7 +11,6 @@ import time
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
-from noc.core.comp import smart_text
 from noc.core.validators import is_vlan
 
 from .profile import JuniperJUNOSProfile
@@ -119,9 +118,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
             # Get description
             match = self.rx_phy_description.search(phy)
             if match and match.group("description") != "-=unused=-":
-                iface["description"] = smart_text(
-                    match.group("description"), errors="ignore", encoding="ascii"
-                )
+                iface["description"] = match.group("description")
             # Get ifindex
             match = self.rx_phy_ifindex.search(phy)
             if match:
@@ -159,9 +156,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
                 # Get description
                 match = self.rx_phy_description.search(s)
                 if match:
-                    si["description"] = smart_text(
-                        match.group("description"), errors="ignore", encoding="ascii"
-                    )
+                    si["description"] = match.group("description")
                 # Get vlans
                 vlan_ids = []
                 match = self.rx_flags_vlan.search(s)

@@ -18,7 +18,6 @@ import orjson
 
 # NOC modules
 from noc.config import config
-from noc.core.comp import smart_text
 from noc.core.management.base import BaseCommand
 
 
@@ -70,7 +69,7 @@ class Command(BaseCommand):
                         x = sl[11:]
                         break
                 x = self.rx_xtype.sub(lambda match: f"{match.group('xtype')}: ", x)
-                x = smart_text(x)[:100].encode("utf-8")
+                x = x[:100].encode("utf-8")
                 fl.append(
                     {
                         "uuid": path.name[:-5],

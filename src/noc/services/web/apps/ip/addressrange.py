@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import is_fqdn, is_ipv4, is_ipv6
@@ -70,6 +69,6 @@ class AddressRangeApplication(ExtModelApplication):
                 if r.is_locked is True and r.name != data["name"]
             ]
             if r:
-                msg = f"Locked range overlaps with ahother locked range: {smart_text(r[0])}"
+                msg = f"Locked range overlaps with ahother locked range: {r[0]}"
                 raise ValueError(msg)
         return data

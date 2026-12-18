@@ -1638,8 +1638,8 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
                     difflib.unified_diff(
                         old_data.splitlines(True),
                         new_data.splitlines(True),
-                        fromfile=f"a/{smart_text(self.name)}",
-                        tofile=f"b/{smart_text(self.name)}",
+                        fromfile=f"a/{self.name}",
+                        tofile=f"b/{self.name}",
                     )
                 )
         if changed:

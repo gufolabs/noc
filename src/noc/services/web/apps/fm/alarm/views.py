@@ -33,7 +33,6 @@ from noc.core.adapters.base import (
     UnicodeParameter,
 )
 from noc.core.clickhouse.connect import connection
-from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.crm.models.subscriberprofile import SubscriberProfile
 from noc.fm.models.activealarm import ActiveAlarm, Effect
@@ -912,7 +911,7 @@ class AlarmApplication(ExtApplication):
         address = o.get_address_text()
         if address:
             for res in address.split(","):
-                adr = normalize_division(smart_text(res).strip().lower())
+                adr = normalize_division(res.strip().lower())
                 if None in adr and "" in adr:
                     continue
                 if None in adr:

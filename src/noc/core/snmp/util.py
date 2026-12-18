@@ -71,7 +71,7 @@ def render_tc_octetstring(value, format: bytes | str) -> str:
                 elif fmt == "t":
                     s = "".join(chr(v) for v in value[:size])
                     value = value[size:]
-                    rr.append(smart_text(s, errors="ignore"))
+                    rr.append(s)
                 else:
                     v = 0
                     for j in range(size):

@@ -23,7 +23,7 @@ import orjson
 
 # NOC modules
 from noc.config import config
-from noc.core.comp import smart_bytes, smart_text
+from noc.core.comp import smart_bytes
 from noc.core.fileutils import safe_rewrite
 from noc.core.perf import metrics
 from noc.core.version import version
@@ -94,9 +94,9 @@ def get_lines_from_file(filename, lineno, context_lines, loader=None, module_nam
         return None, [], None, []
     lower_bound = max(0, lineno - context_lines)
     upper_bound = lineno + context_lines
-    pre_context = [smart_text(line).strip("\n") for line in source[lower_bound:lineno]]
-    context_line = smart_text(source[lineno]).strip("\n")
-    post_context = [smart_text(line).strip("\n") for line in source[lineno + 1 : upper_bound]]
+    pre_context = [line.strip("\n") for line in source[lower_bound:lineno]]
+    context_line = source[lineno].strip("\n")
+    post_context = [line.strip("\n") for line in source[lineno + 1 : upper_bound]]
     return lower_bound, pre_context, context_line, post_context
 
 
@@ -198,7 +198,7 @@ def format_frames(frames, reverse=config.traceback.reverse):
             r.append("Variables:")
             for n, v in f["vars"]:
                 try:
-                    pv = smart_text(repr(v))
+                    pv = repr(v)
                     if len(pv) > 72:
                         pv = "\n" + pprint.pformat(v)
                 except Exception:
@@ -269,7 +269,7 @@ def get_traceback(reverse=config.traceback.reverse, fp=None, exc_info=None):
     ]
     if not reverse:
         r += [f"UNHANDLED EXCEPTION ({now!s})", str(t), str(v)]
-    return "\n".join(smart_text(x, errors="ignore") for x in r)
+    return "\n".join(r)
 
 
 def excepthook(t, v, tb):
