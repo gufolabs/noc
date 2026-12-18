@@ -84,3 +84,7 @@ class NOCModelBase(ModelBase):
 class NOCModel(Model, metaclass=NOCModelBase):
     # NOC patch: class-level manager, added by ModelBase at runtime.
     objects: Manager
+    # Django adds an implicit AutoField primary key at class-creation time.
+    # Annotate it so the type checker resolves id as int instead of the
+    # AutoField class.
+    id: int
