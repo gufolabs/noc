@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Clean up legacy resource group markers.
+
+    Remove the legacy id markers from resource group records in MongoDB.
+    """
+
     aliases = ["sa.0187_cleanup_resourcegroup"]
 
     def migrate(self) -> None:

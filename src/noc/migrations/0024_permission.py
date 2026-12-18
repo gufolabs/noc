@@ -10,4 +10,6 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Placeholder migration."""
+
     aliases = ["main.0021_permission"]

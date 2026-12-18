@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add resource groups to event and alarm triggers.
+
+    Add the resource_group field to the event and alarm trigger tables.
+    """
+
     aliases = ["fm.0048_resource_group"]
 
     def migrate(self) -> None:

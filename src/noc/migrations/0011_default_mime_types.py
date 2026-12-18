@@ -82,6 +82,11 @@ MIME_TYPES = [
 
 
 class Migration(BaseMigration):
+    """Populate the MIME type table.
+
+    Inserts the default list of file extension to MIME type mappings.
+    """
+
     aliases = ["main.0008_default_mime_types"]
 
     def migrate(self) -> None:

@@ -15,6 +15,13 @@ PROTOCOL_DIRECTION_CODES = {">", "<", "*"}
 
 
 class Migration(BaseMigration):
+    """Convert the model protocol codes to references.
+
+    Convert the connection protocol codes of object models in MongoDB into
+    structured protocol references with direction and discriminator,
+    normalizing legacy codes.
+    """
+
     aliases = ["inv.0033_objectmodel_protocols_structure"]
     MAX_BULK_SIZE = 500
 

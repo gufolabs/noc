@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the location column to description.
+
+    Rename the location column of the sa_managedobject table to description.
+    """
+
     aliases = ["sa.0012_managed_object_description"]
 
     def migrate(self) -> None:

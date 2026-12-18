@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the LACP discovery flag to profiles.
+
+    Add the LACP discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0137_managed_object_profile_lacp"]
 
     def migrate(self) -> None:

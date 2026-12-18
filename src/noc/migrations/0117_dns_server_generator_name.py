@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the generator_name field to DNS servers.
+
+    Defaults to BINDv9.
+    """
+
     aliases = ["dns.0010_dns_server_generator_name"]
 
     def migrate(self) -> None:

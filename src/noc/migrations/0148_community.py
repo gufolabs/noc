@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the BGP community tables.
+
+    Create the CommunityType and Community tables for BGP communities.
+    """
+
     aliases = ["peer.0012_community"]
 
     def migrate(self) -> None:

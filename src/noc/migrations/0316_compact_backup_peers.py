@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Merge duplicate backup peers.
+
+    Merge duplicate backup peer sessions into the primary peer backup IP fields
+    and delete the redundant peer rows.
+    """
+
     aliases = ["peer.0031_compact_backup_peers"]
 
     def migrate(self) -> None:

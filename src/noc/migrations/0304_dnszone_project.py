@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the project reference to DNS zones.
+
+    Add a project record reference to DNS zones.
+    """
+
     aliases = ["dns.0036_dnszone_project"]
 
     def migrate(self) -> None:

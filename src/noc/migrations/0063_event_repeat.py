@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add event repeat suppression.
+
+    Creates the EventRepeat and EventClassVar tables, moves event class
+    variables from a comma-separated field to dedicated records and adds
+    suppression settings to the event class.
+    """
+
     aliases = ["fm.0007_event_repeat"]
 
     def migrate(self) -> None:

@@ -29,6 +29,12 @@ DEFAULT = {
 
 
 class Migration(BaseMigration):
+    """Populate the default lifecycle query commands.
+
+    Populate the default lifecycle management query commands for Cisco.IOS and
+    Juniper.JUNOS peering point types.
+    """
+
     aliases = ["peer.0005_lg_query_default_data"]
 
     def migrate(self) -> None:

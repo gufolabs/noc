@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rebuild the message routes.
+
+    In MongoDB, legacy match headers and transmute settings are converted into
+    label matching and flat route fields.
+    """
+
     aliases = ["main.0065_message_route_settings"]
 
     @staticmethod

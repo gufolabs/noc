@@ -13,6 +13,12 @@ PG_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize project bi_id values.
+
+    Initialize the bi_id field of existing projects from their primary keys and
+    make the column NOT NULL.
+    """
+
     aliases = ["project.0004_set_bi_id"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add separate periodic discovery intervals.
+
+    Add separate periodic discovery interval columns to managed object profiles
+    and drop the deprecated box discovery MAC and alarm settings.
+    """
+
     aliases = ["sa.0256_add_separate_periodic_discovery_intervals"]
     INTERVAL_COLUMNS = [
         "periodic_discovery_uptime_interval",

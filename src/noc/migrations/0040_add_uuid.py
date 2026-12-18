@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign UUIDs to workflow documents.
+
+    Generate and assign a random UUID to every workflow, state, transition and
+    wf migration document that does not have one.
+    """
+
     aliases = ["wf.0013_add_uuid"]
 
     def migrate(self) -> None:

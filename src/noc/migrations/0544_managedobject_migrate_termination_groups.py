@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move objects to resource groups.
+
+    Move managed objects from termination groups to resource groups and drop
+    the legacy columns.
+    """
+
     aliases = ["sa.0184_managedobject_migrate_termination_groups"]
 
     def migrate(self) -> None:

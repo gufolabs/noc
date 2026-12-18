@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy fault management tables.
+
+    Drop the legacy PostgreSQL event, MIB and classification tables after
+    moving fault management to MongoDB.
+    """
+
     aliases = ["fm.0037_remove_old_tables"]
 
     def migrate(self) -> None:

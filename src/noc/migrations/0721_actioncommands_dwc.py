@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the legacy disable_when_change values.
+
+    Remove legacy boolean disable when change values from action commands in
+    MongoDB.
+    """
+
     aliases = ["sa.0268_actioncommands_dwc"]
 
     def migrate(self) -> None:

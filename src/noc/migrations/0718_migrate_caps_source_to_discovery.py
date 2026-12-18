@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rewrite the capability source values.
+
+    Rewrite legacy source values in the capability entries of managed objects
+    to the new discovery and database sources.
+    """
+
     aliases = ["sa.0265_migrate_caps_source_to_discovery"]
 
     def migrate(self) -> None:

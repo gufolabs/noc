@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the project_project table.
+
+    Backs the Project model.
+    """
+
     aliases = ["project.0001_initial"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the type on external storage documents.
+
+    Set the type field of external storage documents based on their enabled
+    functions.
+    """
+
     aliases = ["main.0059_extstorage_type"]
 
     def migrate(self) -> None:

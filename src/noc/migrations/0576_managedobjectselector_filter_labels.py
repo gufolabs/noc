@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the selector filter tags with labels.
+
+    Replace the filter_tags column of managed object selectors with a
+    filter_labels array and a GIN index.
+    """
+
     aliases = ["sa.0214_managedobjectselector_filter_labels"]
 
     def migrate(self) -> None:

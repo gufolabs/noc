@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the AuthProfile table.
+
+    Stores credentials and adds an auth profile reference to managed objects.
+    """
+
     aliases = ["sa.0079_auth_profile"]
 
     def migrate(self) -> None:

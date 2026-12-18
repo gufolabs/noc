@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the VC provisioning selector references.
+
+    Replace the selector reference of VC domain provisioning configurations
+    with a resource group reference.
+    """
+
     aliases = ["vc.0027_remove_selector_field"]
 
     def migrate(self) -> None:

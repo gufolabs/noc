@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign the default shard to activators.
+
+    Assign the default shard to all existing activators.
+    """
+
     aliases = ["sa.0039_set_activator_shard"]
     NAME = "default"
 

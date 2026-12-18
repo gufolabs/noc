@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the card name to profiles.
+
+    Add the card name setting to managed object profiles.
+    """
+
     aliases = ["sa.0114_managed_object_profile_card"]
 
     def migrate(self) -> None:

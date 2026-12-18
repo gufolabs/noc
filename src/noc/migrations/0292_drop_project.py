@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the project column from virtual circuits.
+
+    Move populated VC project values to a custom field and drop the empty
+    project column.
+    """
+
     aliases = ["vc.0017_drop_project"]
 
     def migrate_project(self, table):

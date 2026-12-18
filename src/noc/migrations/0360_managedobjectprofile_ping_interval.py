@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the ping interval to profiles.
+
+    Add the ping interval setting to managed object profiles.
+    """
+
     aliases = ["sa.0061_managedobjectprofile_ping_interval"]
 
     def migrate(self) -> None:

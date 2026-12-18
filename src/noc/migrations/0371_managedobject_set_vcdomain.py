@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Placeholder migration.
+
+    The migration is disabled because it conflicts with the later managed
+    object selector migration.
+    """
+
     aliases = ["sa.0072_managedobject_set_vcdomain"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy task schedules to main_schedule.
+
+    Copy the task schedules from the legacy sa_taskschedule table into
+    main_schedule using the Any time pattern.
+    """
+
     aliases = ["main.0032_schedule_migrate"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the E.164 dial plan.
+
+    Created only if no dial plan exists yet.
+    """
+
     aliases = ["phone.0001_e164"]
 
     def migrate(self) -> None:

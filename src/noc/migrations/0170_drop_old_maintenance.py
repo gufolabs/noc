@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy maintenance collections.
+
+    Drop the legacy maintenance and maintenance type collections from MongoDB.
+    """
+
     aliases = ["maintenance.0001_drop_old_maintenance"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the disposition rule variables field.
+
+    Rename the vars_conditions field of disposition rules in MongoDB to vars_op
+    and convert the field names to name keys.
+    """
+
     aliases = ["fm.0064_disposition_rule_vars_map"]
 
     def migrate(self) -> None:

@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move path caches to the object data collection.
+
+    Move the administrative, segment and container path caches from the object
+    paths collection into the object data collection.
+    """
+
     aliases = ["sa.0140_move_object_path"]
 
     def migrate(self) -> None:

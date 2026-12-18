@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the caps discovery settings to profiles.
+
+    Add the capabilities discovery enable flag and interval settings to managed
+    object profiles.
+    """
+
     aliases = ["sa.0090_objectprofile_caps_discovery"]
 
     def migrate(self) -> None:

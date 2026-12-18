@@ -11,6 +11,11 @@ from noc.core.model.fields import INETField
 
 
 class Migration(BaseMigration):
+    """Add backup IP fields to peers.
+
+    Add local and remote backup IP fields to peers.
+    """
+
     aliases = ["peer.0030_peer_backup_ip"]
 
     def migrate(self) -> None:

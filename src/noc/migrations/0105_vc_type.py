@@ -22,6 +22,12 @@ vc_checks = {
 
 
 class Migration(BaseMigration):
+    """Recreate the VC table with the VCType reference.
+
+    Recreate the VC table with a dedicated VCType reference, populate the
+    built-in VC types and move the existing VC rows across.
+    """
+
     aliases = ["vc.0003_vc_type"]
 
     def migrate(self) -> None:

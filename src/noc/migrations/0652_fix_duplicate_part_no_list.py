@@ -15,6 +15,12 @@ BULK_SIZE = 1000
 
 
 class Migration(BaseMigration):
+    """Fix the doubled part number lists.
+
+    Fix doubly nested part number lists in the data of object records in
+    MongoDB.
+    """
+
     aliases = ["inv.0045_fix_duplicate_part_no_list"]
 
     def migrate(self) -> None:

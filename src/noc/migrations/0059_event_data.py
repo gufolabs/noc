@@ -28,6 +28,12 @@ EVENT_CATEGORY = [
 
 
 class Migration(BaseMigration):
+    """Populate the default event priorities and categories.
+
+    Populate the event priority and category tables with default values and
+    create the default event class.
+    """
+
     aliases = ["fm.0003_event_data"]
 
     def migrate(self) -> None:

@@ -15,6 +15,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Assign the SLAProbe Default workflow.
+
+    Applied to all SLA probes and SLA profiles; the probe state is set to Ok.
+    """
+
     aliases = ["sla.0005_slaprobe_workflow"]
 
     def migrate(self) -> None:

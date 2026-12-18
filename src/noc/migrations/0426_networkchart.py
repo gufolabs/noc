@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the inv_networkchart table.
+
+    Stores network chart definitions.
+    """
+
     aliases = ["inv.0004_networkchart"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the is_builtin flag to event classes and rules.
+
+    Add the is_builtin flag to the fm_eventclass and fm_eventclassificationrule
+    tables.
+    """
+
     aliases = ["fm.0011_is_builtin"]
 
     def migrate(self) -> None:

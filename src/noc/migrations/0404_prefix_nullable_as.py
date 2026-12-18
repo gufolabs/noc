@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the prefix AS reference nullable.
+
+    Make the AS reference of IP prefixes nullable and clear the placeholder AS
+    0 assignments.
+    """
+
     aliases = ["ip.0037_prefix_nullable_as"]
 
     def migrate(self) -> None:

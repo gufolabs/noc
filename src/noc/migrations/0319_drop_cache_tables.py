@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy peer cache tables.
+
+    Drop the legacy prefix list and WHOIS cache tables of the peer application.
+    """
+
     aliases = ["peer.0034_drop_cache_tables"]
 
     def migrate(self) -> None:

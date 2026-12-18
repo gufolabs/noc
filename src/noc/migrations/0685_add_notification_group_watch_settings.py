@@ -15,6 +15,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Split the user subscriptions into settings.
+
+    Split notification group user subscriptions into a settings table and a
+    separate subscription table for watched instances.
+    """
+
     aliases = ["main.0078_add_notification_group_watch_settings"]
 
     def migrate(self) -> None:

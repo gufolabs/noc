@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_pyrule table.
+
+    Stores Python rule definitions.
+    """
+
     aliases = ["main.0020_pyrule"]
 
     def migrate(self) -> None:

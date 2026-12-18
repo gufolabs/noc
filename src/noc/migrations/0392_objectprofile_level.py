@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the management level to profiles.
+
+    Add the default management level to managed object profiles.
+    """
+
     aliases = ["sa.0093_objectprofile_level"]
 
     def migrate(self) -> None:

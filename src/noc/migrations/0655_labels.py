@@ -18,6 +18,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace VC tags with labels.
+
+    Replace tags with labels on VC records as well as the VLAN, VPN and profile
+    collections, registering label settings in MongoDB.
+    """
+
     aliases = ["vc.0025_labels"]
 
     TAG_MODELS = [

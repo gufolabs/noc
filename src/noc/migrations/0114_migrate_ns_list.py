@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the zone_ns_list field to DNS server records.
+
+    Convert the comma-separated zone_ns_list field of DNS zone profiles into
+    DNS server records and profile-to-server links, then drop the old field.
+    """
+
     aliases = ["dns.0007_migrate_ns_list"]
 
     def migrate(self) -> None:

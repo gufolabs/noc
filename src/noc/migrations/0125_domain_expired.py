@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the domain expiration notifications.
+
+    Register the dns.domain_expired and dns.domain_expiration_warning system
+    notifications if they are not defined yet.
+    """
+
     aliases = ["dns.0018_domain_expired"]
 
     def migrate(self) -> None:

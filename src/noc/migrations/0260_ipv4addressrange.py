@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the IPv4AddressRange table.
+
+    Adds a unique VRF-name constraint.
+    """
+
     aliases = ["ip.0007_ipv4addressrange"]
 
     def migrate(self) -> None:

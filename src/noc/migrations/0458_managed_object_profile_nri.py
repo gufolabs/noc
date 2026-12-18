@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the NRI discovery flag to profiles.
+
+    Add the NRI box discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0116_managed_object_profile_nri"]
 
     def migrate(self) -> None:

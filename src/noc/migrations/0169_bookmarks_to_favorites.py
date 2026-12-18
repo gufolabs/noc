@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Migrate KB bookmarks to favorites.
+
+    Migrate the global and user KB bookmarks into the shared favorites
+    collection in MongoDB.
+    """
+
     aliases = ["kb.0009_bookmarks_to_favorites"]
 
     def migrate(self) -> None:

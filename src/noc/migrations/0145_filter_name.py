@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add filter names and provisioning to peering.
+
+    Add the import and export route filter names to peers and the provisioning
+    command to peering points.
+    """
+
     aliases = ["peer.0009_filter_name"]
 
     def migrate(self) -> None:

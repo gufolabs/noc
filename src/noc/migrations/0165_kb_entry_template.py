@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the KBEntryTemplate table.
+
+    Also creates the category many-to-many table.
+    """
+
     aliases = ["kb.0005_kb_entry_template"]
 
     def migrate(self) -> None:

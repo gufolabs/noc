@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the trap storm policy to profiles.
+
+    Add the trap collector storm policy and threshold to managed object
+    profiles.
+    """
+
     aliases = ["sa.0232_managedobjectprofile_trapcollector_storm"]
 
     def migrate(self) -> None:

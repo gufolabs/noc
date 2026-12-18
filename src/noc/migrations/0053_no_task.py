@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy sa_task table.
+
+    The task schedule supersedes it.
+    """
+
     aliases = ["sa.0004_no_task"]
 
     def migrate(self) -> None:

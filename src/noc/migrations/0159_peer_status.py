@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the status field to peers.
+
+    Add the status field to the peer_peer table with Planned, Active and
+    Shutdown choices.
+    """
+
     aliases = ["peer.0023_peer_status"]
 
     def migrate(self) -> None:

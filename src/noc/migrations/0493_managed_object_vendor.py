@@ -36,6 +36,12 @@ DUPLICATE_VENDOR_MAP = {"EXTREME NETWORKS": "Extreme", "ALCATEL": "ALU"}
 
 
 class Migration(BaseMigration):
+    """Convert the object vendor to a reference.
+
+    Replace the vendor attribute of managed objects with a reference to vendor
+    records in MongoDB, creating and mapping vendor codes.
+    """
+
     aliases = ["sa.0151_managed_object_vendor"]
 
     def migrate(self) -> None:

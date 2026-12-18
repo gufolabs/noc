@@ -17,6 +17,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the auth_user and auth_group tables.
+
+    Also creates the User.groups many-to-many table. On legacy installations
+    where the Django auth tables already exist, only the username column is
+    widened to 75 characters.
+    """
+
     aliases = ["aaa.0001_initial"]
 
     def migrate(self) -> None:

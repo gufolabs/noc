@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Migrate the object configuration repository to GridVCS.
+
+    Migrate the managed object configuration Mercurial repository to the
+    GridVCS storage by running the migrate-repo script.
+    """
+
     aliases = ["sa.0076_migrate_repo"]
     SCRIPT = "scripts/migrate-repo"
 

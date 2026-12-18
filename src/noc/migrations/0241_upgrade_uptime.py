@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the uptime last field to seconds.
+
+    Convert the last field of uptime documents into the last_value duration in
+    seconds.
+    """
+
     aliases = ["fm.0042_upgrade_uptime"]
 
     def migrate(self) -> None:

@@ -30,12 +30,14 @@ CATEGORY_OWNERS = [
 
 
 class Migration(BaseMigration):
-    """
-    Drop DocCategory collection and unset legacy category fields.
+    """Drop the DocCategory collection.
+
+    Unset the legacy category fields on the owning collections
+    and drop the DocCategory collection.
 
     Categories are now derived from document names
-    (everything up to the last " | " separator), so no separate
-    category entity is required.
+    (everything up to the last " | " separator), so no
+    separate category entity is required.
     """
 
     aliases = ["fm.0067_remove_doccategories"]

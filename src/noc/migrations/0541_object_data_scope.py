@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Flatten the object data fields.
+
+    Convert the data field of object records in MongoDB from a nested
+    dictionary to a flat list of scoped attribute entries.
+    """
+
     aliases = ["inv.0020_object_data_scope"]
     MAX_BULK_SIZE = 500
 

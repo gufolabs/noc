@@ -179,6 +179,12 @@ class InterfaceClassifierLabels:
 
 
 class Migration(BaseMigration):
+    """Convert interface rules to label matching.
+
+    Convert interface classification rules in MongoDB into label matching
+    settings with regex labels.
+    """
+
     aliases = ["inv.0023_interface_classification_rule_labels"]
 
     def migrate(self) -> None:

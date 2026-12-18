@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the event status in the classification function.
+
+    Replace the update_event_classification function with a version that also
+    sets the event status to Active.
+    """
+
     aliases = ["fm.0014_update_event_classification"]
 
     def migrate(self) -> None:

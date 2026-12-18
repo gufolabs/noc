@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_collector table.
+
+    Stores collector service instances.
+    """
+
     aliases = ["sa.0081_collector"]
 
     def migrate(self) -> None:

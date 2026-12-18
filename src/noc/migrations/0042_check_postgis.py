@@ -10,6 +10,8 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Placeholder migration."""
+
     aliases = ["gis.0001_check_postgis"]
 
     def migrate(self) -> None:

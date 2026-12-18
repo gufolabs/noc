@@ -14,6 +14,11 @@ from noc.core.model.fields import CIDRField
 
 
 class Migration(BaseMigration):
+    """Create the VCBindFilter table.
+
+    Also adds the enable_vc_bind_filter flag to VC domains.
+    """
+
     aliases = ["vc.0011_vc_bind_filter"]
 
     def migrate(self) -> None:

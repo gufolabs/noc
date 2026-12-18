@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Enlarge the DNS zone name column.
+
+    Enlarge the name column of the dns_dnszone table to 256 characters.
+    """
+
     aliases = ["dns.0021_extend_dnszone_name"]
 
     def migrate(self) -> None:

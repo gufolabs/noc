@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set allowed models on the default workflows.
+
+    Set the allowed_models field on the default workflows, restricting each to
+    its own model types.
+    """
+
     aliases = ["wf.0009_add_allowed_models"]
 
     def migrate(self) -> None:

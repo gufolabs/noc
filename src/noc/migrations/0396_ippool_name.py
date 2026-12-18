@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the name field to IPv4 pools.
+
+    Add the name field to IPv4 address pools.
+    """
+
     aliases = ["ip.0029_ippool_name"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy django-tagging tables.
+
+    The drop is skipped if the tables are absent.
+    """
+
     aliases = ["main.0048_drop_django_tagging"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the mappings field to managed objects.
+
+    Add the mappings JSON field to the managed object table and create indexes
+    for the remote system and mappings.
+    """
+
     aliases = ["sa.0258_managedobject_add_mappings"]
 
     def migrate(self) -> None:

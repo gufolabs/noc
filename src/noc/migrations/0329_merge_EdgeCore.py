@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Merge the EdgeCore.ES* profiles.
+
+    Merge the EdgeCore.ES* managed object profiles into EdgeCore.ES.
+    """
+
     aliases = ["sa.0030_merge_EdgeCore"]
 
     def migrate(self) -> None:

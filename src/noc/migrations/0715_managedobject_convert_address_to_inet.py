@@ -14,6 +14,12 @@ from noc.core.validators import is_ipv4, is_ipv6
 
 
 class Migration(BaseMigration):
+    """Convert the object address to inet.
+
+    Convert the address column of the managed object table to the inet type,
+    nullifying invalid values and rebuilding the index.
+    """
+
     aliases = ["sa.0262_managedobject_convert_address_to_inet"]
 
     def migrate(self) -> None:

@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Fill the alarm discriminators from class names.
+
+    Fill the discriminator field of active alarms without variables with the
+    hash of the alarm class name.
+    """
+
     aliases = ["fm.0050_alarm_class_name_descriminator"]
 
     def migrate(self) -> None:

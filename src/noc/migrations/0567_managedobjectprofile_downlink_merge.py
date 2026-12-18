@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the RCA downlink merge settings.
+
+    Add the RCA downlink merge flag and window to managed object profiles.
+    """
+
     aliases = ["sa.0205_managedobjectprofile_downlink_merge"]
 
     def migrate(self) -> None:

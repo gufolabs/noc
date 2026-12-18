@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace LIRs with maintainers.
+
+    Creates a maintainer per LIR, points ASes to their maintainer and drops the
+    peer_lir table.
+    """
+
     aliases = ["peer.0016_no_lir"]
 
     def migrate(self) -> None:

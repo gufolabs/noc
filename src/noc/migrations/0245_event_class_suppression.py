@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert repeat suppression to suppression windows.
+
+    Convert the legacy repeat_suppression field of event classes into the
+    suppression_window and per-variable match_suppress flags.
+    """
+
     aliases = ["fm.0046_event_class_suppression"]
 
     def migrate(self) -> None:

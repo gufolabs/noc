@@ -11,6 +11,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the pool reference to managed objects.
+
+    Add a pool reference to managed objects.
+    """
+
     aliases = ["sa.0099_managedobject_pool"]
 
     def migrate(self) -> None:

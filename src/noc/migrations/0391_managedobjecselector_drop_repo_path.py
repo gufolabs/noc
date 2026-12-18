@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the repository path filter from selectors.
+
+    Remove the legacy repository path filter from managed object selectors.
+    """
+
     aliases = ["sa.0092_managedobjecselector_drop_repo_path"]
 
     def migrate(self) -> None:

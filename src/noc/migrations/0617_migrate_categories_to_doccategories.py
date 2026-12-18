@@ -27,12 +27,14 @@ OLD_CATEGORIES = {
 
 
 class Migration(BaseMigration):
-    """
-    Move EventClass/AlarmClass/EventClassificationRule categories
-    to the common DocCategory collection and drop old collections.
+    """Move categories to the DocCategory collection.
 
-    Category _ids are preserved, so existing ``category`` references
-    on owner documents stay valid.
+    Move EventClass, AlarmClass and EventClassificationRule
+    categories to the common DocCategory collection and drop
+    the old collections.
+
+    Category _ids are preserved, so existing ``category``
+    references on owner documents stay valid.
     """
 
     aliases = ["fm.0066_migrate_categories_to_doccategories"]

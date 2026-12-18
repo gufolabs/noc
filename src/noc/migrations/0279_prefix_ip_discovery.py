@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the IP discovery flag to prefixes.
+
+    Add the enable_ip_discovery inheritance flag to IP prefixes.
+    """
+
     aliases = ["ip.0026_prefix_ip_discovery"]
 
     def migrate(self) -> None:

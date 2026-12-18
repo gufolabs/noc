@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the user profile tables.
+
+    Create the UserProfile and UserProfileContact tables linking users to a
+    preferred language and notification contacts.
+    """
+
     aliases = ["main.0016_user_profile"]
 
     def migrate(self) -> None:

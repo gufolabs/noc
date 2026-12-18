@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the legacy repository path from managed objects.
+
+    Remove the legacy repository path and configuration management flag columns
+    from managed objects.
+    """
+
     aliases = ["sa.0077_drop_repo_path"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the dynamic classification to auth profiles.
+
+    Add the dynamic classification policy and match rules to auth profiles.
+    """
+
     aliases = ["sa.0235_auth_profile_add_dynamic_classification"]
 
     def migrate(self) -> None:

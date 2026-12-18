@@ -28,6 +28,12 @@ def default(obj):
 
 
 class Migration(BaseMigration):
+    """Copy the capabilities into the caps field.
+
+    Copy the object capabilities from the MongoDB capabilities collection into
+    a JSON caps field of managed objects.
+    """
+
     aliases = ["sa.0222_managedobject_caps_field"]
 
     def migrate(self) -> None:

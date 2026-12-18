@@ -16,6 +16,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the BGP Peer Default workflow.
+
+    Create the "BGP Peer Default" workflow with its states in MongoDB.
+    """
+
     aliases = ["wf.0014_add_peer_default_workflow"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the Siemens.HIX5630 profile.
+
+    Rename the Siemens.HIX5630 managed object profile to NSN.hiX56xx.
+    """
+
     aliases = ["sa.0080_rename_Siemens"]
 
     def migrate(self) -> None:

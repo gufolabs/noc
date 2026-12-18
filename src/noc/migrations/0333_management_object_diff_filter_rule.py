@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the config diff filter rule.
+
+    Add the config diff filter PyRule reference to managed objects.
+    """
+
     aliases = ["sa.0034_management_object_diff_filter_rule"]
 
     def migrate(self) -> None:

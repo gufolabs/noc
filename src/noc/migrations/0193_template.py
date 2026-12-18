@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the notification template tables.
+
+    Create the Template and SystemTemplate tables for notification message
+    templates.
+    """
+
     aliases = ["main.0037_template"]
 
     def migrate(self) -> None:

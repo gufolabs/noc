@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the CLI session policy.
+
+    Applied to managed object profiles and managed objects.
+    """
+
     aliases = ["sa.0157_managed_object_cli_session"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_audittrail table.
+
+    Records user create, modify and delete operations.
+    """
+
     aliases = ["main.0011_audit_trail"]
 
     def migrate(self) -> None:

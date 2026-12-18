@@ -18,6 +18,12 @@ NEW_PREFIXES_REPORT_BODY = (
 
 
 class Migration(BaseMigration):
+    """Create the interface change template.
+
+    Create the default interface status change notification template and system
+    template.
+    """
+
     aliases = ["inv.0026_interface_change_template"]
 
     def migrate(self) -> None:

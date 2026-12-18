@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add as_name and routes_maintainer to AS records.
+
+    Add the as_name and routes_maintainer fields to the peer_as table.
+    """
+
     aliases = ["peer.0024_as_name_and_routes_maintainer"]
 
     def migrate(self) -> None:

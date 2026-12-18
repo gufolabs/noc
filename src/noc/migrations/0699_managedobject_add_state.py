@@ -18,6 +18,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Replace the is_managed flag with a state.
+
+    Replace the is_managed flag of managed objects with the workflow state,
+    diagnostic entries and state timestamp fields, dropping the legacy column.
+    """
+
     aliases = ["sa.0247_managedobject_add_state"]
     WF_MANAGED = "641b35e6fa01fd032a1f61f1"
     WF_UNMANAGED = "641b371eb846e3cc661ea8b5"

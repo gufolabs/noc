@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename SLA probe tags to labels.
+
+    Rename the tags field of SLA probes to labels and register label documents
+    for all used values.
+    """
+
     aliases = ["sla.0003_labels"]
     TAG_COLLETIONS = [("noc.sla_probes", "slaprobe")]
 

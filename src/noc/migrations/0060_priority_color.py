@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add colors to event priorities.
+
+    Add the font_color and background_color columns to the fm_eventpriority
+    table.
+    """
+
     aliases = ["fm.0004_priority_color"]
 
     def migrate(self) -> None:

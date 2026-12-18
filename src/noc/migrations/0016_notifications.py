@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the notification tables.
+
+    Create the NotificationGroup, NotificationGroupUser, NotificationGroupOther
+    and Notification tables for the notification system.
+    """
+
     aliases = ["main.0013_notifications"]
 
     def migrate(self) -> None:

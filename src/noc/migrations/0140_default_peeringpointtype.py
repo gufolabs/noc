@@ -18,6 +18,12 @@ TYPES = ["Cisco.IOS", "Juniper.JUNOS"]
 
 
 class Migration(BaseMigration):
+    """Create the default peering point types.
+
+    Rename legacy peering point type names to vendor profiles and create the
+    default Cisco.IOS and Juniper.JUNOS types.
+    """
+
     aliases = ["peer.0003_default_peeringpointtype"]
 
     def migrate(self) -> None:

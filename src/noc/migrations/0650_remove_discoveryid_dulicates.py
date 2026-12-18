@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove duplicate discovery IDs.
+
+    Remove duplicate discovery id entries per object in MongoDB and rebuild the
+    object index.
+    """
+
     aliases = ["inv.0043_remove_discoveryid_dulicates"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add descriptions to VRFs and VRF groups.
+
+    Add the description field to VRF groups and VRFs.
+    """
+
     aliases = ["ip.0006_vrf_description"]
 
     def migrate(self) -> None:

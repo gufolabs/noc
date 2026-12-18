@@ -14,6 +14,11 @@ from noc.core.text import ranges_to_list
 
 
 class Migration(BaseMigration):
+    """Copy the VC filters to VLAN filters.
+
+    Copy VC filter expressions into VLAN filter records in MongoDB.
+    """
+
     aliases = ["vc.0030_migrate_vc_vlan_filter"]
 
     def migrate(self) -> None:

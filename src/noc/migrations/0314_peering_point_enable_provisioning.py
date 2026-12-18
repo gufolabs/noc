@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add prefix list provisioning to peering points.
+
+    Add the prefix list provisioning flag and notification group to peering
+    points.
+    """
+
     aliases = ["peer.0029_peering_point_enable_provisioning"]
 
     def migrate(self) -> None:

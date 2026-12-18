@@ -15,6 +15,12 @@ from noc.core.password.hasher import check_password
 
 
 class Migration(BaseMigration):
+    """Force the initial admin password change.
+
+    Schedule a password change for the initial admin account still using the
+    default password.
+    """
+
     aliases = ["aaa.0010_force_password_change"]
 
     def migrate(self) -> None:

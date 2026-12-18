@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the project columns from IP tables.
+
+    Move populated project columns to a custom field and drop the empty project
+    columns on VRF, prefix and address tables.
+    """
+
     aliases = ["ip.0022_drop_project"]
 
     def migrate_project(self, table):

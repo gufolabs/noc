@@ -15,6 +15,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove stale object connections.
+
+    Remove object connections in MongoDB that no longer match the connection
+    names of their object models.
+    """
+
     aliases = ["inv.0038_cleanup_renamed_connections"]
 
     def migrate(self) -> None:

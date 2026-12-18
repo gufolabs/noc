@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the managed object attribute table.
+
+    Create the managed object attribute key-value table with a unique object-
+    key constraint.
+    """
+
     aliases = ["sa.0029_managedobjectattribute"]
 
     def migrate(self) -> None:

@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the workflow reference to profiles.
+
+    Add the workflow reference to managed object profiles and set the default
+    workflow.
+    """
+
     aliases = ["sa.0246_managedobjectprofile_add_workflow"]
     WF_DEFAULT = "641b35e6fa01fd032a1f61ef"
 

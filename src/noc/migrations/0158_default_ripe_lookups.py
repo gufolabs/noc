@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the RIPE whois database and lookups.
+
+    Create the RIPE whois database and its default as-set and route lookups if
+    they do not exist.
+    """
+
     aliases = ["peer.0022_default_ripe_lookups"]
 
     def migrate(self) -> None:

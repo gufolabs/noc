@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the effective groups indexes.
+
+    Create GIN indexes on the effective service and client groups of managed
+    objects and drop the legacy static group indexes.
+    """
+
     aliases = ["sa.0259_managedobject_effective_groups_add_gin_index"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Enable the interface status change notifications.
+
+    Enable the status change notification on all interface profiles in MongoDB.
+    """
+
     aliases = ["inv.0027_status_change_notification_type"]
 
     def migrate(self) -> None:

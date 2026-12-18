@@ -18,6 +18,12 @@ MAX_PLATFORM_LENGTH = 200
 
 
 class Migration(BaseMigration):
+    """Truncate the platform names to 200 characters.
+
+    Truncate platform names in MongoDB to 200 characters, adding suffixes to
+    resolve duplicates.
+    """
+
     aliases = ["inv.0036_strip_platform_name_250"]
 
     def migrate(self) -> None:

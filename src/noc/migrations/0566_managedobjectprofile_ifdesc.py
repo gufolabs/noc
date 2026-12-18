@@ -14,6 +14,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the interface description discovery.
+
+    Adds the flag, patterns reference and handler to managed object profiles.
+    """
+
     aliases = ["sa.0204_managedobjectprofile_ifdesc"]
 
     def migrate(self) -> None:

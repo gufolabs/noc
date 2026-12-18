@@ -12,6 +12,12 @@ TIME_PATTERNS = [("Any", "Always match", []), ("Workdays", "Match workdays", ["m
 
 
 class Migration(BaseMigration):
+    """Create the default time patterns.
+
+    Create the default "Any" and "Workdays" time patterns if they do not exist
+    yet.
+    """
+
     aliases = ["main.0014_default_time_patterns"]
 
     def migrate(self) -> None:

@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Create the default caps profile.
+
+    Created in MongoDB; a mandatory caps profile reference is added to managed
+    object profiles.
+    """
+
     aliases = ["sa.0191_capsprofile"]
 
     def migrate(self) -> None:

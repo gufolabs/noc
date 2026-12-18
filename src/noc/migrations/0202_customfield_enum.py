@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add enum groups to custom fields.
+
+    Create the CustomFieldEnumGroup and CustomFieldEnumValue tables and add the
+    enum_group reference to custom fields.
+    """
+
     aliases = ["main.0046_customfield_enum"]
 
     def migrate(self) -> None:

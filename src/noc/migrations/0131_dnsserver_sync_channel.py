@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the sync_channel field to DNS servers.
+
+    Add the sync_channel field to the dns_dnsserver table.
+    """
+
     aliases = ["dns.0024_dnsserver_sync_channel"]
 
     def migrate(self) -> None:

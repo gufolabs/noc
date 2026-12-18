@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the event repeats counter.
+
+    Initialize the repeats counter of existing event documents to 1.
+    """
+
     aliases = ["fm.0039_event_start_repeat"]
 
     def migrate(self) -> None:

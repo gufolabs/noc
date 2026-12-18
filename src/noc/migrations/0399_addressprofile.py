@@ -16,6 +16,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Migrate address styles to address profiles.
+
+    Create address profiles in MongoDB from existing address styles, add a
+    profile reference to addresses and drop the style column.
+    """
+
     aliases = ["ip.0032_addressprofile"]
 
     def migrate(self) -> None:

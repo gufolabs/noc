@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the object config PyRules to handlers.
+
+    Replace the config filter, diff filter and validation PyRule references of
+    managed objects with handler names, storing rule sources in MongoDB.
+    """
+
     aliases = ["sa.0172_managedobject_config_handlers"]
     rx_fn = re.compile(r"^@pyrule\s*\ndef\s+([^(]+)\(", re.MULTILINE)
     rx_strip_decorator = re.compile(r"^@pyrule\s*", re.MULTILINE)

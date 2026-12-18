@@ -17,6 +17,12 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on IPAM documents.
+
+    Initialize the bi_id field of address, prefix and VPN profile documents
+    missing it in MongoDB.
+    """
+
     aliases = ["ip.0034_set_bi_id"]
 
     def migrate(self) -> None:

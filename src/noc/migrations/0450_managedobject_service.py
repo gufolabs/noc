@@ -11,6 +11,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the service reference to managed objects.
+
+    Add a service reference to managed objects.
+    """
+
     aliases = ["sa.0108_managedobject_service"]
 
     def migrate(self) -> None:

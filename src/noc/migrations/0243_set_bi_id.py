@@ -17,6 +17,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize alarm class bi_id values.
+
+    Initialize the bi_id field of alarm class documents missing it in MongoDB.
+    """
+
     aliases = ["fm.0044_set_bi_id"]
 
     def migrate(self) -> None:

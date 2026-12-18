@@ -10,6 +10,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the configuration parameters.
+
+    Remove the parameter data discovery columns from managed object profiles
+    and drop the configuration parameter, scope and rule collections in
+    MongoDB.
+    """
+
     def migrate(self) -> None:
         self.db.delete_column("sa_managedobjectprofile", "enable_box_discovery_param_data")
         self.db.delete_column(

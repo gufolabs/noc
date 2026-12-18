@@ -16,6 +16,13 @@ BULK = 5000
 
 
 class Migration(BaseMigration):
+    """Create the network service instances.
+
+    Create network service instances in the serviceinstances collection in
+    MongoDB from services and their interface resources, unsetting the legacy
+    service fields on interfaces.
+    """
+
     aliases = ["sa.0260_migrate_service_instances"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Fix the user preferred language values.
+
+    Fix the en-us preferred language values and the column default to en.
+    """
+
     aliases = ["aaa.0006_user_fix_language"]
 
     def migrate(self) -> None:

@@ -17,6 +17,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on inv collections.
+
+    Initialize bi_id values for the inv MongoDB collections.
+    """
+
     aliases = ["inv.0015_set_bi_id"]
 
     def migrate(self) -> None:

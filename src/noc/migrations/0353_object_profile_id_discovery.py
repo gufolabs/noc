@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the ID discovery settings to profiles.
+
+    Add the ID discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0054_object_profile_id_discovery"]
 
     def migrate(self) -> None:

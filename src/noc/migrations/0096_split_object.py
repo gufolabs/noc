@@ -14,6 +14,12 @@ from noc.core.script.scheme import SCHEME_CHOICES
 
 
 class Migration(BaseMigration):
+    """Split the Object model into Config, PrefixList and DNS.
+
+    Split the unified Object model into separate Config, PrefixList and DNS
+    tables, each with its own category many-to-many table.
+    """
+
     aliases = ["cm.0004_split_object"]
 
     def migrate(self) -> None:

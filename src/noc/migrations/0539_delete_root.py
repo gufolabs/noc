@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the legacy Root container.
+
+    Children of the container are detached.
+    """
+
     aliases = ["inv.0018_delete_root"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add permission fields to command snippets.
+
+    Add the permission name and display_in_menu fields to command snippets.
+    """
+
     aliases = ["sa.0044_snippet_permissions"]
 
     def migrate(self) -> None:

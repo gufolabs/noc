@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the person type field.
+
+    Add the person or role type field to person records.
+    """
+
     aliases = ["peer.0035_person_type"]
 
     def migrate(self) -> None:

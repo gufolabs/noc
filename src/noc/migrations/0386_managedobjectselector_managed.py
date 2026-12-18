@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the filter_managed flag to selectors.
+
+    Add the filter_managed flag to managed object selectors.
+    """
+
     aliases = ["sa.0087_managedobjectselector_managed"]
 
     def migrate(self) -> None:

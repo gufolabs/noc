@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add project references to AS numbers and peers.
+
+    Add a project record reference to AS numbers and peers.
+    """
+
     aliases = ["peer.0038_project"]
 
     def migrate(self) -> None:

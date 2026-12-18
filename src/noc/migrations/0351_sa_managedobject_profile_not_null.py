@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the object profile reference mandatory.
+
+    Make the managed object profile reference mandatory on managed objects.
+    """
+
     aliases = ["sa.0052_sa_managedobject_profile_not_null"]
 
     def migrate(self) -> None:

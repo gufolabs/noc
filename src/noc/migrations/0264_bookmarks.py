@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the IPv4 block bookmark table.
+
+    Adds a unique user-prefix constraint.
+    """
+
     aliases = ["ip.0011_bookmarks"]
 
     def migrate(self) -> None:

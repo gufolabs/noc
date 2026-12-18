@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_ordermap table.
+
+    Stores the custom object display order.
+    """
+
     aliases = ["main.0057_ordermap"]
 
     def migrate(self) -> None:

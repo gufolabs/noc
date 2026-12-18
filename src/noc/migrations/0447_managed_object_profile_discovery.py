@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Restructure the profile discovery settings.
+
+    Restructure the discovery settings of managed object profiles into box
+    discovery and periodic discovery groups and drop the per-discovery interval
+    columns.
+    """
+
     aliases = ["sa.0105_managed_object_profile_discovery"]
     RENAME_COLUMNS = [
         # Box

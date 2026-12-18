@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the CPE identifier fields to managed objects.
+
+    Add the local and global CPE identifier fields to managed objects with
+    indexes.
+    """
+
     aliases = ["sa.0135_managed_object_cpe_id"]
 
     def migrate(self) -> None:

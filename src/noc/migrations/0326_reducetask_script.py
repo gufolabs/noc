@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the reduce script of reduce tasks.
+
+    Replace the reduce_script column of reduce tasks with the generic script
+    column, clearing existing task data.
+    """
+
     aliases = ["sa.0027_reducetask_script"]
 
     def migrate(self) -> None:

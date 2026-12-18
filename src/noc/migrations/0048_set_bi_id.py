@@ -17,6 +17,12 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on subscriber and supplier documents.
+
+    Initialize the bi_id field of subscriber, supplier and profile documents
+    missing it in MongoDB.
+    """
+
     aliases = ["crm.0002_set_bi_id"]
 
     def migrate(self) -> None:

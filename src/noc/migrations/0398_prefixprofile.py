@@ -16,6 +16,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Migrate prefix styles to prefix profiles.
+
+    Create prefix profiles in MongoDB from existing prefix styles, add a
+    profile reference to prefixes and drop the style column.
+    """
+
     aliases = ["ip.0031_prefixprofile"]
 
     def migrate(self) -> None:

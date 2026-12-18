@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the BEEF settings to profiles.
+
+    Add BEEF storage, path template and policy settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0180_managedobjectprofile_beef"]
 
     def migrate(self) -> None:

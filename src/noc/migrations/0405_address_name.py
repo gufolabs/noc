@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the mandatory name to IP addresses.
+
+    Add a mandatory name field to IP addresses initialized from the FQDN and
+    make the FQDN nullable.
+    """
+
     aliases = ["ip.0038_address_name"]
 
     def migrate(self) -> None:

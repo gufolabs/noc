@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the cleanup task schedule.
+
+    Rename the main.cleanup_sessions task schedule to main.cleanup.
+    """
+
     aliases = ["main.0023_cleanup"]
 
     def migrate(self) -> None:

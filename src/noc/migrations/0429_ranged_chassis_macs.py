@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert chassis MACs to MAC ranges.
+
+    Convert single first/last chassis MAC fields of discovery ID documents into
+    a list of MAC ranges.
+    """
+
     aliases = ["inv.0007_ranged_chassis_macs"]
 
     def migrate(self) -> None:

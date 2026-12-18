@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the VC project field to a reference.
+
+    Replace the project text field of virtual circuits with a project record
+    reference.
+    """
+
     aliases = ["vc.0023_vc_project"]
 
     def migrate(self) -> None:

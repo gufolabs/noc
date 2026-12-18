@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_permission table.
+
+    Also creates the Permission.groups and Permission.users many-to-many
+    tables. Skips creation on legacy installations that already have the table.
+    """
+
     aliases = ["aaa.0003_permission"]
 
     def migrate(self) -> None:

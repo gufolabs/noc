@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the dynamic classification policy.
+
+    Applied to managed object profiles and managed objects.
+    """
+
     aliases = ["sa.0217_managedobjectprofile_dynamic_classification_policy"]
 
     def migrate(self) -> None:

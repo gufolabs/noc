@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the MAC collection flags to profiles.
+
+    Add the MAC collection source flags to managed object profiles.
+    """
+
     aliases = ["sa.0162_managedobjectprofile_mac_collect"]
 
     def migrate(self) -> None:

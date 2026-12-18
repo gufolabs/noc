@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField, TagsField
 
 
 class Migration(BaseMigration):
+    """Add remote system integration to sa models.
+
+    Add remote system integration fields, bi_id and escalation policy settings
+    to sa models.
+    """
+
     aliases = ["sa.0142_sa_integration"]
 
     def migrate(self) -> None:

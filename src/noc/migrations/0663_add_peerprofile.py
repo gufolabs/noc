@@ -16,6 +16,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Create the peer profile table.
+
+    Created from the peer group data; the peer group reference of peers is
+    replaced with a profile reference.
+    """
+
     aliases = ["peer.0045_add_peerprofile"]
     WF_DEFAULT = "676509728db9f670c21e14d4"
 

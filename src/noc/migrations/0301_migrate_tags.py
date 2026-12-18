@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert DNS tags to the array format.
+
+    Convert comma-separated DNS zone and record tags into the new tags array
+    format in temporary columns.
+    """
+
     aliases = ["dns.0033_migrate_tags"]
     TAG_MODELS = ["dns_dnszone", "dns_dnszonerecord"]
 

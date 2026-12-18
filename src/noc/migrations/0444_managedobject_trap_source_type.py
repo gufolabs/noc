@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the trap and syslog source types.
+
+    Add trap and syslog source type fields to managed objects and derive syslog
+    source settings from the legacy trap source address.
+    """
+
     aliases = ["sa.0102_managedobject_trap_source_type"]
 
     def migrate(self) -> None:

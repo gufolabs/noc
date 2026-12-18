@@ -11,6 +11,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the AS fields optional.
+
+    Make the organisation, RIR and description columns of the AS table optional
+    and set defaults on AS profiles in MongoDB.
+    """
+
     aliases = ["peer.0047_asn_optional_rir"]
 
     def migrate(self) -> None:

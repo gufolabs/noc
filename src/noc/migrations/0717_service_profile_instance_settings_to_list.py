@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the instance settings to a list.
+
+    Convert the single instance policy settings of service profiles into a list
+    in MongoDB.
+    """
+
     aliases = ["sa.0264_service_profile_instance_settings_to_list"]
 
     def migrate(self) -> None:

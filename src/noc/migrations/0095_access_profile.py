@@ -17,6 +17,13 @@ from noc.core.script.scheme import SSH, TELNET
 
 
 class Migration(BaseMigration):
+    """Split the stream URL into access profile fields.
+
+    Replace the stream_url field of configuration objects with separate scheme,
+    address, port, user, password and remote_path fields parsed from the URL,
+    and drop the old column.
+    """
+
     aliases = ["cm.0003_access_profile"]
 
     def migrate(self) -> None:

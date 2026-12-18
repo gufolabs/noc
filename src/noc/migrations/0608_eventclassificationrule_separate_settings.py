@@ -15,6 +15,12 @@ MONGO_CHUNK = 200
 
 
 class Migration(BaseMigration):
+    """Split the classification rule patterns into settings.
+
+    Split the source, profile and message patterns of event classification
+    rules in MongoDB into dedicated source, profile and message regex settings.
+    """
+
     aliases = ["fm.0058_eventclassificationrule_separate_settings"]
 
     @staticmethod

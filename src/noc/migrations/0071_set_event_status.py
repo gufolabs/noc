@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the status of existing events.
+
+    Initialize the status field of existing events based on their subject and
+    age.
+    """
+
     aliases = ["fm.0015_set_event_status"]
 
     def migrate(self) -> None:

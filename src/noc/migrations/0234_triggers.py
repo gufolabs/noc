@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the event and alarm trigger tables.
+
+    Create the EventTrigger and AlarmTrigger tables for reacting to events and
+    alarms.
+    """
+
     aliases = ["fm.0035_triggers"]
 
     def migrate(self) -> None:

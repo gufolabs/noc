@@ -14,6 +14,12 @@ from noc.models import LABEL_MODELS
 
 
 class Migration(BaseMigration):
+    """Replace label model flags with a list.
+
+    Replace the per-model enable flags of labels in MongoDB with a list of
+    allowed models.
+    """
+
     aliases = ["main.0069_labels_allowed_models"]
 
     def migrate(self) -> None:

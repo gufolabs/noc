@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the link column to notifications.
+
+    Add the link column to the main_notification table.
+    """
+
     aliases = ["main.0015_notification_link"]
 
     def migrate(self) -> None:

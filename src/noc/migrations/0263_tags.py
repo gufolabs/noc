@@ -11,6 +11,11 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add tags to VRFs, IPv4 blocks and addresses.
+
+    Add the tags field to VRFs, IPv4 blocks and IPv4 addresses.
+    """
+
     aliases = ["ip.0010_tags"]
     TAG_MODELS = ["ip_vrf", "ip_ipv4block", "ip_ipv4address"]
 

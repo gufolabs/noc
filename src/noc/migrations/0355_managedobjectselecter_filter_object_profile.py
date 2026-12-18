@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the object profile filter to selectors.
+
+    Add an object profile filter reference to managed object selectors.
+    """
+
     aliases = ["sa.0056_managedobjectselecter_filter_object_profile"]
 
     def migrate(self) -> None:

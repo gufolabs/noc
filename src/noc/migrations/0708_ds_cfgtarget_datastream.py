@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Schedule the configured targets rebuild.
+
+    Schedule a delayed data stream rebuild job for the configured targets.
+    """
+
     aliases = ["sa.0255_ds_cfgtarget_datastream"]
 
     def migrate(self) -> None:

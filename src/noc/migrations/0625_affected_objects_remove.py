@@ -22,6 +22,12 @@ SQL_ADD = """
 
 
 class Migration(BaseMigration):
+    """Move affected objects into managed objects.
+
+    Move active maintenance affected objects into the managed object affected
+    maintenance fields and drop the affected objects collection.
+    """
+
     aliases = ["maintenance.0004_affected_objects_remove"]
 
     def migrate(self) -> None:

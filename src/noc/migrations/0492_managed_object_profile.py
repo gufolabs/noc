@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Convert the object profile name to a reference.
+
+    Replace the profile_name text of managed objects with a reference to
+    profile records in MongoDB and drop the legacy column.
+    """
+
     aliases = ["sa.0150_managed_object_profile"]
 
     def migrate(self) -> None:

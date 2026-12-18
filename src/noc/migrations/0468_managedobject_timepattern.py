@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the time pattern to managed objects.
+
+    Add a time pattern reference to managed objects.
+    """
+
     aliases = ["sa.0126_managedobject_timepattern"]
 
     def migrate(self) -> None:

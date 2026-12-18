@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Flag the regex labels as matching.
+
+    Flag the regex labels in MongoDB as matching labels.
+    """
+
     aliases = ["main.0064_migrate_is_matching_labels"]
 
     def migrate(self) -> None:

@@ -14,6 +14,11 @@ from noc.core.vpn import get_vpn_id
 
 
 class Migration(BaseMigration):
+    """Add the VPN ID to VRFs.
+
+    Add a unique VPN ID to VRFs derived from the name and route distinguisher.
+    """
+
     aliases = ["ip.0045_vrf_vpnid"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create notification groups from object rules.
+
+    Create notification groups from the email lists of existing object
+    notification rules and link them to the rules.
+    """
+
     aliases = ["cm.0013_create_notification_groups"]
 
     def create_notification_group(self, name, emails):

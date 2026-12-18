@@ -15,6 +15,11 @@ logger = logging.getLogger(__name__)
 
 
 class Migration(BaseMigration):
+    """Drop the legacy schedule collection indexes.
+
+    Drop all indexes from the legacy schedule collections in MongoDB.
+    """
+
     aliases = ["inv.0012_fix_scheduler_indexes"]
 
     def migrate(self) -> None:

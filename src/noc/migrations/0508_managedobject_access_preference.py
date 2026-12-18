@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the access preference to profiles and objects.
+
+    Add the access preference order of SNMP and CLI to managed object profiles
+    and managed objects.
+    """
+
     aliases = ["sa.0166_managedobject_access_preference"]
 
     def migrate(self) -> None:

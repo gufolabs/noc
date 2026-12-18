@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add IPv6 transition links.
+
+    Add the ipv6_transition link to prefixes and addresses for 6to4 style
+    transitions.
+    """
+
     aliases = ["ip.0020_ipv6_transition"]
 
     def migrate(self) -> None:

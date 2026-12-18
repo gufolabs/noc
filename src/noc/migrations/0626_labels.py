@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace GIS tags with labels.
+
+    Replace tags with labels on GIS divisions in MongoDB, registering label
+    settings.
+    """
+
     aliases = ["gis.0006_labels"]
 
     TAG_COLLETIONS = [("noc.divisions", "division")]

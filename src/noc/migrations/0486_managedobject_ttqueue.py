@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the ticket queue field to managed objects.
+
+    Add the trouble ticket queue field to managed objects.
+    """
+
     aliases = ["sa.0144_managedobject_ttqueue"]
 
     def migrate(self) -> None:

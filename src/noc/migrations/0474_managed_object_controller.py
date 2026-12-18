@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the controller reference to managed objects.
+
+    Add the controller reference and last seen timestamp to managed objects.
+    """
+
     aliases = ["sa.0132_managed_object_controller"]
 
     def migrate(self) -> None:

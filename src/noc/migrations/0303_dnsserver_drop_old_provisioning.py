@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop legacy DNS server provisioning columns.
+
+    Drop the legacy generator and provisioning columns from the DNS server
+    table.
+    """
+
     aliases = ["dns.0035_dnsserver_drop_old_provisioning"]
 
     def migrate(self) -> None:

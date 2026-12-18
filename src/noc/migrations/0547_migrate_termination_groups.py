@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move phone data to resource groups.
+
+    Move phone ranges and numbers from termination groups to resource groups in
+    MongoDB.
+    """
+
     aliases = ["phone.0002_migrate_termination_groups"]
 
     def migrate(self) -> None:

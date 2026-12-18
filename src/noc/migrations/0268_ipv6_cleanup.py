@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy IPv4-only tables.
+
+    Also drops the columns and the free_ip function after the unified schema
+    migration.
+    """
+
     aliases = ["ip.0015_ipv6_cleanup"]
 
     def migrate(self) -> None:

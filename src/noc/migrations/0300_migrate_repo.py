@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Migrate the DNS repository to GridVCS.
+
+    Migrate the DNS zone Mercurial repository to the GridVCS storage by running
+    the migrate-repo script.
+    """
+
     aliases = ["dns.0032_migrate_repo"]
     SCRIPT = "scripts/migrate-repo"
 

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the ALS.7200 profiles.
+
+    Rename the ALS.7200 managed object profiles to Alsitec.7200.
+    """
+
     aliases = ["sa.0129_rename_ALS"]
 
     def migrate(self) -> None:

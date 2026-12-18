@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove orphaned object status entries.
+
+    Remove orphaned and duplicate object status cache entries from MongoDB.
+    """
+
     aliases = ["sa.0243_cleanup_objectstatus_wo_object"]
 
     def migrate(self) -> None:

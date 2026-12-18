@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the whois tables.
+
+    Create the WhoisDatabase, WhoisLookup and WhoisCache tables for whois data
+    lookups.
+    """
+
     aliases = ["peer.0021_whois"]
 
     def migrate(self) -> None:

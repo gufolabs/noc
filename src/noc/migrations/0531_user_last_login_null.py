@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the last_login column nullable.
+
+    Make the last_login column of the user table nullable.
+    """
+
     aliases = ["aaa.0008_user_last_login_null"]
 
     def migrate(self) -> None:

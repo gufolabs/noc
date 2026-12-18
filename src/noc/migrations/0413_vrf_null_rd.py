@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the VRF route distinguisher nullable.
+
+    Make the route distinguisher of VRFs nullable and non-unique.
+    """
+
     aliases = ["ip.0046_vrf_null_rd"]
 
     def migrate(self) -> None:

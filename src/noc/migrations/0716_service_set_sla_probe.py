@@ -15,6 +15,12 @@ BULK = 1000
 
 
 class Migration(BaseMigration):
+    """Set the SLA probe references on services.
+
+    Set the SLA probe reference on services in MongoDB from the legacy SLA
+    probe service field and unset it.
+    """
+
     aliases = ["sa.0263_service_set_sla_probe"]
 
     def migrate(self) -> None:

@@ -18,6 +18,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Copy geodata records to MongoDB.
+
+    Copy geodata records from the gis_geodata PostgreSQL table into the geodata
+    MongoDB collection, skipping the step when PostGIS is not present.
+    """
+
     aliases = ["gis.0004_migrate_geodata"]
 
     def migrate(self) -> None:

@@ -14,6 +14,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the blocked_till and failed_history columns.
+
+    Applied to user accounts.
+    """
+
     aliases = ["aaa.0011_user_blocked_till"]
 
     def migrate(self) -> None:

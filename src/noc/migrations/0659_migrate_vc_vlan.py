@@ -17,6 +17,12 @@ DEFAULT_L2_DOMAIN_ID = bson.ObjectId("61bee7425c42c21338453614")
 
 
 class Migration(BaseMigration):
+    """Convert VCs to L2 domains and VLANs.
+
+    Convert VC domains and VC records into L2 domains and VLAN records in
+    MongoDB, updating managed object L2 domain references.
+    """
+
     aliases = ["vc.0029_migrate_vc_vlan"]
 
     def migrate(self) -> None:

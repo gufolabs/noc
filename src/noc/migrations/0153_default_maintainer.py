@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default maintainer.
+
+    Create a default maintainer record if none exists yet.
+    """
+
     aliases = ["peer.0017_default_maintainer"]
 
     def migrate(self) -> None:

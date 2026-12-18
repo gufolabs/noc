@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the VLAN reference to IP prefixes.
+
+    Drop the virtual context column and add the VLAN reference to the IP prefix
+    table.
+    """
+
     aliases = ["ip.0048_prefix_vc_vlan"]
 
     def migrate(self) -> None:

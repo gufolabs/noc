@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Flatten the connection type data field.
+
+    Convert the data field of connection type records in MongoDB from a nested
+    dictionary to a flat list of attribute entries.
+    """
+
     aliases = ["inv.0037_connectiontypes_data_format"]
     MAX_BULK_SIZE = 500
 

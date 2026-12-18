@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the ROOT managed object.
+
+    Create the ROOT pseudo managed object if it does not exist.
+    """
+
     aliases = ["sa.0010_root_object"]
 
     def migrate(self) -> None:

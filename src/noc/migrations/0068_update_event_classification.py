@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the update_event_classification function.
+
+    Create the update_event_classification PostgreSQL function that replaces an
+    event's classification and recalculated event data.
+    """
+
     aliases = ["fm.0012_update_event_classification"]
 
     def migrate(self) -> None:

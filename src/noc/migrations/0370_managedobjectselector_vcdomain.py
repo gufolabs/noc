@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add VRF and VC domain filters to selectors.
+
+    Add VRF and VC domain filter references to managed object selectors.
+    """
+
     aliases = ["sa.0071_managedobjectselector_vcdomain"]
 
     def migrate(self) -> None:

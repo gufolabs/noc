@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default VLAN and L2 domains.
+
+    Create the default VLAN profile, L2 domain profile and L2 domain records in
+    MongoDB.
+    """
+
     aliases = ["vc.0028_create_default_vlan_profile"]
 
     def migrate(self) -> None:

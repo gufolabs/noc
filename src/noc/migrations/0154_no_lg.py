@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy lifecycle query tables.
+
+    Drop the legacy peer_lgquerycommand and peer_lgquerytype tables.
+    """
+
     aliases = ["peer.0018_no_lg"]
 
     def migrate(self) -> None:

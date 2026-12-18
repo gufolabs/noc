@@ -11,6 +11,12 @@ from noc.core.model.fields import ObjectIDArrayField
 
 
 class Migration(BaseMigration):
+    """Add the resource group columns to managed objects.
+
+    Add static and effective service and client group columns to managed
+    objects.
+    """
+
     aliases = ["sa.0183_managedobject_resourcegroup"]
 
     def migrate(self) -> None:

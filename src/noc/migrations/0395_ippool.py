@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the IPv4 address pool table.
+
+    Links termination groups to VRFs.
+    """
+
     aliases = ["ip.0028_ippool"]
 
     def migrate(self) -> None:

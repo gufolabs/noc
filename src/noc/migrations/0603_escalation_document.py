@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the escalation documents from alarms.
+
+    Create escalation documents in MongoDB from active alarms with escalation
+    trouble tickets.
+    """
+
     aliases = ["fm.0053_escalation_document"]
 
     def migrate(self) -> None:

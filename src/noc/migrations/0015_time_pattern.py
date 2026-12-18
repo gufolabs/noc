@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the time pattern tables.
+
+    Create the TimePattern and TimePatternTerm tables for scheduling
+    notifications by time of day.
+    """
+
     aliases = ["main.0012_time_pattern"]
 
     def migrate(self) -> None:

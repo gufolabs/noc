@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the interface match labels.
+
+    Create per-profile interface match labels in MongoDB and apply them as
+    effective labels to the interfaces of the corresponding profiles.
+    """
+
     aliases = ["inv.0029_interface_profile_match_label"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the VLAN discovery settings to profiles.
+
+    Add the VLAN discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0070_managed_object_profile_vlan"]
     d_types = ["vlan"]
 

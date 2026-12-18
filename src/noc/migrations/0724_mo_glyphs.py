@@ -78,6 +78,12 @@ SHAPE_MAP: dict[str, int] = {
 
 
 class Migration(BaseMigration):
+    """Add the glyph reference to objects.
+
+    Add the glyph reference to managed object profiles and managed objects, map
+    legacy shapes to glyphs and drop the shape column.
+    """
+
     aliases = ["sa.0270_mo_glyphs", "sa.0271_mo_glyphs"]
 
     def migrate(self) -> None:

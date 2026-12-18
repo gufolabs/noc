@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert sa tags to the array format.
+
+    Convert comma-separated sa tags into the new tags array format in temporary
+    columns.
+    """
+
     aliases = ["sa.0062_migrate_tags"]
     TAG_MODELS = ["sa_activator", "sa_managedobject", "sa_commandsnippet"]
 

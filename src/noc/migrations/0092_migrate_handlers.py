@@ -18,6 +18,12 @@ HTYPE = {
 
 
 class Migration(BaseMigration):
+    """Convert threshold profile handlers to documents.
+
+    Convert threshold profile handler names into dedicated handler documents
+    and update the profiles to reference them by id.
+    """
+
     aliases = ["pm.0011_migrate_handlers"]
 
     def migrate(self) -> None:

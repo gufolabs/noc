@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Flatten alarm class i18n text fields.
+
+    Flatten the per-language text field of alarm and event class documents into
+    top-level template fields.
+    """
+
     aliases = ["fm.0041_i18n"]
 
     def migrate(self) -> None:

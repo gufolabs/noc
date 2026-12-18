@@ -15,6 +15,12 @@ from noc.core.model.fields import ObjectIDArrayField
 
 
 class Migration(BaseMigration):
+    """Add the topology cache fields to managed objects.
+
+    Add the uplinks, RCA neighbors, DLM windows and topology path cache fields
+    to managed objects.
+    """
+
     aliases = ["sa.0225_managedobject_object_data"]
 
     def migrate(self) -> None:

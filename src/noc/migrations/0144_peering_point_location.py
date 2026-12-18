@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the location field to peering points.
+
+    Add the location field to the peer_peeringpoint table.
+    """
+
     aliases = ["peer.0008_peering_point_location"]
 
     def migrate(self) -> None:

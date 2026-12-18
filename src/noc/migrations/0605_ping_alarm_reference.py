@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the ping alarm reference fields.
+
+    Set the reference field of ping failed alarms from the managed object
+    identifier.
+    """
+
     aliases = ["fm.0055_ping_alarm_reference"]
     PF_UUID = "ec26e28d-0b64-4738-8c07-5ee3daca16f4"
 

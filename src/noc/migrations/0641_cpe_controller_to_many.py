@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the CPE controller to a list.
+
+    Convert the single controller reference of CPE records in MongoDB into a
+    list of controller assignments.
+    """
+
     aliases = ["inv.0034_cpe_controller_to_many"]
 
     def migrate(self) -> None:

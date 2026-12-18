@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the maintainer auth field with a password.
+
+    Replace the auth field of maintainers with a password field.
+    """
+
     aliases = ["peer.0027_maintainer_password"]
 
     def migrate(self) -> None:

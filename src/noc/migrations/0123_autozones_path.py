@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the autozones_path field to DNS servers.
+
+    Add the autozones_path field to the dns_dnsserver table with the default
+    value autozones.
+    """
+
     aliases = ["dns.0016_autozones_path"]
 
     def migrate(self) -> None:

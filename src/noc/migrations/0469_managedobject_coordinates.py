@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the map coordinates to managed objects.
+
+    Add the map coordinates and default zoom to managed objects.
+    """
+
     aliases = ["sa.0127_managedobject_coordinates"]
 
     def migrate(self) -> None:

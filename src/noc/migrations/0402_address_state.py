@@ -11,6 +11,13 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Convert IP address states to workflow states.
+
+    Replace the legacy integer state of IP addresses with a workflow state
+    reference, mapping known states and defaulting others to the free workflow
+    state.
+    """
+
     aliases = ["ip.0035_address_state"]
 
     RSMAP = {

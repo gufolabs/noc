@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add object selectors to VC domains.
+
+    Add a managed object selector reference to VC domains.
+    """
+
     aliases = ["vc.0014_vc_domain_selector"]
 
     def migrate(self) -> None:

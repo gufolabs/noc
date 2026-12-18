@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Split ns_servers into masters and slaves.
+
+    Replace the DNS zone profile ns_servers links with separate masters and
+    slaves links, carrying the existing rows over as masters.
+    """
+
     aliases = ["dns.0012_dnszoneprofile_masters_and_slaves"]
 
     def migrate(self) -> None:

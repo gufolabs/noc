@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the object status table.
+
+    Created in PostgreSQL from the object status cache in MongoDB; discovery
+    jobs of down objects are suspended.
+    """
+
     aliases = ["sa.0252_manageodobject_status_table"]
 
     def migrate(self) -> None:

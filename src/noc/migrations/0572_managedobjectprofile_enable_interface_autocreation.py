@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the interface autocreation flag.
+
+    Applied to managed object profiles.
+    """
+
     aliases = ["sa.0210_managedobjectprofile_enable_interface_autocreation"]
 
     def migrate(self) -> None:

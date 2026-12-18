@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the ip.sync_macs notification.
+
+    Register the ip.sync_macs system notification if it is not defined yet.
+    """
+
     aliases = ["main.0025_mac_sync_notification"]
 
     def migrate(self) -> None:

@@ -16,6 +16,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the uuid column to templates.
+
+    Add and initialize the uuid column of the template table.
+    """
+
     aliases = ["main.0073_add_uuid_in_template_collection"]
 
     def migrate(self) -> None:

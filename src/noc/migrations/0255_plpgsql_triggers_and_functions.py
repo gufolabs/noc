@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add prefix CIDR columns and triggers to IPv4 blocks.
+
+    Add prefix CIDR columns to IPv4 block tables and create PostgreSQL
+    functions and triggers for block depth calculation and prefix maintenance.
+    """
+
     aliases = ["ip.0002_plpgsql_triggers_and_functions"]
 
     def migrate(self) -> None:

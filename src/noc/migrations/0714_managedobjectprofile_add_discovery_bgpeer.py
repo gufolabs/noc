@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the BGP peer discovery settings.
+
+    Add the BGP peer discovery and periodic peer status discovery settings to
+    managed object profiles.
+    """
+
     aliases = ["sa.0261_managedobjectprofile_add_discovery_bgpeer"]
 
     def migrate(self) -> None:

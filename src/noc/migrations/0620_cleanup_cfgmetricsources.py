@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Empty the config metric sources collection.
+
+    Empty the configuration metric sources collection in MongoDB.
+    """
+
     aliases = ["pm.0013_cleanup_cfgmetricsources"]
 
     def migrate(self) -> None:

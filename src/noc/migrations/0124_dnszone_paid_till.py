@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the paid_till field to DNS zones.
+
+    Add the paid_till field to the dns_dnszone table.
+    """
+
     aliases = ["dns.0017_dnszone_paid_till"]
 
     def migrate(self) -> None:

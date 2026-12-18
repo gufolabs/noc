@@ -17,6 +17,11 @@ NEW_VLANS_REPORT_BODY = """{{ count }} new VLANs discovered
 
 
 class Migration(BaseMigration):
+    """Create the VLAN discovery report template.
+
+    Create the system template for the new VLANs discovery report.
+    """
+
     aliases = ["inv.0006_vlan_discovery_template"]
 
     def migrate(self) -> None:

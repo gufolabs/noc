@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert IP project fields to references.
+
+    Replace the project text fields of IP tables with references to project
+    records.
+    """
+
     aliases = ["ip.0025_project"]
 
     def migrate(self) -> None:

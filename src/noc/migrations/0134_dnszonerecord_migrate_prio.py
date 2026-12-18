@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move record priority into the dedicated field.
+
+    Move the leading priority number out of MX and SRV record values into the
+    dedicated priority field.
+    """
+
     aliases = ["dns.0027_dnszonerecord_migrate_prio"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the initial IPAM tables.
+
+    Create the initial IP address management tables: VRF groups, VRFs, IPv4
+    blocks, block accesses and IPv4 addresses.
+    """
+
     aliases = ["ip.0001_initial"]
 
     def migrate(self) -> None:

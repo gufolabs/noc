@@ -16,6 +16,11 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Create the default AS profile.
+
+    Created in MongoDB; a mandatory profile reference is added to AS records.
+    """
+
     aliases = ["peer.0041_asprofile"]
 
     def migrate(self) -> None:

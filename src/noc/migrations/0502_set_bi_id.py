@@ -18,6 +18,12 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on sa tables.
+
+    Initialize bi_id values for sa tables and related MongoDB collections, make
+    them mandatory and add unique indexes.
+    """
+
     aliases = ["sa.0160_set_bi_id"]
 
     def migrate(self) -> None:

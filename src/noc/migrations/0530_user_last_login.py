@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Recreate the last_login column.
+
+    Applied to the user table if the column is missing.
+    """
+
     aliases = ["aaa.0007_user_last_login"]
 
     def migrate(self) -> None:

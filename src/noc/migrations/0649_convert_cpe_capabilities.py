@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the CPE capability scopes to sources.
+
+    Convert the capability scope field of CPE records in MongoDB into
+    capability source values.
+    """
+
     aliases = ["inv.0042_convert_cpe_capabilities"]
 
     def migrate(self) -> None:

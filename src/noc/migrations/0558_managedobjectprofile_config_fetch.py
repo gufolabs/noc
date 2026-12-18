@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the config fetch policy.
+
+    Add the config fetch startup or running policy to managed object profiles
+    and managed objects.
+    """
+
     aliases = ["sa.0196_managedobjectprofile_config_fetch"]
 
     def migrate(self) -> None:

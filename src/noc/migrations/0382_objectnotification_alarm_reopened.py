@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the alarm_reopened event to notifications.
+
+    Add the alarm_reopened event flag to object notifications.
+    """
+
     aliases = ["sa.0083_objectnotification_alarm_reopened"]
 
     def migrate(self) -> None:

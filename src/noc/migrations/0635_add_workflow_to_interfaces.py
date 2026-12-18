@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the interface workflow and states.
+
+    Initialize the workflow and state fields of interface profiles and
+    interfaces in MongoDB.
+    """
+
     aliases = ["inv.0028_add_workflow_to_interfaces"]
 
     def migrate(self) -> None:

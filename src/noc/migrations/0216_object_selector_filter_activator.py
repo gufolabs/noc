@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the filter_activator reference to selectors.
+
+    Add the filter_activator reference to the managed object selector table.
+    """
+
     aliases = ["sa.0017_object_selector_filter_activator"]
 
     def migrate(self) -> None:

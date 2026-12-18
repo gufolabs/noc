@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace CRM tags with labels.
+
+    Replace tags with labels on subscriber, subscriber profile, supplier and
+    supplier profile collections in MongoDB, registering label settings.
+    """
+
     aliases = ["crm.0003_labels"]
 
     TAG_COLLETIONS = [

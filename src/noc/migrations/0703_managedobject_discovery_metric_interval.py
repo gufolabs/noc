@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the effective metric discovery interval.
+
+    Add and initialize the effective metric discovery interval of managed
+    objects from their profile defaults.
+    """
+
     aliases = ["sa.0251_managedobject_discovery_metric_interval"]
 
     def migrate(self) -> None:

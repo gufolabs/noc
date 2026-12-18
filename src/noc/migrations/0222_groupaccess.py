@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the sa_groupaccess table.
+
+    Links authentication groups to managed object selectors.
+    """
+
     aliases = ["sa.0023_groupaccess"]
 
     def migrate(self) -> None:

@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert IP tags to the array format.
+
+    Convert comma-separated tags of IP tables into the new tags array format in
+    temporary columns.
+    """
+
     aliases = ["ip.0023_migrate_tags"]
     TAG_MODELS = ["ip_vrfgroup", "ip_vrf", "ip_prefix", "ip_address", "ip_addressrange"]
 

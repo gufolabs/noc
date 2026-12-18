@@ -20,6 +20,13 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Create the notification group subscription tables.
+
+    Create the notification group user subscription table and add the uuid,
+    message policy, message types, members, subscription and condition fields
+    to notification groups.
+    """
+
     aliases = ["main.0076_notification_group_add_subscription"]
 
     def create_subscription(self):

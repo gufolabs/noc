@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_resourcestate table.
+
+    Stores resource allocation states.
+    """
+
     aliases = ["main.0042_resource_state"]
 
     def migrate(self) -> None:

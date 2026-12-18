@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy performance management tables.
+
+    Drop the legacy PostgreSQL performance management tables (TimeSeries,
+    TimeSeriesData, Chart) and the pm_timeseries_register function.
+    """
+
     aliases = ["pm.0004_clean_pg"]
 
     def migrate(self) -> None:

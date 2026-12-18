@@ -16,6 +16,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Fill the alarm reference field.
+
+    Fill the reference field of active alarms from the alarm class
+    discriminator and remove the legacy discriminator fields.
+    """
+
     aliases = ["fm.0051_alarm_class_reference"]
 
     def migrate(self) -> None:

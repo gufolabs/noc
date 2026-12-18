@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the capability limits to activators.
+
+    Add the minimum session and member capability limits to activators.
+    """
+
     aliases = ["sa.0084_activator_caps"]
 
     def migrate(self) -> None:

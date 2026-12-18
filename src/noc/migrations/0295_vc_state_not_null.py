@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the VC resource state mandatory.
+
+    Make the resource state reference mandatory on virtual circuits.
+    """
+
     aliases = ["vc.0020_vc_state_not_null"]
 
     def migrate(self) -> None:

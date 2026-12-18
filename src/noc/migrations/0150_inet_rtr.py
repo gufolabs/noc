@@ -14,6 +14,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add local_as to peering points and masklen to peers.
+
+    Add the local_as reference to peering points and the masklen field to
+    peers.
+    """
+
     aliases = ["peer.0014_inet_rtr"]
 
     def migrate(self) -> None:

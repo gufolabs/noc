@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the shape overlay columns to projects.
+
+    Add the shape_overlay_glyph, shape_overlay_position and shape_overlay_form
+    columns to the project_project table.
+    """
+
     aliases = ["project.0002_shape_overlay"]
 
     def migrate(self) -> None:

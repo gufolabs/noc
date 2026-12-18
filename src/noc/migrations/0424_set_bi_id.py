@@ -18,6 +18,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on pool documents.
+
+    Initialize the bi_id field of pool documents missing it in MongoDB.
+    """
+
     aliases = ["main.0058_set_bi_id"]
 
     def migrate(self) -> None:

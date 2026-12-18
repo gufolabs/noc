@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default VRF and root block.
+
+    Create the default VRF group, the AS 0 placeholder and the root 0.0.0.0/0
+    IPv4 block if they do not exist.
+    """
+
     aliases = ["ip.0004_default_vrf"]
 
     def migrate(self) -> None:

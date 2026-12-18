@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the interval discovery jobs.
+
+    Remove interval discovery jobs from the pool scheduler collections in
+    MongoDB.
+    """
+
     aliases = ["sa.0257_remove_interval_jobs"]
 
     def migrate(self) -> None:

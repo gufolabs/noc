@@ -14,6 +14,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the default metrics interval to profiles.
+
+    Add the default metrics interval to managed object profiles, replacing the
+    separate box and periodic metrics discovery settings with per-metric
+    intervals.
+    """
+
     aliases = ["sa.0241_add_metrics_interval"]
 
     def migrate(self) -> None:

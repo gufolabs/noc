@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the fm_mib and fm_mibdata tables.
+
+    Store MIB definitions and their OIDs.
+    """
+
     aliases = ["fm.0001_initial"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the OAM discovery settings to profiles.
+
+    Add the OAM discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0075_managedobjectprofile_oam_discovery"]
     d_types = ["oam"]
 

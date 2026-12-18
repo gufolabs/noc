@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add notify columns to object categories.
+
+    Add the notify_immediately and notify_delayed columns to the
+    cm_objectcategory table.
+    """
+
     aliases = ["cm.0008_notify"]
 
     def migrate(self) -> None:

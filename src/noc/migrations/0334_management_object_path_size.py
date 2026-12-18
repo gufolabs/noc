@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Enlarge the remote_path column.
+
+    Extend the remote_path column of the managed object table to 256
+    characters.
+    """
+
     aliases = ["sa.0035_management_object_path_size"]
 
     def migrate(self) -> None:

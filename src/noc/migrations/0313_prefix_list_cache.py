@@ -14,6 +14,11 @@ from noc.core.model.fields import InetArrayField
 
 
 class Migration(BaseMigration):
+    """Create the PrefixListCache table.
+
+    Stores peering point prefix lists.
+    """
+
     aliases = ["peer.0028_prefix_list_cache"]
 
     def migrate(self) -> None:

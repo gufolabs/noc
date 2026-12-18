@@ -18,6 +18,11 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize the remote system bi_id values.
+
+    Initialize bi_id values for remote system records in MongoDB.
+    """
+
     aliases = ["main.0075_remote_system_bi_id"]
 
     def migrate(self) -> None:

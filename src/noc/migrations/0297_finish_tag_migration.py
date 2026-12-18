@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace the legacy VC tags column with an array.
+
+    Replace the legacy VC tags column with the new tag array and add a GIN
+    index on it.
+    """
+
     aliases = ["vc.0022_finish_tag_migration"]
     TAG_MODELS = ["vc_vc"]
 

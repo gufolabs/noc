@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the interface label scopes.
+
+    Create the builtin label scopes for interface topology direction, roles,
+    hints and sensor modes in MongoDB.
+    """
+
     aliases = ["inv.0025_interface_hints_labels"]
 
     def migrate(self) -> None:

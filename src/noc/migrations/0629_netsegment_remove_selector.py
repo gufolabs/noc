@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the selector field from segments.
+
+    Remove the legacy selector field from network segment records in MongoDB.
+    """
+
     aliases = ["inv.0022_netsegment_remove_selector"]
 
     def migrate(self) -> None:

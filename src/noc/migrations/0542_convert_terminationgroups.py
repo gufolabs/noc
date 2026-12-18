@@ -15,6 +15,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create resource groups from termination groups.
+
+    Create resource group records in MongoDB from the termination groups table.
+    """
+
     aliases = ["sa.0182_convert_terminationgroups"]
 
     def migrate(self) -> None:

@@ -11,6 +11,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Reset project shape overlay glyphs.
+
+    Reset the shape_overlay_glyph field of all projects to NULL.
+    """
+
     aliases = ["project.0005_reset_glyphs"]
 
     def migrate(self) -> None:

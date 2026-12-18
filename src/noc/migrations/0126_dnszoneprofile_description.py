@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the description field to DNS zone profiles.
+
+    Add the description field to the dns_dnszoneprofile table.
+    """
+
     aliases = ["dns.0019_dnszoneprofile_description"]
 
     def migrate(self) -> None:

@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Move the escalation settings to watchers.
+
+    Move the escalation trouble ticket and clear notification group settings of
+    active alarms into watcher entries and the alarm log, dropping the legacy
+    fields.
+    """
+
     aliases = ["fm.0061_migrate_escalation_tt_to_log"]
 
     def migrate(self) -> None:

@@ -18,6 +18,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the initial technologies.
+
+    Create the initial technology records in MongoDB for migration purposes.
+    """
+
     aliases = ["inv.0017_initial_technologies"]
 
     def migrate(self) -> None:

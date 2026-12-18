@@ -20,6 +20,12 @@ TYPES = {"config": "config", "prefixlist": "prefix-list", "dns": "dns", "rpsl": 
 
 
 class Migration(BaseMigration):
+    """Add the last_modified column to configuration objects.
+
+    Add the last_modified column to all configuration object tables and fill it
+    from the modification time of the repository files when available.
+    """
+
     aliases = ["cm.0007_last_modified"]
 
     def migrate(self) -> None:

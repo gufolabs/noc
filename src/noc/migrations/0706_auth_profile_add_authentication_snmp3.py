@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the SNMPv3 authentication settings.
+
+    Add the SNMPv3 security level, username, authentication and privacy
+    settings to auth profiles and managed objects.
+    """
+
     aliases = ["sa.0254_auth_profile_add_authentication_snmp3"]
 
     def migrate(self) -> None:

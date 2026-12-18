@@ -14,6 +14,11 @@ from noc.core.model.fields import PickledField
 
 
 class Migration(BaseMigration):
+    """Create the ReduceTask and MapTask tables.
+
+    Supports map-reduce style background jobs.
+    """
+
     aliases = ["sa.0016_mapreduce"]
 
     def migrate(self) -> None:

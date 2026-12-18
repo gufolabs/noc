@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default network segment.
+
+    Create the ALL default network segment if no segments exist.
+    """
+
     aliases = ["inv.0010_default_segment"]
 
     def migrate(self) -> None:

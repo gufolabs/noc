@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the shard reference to activators.
+
+    Add a shard reference to activators.
+    """
+
     aliases = ["sa.0038_activator_shard"]
 
     def migrate(self) -> None:

@@ -19,6 +19,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace peering tags with labels.
+
+    Replace tags with labels on AS records, peering assets and peers,
+    registering label settings in MongoDB.
+    """
+
     aliases = ["peer.0043_labels"]
 
     TAG_MODELS = [("peer_as", "asn"), ("peer_asset", "assetpeer"), ("peer_peer", "peer")]

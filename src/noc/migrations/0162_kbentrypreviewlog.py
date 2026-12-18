@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the KBEntryPreviewLog table.
+
+    Tracks KB entry previews.
+    """
+
     aliases = ["kb.0002_kbentrypreviewlog"]
 
     def migrate(self) -> None:

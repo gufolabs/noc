@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the diagnostics field to managed objects.
+
+    Add the diagnostics JSON field to managed objects.
+    """
+
     aliases = ["sa.0233_managedobject_diagnostics"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the extended MAC discovery flag.
+
+    Add the extended MAC box discovery flag to managed object profiles.
+    """
+
     aliases = ["sa.0202_managedobjectprofile_xmac"]
 
     def migrate(self) -> None:

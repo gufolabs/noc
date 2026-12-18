@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Restructure the VC provisioning config table.
+
+    Restructure the VC domain provisioning config table, consolidating key-
+    value pairs into is_enabled and tagged_ports columns and adding a
+    notification group.
+    """
+
     aliases = ["vc.0007_new_vcdomainprovisioningconfig"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the legacy gis_geodata table.
+
+    Drop the legacy gis_geodata PostgreSQL table after its data has been moved
+    to MongoDB.
+    """
+
     aliases = ["gis.0005_drop_geodata"]
 
     def migrate(self) -> None:

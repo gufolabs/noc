@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the cm_rpsl table.
+
+    Also creates the category many-to-many table; stores RPSL configuration
+    repositories.
+    """
+
     aliases = ["cm.0006_rpsl"]
 
     def migrate(self) -> None:

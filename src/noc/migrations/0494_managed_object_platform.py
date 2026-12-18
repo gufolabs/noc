@@ -18,6 +18,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Convert the object platform to a reference.
+
+    Replace the platform and version attributes of managed objects with
+    references to platform and firmware records in MongoDB.
+    """
+
     aliases = ["sa.0152_managed_object_platform"]
 
     def migrate(self) -> None:

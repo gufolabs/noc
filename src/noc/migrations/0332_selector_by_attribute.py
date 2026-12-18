@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the attribute filter condition table.
+
+    Create the table of attribute key/value filter conditions for managed
+    object selectors.
+    """
+
     aliases = ["sa.0033_selector_by_attribute"]
 
     def migrate(self) -> None:

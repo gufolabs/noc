@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace inventory tags with labels.
+
+    Replace tags with labels on object models and various inventory collections
+    in MongoDB, registering label settings.
+    """
+
     aliases = ["inv.0021_labels"]
 
     OBJECTMODEL_TAGS = {

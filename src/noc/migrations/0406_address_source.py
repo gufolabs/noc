@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the source fields to prefixes and addresses.
+
+    Add the source origin field to prefixes and addresses and the subinterface
+    field to addresses.
+    """
+
     aliases = ["ip.0039_address_source"]
 
     def migrate(self) -> None:

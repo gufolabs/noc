@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the alarm settings to profiles and objects.
+
+    Add discovery alarm policy and alarm weight settings to managed object
+    profiles and managed objects.
+    """
+
     aliases = ["sa.0148_managed_object_alarm_settings"]
 
     def migrate(self) -> None:

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Normalize the stencil shape filenames.
+
+    Normalize the shape field to a title-case stencil filename on profiles and
+    managed objects.
+    """
+
     aliases = ["sa.0171_lowercase_stencil_filenames"]
 
     def migrate(self) -> None:

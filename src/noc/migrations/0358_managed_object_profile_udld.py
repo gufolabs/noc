@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the UDLD discovery settings to profiles.
+
+    Add the UDLD discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0059_managed_object_profile_udld"]
     d_types = ["udld"]
 

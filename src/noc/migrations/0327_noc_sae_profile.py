@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename the ROOT object to SAE.
+
+    Rename the ROOT managed object to SAE with the NOC.SAE profile.
+    """
+
     aliases = ["sa.0028_noc_sae_profile"]
 
     def migrate(self) -> None:

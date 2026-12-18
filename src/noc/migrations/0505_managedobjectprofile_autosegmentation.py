@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the autosegmentation settings to profiles.
+
+    Add the autosegmentation policy, level limit and segment name template to
+    managed object profiles.
+    """
+
     aliases = ["sa.0163_managedobjectprofile_autosegmentation"]
 
     def migrate(self) -> None:

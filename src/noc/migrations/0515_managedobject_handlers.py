@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Register the object config handlers.
+
+    Register the config handler names of managed objects in the MongoDB
+    handlers collection with their allowed operations.
+    """
+
     aliases = ["sa.0173_managedobject_handlers"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the escalation policy labels.
+
+    Create the builtin alarm escalation policy labels in MongoDB.
+    """
+
     aliases = ["fm.0054_escalation_policy_labels"]
 
     def migrate(self) -> None:

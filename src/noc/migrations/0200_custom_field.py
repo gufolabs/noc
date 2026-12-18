@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_customfield table.
+
+    Stores user-defined custom fields.
+    """
+
     aliases = ["main.0044_custom_field"]
 
     def migrate(self) -> None:

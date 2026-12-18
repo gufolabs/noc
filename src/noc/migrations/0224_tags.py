@@ -11,6 +11,12 @@ from noc.core.model.fields import AutoCompleteTagsField
 
 
 class Migration(BaseMigration):
+    """Add tags to activators and managed objects.
+
+    Add the tags field to activators and managed objects and the filter_tags
+    field to managed object selectors.
+    """
+
     aliases = ["sa.0025_tags"]
     TAG_MODELS = ["sa_activator", "sa_managedobject"]
 

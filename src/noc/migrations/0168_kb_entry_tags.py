@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert KB entry tags to a text array.
+
+    Convert the KB entry tags field from a comma-separated string to a text
+    array.
+    """
+
     aliases = ["kb.0008_kb_entry_tags"]
 
     def migrate(self) -> None:

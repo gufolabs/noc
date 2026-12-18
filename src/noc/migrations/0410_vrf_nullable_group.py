@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Make the VRF group reference nullable.
+
+    Make the VRF group reference of VRFs nullable.
+    """
+
     aliases = ["ip.0043_vrf_nullable_group"]
 
     def migrate(self) -> None:

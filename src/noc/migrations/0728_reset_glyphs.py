@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Drop the glyph collection.
+
+    The collection is dropped in MongoDB.
+    """
+
     aliases = ["main.0081_reset_glyphs"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add PyRule references to event rules.
+
+    Add a PyRule reference to event classes and post-processing rules and drop
+    the obsolete trigger column from event classes.
+    """
+
     aliases = ["fm.0031_rule"]
 
     def migrate(self) -> None:

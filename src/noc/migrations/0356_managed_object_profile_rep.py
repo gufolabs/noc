@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the REP discovery settings to profiles.
+
+    Add the REP discovery enable flag and interval settings to managed object
+    profiles.
+    """
+
     aliases = ["sa.0057_managed_object_profile_rep"]
     d_types = ["rep"]
 

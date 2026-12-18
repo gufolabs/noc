@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the fault management event tables.
+
+    Create the EventPriority, EventCategory, EventClass,
+    EventClassificationRule, EventClassificationRE and Event tables for the
+    fault management subsystem.
+    """
+
     aliases = ["fm.0002_event"]
 
     def migrate(self) -> None:

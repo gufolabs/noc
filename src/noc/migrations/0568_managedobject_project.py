@@ -13,6 +13,8 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the project reference to managed objects."""
+
     aliases = ["sa.0206_managedobject_project"]
 
     def migrate(self) -> None:

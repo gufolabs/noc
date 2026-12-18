@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Set the default resource states.
+
+    Set the default resource state on all VRF, prefix and address rows.
+    """
+
     aliases = ["ip.0017_default_state"]
 
     def migrate(self) -> None:

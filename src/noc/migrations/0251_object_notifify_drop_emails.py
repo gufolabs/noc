@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove emails from object notification rules.
+
+    Remove the emails field from object notification rules and make the
+    notification group reference mandatory.
+    """
+
     aliases = ["cm.0014_object_notifify_drop_emails"]
 
     def migrate(self) -> None:

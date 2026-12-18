@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the link clearing flags to profiles.
+
+    Add the link clearing flags on platform and serial change to managed object
+    profiles.
+    """
+
     aliases = ["sa.0120_managed_object_profile_clear_links"]
 
     def migrate(self) -> None:

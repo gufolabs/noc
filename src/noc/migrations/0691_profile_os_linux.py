@@ -17,6 +17,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Merge the Linux profiles into OS.Linux.
+
+    Merge the legacy Linux profiles into a single OS.Linux profile in MongoDB,
+    reassigning managed objects, action commands, firmwares, specs and check
+    rules.
+    """
+
     aliases = ["sa.0239_profile_os_linux"]
 
     def migrate(self) -> None:

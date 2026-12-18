@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the match rules to profiles.
+
+    Add the match rules JSON field to managed object profiles.
+    """
+
     aliases = ["sa.0216_managedobjectprofile_match_rules"]
 
     def migrate(self) -> None:

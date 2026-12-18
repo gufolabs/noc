@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace legacy sa tags columns with arrays.
+
+    Replace the legacy sa tags columns with the new tag arrays and add GIN
+    indexes on them.
+    """
+
     aliases = ["sa.0063_finish_tag_migration"]
     TAG_MODELS = ["sa_activator", "sa_managedobject", "sa_commandsnippet"]
 

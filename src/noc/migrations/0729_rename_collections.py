@@ -136,6 +136,11 @@ PREFIXES = ("noc.schedules.", "noc.gridvcs.")
 
 
 class Migration(BaseMigration):
+    """Rename the MongoDB collections.
+
+    Drops the legacy noc prefix from the collection names.
+    """
+
     def migrate(self) -> None:
         db = self.mongo_db
         for old, new in RENAMES.items():

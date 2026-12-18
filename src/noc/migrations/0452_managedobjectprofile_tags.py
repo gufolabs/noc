@@ -11,6 +11,11 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Add the tags field to object profiles.
+
+    Add the tags field to managed object profiles.
+    """
+
     aliases = ["sa.0110_managedobjectprofile_tags"]
 
     def migrate(self) -> None:

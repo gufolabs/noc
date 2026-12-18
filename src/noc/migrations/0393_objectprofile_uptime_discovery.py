@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the uptime discovery settings to profiles.
+
+    Add the uptime discovery enable flag and interval settings to managed
+    object profiles.
+    """
+
     aliases = ["sa.0094_objectprofile_uptime_discovery"]
 
     def migrate(self) -> None:

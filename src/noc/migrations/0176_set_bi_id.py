@@ -17,6 +17,12 @@ MONGO_CHUNK = 500
 
 
 class Migration(BaseMigration):
+    """Initialize bi_id values on SLA documents.
+
+    Initialize the bi_id field of SLA probe and SLA profile documents missing
+    it in MongoDB.
+    """
+
     aliases = ["sla.0004_set_bi_id"]
 
     def migrate(self) -> None:

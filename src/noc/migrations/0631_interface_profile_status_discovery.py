@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the status discovery flag to values.
+
+    Convert the boolean status discovery flag of interface profiles in MongoDB
+    to the enabled and disabled values.
+    """
+
     aliases = ["inv.0024_interface_profile_status_discovery"]
 
     def migrate(self) -> None:

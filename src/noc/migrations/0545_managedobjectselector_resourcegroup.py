@@ -11,6 +11,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the resource group filters to selectors.
+
+    Add the service and client resource group filter fields to managed object
+    selectors.
+    """
+
     aliases = ["sa.0185_managedobjectselector_resourcegroup"]
 
     def migrate(self) -> None:

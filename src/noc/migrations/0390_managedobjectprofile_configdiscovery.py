@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Rename config polling to config discovery.
+
+    Rename the config polling columns of managed object profiles to config
+    discovery.
+    """
+
     aliases = ["sa.0091_managedobjectprofile_configdiscovery"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the member interface labels.
+
+    Create the builtin member interface and aggregate interface labels in
+    MongoDB.
+    """
+
     aliases = ["main.0067_create_interface_member_labels"]
 
     def migrate(self) -> None:

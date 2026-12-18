@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace legacy DNS tags columns with arrays.
+
+    Replace the legacy DNS tags columns with the new tag arrays and add GIN
+    indexes on them.
+    """
+
     aliases = ["dns.0034_finish_tag_migration"]
     TAG_MODELS = ["dns_dnszone", "dns_dnszonerecord"]
 

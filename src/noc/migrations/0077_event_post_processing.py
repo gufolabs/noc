@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the event post-processing rule tables.
+
+    Create the EventPostProcessingRule and EventPostProcessingRE tables for
+    adjusting event priority, category and action after classification.
+    """
+
     aliases = ["fm.0021_event_post_processing"]
 
     def migrate(self) -> None:

@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the language column to templates.
+
+    Add the language column to the template table.
+    """
+
     aliases = ["main.0080_template_add_language"]
 
     def migrate(self) -> None:

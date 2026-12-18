@@ -17,6 +17,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert the profile metrics to JSONB.
+
+    Convert the metrics field of managed object profiles from a pickled bytea
+    column to a JSONB column.
+    """
+
     aliases = ["sa.0229_managedobjectprofile_metrics_jsonb"]
 
     def migrate(self) -> None:

@@ -10,6 +10,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove the profile effective labels column.
+
+    Remove the effective labels column from the managed object profile table.
+    """
+
     aliases = ["sa.0248_managedobjectprofile_remove_effective_labels"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Remove empty auto-generated pool records.
+
+    Remove empty auto-generated P0000 style pool records from MongoDB that have
+    no managed objects.
+    """
+
     aliases = ["main.0071_del_PXXXX_is_null"]
 
     def migrate(self) -> None:

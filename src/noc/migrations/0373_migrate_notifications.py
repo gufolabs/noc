@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert legacy notifications to object notifications.
+
+    Convert legacy config notification settings into object notifications with
+    auto-generated domain selectors and remove the legacy rows.
+    """
+
     aliases = ["sa.0074_migrate_notifications"]
 
     def migrate(self) -> None:

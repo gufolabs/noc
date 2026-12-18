@@ -11,6 +11,12 @@ from noc.core.model.fields import TagsField
 
 
 class Migration(BaseMigration):
+    """Convert peer tags to the array format.
+
+    Convert comma-separated peer tags into the new tags array format in
+    temporary columns.
+    """
+
     aliases = ["peer.0036_migrate_tags"]
     TAG_MODELS = ["peer_as", "peer_asset", "peer_peer"]
 

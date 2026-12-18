@@ -13,6 +13,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Recreate the event correlation rule tables.
+
+    Recreate the EventCorrelationRule table with typed rule definition fields
+    and create the EventCorrelationMatchedClass and EventCorrelationMatchedVar
+    tables.
+    """
+
     aliases = ["fm.0024_event_correlation_rule"]
 
     def migrate(self) -> None:

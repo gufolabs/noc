@@ -14,6 +14,12 @@ from noc.core.model.fields import DocumentReferenceField
 
 
 class Migration(BaseMigration):
+    """Add the address IPAM settings to profiles.
+
+    Add address discovery flags and per-source address profile references to
+    managed object profiles.
+    """
+
     aliases = ["sa.0174_managedobjectprofile_ipam"]
 
     def migrate(self) -> None:

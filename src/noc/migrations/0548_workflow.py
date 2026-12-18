@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Initialize the phone workflow and states.
+
+    Initialize the workflow and state fields of phone range profiles, ranges
+    and number profiles in MongoDB.
+    """
+
     aliases = ["phone.0003_workflow"]
 
     def migrate(self) -> None:

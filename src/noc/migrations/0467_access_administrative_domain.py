@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add the domain reference to access rows.
+
+    Add an administrative domain reference to user and group access rows and
+    make the selector reference nullable.
+    """
+
     aliases = ["sa.0125_access_administrative_domain"]
 
     def migrate(self) -> None:

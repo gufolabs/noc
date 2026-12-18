@@ -13,6 +13,11 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the main_schedule table.
+
+    Stores task schedules with time patterns.
+    """
+
     aliases = ["main.0031_schedule"]
 
     def migrate(self) -> None:

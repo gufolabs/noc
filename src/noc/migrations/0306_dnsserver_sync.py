@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Convert DNS server sync channels to references.
+
+    Replace the sync channel text of DNS servers with a reference to a MongoDB
+    sync channel, creating channels when missing.
+    """
+
     aliases = ["dns.0038_dnsserver_sync"]
 
     def migrate(self) -> None:

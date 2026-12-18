@@ -18,6 +18,13 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Replace IP tags with labels.
+
+    Replace tags with labels on IP addresses, ranges, prefixes, VRFs and VRF
+    groups as well as the address and prefix profile collections, registering
+    label settings in MongoDB.
+    """
+
     aliases = ["ip.0047_labels"]
 
     TAG_MODELS = [

@@ -10,6 +10,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Create the default performance storage.
+
+    The storage is created in MongoDB; if it already exists, its collector and
+    access settings are backfilled.
+    """
+
     aliases = ["pm.0005_migrate_default_storage"]
 
     def migrate(self) -> None:

@@ -13,6 +13,12 @@ from noc.core.migration.base import BaseMigration
 
 
 class Migration(BaseMigration):
+    """Add state timestamp fields to IP tables.
+
+    Add state changed, expired, last seen and first discovered timestamp fields
+    to IP addresses, prefixes and VRFs.
+    """
+
     aliases = ["ip.0048_add_state_ttl_fields"]
 
     def add_column(self, table: str, column: str, column_title: str):
