@@ -12,6 +12,7 @@ from typing import Any, cast
 from django.apps import apps
 from django.apps.config import AppConfig
 from django.db.models.base import Model, ModelBase
+from django.db.models.manager import Manager
 
 
 class NOCModelBase(ModelBase):
@@ -80,4 +81,6 @@ class NOCModelBase(ModelBase):
         return kls
 
 
-class NOCModel(Model, metaclass=NOCModelBase): ...
+class NOCModel(Model, metaclass=NOCModelBase):
+    # NOC patch: class-level manager, added by ModelBase at runtime.
+    objects: Manager
