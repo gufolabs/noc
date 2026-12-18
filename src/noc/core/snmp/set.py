@@ -30,15 +30,16 @@ def set_pdu(community, varbinds, request_id=None, version=SNMP_v2c):
     # Encode variable bindings
     vbs = []
     for oid, value in varbinds:
-        if value is None:
-            v = e.encode_null()
-        elif isinstance(value, str):
-            v = e.encode_octet_string(value)
-        elif isinstance(value, int):
-            v = e.encode_int(value)
-        else:
-            msg = "Unknown varbind type"
-            raise ValueError(msg)
+        match value:
+            case None:
+                v = e.encode_null()
+            case str():
+                v = e.encode_octet_string(value)
+            case int():
+                v = e.encode_int(value)
+            case _:
+                msg = "Unknown varbind type"
+                raise ValueError(msg)
         vbs.append(e.encode_sequence([e.encode_oid(oid), v]))
     varbinds = e.encode_sequence(vbs)
     # Encode RFC-1905 SNMP SET PDU

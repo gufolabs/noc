@@ -883,13 +883,14 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             if self.to_disable_pager:
                 self.logger.debug("Disable paging")
                 self.to_disable_pager = False
-                if isinstance(self.profile.command_disable_pager, str):
-                    self.cli(self.profile.command_disable_pager, ignore_errors=True)
-                elif isinstance(self.profile.command_disable_pager, list):
-                    for cmd in self.profile.command_disable_pager:
-                        self.cli(cmd, ignore_errors=True)
-                else:
-                    raise UnexpectedResultError
+                match self.profile.command_disable_pager:
+                    case str():
+                        self.cli(self.profile.command_disable_pager, ignore_errors=True)
+                    case list():
+                        for cmd in self.profile.command_disable_pager:
+                            self.cli(cmd, ignore_errors=True)
+                    case _:
+                        raise UnexpectedResultError
         return self.cli_stream
 
     def close_cli_stream(self):

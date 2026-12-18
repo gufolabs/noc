@@ -137,10 +137,11 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
 
     def setup_cleaners(self):
         for field in self.model._meta.local_fields:
-            if isinstance(field, ForeignKey):
-                self.add_ref_cleaner(field.name, field.remote_field.model)
-            elif isinstance(field, DocumentReferenceField):
-                remote = field.document
-                if isinstance(remote, str):
-                    remote = get_model(remote)
-                self.add_ref_cleaner(field.name, remote)
+            match field:
+                case ForeignKey():
+                    self.add_ref_cleaner(field.name, field.remote_field.model)
+                case DocumentReferenceField():
+                    remote = field.document
+                    if isinstance(remote, str):
+                        remote = get_model(remote)
+                    self.add_ref_cleaner(field.name, remote)

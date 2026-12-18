@@ -59,12 +59,13 @@ def view[**P, R, Self](
         f.url = url
         f.url_name = url_name
         # Process access
-        if isinstance(access, bool):
-            f.access = Permit() if access else Deny()
-        elif isinstance(access, str):
-            f.access = HasPerm(access)
-        else:
-            f.access = access
+        match access:
+            case bool():
+                f.access = Permit() if access else Deny()
+            case str():
+                f.access = HasPerm(access)
+            case _:
+                f.access = access
         f.menu = menu
         f.method = method
         f.api = api

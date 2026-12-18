@@ -165,11 +165,13 @@ def _item_value(item: dict[str, Any], field: str) -> Any:
 
 def _norm(v: Any) -> Any:
     """Make a value hashable for collision detection."""
-    if isinstance(v, list):
-        return tuple(sorted(str(x) for x in v))
-    if isinstance(v, dict):
-        return repr(v)
-    return v
+    match v:
+        case list():
+            return tuple(sorted(str(x) for x in v))
+        case dict():
+            return repr(v)
+        case _:
+            return v
 
 
 @pytest.mark.parametrize("name", list(iter_collections()), ids=str)

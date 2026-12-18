@@ -425,10 +425,11 @@ class Application(metaclass=ApplicationBase):
         for mrt in self.mrt_config:
             c = self.mrt_config[mrt]
             if "access" in c:
-                if isinstance(c["access"], HasPerm):
-                    p.add(c["access"].get_permission(self))
-                elif isinstance(c["access"], str):
-                    p.add(f"{prefix}:{c['access']}")
+                match c["access"]:
+                    case HasPerm() as h:
+                        p.add(h.get_permission(self))
+                    case str() as a:
+                        p.add(f"{prefix}:{a}")
         # extra_permissions
         if callable(self.extra_permissions):
             extra = self.extra_permissions()
