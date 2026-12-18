@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # Third-party modules
 from django.http import HttpRequest, HttpResponse
@@ -58,7 +59,8 @@ class UserApplication(ExtModelApplication):
         response = super().api_create(request)
         if response.status_code == self.CREATED:
             user_id = self.deserialize(response.content).get("id")
-            user = self.get_object_or_404(self.model, pk=user_id)
+            assert self.model is not None
+            user = cast("Any", self.get_object_or_404(self.model, pk=user_id))
             attrs = (
                 self.deserialize(request.body)
                 if self.site.is_json(request.META.get("CONTENT_TYPE"))
@@ -73,6 +75,7 @@ class UserApplication(ExtModelApplication):
         """
         Returns dict with object's fields and values
         """
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:
@@ -149,7 +152,8 @@ class UserApplication(ExtModelApplication):
         """
         if not request.user.is_superuser:
             return self.response_forbidden("Permission denied")
-        user = self.get_object_or_404(self.model, pk=object_id)
+        assert self.model is not None
+        user = cast("Any", self.get_object_or_404(self.model, pk=object_id))
         try:
             user.set_password(password)
         except ValueError as e:

@@ -800,6 +800,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         """
         Override default method
         """
+        assert self.model is not None
         try:
             o = self.queryset(request).get(id=int(id))
         except self.model.DoesNotExist:

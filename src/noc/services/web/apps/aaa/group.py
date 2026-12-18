@@ -40,6 +40,7 @@ class GroupsApplication(ExtModelApplication):
         """
         Returns dict with object's fields and values
         """
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:

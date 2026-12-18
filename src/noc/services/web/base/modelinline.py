@@ -9,7 +9,7 @@
 from functools import reduce
 
 # Third-party modules
-from django.db.models import Model, Q
+from django.db.models import Q
 from django.db.models.fields import BooleanField, CharField, FloatField, IntegerField, related
 from django.db.utils import IntegrityError
 
@@ -24,11 +24,12 @@ from noc.core.adapters.base import (
     TagsParameter,
 )
 from noc.core.comp import smart_text
+from noc.core.model.base import NOCModel
 from noc.core.model.fields import TextArrayField
 from noc.core.validators import is_int
 
 
-class ModelInline[T: type[Model]]:
+class ModelInline[T: type[NOCModel]]:
     # HTTP Result Codes
     OK = 200
     CREATED = 201
