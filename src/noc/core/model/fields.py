@@ -91,31 +91,6 @@ class BinaryField(models.Field):
         return "BYTEA"
 
 
-class TextArrayField(models.Field):
-    """
-    Text Array field maps to PostgreSQL TEXT[] type
-    """
-
-    def db_type(self, connection):
-        return "TEXT[]"
-
-    def from_db_value(self, value, expression, connection):
-        def to_unicode(s):
-            if isinstance(s, str):
-                return s
-            return smart_text(s)
-
-        if value is None:
-            return None
-        return [to_unicode(x) for x in value]
-
-    def get_default(self):
-        if self.has_default():
-            r = ['"{}"'.format(v.replace("\\", "\\\\").replace('"', '""')) for v in self.default]
-            return f"{{{','.join(r)}}}"
-        return ""
-
-
 class InetArrayField(models.Field):
     """
     INETArrayField maps to PostgreSQL INET[] type

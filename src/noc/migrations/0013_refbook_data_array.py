@@ -7,10 +7,21 @@
 
 # Third-party modules
 from django.db import models
+from django.db.backends.base.base import BaseDatabaseWrapper
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
-from noc.core.model.fields import TextArrayField
+
+
+class TextArrayField(models.Field):
+    """Text array field
+
+    Minimal PostgreSQL TEXT[] column type, declared locally so the
+    historical migration does not depend on core model fields.
+    """
+
+    def db_type(self, connection: BaseDatabaseWrapper) -> str:
+        return "TEXT[]"
 
 
 class Migration(BaseMigration):
