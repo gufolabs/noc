@@ -50,7 +50,7 @@ class Firmware(Document):
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.firmwares",
-        "json_depends_on": ["sa.profile"],
+        "json_depends_on": ["sa.profiles"],
         "json_unique_fields": ["profile", "vendor", "version"],
         "indexes": [{"fields": ["profile", "vendor", "version"], "unique": True}],
     }
