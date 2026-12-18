@@ -117,9 +117,7 @@ class InterfacePathCard(BaseCard):
         Returns:
             Tamper-protection signature
         """
-        return smart_text(
-            codecs.encode(hash_str(config.secret_key + data), "base64")[: cls.SIG_LEN]
-        )
+        return codecs.encode(hash_str(config.secret_key + data), "base64")[: cls.SIG_LEN]
 
     @classmethod
     def encode_query(cls, to_collect: set[tuple[int, int, str]]) -> str:

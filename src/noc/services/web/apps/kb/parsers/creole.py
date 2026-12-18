@@ -11,9 +11,6 @@ from threading import Lock
 # Third-party modules
 import creole
 
-# NOC modules
-from noc.core.comp import smart_text
-
 from ..macros.base import kb_macro_loader
 from .base import BaseParser
 
@@ -42,7 +39,7 @@ class CreoleParser(BaseParser):
             text = html_emitter.get_text(node)
             return f'<img src="{html_emitter.attr_escape(target)}" alt="{html_emitter.attr_escape(text)}" />'
 
-        parser = creole.Parser(smart_text(kb_entry.body))
+        parser = creole.Parser(kb_entry.body)
         html_emitter = creole.HtmlEmitter(parser.parse(), macros=cls.get_macro_wrapper())
         html_emitter.link_emit = custom_link_emit
         html_emitter.image_emit = custom_image_emit

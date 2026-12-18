@@ -20,7 +20,6 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, StringParameter
-from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.inv.models.capability import Capability
 from noc.inv.models.discoveryid import DiscoveryID
@@ -181,7 +180,7 @@ class ReportObjectDetailApplication(ExtApplication):
                     case None:
                         return ""
                     case str():
-                        return smart_text(v)
+                        return v
                     case dt.datetime():
                         return v.strftime("%Y-%m-%d %H:%M:%S")
                     case _:

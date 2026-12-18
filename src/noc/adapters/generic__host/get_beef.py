@@ -84,7 +84,7 @@ class Script(BaseGetBeef[GenericHostProfile]):
                 r.append(
                     {
                         "names": cmd_answers.get(rcmd, ["setup.cli"]),
-                        "request": smart_text(rcmd),
+                        "request": rcmd,
                         "reply": [self.encode_cli(v) for v in packets],
                     }
                 )
@@ -132,11 +132,11 @@ class Script(BaseGetBeef[GenericHostProfile]):
         """
         Apply CLI encoding
         """
-        return smart_text(codecs.encode(smart_bytes(s), cls.CLI_ENCODING))
+        return codecs.encode(smart_bytes(s), cls.CLI_ENCODING)
 
     @classmethod
     def encode_mib(cls, s):
         """
         Apply MIB encoding
         """
-        return smart_text(codecs.encode(smart_bytes(s), cls.MIB_ENCODING))
+        return codecs.encode(smart_bytes(s), cls.MIB_ENCODING)

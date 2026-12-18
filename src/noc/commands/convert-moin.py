@@ -83,8 +83,7 @@ class Command(BaseCommand):
                 c = seq[:2]
                 seq = seq[2:]
                 r += chr(int(c, 16))
-            r = "".join(r)
-            return smart_text(r, encoding=self.encoding)
+            return "".join(r)
 
         root = self.pages / page
         name = rx_hexseq.sub(convert_hexseq, page)
@@ -101,7 +100,7 @@ class Command(BaseCommand):
         for rev in revisions:
             rev_path = root / "revisions" / rev
             with rev_path.open() as f:
-                body = self.convert_body(smart_text(f.read(), encoding=self.encoding))
+                body = self.convert_body(f.read())
             mtime = dt.datetime.fromtimestamp(rev_path.stat().st_mtime)  # Revision time
             if kbe is None:
                 kbe = KBEntry(

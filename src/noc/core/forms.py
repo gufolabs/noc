@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Forms wrapper
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,9 +10,6 @@ from django.forms import Form
 from django.forms.boundfield import BoundField
 from django.forms.widgets import CheckboxInput
 from django.utils.html import escape
-
-# NOC modules
-from noc.core.comp import smart_text
 
 
 class NOCBoundField(BoundField):
@@ -26,9 +23,7 @@ class NOCBoundField(BoundField):
 
     def label_tag(self, contents=None, attrs=None):
         if not contents:
-            contents = smart_text(escape(self.field.label or self.name)) + (
-                ":" if not self.is_checkbox else ""
-            )
+            contents = escape(self.field.label or self.name) + (":" if not self.is_checkbox else "")
         classes = []
         if self.is_checkbox:
             classes.append("vCheckboxLabel")

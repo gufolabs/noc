@@ -88,7 +88,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
                     case None:
                         return ""
                     case str():
-                        return smart_text(v)
+                        return v
                     case dt.datetime():
                         return v.strftime("%Y-%m-%d %H:%M:%S")
                     case _:

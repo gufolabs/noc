@@ -22,7 +22,6 @@ from consul.exceptions import NotFound  # type: ignore[import-untyped]
 
 # NOC modules
 from noc.config import config
-from noc.core.comp import smart_text
 from noc.core.consul import ConsulClient, ConsulRepeatableErrors
 from noc.core.ioloop.timers import PeriodicCallback
 from noc.core.perf import metrics
@@ -430,11 +429,9 @@ class ConsulDCS(DCSBase):
             try:
                 r = await self.consul.kv.put(
                     key=manifest_path,
-                    value=smart_text(
-                        orjson.dumps(
-                            {"Limit": total_slots, "Holders": holders}, option=orjson.OPT_INDENT_2
-                        ).decode()
-                    ),
+                    value=orjson.dumps(
+                        {"Limit": total_slots, "Holders": holders}, option=orjson.OPT_INDENT_2
+                    ).decode(),
                     cas=cas,
                 )
             except ConsulRepeatableErrors as e:

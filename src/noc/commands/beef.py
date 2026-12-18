@@ -20,7 +20,7 @@ from pathlib import Path
 import orjson
 
 # NOC modules
-from noc.core.comp import smart_bytes, smart_text
+from noc.core.comp import smart_bytes
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.script.beef import Beef
@@ -161,12 +161,10 @@ class Command(BaseCommand):
                 continue
             if not mo.object_profile.beef_path_template and force:
                 self.print("  Beef path template is not configured. But force set. Generate path")
-                path = smart_text(self.DEFAULT_BEEF_PATH_TEMPLATE.format(mo))
+                path = self.DEFAULT_BEEF_PATH_TEMPLATE.format(mo)
             else:
-                path = smart_text(
-                    mo.object_profile.beef_path_template.render_subject(
-                        object=mo, spec=sp, datetime=dt
-                    )
+                path = mo.object_profile.beef_path_template.render_subject(
+                    object=mo, spec=sp, datetime=dt
                 )
             storage = mo.object_profile.beef_storage or self.get_storage(storage, beef=True)
             if not path:
@@ -266,8 +264,8 @@ class Command(BaseCommand):
                 continue
             st = self.get_storage(storage, beef=True)
             if not path:
-                path = smart_text(self.DEFAULT_BEEF_IMPORT_PATH_TEMPLATE.format(beef))
-            beef.save(st, smart_text(path))
+                path = self.DEFAULT_BEEF_IMPORT_PATH_TEMPLATE.format(beef)
+            beef.save(st, path)
 
     def handle_list(self, storage=None, *args, **options):
         if storage:
@@ -414,12 +412,12 @@ class Command(BaseCommand):
                 # config = cfg[beef.uuid][0] if beef.uuid in cfg else cfg[""][0]
                 config["beef"] = str(beef.uuid)
                 self.print(f"Writing {test_storage}:{save_path}/test-config.yml")
-                blob[smart_text(f"{save_path}/test-config.yml")] = smart_bytes(
+                blob[f"{save_path}/test-config.yml"] = smart_bytes(
                     yaml.dump(config, default_flow_style=False)
                 )
                 # Write beef
                 self.print(f"Writing {test_storage}:{save_path}/beef.json.bz2")
-                beef.save(test_storage, smart_text(f"{save_path}/beef.json.bz2"))
+                beef.save(test_storage, f"{save_path}/beef.json.bz2")
                 if build:
                     self.handle_build_test_case(test_storage, save_path)
 
@@ -436,7 +434,7 @@ class Command(BaseCommand):
             test_st = test_storage
         if not cfg:
             # Get config
-            data = test_st.read_bytes(smart_text(f"{test_path}/test-config.yml"))
+            data = test_st.read_bytes(f"{test_path}/test-config.yml")
             cfg = yaml.safe_load(data)
         # Get beef
         beef_path = f"{test_path}/beef.json.bz2"
@@ -488,7 +486,7 @@ class Command(BaseCommand):
             data = bz2.compress(orjson.dumps(tc))
             rn = f"{test_path}/{n:04d}.{test['script']}.json.bz2"
             self.print(f"[{n:04d}] Writing {rn}")
-            test_st.write_bytes(smart_text(rn), data)
+            test_st.write_bytes(rn, data)
 
     def get_storage(
         self, name: str, beef: bool = False, beef_test: bool = False, beef_test_config: bool = False
@@ -529,7 +527,7 @@ class Command(BaseCommand):
 
     def get_config(self, storage=None, path=None):
         config_st = self.get_storage(storage, beef_test_config=True)
-        cfg = config_st.read_bytes(smart_text(path))
+        cfg = config_st.read_bytes(str(path))
         return yaml.safe_load(cfg)
 
     def beef_filter(self, storage=None, path="/", uuids=None, profile=None, with_tests=False):
