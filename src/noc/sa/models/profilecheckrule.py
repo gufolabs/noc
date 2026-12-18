@@ -69,7 +69,7 @@ class ProfileCheckRule(Document):
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.profilecheckrules",
-        "json_depends_on": ["sa.profile"],
+        "json_depends_on": ["sa.profiles"],
         "json_unique_fields": ["uuid", "name"],
     }
 

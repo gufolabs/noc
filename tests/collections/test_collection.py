@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test collections
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -95,6 +95,40 @@ def _collection_name(model: DB_MODEL_TYPE) -> str:
 MODELS_BY_COLLECTION: dict[str, DB_MODEL_TYPE] = {
     _collection_name(m): m for c in COLLECTIONS if (m := get_model(c))
 }
+
+# Collection name -> its position in the COLLECTIONS list
+COLLECTION_POSITION: dict[str, int] = {
+    name: i for i, c in enumerate(COLLECTIONS) if (name := _collection_name(get_model(c)))
+}
+
+
+def _depends_on(model: DB_MODEL_TYPE) -> list[str]:
+    """Return json_depends_on collection names for the model class."""
+    if is_document(model):
+        # Document: _meta is a plain dict at runtime, TypedDict in stubs
+        doc_model: Any = cast("Any", model)
+        meta: Any = cast("dict[str, Any]", doc_model._meta)
+        return list(meta.get("json_depends_on") or [])
+    # Django model
+    jc: Any = cast("Any", model)._json_collection
+    return list(jc.get("json_depends_on") or [])
+
+
+@pytest.mark.parametrize("name", list(MODELS_BY_COLLECTION), ids=str)
+def test_collection_order(name: str) -> None:
+    """
+    COLLECTIONS must be a valid topological order.
+
+    Each json_depends_on entry of a collection must reference a known
+    collection positioned earlier in COLLECTIONS, so that referenced
+    records are synchronized first.
+    """
+    model = MODELS_BY_COLLECTION[name]
+    for dep in _depends_on(model):
+        assert dep in COLLECTION_POSITION, f"{name}: unknown dependency: {dep}"
+        assert COLLECTION_POSITION[dep] < COLLECTION_POSITION[name], (
+            f"{name} depends on {dep}, but {dep} is positioned later in COLLECTIONS"
+        )
 
 
 def _unique_constraints(model: DB_MODEL_TYPE) -> list[tuple[str, ...]]:

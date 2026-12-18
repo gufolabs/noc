@@ -95,7 +95,7 @@ class ActionCommands(Document):
         "strict": False,
         "auto_create_index": False,
         "json_collection": "sa.actioncommands",
-        "json_depends_on": ["sa.actions", "sa.profile"],
+        "json_depends_on": ["sa.actions", "sa.profiles"],
         "json_unique_fields": ["name"],
     }
     name = StringField(unique=True, required=True)

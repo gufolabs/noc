@@ -55,7 +55,7 @@ class MACBlacklist(Document):
         "strict": False,
         "auto_create_index": False,
         "json_collection": "inv.macblacklist",
-        "json_depends_on": ["inv.vendor", "inv.platform"],
+        "json_depends_on": ["inv.vendors", "inv.platforms"],
     }
 
     name = StringField(unique=True, required=True)
