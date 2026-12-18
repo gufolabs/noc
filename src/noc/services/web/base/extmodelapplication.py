@@ -45,7 +45,6 @@ from noc.core.adapters.base import (
 )
 from noc.core.collection.base import Collection
 from noc.core.collection.config import get_collection_config, has_collection_config
-from noc.core.comp import smart_text
 from noc.core.debug import error_report
 from noc.core.middleware.tls import get_user
 from noc.core.model.base import NOCModel
@@ -429,7 +428,7 @@ class ExtModelApplication(ExtApplication):
                     if isinstance(v, dt.datetime):
                         v = v.isoformat()
                     else:
-                        v = smart_text(v) if isinstance(v, bytes) else str(v)
+                        v = v.decode() if isinstance(v, bytes) else str(v)
                 r[f.name] = v
             else:
                 v = getattr(o, f.name)
