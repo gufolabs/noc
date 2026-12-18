@@ -109,7 +109,7 @@ docs = [
 ]
 lint = [
   "ruff==0.17.7",
-  "mypy==2.5.0",
+  "ty==1.5.0",
   "mongo-types==0.15.1",
 ]
 supervisor = [
@@ -137,7 +137,7 @@ directory = "build/coverage"
 
 [tool.ruff]
 # Exclude a variety of commonly ignored directories.
-exclude = [".git", "build", "dist", "var", "share", "collections", "node_modules", "ansible"]
+exclude = [".git", "build", "dist", "var", "share", "collections", "node_modules", "ansible", "stubs"]
 line-length = 100
 # Assume Python 3.14
 target-version = "py314"
@@ -329,3 +329,10 @@ packages = [
 # "build/docs" = "noc/docs"
 # "build/ui" = "noc/ui"
 "src/noc/services/login/backends/radius.dict" = "noc/services/login/backends/radius.dict"
+
+[tool.ty]
+baseline = ".ty/baseline.json"
+
+[tool.ty.environment]
+python = "/usr/local/bin/python"
+extra-paths = ["src", "stubs"]

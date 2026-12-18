@@ -15,7 +15,7 @@ The codebase follows a modular architecture similar to Django apps — each "app
 
 - **Ruff:** Code must pass `ruff check` and be formatted with `ruff format`.
 - **Copyright year:** When modifying a module, update the copyright year in its header (e.g., `# Copyright (C) 2007-2026 The NOC Project`) by running `./scripts/run-dev ./scripts/update-copyright-year.py` with the list of changed files. Without arguments it processes the git staging area.
-- **Mypy:** Prefer type annotations, but avoid mass changes solely to satisfy `mypy` unless explicitly requested.
+- **Ty:** Prefer type annotations, but avoid mass changes solely to satisfy `ty` unless explicitly requested.
 - **`__init__.py`:** Only `/noc/__init__.py` may contain code (module loader). All others must be empty or contain only `# type: ignore`.
 - **Language:** English only in code, comments, docstrings, logs, CLI output, and configuration files.
 - **Python docstrings:** Use Google Style. Document attributes, arguments, and return values where applicable.
@@ -31,7 +31,7 @@ The codebase follows a modular architecture similar to Django apps — each "app
 
 - Run all development tools strictly inside the devcontainer via `./scripts/run-dev`.
 - After changes, run `./scripts/run-dev ruff check` and `./scripts/run-dev ruff format`.
-- Run `./scripts/run-dev mypy <file1> <file2> ...` on changed Python files. If errors affect modified code, add type annotations where practical, provided this does not cause extensive unrelated changes and typing is not the primary goal of the task.
+- Run `./scripts/run-dev ty check <file1> <file2> ...` on changed Python files. New diagnostics must not be introduced in changed code; pre-existing ones are tracked in the local baseline (`.ty/baseline.json`).
 - Do not consider the work complete until both commands pass.
 
 ## Encoding
@@ -93,6 +93,9 @@ Data correction scripts for fixing database errors. These are NOT run automatica
 
 ### Compiled MIBs (`src/noc/cmibs/`)
 Python modules generated from raw SNMP MIB files. Produced by the CLI command `./noc mib make-cmib`. These allow symbolic variable names in code instead of raw OIDs; they are generated artifacts, NOT source files. Do not edit `cmibs/` manually — regenerate via CLI when original MIBs change.
+
+### Vendored type stubs (`stubs/`)
+PEP 561 stubs vendored for the `ty` type checker, wired in via `[tool.ty.environment] extra-paths`. `stubs/mongoengine-stubs/` is a patched copy of the `mongo-types` package stubs (adds runtime-added `Document.id`/`pk`/`objects`); see `stubs/README.md`. When upgrading `mongo-types`, re-copy the stubs from the package and re-apply the patches. Excluded from ruff.
 
 ### Collections (`collections/`)
 Data seeding mechanism for reference data (MIBs, model types, workflow definitions). Pushed to live installations via `./noc collection sync`. Sync compares collection contents against the database and adds/updates/deletes records. Do not manually edit under collections — these are meant to be imported into version control and pushed to environments.
