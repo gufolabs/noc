@@ -304,13 +304,15 @@ class DocumentReferenceField(models.Field):
     def get_prep_value(self, value):
         if value is None:
             return None
-        if isinstance(value, str):
-            return value
-        if isinstance(value, ObjectId):
-            return str(value)
-        # Dereference
-        # @todo: Maybe .pk is better way
-        return str(value.id)
+        match value:
+            case str():
+                return value
+            case ObjectId():
+                return str(value)
+            case _:
+                # Dereference
+                # @todo: Maybe .pk is better way
+                return str(value.id)
 
     def get_cache_name(self):
         return f"_{self.name}_cache"

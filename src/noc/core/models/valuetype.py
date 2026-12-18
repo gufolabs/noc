@@ -127,11 +127,13 @@ class ValueType(enum.Enum):
 
     @staticmethod
     def decode_bool(value):
-        if isinstance(value, bool):
-            return value
-        if isinstance(value, str):
-            return value.lower() in BOOL_VALUES
-        return bool(value)
+        match value:
+            case bool():
+                return value
+            case str():
+                return value.lower() in BOOL_VALUES
+            case _:
+                return bool(value)
 
     @staticmethod
     def decode_float(value):

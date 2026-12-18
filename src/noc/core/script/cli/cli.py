@@ -333,23 +333,24 @@ class CLI(BaseCLI):
         for p, c in self.patterns["more_patterns_commands"]:
             if p.search(pg):
                 self.collected_data.append(data)
-                if isinstance(c, bytes):
-                    await self.send(c)
-                    return
-                if isinstance(c, dict):
-                    # handling case if command is dict
-                    default_command = c.get(None)
-                    for ck, cv in c.items():
-                        if isinstance(ck, tuple):
-                            ck = set(ck)
-                            if ck & self.labels == ck:
-                                await self.send(cv)
-                                return
-                    if default_command:
-                        await self.send(default_command)
+                match c:
+                    case bytes():
+                        await self.send(c)
                         return
-                    msg = "Absent required None key"
-                    raise self.InvalidPagerCommand(msg)
+                    case dict():
+                        # handling case if command is dict
+                        default_command = c.get(None)
+                        for ck, cv in c.items():
+                            if isinstance(ck, tuple):
+                                ck = set(ck)
+                                if ck & self.labels == ck:
+                                    await self.send(cv)
+                                    return
+                        if default_command:
+                            await self.send(default_command)
+                            return
+                        msg = "Absent required None key"
+                        raise self.InvalidPagerCommand(msg)
                 raise self.InvalidPagerCommand(c)
         raise self.InvalidPagerPattern(pg)
 

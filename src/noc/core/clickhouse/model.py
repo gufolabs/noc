@@ -876,15 +876,16 @@ class ViewModel(Model, metaclass=ModelBase):
         r = []
         group_by = []
         for field in cls._meta.ordered_fields:
-            if isinstance(field, MaterializedField):
-                continue
-            if isinstance(field, AggregatedField):
-                r.append(
-                    f"{field.get_expression(combinator='State')} AS {cls.quote_name(field.name)}"
-                )
-            else:
-                r.append(f"{cls.quote_name(field.name)} ")
-                group_by.append(cls.quote_name(field.name))
+            match field:
+                case MaterializedField():
+                    continue
+                case AggregatedField():
+                    r.append(
+                        f"{field.get_expression(combinator='State')} AS {cls.quote_name(field.name)}"
+                    )
+                case _:
+                    r.append(f"{cls.quote_name(field.name)} ")
+                    group_by.append(cls.quote_name(field.name))
         r = [",\n".join(r)]
         r.append(f"FROM {cls.Meta.view_table_source} ")
         r.append(f"GROUP BY {','.join(group_by)} ")

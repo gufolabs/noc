@@ -200,9 +200,11 @@ class Script(BaseGetLLDPNeighbors[GenericHostProfile]):
 
 def trim_str(v: bytes | str) -> str:
     """Convert to string and stip trailing zeroes."""
-    if isinstance(v, str):
-        return v.rstrip("\x00")
-    if isinstance(v, bytes):
-        return v.rstrip(b"\x00").decode()
-    msg = "value must be bytes or str"
-    raise ValueError(msg)
+    match v:
+        case str():
+            return v.rstrip("\x00")
+        case bytes():
+            return v.rstrip(b"\x00").decode()
+        case _:
+            msg = "value must be bytes or str"
+            raise ValueError(msg)

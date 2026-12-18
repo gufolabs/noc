@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -124,10 +124,11 @@ class ManagedObjectLoader(BaseLoader):
                 continue
             # elif isinstance(v, list):
             #     v = ";".join(v)
-            if isinstance(v, enum.Enum):
-                continue
-            if isinstance(v, (Document, Model)):
-                v = v.id
+            match v:
+                case enum.Enum():
+                    continue
+                case Document() | Model():
+                    v = v.id
             data[k] = str(v)
         address = data.pop("address")
         register(

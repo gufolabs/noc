@@ -16,11 +16,13 @@ def smart_bytes(s: bytes | str | SupportsStr, encoding: str = DEFAULT_ENCODING) 
     """
     Convert strings to bytes when necessary
     """
-    if isinstance(s, bytes):
-        return s
-    if isinstance(s, str):
-        return s.encode(encoding)
-    return str(s).encode(encoding)
+    match s:
+        case bytes():
+            return s
+        case str():
+            return s.encode(encoding)
+        case _:
+            return str(s).encode(encoding)
 
 
 def smart_text(
@@ -29,8 +31,10 @@ def smart_text(
     """
     Convert bytes to string when necessary
     """
-    if isinstance(s, str):
-        return s
-    if isinstance(s, bytes):
-        return s.decode(encoding, errors=errors)
-    return str(s)
+    match s:
+        case str():
+            return s
+        case bytes():
+            return s.decode(encoding, errors=errors)
+        case _:
+            return str(s)
