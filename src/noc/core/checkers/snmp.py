@@ -193,13 +193,14 @@ class SNMPProtocolChecker(BaseChecker):
             "timeout": timeout or cls.SNMP_TIMEOUT_SEC,
             # "tos": self.script.tos,
         }
-        if isinstance(cred, SNMPCredential):
-            config["community"] = cred.snmp_ro
-            config["version"] = SnmpVersion.v2c
-        elif isinstance(cred, SNMPv3Credential):
-            config["user"] = cls.get_snmpv3_user(cred)
-            config["version"] = SnmpVersion.v3
-            # config["engine_id"] = self._get_engine_id()
+        match cred:
+            case SNMPCredential():
+                config["community"] = cred.snmp_ro
+                config["version"] = SnmpVersion.v2c
+            case SNMPv3Credential():
+                config["user"] = cls.get_snmpv3_user(cred)
+                config["version"] = SnmpVersion.v3
+                # config["engine_id"] = self._get_engine_id()
         return config
 
     async def check_oids(

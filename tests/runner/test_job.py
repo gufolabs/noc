@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Job tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -185,10 +185,11 @@ class RunnerWrapper(Runner):
 
 
 def get_scenario_id(x) -> str:
-    if isinstance(x, JobRequest):
-        return str(x.description)
-    if isinstance(x, dict):
-        return x["root"].name
+    match x:
+        case JobRequest():
+            return str(x.description)
+        case dict():
+            return x["root"].name
 
 
 @pytest.mark.parametrize(

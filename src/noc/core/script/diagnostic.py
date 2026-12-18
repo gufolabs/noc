@@ -44,15 +44,18 @@ class SNMPSuggestsDiagnostic:
             if not s.is_match(labels):
                 continue
             for c in s.credentials:
-                if isinstance(c, SNMPCredential):
-                    r += [
-                        Check(name=Protocol.SNMPv1.config.check, address=address, credential=c),
-                        Check(name=Protocol.SNMPv2c.config.check, address=address, credential=c),
-                    ]
-                elif isinstance(c, SNMPv3Credential):
-                    r.append(
-                        Check(name=Protocol.SNMPv3.config.check, address=address, credential=c)
-                    )
+                match c:
+                    case SNMPCredential():
+                        r += [
+                            Check(name=Protocol.SNMPv1.config.check, address=address, credential=c),
+                            Check(
+                                name=Protocol.SNMPv2c.config.check, address=address, credential=c
+                            ),
+                        ]
+                    case SNMPv3Credential():
+                        r.append(
+                            Check(name=Protocol.SNMPv3.config.check, address=address, credential=c)
+                        )
         yield tuple(r)
 
     def get_check_status(

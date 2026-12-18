@@ -243,14 +243,15 @@ class SNMP:
             raise NotImplementedError(msg)
 
         oid_map = {}
-        if isinstance(oids, str):
-            oids = [oids]
-        elif isinstance(oids, dict):
-            oid_map = {oids[k]: k for k in oids}
-            oids = list(oids.values())
-        else:
-            msg = "oids must be either string or dict"
-            raise ValueError(msg)
+        match oids:
+            case str():
+                oids = [oids]
+            case dict():
+                oid_map = {oids[k]: k for k in oids}
+                oids = list(oids.values())
+            case _:
+                msg = "oids must be either string or dict"
+                raise ValueError(msg)
         if display_hints is None:
             display_hints = self._get_display_hints()
 

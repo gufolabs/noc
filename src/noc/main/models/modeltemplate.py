@@ -471,16 +471,17 @@ class ModelTemplate(Document):
         """Get param from Resource Model"""
         r = []
         for field in self.model_instance._meta.fields:
-            if isinstance(field, ForeignKey):
-                mid = get_model_id(field.remote_field.model)
-            elif isinstance(field, DocumentReferenceField):
-                mid = (
-                    get_model_id(field.document)
-                    if not isinstance(field.document, str)
-                    else field.document
-                )
-            else:
-                mid = None
+            match field:
+                case ForeignKey():
+                    mid = get_model_id(field.remote_field.model)
+                case DocumentReferenceField():
+                    mid = (
+                        get_model_id(field.document)
+                        if not isinstance(field.document, str)
+                        else field.document
+                    )
+                case _:
+                    mid = None
             r.append(ParamItem(name=field.name, model_id=mid))
         return r
 
