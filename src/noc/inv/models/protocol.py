@@ -35,6 +35,7 @@ from mongoengine.queryset.base import NULLIFY
 
 # NOC modules
 from noc.core.bi.decorator import bi_sync
+from noc.core.collection.config import CollectionConfig
 from noc.core.discriminator import (
     LambdaDiscriminator,
     OduDiscriminator,
@@ -192,9 +193,12 @@ class Protocol(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": ["code"],
-        "json_collection": "inv.protocols",
-        "json_unique_fields": ["code", "uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.protocols",
+        unique_fields=["code", "uuid"],
+    )
 
     name = StringField()
     code = StringField(unique=True, required=True)
@@ -263,7 +267,7 @@ class Protocol(Document):
         r = {
             "name": self.name,
             "code": self.code,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "technology__name": self.technology.name,

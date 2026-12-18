@@ -21,6 +21,7 @@ from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
@@ -83,9 +84,12 @@ class MeasurementUnits(Document):
         "collection": "measurementunits",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.measurementunits",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.measurementunits",
+        unique_fields=["name"],
+    )
 
     # Unique units name
     name = StringField(unique=True, required=True)
@@ -141,7 +145,7 @@ class MeasurementUnits(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "code": self.code,
             "label": self.label,

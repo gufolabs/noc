@@ -20,6 +20,7 @@ from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
@@ -45,9 +46,13 @@ class AlarmSeverity(Document):
         "strict": False,
         "auto_create_index": False,
         "indexes": ["severity", "code"],
-        "json_collection": "fm.alarmseverities",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.alarmseverities",
+        unique_fields=["name"],
+    )
+
     name = StringField(required=True, unique=True)
     uuid = UUIDField(binary=True)
     description = StringField(required=False)
@@ -145,7 +150,7 @@ class AlarmSeverity(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "description": self.description,
                 "severity": self.severity,

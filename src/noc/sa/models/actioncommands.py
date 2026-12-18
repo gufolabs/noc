@@ -24,6 +24,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -94,10 +95,14 @@ class ActionCommands(Document):
         "collection": "actioncommands",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.actioncommands",
-        "json_depends_on": ["sa.actions", "sa.profiles"],
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.actioncommands",
+        depends_on=["sa.actions", "sa.profiles"],
+        unique_fields=["name"],
+    )
+
     name = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True)
     action: Action = ReferenceField(Action, required=True)
@@ -134,7 +139,7 @@ class ActionCommands(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "action__name": self.action.name,
             "description": self.description,

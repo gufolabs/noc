@@ -34,6 +34,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
@@ -154,8 +155,12 @@ class Action(Document):
         "collection": "actions",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.actions",
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.actions",
+    )
+
     uuid = UUIDField(unique=True)
     name = StringField(unique=True, required=True)
     label = StringField()
@@ -194,7 +199,7 @@ class Action(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "label": self.label,
             "description": self.description,

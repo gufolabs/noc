@@ -37,6 +37,7 @@ from noc.core.bi.decorator import bi_sync
 from noc.core.cdag.node.composeprobe import ComposeProbeNodeConfig
 from noc.core.cdag.node.probe import ProbeNodeConfig
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.defer import call_later
 from noc.core.expr import get_vars
 from noc.core.model.decorator import on_delete_check, on_save
@@ -111,10 +112,13 @@ class MetricType(Document):
         "collection": "metrictypes",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.metrictypes",
-        "json_depends_on": ["pm.metricscopes"],
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.metrictypes",
+        depends_on=["pm.metricscopes"],
+        unique_fields=["name"],
+    )
 
     # Metric type name, i.e. Interface | Load | In
     name = StringField(unique=True, required=True)
@@ -178,7 +182,7 @@ class MetricType(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "scope__name": self.scope.name,
             "field_name": self.field_name,

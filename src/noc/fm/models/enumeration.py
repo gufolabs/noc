@@ -13,6 +13,7 @@ from mongoengine.document import Document
 from mongoengine.fields import DictField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -22,9 +23,12 @@ class Enumeration(Document):
         "collection": "enumerations",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.enumerations",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.enumerations",
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -40,7 +44,7 @@ class Enumeration(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "values": self.values,
             },

@@ -39,6 +39,7 @@ from pymongo import UpdateMany
 
 # NOC modules
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
@@ -162,8 +163,6 @@ class Label(Document):
         "collection": "labels",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "main.labels",
-        "json_unique_fields": ["name"],
         "indexes": [
             "name",
             "allow_models",
@@ -180,6 +179,11 @@ class Label(Document):
             ),
         ],
     }
+
+    _json_collection = CollectionConfig(
+        name="main.labels",
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -234,7 +238,7 @@ class Label(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "bg_color1": self.bg_color1,

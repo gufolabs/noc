@@ -27,6 +27,7 @@ from noc.core.adapters.base import (
     StringListParameter,
     StringParameter,
 )
+from noc.core.collection.config import CollectionConfig
 from noc.core.copy import deep_copy
 from noc.core.escape import json_escape as q
 from noc.core.path import safe_json_path
@@ -116,9 +117,12 @@ class ModelInterface(Document):
         "collection": "modelinterfaces",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.modelinterfaces",
-        "json_unique_fields": ["uuid", "name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.modelinterfaces",
+        unique_fields=["uuid", "name"],
+    )
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -162,7 +166,7 @@ class ModelInterface(Document):
         r = [
             "{",
             f'    "name": "{q(self.name)}",',
-            f'    "$collection": "{self._meta["json_collection"]}",',
+            f'    "$collection": "{self._json_collection.name}",',
             f'    "uuid": "{self.uuid!s}",',
             f'    "description": "{q(self.description)}",',
             '    "attrs": [',

@@ -20,6 +20,7 @@ from mongoengine.fields import IntField, StringField, UUIDField
 from pymongo import ReadPreference
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -68,10 +69,13 @@ class ProfileCheckRule(Document):
         "collection": "profilecheckrules",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.profilecheckrules",
-        "json_depends_on": ["sa.profiles"],
-        "json_unique_fields": ["uuid", "name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.profilecheckrules",
+        depends_on=["sa.profiles"],
+        unique_fields=["uuid", "name"],
+    )
 
     name = StringField(required=True, unique=True)
     uuid = UUIDField(required=True, unique=True)
@@ -108,7 +112,7 @@ class ProfileCheckRule(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "preference": self.preference,

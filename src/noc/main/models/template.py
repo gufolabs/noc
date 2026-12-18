@@ -20,6 +20,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.mx import MessageType
@@ -74,11 +75,10 @@ class Template(NOCModel):
         db_table = "main_template"
         ordering = ["name"]
 
-    _json_collection = {
-        "collection": "templates",
-        "json_collection": "main.templates",
-        "json_unique_fields": ["name"],
-    }
+    _json_collection = CollectionConfig(
+        name="main.templates",
+        unique_fields=["name"],
+    )
 
     name = models.CharField(unique=True, max_length=128)
     subject = models.TextField(validators=[template_validator])
@@ -104,7 +104,7 @@ class Template(NOCModel):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._json_collection["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "subject": self.subject,
             "body": self.body,

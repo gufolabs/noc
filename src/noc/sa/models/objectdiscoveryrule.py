@@ -32,6 +32,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP, IPv4
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import PlainReferenceField
@@ -222,9 +223,13 @@ class ObjectDiscoveryRule(Document):
         "collection": "objectdiscoveryrules",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.objectdiscoveryrules",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.objectdiscoveryrules",
+        unique_fields=["name"],
+    )
+
     name = StringField(unique=True, required=True)
     description = StringField()
     is_active = BooleanField(default=True)
@@ -394,7 +399,7 @@ class ObjectDiscoveryRule(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "is_active": self.is_active,
             "description": self.description,

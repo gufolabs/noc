@@ -16,6 +16,7 @@ import orjson
 import pytest
 
 # NOC modules
+from noc.core.collection.config import get_collection_config
 from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document
 
 ROOT = Path("collections")
@@ -85,11 +86,7 @@ def test_uuid_unique(name: str) -> None:
 
 def _collection_name(model: DB_MODEL_TYPE) -> str:
     """Return json collection name for the model class."""
-    if is_document(model):
-        # _meta is a plain dict at runtime, TypedDict in stubs
-        return cast("dict[str, Any]", model._meta)["json_collection"]
-    # Django model
-    return cast("Any", model)._json_collection["json_collection"]
+    return get_collection_config(model).name
 
 
 MODELS_BY_COLLECTION: dict[str, DB_MODEL_TYPE] = {
@@ -103,15 +100,9 @@ COLLECTION_POSITION: dict[str, int] = {
 
 
 def _depends_on(model: DB_MODEL_TYPE) -> list[str]:
-    """Return json_depends_on collection names for the model class."""
-    if is_document(model):
-        # Document: _meta is a plain dict at runtime, TypedDict in stubs
-        doc_model: Any = cast("Any", model)
-        meta: Any = cast("dict[str, Any]", doc_model._meta)
-        return list(meta.get("json_depends_on") or [])
-    # Django model
-    jc: Any = cast("Any", model)._json_collection
-    return list(jc.get("json_depends_on") or [])
+    """Return depends_on collection names for the model class."""
+    cfg = get_collection_config(model)
+    return cfg.depends_on or []
 
 
 @pytest.mark.parametrize("name", list(MODELS_BY_COLLECTION), ids=str)
@@ -119,7 +110,7 @@ def test_collection_order(name: str) -> None:
     """
     COLLECTIONS must be a valid topological order.
 
-    Each json_depends_on entry of a collection must reference a known
+    Each depends_on entry of a collection must reference a known
     collection positioned earlier in COLLECTIONS, so that referenced
     records are synchronized first.
     """
@@ -131,22 +122,34 @@ def test_collection_order(name: str) -> None:
         )
 
 
+@pytest.mark.parametrize("model_path", COLLECTIONS, ids=str)
+def test_collection_config_declared(model_path: str) -> None:
+    """
+    Every model in COLLECTIONS must declare _json_collection.
+
+    Missing configuration breaks collection synchronization
+    (BaseCollection fail-fast), so catch it here per model.
+    """
+    cfg = get_collection_config(get_model(model_path))
+    assert cfg.name
+
+
 def _unique_constraints(model: DB_MODEL_TYPE) -> list[tuple[str, ...]]:
     """
     Return unique constraints of the model as field name tuples.
 
-    Includes json_unique_fields and individually unique fields.
+    Includes unique_fields of the collection configuration and
+    individually unique fields.
     """
+    cfg = get_collection_config(model)
     if is_document(model):
-        meta: Any = model._meta
         fields: Any = model._fields
-        keys: list[str | tuple[str, ...]] = list(meta.get("json_unique_fields") or [])
+        keys: list[str | tuple[str, ...]] = list(cfg.unique_fields or [])
         keys.extend(n for n, f in fields.items() if getattr(f, "unique", False))
     else:
-        jc: Any = model._json_collection
-        keys = list(jc.get("json_unique_fields", []))
+        keys = list(cfg.unique_fields or [])
         keys.extend(f.name for f in model._meta.local_fields if f.unique)
-    # Deduplicate (json_unique_fields and unique=True may overlap)
+    # Deduplicate (unique_fields and unique=True may overlap)
     return list(dict.fromkeys(k if isinstance(k, tuple) else (k,) for k in keys))
 
 

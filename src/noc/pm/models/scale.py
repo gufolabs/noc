@@ -21,6 +21,7 @@ from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -43,9 +44,12 @@ class Scale(Document):
         "collection": "scales",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.scales",
-        "json_unique_fields": ["name", "code"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.scales",
+        unique_fields=["name", "code"],
+    )
 
     # Unique units name
     name = StringField(unique=True, required=True)
@@ -86,7 +90,7 @@ class Scale(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "code": self.code,
             "label": self.label,

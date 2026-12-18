@@ -13,6 +13,7 @@ from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -22,9 +23,13 @@ class MIBPreference(Document):
         "collection": "mibpreferences",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.mibpreferences",
-        "json_unique_fields": ["mib", "uuid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.mibpreferences",
+        unique_fields=["mib", "uuid"],
+    )
+
     mib = StringField(required=True, unique=True)
     preference = IntField(required=True, unique=True)  # The less the better
     uuid = UUIDField(binary=True)
@@ -39,7 +44,7 @@ class MIBPreference(Document):
         return to_json(
             {
                 "mib": self.mib,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "preference": self.preference,
             },

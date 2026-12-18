@@ -20,6 +20,7 @@ from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -35,8 +36,12 @@ class Layer(Document):
         "collection": "layers",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "gis.layers",
     }
+
+    _json_collection = CollectionConfig(
+        name="gis.layers",
+    )
+
     name = StringField(unique=True, required=True)
     code = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True, binary=True)
@@ -98,7 +103,7 @@ class Layer(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "code": self.code,
             "uuid": str(self.uuid),
             "min_zoom": self.min_zoom,

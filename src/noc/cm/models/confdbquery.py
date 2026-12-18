@@ -20,6 +20,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, IntParameter, StringParameter
+from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
@@ -77,9 +78,12 @@ class ConfDBQuery(Document):
         "collection": "confdbqueries",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "cm.confdbqueries",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="cm.confdbqueries",
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -133,7 +137,7 @@ class ConfDBQuery(Document):
     def to_json(self) -> str:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "source": self.source,
             "params": [p.to_json() for p in self.params],

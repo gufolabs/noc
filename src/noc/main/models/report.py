@@ -33,6 +33,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
+from noc.core.collection.config import CollectionConfig
 from noc.core.datasources.base import data_source_loader
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
@@ -236,9 +237,12 @@ class Report(Document):
         "collection": "reports",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "main.reports",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="main.reports",
+        unique_fields=["name"],
+    )
 
     # Report name
     name = StringField(required=True, unique=True)
@@ -303,7 +307,7 @@ class Report(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "description": self.description,
             "code": self.code,

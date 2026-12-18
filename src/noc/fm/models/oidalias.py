@@ -13,6 +13,7 @@ from mongoengine.document import Document
 from mongoengine.fields import StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -22,9 +23,12 @@ class OIDAlias(Document):
         "collection": "oidaliases",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.oidaliases",
-        "json_unique_fields": ["rewrite_oid"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.oidaliases",
+        unique_fields=["rewrite_oid"],
+    )
 
     rewrite_oid = StringField(unique=True)
     to_oid = StringField()
@@ -65,7 +69,7 @@ class OIDAlias(Document):
             "rewrite_oid": self.rewrite_oid,
             "to_oid": self.to_oid,
             "uuid": self.uuid,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
         }
         if self.description:
             r["description"] = self.description

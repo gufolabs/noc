@@ -25,6 +25,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
@@ -117,9 +118,12 @@ class ThresholdProfile(Document):
         "collection": "thresholdprofiles",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.thresholdprofiles",
-        "json_unique_fields": ["uuid", "name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.thresholdprofiles",
+        unique_fields=["uuid", "name"],
+    )
 
     name = StringField(unique=True, required=True)
     # Global ID
@@ -181,7 +185,7 @@ class ThresholdProfile(Document):
         return to_json(
             {
                 "name": self.name,
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "uuid": str(self.uuid),
                 "description": self.description,
                 "umbrella_filter_handler__handler": self.umbrella_filter_handler.handler,

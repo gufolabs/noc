@@ -35,6 +35,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.defer import defer
 from noc.core.diagnostic.hub import ALARM_DIAG, SA_DIAG
 from noc.core.diagnostic.types import DiagnosticConfig, DiagnosticState
@@ -102,10 +103,14 @@ class State(Document):
         "indexes": [{"fields": ["workflow", "name"], "unique": True}, "labels"],
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "wf.states",
-        "json_depends_on": ["wf.workflows"],
-        "json_unique_fields": [("workflow", "name")],
     }
+
+    _json_collection = CollectionConfig(
+        name="wf.states",
+        depends_on=["wf.workflows"],
+        unique_fields=[("workflow", "name")],
+    )
+
     workflow: Workflow = PlainReferenceField(Workflow)
     name = StringField()
     uuid = UUIDField(binary=True)
@@ -164,7 +169,7 @@ class State(Document):
             "workflow__name": self.workflow.name,
             "name": self.name,
             "uuid": self.uuid,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "is_default": self.is_default,
             "is_productive": self.is_productive,
             "is_wiping": self.is_wiping,

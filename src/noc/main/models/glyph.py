@@ -20,6 +20,7 @@ from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -43,8 +44,12 @@ class Glyph(Document):
         "collection": "glyphs",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "main.glyphs",
     }
+
+    _json_collection = CollectionConfig(
+        name="main.glyphs",
+    )
+
     name = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True, binary=True)
     code = IntField(unique=True)
@@ -63,7 +68,7 @@ class Glyph(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": str(self.uuid),
             "code": self.code,
         }

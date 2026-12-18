@@ -35,6 +35,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
@@ -146,10 +147,13 @@ class AlarmClass(Document):
         "collection": "alarmclasses",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.alarmclasses",
-        "json_depends_on": ["fm.alarmseverities"],
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.alarmclasses",
+        depends_on=["fm.alarmseverities"],
+        unique_fields=["name"],
+    )
 
     name = StringField(required=True, unique=True)
     uuid = UUIDField(binary=True)
@@ -301,7 +305,7 @@ class AlarmClass(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "is_unique": self.is_unique,
             "is_ephemeral": self.is_ephemeral,

@@ -16,6 +16,7 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.mac import MAC
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -54,9 +55,12 @@ class MACBlacklist(Document):
         "collection": "macblacklist",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.macblacklist",
-        "json_depends_on": ["inv.vendors", "inv.platforms"],
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.macblacklist",
+        depends_on=["inv.vendors", "inv.platforms"],
+    )
 
     name = StringField(unique=True, required=True)
     # Unique id
@@ -83,7 +87,7 @@ class MACBlacklist(Document):
     def to_json(self) -> str:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "from_mac": self.from_mac,
             "to_mac": self.to_mac,

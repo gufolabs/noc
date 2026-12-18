@@ -13,6 +13,7 @@ from mongoengine.document import Document
 from mongoengine.fields import StringField, UUIDField
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -26,9 +27,13 @@ class MIBAlias(Document):
         "collection": "mibaliases",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.mibaliases",
-        "json_unique_fields": ["rewrite_mib"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.mibaliases",
+        unique_fields=["rewrite_mib"],
+    )
+
     rewrite_mib = StringField(unique=True)
     to_mib = StringField()
     uuid = UUIDField(binary=True)
@@ -59,7 +64,7 @@ class MIBAlias(Document):
     def to_json(self) -> str:
         return to_json(
             {
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "rewrite_mib": self.rewrite_mib,
                 "to_mib": self.to_mib,
                 "uuid": self.uuid,

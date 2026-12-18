@@ -34,6 +34,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.escape import json_escape as q
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
@@ -182,10 +183,14 @@ class EventClass(Document):
         "collection": "eventclasses",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "fm.eventclasses",
-        "json_depends_on": ["fm.alarmclasses"],
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="fm.eventclasses",
+        depends_on=["fm.alarmclasses"],
+        unique_fields=["name"],
+    )
+
     name = StringField(required=True, unique=True)
     uuid = UUIDField(binary=True)
     description = StringField(required=False)
@@ -295,7 +300,7 @@ class EventClass(Document):
         c = self
         r = ["{"]
         r.append(f'    "name": "{q(c.name)}",')
-        r.append(f'    "$collection": "{self._meta["json_collection"]}",')
+        r.append(f'    "$collection": "{self._json_collection.name}",')
         r.append(f'    "uuid": "{c.uuid}",')
         if c.description:
             r.append(f'    "description": "{q(c.description)}",')

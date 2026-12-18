@@ -40,6 +40,7 @@ from noc.core.adapters.base import (
 from noc.core.cdag.factory.config import GraphConfig, InputItem, NodeItem
 from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn, get_vars
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
@@ -172,9 +173,13 @@ class MetricAction(Document):
         "collection": "metricactions",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "pm.metricactions",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="pm.metricactions",
+        unique_fields=["name"],
+    )
+
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
@@ -232,7 +237,7 @@ class MetricAction(Document):
     def json_data(self) -> dict[str, Any]:
         r = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "params": [p.json_data for p in self.params],
             "compose_inputs": [ci.json_data for ci in self.compose_inputs],

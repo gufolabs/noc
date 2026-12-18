@@ -29,6 +29,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.channel.types import ChannelKind, ChannelTopology
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -84,8 +85,11 @@ class TechDomain(Document):
         "collection": "techdomains",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "inv.techdomains",
     }
+
+    _json_collection = CollectionConfig(
+        name="inv.techdomains",
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -133,7 +137,7 @@ class TechDomain(Document):
     def json_data(self) -> dict[str, Any]:
         r: dict[str, Any] = {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "code": self.code,
         }

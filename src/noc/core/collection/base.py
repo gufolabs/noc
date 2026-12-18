@@ -37,6 +37,7 @@ from pymongo.collection import Collection as PymongoCollection
 
 # NOC modules
 from noc.config import config
+from noc.core.collection.config import get_collection_config
 from noc.core.comp import smart_bytes
 from noc.core.fileutils import safe_rewrite
 from noc.core.model.base import NOCModel
@@ -142,6 +143,8 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         if not cls._MODELS:
             for c in COLLECTIONS:
                 cm = get_model(c)
+                # Fail fast on models without collection configuration
+                get_collection_config(cm)
                 cls._MODELS[cls.create(cm).name] = cm
         return cls._MODELS
 
@@ -616,14 +619,14 @@ class ModelCollection(BaseCollection[type[NOCModel]]):
 
     @classmethod
     def get_collection_name(cls, model: type[NOCModel]) -> str:
-        return model._json_collection["json_collection"]
+        return get_collection_config(model).name
 
     def get_fields(self, model: DB_MODEL_TYPE | None = None) -> dict[str, Any]:
         m = cast("type[NOCModel]", model or self.model)
         return {field.name: field.__class__ for field in m._meta.local_fields}
 
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
-        return self.model._json_collection.get("json_unique_fields", [])
+        return get_collection_config(self.model).unique_fields or []
 
     def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
         self.objects.bulk_create(objs, batch_size=1000)
@@ -636,23 +639,18 @@ class DocumentCollection(BaseCollection[type[Document]]):
 
     @classmethod
     def get_collection_name(cls, model: type[Document]) -> str:
-        # _meta is a plain dict at runtime, TypedDict in stubs
-        return cast("dict[str, Any]", model._meta)["json_collection"]
+        return get_collection_config(model).name
 
     def __init__(self, model: type[Document], stdout: TextIO | None = None) -> None:
         super().__init__(model, stdout)
-        # json_api_version is declared as int, model meta may hold str
-        self._api_version = cast(
-            "int | str", model._meta.get("json_api_version", self.DEFAULT_API_VERSION)
-        )
+        self._api_version = self.DEFAULT_API_VERSION
 
     def get_fields(self, model: DB_MODEL_TYPE | None = None) -> dict[str, Any]:
         m = model or self.model
         return m._fields
 
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
-        # _meta is a plain dict at runtime, TypedDict in stubs
-        return cast("dict[str, Any]", self.model._meta).get("json_unique_fields", [])
+        return get_collection_config(self.model).unique_fields or []
 
     def bulk_create_objects(self, objs: list[DB_MODEL_INSTANCE]) -> None:
         # Insert skips per-record save, apply model-level field computation (e.g. full_name)

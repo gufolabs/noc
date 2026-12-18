@@ -22,6 +22,7 @@ from mongoengine.fields import LongField, StringField, UUIDField
 # NOC modules
 from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -48,9 +49,13 @@ class Profile(Document):
         "collection": "profiles",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.profiles",
-        "json_unique_fields": ["name"],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.profiles",
+        unique_fields=["name"],
+    )
+
     name = StringField(unique=True, required=True)
     description = StringField(required=False)
     # Global ID
@@ -84,7 +89,7 @@ class Profile(Document):
     def to_json(self) -> str:
         return to_json(
             {
-                "$collection": self._meta["json_collection"],
+                "$collection": self._json_collection.name,
                 "name": self.name,
                 "uuid": self.uuid,
                 "description": self.description,

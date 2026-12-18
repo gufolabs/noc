@@ -38,6 +38,7 @@ from noc.core.bi.decorator import bi_sync
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeItem
 from noc.core.change.policy import REACTION_MODELS
+from noc.core.collection.config import CollectionConfig
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check, tree
 from noc.core.models.cfgactions import ActionType
@@ -265,11 +266,14 @@ class ReactionRule(Document):
         "collection": "reactionrules",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "sa.eventreactionrules",
-        "json_depends_on": ["inv.capabilities", "fm.alarmclasses"],
-        "json_unique_fields": ["name"],
         "indexes": [("is_active", "object_model", "conditions")],
     }
+
+    _json_collection = CollectionConfig(
+        name="sa.eventreactionrules",
+        depends_on=["inv.capabilities", "fm.alarmclasses"],
+        unique_fields=["name"],
+    )
 
     name = StringField(unique=True, required=True)
     description = StringField()

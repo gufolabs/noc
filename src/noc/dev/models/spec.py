@@ -27,6 +27,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.collection.config import CollectionConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -61,9 +62,12 @@ class Spec(Document):
         "collection": "specs",
         "strict": False,
         "auto_create_index": False,
-        "json_collection": "dev.specs",
-        "json_depends_on": ["dev.quiz"],
     }
+
+    _json_collection = CollectionConfig(
+        name="dev.specs",
+        depends_on=["dev.quiz"],
+    )
 
     name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
@@ -95,7 +99,7 @@ class Spec(Document):
     def json_data(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "$collection": self._meta["json_collection"],
+            "$collection": self._json_collection.name,
             "uuid": str(self.uuid),
             "description": self.description,
             "revision": self.revision,
