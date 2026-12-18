@@ -196,7 +196,7 @@ class AlarmRule(Document):
         "indexes": ["match.labels", ("match.alarm_class", "match.labels")],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     is_active = BooleanField(default=True)
     match = EmbeddedDocumentListField(Match)

@@ -496,7 +496,7 @@ class ObjectModel(Document):
         "json_depends_on": ["inv.vendors", "inv.connectionrules", "pm.measurementunits"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     short_label = StringField(required=False)

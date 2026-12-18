@@ -33,7 +33,7 @@ id_lock = Lock()
 class AllocationGroup(Document):
     meta = {"collection": "allocationgroups", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Labels
     labels = ListField(StringField())

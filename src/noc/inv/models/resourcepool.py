@@ -61,7 +61,7 @@ class ResourcePool(Document):
     }
 
     # Poole name
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Resource type ?general
     type = StringField(

@@ -51,7 +51,7 @@ class Profile(Document):
         "json_collection": "sa.profiles",
         "json_unique_fields": ["name"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField(required=False)
     # Global ID
     uuid = UUIDField(binary=True)

@@ -39,7 +39,7 @@ id_lock = Lock()
 class SubscriberProfile(Document):
     meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     style = ForeignKeyField(Style, required=False)
     workflow = PlainReferenceField(Workflow)

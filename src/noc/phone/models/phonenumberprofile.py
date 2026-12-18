@@ -32,7 +32,7 @@ id_lock = Lock()
 class PhoneNumberProfile(Document):
     meta = {"collection": "phonenumberprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     style = ForeignKeyField(Style)
     workflow = PlainReferenceField(Workflow)

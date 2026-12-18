@@ -81,7 +81,7 @@ class ConfDBQuery(Document):
         "json_unique_fields": ["name"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     source = StringField()

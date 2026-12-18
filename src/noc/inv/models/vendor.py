@@ -55,7 +55,7 @@ class Vendor(Document):
         "json_unique_fields": ["name", "code"],
     }
     # Short vendor name, included as first part of platform
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Full vendor name
     full_name = StringField()
     # Unique id

@@ -353,7 +353,7 @@ class ServiceProfile(Document):
         "auto_create_index": False,
         "indexes": ["labels"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Jinja2 service label template
     card_title_template = StringField()

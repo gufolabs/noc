@@ -120,7 +120,7 @@ class ModelInterface(Document):
         "json_unique_fields": ["uuid", "name"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     attrs = EmbeddedDocumentListField(ModelInterfaceAttr)
     uuid = UUIDField(binary=True)

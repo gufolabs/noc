@@ -48,7 +48,7 @@ class IfDescPatterns(Document):
         "strict": False,
         "auto_create_index": False,
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     resolve_remote_port_by_object = BooleanField(default=False)
     patterns = EmbeddedDocumentListField(IfDescPatternRule)

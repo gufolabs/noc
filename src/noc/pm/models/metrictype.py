@@ -117,7 +117,7 @@ class MetricType(Document):
     }
 
     # Metric type name, i.e. Interface | Load | In
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Global ID
     uuid = UUIDField(binary=True)
     # Metric scope reference

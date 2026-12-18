@@ -37,8 +37,8 @@ class Layer(Document):
         "auto_create_index": False,
         "json_collection": "gis.layers",
     }
-    name = StringField(unique=True)
-    code = StringField(unique=True)
+    name = StringField(unique=True, required=True)
+    code = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True, binary=True)
     description = StringField(required=False)
     # Visibility

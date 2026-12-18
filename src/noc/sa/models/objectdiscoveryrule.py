@@ -225,7 +225,7 @@ class ObjectDiscoveryRule(Document):
         "json_collection": "sa.objectdiscoveryrules",
         "json_unique_fields": ["name"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     is_active = BooleanField(default=True)
     # Global ID

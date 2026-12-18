@@ -87,7 +87,7 @@ class ConnectionType(Document):
         "json_unique_fields": ["name", "uuid"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_builtin = BooleanField(default=False)
     description = StringField()
     # Type extends another type, if not null

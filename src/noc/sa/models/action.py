@@ -157,7 +157,7 @@ class Action(Document):
         "json_collection": "sa.actions",
     }
     uuid = UUIDField(unique=True)
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     label = StringField()
     description = StringField()
     access_level = IntField(default=15)

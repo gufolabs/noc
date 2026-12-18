@@ -121,7 +121,7 @@ class RemoteSystem(Document):
         "indexes": ["remote_collectors_policy"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     handler = StringField()
     # Environment variables
@@ -296,8 +296,8 @@ class RemoteSystem(Document):
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"main.RemoteSystem::{self.bi_id}"
 
-    def get_portmapper(self) -> BasePortMapper:
-        """Getting portmapper functions"""
+    def get_portmapper(self) -> type[BasePortMapper] | None:
+        """Return the portmapper class"""
         p_name = self.portmapper_name or self.name
         return portmapper_loader.get(p_name)
 

@@ -121,7 +121,7 @@ class ThresholdProfile(Document):
         "json_unique_fields": ["uuid", "name"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Global ID
     uuid = UUIDField(binary=True, unique=True)
     description = StringField()

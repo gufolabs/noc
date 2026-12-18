@@ -65,7 +65,7 @@ class L2DomainProfile(Document):
         "indexes": ["labels"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # L2Domain workflow
     workflow = PlainReferenceField(Workflow)

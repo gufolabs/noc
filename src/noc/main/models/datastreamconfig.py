@@ -39,7 +39,7 @@ class DSFormat(EmbeddedDocument):
 class DataStreamConfig(Document):
     meta = {"collection": "datastreamconfigs", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     formats = EmbeddedDocumentListField(DSFormat)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)

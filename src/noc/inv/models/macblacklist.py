@@ -58,7 +58,7 @@ class MACBlacklist(Document):
         "json_depends_on": ["inv.vendor", "inv.platform"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Unique id
     uuid = UUIDField(binary=True)
     from_mac = StringField()

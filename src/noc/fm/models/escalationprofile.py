@@ -248,7 +248,7 @@ class EscalationProfile(Document):
 
     meta = {"collection": "escalationprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     escalation_policy = EnumField(EscalationPolicy, default=EscalationPolicy.ROOT)
     #     choices=["never", "rootfirst", "root", "alwaysfirst", "always"], default="root"

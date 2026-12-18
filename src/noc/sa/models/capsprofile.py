@@ -83,7 +83,7 @@ class CapsSettings(EmbeddedDocument):
 class CapsProfile(Document):
     meta = {"collection": "capsprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Enable snmp protocol discovery
     enable_snmp = BooleanField(default=True)

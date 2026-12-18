@@ -77,7 +77,7 @@ class Workflow(Document):
         "json_collection": "wf.workflows",
         "json_unique_fields": ["name"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     is_active = BooleanField()
     description = StringField()

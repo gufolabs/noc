@@ -32,7 +32,7 @@ class MaintenanceType(Document):
         "legacy_collections": ["noc.maintainancetype"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     suppress_alarms = BooleanField()
     card_template = StringField()

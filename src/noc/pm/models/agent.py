@@ -106,7 +106,7 @@ class Agent(DocumentCapsMixin, Document):
         "indexes": ["serial", "ip.ip", "mac.mac", "labels", "effective_labels"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     profile: AgentProfile = PlainReferenceField(
         AgentProfile, default=AgentProfile.get_default_profile

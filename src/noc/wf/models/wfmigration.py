@@ -50,7 +50,7 @@ class WFMigration(Document):
         "json_collection": "wf.wfmigrations",
         "json_unique_fields": ["name"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     migrations = EmbeddedDocumentListField(MigrationItem)

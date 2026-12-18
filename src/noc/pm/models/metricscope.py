@@ -124,7 +124,7 @@ class MetricScope(Document):
         "json_unique_fields": ["name"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     # Database table name
     table_name = StringField()

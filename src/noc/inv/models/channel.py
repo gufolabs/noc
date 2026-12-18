@@ -74,7 +74,7 @@ class Channel(Document):
         "indexes": ["effective_labels"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     parent = PlainReferenceField("self", allow_blank=True)
     tech_domain = PlainReferenceField(TechDomain)
     description = StringField()

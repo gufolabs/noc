@@ -64,7 +64,7 @@ class MatchRule(EmbeddedDocument):
 class ASProfile(Document):
     meta = {"collection": "asprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     style = ForeignKeyField(Style, required=False)
     validation_policy = StringField(

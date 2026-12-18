@@ -181,7 +181,7 @@ class Label(Document):
         ],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     bg_color1 = IntField(default=0x000000)

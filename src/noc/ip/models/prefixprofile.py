@@ -69,7 +69,7 @@ class PoolItem(EmbeddedDocument):
 class PrefixProfile(Document):
     meta = {"collection": "prefixprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Enable nested Address discovery
     # via ARP cache
