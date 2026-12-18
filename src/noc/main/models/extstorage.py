@@ -35,7 +35,7 @@ id_lock = Lock()
 class ExtStorage(Document):
     meta = {"collection": "extstorages", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     url = StringField()
     description = StringField()
     type = StringField(

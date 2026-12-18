@@ -49,7 +49,7 @@ id_lock = Lock()
 class AddressProfile(Document):
     meta = {"collection": "addressprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Address workflow
     workflow = PlainReferenceField(

@@ -109,7 +109,7 @@ class SensorProfile(Document):
         ],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     workflow: Workflow = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "inv.Sensor")

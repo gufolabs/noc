@@ -50,7 +50,7 @@ class VLANFilter(Document):
         "indexes": ["include_vlans", "exclude_vlans"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     include_expression = StringField()
     exclude_expression = StringField()

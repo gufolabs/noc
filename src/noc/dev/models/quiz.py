@@ -75,7 +75,7 @@ class Quiz(Document):
         "json_collection": "dev.quiz",
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     revision = IntField(default=1)

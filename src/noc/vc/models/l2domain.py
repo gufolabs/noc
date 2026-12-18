@@ -84,7 +84,7 @@ class L2Domain(Document):
         ],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     profile: L2DomainProfile = PlainReferenceField(
         L2DomainProfile, default=L2DomainProfile.get_default_profile
     )

@@ -42,7 +42,7 @@ class AlarmDiagnosticConfig(Document):
         "indexes": ["alarm_class"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)
     description = StringField()
     alarm_class = ReferenceField(AlarmClass)

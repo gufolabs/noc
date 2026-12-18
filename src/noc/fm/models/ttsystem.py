@@ -50,7 +50,7 @@ CHECK_TT_JOB = "noc.services.escalator.jobs.check_tt.CheckTTJob"
 class TTSystem(Document):
     meta = {"collection": "ttsystem", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField(default=False)
     # Full path to BaseTTSystem instance
     handler = StringField()

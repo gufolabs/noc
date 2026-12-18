@@ -48,11 +48,11 @@ class Scale(Document):
     }
 
     # Unique units name
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Global ID
     uuid = UUIDField(binary=True)
     # Unique addressable code
-    code = StringField(unique=True)
+    code = StringField(unique=True, required=True)
     # Display label
     label = StringField()
     # Exponent base

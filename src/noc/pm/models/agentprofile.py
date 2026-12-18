@@ -31,7 +31,7 @@ id_lock = Lock()
 class AgentProfile(Document):
     meta = {"collection": "agentprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     zk_check_interval = IntField(default=60)
     workflow: Workflow = PlainReferenceField(

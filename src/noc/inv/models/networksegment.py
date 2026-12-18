@@ -85,7 +85,7 @@ class NetworkSegment(Document):
         "indexes": ["parent", "sibling", "adm_domains"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     parent = ReferenceField("self", required=False)
     profile = PlainReferenceField(NetworkSegmentProfile, required=True)
     description = StringField(required=False)

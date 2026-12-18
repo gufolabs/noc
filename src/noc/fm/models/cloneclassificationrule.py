@@ -30,7 +30,7 @@ class CloneClassificationRule(Document):
         "json_depends_on": ["fm.eventclassificationrules"],
     }
 
-    name = fields.StringField(unique=True)
+    name = fields.StringField(unique=True, required=True)
     uuid = fields.UUIDField(binary=True)
     re = fields.StringField(default="^.*$")
     key_re = fields.StringField(default="^.*$")

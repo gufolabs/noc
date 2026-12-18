@@ -98,7 +98,7 @@ class ActionCommands(Document):
         "json_depends_on": ["sa.actions", "sa.profile"],
         "json_unique_fields": ["name"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True)
     action: Action = ReferenceField(Action, required=True)
     description = StringField()

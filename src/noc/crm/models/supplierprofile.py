@@ -35,7 +35,7 @@ id_lock = Lock()
 class SupplierProfile(Document):
     meta = {"collection": "supplierprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     workflow = PlainReferenceField(Workflow)
     style = ForeignKeyField(Style, required=False)

@@ -52,7 +52,7 @@ class InterfaceValidationPolicy(Document):
         "auto_create_index": False,
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     filter_query = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(InterfaceValidationRule)

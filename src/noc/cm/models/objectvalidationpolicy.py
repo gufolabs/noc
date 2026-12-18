@@ -48,7 +48,7 @@ class ObjectValidationRule(EmbeddedDocument):
 class ObjectValidationPolicy(Document):
     meta = {"collection": "objectvalidationpolicies", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     filter_query = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(ObjectValidationRule)

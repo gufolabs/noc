@@ -65,7 +65,7 @@ class Spec(Document):
         "json_depends_on": ["dev.quiz"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField()
     revision = IntField(default=1)

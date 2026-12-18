@@ -111,7 +111,7 @@ class MRAHeader(EmbeddedDocument):
 class MessageRoute(Document):
     meta = {"collection": "messageroutes", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)
     description = StringField()
     order = IntField(default=0)

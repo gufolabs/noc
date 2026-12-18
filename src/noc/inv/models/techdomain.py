@@ -87,9 +87,9 @@ class TechDomain(Document):
         "json_collection": "inv.techdomains",
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
-    code = StringField(unique=True)
+    code = StringField(unique=True, required=True)
     description = StringField()
     kind = StringField(choices=[x.value for x in ChannelKind])
     channel_discriminators = EmbeddedDocumentListField(DiscriminatorItem)

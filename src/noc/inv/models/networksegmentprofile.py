@@ -181,7 +181,7 @@ class BioCollisionPolicy(EmbeddedDocument):
 class NetworkSegmentProfile(Document):
     meta = {"collection": "networksegmentprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField(required=False)
     # segment discovery interval
     discovery_interval = IntField(default=86400)

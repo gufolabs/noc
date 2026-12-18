@@ -255,7 +255,7 @@ class ModelTemplate(Document):
         "json_unique_fields": ["name"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     code = StringField()
     description = StringField()
     # Global ID

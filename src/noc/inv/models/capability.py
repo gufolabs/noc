@@ -53,7 +53,7 @@ class Capability(Document):
         "json_collection": "inv.capabilities",
         "json_unique_fields": ["name", "uuid"],
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(binary=True)
     description = StringField(required=False)
     type: ValueType = EnumField(ValueType, required=True)

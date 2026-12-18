@@ -55,7 +55,7 @@ class VLANProfile(Document):
         "indexes": ["labels"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # VLAN workflow
     workflow = PlainReferenceField(Workflow, required=True)

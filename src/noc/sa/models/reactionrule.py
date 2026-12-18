@@ -271,7 +271,7 @@ class ReactionRule(Document):
         "indexes": [("is_active", "object_model", "conditions")],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     uuid = UUIDField(binary=True)
     is_active = BooleanField(default=True)

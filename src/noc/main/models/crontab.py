@@ -25,7 +25,7 @@ from noc.core.scheduler.scheduler import Scheduler
 class CronTab(Document):
     meta = {"collection": "crontabs", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)
     description = StringField()
     # Handler to execute

@@ -38,7 +38,7 @@ class NumberCategoryRule(EmbeddedDocument):
 class NumberCategory(Document):
     meta = {"collection": "numbercategories", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField()
     description = StringField()
     order = IntField(default=1000)

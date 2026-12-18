@@ -50,7 +50,7 @@ class APIAccessACL(EmbeddedDocument):
 class APIKey(Document):
     meta = {"collection": "apikeys", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField()
     description = StringField()
     expires = DateTimeField()

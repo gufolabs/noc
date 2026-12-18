@@ -79,7 +79,7 @@ class AlarmEscalation(Document):
 
     meta = {"collection": "alarmescalatons", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     alarm_classes = EmbeddedDocumentListField(AlarmClassItem)
     pre_reasons = EmbeddedDocumentListField(PreReasonItem)

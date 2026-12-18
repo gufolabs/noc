@@ -58,7 +58,7 @@ class VPN(Document):
         "indexes": ["labels", "effective_labels"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     profile = PlainReferenceField(VPNProfile)
     description = StringField()
     state = PlainReferenceField(State)

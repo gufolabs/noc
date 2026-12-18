@@ -27,7 +27,7 @@ id_lock = Lock()
 class DialPlan(Document):
     meta = {"collection": "dialplans", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Phone mask (regular expression)
     mask = StringField()

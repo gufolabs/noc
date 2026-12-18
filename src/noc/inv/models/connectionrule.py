@@ -89,7 +89,7 @@ class ConnectionRule(Document):
         "json_unique_fields": ["name", "uuid"],
     }
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     context = EmbeddedDocumentListField(Context)
     rules = EmbeddedDocumentListField(Rule)

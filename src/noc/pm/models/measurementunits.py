@@ -88,11 +88,11 @@ class MeasurementUnits(Document):
     }
 
     # Unique units name
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     # Global ID
     uuid = UUIDField(binary=True)
     # Addressable code
-    code = StringField(unique=True)
+    code = StringField(unique=True, required=True)
     # Base unit, for alternate ones
     base_unit = PlainReferenceField("self", null=True)
     # Optional description

@@ -32,7 +32,7 @@ id_lock = Lock()
 class PhoneRangeProfile(Document):
     meta = {"collection": "phonerangeprofiles", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     # Default phone number profile
     default_number_profile = PlainReferenceField(PhoneNumberProfile)

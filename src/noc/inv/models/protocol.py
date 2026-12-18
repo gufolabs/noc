@@ -197,7 +197,7 @@ class Protocol(Document):
     }
 
     name = StringField()
-    code = StringField(unique=True)
+    code = StringField(unique=True, required=True)
     description = StringField()
     uuid = UUIDField(binary=True)
     technology: Technology = PlainReferenceField(Technology)

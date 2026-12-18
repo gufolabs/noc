@@ -45,7 +45,7 @@ class Glyph(Document):
         "auto_create_index": False,
         "json_collection": "main.glyphs",
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     uuid = UUIDField(unique=True, binary=True)
     code = IntField(unique=True)
 

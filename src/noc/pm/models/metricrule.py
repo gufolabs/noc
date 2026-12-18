@@ -182,7 +182,7 @@ class MetricRule(Document):
         "strict": False,
         "auto_create_index": False,
     }
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     description = StringField()
     is_active = BooleanField(default=True)
     match = EmbeddedDocumentListField(Match)

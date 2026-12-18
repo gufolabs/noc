@@ -48,7 +48,7 @@ class AuthLDAPGroup(EmbeddedDocument):
 class AuthLDAPDomain(Document):
     meta = {"collection": "authldapdomain", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     is_active = BooleanField()
     is_default = BooleanField()
     description = StringField()

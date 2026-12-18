@@ -32,7 +32,7 @@ def validate_content_type(value: int) -> None:
 class ImageStore(Document):
     meta = {"collection": "imagestore", "strict": False, "auto_create_index": False}
 
-    name = StringField(unique=True)
+    name = StringField(unique=True, required=True)
     type = StringField(choices=["background"], default="background")
     is_hidden = BooleanField("Is Hidden", default=False)
     content_type = IntField(validation=validate_content_type)
