@@ -21,7 +21,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         parser.add_argument("args", nargs=argparse.REMAINDER, help="List traceback files")
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         for path in args:
             with Path(path).open() as f:
                 self.dump_crashinfo(path, load(f))

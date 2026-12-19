@@ -51,10 +51,10 @@ class Command(BaseCommand):
         )
         metrics.add_argument("--output", dest="f_output", help="Output path in JSONLine format")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_dot(self, config, output: str | None = None, *args, **kwargs):
+    def handle_dot(self, config, output: str | None = None, *args, **kwargs) -> None:
         cdag = self.from_config_paths(config)
         if not output:
             self.print(cdag.get_dot())
@@ -178,7 +178,7 @@ class Command(BaseCommand):
         f_output: str | None = None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         svc = get_service()
         cdag = self.from_config_paths(config)
         probes = {n.node_id: n for n in cdag.nodes.values() if n.name == "probe"}

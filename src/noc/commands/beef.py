@@ -102,15 +102,23 @@ class Command(BaseCommand):
         build_test_case_parser.add_argument("--test-storage", help="External storage name")
         build_test_case_parser.add_argument("--test-path", help="Path name")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         # Normalize to the function name
         n_cmd = cmd.replace("-", "_")
         # Run handler
         return getattr(self, f"handle_{n_cmd}")(*args, **options)
 
     def handle_collect(
-        self, storage, path, spec, force, objects, description=None, *args, **options
-    ):
+        self,
+        storage,
+        path,
+        spec,
+        force: bool,
+        objects: list[str],
+        description: str | None = None,
+        *args,
+        **options,
+    ) -> None:
         connect()
         # NOC modules
         from noc.dev.models.spec import Spec
@@ -192,7 +200,7 @@ class Command(BaseCommand):
                 self.print(f"  Failed to save: {e}")
             self.print("  Done")
 
-    def handle_view(self, storage, path=None, *args, **options):
+    def handle_view(self, storage: str | None, path: str | None = None, *args, **options) -> None:
         st = self.get_storage(storage, beef=True)
         beef = self.beef_filter(st, path)
         if beef:
@@ -221,7 +229,14 @@ class Command(BaseCommand):
         # Dump output
         self.stdout.write("\n".join(r) + "\n")
 
-    def handle_export(self, storage, path, export_path=None, *args, **options):
+    def handle_export(
+        self,
+        storage: str | None,
+        path: str | None,
+        export_path: str | None = None,
+        *args,
+        **options,
+    ) -> None:
         """
         Export Beef to yaml file
         """
@@ -239,11 +254,13 @@ class Command(BaseCommand):
             with Path(export_path).open("w") as f:
                 f.write(yaml.dump(data))
 
-    def handle_import(self, storage, path=None, paths=None, *args, **options):
+    def handle_import(
+        self, storage: str | None, path=None, paths: list[str] | None = None, *args, **options
+    ) -> None:
         """
         Importing yaml file to beef
         """
-        for import_path in paths:
+        for import_path in paths or []:
             self.print(f"Importing {import_path} ...")
             with Path(import_path).open() as f:
                 data = yaml.safe_load(f)
@@ -267,7 +284,7 @@ class Command(BaseCommand):
                 path = self.DEFAULT_BEEF_IMPORT_PATH_TEMPLATE.format(beef)
             beef.save(st, path)
 
-    def handle_list(self, storage=None, *args, **options):
+    def handle_list(self, storage=None, *args, **options) -> None:
         if storage:
             storages = [self.get_storage(name=storage)]
         else:
@@ -305,16 +322,16 @@ class Command(BaseCommand):
 
     def handle_run(
         self,
-        path,
-        storage,
+        path: str | None,
+        storage: str | None,
         script,
         pretty=False,
         yaml=False,
-        access_preference="SC",
-        arguments=None,
+        access_preference: str = "SC",
+        arguments: list[str] | None = None,
         *args,
         **options,
-    ):
+    ) -> None:
         # NOC modules
         from noc.core.script.loader import loader
 
@@ -378,16 +395,16 @@ class Command(BaseCommand):
 
     def handle_create_test_case(
         self,
-        storage=None,
-        path=None,
-        config_storage=None,
-        config_path=None,
+        storage: str | None = None,
+        path: str | None = None,
+        config_storage: str | None = None,
+        config_path: str | None = None,
         test_storage=None,
-        test_path=None,
-        build=False,
+        test_path: str | None = None,
+        build: bool = False,
         *args,
         **options,
-    ):
+    ) -> None:
         beef_storage = self.get_storage(storage)
         # Load beef
         beefs = self.beef_filter(storage=beef_storage, path=path, with_tests=True)
@@ -421,7 +438,14 @@ class Command(BaseCommand):
                 if build:
                     self.handle_build_test_case(test_storage, save_path)
 
-    def handle_build_test_case(self, test_storage, test_path, cfg=None, *args, **options):
+    def handle_build_test_case(
+        self,
+        test_storage,
+        test_path: str | None,
+        cfg=None,
+        *args,
+        **options,
+    ) -> None:
         # Python modules
         import bz2
 
@@ -489,7 +513,11 @@ class Command(BaseCommand):
             test_st.write_bytes(rn, data)
 
     def get_storage(
-        self, name: str, beef: bool = False, beef_test: bool = False, beef_test_config: bool = False
+        self,
+        name: str | None,
+        beef: bool = False,
+        beef_test: bool = False,
+        beef_test_config: bool = False,
     ) -> ExtStorage:
         """
         Get beef storage by name

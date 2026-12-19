@@ -69,7 +69,7 @@ class Command(BaseCommand):
             default=None,
         )
 
-    def handle(self, cmd, data_prefix, *args, **options):
+    def handle(self, cmd: str, data_prefix: str, *args, **options):
         self.data_prefix = data_prefix
         connect()
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
@@ -85,7 +85,7 @@ class Command(BaseCommand):
         coll = get_db()["bi_timestamps"]
         coll.update_one({"_id": name}, {"$set": {"last_extract": ts}}, upsert=True)
 
-    def handle_extract(self, use_archive=False, *args, **options):
+    def handle_extract(self, use_archive: bool = False, *args, **options) -> None:
         now = dt.datetime.now()
         window = dt.timedelta(seconds=self.EXTRACT_WINDOW)
         for ecls in self.EXTRACTORS:
@@ -141,7 +141,7 @@ class Command(BaseCommand):
                     self.print(f"[{e.name}] Restore Window to: {window * 2}")
                     window = min(window * 2, dt.timedelta(seconds=self.EXTRACT_WINDOW))
 
-    def handle_dictionaries(self, *args, **options):
+    def handle_dictionaries(self, *args, **options) -> None:
         # Extract dictionaries
         for dcls_name in loader:
             dcls: DictionaryModel | None = loader[dcls_name]
@@ -181,7 +181,9 @@ class Command(BaseCommand):
             else:
                 yield from m.objects.values_list("id", flat=True).order_by("id")
 
-    def handle_rebuild_dictionary(self, dictionaries=None, *args, **options):
+    def handle_rebuild_dictionary(
+        self, dictionaries: list[str] | None = None, *args, **options
+    ) -> None:
         async def upload(table: str, data: list[bytes]):
             CHUNK = 500
             n_parts = len(config.clickhouse.cluster_topology.split(","))
@@ -225,7 +227,7 @@ class Command(BaseCommand):
                 table = bi_dict_model._meta.db_table
                 asyncio.run(upload(table, data))
 
-    def handle_clean(self, *args, **options):
+    def handle_clean(self, *args, **options) -> None:
         for ecls in self.EXTRACTORS:
             if not ecls.is_enabled():
                 self.print(f"[{ecls.name}] Not enabled, skipping")
@@ -249,7 +251,7 @@ class Command(BaseCommand):
                     time.sleep(1)
             e.clean(force=force)
 
-    def handle_load(self):
+    def handle_load(self) -> None:
         async def upload(table: str, data: list[bytes]):
             CHUNK = 500
             n_parts = len(config.clickhouse.cluster_topology.split(","))

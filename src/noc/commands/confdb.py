@@ -51,10 +51,12 @@ class Command(BaseCommand):
         )
         dump_parser.add_argument("--object", help="Managed Object ID")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_syntax(self, path=None, profile=None, *args, **kwargs):
+    def handle_syntax(
+        self, path: list[str] | None = None, profile: str | None = None, *args, **kwargs
+    ) -> None:
         def dump_node(node, level=0, recursive=True):
             indent = "  " * level
             if node.name:
@@ -102,7 +104,14 @@ class Command(BaseCommand):
         for c in root:
             dump_node(c, level=len(path) if path else 0)
 
-    def handle_tokenizer(self, object=None, profile=None, config=None, *args, **kwargs):
+    def handle_tokenizer(
+        self,
+        object: str | None = None,
+        profile: str | None = None,
+        config: str | None = None,
+        *args,
+        **kwargs,
+    ) -> None:
         cfg = None
         if config:
             if not Path(config).exists():
@@ -136,8 +145,14 @@ class Command(BaseCommand):
             self.print(token)
 
     def handle_normalizer(
-        self, object=None, profile=None, config=None, errors_policy=None, *args, **kwargs
-    ):
+        self,
+        object: str | None = None,
+        profile: str | None = None,
+        config: str | None = None,
+        errors_policy: str | None = None,
+        *args,
+        **kwargs,
+    ) -> None:
         cfg = None
         if config:
             if not Path(config).exists():
@@ -173,7 +188,15 @@ class Command(BaseCommand):
         except StopIteration as e:
             self.print(f"Stop processing when error: {e}")
 
-    def handle_query(self, object=None, profile=None, config=None, query=None, *args, **kwargs):
+    def handle_query(
+        self,
+        object: str | None = None,
+        profile: str | None = None,
+        config: str | None = None,
+        query: str | None = None,
+        *args,
+        **kwargs,
+    ) -> None:
         cfg = None
         if config:
             if not Path(config).exists():
@@ -219,7 +242,9 @@ class Command(BaseCommand):
         else:
             self.print("Result:")
 
-    def handle_dump(self, object=None, show_hints=False, *args, **kwargs):
+    def handle_dump(
+        self, object: str | None = None, show_hints: bool = False, *args, **kwargs
+    ) -> None:
         if object:
             connect()
             # NOC modules

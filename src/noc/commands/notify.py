@@ -37,17 +37,17 @@ class Command(BaseCommand):
 
     def handle(
         self,
-        notification_group=None,
-        template=None,
-        subject=None,
-        body=None,
-        body_file=None,
-        var=None,
+        notification_group: list[str] | None = None,
+        template: str | None = None,
+        subject: str | None = None,
+        body: str | None = None,
+        body_file: str | None = None,
+        var: list[str] | None = None,
         debug=False,
-        dry_run=False,
+        dry_run: bool = False,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         groups = []
         for ng in notification_group:
             g = NotificationGroup.get_by_name(ng)

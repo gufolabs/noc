@@ -72,7 +72,7 @@ class Command(BaseCommand):
 
     GV_FORMAT = {".pdf": "pdf"}
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         # Check AFI
         afi = options["afi"].lower()
         if afi.startswith("ipv"):

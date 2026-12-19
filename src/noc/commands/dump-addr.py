@@ -63,7 +63,7 @@ class Command(BaseCommand):
         for c in d.get_children().order_by("name"):
             self.dump_division(writer, c, ctr, level)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         ctr = options.get("countries", [])
         connect()
         # Check countries

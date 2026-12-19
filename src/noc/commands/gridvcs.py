@@ -106,14 +106,14 @@ class Command(BaseCommand):
             self.clean_id = lambda y: y
         return getattr(self, f"handle_{options['cmd'].replace('-', '_')}")(*args, **options)
 
-    def handle_show(self, *args, **options):
+    def handle_show(self, *args, **options) -> None:
         for o_id in args:
             data = self.vcs.get(self.clean_id(o_id))
             if data:
                 self.print(f"@@@ {o_id}")
                 self.print(data)
 
-    def handle_compress(self, *args, **options):
+    def handle_compress(self, *args, **options) -> None:
         to_compress = [
             d["_id"]
             for d in self.vcs.files.aggregate(
@@ -134,7 +134,7 @@ class Command(BaseCommand):
             if cfg:
                 self.vcs.put(obj, cfg, rev.ts)
 
-    def handle_stats(self, *args, top=25, **options):
+    def handle_stats(self, *args, top=25, **options) -> None:
         files = self.vcs.files
         chunks = self.vcs.chunks
         db = files.database
@@ -169,7 +169,9 @@ class Command(BaseCommand):
                     o = ManagedObject.objects.get(id=o)
                 self.print(f"Object '{o}' : {int(t['size'] / 1024)} kbytes)")
 
-    def handle_bucket(self, min_size=128000, buckets=5, detail=False, *args, **options):
+    def handle_bucket(
+        self, min_size: int = 128000, buckets=5, detail: bool = False, *args, **options
+    ) -> None:
         r = self.get_bucket(buckets=buckets, min_size=min_size)
         for num, bucket in enumerate(r):
             self.print("\n", "=" * 80)
@@ -203,7 +205,9 @@ class Command(BaseCommand):
             ]
         )
 
-    def handle_mirror(self, split=False, path=None, *args, **options):
+    def handle_mirror(
+        self, split: bool = False, path: str = "/tmp/cfg_mirror", *args, **options
+    ) -> None:
         # NOC modules
         from noc.main.models.pool import Pool
         from noc.sa.models.managedobject import ManagedObject
@@ -266,12 +270,12 @@ class Command(BaseCommand):
         objects: list[str],
         before_days: int | None = None,
         before_revision: str | None = None,
-        approve=False,
+        approve: bool = False,
         include_labels=None,
         exclude_labels=None,
         *args,
         **options,
-    ):
+    ) -> None:
         # NOC modules
         from noc.inv.models.resourcegroup import ResourceGroup
 

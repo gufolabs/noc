@@ -47,7 +47,7 @@ class Command(BaseCommand):
             self.print(f"{app}.{model}")
         sys.exit(1)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         connect()
         try:
             self._handle(*args, **options)

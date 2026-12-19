@@ -107,7 +107,16 @@ class Command(BaseCommand):
             priv = PRIV_PROTO_MAP[creds[2]](creds[3].encode(), key_type=KeyType.Password)
         return User(name=str(user), auth_key=auth, priv_key=priv)
 
-    def handle_get(self, address, community, timeout, oids, username, *args, **options):
+    def handle_get(
+        self,
+        address,
+        community,
+        timeout: int,
+        oids: list[str],
+        username,
+        *args,
+        **options,
+    ) -> None:
 
         async def main():
             async with SnmpSession(
@@ -127,7 +136,16 @@ class Command(BaseCommand):
         except SnmpAuthError:
             self.die("Authentication failed")
 
-    def handle_getnext(self, address, community, timeout, oid, username, *args, **options):
+    def handle_getnext(
+        self,
+        address,
+        community,
+        timeout: int,
+        oid: list[str],
+        username,
+        *args,
+        **options,
+    ) -> None:
 
         async def main():
             r = []
@@ -150,7 +168,16 @@ class Command(BaseCommand):
         except SnmpAuthError:
             self.die("Authentication failed")
 
-    def handle_getbulk(self, address, community, timeout, oid, username, *args, **options):
+    def handle_getbulk(
+        self,
+        address,
+        community,
+        timeout: int,
+        oid: list[str],
+        username,
+        *args,
+        **options,
+    ) -> None:
 
         async def main():
             r = []
@@ -175,18 +202,18 @@ class Command(BaseCommand):
 
     def handle_poll(
         self,
-        input,
-        addresses,
-        jobs,
+        input: list[str] | None,
+        addresses: list[str],
+        jobs: int,
         community,
-        username,
-        oid,
-        timeout,
-        convert,
-        version,
+        username: list[str] | None,
+        oid: str,
+        timeout: int,
+        convert: bool,
+        version: str,
         *args,
         **options,
-    ):
+    ) -> None:
         async def main():
             queue = asyncio.Queue()
             async with asyncio.TaskGroup() as task_group:

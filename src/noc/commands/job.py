@@ -174,13 +174,13 @@ class Command(BaseCommand):
             ]
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         if "infile" in options and not sys.stdin.isatty():
             for line in options["infile"]:
                 options["key"].append(int(line))
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_list(self, scheduler: Scheduler, *args, **options):
+    def handle_list(self, scheduler: Scheduler, *args, **options) -> None:
         q = {}
         if options.get("name"):
             q["jcls"] = options["name"]
@@ -194,7 +194,7 @@ class Command(BaseCommand):
         for j in scheduler.get_collection().find(q).sort("ts").limit(50):
             format(j)
 
-    def handle_get(self, scheduler, *args, **options):
+    def handle_get(self, scheduler, *args, **options) -> None:
         fname = options.get("format", "csv")
         format = getattr(self, f"format_{fname}")
         # Print header
@@ -203,7 +203,7 @@ class Command(BaseCommand):
         for j in scheduler.find().sort("ts"):
             format(j)
 
-    def handle_set(self, scheduler, *args, **options):
+    def handle_set(self, scheduler, *args, **options) -> None:
         raise NotImplementedError
 
     @staticmethod
@@ -228,7 +228,7 @@ class Command(BaseCommand):
             si += interval
         return datetime.fromtimestamp(si)
 
-    def handle_fix_timepattern(self, *args, **options):
+    def handle_fix_timepattern(self, *args, **options) -> None:
         # Python modules
         import random
 
@@ -267,7 +267,7 @@ class Command(BaseCommand):
             if bulk:
                 c.bulk_write(bulk)
 
-    def handle_reschedule(self, scheduler: Scheduler, *args, **options):
+    def handle_reschedule(self, scheduler: Scheduler, *args, **options) -> None:
         bulk = []
         q = {}
         shift_interval = self.default_time
@@ -351,8 +351,13 @@ class Command(BaseCommand):
         return r
 
     def handle_estimate(
-        self, device_count=None, box_interval=65400, periodic_interval=300, *args, **options
-    ):
+        self,
+        device_count: int | None = None,
+        box_interval: int = 65400,
+        periodic_interval: int = 300,
+        *args,
+        **options,
+    ) -> None:
         """
         Calculate Resource needed job
         Args:
@@ -400,7 +405,7 @@ class Command(BaseCommand):
         mos: list[int] | None = None,
         slots: list[int] | None = None,
         **options,
-    ):
+    ) -> None:
         # NOC modules
         from noc.sa.models.profile import Profile
 
@@ -441,13 +446,13 @@ class Command(BaseCommand):
     def handle_bucket_duration(
         self,
         scheduler: Scheduler,
-        min_duration=5,
+        min_duration: int = 5,
         buckets=5,
         slots: list[int] | None = None,
         detail: bool = False,
         *args,
         **options,
-    ):
+    ) -> None:
         if isinstance(slots, str):
             slots = [int(s) for s in slots.split(",")]
         max_slots = self.get_max_slots(scheduler)
@@ -479,13 +484,13 @@ class Command(BaseCommand):
     def handle_bucket_late(
         self,
         scheduler: Scheduler,
-        min_duration=5,
+        min_duration: int = 5,
         buckets=5,
         slots: list[int] | None = None,
         detail: bool = False,
         *args,
         **options,
-    ):
+    ) -> None:
         if isinstance(slots, str):
             slots = [int(s) for s in slots.split(",")]
         max_slots = self.get_max_slots(scheduler)

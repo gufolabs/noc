@@ -11,7 +11,7 @@ import resource
 import sys
 from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
-from typing import Never, TextIO
+from typing import Any, Never, TextIO
 
 # Third-party modules
 from gufo.loader import Loader
@@ -183,7 +183,7 @@ class BaseCommand:
             cmd = f"noc {cmd[:-3]}"
         return argparse.ArgumentParser(prog=cmd)
 
-    def handle(self, *args, **options):
+    def handle(self, *args: Any, **options: Any) -> Any:
         """
         Execute command
         """

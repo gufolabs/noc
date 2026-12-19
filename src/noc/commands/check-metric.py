@@ -71,7 +71,7 @@ class Command(BaseCommand):
                 res = metric_src
         return res
 
-    def handle(self, json_format, profile, metric):
+    def handle(self, json_format: bool, profile: str | None, metric) -> None:
         if profile:
             profiles = self.parse_json(profile)
         else:

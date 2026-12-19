@@ -148,7 +148,7 @@ class Command(BaseCommand):
         alarm_class: str | None = None,
         reference: str | None = None,
         message: str | None = None,
-    ):
+    ) -> None:
         mo = self.resolve_object(managed_object)
         if not mo:
             self.die(f"Unknown ManagedObject {managed_object}")
@@ -173,7 +173,7 @@ class Command(BaseCommand):
         reference: str | None = None,
         a_vars: str | None = None,
         labels: str | None = None,
-    ):
+    ) -> None:
         mo = self.resolve_object(managed_object)
         if not mo:
             self.die(f"Unknown ManagedObject {managed_object}")
@@ -216,7 +216,7 @@ class Command(BaseCommand):
                 self.publish(managed_object=mo, msg=r.get_message())
                 time.sleep(r.delay)
 
-    def handle_run_test(self, *args, name: str | None = None, **options):
+    def handle_run_test(self, *args, name: str | None = None, **options) -> None:
         name = name or "default"
         for path in args:
             with Path(path).open() as f:
@@ -233,7 +233,9 @@ class Command(BaseCommand):
                     except ValueError as e:
                         self.die(f'Failed to decode JSON file "{path}": {e!s}')
 
-    def handle_test_rule(self, alarms, rule: str | None = None, *args, **options):
+    def handle_test_rule(
+        self, alarms: list[str], rule: str | None = None, *args, **options
+    ) -> None:
         alarm = get_alarm(alarms[0])
         if rule:
             rule = AlarmRule.get_by_id(rule)
@@ -257,8 +259,8 @@ class Command(BaseCommand):
         job.run()
 
     def handle_test_escalation(
-        self, alarms, profile: str | None = None, is_end: bool = False, *args, **options
-    ):
+        self, alarms: list[str], profile: str | None = None, is_end: bool = False, *args, **options
+    ) -> None:
         alarm = get_alarm(alarms[0])
         ep = EscalationProfile.get_by_id(profile)
         if not ep:
@@ -311,13 +313,13 @@ class Command(BaseCommand):
     def handle_clean(
         self,
         alarms=None,
-        before=None,
-        before_days=None,
-        force=False,
+        before: str | None = None,
+        before_days: int | None = None,
+        force: bool = False,
         fast=False,
         alarm_class=None,
         **options,
-    ):
+    ) -> None:
         conditions = {}
         if alarm_class:
             conditions["alarm_class"] = AlarmClass.get_by_name(alarm_class).id

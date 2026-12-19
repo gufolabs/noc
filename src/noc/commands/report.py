@@ -45,17 +45,17 @@ class Command(BaseCommand):
             "arguments", nargs=argparse.REMAINDER, help="Arguments passed to script"
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_run(
         self,
         report: str,
-        arguments,
-        out_type="csv",
+        arguments: list[str],
+        out_type: str = "csv",
         **kwargs,
-    ):
+    ) -> None:
         report = Report.get_by_id(report)
         report_engine = ReportEngine(
             report_execution_history=False,
@@ -75,16 +75,23 @@ class Command(BaseCommand):
             self.die(str(e))
         self.print(out_doc.get_content())
 
-    def handle_list(self, **kwargs):
+    def handle_list(self, **kwargs) -> None:
         for r in Report.objects.filter().order_by("name"):
             self.print(f"Report: {r.id} | {r.name} ({r.title})")
             # Language params, user param, List all params for report (r - required)
 
-    def handle_list_ds(self, **kwargs):
+    def handle_list_ds(self, **kwargs) -> None:
         for ds in data_source_loader:
             self.print(f"Datasource: {ds}")
 
-    def handle_query_ds(self, datasource, query, arguments, export: str | None = None, **kwargs):
+    def handle_query_ds(
+        self,
+        datasource,
+        query: list[str],
+        arguments: list[str],
+        export: str | None = None,
+        **kwargs,
+    ) -> None:
         args = self.get_report_args(arguments)
         ds = data_source_loader.get(datasource)
         self.print(f"Running DataSource with arguments: {args}")

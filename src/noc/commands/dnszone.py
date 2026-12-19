@@ -134,22 +134,22 @@ class Command(BaseCommand):
         "TXT",
     ]
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_import(
         self,
-        paths,
-        axfr=False,
-        force=False,
-        clean=False,
-        dry_run=False,
-        zone_profile=None,
-        address_profile=None,
-        transfer_zone=None,
-        nameserver=None,
-    ):
+        paths: list[str],
+        axfr: bool = False,
+        force: bool = False,
+        clean: bool = False,
+        dry_run: bool = False,
+        zone_profile: str | None = None,
+        address_profile: str | None = None,
+        transfer_zone: str | None = None,
+        nameserver: str | None = None,
+    ) -> None:
         if not axfr and not zone_profile:
             self.die("--zone-profile is not set")
         if not address_profile:

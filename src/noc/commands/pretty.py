@@ -25,7 +25,7 @@ class Command(BaseCommand):
             "--json", action="store_const", dest="format", const="json", help="JSON output"
         )
 
-    def handle(self, format, *args, **options):
+    def handle(self, format: str | None, *args, **options) -> None:
         # Load file
         data = json.load(sys.stdin)
         format = format or "json"

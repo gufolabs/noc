@@ -13,7 +13,7 @@ from noc.core.service.loader import get_service
 
 
 class Command(BaseCommand):
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         # NOC modules
         from noc.services.web.base.site import site
 

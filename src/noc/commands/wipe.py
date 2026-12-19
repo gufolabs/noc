@@ -40,12 +40,12 @@ class Command(BaseCommand):
     def handle(
         self,
         model,
-        state=None,
+        state: str | None = None,
         dry_run: bool = False,
         ids: list[str] | None = None,
         *args,
         **options,
-    ):
+    ) -> None:
         """"""
         connect()
         if model[0] in self.models:
@@ -93,7 +93,7 @@ class Command(BaseCommand):
                 raise CommandError(msg)
             yield o
 
-    def handle_1(self, *args, **options):
+    def handle_1(self, *args, **options) -> None:
         if len(args) < 1:
             self.print(f"USAGE: {sys.argv[0]} <model> <object id> [.. <object id>]")
             sys.exit(1)

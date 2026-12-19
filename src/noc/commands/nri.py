@@ -28,11 +28,11 @@ class Command(BaseCommand):
             "portmap_objects", nargs=argparse.REMAINDER, help="List of objects"
         )
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_portmap(self, portmap_objects=None):
+    def handle_portmap(self, portmap_objects: list[str] | None = None) -> None:
         for po in portmap_objects or []:
             for o in ResourceGroup.get_objects_from_expression(po, model_id="sa.ManagedObject"):
                 if not o.remote_system:

@@ -30,7 +30,7 @@ class Command(BaseCommand):
         )
         subparsers.add_parser("compile-docs")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_dump(self, section: list[str] | None = None, *args, **options) -> None:

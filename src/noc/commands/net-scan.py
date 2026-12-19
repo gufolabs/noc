@@ -113,10 +113,10 @@ class Command(BaseCommand):
 
     def handle(
         self,
-        input,
-        addresses,
-        jobs,
-        checks,
+        input: list[str] | None,
+        addresses: list[str],
+        jobs: int,
+        checks: str,
         pool: str,
         adm_domain: str | None = None,
         labels: str | None = None,
@@ -130,7 +130,7 @@ class Command(BaseCommand):
         rule: str | None = None,
         *args,
         **options,
-    ):
+    ) -> None:
         """Processed settings"""
 
         async def runner():
@@ -310,7 +310,7 @@ class Command(BaseCommand):
     def get_addresses(
         self,
         addresses: Iterable[str],
-        input: Iterable[str],
+        input: Iterable[str] | None,
         rule: Any | None = None,
         ip_scan: bool = False,
     ) -> list[str]:

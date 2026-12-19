@@ -62,13 +62,13 @@ class Command(BaseCommand):
         import_parser = subparsers.add_parser("import")
         import_parser.add_argument("paths", nargs=argparse.REMAINDER, help="Path to MIB files")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         if options.get("local"):
             self.svc = MIBAPI(APIRouter())
         connect()
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_lookup(self, oids, *args, **kwargs):
+    def handle_lookup(self, oids: list[str], *args, **kwargs) -> None:
         for oid in oids:
             self.lookup_mib(oid)
 
@@ -82,7 +82,7 @@ class Command(BaseCommand):
         except RPCError as e:
             self.die(f"RPC Error: {e}")
 
-    def handle_get(self, oids, *args, **kwargs):
+    def handle_get(self, oids: list[str], *args, **kwargs) -> None:
         for oid in oids:
             self.get_mib(oid)
 
@@ -114,7 +114,7 @@ class Command(BaseCommand):
             self.print("Dumping to stdout")
             yield self.print
 
-    def handle_make_collection(self, mib_name, bump=False, *args, **kwargs):
+    def handle_make_collection(self, mib_name, bump: bool = False, *args, **kwargs) -> None:
         if not mib_name:
             mibs = MIB.objects.filter()
         else:
@@ -164,7 +164,7 @@ class Command(BaseCommand):
             with self.open_output(path) as f:
                 f(orjson.dumps(data))
 
-    def handle_make_cmib(self, mib_name, *args, **kwargs):
+    def handle_make_cmib(self, mib_name, *args, **kwargs) -> None:
         def has_worth_hint(syntax):
             if not syntax:
                 return False
@@ -231,7 +231,7 @@ class Command(BaseCommand):
             self.print("Creating directory %s", d)
             d.mkdir(parents=True)
 
-    def handle_import(self, paths, *args, **kwargs):
+    def handle_import(self, paths: list[str], *args, **kwargs) -> None:
         left_paths = []
         for p in paths:
             if Path(p).is_dir():

@@ -86,7 +86,7 @@ class Command(BaseCommand):
         )
         load_parser.add_argument("metrics", nargs=argparse.REMAINDER, help="Metrics")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def get_source(self, source: str) -> tuple[str, Any]:
@@ -121,7 +121,7 @@ class Command(BaseCommand):
             self.die(f"Source {source}:{sid} is not found")
         return source, o
 
-    def handle_cdag_dot(self, config, output: str | None = None, *args, **kwargs):
+    def handle_cdag_dot(self, config, output: str | None = None, *args, **kwargs) -> None:
         cdag = self.from_config_paths(config)
         if not output:
             self.print(cdag.get_dot())
@@ -129,7 +129,9 @@ class Command(BaseCommand):
         with Path(output).open("w") as f:
             f.write(cdag.get_dot())
 
-    def handle_load(self, fields, input, chunk, rm, *args, **kwargs):
+    def handle_load(
+        self, fields: str | None, input: list[str], chunk: int, rm: bool, *args, **kwargs
+    ) -> None:
         async def upload(table: str, data: list[bytes]):
             CHUNK = 1000
             n_parts = len(config.clickhouse.cluster_topology.split(","))
@@ -246,7 +248,7 @@ class Command(BaseCommand):
         end: str | None = None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         """
         Test configured action
         """
@@ -314,7 +316,7 @@ class Command(BaseCommand):
         end: str | None = None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         async def upload(data: bytes):
             async with MessageStreamClient() as client:
                 await client.publish(data, stream="metrics", partition=0)

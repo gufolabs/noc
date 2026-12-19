@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ./noc clean-asset
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.inv.models.resourcegroup import ResourceGroup
 class Command(BaseCommand):
     help = "Clean asset"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         clean = set()
         for expr in args:
             for obj in ResourceGroup.get_objects_from_expression(expr, model_id="sa.ManagedObject"):

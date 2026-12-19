@@ -306,10 +306,10 @@ class Command(BaseCommand):
     def handle_import(
         self,
         paths: list[str],
-        profile,
-        output_dir,
+        profile: str,
+        output_dir: str,
         **options,
-    ):
+    ) -> None:
         connect()
         if not Profile.get_by_name(profile):
             self.die(f"Profile '{profile}' not exists. Process stopped.")
@@ -321,7 +321,7 @@ class Command(BaseCommand):
         self,
         paths: list[str],
         **options,
-    ):
+    ) -> None:
         connect()
         for path in self._iter_path(paths):
             self.refresh_events(self.get_ruleset(), path)

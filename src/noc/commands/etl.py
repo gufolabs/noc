@@ -92,7 +92,7 @@ class Command(BaseCommand):
         with Path(self.CONF).open() as f:
             return yaml.safe_load(f)
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         connect()
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
@@ -126,7 +126,7 @@ class Command(BaseCommand):
         n_errors, _ = remote_system.check(out=self.stdout)
         return 1 if n_errors else 0
 
-    def handle_diff(self, summary=False, *args, **options):
+    def handle_diff(self, summary: bool = False, *args, **options):
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")
@@ -176,7 +176,7 @@ class Command(BaseCommand):
                 d["administrative_domain"] = d["administrative_domain_id"]
             yield model(**d)
 
-    def handle_db_diff(self, *args, **options):
+    def handle_db_diff(self, *args, **options) -> None:
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject
 
@@ -221,7 +221,9 @@ class Command(BaseCommand):
                     n.model_dump(include=include_fields),
                 )
 
-    def handle_clean(self, files=None, ttl=None, dry_run=True, *args, **options):
+    def handle_clean(
+        self, files=None, ttl: int | None = None, dry_run: bool = True, *args, **options
+    ) -> None:
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")

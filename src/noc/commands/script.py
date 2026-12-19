@@ -92,17 +92,17 @@ class Command(BaseCommand):
         self,
         script,
         object_name,
-        arguments,
-        pretty,
-        yaml_o,
-        use_snmp,
-        access_preference,
-        snmp_rate_limit,
-        update_spec,
-        beef_output,
+        arguments: list[str],
+        pretty: bool,
+        yaml_o: bool,
+        use_snmp: bool,
+        access_preference: str | None,
+        snmp_rate_limit: int,
+        update_spec: str | None,
+        beef_output: str | None,
         *args,
         **options,
-    ):
+    ) -> None:
         # Get object
         obj = self.get_object(object_name[0])
         # Build credentials

@@ -42,7 +42,7 @@ class Command(BaseCommand):
         allow_type: bool = False,
         *args,
         **options,
-    ):
+    ) -> None:
         self.host = host or None
         self.port = port or None
         self.ch_connect()

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  RPC cli
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -32,7 +32,15 @@ class Command(BaseCommand):
             "arguments", nargs=argparse.REMAINDER, help="Arguments passed to RPC calls"
         )
 
-    def handle(self, rpc, arguments, pretty, hints, *args, **options):
+    def handle(
+        self,
+        rpc: list[str],
+        arguments: list[str],
+        pretty: bool,
+        hints: list[str] | None,
+        *args,
+        **options,
+    ) -> None:
         service, method = rpc[0].split(".", 1)
         try:
             client = open_sync_rpc(service, calling_service="cli", hints=hints)

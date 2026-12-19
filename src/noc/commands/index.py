@@ -32,11 +32,11 @@ class Command(BaseCommand):
         # Rebuild parameters
         rebuild_parser = subparsers.add_parser("rebuild", help="Rebuild index")  # noqa: F841
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
         getattr(self, f"handle_{cmd}")(*args, **options)
 
-    def handle_search(self, query, format, *args, **options):
+    def handle_search(self, query: list[str], format: str, *args, **options) -> None:
         r = []
         for qr in TextIndex.search(query[0]):
             r.append(
@@ -59,7 +59,7 @@ class Command(BaseCommand):
 
             json.dump(r, self.stdout)
 
-    def handle_rebuild(self, *args, **options):
+    def handle_rebuild(self, *args, **options) -> None:
         for model_id in FTS_MODELS:
             self.stdout.write(f"Indexing {model_id}: ")
             model = get_model(model_id)

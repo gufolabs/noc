@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ./noc segment command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -61,10 +61,10 @@ class Command(BaseCommand):
         retry_trials_parser.add_argument("ids", nargs=argparse.REMAINDER, help="Trial ids")
         subparsers.add_parser("show-floating")
 
-    def handle(self, cmd, *args, **options):
+    def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_split_floating(self, profile, ids, *args, **options):
+    def handle_split_floating(self, profile: str | None, ids: list[str], *args, **options) -> None:
         connect()
         p = NetworkSegmentProfile.objects.filter(name=profile).first()
         if not p:
@@ -101,7 +101,7 @@ class Command(BaseCommand):
                         )
                         BioSegTrial.schedule_trial(mo.segment, ro.segment, mo, ro, reason="link")
 
-    def handle_vacuum_bulling(self, ids, *args, **kwargs):
+    def handle_vacuum_bulling(self, ids: list[str], *args, **kwargs) -> None:
         connect()
         for mo_id in ids:
             mo = ManagedObject.get_by_id(mo_id)
@@ -163,7 +163,7 @@ class Command(BaseCommand):
                     self.print(f"  '{mo.segment.name}' challenging '{seg.name}' on {iface}")
                     BioSegTrial.schedule_trial(seg, mo.segment)
 
-    def handle_show_trials(self):
+    def handle_show_trials(self) -> None:
         def q_seg(id):
             ns = NetworkSegment.get_by_id(id)
             if ns:
@@ -196,7 +196,7 @@ class Command(BaseCommand):
                 )
             )
 
-    def handle_moderate_trials(self, ids, *args, **options):
+    def handle_moderate_trials(self, ids: list[str], *args, **options) -> None:
         connect()
         if ids and ids[0] == "next":
             if len(ids) > 1:
@@ -213,13 +213,13 @@ class Command(BaseCommand):
                 self.print(f"@@@ Processing trial {trial.id}")
                 moderate_trial(trial)
 
-    def handle_retry_trials(self, ids, *args, **options):
+    def handle_retry_trials(self, ids: list[str], *args, **options) -> None:
         connect()
         for id in ids:
             trial = BioSegTrial.objects.filter(id=id).first()
             trial.retry()
 
-    def handle_show_floating(self, *args, **options):
+    def handle_show_floating(self, *args, **options) -> None:
         connect()
         non_persistent = [p.id for p in NetworkSegmentProfile.objects.filter(is_persistent=False)]
         n_seg = 0
@@ -237,8 +237,13 @@ class Command(BaseCommand):
         self.print(f"### {int(n_mo)} objects are floating in {int(n_seg)} segments")
 
     def handle_reactivate_floating(
-        self, ids, profile=None, allow_persistent=False, *args, **options
-    ):
+        self,
+        ids: list[str],
+        profile: str | None = None,
+        allow_persistent: bool = False,
+        *args,
+        **options,
+    ) -> None:
         connect()
         nsp = NetworkSegmentProfile.objects.fillter(is_persistent=False)
         if profile:
