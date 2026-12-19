@@ -52,11 +52,11 @@ class Command(BaseCommand):
         )
         apply_parser.add_argument("mos", nargs=argparse.REMAINDER, help="List of object to showing")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
         if "mos" not in options:
             options["mos"] = []
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     @staticmethod
     def get_objects(exprs):

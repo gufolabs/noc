@@ -28,8 +28,8 @@ class Command(BaseCommand):
         )
         mangle_parser.add_argument("name", help="Profile name, e.g. Cisco.IOS")
 
-    def handle(self, *args, **options):
-        return getattr(self, f"handle_{options['cmd']}")(*args, **options)
+    def handle(self, *args, **options) -> None:
+        getattr(self, f"handle_{options['cmd']}")(*args, **options)
 
     def handle_mangle(self, *args, **options) -> None:
         name = options["name"]

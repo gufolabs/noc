@@ -45,8 +45,8 @@ class Command(BaseCommand):
             return
         self.print(msg)
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_add(self, *args, **options) -> None:
         if "username" not in options:

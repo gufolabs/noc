@@ -174,11 +174,11 @@ class Command(BaseCommand):
             ]
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         if "infile" in options and not sys.stdin.isatty():
             for line in options["infile"]:
                 options["key"].append(int(line))
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_list(self, scheduler: Scheduler, *args, **options) -> None:
         q = {}

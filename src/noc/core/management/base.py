@@ -124,7 +124,8 @@ class BaseCommand:
                 import resource
 
                 start_usage = resource.getrusage(resource.RUSAGE_SELF)
-            return self.handle(*args, **cmd_options) or 0
+            self.handle(*args, **cmd_options)
+            return 0
         except CommandError as e:
             self.print(str(e))
             return 1
@@ -183,7 +184,7 @@ class BaseCommand:
             cmd = f"noc {cmd[:-3]}"
         return argparse.ArgumentParser(prog=cmd)
 
-    def handle(self, *args: Any, **options: Any) -> Any:
+    def handle(self, *args: Any, **options: Any) -> None:
         """
         Execute command
         """

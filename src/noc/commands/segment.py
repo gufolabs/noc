@@ -61,8 +61,8 @@ class Command(BaseCommand):
         retry_trials_parser.add_argument("ids", nargs=argparse.REMAINDER, help="Trial ids")
         subparsers.add_parser("show-floating")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_split_floating(self, profile: str | None, ids: list[str], *args, **options) -> None:
         connect()

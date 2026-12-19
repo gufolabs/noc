@@ -31,8 +31,8 @@ class Command(BaseCommand):
         # list command
         subparsers.add_parser("status")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_apply(self, *args, **options) -> None:
         connect()

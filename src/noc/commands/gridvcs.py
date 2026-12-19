@@ -96,7 +96,7 @@ class Command(BaseCommand):
             return
         self.print(msg)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         self.repo = options["repo"]
         connect()
         self.vcs = GridVCS(self.repo)
@@ -104,7 +104,7 @@ class Command(BaseCommand):
             self.clean_id = int
         else:
             self.clean_id = lambda y: y
-        return getattr(self, f"handle_{options['cmd'].replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{options['cmd'].replace('-', '_')}")(*args, **options)
 
     def handle_show(self, *args, **options) -> None:
         for o_id in args:

@@ -42,9 +42,9 @@ class Command(BaseCommand):
             "close_alarms", nargs=argparse.REMAINDER, help="Close escalated TT"
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_check(self, check_alarms=None, *args, **kwargs) -> None:
         check_alarms = check_alarms or []

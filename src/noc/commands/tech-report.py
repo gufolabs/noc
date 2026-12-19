@@ -104,12 +104,12 @@ class Command(BaseCommand):
         subparsers.add_parser("system", help="Display system information")
         subparsers.add_parser("dependencies", help="Display dependencies")
 
-    def handle(self, ansi_symbols: bool, *args, **options):
+    def handle(self, ansi_symbols: bool, *args, **options) -> None:
         if ansi_symbols:
             self.is_ansi = True
         cmd = options.pop("cmd")
         cmd = cmd or "total"
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_total(self, *args, **options) -> None:
         self.handle_system(*args, **options)

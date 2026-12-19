@@ -69,10 +69,10 @@ class Command(BaseCommand):
             default=None,
         )
 
-    def handle(self, cmd: str, data_prefix: str, *args, **options):
+    def handle(self, cmd: str, data_prefix: str, *args, **options) -> None:
         self.data_prefix = data_prefix
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def get_last_extract(self, name):
         coll = get_db()["bi_timestamps"]

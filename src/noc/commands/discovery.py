@@ -96,9 +96,9 @@ class Command(BaseCommand):
         run_parser.add_argument("job", nargs=1, choices=list(self.jcls), help="Job name")
         run_parser.add_argument("managed_objects", nargs=argparse.REMAINDER, help="Managed objects")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_run(
         self,

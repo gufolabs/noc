@@ -24,8 +24,8 @@ class Command(BaseCommand):
         apply_parser = subparsers.add_parser("apply")
         apply_parser.add_argument("fixes", nargs=argparse.REMAINDER, help="Apply named fixes")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_list(self, *args, **options) -> None:
         fixes = set()
