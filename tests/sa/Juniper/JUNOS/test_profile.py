@@ -113,7 +113,7 @@ show chassis environment | display json
 )
 def test_clear_json(x: str, expected: str) -> None:
     profile = loader.get_profile("Juniper.JUNOS")
-    assert isinstance(profile, JuniperJUNOSProfile)
+    assert issubclass(profile, JuniperJUNOSProfile)
 
     r = profile.clear_json(profile, x)
     assert r == expected
