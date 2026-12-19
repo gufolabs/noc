@@ -429,9 +429,9 @@ class Command(BaseCommand):
                 # config = cfg[beef.uuid][0] if beef.uuid in cfg else cfg[""][0]
                 config["beef"] = str(beef.uuid)
                 self.print(f"Writing {test_storage}:{save_path}/test-config.yml")
-                blob[f"{save_path}/test-config.yml"] = smart_bytes(
-                    yaml.dump(config, default_flow_style=False)
-                )
+                blob[f"{save_path}/test-config.yml"] = yaml.dump(
+                    config, default_flow_style=False
+                ).encode()
                 # Write beef
                 self.print(f"Writing {test_storage}:{save_path}/beef.json.bz2")
                 beef.save(test_storage, f"{save_path}/beef.json.bz2")
