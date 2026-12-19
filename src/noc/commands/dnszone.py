@@ -15,7 +15,6 @@ from pathlib import Path
 import dns
 
 # NOC modules
-from noc.core.comp import smart_text
 from noc.core.dns.rr import RR
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
@@ -232,8 +231,8 @@ class Command(BaseCommand):
         axfr=False,
         zone_profile=None,
         address_profile=None,
-        transfer_zone=None,
-        nameserver=None,
+        transfer_zone: str | None = None,
+        nameserver: str | None = None,
         dry_run=False,
         force=False,
         clean=False,
@@ -249,6 +248,9 @@ class Command(BaseCommand):
                     msg = f"Unable to parse zone file from {path}"
                     raise CommandError(msg) from e
                 zone = self.from_idna(soa.zone)
+                if not zone:
+                    msg = f"Unable to determine zone name from {path}"
+                    raise CommandError(msg)
                 z = self.dns_zone(zone, zone_profile, dry_run, clean)
                 # Populate zone
                 vrf = VRF.get_global()
@@ -564,13 +566,16 @@ class Command(BaseCommand):
                 )
 
     @staticmethod
-    def from_idna(s):
+    def from_idna(s: str | None) -> str | None:
         """
-        Convert IDNA domain name to unicode
+        Return domain name unchanged
+
+        All callers pass str; the idna codec is a no-op on str input.
+        Falsy input is returned as None.
         """
         if not s:
             return None
-        return ".".join(smart_text(x, encoding="idna") for x in s.split("."))
+        return s
 
     @classmethod
     def parse_ttl(cls, line):
