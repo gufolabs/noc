@@ -19,7 +19,6 @@ from django.db.models.fields import NOT_PROVIDED
 from jinja2 import Template
 
 # NOC modules
-from noc.core.comp import smart_text
 from noc.core.management.base import BaseCommand, CommandError
 
 
@@ -217,7 +216,7 @@ class Command(BaseCommand):
                             fd = {
                                 "type": "int",
                                 "name": f.name,
-                                "label": smart_text(f.verbose_name),
+                                "label": f.verbose_name,
                                 "blank": f.null,
                                 "widget": f"{rc}.LookupField",
                             }
@@ -229,7 +228,7 @@ class Command(BaseCommand):
                             fd = {
                                 "type": self.model_map[fc][0],
                                 "name": f.name,
-                                "label": smart_text(f.verbose_name),
+                                "label": f.verbose_name,
                                 "blank": f.null,
                                 "widget": self.model_map[fc][1],
                             }

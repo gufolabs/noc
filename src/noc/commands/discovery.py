@@ -13,7 +13,6 @@ from collections import defaultdict
 
 # NOC modules
 from noc.core.cache.base import cache
-from noc.core.comp import smart_bytes
 from noc.core.dcs.base import dcs
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
@@ -175,7 +174,7 @@ class Command(BaseCommand):
             time.sleep(3)
         if dump_buffer and job.out_buffer:
             self.print("OUT Buffer")
-            self.print(smart_bytes(job.out_buffer.getvalue()))
+            self.print(job.out_buffer.getvalue().encode())
 
 
 class ServiceStub:

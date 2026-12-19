@@ -400,7 +400,7 @@ class Command(BaseCommand):
                     #    x4 = "None"
             s = ";".join(
                 [
-                    smart_text(ipx),
+                    ipx,
                     smart_text(x2),
                     smart_text(x3),
                     smart_text(x11),
