@@ -11,7 +11,6 @@ import logging
 import socket
 
 # NOC modules
-from noc.core.comp import smart_bytes
 from noc.core.ioloop.util import run_sync
 from noc.core.validators import is_fqdn
 
@@ -28,7 +27,7 @@ FIELDS_MAP = {
 }
 
 
-def parse_response(data):
+def parse_response(data: str) -> list[tuple[str, str]]:
     """Parse whois response
 
     Returns:
@@ -71,33 +70,37 @@ async def send_whois_request(host: str, port: int, query: bytes) -> bytes:
     return response
 
 
-async def whois_async(query, fields=None):
+async def whois_async(query: str, fields: set[str] | None = None) -> list[tuple[str, str]] | None:
     """
     Perform whois request
+
+    Args:
+        query: Domain name to search
+        fields: Optional set of fields to return
     Returns:
-        Result of perform whois request.
+        List of (field, value) tuples, or None on lookup failure.
     """
     logger.debug("whois %s", query)
     # Get appropriate whois server
     if is_fqdn(query):
         # Use TLD.whois-servers.net for domain lookup
-        tld = query.split(".")[-1]
+        tld = query.rsplit(".", maxsplit=1)[-1]
         server = f"{tld}.whois-servers.net"
     else:
         server = DEFAULT_WHOIS_SERVER
     # Perform query
     try:
-        query = smart_bytes(query) + b"\r\n"
-        data = await send_whois_request(host=server, port=DEFAULT_WHOIS_PORT, query=query)
+        resp = await send_whois_request(
+            host=server, port=DEFAULT_WHOIS_PORT, query=query.encode() + b"\r\n"
+        )
     except socket.gaierror as e:
         logger.error("Cannot resolve host %s: %s", server, e)
         return None
-    data = data.decode()
-    data = parse_response(data)
+    data = parse_response(resp.decode())
     if fields:
-        data = [(k, v) for k, v in data if k in fields]
+        return [(k, v) for k, v in data if k in fields]
     return data
 
 
-def whois(query, fields=None):
+def whois(query: str, fields: set[str] | None = None) -> list[tuple[str, str]] | None:
     return run_sync(whois_async(query, fields))
