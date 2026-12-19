@@ -292,7 +292,7 @@ gi1/0/1   00:11:22:33:44:55 gigaethernet1 Internacional'nyy     B, r      100
         ),
     ],
 )
-def test_parse_table(value, kwargs, expected) -> None:
+def test_parse_table(value, kwargs, expected: list[list[str]]) -> None:
     assert parse_table(value, **kwargs) == expected
 
 
@@ -342,7 +342,7 @@ def test_xml_to_table(config: list[str], expected: list[dict[str, str]]) -> None
         (range(1, 4001), "1-4000"),
     ],
 )
-def test_list_to_ranges(config, expected) -> None:
+def test_list_to_ranges(config, expected: str) -> None:
     assert list_to_ranges(config) == expected
 
 
@@ -406,7 +406,7 @@ def test_indent(config: str, expected: str) -> None:
         ("ge-1/0/1.15", ["ge-", 1, "/", 0, "/", 1, ".", 15]),
     ],
 )
-def test_split_alnum(config: str, expected) -> None:
+def test_split_alnum(config: str, expected: list[int | str]) -> None:
     assert split_alnum(config) == expected
 
 

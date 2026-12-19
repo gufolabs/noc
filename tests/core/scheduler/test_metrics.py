@@ -8,6 +8,8 @@
 # Python modules
 import asyncio
 import datetime as dt
+from collections.abc import Iterator
+from typing import cast
 
 # Third-party modules
 import pytest
@@ -17,19 +19,21 @@ from noc.core.perf import metrics
 from noc.core.scheduler.error import RetryAfter
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.scheduler import Scheduler
+from noc.core.threadpool import ThreadPoolExecutor
+from tests.database import DatabaseInfo
 
 NAME = "test_metrics"
 
 
 @pytest.fixture
-def scheduler(database):
+def scheduler(database: DatabaseInfo) -> Iterator[Scheduler]:
     s = Scheduler(NAME)
     c = s.get_collection()
     yield s
     c.drop()
 
 
-def test_run_status_metrics(scheduler):
+def test_run_status_metrics(scheduler: Scheduler):
     s = scheduler
 
     class TestJob(Job):
@@ -67,7 +71,7 @@ def test_run_status_metrics(scheduler):
         assert metrics[f"{NAME}_jobs_{outcome}"].value == 1
 
 
-def test_ticks_failed_on_run_pending_error(scheduler, monkeypatch):
+def test_ticks_failed_on_run_pending_error(scheduler: Scheduler, monkeypatch) -> None:
     s = scheduler
 
     def boom():
@@ -79,7 +83,7 @@ def test_ticks_failed_on_run_pending_error(scheduler, monkeypatch):
     assert metrics[f"{NAME}_ticks_failed"].value == 1
 
 
-def test_ticks_skipped_when_pool_saturated(scheduler):
+def test_ticks_skipped_when_pool_saturated(scheduler: Scheduler):
     s = scheduler
     s.check_time = 10  # Shorten loop sleep
     s.to_shutdown = False
@@ -89,12 +93,12 @@ def test_ticks_skipped_when_pool_saturated(scheduler):
             s.to_shutdown = True
             return False
 
-    s.executor = FakeExecutor()
+    s.executor = cast("ThreadPoolExecutor", FakeExecutor())
     asyncio.run(s.scheduler_loop())
     assert metrics[f"{NAME}_ticks_skipped"].value == 1
 
 
-def test_run_pending_lag_metrics(scheduler, monkeypatch):
+def test_run_pending_lag_metrics(scheduler: Scheduler, monkeypatch):
     s = scheduler
 
     class FakeResult:

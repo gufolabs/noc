@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 from dataclasses import dataclass
+from typing import ClassVar
 
 # NOC modules
 from noc.core.checkers.base import Check, CheckResult
@@ -28,6 +29,7 @@ class Object:
     profile = None
     auth_profile = None
     bi_id = 1_000_0000
+    diagnostic: ClassVar[DiagnosticHub]
 
     @property
     def credentials(self):

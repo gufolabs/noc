@@ -120,7 +120,9 @@ def test_const() -> None:
     factory = YAMLCDAGFactory(cdag, CONST_CONFIG)
     factory.construct()
     node = cdag.get_node("measure")
+    assert node is not None
     assert node.is_const_input("x")
+    assert node.const_inputs is not None
     assert node.const_inputs["x"] == 9.0
     tx = cdag.begin()
     inputs = tx.get_inputs(node)

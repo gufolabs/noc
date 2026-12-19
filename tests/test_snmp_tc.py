@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SNMP TC tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -58,5 +58,10 @@ from noc.core.snmp.util import render_tc
         ),
     ],
 )
-def test_render_tc(value, base_type: str, format, expected: str) -> None:
+def test_render_tc(
+    value: bytes,
+    base_type: str,
+    format: str,
+    expected: str,
+) -> None:
     assert render_tc(value, base_type, format) == expected

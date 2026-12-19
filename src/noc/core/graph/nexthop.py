@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from collections.abc import Iterator
 
 # Third-party modules
 from networkx import Graph, NetworkXNoPath, shortest_path
@@ -13,7 +14,9 @@ from networkx.classes.filters import hide_nodes
 from networkx.classes.graphviews import subgraph_view
 
 
-def iter_next_hops(G: Graph, source: str, target: str) -> tuple[str, int]:
+def iter_next_hops(
+    G: Graph, source: int | str, target: int | str
+) -> Iterator[tuple[int | str, int]]:
     """
     Yields next hops (direct neighbors of `source` on the possible paths to `target`)
     and shortest path lengths

@@ -373,7 +373,7 @@ D5 = """<svg viewBox="0 0 15 10"></svg>"""
 @pytest.mark.parametrize(
     ("s", "expected"), [(D1, 15.0), (D2, 15.0), (D3, 0.0), (D4, 0.0), (D5, 15.0)]
 )
-def test_width(s, expected) -> None:
+def test_width(s, expected: float) -> None:
     svg = SVG.from_string(s)
     assert svg.width == expected
 
@@ -381,7 +381,7 @@ def test_width(s, expected) -> None:
 @pytest.mark.parametrize(
     ("s", "expected"), [(D1, 0.0), (D2, 0.0), (D3, 10.0), (D4, 10.0), (D5, 10.0)]
 )
-def test_height(s, expected) -> None:
+def test_height(s, expected: float) -> None:
     svg = SVG.from_string(s)
     assert svg.height == expected
 

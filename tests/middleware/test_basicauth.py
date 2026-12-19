@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.script.http.base import HTTP
 from noc.core.script.http.middleware.base import middleware_loader
@@ -12,7 +15,7 @@ from noc.core.script.http.middleware.base import middleware_loader
 
 def test_basicauth() -> None:
     http = HTTP(None)
-    mw_cls = middleware_loader.get("basicauth")
+    mw_cls: Any = middleware_loader.get("basicauth")
     middleware = mw_cls(http, user="user", password="password")
     url = "http://127.0.0.1"
     r_url, r_body, r_headers = middleware.process_post(url, {}, {})

@@ -70,7 +70,7 @@ def get_object_caps_mock() -> MockManagedObject:
 
 
 @pytest.fixture
-def object_caps():
+def object_caps() -> MockManagedObject:
     return get_object_caps_mock()
 
 
@@ -133,7 +133,12 @@ def test_update_caps_scopes(object_caps) -> None:
         ),
     ],
 )
-def test_delete_caps(caps, update_caps, expected, object_caps) -> None:
+def test_delete_caps(
+    caps: list[dict[str, int | str] | dict[str, str]],
+    update_caps,
+    expected,
+    object_caps,
+) -> None:
     for c in caps:
         object_caps.set_caps(**c)
     object_caps.update_caps(update_caps, source="database")
@@ -181,7 +186,12 @@ def test_set_caps(object_caps) -> None:
     ],
 )
 def test_get_scope_caps(
-    caps, update_caps: dict[str, int], scope, expected_scope, expected, object_caps
+    caps,
+    update_caps: dict[str, int],
+    scope,
+    expected_scope,
+    expected,
+    object_caps,
 ) -> None:
     for c in caps:
         object_caps.set_caps(**c)

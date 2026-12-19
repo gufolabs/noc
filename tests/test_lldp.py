@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.lldp tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -93,5 +93,5 @@ def test_lldp_caps_to_bits(value, expected: int) -> None:
         ),
     ],
 )
-def test_lldp_bits_to_caps(value: int, expected) -> None:
+def test_lldp_bits_to_caps(value: int, expected: list[str]) -> None:
     assert lldp_bits_to_caps(value) == expected

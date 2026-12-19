@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.graph tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -39,7 +39,12 @@ from noc.core.graph.nexthop import iter_next_hops
         ([(1, 2), (3, 4)], 1, 4, []),
     ],
 )
-def test_next_hop(edges: list[tuple[int, ...]], source: int, target: int, expected) -> None:
+def test_next_hop(
+    edges: list[tuple[int, ...]],
+    source: int,
+    target: int,
+    expected: list,
+) -> None:
     # Build graph
     G = nx.Graph()
     for u, v in edges:

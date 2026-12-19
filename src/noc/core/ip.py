@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import socket
 import struct
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from typing import Self
 
 # NOC modules
@@ -148,7 +148,7 @@ class IP:
             yield s
             s += dist
 
-    def iter_free(self, prefixes: list[IP]):
+    def iter_free(self, prefixes: list[str | IP]):
         """Yield free sub-prefixes within this prefix.
 
         Args:
@@ -172,7 +172,7 @@ class IP:
 
     def area_spot(
         self,
-        addresses: list[str | IP],
+        addresses: Sequence[str | IP],
         dist: int,
         sep: bool = False,
         exclude_special: bool = True,

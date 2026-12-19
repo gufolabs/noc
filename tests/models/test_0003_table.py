@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any, cast
+
 # Third-party modules
 from django.db import connection
 
@@ -25,4 +28,4 @@ def test_model_count(models: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
 
 
 def test_document_count(documents: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
-    documents._get_collection().count_documents({})
+    cast("Any", documents)._get_collection().count_documents({})

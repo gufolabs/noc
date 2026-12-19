@@ -142,6 +142,10 @@ TOKENS7 = [
         ),
     ],
 )
-def test_tokenizer(input, config, expected) -> None:
+def test_tokenizer(
+    input,
+    config,
+    expected,
+) -> None:
     tokenizer = LineTokenizer(input, **config)
     assert list(tokenizer) == expected

@@ -236,7 +236,7 @@ class Job:
         return JobStatus.WAITING
 
     @staticmethod
-    def _is_unique_names(jobs: Iterable[JobRequest]) -> bool:
+    def _is_unique_names(jobs: Iterable[Any]) -> bool:
         """
         Check if all names are unique.
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test noc.core.vlan
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -66,7 +66,7 @@ from noc.core.vlan import has_vlan, optimize_filter
         ("10,20-30,40,50-60", 61, False),
     ],
 )
-def test_has_vlan(vlan_filter: str, vlan, result: bool) -> None:
+def test_has_vlan(vlan_filter: str, vlan: int, result: bool) -> None:
     assert has_vlan(vlan_filter, vlan) is result
 
 

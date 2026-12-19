@@ -84,4 +84,4 @@ def test_from_channel(x: str, expected: str) -> None:
 def test_contains(x: str, y: str, expected: str) -> None:
     d1 = discriminator(x)
     d2 = discriminator(y)
-    assert (d2 in d1) is expected
+    assert (d2 in d1) is expected  # type: ignore  # noqa: PGH003

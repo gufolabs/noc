@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test engine's True predicate
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -32,6 +32,10 @@ from noc.core.confdb.engine.base import Engine
         ({}, "Set(x=[1, 2]) and True()", [{"x": 1}, {"x": 2}]),
     ],
 )
-def test_true(input, query: str, output) -> None:
+def test_true(
+    input,
+    query: str,
+    output: list[dict[str, int]],
+) -> None:
     e = Engine()
     assert list(e.query(query, **input)) == output

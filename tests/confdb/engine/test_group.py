@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test engine"s Group predicate
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -71,7 +71,11 @@ CONF2 = [
         ),
     ],
 )
-def test_group(conf, query, output) -> None:
+def test_group(
+    conf,
+    query: str,
+    output,
+) -> None:
     e = Engine()
     e.insert_bulk(conf)
     assert list(e.query(query)) == output

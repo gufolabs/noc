@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ProbeNode test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -469,7 +469,10 @@ from .util import NodeCDAG
         ),
     ],
 )
-def test_probe(unit: str, data) -> None:
+def test_probe(
+    unit: str,
+    data: list[tuple[int, int, str, int, None]],
+) -> None:
     state = {}
     is_delta = False
     if "," in unit:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test inv.objectmodels collection
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,8 +11,8 @@ import pytest
 # NOC modules
 from noc.inv.models.objectmodel import ObjectModel
 from noc.inv.models.protocol import ProtocolVariant
-from .utils import CollectionTestHelper
 
+from .utils import CollectionTestHelper
 
 helper = CollectionTestHelper(ObjectModel)
 
@@ -26,17 +26,17 @@ def teardown_module(module=None):
 
 
 @pytest.fixture(scope="module", params=helper.get_fixture_params(), ids=helper.fixture_id)
-def model(request):
-    yield helper.get_object(request.param)
+def model(request: pytest.FixtureRequest) -> ObjectModel:
+    return helper.get_object(request.param)
 
 
-def test_cr_context(model) -> None:
+def test_cr_context(model: ObjectModel) -> None:
     if model.connection_rule is None:
         pytest.skip("No connection rule")
     assert model.cr_context is not None, "'cr_context' must be filled"
 
 
-def test_connection_gender(model) -> None:
+def test_connection_gender(model: ObjectModel) -> None:
     fail = []
     for c in model.connections:
         if c.gender not in c.type.genders:
@@ -46,7 +46,7 @@ def test_connection_gender(model) -> None:
         pytest.fail("\n".join(fail))
 
 
-def test_data_format(model) -> None:
+def test_data_format(model: ObjectModel) -> None:
     if model.data is not None:
         assert isinstance(model.data, list), 'Object model field "data" must have type "list"'
 
@@ -59,7 +59,7 @@ def test_connection_direction(model: ObjectModel) -> None:
             continue
         if c.direction and "directions" in checklist:
             if c.direction not in checklist["directions"]:
-                valid_directions = ", ".join("'%s'" % x for x in checklist["directions"])
+                valid_directions = ", ".join(f"'{x}'" for x in checklist["directions"])
                 fail.append(
                     f"{c.name}: Invalid direction '{c.direction}' (Must be in {valid_directions})"
                 )
@@ -98,7 +98,7 @@ def test_pop(model: ObjectModel) -> None:
     if level is None:
         pytest.skip("Not a PoP")
     assert model.container_type.is_pop(), (
-        f"container_type should be set to POP when pop.level is set"
+        "container_type should be set to POP when pop.level is set"
     )
 
 
@@ -107,7 +107,7 @@ def test_rack(model: ObjectModel) -> None:
     if units is None:
         pytest.skip("Not a rack")
     assert model.container_type.is_rack(), (
-        f"container_type should be set to RACK when rack.units is set"
+        "container_type should be set to RACK when rack.units is set"
     )
 
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test engine's Match function
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -79,7 +79,11 @@ CONF1 = [
         ),
     ],
 )
-def test_match(conf, query, output) -> None:
+def test_match(
+    conf,
+    query,
+    output: list[dict[str, str]],
+) -> None:
     e = Engine()
     e.insert_bulk(conf)
     assert list(e.query(query)) == output

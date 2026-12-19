@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any, cast
+
 # Third-party modules
 import pytest
 
@@ -56,7 +59,7 @@ y Float64
 @pytest.mark.parametrize(("name", "db_type"), FIELDS)
 def test_field_db_type(name, db_type) -> None:
     field_name, nested_name = BaseField.nested_path(name)
-    assert MODEL._meta.fields[field_name].get_db_type(nested_name) == db_type
+    assert cast("Any", MODEL)._meta.fields[field_name].get_db_type(nested_name) == db_type
 
 
 def test_iter_create_sql() -> None:

@@ -46,7 +46,7 @@ def _profile_py(body: str = '    """Equipment profile."""\n    pattern_more = []
     )
 
 
-def test_convert_and_idempotency(tmp_path, capsys):
+def test_convert_and_idempotency(tmp_path, capsys) -> None:
     _make_legacy_base(tmp_path)
     convert_base(tmp_path)
     # Directories converted
@@ -76,7 +76,7 @@ def test_convert_and_idempotency(tmp_path, capsys):
     assert "Nothing to convert" in capsys.readouterr().out
 
 
-def test_builtin_cross_reference(tmp_path, capsys):
+def test_builtin_cross_reference(tmp_path, capsys) -> None:
     # A custom script importing a built-in profile module: the reference
     # is left in place and reported for a manual fix
     _make_legacy_base(tmp_path)
@@ -95,7 +95,7 @@ def test_builtin_cross_reference(tmp_path, capsys):
     assert "./noc adapter mangle" in out
 
 
-def test_generic_built_in_reference(tmp_path, capsys):
+def test_generic_built_in_reference(tmp_path, capsys) -> None:
     # The documented generic-extension idiom is rewritten unconditionally
     _make_legacy_base(tmp_path)
     (tmp_path / "adapters" / "acme__router").mkdir(parents=True)
@@ -118,7 +118,7 @@ def test_generic_built_in_reference(tmp_path, capsys):
     assert "unmapped" not in capsys.readouterr().out
 
 
-def test_collision_skips_duplicate(tmp_path, capsys):
+def test_collision_skips_duplicate(tmp_path, capsys) -> None:
     # Two legacy profiles mangling to the same flat name (- and _ are
     # indistinguishable after mangling): only the first is converted,
     # the second is skipped with a warning and kept in place for manual
@@ -137,7 +137,7 @@ def test_collision_skips_duplicate(tmp_path, capsys):
     assert "WARNING: duplicate flat name, skip CERION.CER_ADV" in out
 
 
-def test_name_inserted_without_docstring(tmp_path, capsys):
+def test_name_inserted_without_docstring(tmp_path, capsys) -> None:
     legacy = tmp_path / "sa" / "profiles"
     (legacy / "ACME" / "Router").mkdir(parents=True)
     (legacy / "ACME" / "__init__.py").touch()
@@ -155,7 +155,7 @@ def test_name_inserted_without_docstring(tmp_path, capsys):
     assert text.index("name = ") < text.index("pattern_more = ")
 
 
-def test_existing_name_not_touched(tmp_path, capsys):
+def test_existing_name_not_touched(tmp_path, capsys) -> None:
     legacy = tmp_path / "sa" / "profiles"
     (legacy / "ACME" / "Router").mkdir(parents=True)
     (legacy / "ACME" / "__init__.py").touch()
@@ -168,7 +168,7 @@ def test_existing_name_not_touched(tmp_path, capsys):
     assert text.count('name = "ACME.Router"') == 1
 
 
-def test_interrupted_run_converges(tmp_path, capsys):
+def test_interrupted_run_converges(tmp_path, capsys) -> None:
     # A run interrupted after the move: the legacy vendor directory is
     # gone, the name attribute and import rewrite are still missing.
     # Re-running must repair what is derivable: the name attribute is
@@ -196,7 +196,7 @@ def test_interrupted_run_converges(tmp_path, capsys):
     assert not (legacy / "CERION").exists()
 
 
-def test_legacy_core_adapter_module_reference(tmp_path, capsys):
+def test_legacy_core_adapter_module_reference(tmp_path, capsys) -> None:
     # Custom scripts import the core interface modules dotted; the legacy
     # i* names were removed by the module rename, so the conversion
     # rewrites them. An i* name outside the known map is left in place
@@ -222,7 +222,7 @@ def test_legacy_core_adapter_module_reference(tmp_path, capsys):
     assert "noc.core.adapters.iunknown" in out
 
 
-def test_no_legacy(tmp_path, capsys):
+def test_no_legacy(tmp_path, capsys) -> None:
     (tmp_path / "adapters" / "acme__router").mkdir(parents=True)
     (tmp_path / "adapters" / "acme__router" / "profile.py").write_text(
         _profile_py('    name = "Acme.Router"\n')
@@ -232,7 +232,7 @@ def test_no_legacy(tmp_path, capsys):
     assert "unmapped" not in capsys.readouterr().out
 
 
-def test_sa_interfaces_survives(tmp_path, capsys):
+def test_sa_interfaces_survives(tmp_path, capsys) -> None:
     _make_legacy_base(tmp_path)
     (tmp_path / "sa" / "interfaces").mkdir()
     (tmp_path / "sa" / "interfaces" / "icustom.py").write_text("x = 1\n")

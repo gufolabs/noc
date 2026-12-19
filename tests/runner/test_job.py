@@ -12,6 +12,7 @@ from typing import Any
 
 # Third-party modules
 import pytest
+from bson import ObjectId
 
 # NOC modules
 from noc.core.runner.job import Job
@@ -190,6 +191,8 @@ def get_scenario_id(x) -> str:
             return str(x.description)
         case dict():
             return x["root"].name
+    msg = f"Unsupported scenario request: {x!r}"
+    raise ValueError(msg)
 
 
 @pytest.mark.parametrize(
@@ -720,7 +723,7 @@ async def test_queue(req: JobRequest) -> None:
     assert not any(True for x in runner.last_state.values() if x != JobStatus.SUCCESS)
     # Recreate jobs on other runner
     runner2 = RunnerWrapper()
-    jmap: dict[str, Job] = {}
+    jmap: dict[ObjectId, Job] = {}
     n_jobs2 = 0
     for doc in iter_resolved(y for x, y in r if x is None):
         job = Job.from_dict(doc, jmap=jmap)

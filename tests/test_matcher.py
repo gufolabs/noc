@@ -1,9 +1,12 @@
 # ---------------------------------------------------------------------
 # Test matcher
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+
+# Python modules
+from typing import Any
 
 # Third-party modules
 import pytest
@@ -18,7 +21,7 @@ def test_zero(raw, config, expected: bool) -> None:
 
 
 @pytest.mark.parametrize(("raw", "config", "expected"), [({"x": "y"}, {"x": "y"}, True)])
-def test_eq(raw: dict[str, str], config: dict[str, str], expected: bool) -> None:
+def test_eq(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected
 
 
@@ -26,7 +29,7 @@ def test_eq(raw: dict[str, str], config: dict[str, str], expected: bool) -> None
     ("raw", "config", "expected"),
     [({"x": "y"}, {"x": {"$ne": "y"}}, False), ({"x": "x"}, {"x": {"$ne": "y"}}, True)],
 )
-def test_ne(raw: dict[str, str], config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_ne(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected
 
 
@@ -37,7 +40,7 @@ def test_ne(raw: dict[str, str], config: dict[str, dict[str, str]], expected: bo
         ({"x": "y", "m": "n"}, {"x": "y", "m": "n"}, True),
     ],
 )
-def test_eq_and(raw: dict[str, str], config: dict[str, str], expected: bool) -> None:
+def test_eq_and(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected
 
 
@@ -64,7 +67,11 @@ def test_eq_and(raw: dict[str, str], config: dict[str, str], expected: bool) -> 
         ({"vendor": "Eltex"}, {"image": {"$regex": r"^\S+"}, "vendor": "Eltex"}, False),
     ],
 )
-def test_regex(raw: dict[str, str], config, expected: bool) -> None:
+def test_regex(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -99,7 +106,11 @@ def test_regex(raw: dict[str, str], config, expected: bool) -> None:
         ),
     ],
 )
-def test_in(raw, config: dict[str, dict[str, list[str]]], expected: bool) -> None:
+def test_in(
+    raw,
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -114,7 +125,11 @@ def test_in(raw, config: dict[str, dict[str, list[str]]], expected: bool) -> Non
         ({"x": 5}, {"x": {"$gt": "10"}}, False),
     ],
 )
-def test_gt(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_gt(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -129,7 +144,11 @@ def test_gt(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
         ({"x": 5}, {"x": {"$gte": "10"}}, False),
     ],
 )
-def test_gte(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_gte(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -144,7 +163,11 @@ def test_gte(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
         ({"x": 5}, {"x": {"$lt": "10"}}, True),
     ],
 )
-def test_lt(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_lt(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -159,7 +182,11 @@ def test_lt(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
         ({"x": 5}, {"x": {"$lte": "10"}}, True),
     ],
 )
-def test_lte(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_lte(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -170,9 +197,7 @@ def test_lte(raw, config: dict[str, dict[str, str]], expected: bool) -> None:
         ({"labels": ["tag2", "tag4"]}, {"labels": {"$all": ["tag4", "tag2"]}}, True),
     ],
 )
-def test_all(
-    raw: dict[str, list[str]], config: dict[str, dict[str, list[str]]], expected: bool
-) -> None:
+def test_all(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected
 
 
@@ -206,7 +231,7 @@ def test_all(
         ),
     ],
 )
-def test_between(raw: dict[str, str], config: dict[str, dict[str, str]], expected: bool) -> None:
+def test_between(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected
 
 
@@ -236,7 +261,9 @@ def test_between(raw: dict[str, str], config: dict[str, dict[str, str]], expecte
     ],
 )
 def test_or(
-    raw: dict[str, str], config: dict[str, list[dict[str, dict[str, str]]]], expected: bool
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
 ) -> None:
     assert match(raw, config) is expected
 
@@ -249,7 +276,11 @@ def test_or(
         ({"x": "20", "y": "30"}, {"x": {"$gte": "==y"}}, False),
     ],
 )
-def test_field_eq(raw: dict[str, str], config, expected: bool) -> None:
+def test_field_eq(
+    raw: dict[str, list | str | int],
+    config: dict[str, Any],
+    expected: bool,
+) -> None:
     assert match(raw, config) is expected
 
 
@@ -260,7 +291,5 @@ def test_field_eq(raw: dict[str, str], config, expected: bool) -> None:
         ({"labels": ["tag2", "tag4"]}, {"labels": {"$all_ne": ["tag4", "tag2"]}}, False),
     ],
 )
-def test_negative(
-    raw: dict[str, list[str]], config: dict[str, dict[str, list[str]]], expected: bool
-) -> None:
+def test_negative(raw: dict[str, list | str | int], config: dict[str, Any], expected: bool) -> None:
     assert match(raw, config) is expected

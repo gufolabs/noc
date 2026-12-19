@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.datastream.base.clean_meta tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -108,5 +108,9 @@ def test_ds_clean_meta(meta, current_meta, expected) -> None:
         ),
     ],
 )
-def test_ds_is_moved(meta, meta_filter, expected: bool) -> None:
+def test_ds_is_moved(
+    meta: dict[str, list[str]],
+    meta_filter: dict[str, str],
+    expected: bool,
+) -> None:
     assert DataStream.is_moved(meta, meta_filter) == expected

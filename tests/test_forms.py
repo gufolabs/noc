@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.forms unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,6 +31,6 @@ class Form(NOCForm):
         (None, 18, False),
     ],
 )
-def test_f(charf, intf, expected: bool) -> None:
+def test_f(charf, intf: int, expected: bool) -> None:
     f = Form(data={"charf": charf, "intf": intf})
     assert f.is_valid() is expected

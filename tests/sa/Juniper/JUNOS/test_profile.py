@@ -9,6 +9,7 @@
 import pytest
 
 # NOC modules
+from noc.adapters.juniper__junos.profile import JuniperJUNOSProfile
 from noc.core.profile.loader import loader
 
 
@@ -112,6 +113,7 @@ show chassis environment | display json
 )
 def test_clear_json(x: str, expected: str) -> None:
     profile = loader.get_profile("Juniper.JUNOS")
+    assert isinstance(profile, JuniperJUNOSProfile)
 
     r = profile.clear_json(profile, x)
     assert r == expected

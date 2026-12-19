@@ -32,6 +32,7 @@ def test_base_close() -> None:
 @pytest.mark.parametrize("fmt", list(compressor_loader.keys()))
 def test_file_instance(fmt) -> None:
     comp_cls = compressor_loader.get(fmt)
+    assert comp_cls is not None
     with temporary_file() as path, comp_cls(path, mode="w") as f:
         assert isinstance(f, io.TextIOWrapper)
 
@@ -39,6 +40,7 @@ def test_file_instance(fmt) -> None:
 @pytest.mark.parametrize("fmt", list(compressor_loader.keys()))
 def test_ext(fmt) -> None:
     comp_cls = compressor_loader.get(fmt)
+    assert comp_cls is not None
     assert comp_cls.ext is not None
     if comp_cls.ext:
         assert comp_cls.ext.startswith(".")
@@ -47,6 +49,7 @@ def test_ext(fmt) -> None:
 @pytest.mark.parametrize("fmt", list(compressor_loader.keys()))
 def test_compressor(fmt) -> None:
     comp_cls = compressor_loader.get(fmt)
+    assert comp_cls is not None
     with temporary_file() as path:
         # Write samples
         with comp_cls(path, mode="w") as f:

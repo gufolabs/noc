@@ -228,7 +228,7 @@ class SegmentTopology(TopologyBase):
             An iterator of `ObjectUplinks` items for the segment.
         """
 
-        def get_node_uplinks(node: str) -> list[str]:
+        def get_node_uplinks(node: str) -> list[int | str]:
             role = self.G.nodes[node].get("role", "cloud")
             if role == "uplink":
                 # Only downlinks matter
@@ -255,7 +255,7 @@ class SegmentTopology(TopologyBase):
         uplinks = self.get_uplinks()
         # @todo: Workaround for empty uplinks
         # Get uplinks for cloud nodes
-        cloud_uplinks: dict[str, list[int]] = {
+        cloud_uplinks: dict[int | str, list[int]] = {
             o: [int(u) for u in get_node_uplinks(o)]
             for o in self.G.nodes
             if self.G.nodes[o]["type"] == "cloud"

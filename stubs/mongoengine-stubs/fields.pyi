@@ -858,6 +858,7 @@ class ListField(Generic[_T], ComplexBaseField):
         verbose_name: str = ...,
         help_text: str = ...,
         null: bool = ...,
+        unique: bool = ...,
     ) -> ListField[StringField[Any, Any]]: ...
     @overload
     def __new__(
@@ -868,6 +869,7 @@ class ListField(Generic[_T], ComplexBaseField):
         verbose_name: str = ...,
         help_text: str = ...,
         null: bool = ...,
+        unique: bool = ...,
     ) -> ListField[DictField[Any]]: ...
     @overload
     def __new__(
@@ -878,6 +880,7 @@ class ListField(Generic[_T], ComplexBaseField):
         verbose_name: str = ...,
         help_text: str = ...,
         null: bool = ...,
+        unique: bool = ...,
     ) -> ListField[Any]: ...
     def __getitem__(self, arg: Any) -> _T: ...
     def __iter__(self) -> Iterator[_T]: ...

@@ -72,7 +72,7 @@ def pytest_runtest_teardown(item: pytest.Item, nextitem: pytest.Item):
         return
     duration = perf_counter_ns() - start
     # Get base function name, without parameter suffix
-    func_name: str = item.originalname or item.name.split("[")[0]
+    func_name: str = getattr(item, "originalname", None) or item.name.split("[")[0]  # noqa: B009
     _durations[func_name] += duration
     _counts[func_name] += 1
 
@@ -147,14 +147,14 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
 
 
 @pytest.fixture(scope="session")
-def db_postgres(request):
+def db_postgres(request: pytest.FixtureRequest) -> None:
     """Create and destroy postgres database."""
     if not IS_COLLECT_ONLY:
         _create_pg_db()
 
 
 @pytest.fixture(scope="session")
-def db_mongo(request):
+def db_mongo(request: pytest.FixtureRequest) -> None:
     """Create and destroy mongo database."""
     if not IS_COLLECT_ONLY:
         # NOC modules
@@ -165,19 +165,25 @@ def db_mongo(request):
 
 
 @pytest.fixture(scope="session")
-def db_clickhouse(request):
+def db_clickhouse(request: pytest.FixtureRequest) -> None:
     """Create and destroy ClickHouse database."""
     return
 
 
 @pytest.fixture(scope="session")
-def db_kafka(request):
+def db_kafka(request: pytest.FixtureRequest) -> None:
     """Create and destroy Kafka cluster."""
     return
 
 
 @pytest.fixture(scope="session")
-def database(request, db_postgres, db_mongo, db_clickhouse, db_kafka) -> DatabaseInfo:
+def database(
+    request: pytest.FixtureRequest,
+    db_postgres: None,
+    db_mongo: None,
+    db_clickhouse: None,
+    db_kafka: None,
+) -> DatabaseInfo:
     if not IS_COLLECT_ONLY:
         _migrate_db()
         _migrate_clickhouse()
@@ -386,7 +392,7 @@ model_refs = {}  # model -> name -> model
 m2m_refs = {}  # model -> name -> model
 
 
-def _load_data(data: list[dict[str, Any]]) -> None:
+def _load_data(data: dict[str, Any]) -> None:
     def _dereference(model, id):
         if hasattr(model, "get_by_id"):
             return model.get_by_id(id)
@@ -397,7 +403,7 @@ def _load_data(data: list[dict[str, Any]]) -> None:
     assert model
     # Get reference fields
     refs = model_refs.get(data["$model"])  # name -> model
-    mrefs = m2m_refs.get(data["$model"])  # name -> model
+    mrefs = m2m_refs.get(data["$model"]) or {}  # name -> model
     if refs is None:
         refs = {}
         mrefs = {}

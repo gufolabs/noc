@@ -7,13 +7,14 @@
 
 # Python modules
 import importlib
+from collections.abc import Iterator
 
 # Third-party modules
 import pytest
 
 # NOC modules
 from noc.config import config
-from noc.core.mib import mib
+from noc.core.mib import MIBRegistry, mib
 from noc.core.snmp.render import render_mac
 from noc.fm.models.mib import MIB
 
@@ -40,7 +41,7 @@ def test_mib_to_modname(input: str, expected: str) -> None:
         (("SNMPv2-MIB::sysDescr", 0), "1.3.6.1.2.1.1.1.0"),
     ],
 )
-def test_mib_lookup(input, expected: str) -> None:
+def test_mib_lookup(input: tuple[str, int], expected: str) -> None:
     assert mib[input] == expected
 
 
@@ -56,7 +57,7 @@ def test_compiled_mib(name: str) -> None:
 
 
 @pytest.fixture
-def clean_mib():
+def clean_mib() -> Iterator[MIBRegistry]:
     mib.reset()
     yield mib
     mib.reset()
@@ -83,7 +84,7 @@ def test_mib_loading(clean_mib, name: str) -> None:
         (("SNMPv2-MIB::sysDescr", 0), "1.3.6.1.2.1.1.1.0"),
     ],
 )
-def test_implicit_mib_loading(clean_mib, name, oid: str) -> None:
+def test_implicit_mib_loading(clean_mib, name: tuple[str, int], oid: str) -> None:
     # Check cache is clean
     if isinstance(name, tuple):
         mib_name = name[0].split("::", 1)[0]
@@ -161,7 +162,14 @@ def test_invalid_name(clean_mib, name) -> None:
         ),
     ],
 )
-def test_mib_render(clean_mib, mib_name, oid, value, display_hints, expected) -> None:
+def test_mib_render(
+    clean_mib,
+    mib_name: str,
+    oid: str,
+    value: bytes,
+    display_hints,
+    expected,
+) -> None:
     mib = clean_mib
     mib.load_mib(mib_name)
     assert mib.render(oid, value, display_hints) == expected

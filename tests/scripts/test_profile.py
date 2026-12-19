@@ -8,7 +8,7 @@
 # Python modules
 import os
 import sys
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -31,7 +31,7 @@ def clear_custom_modules() -> None:
 
 
 @contextmanager
-def custom_profile_path(path: Path) -> Iterator[None]:
+def custom_profile_path(path: Path) -> Generator[None]:
     """Temporarily configure a custom module root for profile tests."""
     router = next(x for x in sys.meta_path if isinstance(x, NOCImportRouter))
     old_path = config.path.custom_path
@@ -71,7 +71,7 @@ def get_profiles():
 
 
 @pytest.fixture(scope="session", params=get_profiles())
-def sa_profile(request):
+def sa_profile(request: pytest.FixtureRequest) -> str:
     return request.param
 
 
@@ -79,18 +79,20 @@ def test_iter_profiles() -> None:
     assert len(list(loader.iter_profiles())) > 0
 
 
-def test_profile_loading(sa_profile) -> None:
+def test_profile_loading(sa_profile: str) -> None:
     profile = loader.get_profile(sa_profile)
     assert profile is not None
 
 
-def test_profile_type(sa_profile) -> None:
+def test_profile_type(sa_profile: str) -> None:
     profile = loader.get_profile(sa_profile)
+    assert profile is not None
     assert issubclass(profile, BaseProfile)
 
 
-def test_profile_name(sa_profile) -> None:
+def test_profile_name(sa_profile: str) -> None:
     profile = loader.get_profile(sa_profile)
+    assert profile is not None
     assert profile.name, "Profile should has name"
     parts = profile.__module__.split(".")
     assert parts[-1] == "profile", "Profile must be in profile.py"

@@ -8,6 +8,7 @@
 # Python modules
 import threading
 import time
+from typing import Any, cast
 
 # Third-party modules
 import bson
@@ -57,7 +58,7 @@ def test_datastream_collection_name() -> None:
 def test_datastream_collection() -> None:
     ExampleDataStream.ensure_collection()
     # Test collection exists
-    coll = ExampleDataStream.get_collection()
+    coll = cast("Any", ExampleDataStream.get_collection())
     assert "ds_example" in coll.database.list_collection_names()
     # Test collection indexes
     ii = coll.index_information()
@@ -71,12 +72,13 @@ def test_datastream_hash() -> None:
 
 
 @pytest.fixture(params=list(range(1, 11)))
-def ds_index(request):
+def ds_index(request: pytest.FixtureRequest) -> int:
     return request.param
 
 
-def test_datastream_update(ds_index) -> None:
+def test_datastream_update(ds_index: int) -> None:
     coll = ExampleDataStream.get_collection()
+    assert coll is not None
     # Generate update
     m_u = metrics["ds_example_updated"].value
     m_c = metrics["ds_example_changed"].value
@@ -151,9 +153,9 @@ def test_datastream_iter_data_id2() -> None:
 
 def test_datastream_iter_data_id_type_check() -> None:
     with pytest.raises(ValueError):
-        next(ExampleDataStream.iter_data(filters=3))
+        next(ExampleDataStream.iter_data(filters=cast("Any", 3)))
     with pytest.raises(ValueError):
-        next(ExampleDataStream.iter_data(change_id=3))
+        next(ExampleDataStream.iter_data(change_id=cast("Any", 3)))
     with pytest.raises(ValueError):
         next(ExampleDataStream.iter_data(change_id="3"))
 
@@ -189,7 +191,7 @@ def test_datastream_iter_data_chunked() -> None:
     assert list(ExampleDataStream.iter_data(change_id=last_change, limit=3)) == []
 
 
-def test_datastream_key_error(ds_index) -> None:
+def test_datastream_key_error(ds_index: int) -> None:
     coll = NoEvenDatastream.get_collection()
     NoEvenDatastream.update_object(ds_index)
     doc = coll.find_one({"_id": ds_index})
@@ -238,11 +240,11 @@ def test_datastream_clean_id_int() -> None:
 
 
 @pytest.fixture(params=list(data_stream_loader))
-def datastream_name(request):
+def datastream_name(request: pytest.FixtureRequest) -> str:
     return request.param
 
 
-def test_loader(datastream_name) -> None:
+def test_loader(datastream_name: str) -> None:
     ds = data_stream_loader.get(datastream_name)
     assert ds is not None
     assert issubclass(ds, DataStream)
@@ -259,7 +261,7 @@ def test_loader_error() -> None:
     assert ds is None
 
 
-def test_loader_contains(datastream_name) -> None:
+def test_loader_contains(datastream_name: str) -> None:
     assert datastream_name in data_stream_loader
 
 

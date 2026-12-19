@@ -61,7 +61,7 @@ def _get_cls(mod):
 
 
 @pytest.mark.parametrize("mod", _modules())
-def test_canonical_example(mod):
+def test_canonical_example(mod) -> None:
     """A full example must clean to a stable fixed point"""
     cls = _get_cls(mod)
     p = cls.returns
@@ -71,7 +71,7 @@ def test_canonical_example(mod):
 
 
 @pytest.mark.parametrize("mod", _modules())
-def test_minimal_example(mod):
+def test_minimal_example(mod) -> None:
     """Only required fields must be accepted"""
     cls = _get_cls(mod)
     p = cls.returns
@@ -80,7 +80,7 @@ def test_minimal_example(mod):
 
 
 @pytest.mark.parametrize("mod", _modules())
-def test_bad_example(mod):
+def test_bad_example(mod) -> None:
     """A required field dropped must be rejected"""
     cls = _get_cls(mod)
     p = cls.returns
@@ -91,7 +91,7 @@ def test_bad_example(mod):
         p.script_clean_result(PROFILE, bad)
 
 
-def test_get_version_example():
+def test_get_version_example() -> None:
     data = {
         "vendor": "Cisco",
         "platform": "ios",
@@ -102,12 +102,12 @@ def test_get_version_example():
     assert get_version.IGetVersion().clean_result(data) == data
 
 
-def test_get_version_example_missing_required():
+def test_get_version_example_missing_required() -> None:
     with pytest.raises(ValueError):
         get_version.IGetVersion().clean_result({"vendor": "Cisco"})
 
 
-def test_get_arp_example():
+def test_get_arp_example() -> None:
     data = [
         {"ip": "10.0.0.1", "mac": "00:11:22:33:44:55", "interface": "Gi 1/0/1"},
         {"ip": "10.0.0.2", "mac": "AA:BB:CC:DD:EE:FF", "interface": "Gi 1/0/2"},
@@ -115,17 +115,17 @@ def test_get_arp_example():
     assert get_arp.IGetARP().clean_result(data) == data
 
 
-def test_get_config_example_string():
+def test_get_config_example_string() -> None:
     result = get_config.IGetConfig().clean_result("hostname r1\n")
     assert result == "hostname r1\n"
 
 
-def test_get_config_example_named():
+def test_get_config_example_named() -> None:
     data = [{"name": "running", "config": "hostname r1\n"}, {"name": "startup", "config": ""}]
     assert get_config.IGetConfig().clean_result(data) == data
 
 
-def test_get_chassis_id_example_mac_hex():
+def test_get_chassis_id_example_mac_hex() -> None:
     """MAC without separators is normalized to colon form"""
     data = [{"first_chassis_mac": "001122334455", "last_chassis_mac": "001122334456"}]
     result = get_chassis_id.IGetChassisID().clean_result(data)

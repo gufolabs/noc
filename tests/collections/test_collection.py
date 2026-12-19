@@ -14,10 +14,12 @@ from typing import Any, cast
 # Third-party modules
 import orjson
 import pytest
+from mongoengine.document import Document
 
 # NOC modules
 from noc.core.collection.config import get_collection_config
 from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document
+from tests.database import DatabaseInfo
 
 ROOT = Path("collections")
 
@@ -143,7 +145,7 @@ def _unique_constraints(model: DB_MODEL_TYPE) -> list[tuple[str, ...]]:
     """
     cfg = get_collection_config(model)
     if is_document(model):
-        fields: Any = model._fields
+        fields: Any = cast("type[Document]", model)._fields
         keys: list[str | tuple[str, ...]] = list(cfg.unique_fields or [])
         keys.extend(n for n, f in fields.items() if getattr(f, "unique", False))
     else:
@@ -195,14 +197,11 @@ def test_unique_fields(name: str) -> None:
                 seen[(fields, value)] = (label, path)
 
 
-def test_bulk_insert_clean(database) -> None:
+def test_bulk_insert_clean(database: DatabaseInfo) -> None:
     """
     A clean (empty) database collection must be populated by a single
     bulk insert on sync, with references resolved and state saved.
     """
-    # Third-party modules
-    from mongoengine.document import Document
-
     # NOC modules
     from noc.core.collection.base import Collection
 

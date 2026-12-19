@@ -14,7 +14,9 @@ from noc.core.ioloop.whois import whois
 
 @pytest.mark.parametrize("domain", ["getnoc.com", "nocproject.org"])
 def test_whois_domain(domain: str) -> None:
-    data = dict(whois(domain))
+    r = whois(domain)
+    assert r is not None
+    data = dict(r)
     assert "domain" in data
     assert data["domain"].lower() == domain.lower()
     assert "paid-till" in data

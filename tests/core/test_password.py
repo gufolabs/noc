@@ -7,7 +7,7 @@
 
 # Python modules
 from types import TracebackType
-from typing import Self
+from typing import Any, Self
 
 # Third-party modules
 import pytest
@@ -71,6 +71,7 @@ class ErrContext:
         if self._msg is None and exc_type is None:
             return None
         if self._msg and exc_type is ValueError:
+            assert exc_val is not None
             assert self._msg == exc_val.args[0]
             return True
 
@@ -225,7 +226,7 @@ def test_check_history(password: str, history: list[str] | None, err: str | None
         ),
     ],
 )
-def test_password_policy(password: str, config: dict[str, int], err: str | None) -> None:
+def test_password_policy(password: str, config: dict[str, Any], err: str | None) -> None:
     with ErrContext(err):
         check_password_policy(password, **config)
 

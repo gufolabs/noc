@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import bson
 
@@ -14,32 +17,34 @@ from tests.database import DatabaseInfo
 
 
 def test_model_get_by_id(models_with_get_by_id: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
-    assert callable(models_with_get_by_id.get_by_id)
-    r = models_with_get_by_id.objects.all()[:1]
+    model: Any = models_with_get_by_id
+    assert callable(model.get_by_id)
+    r = model.objects.all()[:1]
     if r:
         r = r[0]
-        record = models_with_get_by_id.get_by_id(r.pk)
+        record = model.get_by_id(r.pk)
         assert record
         assert record.pk == r.pk
     else:
-        record = models_with_get_by_id.get_by_id(0)
+        record = model.get_by_id(0)
         assert not record
 
 
 def test_document_get_by_id(
     documents_with_get_by_id: DB_MODEL_TYPE, database: DatabaseInfo
 ) -> None:
-    assert callable(documents_with_get_by_id.get_by_id)
-    r = documents_with_get_by_id.objects.first()
+    model: Any = documents_with_get_by_id
+    assert callable(model.get_by_id)
+    r = model.objects.first()
     if r:
-        record = documents_with_get_by_id.get_by_id(r.pk)
+        record = model.get_by_id(r.pk)
         assert record
         assert record.pk == r.pk
-        record = documents_with_get_by_id.get_by_id(str(r.pk))
+        record = model.get_by_id(str(r.pk))
         assert record
         assert record.pk == r.pk
     else:
-        record = documents_with_get_by_id.get_by_id(bson.ObjectId())
+        record = model.get_by_id(bson.ObjectId())
         assert not record
-        record = documents_with_get_by_id.get_by_id("000000000000000000000000")
+        record = model.get_by_id("000000000000000000000000")
         assert not record

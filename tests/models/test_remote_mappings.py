@@ -34,7 +34,7 @@ def get_object_caps_mock() -> MockManagedObject:
 
 
 @pytest.fixture
-def object_mappings():
+def object_mappings() -> MockManagedObject:
     return get_object_caps_mock()
 
 

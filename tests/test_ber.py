@@ -34,7 +34,7 @@ def test_decode_bool(raw: bytes, value: bool) -> None:
         (b"\x20\x85\x11", 0x208511),
     ],
 )
-def test_decode_int(raw: bytes, value) -> None:
+def test_decode_int(raw: bytes, value: int) -> None:
     decoder = BERDecoder()
     assert decoder.parse_int(raw) == value
 
@@ -49,13 +49,13 @@ def test_decode_int(raw: bytes, value) -> None:
         (b"", 0.0),
     ],
 )
-def test_decode_real(raw, value) -> None:
+def test_decode_real(raw: bytes, value: float) -> None:
     decoder = BERDecoder()
     assert decoder.parse_real(raw) == value
 
 
 @pytest.mark.parametrize("raw", [b"\x01\xff", b"\x01"])
-def test_decode_real_error(raw) -> None:
+def test_decode_real_error(raw: bytes) -> None:
     with pytest.raises(ValueError):
         BERDecoder().parse_real(raw)
 
@@ -195,7 +195,7 @@ def test_encode_octet_string(raw: bytes, value: bytes) -> None:
         (-129, b"\x02\x02\xff\x7f"),
     ],
 )
-def test_encode_int(value, raw: bytes) -> None:
+def test_encode_int(value: int, raw: bytes) -> None:
     encoder = BEREncoder()
     assert encoder.encode_int(value) == raw
 
@@ -211,7 +211,7 @@ def test_encode_int(value, raw: bytes) -> None:
         (float("1.5"), b"\t\t0x0315E-1"),
     ],
 )
-def test_encode_real(raw, value) -> None:
+def test_encode_real(raw, value: bytes) -> None:
     encoder = BEREncoder()
     assert encoder.encode_real(raw) == value
 

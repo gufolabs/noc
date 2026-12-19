@@ -63,7 +63,7 @@ PROFILE = _Profile()
 
 
 @pytest.mark.parametrize("mod", _modules())
-def test_migration_identity(mod):
+def test_migration_identity(mod) -> None:
     new_mod = importlib.import_module(f"noc.core.adapters.{mod}")
     old_mod = importlib.import_module(f"{OLD_PKG}.{mod}")
     new_cls = _get_cls(new_mod)

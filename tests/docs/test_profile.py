@@ -17,6 +17,8 @@ import pytest
 from noc.config import config
 from noc.core.profile.loader import find_profile_class
 
+from .conftest import ToC
+
 PROFILES_ROOT = config.noc_base / "adapters"
 PROFILE_DOCS_BASE = Path("docs", "profiles-reference")
 XFAIL_VENDORS = {"OS"}
@@ -58,7 +60,7 @@ def test_vendor_doc_exists(vendor) -> None:
 
 
 @pytest.mark.parametrize("vendor", all_vendors())
-def test_vendor_doc_toc(toc, vendor) -> None:
+def test_vendor_doc_toc(toc: ToC, vendor) -> None:
     if vendor in XFAIL_VENDORS:
         pytest.xfail("Excluded")
     path = ("References", "Profiles", vendor)

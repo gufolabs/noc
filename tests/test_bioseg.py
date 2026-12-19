@@ -184,7 +184,10 @@ def test_collision_policy_type(match_type: str, is_persistent: bool, outcome: bo
     ],
 )
 def test_collision_policy_level(
-    match_level: str, attacker_level, target_level, outcome: bool
+    match_level: str,
+    attacker_level: int,
+    target_level: int,
+    outcome: bool,
 ) -> None:
     cp = BioCollisionPolicy(match_type="*", match_level=match_level)
     assert cp.check_level(attacker_level, target_level) is outcome
@@ -227,6 +230,7 @@ def test_collision_policy_level(
 )
 def test_collision_persist(attacker_policy: str, target_policy: str, expected: str) -> None:
     policy = bioseg_policy_loader.get(target_policy)
+    assert policy is not None
     profile = NetworkSegmentProfile(name="stub", is_persistent=True)
     target = NetworkSegment(name="target", profile=profile)
     result = policy.get_effective_policy_name(target, attacker_policy)
@@ -271,6 +275,7 @@ def test_collision_persist(attacker_policy: str, target_policy: str, expected: s
 )
 def test_collision_floating(attacker_policy: str, target_policy: str, expected: str) -> None:
     policy = bioseg_policy_loader.get(target_policy)
+    assert policy is not None
     profile = NetworkSegmentProfile(name="stub", is_persistent=False)
     target = NetworkSegment(name="target", profile=profile)
     result = policy.get_effective_policy_name(target, attacker_policy)

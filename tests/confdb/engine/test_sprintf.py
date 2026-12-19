@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test Sprintf function
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -56,5 +56,5 @@ from .utils import check_query
         ({"x": 1}, "Sprintf(y, 'y = %s', x + 1)", [{"x": 1, "y": "y = 2"}]),
     ],
 )
-def test_sprintf(input, query: str, output) -> None:
+def test_sprintf(input, query: str, output: list[dict[str, int | str]]) -> None:
     assert check_query(query, input, output)

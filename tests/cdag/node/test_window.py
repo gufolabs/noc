@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test WindowNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -43,7 +43,12 @@ from .util import NodeCDAG
         ("expdecay", {"k": 1.0}, [10], [10]),
     ],
 )
-def test_window_node(op: str, config, measures, expected) -> None:
+def test_window_node(
+    op: str,
+    config,
+    measures: list[int],
+    expected: list[int],
+) -> None:
     state = {}
     cdag = NodeCDAG(op, config=config, state=state)
     for ms, exp in zip(measures, expected):

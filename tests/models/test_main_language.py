@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # main.Language tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ def test_default_language(name: str, rec_name: str, native_name: str) -> None:
         {"name": "Klingon", "native_name": "Klingon", "is_active": True},
     ],
 )
-def test_insert(data) -> None:
+def test_insert(data: dict[str, bool | str]) -> None:
     lang = Language(**data)
     lang.save()
     for k in data:

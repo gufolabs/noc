@@ -142,6 +142,7 @@ def test_nested_typeddict_and_lists() -> None:
         mapping: dict[str, int]
 
     p = from_annotation(Ret)
+    assert isinstance(p, DictParameter)
     assert isinstance(p.attrs["items"], ListOfParameter)
     assert isinstance(p.attrs["items"].element, DictParameter)
     assert isinstance(p.attrs["plain"], ListOfParameter)
@@ -198,6 +199,7 @@ def test_defaults() -> None:
 
 def test_aliases() -> None:
     p = from_annotation(Annotated[str, Aliases(**{"ip": "table"})])
+    assert isinstance(p, StringParameter)
     assert p.aliases == {"ip": "table"}
 
 
@@ -225,11 +227,13 @@ def test_ge_le() -> None:
 
 def test_nobin() -> None:
     p = from_annotation(Annotated[MAC, NoBin()])
+    assert isinstance(p, MACAddressParameter)
     assert not p.accept_bin
 
 
 def test_strip() -> None:
     p = from_annotation(Annotated[str, Strip()])
+    assert isinstance(p, StringParameter)
     assert p.strip_value
     assert p.clean(" x ") == "x"
 

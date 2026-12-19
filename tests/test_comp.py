@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.comp tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ def bin(s):
         (None, "None"),
     ],
 )
-def test_smart_text(input, expected) -> None:
+def test_smart_text(input, expected: str) -> None:
     v = smart_text(input)
     assert isinstance(v, str)
     assert v == expected

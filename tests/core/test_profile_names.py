@@ -25,7 +25,7 @@ from noc.core.profile.names import mangle_profile_name
         ("_Foo.Bar", "__foo__bar"),
     ],
 )
-def test_mangle_profile_name(name, mangled) -> None:
+def test_mangle_profile_name(name: str, mangled: str) -> None:
     assert mangle_profile_name(name) == mangled
 
 

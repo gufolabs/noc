@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.lib.validatiors test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ def test_is_float(raw, expected: bool) -> None:
 
 
 @pytest.mark.parametrize(("raw", "expected"), [(100, True), (100000, True), (-1, False)])
-def test_is_asn(raw, expected: bool) -> None:
+def test_is_asn(raw: int, expected: bool) -> None:
     assert is_asn(raw) is expected
 
 
@@ -199,7 +199,7 @@ def test_is_vlan(raw, expected: bool) -> None:
         ("123", False),
     ],
 )
-def test_is_mac(raw, expected: bool) -> None:
+def test_is_mac(raw: str, expected: bool) -> None:
     assert is_mac(raw) is expected
 
 

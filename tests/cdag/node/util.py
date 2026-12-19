@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Testing utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class NodeCDAG:
     def get_node(self) -> BaseCDAGNode:
         return self.node
 
-    def activate(self, name: str, value: ValueType):
+    def activate(self, name: str, value: Any):
         self.tx.activate("node", name, value)
 
     def get_value(self) -> ValueType | None:

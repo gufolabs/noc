@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Test dateutils
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -60,10 +60,10 @@ def test_hits_in_range() -> None:
         (dt.timedelta(days=1, hours=1, minutes=1, microseconds=1), 90060.000001),
     ]
 )
-def total_seconds_data(request):
+def total_seconds_data(request: pytest.FixtureRequest) -> tuple[dt.timedelta, float]:
     return request.param
 
 
-def test_total_seconds(total_seconds_data) -> None:
+def test_total_seconds(total_seconds_data: tuple[dt.timedelta, float]) -> None:
     d, s = total_seconds_data
     assert d.total_seconds() == s

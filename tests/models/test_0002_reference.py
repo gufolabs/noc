@@ -7,10 +7,12 @@
 
 # Python modules
 from collections import defaultdict
+from typing import cast
 
 # Third-party modules
 import pytest
 from django.db.models import ForeignKey
+from mongoengine.document import Document
 from mongoengine.fields import ReferenceField
 
 # NOC modules
@@ -31,6 +33,7 @@ def iter_references():
             continue
         if is_document(model):
             # MongoEngine document
+            model = cast("type[Document]", model)
             for fn in model._fields:
                 f = model._fields[fn]
                 if isinstance(f, PlainReferenceField):

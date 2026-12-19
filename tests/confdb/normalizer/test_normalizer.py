@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any, cast
+
 # Third-party modules
 import pytest
 
@@ -41,15 +44,17 @@ RESULT1 = [
 class Normalizer1(BaseNormalizer):
     @match("hostname", ANY)
     def normalize_hostname(self, tokens):
-        yield self.make_hostname(tokens[1])
+        yield cast("Any", self).make_hostname(tokens[1])
 
     @match("interface", ANY, "description", REST)
     def normalize_interface_description(self, tokens):
-        yield self.make_interface_description(interface=tokens[1], description=" ".join(tokens[3:]))
+        yield cast("Any", self).make_interface_description(
+            interface=tokens[1], description=" ".join(tokens[3:])
+        )
 
     @match("interface", ANY, "ip", "address", ANY, ANY)
     def normalize_interface_address(self, tokens):
-        yield self.make_unit_inet_address(
+        yield cast("Any", self).make_unit_inet_address(
             interface=tokens[1], address=self.to_prefix(tokens[4], tokens[5])
         )
 
