@@ -20,12 +20,10 @@ from noc.core.adapters.base import (
     IntParameter,
     ModelParameter,
     NoneParameter,
-    StringListParameter,
     TagsParameter,
 )
 from noc.core.comp import smart_text
 from noc.core.model.base import NOCModel
-from noc.core.model.fields import TextArrayField
 from noc.core.validators import is_int
 
 
@@ -199,8 +197,6 @@ class ModelInline[T: type[NOCModel]]:
                 return FloatParameter()
             case AutoCompleteTagsField():
                 return TagsParameter(required=not field.null)
-            case TextArrayField():
-                return StringListParameter(required=not field.null)
             case related.ForeignKey():
                 self.fk_fields[field.name] = field.remote_field.model
                 return ModelParameter(field.remote_field.model, required=not field.null)

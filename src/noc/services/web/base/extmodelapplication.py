@@ -40,7 +40,6 @@ from noc.core.adapters.base import (
     ListOfParameter,
     ModelParameter,
     NoneParameter,
-    StringListParameter,
     TagsParameter,
 )
 from noc.core.collection.base import Collection
@@ -174,7 +173,7 @@ class ExtModelApplication(ExtApplication):
         Returns Parameter instance or None to clean up field
         """
         # NOC modules
-        from noc.core.model.fields import TagsField, TextArrayField
+        from noc.core.model.fields import TagsField
 
         match field:
             case BooleanField():
@@ -189,8 +188,6 @@ class ExtModelApplication(ExtApplication):
                 return DateParameter()
             case TagsField():
                 return TagsParameter(required=not field.null)
-            case TextArrayField():
-                return StringListParameter(required=not field.null)
             case related.ForeignKey():
                 self.fk_fields[field.name] = field.remote_field.model
                 return ModelParameter(field.remote_field.model, required=not field.null)
