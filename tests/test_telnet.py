@@ -26,7 +26,6 @@ class ScriptStub(BaseScript):
         super().__init__(None, {})
 
     def interface(self):  # type: ignore  # noqa: PGH003
-
         return
 
 
