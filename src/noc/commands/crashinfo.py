@@ -37,8 +37,8 @@ class Command(BaseCommand):
         clear_parser = subparsers.add_parser("clear")
         clear_parser.add_argument("clear_uuids", nargs=argparse.REMAINDER, help="Crashinfo UUIDs")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_list(self) -> None:
         # Get last update timestamp

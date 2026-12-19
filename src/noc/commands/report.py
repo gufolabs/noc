@@ -45,9 +45,9 @@ class Command(BaseCommand):
             "arguments", nargs=argparse.REMAINDER, help="Arguments passed to script"
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_run(
         self,

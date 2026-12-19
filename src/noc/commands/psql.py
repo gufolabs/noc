@@ -16,9 +16,11 @@ from noc.core.management.base import BaseCommand, CommandError
 class Command(BaseCommand):
     help = "Run psql as the NOC user"
 
-    def handle(self, *args, **options) -> int:
+    def handle(self, *args, **options) -> None:
         user = os.environ.get("NOC_USER")
         if not user:
             msg = "NOC_USER is not set"
             raise CommandError(msg)
-        return subprocess.call(["su", "-", user, "-c", "psql"])
+        rc = subprocess.call(["su", "-", user, "-c", "psql"])
+        if rc:
+            self.die(f"psql exited with code {rc}")

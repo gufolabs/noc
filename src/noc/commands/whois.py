@@ -24,9 +24,9 @@ class Command(BaseCommand):
         prefix_list_parser.add_argument("--name", default="my-prefix-list", help="Prefix-list name")
         prefix_list_parser.add_argument("as_set", nargs=argparse.REMAINDER, help="AS-set")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_update_cache(self, *args, **options) -> None:
         # NOC modules

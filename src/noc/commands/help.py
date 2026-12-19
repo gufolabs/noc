@@ -21,12 +21,13 @@ class Command(BaseCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         parser.add_argument("command", nargs=argparse.REMAINDER, help="Show command's help")
 
-    def handle(self, command: list[str] | None = None, *args, **options):
+    def handle(self, command: list[str] | None = None, *args, **options) -> None:
         if command:
-            return self.help_command(command[0])
-        return self.list_commands()
+            self.help_command(command[0])
+            return
+        self.list_commands()
 
-    def list_commands(self):
+    def list_commands(self) -> None:
         def get_help_from_command(path: str) -> str:
             with Path(path).open() as f:
                 tree = ast.parse(f.read())
@@ -48,14 +49,15 @@ class Command(BaseCommand):
                     commands.add((prefix, p.name[:-3], get_help_from_command(str(p))))
         for cmd in sorted(commands):
             self.print(f"{cmd[0] + cmd[1]:20} {cmd[2]}")
-        return 0
 
-    def help_command(self, cmd):
+    def help_command(self, cmd: str) -> None:
         for root in config.get_customized_paths("commands"):
             # Python, call help
             path = Path(root) / f"{cmd}.py"
             if path.exists():
-                return subprocess.call([os.environ.get("NOC_CMD", "./noc"), cmd, "--help"])
+                rc = subprocess.call([os.environ.get("NOC_CMD", "./noc"), cmd, "--help"])
+                if rc:
+                    self.die(f"Command help exited with code {rc}")
+                return
         # Command not found
-        self.print(f"Unknown command '{cmd}'")
-        return 1
+        self.die(f"Unknown command '{cmd}'")

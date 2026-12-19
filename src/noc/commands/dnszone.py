@@ -134,9 +134,9 @@ class Command(BaseCommand):
         "TXT",
     ]
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_import(
         self,

@@ -92,20 +92,19 @@ class Command(BaseCommand):
         with Path(self.CONF).open() as f:
             return yaml.safe_load(f)
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_load(self, *args, **options):
+    def handle_load(self, *args, **options) -> None:
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")
         remote_system.load(options.get("loaders", []), quiet=options.get("quiet", False))
-        if not remote_system.load_error:
-            return 0
-        return 1
+        if remote_system.load_error:
+            self.die(remote_system.load_error)
 
-    def handle_extract(self, *args, **options):
+    def handle_extract(self, *args, **options) -> None:
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")
@@ -115,18 +114,18 @@ class Command(BaseCommand):
             incremental=options.get("incremental", False),
             checkpoint=options.get("checkpoint"),
         )
-        if not remote_system.extract_error:
-            return 0
-        return 1
+        if remote_system.extract_error:
+            self.die(remote_system.extract_error)
 
-    def handle_check(self, *args, **options):
+    def handle_check(self, *args, **options) -> None:
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")
         n_errors, _ = remote_system.check(out=self.stdout)
-        return 1 if n_errors else 0
+        if n_errors:
+            self.die(f"Remote system check finished with {n_errors} error(s)")
 
-    def handle_diff(self, summary: bool = False, *args, **options):
+    def handle_diff(self, summary: bool = False, *args, **options) -> None:
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:
             self.die(f"Invalid remote system: {options['system']}")
@@ -164,7 +163,8 @@ class Command(BaseCommand):
                 ldr.check_diff()
         else:
             n_errors = 0
-        return 1 if n_errors else 0
+        if n_errors:
+            self.die("Diff check failed: changes exceed control limits")
 
     def iter_db(self, db_objects, model):
         for d in db_objects:

@@ -90,12 +90,9 @@ class Command(BaseCommand):
     rx_int = re.compile(r"\d+")
     rx_volatile_date = re.compile(r"^.+?(?=%[A-Z])")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
-
-    def handle_json(self, option, events):
-        return self.handle_show(option, events, show_json=True)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_reclassify(self, options, events) -> None:
         limit = int(options["limit"])

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Export model to CSV
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ class Command(BaseCommand):
                 q[k] = v
         return model.objects.filter(**q)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         connect()
         if len(args) < 1:
             self._usage()
@@ -68,7 +68,7 @@ class Command(BaseCommand):
         load_models()
         m = apps.get_model(app, model)
         if not m:
-            return self._usage()
+            self._usage()
         self.print(
             csv_export(
                 m, queryset=self.get_queryset(m, args[1:]), first_row_only=options.get("template")
