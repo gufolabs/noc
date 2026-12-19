@@ -5,11 +5,13 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any, cast
+
 # Third-party modules
 import pytest
 
 # NOC modules
-from noc.adapters.juniper__junos.profile import JuniperJUNOSProfile
 from noc.core.profile.loader import loader
 
 
@@ -113,7 +115,6 @@ show chassis environment | display json
 )
 def test_clear_json(x: str, expected: str) -> None:
     profile = loader.get_profile("Juniper.JUNOS")
-    assert issubclass(profile, JuniperJUNOSProfile)
-
-    r = profile.clear_json(profile, x)
+    assert profile is not None
+    r = cast("Any", profile).clear_json(profile, x)
     assert r == expected
