@@ -52,7 +52,7 @@ class Command(BaseCommand):
             help="Container object for importing objects. If not specified - it is root",
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_find_serial(self, serials: list[str]) -> None:

@@ -40,7 +40,7 @@ class Command(BaseCommand):
         )
         parser.add_argument("args", nargs=1)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         # Check expression
         if len(args) != 1:
             msg = "No expression given"

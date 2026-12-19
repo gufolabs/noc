@@ -149,7 +149,7 @@ class Command(BaseCommand):
     REQUIREMENTS_PATH = ".requirements"
     rx = re.compile(r"^(?P<lib_name>[a-zA-Z][-a-zA-Z0-9_]*)\[*.*]*==(?P<version>[a-zA-Z0-9.]+)")
 
-    def handle_dependencies(self, *args, **options):
+    def handle_dependencies(self, *args, **options) -> None:
         def lib_key(s: str) -> str:
             return s.lower().replace("-", "_")
 

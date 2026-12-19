@@ -84,7 +84,7 @@ class Command(BaseCommand):
             help="Export model vendors",
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_sync(self) -> None:

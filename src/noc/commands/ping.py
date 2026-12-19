@@ -29,7 +29,9 @@ class Command(BaseCommand):
         )
         parser.add_argument("addresses", nargs=argparse.REMAINDER, help="Object name")
 
-    def handle(self, input: list[str] | None, addresses: list[str], jobs: int, *args, **options):
+    def handle(
+        self, input: list[str] | None, addresses: list[str], jobs: int, *args, **options
+    ) -> None:
         async def runner():
             nonlocal lock
             lock = asyncio.Lock()

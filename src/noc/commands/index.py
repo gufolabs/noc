@@ -32,7 +32,7 @@ class Command(BaseCommand):
         # Rebuild parameters
         rebuild_parser = subparsers.add_parser("rebuild", help="Rebuild index")  # noqa: F841
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
         getattr(self, f"handle_{cmd}")(*args, **options)
 

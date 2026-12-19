@@ -56,7 +56,7 @@ class Command(BaseCommand):
 
     def handle_syntax(
         self, path: list[str] | None = None, profile: str | None = None, *args, **kwargs
-    ):
+    ) -> None:
         def dump_node(node, level=0, recursive=True):
             indent = "  " * level
             if node.name:

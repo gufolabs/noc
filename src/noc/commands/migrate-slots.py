@@ -21,7 +21,7 @@ class Command(BaseCommand):
 
     help = "migrate slots"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         async def inner() -> bool:
             changed = False
             for k, v in sorted(slots.items()):

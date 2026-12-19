@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ./noc get-uuod command
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2015 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,5 +13,5 @@ from noc.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         self.stdout.write(f"{uuid.uuid4()}\n")

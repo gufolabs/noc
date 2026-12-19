@@ -18,7 +18,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         parser.add_argument("services", nargs=argparse.REMAINDER, help="Service names")
 
-    def handle(self, services: list[str] | None = None, *args, **options):
+    def handle(self, services: list[str] | None = None, *args, **options) -> None:
         service = get_service()
 
         out = [["Service", "ID", "Address"]]

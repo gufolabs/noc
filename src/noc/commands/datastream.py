@@ -77,7 +77,7 @@ class Command(BaseCommand):
         clean_parser = subparsers.add_parser("clean")
         clean_parser.add_argument("--datastream", help="Datastream name")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_list(self) -> None:
@@ -134,7 +134,7 @@ class Command(BaseCommand):
             self.die("Invalid model")
         return model
 
-    def handle_rebuild(self, datastream, jobs: int = 0, *args, **kwargs):
+    def handle_rebuild(self, datastream, jobs: int = 0, *args, **kwargs) -> None:
         def update_object(obj_id):
             ds.update_object(obj_id)
             return obj_id

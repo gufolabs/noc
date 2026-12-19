@@ -28,7 +28,7 @@ class Command(BaseCommand):
             help="Rebuild connection cache",
         )
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         connect()
         if options.get("action") == "rebuild_cache":
             self.stdout.write("Rebuilding connections cache")

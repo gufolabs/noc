@@ -164,7 +164,7 @@ class Command(BaseCommand):
         r = ["["] + [s + x for x in r] + ["    " * indent + "]"]
         return "\n".join(r)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         # Template variables
         vars = {"year": str(dt.datetime.now().year), "model": None}
         # Detect templateset

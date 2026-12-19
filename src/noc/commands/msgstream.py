@@ -88,7 +88,7 @@ class Command(BaseCommand):
     def handle(self, cmd: str, *args, **options):
         return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
-    def handle_show_metadata(self, name: str | None = None, *args, **options):
+    def handle_show_metadata(self, name: str | None = None, *args, **options) -> None:
         async def get_meta() -> Metadata:
             async with MessageStreamClient() as client:
                 return await client.fetch_metadata()

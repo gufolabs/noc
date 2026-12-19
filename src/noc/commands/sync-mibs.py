@@ -45,7 +45,7 @@ class Command(BaseCommand):
     rx_version = re.compile(r"\"version\":\s*(\d+)", re.MULTILINE)
     PREFIX = config.path.collection_fm_mibs
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         self.print("Synchronizing MIBs")
         self.sync_mibs(force=options["force"])
 

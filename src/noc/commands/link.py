@@ -59,7 +59,7 @@ class Command(BaseCommand):
             "--approve", dest="dry_run", action="store_false", help="Apply changes"
         )
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         action = options["cmd"]
         if not action:
             action = "show"

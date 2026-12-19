@@ -40,7 +40,7 @@ class Command(BaseCommand):
         hints: list[str] | None,
         *args,
         **options,
-    ):
+    ) -> None:
         service, method = rpc[0].split(".", 1)
         try:
             client = open_sync_rpc(service, calling_service="cli", hints=hints)

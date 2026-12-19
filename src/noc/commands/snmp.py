@@ -116,7 +116,7 @@ class Command(BaseCommand):
         username,
         *args,
         **options,
-    ):
+    ) -> None:
 
         async def main():
             async with SnmpSession(
@@ -145,7 +145,7 @@ class Command(BaseCommand):
         username,
         *args,
         **options,
-    ):
+    ) -> None:
 
         async def main():
             r = []
@@ -177,7 +177,7 @@ class Command(BaseCommand):
         username,
         *args,
         **options,
-    ):
+    ) -> None:
 
         async def main():
             r = []

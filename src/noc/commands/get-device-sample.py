@@ -35,10 +35,10 @@ class Command(BaseCommand):
         sample: int = 5,
         platform=None,
         profile: str | None = None,
-        show: str | None = None,
+        show: str = "name",
         *args,
         **options,
-    ):
+    ) -> None:
         fields = show.split(",")
         connect()
         mqs = {"is_managed": True}

@@ -163,7 +163,7 @@ class Command(BaseCommand):
                     self.print(f"  '{mo.segment.name}' challenging '{seg.name}' on {iface}")
                     BioSegTrial.schedule_trial(seg, mo.segment)
 
-    def handle_show_trials(self):
+    def handle_show_trials(self) -> None:
         def q_seg(id):
             ns = NetworkSegment.get_by_id(id)
             if ns:

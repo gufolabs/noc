@@ -26,7 +26,7 @@ class Command(BaseCommand):
             default=False,
         )
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         if options.get("one_column", False):
             self.print("\n".join(sys.path))
         else:

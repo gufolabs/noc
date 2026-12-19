@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Create pools
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ class Command(BaseCommand):
 
     help = "create pools"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         pools = self.get_pools()
         if not pools:
             return

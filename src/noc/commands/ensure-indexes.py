@@ -16,7 +16,7 @@ from noc.models import get_model, is_document, iter_model_id
 
 
 class Command(BaseCommand):
-    def handle(self, host=None, port=None, *args, **options):
+    def handle(self, host=None, port=None, *args, **options) -> None:
         connect()
         db = get_db()
         collections = set(db.list_collection_names())

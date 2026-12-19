@@ -164,7 +164,7 @@ class Command(BaseCommand):
             with self.open_output(path) as f:
                 f(orjson.dumps(data))
 
-    def handle_make_cmib(self, mib_name, *args, **kwargs):
+    def handle_make_cmib(self, mib_name, *args, **kwargs) -> None:
         def has_worth_hint(syntax):
             if not syntax:
                 return False

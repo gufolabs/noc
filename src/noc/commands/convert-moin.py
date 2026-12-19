@@ -44,7 +44,7 @@ class Command(BaseCommand):
         (parser.add_argument("-t", "--tags", dest="tags", help="Tags"),)
         parser.add_argument("args", nargs=argparse.REMAINDER, help="List of convert pages")
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         self.encoding = options["encoding"]
         self.pages = Path(args[0]) / "pages"
         self.user = User.objects.order_by("id")[0]  # Get first created user as owner

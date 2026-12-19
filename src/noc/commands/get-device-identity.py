@@ -24,7 +24,7 @@ class Command(BaseCommand):
             help="Device or selector list. Selectors starts with @",
         )
 
-    def handle(self, devices: list[str], *args, **options):
+    def handle(self, devices: list[str], *args, **options) -> None:
         devs = set()
         connect()
         for d in devices:
