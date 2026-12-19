@@ -22,7 +22,6 @@ from noc.core.adapters.base import (
     NoneParameter,
     TagsParameter,
 )
-from noc.core.comp import smart_text
 from noc.core.model.base import NOCModel
 from noc.core.validators import is_int
 
@@ -316,10 +315,7 @@ class ModelInline[T: type[NOCModel]]:
         for f in o._meta.local_fields:
             if fields and f.name not in fields:
                 continue  # Restrict to selected fields
-            if f.name == "tags":
-                # Send tags as a list
-                r[f.name] = getattr(o, f.name)
-            elif f.remote_field is None:
+            if f.remote_field is None:
                 v = f.value_from_object(o)
                 if (
                     v is not None
@@ -327,7 +323,7 @@ class ModelInline[T: type[NOCModel]]:
                     and not isinstance(v, int)
                     and not isinstance(v, (bool, list))
                 ):
-                    v = smart_text(v) if isinstance(v, bytes) else str(v)
+                    v = v.decode() if isinstance(v, bytes) else str(v)
                 r[f.name] = v
             else:
                 v = getattr(o, f.name)

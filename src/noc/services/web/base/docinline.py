@@ -20,7 +20,6 @@ from noc.core.adapters.base import (
     DocumentParameter,
     IntParameter,
 )
-from noc.core.comp import smart_text
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.validators import is_int
 
@@ -285,7 +284,7 @@ class DocInline:
                     if hasattr(v, "id"):
                         v = v.id
                     else:
-                        v = smart_text(v) if isinstance(v, bytes) else str(v)
+                        v = v.decode() if isinstance(v, bytes) else str(v)
             r[n] = v
         # Add custom fields
         for f in self.custom_fields:

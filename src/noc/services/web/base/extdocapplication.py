@@ -45,7 +45,6 @@ from noc.core.adapters.base import (
 )
 from noc.core.collection.base import Collection
 from noc.core.collection.config import get_collection_config, has_collection_config
-from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
 from noc.core.mongo.fields import (
     DateField,
@@ -492,7 +491,7 @@ class ExtDocApplication(ExtApplication):
                                 if hasattr(v, "id"):
                                     v = v.id
                                 else:
-                                    v = smart_text(v) if isinstance(v, bytes) else str(v)
+                                    v = v.decode() if isinstance(v, bytes) else str(v)
             elif v is None:
                 match f:
                     case ForeignKeyListField():
@@ -524,7 +523,7 @@ class ExtDocApplication(ExtApplication):
     @api.get(r"^tree_lookup/$", access="lookup")
     def api_lookup_tree(self, request):
         def trim(s):
-            return smart_text(s).rsplit(" | ")[-1]
+            return str(s).rsplit(" | ")[-1]
 
         if not self.parent_field:
             return None
