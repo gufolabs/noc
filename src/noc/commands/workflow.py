@@ -62,10 +62,10 @@ class Command(BaseCommand):
         )
         expire_parser.add_argument("--model", action="append", help="Models to expire")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
 
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_migrate(
         self,

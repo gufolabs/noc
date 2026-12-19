@@ -21,5 +21,7 @@ class Command(BaseCommand):
             "args", nargs=argparse.REMAINDER, help="Arguments passed to supervisorctl"
         )
 
-    def handle(self, *args: str, **options) -> int:
-        return subprocess.call(["./bin/supervisorctl", *args])
+    def handle(self, *args: str, **options) -> None:
+        rc = subprocess.call(["./bin/supervisorctl", *args])
+        if rc:
+            self.die(f"supervisorctl exited with code {rc}")

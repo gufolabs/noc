@@ -31,8 +31,8 @@ class Command(BaseCommand):
         # snippet_parser = subparsers.add_parser("snippet")
         # script_parser = subparsers.add_parser("script")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def iter_objects(self, objects):
         r = set()

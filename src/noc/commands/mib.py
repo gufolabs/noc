@@ -62,11 +62,11 @@ class Command(BaseCommand):
         import_parser = subparsers.add_parser("import")
         import_parser.add_argument("paths", nargs=argparse.REMAINDER, help="Path to MIB files")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         if options.get("local"):
             self.svc = MIBAPI(APIRouter())
         connect()
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_lookup(self, oids: list[str], *args, **kwargs) -> None:
         for oid in oids:

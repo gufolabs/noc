@@ -51,8 +51,8 @@ class Command(BaseCommand):
         )
         dump_parser.add_argument("--object", help="Managed Object ID")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_syntax(
         self, path: list[str] | None = None, profile: str | None = None, *args, **kwargs

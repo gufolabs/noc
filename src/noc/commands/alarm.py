@@ -125,10 +125,10 @@ class Command(BaseCommand):
         run_test.add_argument("--name", help="Scenario Name (form multi-set)")
         run_test.add_argument("args", nargs=argparse.REMAINDER)
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         connect()
         cmd = options.pop("cmd")
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def resolve_object(self, managed_object: str) -> ManagedObject | None:
         """

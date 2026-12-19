@@ -102,11 +102,11 @@ class Command(BaseCommand):
         build_test_case_parser.add_argument("--test-storage", help="External storage name")
         build_test_case_parser.add_argument("--test-path", help="Path name")
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         # Normalize to the function name
         n_cmd = cmd.replace("-", "_")
         # Run handler
-        return getattr(self, f"handle_{n_cmd}")(*args, **options)
+        getattr(self, f"handle_{n_cmd}")(*args, **options)
 
     def handle_collect(
         self,

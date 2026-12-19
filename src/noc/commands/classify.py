@@ -156,9 +156,9 @@ class Command(BaseCommand):
             default=None,
         )
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         cmd = options.pop("cmd")
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def parse_syslog_text(self, profile: str, filepath: Path) -> list[Event]:
         """

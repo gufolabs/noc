@@ -28,9 +28,9 @@ class Command(BaseCommand):
             "portmap_objects", nargs=argparse.REMAINDER, help="List of objects"
         )
 
-    def handle(self, cmd: str, *args, **options):
+    def handle(self, cmd: str, *args, **options) -> None:
         connect()
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_portmap(self, portmap_objects: list[str] | None = None) -> None:
         for po in portmap_objects or []:

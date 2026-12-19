@@ -85,8 +85,8 @@ class Command(BaseCommand):
         benchmark_subscriber_parser.add_argument("--name")
         benchmark_subscriber_parser.add_argument("--cursor")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def handle_show_metadata(self, name: str | None = None, *args, **options) -> None:
         async def get_meta() -> Metadata:

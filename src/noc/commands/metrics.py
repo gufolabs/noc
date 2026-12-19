@@ -86,8 +86,8 @@ class Command(BaseCommand):
         )
         load_parser.add_argument("metrics", nargs=argparse.REMAINDER, help="Metrics")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     def get_source(self, source: str) -> tuple[str, Any]:
         """

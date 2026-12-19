@@ -51,8 +51,8 @@ class Command(BaseCommand):
         )
         metrics.add_argument("--output", dest="f_output", help="Output path in JSONLine format")
 
-    def handle(self, cmd: str, *args, **options):
-        return getattr(self, f"handle_{cmd}")(*args, **options)
+    def handle(self, cmd: str, *args, **options) -> None:
+        getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_dot(self, config, output: str | None = None, *args, **kwargs) -> None:
         cdag = self.from_config_paths(config)
