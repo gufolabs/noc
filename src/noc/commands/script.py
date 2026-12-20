@@ -35,7 +35,7 @@ from noc.core.script.scheme import (
     SSH,
     TELNET,
 )
-from noc.core.span import Span, get_spans
+from noc.core.span import Span
 from noc.core.validators import is_int
 from noc.services.activator.models.controller import ControllerConfig
 
@@ -80,7 +80,6 @@ class Command(BaseCommand):
             dest="snmp_rate_limit",
             help="Set SNMP Rate-limit setting",
         )
-        parser.add_argument("--update-spec", help="Append all issued commands to spec")
         parser.add_argument("-o", dest="beef_output", help="Save script output to beef")
         parser.add_argument("script", nargs=1, help="Script name")
         parser.add_argument("object_name", nargs=1, help="Object name")
@@ -98,7 +97,6 @@ class Command(BaseCommand):
         use_snmp: bool,
         access_preference: str | None,
         snmp_rate_limit: int,
-        update_spec: str | None,
         beef_output: str | None,
         *args,
         **options,
@@ -155,7 +153,7 @@ class Command(BaseCommand):
             name=script,
             controller=ControllerConfig(**controller) if controller else None,
         )
-        span_sample = 1 if update_spec or beef_output else 0
+        span_sample = 1 if beef_output else 0
         result = ""
         if beef_output:
             scr.start_tracking()
@@ -170,8 +168,6 @@ class Command(BaseCommand):
             yaml.dump(result, sys.stdout)
         else:
             self.stdout.write(f"{result}\n")
-        if update_spec:
-            self.update_spec(update_spec, scr)
         if beef_output:
             bdata = self.get_beef(scr, obj)
             beef = Beef.from_json(bdata)
@@ -289,72 +285,6 @@ class Command(BaseCommand):
                 # Set to JSON value from a file
                 args[name] = parse_json(read_file(value))
         return args
-
-    def update_spec(self, name, script, save=True):
-        """
-        Update named spec
-        Args:
-            name: Spec name
-            script: BaseScript instance
-        """
-        # NOC modules
-        from noc.dev.models.quiz import Quiz
-        from noc.dev.models.spec import Spec, SpecAnswer
-        from noc.sa.models.profile import Profile
-
-        connect()
-        self.print(f"Updating spec: {name}")
-        spec = Spec.get_by_name(name)
-        changed = False
-        if not spec:
-            self.print("   Spec not found. Creating")
-            # Get Ad-Hoc quiz
-            quiz = Quiz.get_by_name("Ad-Hoc")
-            if not quiz:
-                self.print("   'Ad-Hoc' quiz not found. Skipping")
-                return None
-            # Create Ad-Hoc spec for profile
-            spec = Spec(
-                name,
-                description=f"Auto-generated Ad-Hoc spec for {script.profile.name} profile",
-                revision=1,
-                quiz=quiz,
-                author="NOC",
-                profile=Profile.get_by_name(script.profile.name),
-                changes=[],
-                answers=[],
-            )
-            changed = True
-        # Fetch commands from spans
-        cli_svc = {"beef_cli", "cli", "telnet", "ssh"}
-        commands = set()
-        for span in get_spans():
-            if span.service not in cli_svc:
-                continue
-            # Delete last \\n symbol and add command
-            commands.add(span.in_label[:-1].decode("string_escape").strip())
-        # Update specs
-        s_name = f"cli_{script.name.rsplit('.', 1)[-1]}"
-        names = set()
-        for ans in spec.answers:
-            if (ans.name == s_name or ans.name.startswith(s_name + ".")) and ans.type == "cli":
-                names.add(ans.name)
-                commands.discard(ans.value)
-        if commands:
-            # New commands left
-            max_n = 0
-            for n in names:
-                if "." in n:
-                    nn = int(n.rsplit(".", 1)[-1])
-                    max_n = max(nn, max_n)
-            ntpl = f"{s_name}.%d"
-            for nn, cmd in enumerate(sorted(commands)):
-                spec.answers.append(SpecAnswer(name=ntpl % (nn + 1), type="cli", value=cmd))
-            changed = True
-        if not save:
-            return spec
-        if changed:
-            spec.save()
 
     def get_beef(self, script, obj):
         result = {

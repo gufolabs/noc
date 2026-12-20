@@ -115,7 +115,6 @@ TEMPLATES = [
 INSTALLED_APPS = [
     "noc.aaa",
     "noc.main",
-    "noc.dev",
     "noc.project",
     "noc.wf",
     "noc.gis",

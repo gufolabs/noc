@@ -2,7 +2,6 @@ app-group-aaa: AAA
 app-group-bi: BI
 app-group-cm: Configuration Management
 app-group-crm: CRM
-app-group-dev: Development
 app-group-dns: DNS
 app-group-fm: Fault Management
 app-group-gis: GIS
@@ -385,7 +384,6 @@ app-title-profilecheckrule: Profile Check Rule
 app-title-project: Project
 app-title-protocol: Protocol
 app-title-pyrule: PyRule
-app-title-quiz: Quiz
 app-title-rack: Rack
 app-title-reactionrule: Reaction Rules
 app-title-referenced: Referenced
@@ -479,7 +477,6 @@ app-title-show-recently-closed: Show recently closed
 app-title-slaprobe: SLA Probe
 app-title-slaprofile: SLA Profile
 app-title-snmp: SNMP
-app-title-spec: Spec
 app-title-state: States
 app-title-street: Street
 app-title-style: Style
@@ -1960,7 +1957,6 @@ label-allowed-models-2: Allowed models
 label-allowing-manual-editor: Allowing Manual Editor
 label-alterable-output: Alterable output
 label-alternative-path: Alternative path
-label-answers: Answers
 label-api-code: API Code
 label-api-key: Api Key
 label-api-role: API Role
@@ -1976,7 +1972,6 @@ label-attic: Attic
 label-attrs: Attrs
 label-auth-key: Auth Key
 label-auth-proto: Auth Proto
-label-author: Author
 label-auto-generated: Auto generated?
 label-auto-reload: "Auto reload:"
 label-auto-reload-off: "Auto reload: OFF"
@@ -2144,7 +2139,6 @@ label-diagnostics-config: Diagnostics Config
 label-diameter-mm: Diameter (mm)
 label-disable-all-interaction: Disable All Interaction
 label-disable-when-change: Disable When Change
-label-disclaimer: Disclaimer
 label-discovered: Discovered
 label-discovery-interval: Discovery interval
 label-discriminator: Discriminator
@@ -2577,8 +2571,6 @@ label-project-distance-m: Project distance (m)
 label-provides-resources: Provides Resources
 label-query: Query
 label-query-parameters: Query Parameters
-label-question: Question
-label-questions: Questions
 label-quick-jump: Quick Jump...
 label-rack: "Rack:"
 label-raise-alarm-to-target: Raise Alarm to target
@@ -2822,7 +2814,6 @@ label-warning-nbsp-this-prefix-is-empty-please-add-nested-addresses: WARNING!!!&
 label-warning-nbsp-this-prefix-is-empty-please-add-nested-prefixes: WARNING!!!&nbsp;This prefix is empty! Please add nested prefixes.
 label-weekdays-expr: Weekdays Expr.
 label-wf-states: WF States
-label-when: When
 label-width: Width
 label-window-function: Window Function
 label-workflow: WorkFlow
@@ -3885,7 +3876,6 @@ nav-profilecheckrule: Profile Check Rules
 nav-project: Projects
 nav-protocol: Protocols
 nav-pyrule: PyRule
-nav-quiz: Quiz
 nav-reactionrule: Reaction Rule
 nav-remotesystem: Remote Systems
 nav-reportalarmcomments: Alarm Comments
@@ -3911,7 +3901,6 @@ nav-service: Services
 nav-serviceprofile: Service Profiles
 nav-slaprobe: SLA Probes
 nav-slaprofile: SLA Profiles
-nav-spec: Specs
 nav-state: States
 nav-street: Streets
 nav-style: Styles

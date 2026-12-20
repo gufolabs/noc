@@ -8,8 +8,6 @@
 # Python modules
 import argparse
 import codecs
-import datetime as dt
-import os
 import re
 import uuid
 import yaml
@@ -29,25 +27,11 @@ from noc.main.models.extstorage import ExtStorage
 
 class Command(BaseCommand):
     CLI_ENCODING = "quopri"
-    DEFAULT_BEEF_PATH_TEMPLATE = "ad-hoc/{0.profile.name}/{0.pool.name}/{0.address}.beef.json.bz2"
     DEFAULT_BEEF_IMPORT_PATH_TEMPLATE = "imports/{0.box.profile}/{0.uuid}.beef.json.bz2"
     DEFAULT_TEST_CASE_TEMPLATE = "ad-hoc/{0.profile.name}/{0.uuid}/"
 
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         subparsers = parser.add_subparsers(dest="cmd", required=True)
-        # collect command
-        collect_parser = subparsers.add_parser("collect")
-        collect_parser.add_argument("--spec", help="Spec path or URL")
-        collect_parser.add_argument(
-            "--force",
-            action="store_true",
-            default=False,
-            help="Ignore beef policy setings in ManagedObject",
-        )
-        collect_parser.add_argument("--storage", help="External storage name or url")
-        collect_parser.add_argument("--path", help="Path name")
-        collect_parser.add_argument("--description", help="Set beef description")
-        collect_parser.add_argument("objects", nargs=argparse.REMAINDER, help="Object names or ids")
         # view command
         view_parser = subparsers.add_parser("view")
         view_parser.add_argument("--storage", help="External storage name or url")
@@ -107,98 +91,6 @@ class Command(BaseCommand):
         n_cmd = cmd.replace("-", "_")
         # Run handler
         getattr(self, f"handle_{n_cmd}")(*args, **options)
-
-    def handle_collect(
-        self,
-        storage,
-        path,
-        spec,
-        force: bool,
-        objects: list[str],
-        description: str | None = None,
-        *args,
-        **options,
-    ) -> None:
-        connect()
-        # NOC modules
-        from noc.dev.models.spec import Spec
-        from noc.inv.models.resourcegroup import ResourceGroup
-
-        class FakeSpec:
-            def __init__(self, name) -> None:
-                self.name = name
-                self.uuid = "4ec10fd8-3a33-4f23-b96e-91e3967c3b1b"
-
-        # Get spec data
-        if ":" in spec:
-            # Spec is a blob URL (e.g., ftp://host:2121/...), not a filesystem path:
-            # keep os.path here, Path() collapses '//' after the scheme and drops netloc
-            path = os.path.dirname(spec)  # noqa: PTH120
-            file = os.path.basename(spec)  # noqa: PTH119
-            with ExtStorage.from_url(path) as blob:
-                sp = Spec.from_json(blob[file])
-            sp.quiz = FakeSpec("Ad-Hoc")
-            sp.profile = FakeSpec("Generic.Host")
-        else:
-            sp = Spec.get_by_name(spec)
-        if not sp:
-            self.die(f"Invalid spec: '{spec}'")
-        # Spec data
-        req = sp.get_spec_request()
-        # Get effective list of managed objects
-        mos = set()
-        for ox in objects:
-            for mo in ResourceGroup.get_objects_from_expression(ox, model_id="sa.ManagedObject"):
-                mos.add(mo)
-        # Collect beefs
-        for mo in mos:
-            self.print(f"Collecting beef from {mo.name}")
-            if ":" in spec:
-                sp.profile = mo.profile
-            if mo.profile.name != sp.profile.name:
-                self.print("  Profile mismatch. Skipping")
-                continue
-            if mo.object_profile.beef_policy == "D" and not force:
-                self.print("  Collection disabled by policy. Skipping")
-                continue
-            if not mo.object_profile.beef_storage and not storage:
-                self.print("  Beef storage is not configured. Skipping")
-                continue
-            if not mo.object_profile.beef_path_template and not force:
-                self.print("  Beef path template is not configured. Skipping")
-                continue
-            if not mo.object_profile.beef_path_template and force:
-                self.print("  Beef path template is not configured. But force set. Generate path")
-                path = self.DEFAULT_BEEF_PATH_TEMPLATE.format(mo)
-            else:
-                path = mo.object_profile.beef_path_template.render_subject(
-                    object=mo, spec=sp, datetime=dt
-                )
-            storage = mo.object_profile.beef_storage or self.get_storage(storage, beef=True)
-            if not path:
-                self.print("  Beef path is empty. Skipping")
-                continue
-            try:
-                bdata = mo.scripts.get_beef(spec=req)
-            except Exception as e:
-                self.print(f"Failed collect beef on {mo.name}: {e}")
-                continue
-            beef = Beef.from_json(bdata)
-            if description:
-                beef.description = description
-            self.print(f"  Saving to {storage.name}:{path}")
-            try:
-                cdata, udata = beef.save(storage, path)
-                if cdata == udata:
-                    self.print(f"  {cdata} bytes written")
-                else:
-                    ratio = float(udata) / float(cdata)
-                    self.print(
-                        f"  {cdata} bytes written ({udata} uncompressed. Ratio {ratio:.2f}/1)"
-                    )
-            except OSError as e:
-                self.print(f"  Failed to save: {e}")
-            self.print("  Done")
 
     def handle_view(self, storage: str | None, path: str | None = None, *args, **options) -> None:
         st = self.get_storage(storage, beef=True)
