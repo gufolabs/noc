@@ -34,7 +34,7 @@ from noc.core.adapters.base import (
     IntParameter,
     ObjectIdParameter,
 )
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
@@ -168,7 +168,6 @@ rule_lock = Lock()
 @Label.model
 @on_init
 @on_save
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -177,7 +176,7 @@ rule_lock = Lock()
     ],
     clean_lazy_labels="managedobjectprofile",
 )
-class ManagedObjectProfile(NOCModel):
+class ManagedObjectProfile(DjangoBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -519,8 +518,6 @@ class ManagedObjectProfile(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
     # Caps discovery settings
     caps_profile: CapsProfile = DocumentReferenceField(
         CapsProfile, null=False, blank=False, default=CapsProfile.get_default_profile
@@ -789,7 +786,6 @@ class ManagedObjectProfile(NOCModel):
     trapcollector_storm_threshold = models.IntegerField(default=1000)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _object_profile_metrics = cachetools.TTLCache(maxsize=1000, ttl=300)
     _object_profile_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _object_profile_rules = cachetools.TTLCache(maxsize=10, ttl=300)
@@ -803,11 +799,6 @@ class ManagedObjectProfile(NOCModel):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> ManagedObjectProfile | None:
         return ManagedObjectProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> ManagedObjectProfile | None:
-        return ManagedObjectProfile.objects.filter(bi_id=bi_id).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         # NOC modules

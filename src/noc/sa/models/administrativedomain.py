@@ -19,7 +19,7 @@ from django.db import models
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init, tree
@@ -37,7 +37,6 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 @Label.match_labels("adm_domain", allowed_op={"=", "<"})
 @Label.model
 @on_init
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -53,7 +52,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     clean_lazy_labels="adm_domain",
 )
-class AdministrativeDomain(NOCModel):
+class AdministrativeDomain(DjangoBiSyncMixin, NOCModel):
     """
     Administrative Domain
 
@@ -84,8 +83,6 @@ class AdministrativeDomain(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
 
     labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
     effective_labels = ArrayField(
@@ -93,7 +90,6 @@ class AdministrativeDomain(NOCModel):
     )
 
     _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
@@ -103,11 +99,6 @@ class AdministrativeDomain(NOCModel):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: int) -> AdministrativeDomain | None:
         return AdministrativeDomain.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> AdministrativeDomain | None:
-        return AdministrativeDomain.objects.filter(bi_id=bi_id).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_administrativedomain:

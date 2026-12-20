@@ -23,14 +23,13 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -61,11 +60,10 @@ class SLAProfileMetrics(EmbeddedDocument):
     interval = IntField(default=300, min_value=0)
 
 
-@bi_sync
 @on_save
 @change
 @on_delete_check(check=[("sla.SLAProbe", "profile")])
-class SLAProfile(Document):
+class SLAProfile(DocumentBiSyncMixin, Document):
     """
     SLA profile and settings
     """
@@ -86,8 +84,6 @@ class SLAProfile(Document):
     collect_interval = IntField(default=120)
     # Test packets Number
     test_packets_num = IntField(default=10, min_value=1, max_value=60000)
-    # Object id in BI
-    bi_id = LongField(unique=True)
     raise_alarm_to_target = BooleanField(default=True)
     metrics_default_interval = IntField(default=0, min_value=0)
     # Number interval buckets
@@ -99,7 +95,6 @@ class SLAProfile(Document):
 
     # Caches
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _slaprofile_metrics = cachetools.TTLCache(maxsize=1000, ttl=60)
@@ -122,11 +117,6 @@ class SLAProfile(Document):
             return SLAProfile.objects.get(name=name)
         except SLAProfile.DoesNotExist:
             return None
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> SLAProfile | None:
-        return SLAProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

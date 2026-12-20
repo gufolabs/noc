@@ -19,12 +19,11 @@ from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -59,10 +58,9 @@ class ParamItem(EmbeddedDocument):
     value = StringField()
 
 
-@bi_sync
 @Label.model
 @on_delete_check(check=[("inv.Channel", "parent"), ("inv.Endpoint", "channel")])
-class Channel(Document):
+class Channel(DocumentBiSyncMixin, Document):
     """
     Channel.
     """
@@ -95,11 +93,8 @@ class Channel(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self) -> str:
         return self.name
@@ -108,11 +103,6 @@ class Channel(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Channel | None:
         return Channel.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Channel | None:
-        return Channel.objects.filter(bi_id=bi_id).first()
 
     @property
     def is_unidirectional(self) -> bool:

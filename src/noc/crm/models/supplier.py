@@ -15,10 +15,10 @@ from threading import Lock
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import BooleanField, ListField, LongField, StringField
+from mongoengine.fields import BooleanField, ListField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
@@ -33,7 +33,6 @@ id_lock = Lock()
 
 
 @Label.model
-@bi_sync
 @workflow
 @on_delete_check(
     check=[
@@ -42,7 +41,7 @@ id_lock = Lock()
         ("sa.Service", "supplier"),
     ]
 )
-class Supplier(Document):
+class Supplier(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "suppliers",
         "indexes": ["name", "labels", "effective_labels"],
@@ -61,8 +60,6 @@ class Supplier(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())

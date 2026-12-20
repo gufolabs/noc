@@ -19,7 +19,7 @@ from django.db.models.query_utils import Q
 from pydantic import BaseModel, RootModel, field_validator
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
@@ -55,9 +55,8 @@ MatchRules = RootModel[list[MatchRule | None]]
 
 @Label.model
 @on_save
-@bi_sync
 @on_delete_check(check=[("sa.ManagedObject", "auth_profile")])
-class AuthProfile(NOCModel):
+class AuthProfile(DjangoBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -109,8 +108,6 @@ class AuthProfile(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
     #
     # Dynamic Profile Classification
     dynamic_classification_policy = models.CharField(

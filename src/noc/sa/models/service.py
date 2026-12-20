@@ -31,7 +31,6 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     ObjectIdField,
     ReferenceField,
     StringField,
@@ -40,7 +39,7 @@ from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
 from noc.core.change.policy import change_tracker
@@ -248,7 +247,6 @@ class ServiceDependency(EmbeddedDocument):
 
 
 @Label.model
-@bi_sync
 @tree
 @on_save
 @resourcegroup
@@ -266,7 +264,7 @@ class ServiceDependency(EmbeddedDocument):
     ],
     delete=[("sa.ServiceInstance", "service")],
 )
-class Service(DocumentCapsMixin, Document):
+class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "services",
         "strict": False,
@@ -364,8 +362,6 @@ class Service(DocumentCapsMixin, Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
@@ -391,7 +387,6 @@ class Service(DocumentCapsMixin, Document):
     )
 
     _id_cache = cachetools.TTLCache(maxsize=500, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=500, ttl=60)
     _id_bi_id_map_cache = cachetools.LFUCache(maxsize=10000)
     _instance_cache = cachetools.TTLCache(maxsize=500, ttl=60)
     _mapping_cache = cachetools.TTLCache(maxsize=100, ttl=60)
@@ -400,11 +395,6 @@ class Service(DocumentCapsMixin, Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Service | None:
         return Service.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Service | None:
-        return Service.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_id_bi_id_map_cache)

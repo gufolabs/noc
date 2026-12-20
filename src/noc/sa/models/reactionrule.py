@@ -26,7 +26,6 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
     UUIDField,
@@ -34,7 +33,7 @@ from mongoengine.fields import (
 from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeItem
 from noc.core.change.policy import REACTION_MODELS
@@ -260,8 +259,7 @@ class Match(EmbeddedDocument):
 @tree(field="replace_rule")
 @on_delete_check(check=[("sa.ReactionRule", "replace_rule")])
 @change
-@bi_sync
-class ReactionRule(Document):
+class ReactionRule(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "reactionrules",
         "strict": False,
@@ -345,11 +343,9 @@ class ReactionRule(Document):
     # Validation
     action_script: str | None = StringField(required=False)
     # Diagnostic, State Needed
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _rule_cache = cachetools.TTLCache(100, ttl=60)
     _matcher_cache = cachetools.TTLCache(100, ttl=120)
 
@@ -365,11 +361,6 @@ class ReactionRule(Document):
     @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> ReactionRule | None:
         return ReactionRule.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> ReactionRule | None:
-        return ReactionRule.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_rule_cache, lock=rule_lock)

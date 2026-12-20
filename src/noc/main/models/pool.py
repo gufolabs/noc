@@ -16,10 +16,10 @@ import time
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import IntField, LongField, StringField
+from mongoengine.fields import IntField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 
@@ -30,7 +30,6 @@ id_lock = threading.Lock()
 
 
 @Label.match_labels("pool", allowed_op={"="})
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -44,17 +43,14 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="pool",
 )
-class Pool(Document):
+class Pool(DocumentBiSyncMixin, Document):
     meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, min_length=1, max_length=16, regex="^[0-9a-zA-Z]{1,16}$")
     description = StringField()
     discovery_reschedule_limit = IntField(default=50)
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(1000, ttl=60)
     _name_cache = cachetools.TTLCache(1000, ttl=60)
     reschedule_lock = threading.Lock()
     reschedule_ts = {}  # pool id -> timestamp
@@ -66,11 +62,6 @@ class Pool(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Pool | None:
         return Pool.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Pool | None:
-        return Pool.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

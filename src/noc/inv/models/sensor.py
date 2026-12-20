@@ -28,14 +28,13 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     StringField,
 )
 from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -76,9 +75,8 @@ NS = 1_000_000_000
 @Label.model
 @change(audit=False)
 @watchers
-@bi_sync
 @workflow
-class Sensor(Document):
+class Sensor(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "sensors",
         "strict": False,
@@ -138,14 +136,12 @@ class Sensor(Document):
     remote_id = StringField()
     # Object id in remote system
     remote_host = StringField()
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     SUPPORTED_EFFECTS = frozenset([ObjectEffect.WF_EVENT, ObjectEffect.WIPING])
 
@@ -160,11 +156,6 @@ class Sensor(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Sensor | None:
         return Sensor.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Sensor | None:
-        return Sensor.objects.filter(bi_id=bi_id).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:

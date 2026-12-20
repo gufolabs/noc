@@ -27,7 +27,6 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     ObjectIdField,
     ReferenceField,
     StringField,
@@ -36,7 +35,7 @@ from mongoengine.fields import (
 from mongoengine.queryset.base import NULLIFY
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.checkers.base import Check
 from noc.core.collection.config import CollectionConfig
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig, DiagnosticState
@@ -117,8 +116,7 @@ class DiagnosticCheck(EmbeddedDocument):
         return r
 
 
-@bi_sync
-class ObjectDiagnosticConfig(Document):
+class ObjectDiagnosticConfig(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "objectdiagnosticconfigs",
         "strict": False,
@@ -157,12 +155,9 @@ class ObjectDiagnosticConfig(Document):
     save_history = BooleanField(default=True)
     run_policy = StringField(choices=["F", "A"], default="A")
     run_order = StringField(choices=["S", "E"], default="S")  # On start, On End
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _active_diagnostic_cache = cachetools.TTLCache(maxsize=10, ttl=600)
     _object_diagnostics_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _diagnostic_rules = cachetools.TTLCache(maxsize=15, ttl=600)
@@ -174,11 +169,6 @@ class ObjectDiagnosticConfig(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ObjectDiagnosticConfig | None:
         return ObjectDiagnosticConfig.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> ObjectDiagnosticConfig | None:
-        return ObjectDiagnosticConfig.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

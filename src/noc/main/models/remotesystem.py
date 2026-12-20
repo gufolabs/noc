@@ -24,7 +24,6 @@ from mongoengine.fields import (
     DateTimeField,
     EmbeddedDocumentListField,
     IntField,
-    LongField,
     ReferenceField,
     StringField,
 )
@@ -32,7 +31,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.aaa.models.apikey import APIKey
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.debug import error_report
 from noc.core.etl.portmapper.base import BasePortMapper, portmapper_loader
@@ -58,7 +57,6 @@ class EnvItem(EmbeddedDocument):
         return self.key
 
 
-@bi_sync
 @change
 @on_delete
 @on_save
@@ -113,7 +111,7 @@ class EnvItem(EmbeddedDocument):
     ],
     delete=[("main.NotificationGroupSubscription", "remote_system")],
 )
-class RemoteSystem(Document):
+class RemoteSystem(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "remotesystem",
         "strict": False,
@@ -215,12 +213,9 @@ class RemoteSystem(Document):
     last_successful_extract_metrics = DateTimeField()
     load_error = StringField()
     object_url_template = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _api_key_cache = cachetools.TTLCache(maxsize=10, ttl=60)
     _active_collector = cachetools.TTLCache(maxsize=10, ttl=120)
 
@@ -242,11 +237,6 @@ class RemoteSystem(Document):
     @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> RemoteSystem | None:
         return RemoteSystem.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> RemoteSystem | None:
-        return RemoteSystem.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_api_key_cache, lock=id_lock)

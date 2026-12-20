@@ -17,10 +17,10 @@ from pathlib import Path
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import LongField, StringField, UUIDField
+from mongoengine.fields import StringField, UUIDField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
@@ -32,7 +32,6 @@ from noc.core.profile.loader import GENERIC_PROFILE, loader
 id_lock = threading.Lock()
 
 
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -43,7 +42,7 @@ id_lock = threading.Lock()
         ("peer.PeeringPoint", "profile"),
     ]
 )
-class Profile(Document):
+class Profile(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "profiles",
         "strict": False,
@@ -59,11 +58,8 @@ class Profile(Document):
     description = StringField(required=False)
     # Global ID
     uuid = UUIDField(binary=True)
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(1000, ttl=60)
     _name_cache = cachetools.TTLCache(1000, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
@@ -74,11 +70,6 @@ class Profile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Profile | None:
         return Profile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Profile | None:
-        return Profile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

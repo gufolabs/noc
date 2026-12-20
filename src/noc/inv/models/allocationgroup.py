@@ -15,10 +15,10 @@ from threading import Lock
 import bson
 import cachetools
 from mongoengine.document import Document
-from mongoengine.fields import ListField, LongField, StringField
+from mongoengine.fields import ListField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.label import Label
@@ -28,9 +28,8 @@ id_lock = Lock()
 
 
 @Label.model
-@bi_sync
 @on_delete_check(check=[("inv.NetworkSegment", "allocation_group")])
-class AllocationGroup(Document):
+class AllocationGroup(DocumentBiSyncMixin, Document):
     meta = {"collection": "allocationgroups", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -42,11 +41,8 @@ class AllocationGroup(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
@@ -55,11 +51,6 @@ class AllocationGroup(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> AllocationGroup | None:
         return AllocationGroup.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> AllocationGroup | None:
-        return AllocationGroup.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def can_set_label(cls, label):

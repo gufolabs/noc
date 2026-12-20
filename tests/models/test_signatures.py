@@ -1,12 +1,13 @@
 # ----------------------------------------------------------------------
 # Test models' method signatures
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import inspect
+from typing import Self
 
 # Third-party modules
 import pytest
@@ -66,6 +67,9 @@ def test_get_by_signatures(all_models: DB_MODEL_TYPE, name: str, args) -> None:
             f"Parameter `{param_name}` must be `{param_type!s}`. Current is `{pa}`"
         )
     # Check return type signature
-    assert sig.return_annotation == model | None, (
-        f"{name}: return type must be {model.__name__} | None (has {sig.return_annotation!r})"
+    # get_by_bi_id is inherited from the BI sync mixins, where the
+    # return type is annotated with Self rather than the concrete model
+    expected = Self | None if name == "get_by_bi_id" else model | None
+    assert sig.return_annotation == expected, (
+        f"{name}: return type must be {expected!s} (has {sig.return_annotation!r})"
     )

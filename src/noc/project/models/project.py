@@ -16,7 +16,7 @@ import cachetools
 from django.db import models
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import DocumentReferenceField
@@ -27,7 +27,6 @@ from noc.main.models.remotesystem import RemoteSystem
 id_lock = Lock()
 
 
-@bi_sync
 @on_delete_check(
     check=[
         ("crm.Subscriber", "project"),
@@ -49,7 +48,7 @@ id_lock = Lock()
         ("vc.VLAN", "project"),
     ]
 )
-class Project(NOCModel):
+class Project(DjangoBiSyncMixin, NOCModel):
     """
     Projects are used to track investment projects expenses and profits
 
@@ -86,8 +85,6 @@ class Project(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
 
     _id_cache = cachetools.TTLCache(100, ttl=60)
 

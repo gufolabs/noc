@@ -21,13 +21,12 @@ from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
-    LongField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
@@ -51,9 +50,8 @@ class DiscriminatorItem(EmbeddedDocument):
         return r
 
 
-@bi_sync
 @on_delete_check(check=[("inv.Channel", "tech_domain")])
-class TechDomain(Document):
+class TechDomain(DocumentBiSyncMixin, Document):
     """
     Technological Domain.
 
@@ -108,12 +106,9 @@ class TechDomain(Document):
     allow_p2mp = BooleanField()
     allow_up2mp = BooleanField()
     allow_star = BooleanField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.code
@@ -127,11 +122,6 @@ class TechDomain(Document):
     @cachetools.cached(_code_cache, lock=id_lock)
     def get_by_code(cls, code: str) -> TechDomain | None:
         return TechDomain.objects.filter(code=code).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> TechDomain | None:
-        return TechDomain.objects.filter(bi_id=bi_id).first()
 
     @property
     def json_data(self) -> dict[str, Any]:

@@ -25,14 +25,13 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.escape import json_escape as q
@@ -165,7 +164,6 @@ class EventPlugin(EmbeddedDocument):
         return self.name
 
 
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -174,7 +172,7 @@ class EventPlugin(EmbeddedDocument):
         ("fm.ActiveEvent", "event_class"),
     ]
 )
-class EventClass(Document):
+class EventClass(DocumentBiSyncMixin, Document):
     """
     Event class
     """
@@ -225,11 +223,9 @@ class EventClass(Document):
     handlers = ListField(StringField())
     # Plugin settings
     plugins = EmbeddedDocumentListField(EventPlugin)
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _handlers_cache = {}
 
     def __str__(self):
@@ -244,11 +240,6 @@ class EventClass(Document):
     @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> EventClass | None:
         return EventClass.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> EventClass | None:
-        return EventClass.objects.filter(bi_id=bi_id).first()
 
     @property
     def to_dispose(self) -> bool:

@@ -36,7 +36,7 @@ from pymongo import UpdateOne
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_hash, bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin, bi_hash
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
@@ -135,10 +135,9 @@ class DataItem(EmbeddedDocument):
         return f"{self.source}@{self.remote_system}"
 
 
-@bi_sync
 @workflow
 @on_delete_check(clean=[("sa.DiscoveredObject", "origin")])
-class DiscoveredObject(Document):
+class DiscoveredObject(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "discoveredobjects",
         "strict": False,
@@ -197,7 +196,6 @@ class DiscoveredObject(Document):
     # duplicate_hashes =
     # duplicate_keys =
     #
-    bi_id = LongField(unique=True)
     # Comments ?
 
     PROFILE_LINK = "rule"

@@ -23,14 +23,13 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
 from pymongo.errors import OperationFailure
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save, tree
@@ -66,7 +65,6 @@ class VLANTranslation(EmbeddedDocument):
 
 
 @tree()
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -77,7 +75,7 @@ class VLANTranslation(EmbeddedDocument):
     ]
 )
 @on_save
-class NetworkSegment(Document):
+class NetworkSegment(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "networksegments",
         "strict": False,
@@ -161,11 +159,8 @@ class NetworkSegment(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _border_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _vlan_domains_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _vlan_domains_mo_cache = cachetools.TTLCache(maxsize=100, ttl=60)
@@ -179,11 +174,6 @@ class NetworkSegment(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> NetworkSegment | None:
         return NetworkSegment.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> NetworkSegment | None:
-        return NetworkSegment.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def _reset_caches(cls, id):

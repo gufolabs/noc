@@ -11,14 +11,13 @@ from mongoengine.fields import (
     BooleanField,
     DictField,
     IntField,
-    LongField,
     ReferenceField,
     StringField,
 )
 from mongoengine.signals import post_save
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 
@@ -26,8 +25,7 @@ from .building import Building
 from .street import Street
 
 
-@bi_sync
-class Address(Document):
+class Address(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "addresses",
         "strict": False,
@@ -60,8 +58,6 @@ class Address(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     @classmethod
     def update_primary(cls, sender, document, **kwargs):

@@ -22,13 +22,12 @@ from mongoengine.fields import (
     DateTimeField,
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
@@ -55,7 +54,6 @@ class PoolItem(EmbeddedDocument):
 
 @Label.model
 @on_save
-@bi_sync
 @on_delete_check(
     check=[
         ("ip.Prefix", "profile"),
@@ -66,7 +64,7 @@ class PoolItem(EmbeddedDocument):
         ("peer.ASProfile", "prefix_profile_whois_route"),
     ]
 )
-class PrefixProfile(Document):
+class PrefixProfile(DocumentBiSyncMixin, Document):
     meta = {"collection": "prefixprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -109,11 +107,8 @@ class PrefixProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -126,11 +121,6 @@ class PrefixProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> PrefixProfile | None:
         return PrefixProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> PrefixProfile | None:
-        return PrefixProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def can_set_label(cls, label):

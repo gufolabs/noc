@@ -17,10 +17,10 @@ from typing import Self, cast
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import ListField, LongField, StringField
+from mongoengine.fields import ListField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
@@ -33,7 +33,6 @@ id_lock = Lock()
 
 
 @Label.model
-@bi_sync
 @on_delete_check(
     check=[
         ("ip.Address", "profile"),
@@ -46,7 +45,7 @@ id_lock = Lock()
         ("sa.ManagedObjectProfile", "address_profile_confdb"),
     ]
 )
-class AddressProfile(Document):
+class AddressProfile(DocumentBiSyncMixin, Document):
     meta = {"collection": "addressprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -70,12 +69,9 @@ class AddressProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -93,11 +89,6 @@ class AddressProfile(Document):
     @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> AddressProfile | None:
         return AddressProfile.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> AddressProfile | None:
-        return AddressProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def can_set_label(cls, label):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Job Metric Configuration DataClass
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 # NOC modules
-from noc.core.bi.decorator import bi_hash
+from noc.core.bi.mixin import bi_hash
 
 
 @dataclass(frozen=True)

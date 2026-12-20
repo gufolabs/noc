@@ -20,12 +20,11 @@ from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
-    LongField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
@@ -169,7 +168,6 @@ class BioCollisionPolicy(EmbeddedDocument):
         return bool(self.match_level == ">" and attacker_level > target_level)
 
 
-@bi_sync
 @on_delete_check(
     check=[
         ("inv.NetworkSegment", "profile"),
@@ -178,7 +176,7 @@ class BioCollisionPolicy(EmbeddedDocument):
     ]
 )
 @on_save
-class NetworkSegmentProfile(Document):
+class NetworkSegmentProfile(DocumentBiSyncMixin, Document):
     meta = {"collection": "networksegmentprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -224,11 +222,8 @@ class NetworkSegmentProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
@@ -237,11 +232,6 @@ class NetworkSegmentProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> NetworkSegmentProfile | None:
         return NetworkSegmentProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> NetworkSegmentProfile | None:
-        return NetworkSegmentProfile.objects.filter(bi_id=bi_id).first()
 
     def on_save(self):
         if hasattr(self, "_changed_fields") and "discovery_interval" in self._changed_fields:

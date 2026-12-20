@@ -24,7 +24,6 @@ from mongoengine.fields import (
     EmbeddedDocumentField,
     IntField,
     ListField,
-    LongField,
     MapField,
     ReferenceField,
     StringField,
@@ -33,7 +32,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.defer import defer
@@ -67,7 +66,6 @@ class InteractionSetting(EmbeddedDocument):
         return {"enable": self.enable}
 
 
-@bi_sync
 @change
 @Label.model
 @on_delete_check(
@@ -97,7 +95,7 @@ class InteractionSetting(EmbeddedDocument):
     ]
 )
 @on_save
-class State(Document):
+class State(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "states",
         "indexes": [{"fields": ["workflow", "name"], "unique": True}, "labels"],
@@ -154,11 +152,8 @@ class State(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return f"{self.workflow.name}: {self.name}"
@@ -230,11 +225,6 @@ class State(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> State | None:
         return State.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> State | None:
-        return State.objects.filter(bi_id=bi_id).first()
 
     def on_save(self):
         chenged_fields = getattr(self, "_changed_fields", None)

@@ -21,13 +21,12 @@ from mongoengine.fields import (
     DictField,
     EmbeddedDocumentListField,
     IntField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
@@ -38,10 +37,9 @@ from .entrance import Entrance
 id_lock = Lock()
 
 
-@bi_sync
 @on_save
 @on_delete_check(check=[("gis.Address", "building"), ("inv.CoveredBuilding", "building")])
-class Building(Document):
+class Building(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "buildings",
         "strict": False,
@@ -82,8 +80,6 @@ class Building(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
 

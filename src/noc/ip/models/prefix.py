@@ -24,7 +24,7 @@ from pydantic import BaseModel, RootModel
 # NOC modules
 from noc.aaa.models.user import User
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.ip import IP, IPv4
 from noc.core.model.base import NOCModel
@@ -60,7 +60,6 @@ PoolItems = RootModel[list[PoolItem]]
 @Label.model
 @full_text_search
 @workflow
-@bi_sync
 @change
 @on_delete_check(
     ignore=[
@@ -70,7 +69,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(NOCModel):
+class Prefix(DjangoBiSyncMixin, NOCModel):
     """
     Allocated prefix
 
@@ -196,8 +195,6 @@ class Prefix(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
 
     csv_ignored_fields = ["parent"]
     _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)

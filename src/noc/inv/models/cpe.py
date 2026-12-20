@@ -27,7 +27,6 @@ from mongoengine.fields import (
     DictField,
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     StringField,
 )
 from pymongo import ReadPreference, UpdateOne
@@ -35,7 +34,7 @@ from pymongo import ReadPreference, UpdateOne
 # NOC modules
 from noc.config import config
 from noc.core.adapters.get_cpe import IGetCPE
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
@@ -82,11 +81,10 @@ class ControllerItem(EmbeddedDocument):
 @full_text_search
 @dynamic_profile(profile_model_id="inv.CPEProfile")
 @change
-@bi_sync
 @workflow
 @Label.model
 @on_delete_check(clean=[("sa.ManagedObject", "cpe_id")])
-class CPE(DocumentCapsMixin, Document):
+class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "cpes",
         "strict": False,
@@ -129,15 +127,12 @@ class CPE(DocumentCapsMixin, Document):
     label = StringField(required=False)
     # Capabilities
     caps = EmbeddedDocumentListField(CapsItem)
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         if not self.state:
@@ -158,11 +153,6 @@ class CPE(DocumentCapsMixin, Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> CPE | None:
         return CPE.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> CPE | None:
-        return CPE.objects.filter(bi_id=bi_id).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:

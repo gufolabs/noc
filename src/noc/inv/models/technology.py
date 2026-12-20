@@ -16,10 +16,10 @@ from pathlib import Path
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import BooleanField, LongField, StringField, UUIDField
+from mongoengine.fields import BooleanField, StringField, UUIDField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.path import safe_json_path
@@ -28,9 +28,8 @@ from noc.core.prettyjson import to_json
 id_lock = threading.Lock()
 
 
-@bi_sync
 @on_delete_check(check=[("inv.ResourceGroup", "technology"), ("inv.Protocol", "technology")])
-class Technology(Document):
+class Technology(DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -57,12 +56,9 @@ class Technology(Document):
     single_service = BooleanField(default=False)
     single_client = BooleanField(default=False)
     allow_children = BooleanField(default=False)
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
@@ -71,11 +67,6 @@ class Technology(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Technology | None:
         return Technology.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Technology | None:
-        return Technology.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)
