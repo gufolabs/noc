@@ -20,7 +20,7 @@ from django.db.utils import IntegrityError
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.ip import IP
 from noc.core.model.base import NOCModel
@@ -44,12 +44,11 @@ FREE_ADDRESS_STATE = "Free"
 
 @Label.model
 @on_init
-@bi_sync
 @change
 @full_text_search
 @workflow
 @on_delete_check(check=[("ip.Address", "ipv6_transition")])
-class Address(NOCModel):
+class Address(DjangoBiSyncMixin, NOCModel):
     """
     Attributes:
         fqdn: Full-qualified Domain Name
@@ -157,8 +156,6 @@ class Address(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
 
     csv_ignored_fields = ["prefix"]
 

@@ -26,7 +26,6 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
@@ -34,7 +33,7 @@ from mongoengine.queryset.visitor import Q as m_q
 from pymongo import UpdateOne
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.defer import defer
@@ -331,14 +330,13 @@ class AlarmStatusRule(EmbeddedDocument):
 
 @Label.match_labels("serviceprofile", allowed_op={"="})
 @Label.model
-@bi_sync
 @change
 @on_save
 @on_delete_check(
     check=[("sa.Service", "profile")],
     clean_lazy_labels="serviceprofile",
 )
-class ServiceProfile(Document):
+class ServiceProfile(DocumentBiSyncMixin, Document):
     """
     Attributes:
         status_transfer_policy: Configure Transfer status to dependencies
@@ -455,8 +453,6 @@ class ServiceProfile(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
 

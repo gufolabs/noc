@@ -25,7 +25,6 @@ from mongoengine.fields import (
     DynamicField,
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     PointField,
     StringField,
 )
@@ -34,7 +33,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.comp import smart_text
 from noc.core.confdb.collator.typing import PathItem, PortItem
@@ -113,7 +112,6 @@ class ObjectQuerySet(QuerySet):
 
 
 @Label.model
-@bi_sync
 @on_save
 @change
 @on_delete_check(
@@ -124,7 +122,7 @@ class ObjectQuerySet(QuerySet):
     ],
     delete=[("inv.Sensor", "object")],
 )
-class Object(Document):
+class Object(DocumentBiSyncMixin, Document):
     """
     Inventory object
     """
@@ -168,11 +166,8 @@ class Object(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     REBUILD_CONNECTIONS = ["links", "conduits"]
 
@@ -183,11 +178,6 @@ class Object(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Object | None:
         return Object.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Object | None:
-        return Object.objects.filter(bi_id=bi_id).first()
 
     def resource_label(self) -> str:
         """

@@ -22,14 +22,13 @@ from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
@@ -44,7 +43,6 @@ _default_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
 _wiping_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
 
 
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -70,7 +68,7 @@ _wiping_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
         ("vc.L2DomainProfile", "workflow"),
     ]
 )
-class Workflow(Document):
+class Workflow(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "workflows",
         "strict": False,
@@ -92,14 +90,11 @@ class Workflow(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     DEFAULT_WORKFLOW_NAME = "Default"
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _wiping_states_cache = cachetools.TTLCache(maxsize=100, ttl=900)
     _productive_states_cache = cachetools.TTLCache(maxsize=100, ttl=300)
 
@@ -140,11 +135,6 @@ class Workflow(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Workflow | None:
         return Workflow.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Workflow | None:
-        return Workflow.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

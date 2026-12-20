@@ -20,12 +20,12 @@ from bson import ObjectId
 from bson.int64 import Int64
 from mongoengine import signals
 from mongoengine.document import Document
-from mongoengine.fields import ListField, LongField, StringField, UUIDField
+from mongoengine.fields import ListField, StringField, UUIDField
 from mongoengine.queryset import Q
 from pymongo.collection import ReturnDocument
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync, new_bi_id
+from noc.core.bi.mixin import DocumentBiSyncMixin, new_bi_id
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
@@ -43,7 +43,6 @@ MAX_PLATFORM_LENGTH = 200
 
 
 @Label.model
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -52,7 +51,7 @@ MAX_PLATFORM_LENGTH = 200
     ],
     clean_lazy_labels="platform",
 )
-class Platform(Document):
+class Platform(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "platforms",
         "strict": False,
@@ -91,11 +90,8 @@ class Platform(Document):
     aliases = ListField(StringField())
     # Labels
     labels = ListField(StringField())
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self):
@@ -120,11 +116,6 @@ class Platform(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Platform | None:
         return Platform.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Platform | None:
-        return Platform.objects.filter(bi_id=bi_id).first()
 
     def to_json(self) -> str:
         r = {

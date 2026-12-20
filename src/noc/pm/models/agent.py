@@ -23,14 +23,13 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
 from noc.core.etl.remotemappings import mappings
@@ -91,14 +90,13 @@ def gen_key() -> str:
 
 @workflow
 @change
-@bi_sync
 @Label.model
 @mappings
 @on_delete_check(
     check=[("sa.Service", "agent"), ("inv.Sensor", "agent"), ("sla.SLAProbe", "agent")],
     clean=[("sa.DiscoveredObject", "agent")],
 )
-class Agent(DocumentCapsMixin, Document):
+class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "agents",
         "strict": False,
@@ -130,7 +128,6 @@ class Agent(DocumentCapsMixin, Document):
     caps = EmbeddedDocumentListField(CapsItem)
     # Unique secret authentication key
     key = StringField(unique=True, default=gen_key)
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
@@ -143,7 +140,6 @@ class Agent(DocumentCapsMixin, Document):
     mappings = EmbeddedDocumentListField(RemoteMappingItem)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
@@ -152,11 +148,6 @@ class Agent(DocumentCapsMixin, Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Agent | None:
         return Agent.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Agent | None:
-        return Agent.objects.filter(bi_id=bi_id).first()
 
     def get_effective_check_interval(self) -> int:
         if self.zk_check_interval:

@@ -26,7 +26,6 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ObjectIdField,
     StringField,
 )
@@ -34,7 +33,7 @@ from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
 from noc.core.matcher import build_matcher
@@ -93,11 +92,10 @@ class MatchRule(EmbeddedDocument):
         return q
 
 
-@bi_sync
 @change
 @Label.model
 @on_delete_check(check=[("inv.Sensor", "profile")])
-class SensorProfile(Document):
+class SensorProfile(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "sensorprofiles",
         "strict": False,
@@ -133,11 +131,8 @@ class SensorProfile(Document):
     match_rules = EmbeddedDocumentListField(MatchRule)
     # Labels
     labels = ListField(StringField())
-    # BI ID
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _sensor_profile_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _sensor_profile_rules = cachetools.TTLCache(maxsize=10, ttl=300)
@@ -152,11 +147,6 @@ class SensorProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> SensorProfile | None:
         return SensorProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> SensorProfile | None:
-        return SensorProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

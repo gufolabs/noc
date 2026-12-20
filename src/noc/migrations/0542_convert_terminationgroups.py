@@ -11,7 +11,7 @@ from bson.int64 import Int64
 from pymongo import InsertOne
 
 # NOC modules
-from noc.core.bi.decorator import bi_hash
+from noc.core.bi.mixin import bi_hash
 from noc.core.migration.base import BaseMigration
 
 

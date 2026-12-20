@@ -19,10 +19,10 @@ import bson
 import cachetools
 from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
-from mongoengine.fields import LongField, StringField, UUIDField
+from mongoengine.fields import StringField, UUIDField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
@@ -36,7 +36,6 @@ from .vendor import Vendor
 id_lock = threading.Lock()
 
 
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -45,7 +44,7 @@ id_lock = threading.Lock()
         ("inv.FirmwarePolicy", "firmware"),
     ]
 )
-class Firmware(Document):
+class Firmware(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "firmwares",
         "strict": False,
@@ -68,11 +67,8 @@ class Firmware(Document):
     download_url = StringField()
     # Full name, combined from profile and version
     full_name = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
     _object_settings_cache = cachetools.TTLCache(100, ttl=600)
 
@@ -130,11 +126,6 @@ class Firmware(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | bson.ObjectId) -> Firmware | None:
         return Firmware.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Firmware | None:
-        return Firmware.objects.filter(bi_id=bi_id).first()
 
     def to_json(self) -> str:
         return to_json(

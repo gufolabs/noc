@@ -26,7 +26,6 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     StringField,
 )
 from pymongo import ReadPreference
@@ -34,7 +33,7 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.config import config
 from noc.core.adapters.get_sla_probes import IGetSLAProbes
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
@@ -60,12 +59,11 @@ _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
 @Label.model
 @change
-@bi_sync
 @workflow
 @on_delete_check(
     clean=[("sa.Service", "sla_probe")],
 )
-class SLAProbe(DocumentCapsMixin, Document):
+class SLAProbe(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "sla_probes",
         "strict": False,
@@ -99,15 +97,12 @@ class SLAProbe(DocumentCapsMixin, Document):
     target = StringField()
     # Hardware timestamps
     hw_timestamp = BooleanField(default=False)
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return f"{self.managed_object.name}: {self.name}"
@@ -116,11 +111,6 @@ class SLAProbe(DocumentCapsMixin, Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> SLAProbe | None:
         return SLAProbe.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> SLAProbe | None:
-        return SLAProbe.objects.filter(bi_id=bi_id).first()
 
     @property
     def service(self):

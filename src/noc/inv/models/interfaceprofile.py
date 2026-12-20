@@ -24,7 +24,6 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ObjectIdField,
     ReferenceField,
     StringField,
@@ -34,7 +33,7 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.cm.models.interfacevalidationpolicy import InterfaceValidationPolicy
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
@@ -112,7 +111,6 @@ class InterfaceProfileMetrics(EmbeddedDocument):
 
 
 @Label.match_labels("interface_profile", allowed_op={"="})
-@bi_sync
 @on_init
 @change(audit=True)
 @on_delete_check(
@@ -122,7 +120,7 @@ class InterfaceProfileMetrics(EmbeddedDocument):
         ("sa.ServiceProfile", "interface_profile"),
     ]
 )
-class InterfaceProfile(Document):
+class InterfaceProfile(DocumentBiSyncMixin, Document):
     """
     Interface SLA profile and settings
     """
@@ -240,14 +238,11 @@ class InterfaceProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
     _interface_profile_metrics = cachetools.TTLCache(maxsize=1000, ttl=60)
@@ -288,11 +283,6 @@ class InterfaceProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> InterfaceProfile | None:
         return InterfaceProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> InterfaceProfile | None:
-        return InterfaceProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

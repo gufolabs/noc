@@ -31,7 +31,6 @@ from django.core.validators import MinValueValidator
 from django.db.models import (
     CASCADE,
     SET_NULL,
-    BigIntegerField,
     BooleanField,
     Case,
     CharField,
@@ -57,7 +56,7 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.cache.decorator import cachedmethod
 from noc.core.caps.mixin import DjangoCapsMixin
@@ -429,7 +428,6 @@ class ManagedObjectManager(Manager):
 
 @full_text_search
 @dynamic_profile(profile_model_id="sa.ManagedObjectProfile", profile_field="object_profile")
-@bi_sync
 @on_init
 @on_save
 @on_delete
@@ -473,7 +471,7 @@ class ManagedObjectManager(Manager):
         ("peer.Peer", "managed_object"),
     ],
 )
-class ManagedObject(DjangoCapsMixin, NOCModel):
+class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
     """
     Managed Object
 
@@ -696,8 +694,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     )
     # Object id in remote system
     remote_id: str = CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id: int = BigIntegerField(unique=True)
     # Object alarms can be escalated
     escalation_policy: str = CharField(
         max_length=1,
@@ -998,7 +994,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
     )
 
     _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _mapping_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _e_labels_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _neighbor_cache = cachetools.TTLCache(1000, ttl=300)
@@ -1048,11 +1043,6 @@ class ManagedObject(DjangoCapsMixin, NOCModel):
             ManagedObject instance
         """
         return ManagedObject.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> ManagedObject | None:
-        return ManagedObject.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_mapping_cache, lock=id_lock)

@@ -22,7 +22,6 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ObjectIdField,
     ReferenceField,
     StringField,
@@ -30,7 +29,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.aaa.models.user import User
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
@@ -187,8 +186,7 @@ class Action(EmbeddedDocument):
 
 
 @change
-@bi_sync
-class AlarmRule(Document):
+class AlarmRule(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "alarmrules",
         "strict": False,
@@ -239,12 +237,9 @@ class AlarmRule(Document):
     # checks
     alarm_class = PlainReferenceField(AlarmClass, required=False)
     stop_processing = BooleanField(default=False)
-    # BI ID
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_AC_NAME = "Group"
 
@@ -260,11 +255,6 @@ class AlarmRule(Document):
     @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> AlarmRule | None:
         return AlarmRule.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> AlarmRule | None:
-        return AlarmRule.objects.filter(bi_id=bi_id).first()
 
     def get_matcher(self) -> Callable:
         """"""

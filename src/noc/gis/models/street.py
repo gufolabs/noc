@@ -19,13 +19,12 @@ from mongoengine.fields import (
     BooleanField,
     DateTimeField,
     DictField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.comp import smart_text
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import PlainReferenceField
@@ -36,9 +35,8 @@ from .division import Division
 id_lock = Lock()
 
 
-@bi_sync
 @on_delete_check(check=[("gis.Address", "street")])
-class Street(Document):
+class Street(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "streets",
         "strict": False,
@@ -58,8 +56,6 @@ class Street(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     start_date = DateTimeField()
     end_date = DateTimeField()
 

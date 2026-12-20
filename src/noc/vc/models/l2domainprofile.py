@@ -21,13 +21,12 @@ from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -54,10 +53,9 @@ class PoolItem(EmbeddedDocument):
 
 
 @Label.model
-@bi_sync
 @change
 @on_delete_check(check=[("vc.L2Domain", "profile")])
-class L2DomainProfile(Document):
+class L2DomainProfile(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "l2domainprofiles",
         "strict": False,
@@ -95,11 +93,8 @@ class L2DomainProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -112,11 +107,6 @@ class L2DomainProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> L2DomainProfile | None:
         return L2DomainProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> L2DomainProfile | None:
-        return L2DomainProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def can_set_label(cls, label):

@@ -18,10 +18,10 @@ import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
-from mongoengine.fields import ListField, LongField, StringField, URLField, UUIDField
+from mongoengine.fields import ListField, StringField, URLField, UUIDField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
@@ -31,7 +31,6 @@ from noc.core.prettyjson import to_json
 id_lock = threading.Lock()
 
 
-@bi_sync
 @on_save
 @change
 @on_delete_check(
@@ -43,7 +42,7 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="vendor",
 )
-class Vendor(Document):
+class Vendor(DocumentBiSyncMixin, Document):
     """
     Equipment vendor
     """
@@ -69,11 +68,8 @@ class Vendor(Document):
     code = ListField(StringField(), unique=True)
     # Vendor's site
     site = URLField(required=False)
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(1000, ttl=60)
     _code_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
@@ -84,11 +80,6 @@ class Vendor(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Vendor | None:
         return Vendor.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Vendor | None:
-        return Vendor.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def _get_by_code(cls, code):

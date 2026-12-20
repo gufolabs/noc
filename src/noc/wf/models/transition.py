@@ -23,14 +23,13 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.mongo.fields import PlainReferenceField
@@ -85,8 +84,7 @@ class TransitionVertex(EmbeddedDocument):
         return hash((self.x, self.y))
 
 
-@bi_sync
-class Transition(Document):
+class Transition(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "transitions",
         "indexes": [
@@ -131,11 +129,8 @@ class Transition(Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _active_transition_cache = cachetools.TTLCache(maxsize=100, ttl=600)
 
     def __str__(self):
@@ -198,11 +193,6 @@ class Transition(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> Transition | None:
         return Transition.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> Transition | None:
-        return Transition.objects.filter(bi_id=bi_id).first()
 
     def clean(self):
         if not self.from_state or not self.to_state:

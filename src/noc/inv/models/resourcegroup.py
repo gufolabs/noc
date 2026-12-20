@@ -21,12 +21,12 @@ from bson import ObjectId
 from django.db import connection as pg_connection
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
-from mongoengine.fields import EmbeddedDocumentListField, ListField, LongField, StringField
+from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 from pymongo import UpdateMany
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save, tree
@@ -65,7 +65,6 @@ class MatchLabels(EmbeddedDocument):
 @tree()
 @Label.match_labels("resourcegroup", allowed_op={"="}, parent_op={"<"})
 @Label.model
-@bi_sync
 @change
 @on_save
 @on_delete_check(
@@ -108,7 +107,7 @@ class MatchLabels(EmbeddedDocument):
     ],
     clean_lazy_labels="resourcegroup",
 )
-class ResourceGroup(Document):
+class ResourceGroup(DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -140,14 +139,11 @@ class ResourceGroup(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=120)
     _lazy_labels_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
@@ -158,11 +154,6 @@ class ResourceGroup(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> ResourceGroup | None:
         return ResourceGroup.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> ResourceGroup | None:
-        return ResourceGroup.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def _reset_caches(cls, id):

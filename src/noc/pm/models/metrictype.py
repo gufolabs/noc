@@ -23,7 +23,6 @@ from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     ListField,
-    LongField,
     ReferenceField,
     StringField,
     UUIDField,
@@ -33,7 +32,7 @@ from mongoengine.queryset.base import NULLIFY
 # NOC modules
 # NOC Modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.cdag.node.composeprobe import ComposeProbeNodeConfig
 from noc.core.cdag.node.probe import ProbeNodeConfig
 from noc.core.change.decorator import change
@@ -96,7 +95,6 @@ class CollectorMappingItem(EmbeddedDocument):
 
 @on_save
 @change
-@bi_sync
 @on_delete_check(
     check=[
         ("sa.ManagedObjectProfile", "metrics__metric_type"),
@@ -107,7 +105,7 @@ class CollectorMappingItem(EmbeddedDocument):
         ("pm.MetricAction", "compose_metric_type"),
     ]
 )
-class MetricType(Document):
+class MetricType(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "metrictypes",
         "strict": False,
@@ -164,12 +162,9 @@ class MetricType(Document):
     collector_mappings = EmbeddedDocumentListField(CollectorMappingItem)
     # Optional required capability
     required_capability = PlainReferenceField(Capability)
-    # Object id in BI, used for counter context hashing
-    bi_id = LongField(unique=True)
     _id_cache = cachetools.TTLCache(maxsize=200, ttl=300)
     _name_cache = cachetools.TTLCache(maxsize=200, ttl=300)
     _field_cache = cachetools.TTLCache(maxsize=200, ttl=300)
-    _bi_id_cache = cachetools.TTLCache(maxsize=200, ttl=300)
 
     def __str__(self):
         return self.name
@@ -260,11 +255,6 @@ class MetricType(Document):
             scope = MetricScope.get_by_table_name(scope)
             return MetricType.objects.filter(field_name=fname, scope=scope).first()
         return MetricType.objects.filter(field_name=fname).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> MetricType | None:
-        return MetricType.objects.filter(bi_id=bi_id).first()
 
     @property
     def probe_config(self) -> ProbeNodeConfig:

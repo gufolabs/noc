@@ -15,10 +15,10 @@ from threading import Lock
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import BooleanField, IntField, ListField, LongField, StringField
+from mongoengine.fields import BooleanField, IntField, ListField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 
@@ -33,10 +33,9 @@ id_lock = Lock()
 
 
 @Label.model
-@bi_sync
 @change
 @on_delete_check(check=[("crm.Subscriber", "profile")])
-class SubscriberProfile(Document):
+class SubscriberProfile(DocumentBiSyncMixin, Document):
     meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -58,8 +57,6 @@ class SubscriberProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 

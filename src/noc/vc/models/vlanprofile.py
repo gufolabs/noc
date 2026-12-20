@@ -16,10 +16,10 @@ from typing import Self, cast
 import cachetools
 from bson import ObjectId
 from mongoengine.document import Document
-from mongoengine.fields import EnumField, ListField, LongField, StringField
+from mongoengine.fields import EnumField, ListField, StringField
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -37,7 +37,6 @@ VLAN_ROLE_LABEL_SCOPE = "vlanrole"
 
 @Label.model
 @on_save
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -47,7 +46,7 @@ VLAN_ROLE_LABEL_SCOPE = "vlanrole"
         ("inv.NetworkSegmentProfile", "default_vlan_profile"),
     ]
 )
-class VLANProfile(Document):
+class VLANProfile(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vlanprofiles",
         "strict": False,
@@ -78,11 +77,8 @@ class VLANProfile(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -95,11 +91,6 @@ class VLANProfile(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLANProfile | None:
         return VLANProfile.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> VLANProfile | None:
-        return VLANProfile.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     def can_set_label(cls, label):

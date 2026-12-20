@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.core.bi.decorator import bi_hash
+from noc.core.bi.mixin import bi_hash
 from noc.core.migration.base import BaseMigration
 
 PG_CHUNK = 500

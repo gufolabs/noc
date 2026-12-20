@@ -27,13 +27,12 @@ from mongoengine.fields import (
     FloatField,
     IntField,
     ListField,
-    LongField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
@@ -121,7 +120,6 @@ class AlarmClassVar(EmbeddedDocument):
         return r
 
 
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -138,7 +136,7 @@ class AlarmClassVar(EmbeddedDocument):
         ("fm.AlarmRule", "alarm_class"),
     ]
 )
-class AlarmClass(Document):
+class AlarmClass(DocumentBiSyncMixin, Document):
     """
     Alarm class
     """
@@ -208,10 +206,8 @@ class AlarmClass(Document):
     # will not clear itself in *recover_time*
     recover_time = IntField(required=False, default=300)
     labels = ListField(StringField())
-    bi_id = LongField(unique=True)
 
     _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _name_rx_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
@@ -225,11 +221,6 @@ class AlarmClass(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> AlarmClass | None:
         return AlarmClass.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> AlarmClass | None:
-        return AlarmClass.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

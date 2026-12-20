@@ -18,7 +18,7 @@ from django.db import models
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
@@ -43,7 +43,6 @@ id_lock = Lock()
 @full_text_search
 @on_init
 @workflow
-@bi_sync
 @change
 @on_delete_check(
     check=[
@@ -56,7 +55,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(NOCModel):
+class VRF(DjangoBiSyncMixin, NOCModel):
     """
     VRF
 
@@ -134,8 +133,6 @@ class VRF(NOCModel):
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
-    # Object id in BI
-    bi_id = models.BigIntegerField(unique=True)
 
     GLOBAL_RD = "0:0"
     IPv4_ROOT = "0.0.0.0/0"

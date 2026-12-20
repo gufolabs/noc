@@ -24,12 +24,11 @@ from mongoengine.fields import (
     DateTimeField,
     IntField,
     ListField,
-    LongField,
     StringField,
 )
 
 # NOC modules
-from noc.core.bi.decorator import bi_sync
+from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -50,12 +49,11 @@ FULL_VLAN_RANGE = set(range(1, 4096))
 
 
 @Label.model
-@bi_sync
 @workflow
 @change
 @on_save
 @on_delete_check(check=[("ip.Prefix", "vlan")])
-class VLAN(Document):
+class VLAN(DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vlans",
         "strict": False,
@@ -85,8 +83,6 @@ class VLAN(Document):
     remote_system = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-    # Object id in BI
-    bi_id = LongField(unique=True)
     # Discovery integration
     # Timestamp when object first discovered
     first_discovered = DateTimeField()
@@ -96,7 +92,6 @@ class VLAN(Document):
     expired = DateTimeField()
 
     _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _bi_id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _domain_vlan_cache = cachetools.TTLCache(maxsize=200, ttl=60)
 
     def __str__(self):
@@ -106,11 +101,6 @@ class VLAN(Document):
     @cachetools.cached(_id_cache, lock=id_lock)
     def get_by_id(cls, oid: str | ObjectId) -> VLAN | None:
         return VLAN.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=id_lock)
-    def get_by_bi_id(cls, bi_id: int) -> VLAN | None:
-        return VLAN.objects.filter(bi_id=bi_id).first()
 
     @classmethod
     @cachetools.cached(_domain_vlan_cache, lock=id_lock)
