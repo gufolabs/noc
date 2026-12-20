@@ -1375,3 +1375,138 @@ class EnumField(Generic[_ST, _GT], BaseField):
     ) -> EnumField[Optional[_T_ENUM], _T_ENUM]: ...
     def __set__(self, instance: Any, value: _ST) -> None: ...
     def __get__(self, instance: Any, owner: Any) -> _GT: ...
+
+class LongField(Generic[_ST, _GT], IntField[_ST, _GT]): ...
+
+class BinaryField(Generic[_ST, _GT], BaseField):
+    max_bytes: Optional[int]
+    @overload
+    def __new__(
+        cls,
+        *,
+        max_bytes: Optional[int] = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[False] = ...,
+        default: None = ...,
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[bytes]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> BinaryField[Optional[bytes], Optional[bytes]]: ...
+    @overload
+    def __new__(
+        cls,
+        *,
+        max_bytes: Optional[int] = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[False] = ...,
+        default: Union[bytes, Callable[[], bytes]],
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[bytes]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> BinaryField[Optional[bytes], bytes]: ...
+    @overload
+    def __new__(
+        cls,
+        *,
+        max_bytes: Optional[int] = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[True],
+        default: None = ...,
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[bytes]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> BinaryField[bytes, bytes]: ...
+    @overload
+    def __new__(
+        cls,
+        *,
+        max_bytes: Optional[int] = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[True],
+        default: Union[bytes, Callable[[], bytes]],
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[bytes]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> BinaryField[Optional[bytes], bytes]: ...
+    def __set__(self, instance: Any, value: _ST) -> None: ...
+    def __get__(self, instance: Any, owner: Any) -> _GT: ...
+
+class DateField(Generic[_ST, _GT], DateTimeField[_ST, _GT]): ...
+
+class FileField(BaseField):
+    def __new__(
+        cls,
+        db_alias: str = ...,
+        collection_name: str = ...,
+        max_bytes: Optional[int] = ...,
+        **kwargs: Any,
+    ) -> FileField: ...
+    def __set__(self, instance: Any, value: Any) -> None: ...
+    def __get__(self, instance: Any, owner: Any) -> Any: ...
+
+_GeoJsonValue = Dict[str, Any]
+
+class GeoJsonBaseField(Generic[_ST, _GT], BaseField):
+    @overload
+    def __new__(
+        cls,
+        *,
+        auto_index: bool = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[False] = ...,
+        default: None = ...,
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[_GeoJsonValue]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> GeoJsonBaseField[Optional[_GeoJsonValue], Optional[_GeoJsonValue]]: ...
+    @overload
+    def __new__(
+        cls,
+        *,
+        auto_index: bool = ...,
+        db_field: str = ...,
+        name: Optional[str] = ...,
+        required: Literal[True],
+        default: None = ...,
+        unique: bool = ...,
+        unique_with: Union[str, Iterable[str]] = ...,
+        primary_key: Literal[False] = ...,
+        choices: Optional[Iterable[_GeoJsonValue]] = ...,
+        null: bool = ...,
+        verbose_name: Optional[str] = ...,
+        help_text: Optional[str] = ...,
+    ) -> GeoJsonBaseField[_GeoJsonValue, _GeoJsonValue]: ...
+    def __set__(self, instance: Any, value: _ST) -> None: ...
+    def __get__(self, instance: Any, owner: Any) -> _GT: ...
+
+class PointField(GeoJsonBaseField[_ST, _GT]): ...
+class LineStringField(GeoJsonBaseField[_ST, _GT]): ...
+class PolygonField(GeoJsonBaseField[_ST, _GT]): ...
+class MultiPointField(GeoJsonBaseField[_ST, _GT]): ...
+class MultiLineStringField(GeoJsonBaseField[_ST, _GT]): ...
+class MultiPolygonField(GeoJsonBaseField[_ST, _GT]): ...
