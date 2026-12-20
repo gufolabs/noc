@@ -19,9 +19,9 @@ from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField, UUIDField
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 

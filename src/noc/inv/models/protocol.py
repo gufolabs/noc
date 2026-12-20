@@ -33,7 +33,6 @@ from mongoengine.fields import (
 from mongoengine.queryset.base import NULLIFY
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.collection.config import CollectionConfig
 from noc.core.discriminator import (
     LambdaDiscriminator,
@@ -43,6 +42,7 @@ from noc.core.discriminator import (
     scopes,
 )
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 
 # from mongoengine.errors import ValidationError
 from noc.core.mongo.fields import PlainReferenceField

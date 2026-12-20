@@ -33,13 +33,13 @@ from mongoengine.queryset.visitor import Q as m_q
 from pymongo import UpdateOne
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.defer import defer
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,

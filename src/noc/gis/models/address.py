@@ -17,7 +17,7 @@ from mongoengine.fields import (
 from mongoengine.signals import post_save
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 

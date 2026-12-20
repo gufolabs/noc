@@ -14,8 +14,8 @@ import bson
 from pymongo import InsertOne
 
 # NOC modules
-from noc.core.bi.mixin import bi_hash
 from noc.core.migration.base import BaseMigration
+from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.mongo.connection import get_db
 from noc.core.validators import is_objectid
 

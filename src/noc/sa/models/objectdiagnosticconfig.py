@@ -35,11 +35,11 @@ from mongoengine.fields import (
 from mongoengine.queryset.base import NULLIFY
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.checkers.base import Check
 from noc.core.collection.config import CollectionConfig
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig, DiagnosticState
 from noc.core.matcher import build_matcher
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json

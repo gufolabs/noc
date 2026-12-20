@@ -56,10 +56,8 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.cache.decorator import cachedmethod
-from noc.core.caps.mixin import DjangoCapsMixin
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change, get_datastreams
 from noc.core.change.policy import change_tracker
@@ -106,6 +104,8 @@ from noc.core.model.fields import (
     ObjectIDArrayField,
     PydanticField,
 )
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.caps.model import ModelCapsMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.problem import ProblemItem
@@ -471,7 +471,7 @@ class ManagedObjectManager(Manager):
         ("peer.Peer", "managed_object"),
     ],
 )
-class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
+class ManagedObject(ModelBiSyncMixin, ModelCapsMixin, NOCModel):
     """
     Managed Object
 

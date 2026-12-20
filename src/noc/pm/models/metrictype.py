@@ -32,7 +32,6 @@ from mongoengine.queryset.base import NULLIFY
 # NOC modules
 # NOC Modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.cdag.node.composeprobe import ComposeProbeNodeConfig
 from noc.core.cdag.node.probe import ProbeNodeConfig
 from noc.core.change.decorator import change
@@ -40,6 +39,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.defer import call_later
 from noc.core.expr import get_vars
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json

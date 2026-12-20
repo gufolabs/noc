@@ -36,11 +36,11 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.config import config
 from noc.core.adapters.get_cpe import IGetCPE
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.glyph import Glyph
 from noc.main.models.label import Label

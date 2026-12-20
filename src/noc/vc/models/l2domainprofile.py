@@ -26,9 +26,9 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.resourcepool import ResourcePool
 from noc.main.models.label import Label

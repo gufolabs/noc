@@ -18,11 +18,11 @@ from django.db import models
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.validators import check_rd
 from noc.core.vpn import get_vpn_id
 from noc.core.wf.decorator import workflow
@@ -55,7 +55,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(DjangoBiSyncMixin, NOCModel):
+class VRF(ModelBiSyncMixin, NOCModel):
     """
     VRF
 

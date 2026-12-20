@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 # NOC modules
-from noc.core.bi.mixin import bi_hash
+from noc.core.model.mixins.bi.base import bi_hash
 
 
 @dataclass(frozen=True)

@@ -10,8 +10,8 @@ import bson
 from pymongo import UpdateOne
 
 # NOC modules
-from noc.core.bi.mixin import bi_hash
 from noc.core.migration.base import BaseMigration
+from noc.core.model.mixins.bi.base import bi_hash
 
 PG_CHUNK = 500
 MONGO_CHUNK = 500

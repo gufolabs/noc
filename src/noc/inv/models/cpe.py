@@ -34,11 +34,11 @@ from pymongo import ReadPreference, UpdateOne
 # NOC modules
 from noc.config import config
 from noc.core.adapters.get_cpe import IGetCPE
-from noc.core.bi.mixin import DocumentBiSyncMixin
-from noc.core.caps.mixin import DocumentCapsMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.dynamicprofile import dynamic_profile
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.topology.types import ShapeOverlay, TopologyNode, TopologyNodeType

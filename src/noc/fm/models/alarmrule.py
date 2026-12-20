@@ -29,11 +29,11 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.aaa.models.user import User
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
 from noc.core.matcher import build_matcher
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label

@@ -34,9 +34,9 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.dynamicprofile import dynamic_profile
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField

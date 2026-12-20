@@ -18,11 +18,11 @@ import orjson
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import bi_hash
 from noc.core.clickhouse.connect import connection as ch_connection
 from noc.core.clickhouse.error import ClickhouseError
 from noc.core.comp import smart_text
 from noc.core.hash import hash_str
+from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.text import alnum_key
 from noc.core.topology.constraint.base import BaseConstraint
 from noc.core.topology.constraint.upwards import UpwardsConstraint

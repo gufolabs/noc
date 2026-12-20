@@ -33,7 +33,6 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.comp import smart_text
 from noc.core.confdb.collator.typing import PathItem, PortItem
@@ -44,6 +43,7 @@ from noc.core.discriminator import discriminator
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.middleware.tls import get_user
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.gis.models.layer import DEFAULT_ZOOM, Layer

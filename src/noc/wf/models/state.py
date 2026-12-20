@@ -32,7 +32,6 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.defer import defer
@@ -41,6 +40,7 @@ from noc.core.diagnostic.types import DiagnosticConfig, DiagnosticState
 from noc.core.handler import get_handler
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json

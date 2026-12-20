@@ -24,12 +24,12 @@ from pydantic import BaseModel, RootModel
 # NOC modules
 from noc.aaa.models.user import User
 from noc.config import config
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.ip import IP, IPv4
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
 from noc.inv.models.resourcepool import ResourcePool
@@ -69,7 +69,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(DjangoBiSyncMixin, NOCModel):
+class Prefix(ModelBiSyncMixin, NOCModel):
     """
     Allocated prefix
 

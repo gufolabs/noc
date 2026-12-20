@@ -33,11 +33,11 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.cm.models.interfacevalidationpolicy import InterfaceValidationPolicy
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check, on_init
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.capsitem import CapsSettings
 from noc.main.models.handler import Handler

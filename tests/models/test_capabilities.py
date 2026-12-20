@@ -12,20 +12,22 @@ from typing import Any
 import pytest
 
 # NOC modules
-from noc.core.caps.mixin import CapsMixin, DjangoCapsMixin, DocumentCapsMixin
 from noc.core.caps.types import CapsValue
 from noc.core.change.model import ChangeField
+from noc.core.model.mixins.caps.base import CapsMixin
+from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.caps.model import ModelCapsMixin
 
 
 def test_mixin_structure() -> None:
     """Both store mixins derive from the common CapsMixin"""
-    assert issubclass(DjangoCapsMixin, CapsMixin)
+    assert issubclass(ModelCapsMixin, CapsMixin)
     assert issubclass(DocumentCapsMixin, CapsMixin)
     # Shared functionality lives in the base mixin
     for method in ("get_caps", "set_caps", "reset_caps", "update_caps", "get_caps_config"):
         assert method in vars(CapsMixin), method
     # Store-specific persistence lives in the respective mixins
-    for mixin in (DjangoCapsMixin, DocumentCapsMixin):
+    for mixin in (ModelCapsMixin, DocumentCapsMixin):
         assert "iter_caps" in vars(mixin)
         assert "save_caps" in vars(mixin)
 
@@ -39,7 +41,7 @@ def test_caps_mixin_requires_store_implementation() -> None:
         m.save_caps([])
 
 
-class MockManagedObject(DjangoCapsMixin):
+class MockManagedObject(ModelCapsMixin):
     name = "mock"
 
     def __init__(self, caps=None) -> None:

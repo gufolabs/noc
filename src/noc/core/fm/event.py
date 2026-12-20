@@ -19,9 +19,9 @@ from pydantic import BaseModel
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import bi_hash
 from noc.core.clickhouse.connect import ClickhouseClient, connection
 from noc.core.clickhouse.fields import DateField, DateTimeField
+from noc.core.model.mixins.bi.base import bi_hash
 
 from .enum import EventSeverity, EventSource
 

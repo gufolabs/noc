@@ -26,10 +26,10 @@ from pymongo import UpdateMany
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save, tree
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.main.models.label import Label
