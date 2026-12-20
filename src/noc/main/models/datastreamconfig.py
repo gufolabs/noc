@@ -10,20 +10,17 @@ from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable, Iterable
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.handler import Handler
-
-id_lock = Lock()
 
 
 class DSFormat(EmbeddedDocument):
@@ -36,21 +33,14 @@ class DSFormat(EmbeddedDocument):
         return self.name
 
 
-class DataStreamConfig(DocumentByIdMixin, Document):
+class DataStreamConfig(DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "datastreamconfigs", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
     formats = EmbeddedDocumentListField(DSFormat)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> DataStreamConfig | None:
-        return DataStreamConfig.objects.filter(name=name).first()
 
     def iter_formats(
         self,

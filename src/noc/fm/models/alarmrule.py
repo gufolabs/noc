@@ -10,11 +10,9 @@ from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -34,6 +32,7 @@ from noc.core.fm.request import ActionConfig
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
@@ -45,8 +44,6 @@ from noc.sa.models.action import Action as ObjectAction
 from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity
 from .escalationprofile import EscalationProfile
-
-id_lock = Lock()
 
 
 class Match(EmbeddedDocument):
@@ -186,7 +183,7 @@ class Action(EmbeddedDocument):
 
 
 @change
-class AlarmRule(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AlarmRule(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "alarmrules",
         "strict": False,
@@ -238,17 +235,10 @@ class AlarmRule(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     alarm_class = PlainReferenceField(AlarmClass, required=False)
     stop_processing = BooleanField(default=False)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     DEFAULT_AC_NAME = "Group"
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> AlarmRule | None:
-        return AlarmRule.objects.filter(name=name).first()
 
     def get_matcher(self) -> Callable:
         """"""

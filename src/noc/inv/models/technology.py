@@ -13,7 +13,6 @@ import threading
 from pathlib import Path
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField, UUIDField
 
@@ -22,6 +21,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -29,7 +29,7 @@ id_lock = threading.Lock()
 
 
 @on_delete_check(check=[("inv.ResourceGroup", "technology"), ("inv.Protocol", "technology")])
-class Technology(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Technology(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -57,15 +57,8 @@ class Technology(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     single_client = BooleanField(default=False)
     allow_children = BooleanField(default=False)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Technology | None:
-        return Technology.objects.filter(name=name).first()
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)

@@ -13,11 +13,9 @@ import datetime as dt
 import logging
 from collections.abc import Iterable
 from pathlib import Path
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from django.contrib.postgres.fields import ArrayField
 from django.db.models import (
     CASCADE,
@@ -40,6 +38,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.by_name.model import ModelByNameMixin
 from noc.core.mx import (
     MX_TO,
     NOTIFICATION_METHODS,
@@ -58,7 +57,6 @@ from noc.main.models.timepattern import TimePattern
 from noc.models import get_model, get_model_id
 from noc.settings import LANGUAGE_CODE
 
-id_lock = Lock()
 logger = logging.getLogger(__name__)
 
 
@@ -189,7 +187,7 @@ MessageTypes = RootModel[list[MessageTypeItem]]
         ("main.NotificationGroupUserSettings", "notification_group"),
     ],
 )
-class NotificationGroup(ModelByIdMixin, NOCModel):
+class NotificationGroup(ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     Notification Groups
 
@@ -253,15 +251,8 @@ class NotificationGroup(ModelByIdMixin, NOCModel):
         default=list,
     )
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> NotificationGroup | None:
-        return NotificationGroup.objects.filter(name=name).first()
 
     @classmethod
     def get_groups_by_type(cls, message_type: MessageType) -> list[NotificationGroup]:

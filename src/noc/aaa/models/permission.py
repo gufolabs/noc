@@ -20,12 +20,12 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.by_name.model import ModelByNameMixin
 
 perm_lock = Lock()
-id_lock = Lock()
 
 
-class Permission(ModelByIdMixin, NOCModel):
+class Permission(ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     Permissions.
 
@@ -48,16 +48,10 @@ class Permission(ModelByIdMixin, NOCModel):
     users = ManyToManyField(User, related_name="permissions")
     groups = ManyToManyField(Group, related_name="permissions")
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=3)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Permission | None:
-        return Permission.objects.filter(name=name).first()
 
     def get_implied_permissions(self):
         if not self.implied:

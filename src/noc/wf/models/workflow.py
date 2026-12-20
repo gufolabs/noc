@@ -32,6 +32,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.main.models.remotesystem import RemoteSystem
@@ -68,7 +69,7 @@ _wiping_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
         ("vc.L2DomainProfile", "workflow"),
     ]
 )
-class Workflow(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Workflow(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "workflows",
         "strict": False,
@@ -93,7 +94,6 @@ class Workflow(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     DEFAULT_WORKFLOW_NAME = "Default"
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _wiping_states_cache = cachetools.TTLCache(maxsize=100, ttl=900)
     _productive_states_cache = cachetools.TTLCache(maxsize=100, ttl=300)
 
@@ -129,11 +129,6 @@ class Workflow(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Workflow | None:
-        return Workflow.objects.filter(name=name).first()
 
     @classmethod
     def get_default_workflow(cls, model_id):

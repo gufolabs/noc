@@ -34,7 +34,9 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.core.collection.config import CollectionConfig
 from noc.core.datasources.base import data_source_loader
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -54,7 +56,6 @@ from noc.core.reporter.types import (
     Template as TemplateCfg,
 )
 
-id_lock = Lock()
 perm_lock = Lock()
 
 
@@ -232,7 +233,7 @@ class Permission(EmbeddedDocument):
     launch = BooleanField(default=False)  # Run to
 
 
-class Report(DocumentByIdMixin, Document):
+class Report(DocumentByCodeMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "reports",
         "strict": False,
@@ -272,22 +273,10 @@ class Report(DocumentByIdMixin, Document):
     permissions = EmbeddedDocumentListField(Permission)
     localization = MapField(DictField())
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-    _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Report | None:
-        return Report.objects.filter(name=name).first()
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code: str) -> Report | None:
-        return Report.objects.filter(code=code).first()
 
     def get_localization(self, field: str, lang: str | None = None):
         # NOC modules

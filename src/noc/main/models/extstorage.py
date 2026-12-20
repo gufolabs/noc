@@ -10,10 +10,8 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
 
 # Third-party modules
-import cachetools
 from gufo.blob.sync import BlobBase, BlobError, open_blob
 from mongoengine.document import Document
 from mongoengine.fields import StringField
@@ -21,8 +19,7 @@ from mongoengine.fields import StringField
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
-
-id_lock = Lock()
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 
 
 @on_delete_check(
@@ -32,7 +29,7 @@ id_lock = Lock()
         ("sa.ManagedObjectProfile", "config_download_storage"),
     ]
 )
-class ExtStorage(DocumentByIdMixin, Document):
+class ExtStorage(DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "extstorages", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -48,17 +45,10 @@ class ExtStorage(DocumentByIdMixin, Document):
         ]
     )
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     StorageErrors = (BlobError, KeyError)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> ExtStorage | None:
-        return ExtStorage.objects.filter(name=name).first()
 
     @classmethod
     def from_url(cls, url: str) -> BlobBase:

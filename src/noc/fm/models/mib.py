@@ -15,7 +15,6 @@ from collections.abc import Mapping
 from contextlib import suppress
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, DictField, IntField, ListField, StringField
 from pymongo import InsertOne
@@ -25,6 +24,7 @@ from noc.core.comp import smart_text
 from noc.core.escape import fm_escape, fm_unescape
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.snmp.util import render_tc
 from noc.core.validators import is_oid
 
@@ -45,7 +45,7 @@ DEFAULT_PREFERENCE = 999_999
 
 
 @on_delete_check(check=[("fm.MIBData", "mib")])
-class MIB(DocumentByIdMixin, Document):
+class MIB(DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "mibs", "strict": False, "auto_create_index": False}
     name = StringField(required=True, unique=True)
     description = StringField(required=False)
@@ -56,15 +56,8 @@ class MIB(DocumentByIdMixin, Document):
     # Compiled MIB version
     version = IntField(required=False, default=0)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> MIB | None:
-        return MIB.objects.filter(name=name).first()
 
     @classmethod
     def parse_syntax(cls, syntax):

@@ -38,6 +38,7 @@ from noc.core.diagnostic.types import CtxItem, DiagnosticConfig
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
@@ -335,7 +336,7 @@ class AlarmStatusRule(EmbeddedDocument):
     check=[("sa.Service", "profile")],
     clean_lazy_labels="serviceprofile",
 )
-class ServiceProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ServiceProfile(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Attributes:
         status_transfer_policy: Configure Transfer status to dependencies
@@ -455,7 +456,6 @@ class ServiceProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     # Labels
     labels = ListField(StringField())
 
-    _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _alarm_rule_cache = cachetools.TTLCache(50, ttl=120)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -463,11 +463,6 @@ class ServiceProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code: str) -> ServiceProfile | None:
-        return ServiceProfile.objects.filter(code=code).first()
 
     def on_save(self) -> None:
         cf = frozenset(getattr(self, "_changed_fields", []))
