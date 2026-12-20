@@ -84,7 +84,7 @@ class PingService(BaseService):
             self.pool_partitions[pool] = parts
         return parts
 
-    async def get_object_mappings(self):
+    async def get_object_mappings(self) -> None:
         """
         Subscribe and track datastream changes
         """
@@ -107,7 +107,7 @@ class PingService(BaseService):
                 self.logger.info("Failed to get object mappings: %s", e)
                 await asyncio.sleep(5)
 
-    async def update_probe(self, data):
+    async def update_probe(self, data) -> None:
         """Update probe data"""
         p_id = str(data["id"])
         addresses = data.pop("addresses", [])
@@ -149,7 +149,7 @@ class PingService(BaseService):
                 return ps
         return None
 
-    async def delete_probe(self, p_id: str):
+    async def delete_probe(self, p_id: str) -> None:
         """Delete probe Id"""
         if p_id not in self.probes:
             self.logger.warning("[%s] Probe id not in probes list", p_id)
@@ -159,7 +159,7 @@ class PingService(BaseService):
             await self._delete_probe(ps)
         del self.probes[p_id]
 
-    async def delete_probe_address(self, p_id: str, address: str):
+    async def delete_probe_address(self, p_id: str, address: str) -> None:
         """Delete address from probe"""
         ps = self.find_probe_by_address(p_id, address)
         if not ps:
@@ -175,7 +175,7 @@ class PingService(BaseService):
         else:
             self.probes[p_id] = tuple(probes)
 
-    async def _delete_probe(self, ps: ProbeSetting):
+    async def _delete_probe(self, ps: ProbeSetting) -> None:
         """Delete a single probe setting"""
         self.logger.info("[%s] Delete probe: %s", ps.name, ps.address)
         ps.task.stop()
@@ -189,7 +189,7 @@ class PingService(BaseService):
         else:
             self.clear_alarm(ps, reason="Address deleted from checks")
 
-    def set_status(self, ps: ProbeSetting, s: bool, ts=None, message: str | None = None):
+    def set_status(self, ps: ProbeSetting, s: bool, ts=None, message: str | None = None) -> None:
         """Send status message to correlator service"""
         ts = ts or dt.datetime.now().replace(microsecond=0).isoformat()
         # Set object status
@@ -206,7 +206,7 @@ class PingService(BaseService):
             partition=ps.partition,
         )
 
-    def clear_alarm(self, ps: ProbeSetting, ts=None, reason: str | None = None):
+    def clear_alarm(self, ps: ProbeSetting, ts=None, reason: str | None = None) -> None:
         """Send Clear Alarm message to Correlator"""
         ts = ts or dt.datetime.now().replace(microsecond=0).isoformat()
         # Clear alarm
@@ -223,7 +223,7 @@ class PingService(BaseService):
             partition=ps.partition,
         )
 
-    async def _create_probe(self, data):
+    async def _create_probe(self, data) -> None:
         """
         Create new ping probe
         """
@@ -237,7 +237,7 @@ class PingService(BaseService):
         metrics["ping_probe_create"] += 1
         metrics["ping_objects"] = len(self.probes)
 
-    async def _change_probe(self, data):
+    async def _change_probe(self, data) -> None:
         self.logger.info("Update probe: %s (%ds)", data["address"], data["interval"])
         for ps in self.probes[str(data["id"])]:
             if ps.address != data["address"]:

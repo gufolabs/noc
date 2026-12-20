@@ -85,10 +85,10 @@ class KafkaClient:
     async def __aenter__(self) -> Self:
         return self
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
         await self.close()
 
-    async def close(self):
+    async def close(self) -> None:
         """
         Close connections
         Returns:

@@ -23,7 +23,7 @@ class Script(BaseGetCapabilities[TtronicsKUBProfile]):
     def check_elmeter_connected(self):
         return bool(self.snmp.get("1.3.6.1.4.1.51315.1.26.0"))
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Sensor | Controller"] = True
         if not self.is_femto:
             r = self.check_ups_connected()

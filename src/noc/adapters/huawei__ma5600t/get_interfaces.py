@@ -148,7 +148,7 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
                 r.add(port)
         return r
 
-    def get_ports(self, v, slot_n=0):
+    def get_ports(self, v, slot_n: int = 0):
         """
         Parse output like:
           ------------------------------------------------------------------------------
@@ -223,7 +223,7 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
             if ifname in interfaces:
                 interfaces[ifname]["subinterfaces"].append(sub)
 
-    def get_svc(self, interfaces, slot_n):
+    def get_svc(self, interfaces, slot_n) -> None:
         """
         service-port board command. Use on GPON board
         """
@@ -251,7 +251,7 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
             if ifname in interfaces:
                 interfaces[ifname]["subinterfaces"].append(sub)
 
-    def get_l3_interfaces(self, interfaces):
+    def get_l3_interfaces(self, interfaces) -> None:
         """
         Getting L3 interfaces by "display interface" command
         """

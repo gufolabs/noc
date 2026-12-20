@@ -34,7 +34,7 @@ class InterfaceStatusCheck(DiscoveryCheck):
     def get_ac_link_down() -> AlarmClass:
         return AlarmClass.get_by_name("Network | Link | Link Down")
 
-    def iface_alarm(self, o_status: bool, a_status: bool, iface: Interface, timestamp):
+    def iface_alarm(self, o_status: bool, a_status: bool, iface: Interface, timestamp) -> None:
         """
         Sync 'Network | Link | Link Down' Alarm Class to correlator
         * c - Send `clear` message for 'Link Down' message if Oper -> Up
@@ -69,7 +69,7 @@ class InterfaceStatusCheck(DiscoveryCheck):
             )
             self.logger.debug("Dispose: %s", orjson.dumps(msg, option=orjson.OPT_INDENT_2).decode())
 
-    def handler(self):
+    def handler(self) -> None:
         def get_interface(name) -> Interface | None:
             if_name = interfaces.get(name)
             if if_name:

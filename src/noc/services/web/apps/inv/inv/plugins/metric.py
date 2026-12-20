@@ -204,5 +204,5 @@ class MetricPlugin(InvPlugin):
             )
         return r
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()

@@ -57,12 +57,12 @@ class RotekRTBSv1Profile(BaseProfile):
         def __init__(self, script) -> None:
             self.script = script
 
-        def __enter__(self):
+        def __enter__(self) -> None:
             """Enter switch context"""
             # raise NotImplementedError("Not supported work on Shell")
             self.script.cli("shell")
 
-        def __exit__(self, exc_type, exc_val, exc_tb):
+        def __exit__(self, exc_type, exc_val, exc_tb) -> None:
             """Leave switch context"""
             if exc_type is None:
                 self.script.cli("\r")

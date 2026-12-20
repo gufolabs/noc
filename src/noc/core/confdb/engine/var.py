@@ -19,7 +19,7 @@ class Var:
     def get(self, ctx):
         return ctx.get(self.name)
 
-    def set(self, ctx, value):
+    def set(self, ctx, value) -> None:
         if not self.is_placeholder:
             ctx[self.name] = value
 

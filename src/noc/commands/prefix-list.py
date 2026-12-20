@@ -64,7 +64,7 @@ class Command(BaseCommand):
         # Finalize
         out.close()
 
-    def build_prefix_list(self, out, expression, name, profile):
+    def build_prefix_list(self, out, expression, name, profile) -> None:
         if not WhoisCache.has_asset_members():
             self.die("AS-SET members cache is empty. Please update Whois Cache")
         if not WhoisCache.has_origin_routes():

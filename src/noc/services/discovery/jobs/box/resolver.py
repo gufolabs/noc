@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Resolver check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class ResolverCheck(DiscoveryCheck):
 
     name = "resolver"
 
-    def handler(self):
+    def handler(self) -> None:
         fqdn = self.object.get_full_fqdn()
         self.logger.info("Resolving %s", fqdn)
         address = self.object.resolve_fqdn()

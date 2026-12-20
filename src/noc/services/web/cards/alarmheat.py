@@ -70,7 +70,7 @@ class AlarmHeatCard(BaseCard):
         return list(Layer.objects.filter(code__startswith="pop_"))
 
     def get_ajax_data(self, **kwargs):
-        def update_dict(d, s):
+        def update_dict(d, s) -> None:
             for k in s:
                 if k in d:
                     d[k] += s[k]

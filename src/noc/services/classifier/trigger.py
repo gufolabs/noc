@@ -42,7 +42,7 @@ class Trigger:
             )
         )
 
-    def call(self, event):
+    def call(self, event) -> None:
         if not self.match(event):
             return
         logger.debug("Calling trigger '%s'", self.name)

@@ -29,7 +29,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_interface_metrics(self, metrics):
+    def get_interface_metrics(self, metrics) -> None:
         for metric in metrics:
             # if metric.labels and not (self.rx_channel.match(metric.labels[0]) or self.rx_iface.match(metric.labels[0])):
             if metric.labels and not self.rx_iface.match(metric.labels[0]):
@@ -64,7 +64,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_channel_bandwidth_u_metrics(self, metrics):
+    def get_channel_bandwidth_u_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_channel.match(metric.labels[0]):
                 continue
@@ -90,7 +90,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_channel_bandwidth_p_metrics(self, metrics):
+    def get_channel_bandwidth_p_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_channel.match(metric.labels[0]):
                 continue
@@ -120,7 +120,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_channel_udp_metrics(self, metrics):
+    def get_channel_udp_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_channel.match(metric.labels[0]):
                 continue
@@ -144,7 +144,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_group_metrics(self, metrics):
+    def get_group_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue
@@ -185,7 +185,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_group_bitrate_in_metrics(self, metrics):
+    def get_group_bitrate_in_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue
@@ -219,7 +219,7 @@ class Script(GetMetricsScript):
         volatile=True,
         access="S",  # SNMP version
     )
-    def get_group_bitrate_out_metrics(self, metrics):
+    def get_group_bitrate_out_metrics(self, metrics) -> None:
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue

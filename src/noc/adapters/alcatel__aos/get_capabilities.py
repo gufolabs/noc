@@ -58,7 +58,7 @@ class Script(BaseGetCapabilities[AlcatelAOSProfile]):
         return self.cli("show linkagg")
         # r = self.scripts.get_portchannel()
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_stack()
         if s:
             caps["Stack | Members"] = len(s) if len(s) != 1 else 0

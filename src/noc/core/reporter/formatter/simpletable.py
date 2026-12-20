@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # SimpleReport DataFormatter
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ class SimpleTableFormatter(DataFormatter):
 
     MAX_SHEET_NAME = 30
 
-    def render_document(self):
+    def render_document(self) -> None:
         """
         Format for Root Band data as table
         """

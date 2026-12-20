@@ -86,7 +86,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
             .values_list("name")
         )
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking interfaces")
         result = self.get_data()
         if not result:
@@ -425,7 +425,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         self.subinterface_classification(si)
         return si
 
-    def subinterface_classification(self, si: SubInterface):
+    def subinterface_classification(self, si: SubInterface) -> None:
         """Classification SubInterface"""
         if si.profile.subinterface_apply_policy == "I":
             return
@@ -441,7 +441,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
             si.profile = p
             si.save()
 
-    def cleanup_forwarding_instances(self, fi: list[str]):
+    def cleanup_forwarding_instances(self, fi: list[str]) -> None:
         """
         Delete hanging forwarding instances
         Args:
@@ -456,7 +456,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
             for dfi in ForwardingInstance.objects.filter(managed_object=self.object.id, name=i):
                 dfi.delete()
 
-    def cleanup_interfaces(self, interfaces: list[str]):
+    def cleanup_interfaces(self, interfaces: list[str]) -> None:
         """
         Delete hanging interfaces
         Attrs:
@@ -476,7 +476,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         forwarding_instance: ForwardingInstance,
         interface: Interface,
         subinterfaces: list[str],
-    ):
+    ) -> None:
         """
         Delete hanging subinterfaces
         """
@@ -496,7 +496,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
             if dsi:
                 dsi.delete()
 
-    def interface_classification(self, iface: Interface):
+    def interface_classification(self, iface: Interface) -> None:
         """
         Perform interface classification
         For Aggregate members profile inheritance from aggregate interface, if not has profile Member label
@@ -545,7 +545,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
                 iface.profile = profile
                 iface.save()
 
-    def resolve_properties(self):
+    def resolve_properties(self) -> None:
         """Try to resolve missed ifindexes and mac"""
         resolve_ifindex, resolve_mac = True, False
         iface_discovery_policy = self.object.get_interface_discovery_policy()

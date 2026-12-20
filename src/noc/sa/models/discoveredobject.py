@@ -84,7 +84,7 @@ class CheckStatus(EmbeddedDocument):
     def __hash__(self):
         return hash((self.name, self.port or 0, self.arg0 or "", self.status))
 
-    def check_condition(self):
+    def check_condition(self) -> None:
         """ """
 
 
@@ -204,7 +204,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
     def __str__(self):
         return f"{self.address}({self.pool})"
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Sync data and labels
         rules - Merge/Update Rules
@@ -261,7 +261,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
             key=lambda x: sources.index(x.source),
         )
 
-    def set_dirty(self, msg: str | None = None):
+    def set_dirty(self, msg: str | None = None) -> None:
         logger.debug("[%s] Set dirty %s", self.address, msg or "")
         self.is_dirty |= True
 
@@ -272,13 +272,13 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
         ts = ts or self.last_seen
         return (now - ts.date()).seconds > self.rule.expired_ttl
 
-    def change_rule(self, rule):
+    def change_rule(self, rule) -> None:
         self.rule = rule
         self.save()
 
     def refresh_rule(
         self, sources: list[str] | None = None, rule: ObjectDiscoveryRule | None = None
-    ):
+    ) -> None:
         """Check assigned rules on Object"""
         sources = sources or list(self.sources)
         rule = rule or self.get_rule(sources)
@@ -747,7 +747,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
             return []
         return DiscoveredObject.objects.filter(id__ne=self.id).filter(q)
 
-    def sync(self, dry_run: bool = False, force: bool = False, template=None, bulk=None):
+    def sync(self, dry_run: bool = False, force: bool = False, template=None, bulk=None) -> None:
         """Sync"""
 
         rule = self.get_rule(list(self.sources))
@@ -793,7 +793,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
                 return o
         return objects[0]
 
-    def sync_object(self, dry_run=False, template=None):
+    def sync_object(self, dry_run: bool = False, template=None):
         """
         Sync with ManagedObject
 
@@ -908,7 +908,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
         ts: dt.datetime | None = None,
         event: str = False,
         is_delete: bool = False,
-    ):
+    ) -> None:
         """
         Set data for source
 
@@ -1002,7 +1002,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
         self,
         data: list[PurgatoriumData] | None = None,
         checks: list[ProtocolCheckResult] | None = None,
-    ):
+    ) -> None:
         """
         *
         # source, remote_system, data, labels, checks
@@ -1070,7 +1070,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
             self.set_dirty("Update checks")
 
     def sync_object_data(
-        self, ctx: ResourceItem, managed_object: ManagedObject | None = None, dry_run=False
+        self, ctx: ResourceItem, managed_object: ManagedObject | None = None, dry_run: bool = False
     ) -> bool | None:
         if not self.managed_object_id and not managed_object:
             logger.warning("Not exists ManagedObject. Skipping...")
@@ -1154,7 +1154,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
         return ls - dt.timedelta(seconds=config.network_scan.purgatorium_ttl)
 
 
-def sync_object():
+def sync_object() -> None:
     """
     Sync Object with discovered records.
     Working with records with new and approved records with is_dirty flag
@@ -1169,7 +1169,7 @@ def sync_object():
 
 def sync_purgatorium(
     disable_sync: bool = False, dry_run: bool = False, print_addresses: list[str] | None = None
-):
+) -> None:
     """
     Sync Discovered records with Purgatorium
     1. Load by CHUNK from Purgatorium

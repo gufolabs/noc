@@ -39,7 +39,7 @@ class MACApplication(ExtApplication):
     mac_search_re = re.compile(r"([\dABCDEF][\dABCDEF]:){3,6}", re.IGNORECASE)
     mac_search_re_inv = re.compile(r"(:[\dABCDEF][\dABCDEF]){2,6}", re.IGNORECASE)
 
-    def parse_result(self):
+    def parse_result(self) -> None:
         """"""
 
     @classmethod

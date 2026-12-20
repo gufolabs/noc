@@ -18,5 +18,5 @@ class CambiumePMPProfile(BaseProfile):
     # config_volatile = ["^%.*?$"]
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         return "physical"

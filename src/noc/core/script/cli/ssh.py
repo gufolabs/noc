@@ -68,7 +68,7 @@ class SSHStream(BaseStream):
         with pub_path.open("rb") as fpub, priv_path.open("rb") as fpriv:
             return fpub.read(), fpriv.read()
 
-    async def startup(self):
+    async def startup(self) -> None:
         """SSH session startup"""
         user = self.credentials["user"]
         if user is None:
@@ -139,7 +139,7 @@ class SSHStream(BaseStream):
                 msg = f"SSH Error: {e}"
                 raise CLISSHProtocolError(msg) from e
 
-    async def write(self, data: bytes):
+    async def write(self, data: bytes) -> None:
         metrics["ssh_writes"] += 1
         while data:
             await self.wait_for_write()
@@ -151,7 +151,7 @@ class SSHStream(BaseStream):
                 msg = f"SSH Error: {e}"
                 raise CLISSHProtocolError(msg) from e
 
-    def close(self, exc_info=False):
+    def close(self, exc_info: bool = False) -> None:
         if self.channel:
             self.logger.debug("Closing channel")
             try:
@@ -210,7 +210,7 @@ class SSHStream(BaseStream):
             self.logger.debug("Failed: %s", msg)
             return False
 
-    def auth_keyboardinteractive(self):
+    def auth_keyboardinteractive(self) -> bool:
         """Keyboard-interactive authentication. Send username and password"""
         self.logger.debug("Trying keyboard-interactive")
         if not hasattr(self.session, "userauth_keyboardinteractive"):
@@ -225,7 +225,7 @@ class SSHStream(BaseStream):
             self.logger.debug("Failed: %s", msg)
             return False
 
-    def auth_password(self):
+    def auth_password(self) -> bool:
         """Password authentication. Send username and password"""
         self.logger.debug("Trying password authentication")
         try:

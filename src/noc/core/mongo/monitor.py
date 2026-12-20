@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Mongo connection monitoring
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ tls = local()
 
 
 class MongoCommandSpan(pymongo.monitoring.CommandListener):
-    def started(self, event):
+    def started(self, event) -> None:
         span = Span(
             service="mongo",
             hist=get_hist("mongo", ("command", event.command_name)),
@@ -30,12 +30,12 @@ class MongoCommandSpan(pymongo.monitoring.CommandListener):
         setattr(tls, str(event.request_id), span)
         span.__enter__()
 
-    def succeeded(self, event):
+    def succeeded(self, event) -> None:
         span = getattr(tls, str(event.request_id), None)
         if None:
             return  # Missed span
         span.__exit__(None, None, None)
         delattr(tls, str(event.request_id))
 
-    def failed(self, event):
+    def failed(self, event) -> None:
         self.succeeded(event)

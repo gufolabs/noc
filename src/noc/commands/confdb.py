@@ -57,7 +57,7 @@ class Command(BaseCommand):
     def handle_syntax(
         self, path: list[str] | None = None, profile: str | None = None, *args, **kwargs
     ) -> None:
-        def dump_node(node, level=0, recursive=True):
+        def dump_node(node, level: int = 0, recursive: bool = True) -> None:
             indent = "  " * level
             if node.name:
                 label = f"<{node.name}>"
@@ -72,7 +72,7 @@ class Command(BaseCommand):
                 for nc in node.children:
                     dump_node(nc, level + 1)
 
-        def find_root(children, rest_path, level=0):
+        def find_root(children, rest_path, level: int = 0):
             if not rest_path:
                 return children
             if len(children) == 1 and not children[0].token:

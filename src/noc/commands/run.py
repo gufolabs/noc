@@ -45,7 +45,7 @@ class Command(BaseCommand):
     def handle_cli(
         self, limit, command: list[str] | None, objects: list[str], *args, **options
     ) -> None:
-        def run_script(o, script, *args, **kwargs):
+        def run_script(o, script, *args, **kwargs) -> None:
             s = getattr(o.scripts, script)
             try:
                 result = s(*args, **kwargs)["output"]

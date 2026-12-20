@@ -41,7 +41,7 @@ class FailedEvent(Document):
     def __str__(self):
         return f"{self.id}"
 
-    def mark_as_new(self, message=None):
+    def mark_as_new(self, message=None) -> None:
         """
         Move to unclassified queue
         """
@@ -65,7 +65,7 @@ class FailedEvent(Document):
 
         self.delete()
 
-    def log_message(self, message):
+    def log_message(self, message) -> None:
         self.log.append(
             EventLog(
                 timestamp=dt.datetime.now(),

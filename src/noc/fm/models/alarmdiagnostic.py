@@ -35,7 +35,7 @@ class AlarmDiagnostic(Document):
     TTL = dt.timedelta(days=14)
 
     @classmethod
-    def save_diagnostics(cls, alarm, diag, state):
+    def save_diagnostics(cls, alarm, diag, state) -> None:
         data = zlib.compress(b"\n\n".join(smart_bytes(d) for d in diag), 9)
         if state == "C":
             expires = dt.datetime.now() + cls.TTL
@@ -57,7 +57,7 @@ class AlarmDiagnostic(Document):
         ]
 
     @classmethod
-    def clear_diagnostics(cls, alarm):
+    def clear_diagnostics(cls, alarm) -> None:
         if hasattr(alarm, "id"):
             alarm = alarm.id
         AlarmDiagnostic._get_collection().update_many(

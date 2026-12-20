@@ -69,17 +69,17 @@ class Command(BaseCommand):
                 for e in self.errors:
                     self.stdout.write(f"    {e}\n")
 
-    def e(self, connection, msg):
+    def e(self, connection, msg) -> None:
         self.errors.append(f"{connection.name}: {msg}")
 
-    def common_check(self, c):
+    def common_check(self, c) -> None:
         if c.gender not in c.type.genders:
             self.e(
                 c,
                 f"Invalid gender '{c.gender}' for connection type '{c.type.name}' (Must me one of '{c.type.genders}')",
             )
 
-    def check_protocols(self, c, protocols):
+    def check_protocols(self, c, protocols) -> None:
         if c.protocols:
             for p in protocols:
                 if ProtocolVariant.get_by_code(p) in c.protocols:
@@ -89,16 +89,16 @@ class Command(BaseCommand):
             f'Has "{", ".join(str(p) for p in c.protocols)}", but must have one of protocols: {", ".join(str(p) for p in protocols)}',
         )
 
-    def check_direction(self, c, directions):
+    def check_direction(self, c, directions) -> None:
         if (c.direction) and (c.direction in directions):
             return
         self.e(c, f"'{c.type.name}' must have direction {directions} (has '{c.direction}')")
 
-    def check_ct_db9(self, c):
+    def check_ct_db9(self, c) -> None:
         self.check_direction(c, ["s"])
         self.check_protocols(c, [">RS232"])
 
-    def check_ct_rj45(self, c):
+    def check_ct_rj45(self, c) -> None:
         self.check_direction(c, ["s"])
         self.check_protocols(
             c,
@@ -117,15 +117,15 @@ class Command(BaseCommand):
             ],
         )
 
-    def check_ct_c14(self, c):
+    def check_ct_c14(self, c) -> None:
         self.check_direction(c, ["s"])
         self.check_protocols(c, [">220VAC", "<220VAC", ">110VAC", "<110VAC"])
 
-    def check_ct_sff8470(self, c):
+    def check_ct_sff8470(self, c) -> None:
         self.check_direction(c, ["s"])
         self.check_protocols(c, ["10GBASECX4"])
 
-    def check_optical_lc(self, c):
+    def check_optical_lc(self, c) -> None:
         self.check_direction(c, ["s"])
         if any("100BASEFX" in s for s in c.protocols):
             self.check_protocols(
@@ -276,32 +276,32 @@ class Command(BaseCommand):
                 ],
             )
 
-    def check_ct_sfp(self, c):
+    def check_ct_sfp(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(
             c, ["TransEth100M", "TransEth1G", "TransEth10G", "TransEth40G", "GEPON", "GPON"]
         )
 
-    def check_ct_sfp_plus(self, c):
+    def check_ct_sfp_plus(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth1G", "TransEth10G"])
 
-    def check_ct_qsfp_plus(self, c):
+    def check_ct_qsfp_plus(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth1G", "TransEth10G", "TransEth40G"])
 
-    def check_ct_xfp(self, c):
+    def check_ct_xfp(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth10G"])
 
-    def check_ct_gbic(self, c):
+    def check_ct_gbic(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth100M", "TransEth1G", "TransEth10G", "TransEth40G"])
 
-    def check_ct_xenpak(self, c):
+    def check_ct_xenpak(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth10G"])
 
-    def check_ct_cfp(self, c):
+    def check_ct_cfp(self, c) -> None:
         self.check_direction(c, ["i", "o"])
         self.check_protocols(c, ["TransEth40G", "TransEth100G"])

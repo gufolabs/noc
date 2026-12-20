@@ -40,7 +40,7 @@ class Command(BaseCommand):
 
     TEMPLATES = {"probe": ["pm:probe:config"]}
 
-    def out(self, msg):
+    def out(self, msg) -> None:
         if not self.verbose_level:
             return
         self.print(msg)

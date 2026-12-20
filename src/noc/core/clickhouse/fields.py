@@ -40,7 +40,7 @@ class BaseField:
         self.is_agg = False
         self.low_cardinality = low_cardinality
 
-    def set_name(self, name):
+    def set_name(self, name) -> None:
         """
         Set field name according to model
 
@@ -81,7 +81,7 @@ class BaseField:
         """
         return self.db_type
 
-    def apply_json(self, row_json, value):
+    def apply_json(self, row_json, value) -> None:
         """
         Append converted `value` to `row _json` dict
 
@@ -261,7 +261,9 @@ class ArrayField(BaseField):
 
 
 class MaterializedField(BaseField):
-    def __init__(self, field_type, expression, description=None, low_cardinality=True) -> None:
+    def __init__(
+        self, field_type, expression, description=None, low_cardinality: bool = True
+    ) -> None:
         super().__init__(description=description, low_cardinality=low_cardinality)
         self.field_type = field_type
         self.expression = expression
@@ -278,7 +280,9 @@ class ReferenceField(BaseField):
     default_value = 0
     SELF_REFERENCE = "self"
 
-    def __init__(self, dict_type, description=None, model=None, low_cardinality=False) -> None:
+    def __init__(
+        self, dict_type, description=None, model=None, low_cardinality: bool = False
+    ) -> None:
         super().__init__(description=description, low_cardinality=low_cardinality)
         self.is_self_reference = dict_type == self.SELF_REFERENCE
         self.dict_type = dict_type
@@ -313,7 +317,7 @@ class IPv4Field(BaseField):
             return "0"
         return socket.inet_ntoa(struct.pack("!I", int(value)))
 
-    def get_displayed_type(self):
+    def get_displayed_type(self) -> str:
         return "IPv4"
 
 
@@ -336,7 +340,7 @@ class IPv6Field(BaseField):
             return "0"
         return socket.inet_ntoa(struct.pack("!I", int(value)))
 
-    def get_displayed_type(self):
+    def get_displayed_type(self) -> str:
         return "IPv6"
 
 
@@ -374,7 +378,7 @@ class MapField(BaseField):
     def get_db_type(self, name=None):
         return f"Map(String, {self.field_type.get_db_type()})"
 
-    def get_displayed_type(self):
+    def get_displayed_type(self) -> str:
         return "Nested"
 
 
@@ -385,7 +389,7 @@ class NestedField(ArrayField):
         for nested_field in self.field_type._meta.ordered_fields:
             yield f"{self.name}.{nested_field.name}", self.get_db_type(nested_field.name)
 
-    def apply_json(self, row_json, value):
+    def apply_json(self, row_json, value) -> None:
         arrays = defaultdict(list)
         for item in value:
             row = {}

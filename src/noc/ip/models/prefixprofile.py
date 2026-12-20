@@ -126,7 +126,7 @@ class PrefixProfile(DocumentBiSyncMixin, Document):
     def can_set_label(cls, label):
         return Label.get_effective_setting(label, setting="enable_prefixprofile")
 
-    def on_save(self):
+    def on_save(self) -> None:
         self.ensure_ip_discovery_job()
 
     @classmethod
@@ -145,7 +145,7 @@ class PrefixProfile(DocumentBiSyncMixin, Document):
             pp.save()
         return cast("Self", pp)
 
-    def ensure_ip_discovery_job(self):
+    def ensure_ip_discovery_job(self) -> None:
         # NOC modules
         from noc.services.discovery.jobs.ipping.address import JCLS_IPPING_PREFIX
 

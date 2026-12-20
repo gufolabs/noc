@@ -28,7 +28,7 @@ class Script(BaseGetInterfaceStatusEx[EltexDSLAMProfile]):
             r[ifindex] = v
         return r
 
-    def apply_table(self, r, oid, name, f=None):
+    def apply_table(self, r, oid, name, f=None) -> None:
         if not f:
 
             def f(x):

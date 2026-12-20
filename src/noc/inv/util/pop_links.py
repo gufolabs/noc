@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rebuild pop links
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -105,7 +105,7 @@ class LinkedPoP:
                         pops.add(pop)
         return pops
 
-    def update_links(self):
+    def update_links(self) -> None:
         if not self.pop:
             return
         level = self.pop.get_data("pop", "level")
@@ -136,7 +136,7 @@ class LinkedPoP:
             )
 
 
-def update_pop_links(pop_id):
+def update_pop_links(pop_id) -> None:
     """
     Handler for delayed call
     """

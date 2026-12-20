@@ -15,5 +15,5 @@ class Script(BaseGetCapabilities[RotekBTProfile]):
     name = "Rotek.BT.get_capabilities"
     cache = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Sensor | Controller"] = True

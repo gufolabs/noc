@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Distributed Lock
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -50,7 +50,7 @@ class ProcessLock(BaseLock):
         Acquire lock by list of items
         """
 
-        def is_ready():
+        def is_ready() -> bool:
             for locked in self.items.values():
                 if locked.intersection(items_set):
                     metrics[f"lock_{self.category}_misses"] += 1
@@ -78,7 +78,7 @@ class ProcessLock(BaseLock):
             self.items[lock_id] = items_set
         return lock_id
 
-    def release_by_lock_id(self, lock_id: str):
+    def release_by_lock_id(self, lock_id: str) -> None:
         """
         Release lock by id
         """

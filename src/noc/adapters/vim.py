@@ -53,7 +53,7 @@ class VIM:
             "password": self.script.credentials.get("password"),
         }
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         self.logger.debug("Shutdown VIM session")
         self.connection = None
         self._content = None
@@ -65,13 +65,13 @@ class VIM:
         #             raise VIMError("Not Authenticated")
         return self.connection
 
-    def refresh_session(self):
+    def refresh_session(self) -> None:
         """Try Login"""
         # Use SessionId from Prev Session
         self.close()
         self.get_connection()
 
-    def close(self):
+    def close(self) -> None:
         self.logger.debug("Close VIM connection")
         disconnect(self.get_session_alias())
         self.shutdown_session()
@@ -165,7 +165,7 @@ class VIMScript(BaseScript):
             self._vim = VIM(self)
         return self._vim
 
-    def close_cli_stream(self):
+    def close_cli_stream(self) -> None:
         super().close_cli_stream()
         if hasattr(self, "_vim"):
             # Close VIM Client

@@ -30,7 +30,7 @@ class HP1910Profile(BaseProfile):
     command_exit = "quit"
     convert_interface_name = BaseProfile.convert_interface_name_cisco
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Yuo may change password instead 512900
         # script.cli("_cmdline-mode on\nY\n512900\nsystem-view\n")
         script.cli("_cmdline-mode on\nY\n512900")

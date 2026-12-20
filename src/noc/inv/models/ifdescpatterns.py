@@ -64,7 +64,7 @@ class IfDescPatterns(Document):
     def get_by_id(cls, oid: str | bson.ObjectId) -> IfDescPatterns | None:
         return IfDescPatterns.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         for p in self.patterns:
             rx = self._get_re(p.pattern)

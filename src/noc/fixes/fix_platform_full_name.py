@@ -12,7 +12,7 @@ from pymongo import UpdateOne
 from noc.core.mongo.connection import get_db
 
 
-def fix():
+def fix() -> None:
     # Initialize with distinct values
     coll = get_db()["platforms"]
     bulk = [
@@ -24,7 +24,7 @@ def fix():
     fix_full_name()
 
 
-def fix_full_name():
+def fix_full_name() -> None:
     # NOC modules
     from noc.inv.models.platform import Platform
 

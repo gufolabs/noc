@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Fill Platform.snmp_sysobjectid
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from noc.inv.models.platform import Platform
 from noc.sa.models.managedobject import ManagedObject
 
 
-def fix():
+def fix() -> None:
     for p in Platform.objects.filter():
         if p.snmp_sysobjectid:
             continue  # Already filled

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Total Outage card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class OutageCard(BaseCard):
     card_css = ["/ui/card/css/outage.css"]
 
     def get_data(self):
-        def update_summary(segment):
+        def update_summary(segment) -> None:
             """
             Calculate summary for segment and all nested segments
             """
@@ -51,7 +51,7 @@ class OutageCard(BaseCard):
             segment["summary"] = {"service": services, "subscriber": subscribers}
             segment["weight"] = ServiceSummary.get_weight(segment["summary"])
 
-        def update_dict(d1, d2):
+        def update_dict(d1, d2) -> None:
             for k in d2:
                 if k in d1:
                     d1[k] += d2[k]

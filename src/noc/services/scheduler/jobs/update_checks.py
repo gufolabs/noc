@@ -53,7 +53,7 @@ select managed_object, service, max(last_ts), groupArray((check_name, c_status, 
 class UpdateCheckersJob(PeriodicJob):
     """Update checkers from History"""
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         # LIMIT BY 3 checks and calculate diff
         depth: dt.datetime = dt.datetime.now() - dt.timedelta(seconds=MAX_DEPTH_INTERVAL)
         last_success = self.attrs.get(Job.ATTR_LAST_SUCCESS, depth).replace(microsecond=0)
@@ -107,7 +107,7 @@ class UpdateCheckersJob(PeriodicJob):
             for mo in ManagedObject.objects.filter(bi_id__in=list(mos_checks.keys())):
                 mo.diagnostic.update_checks(mos_checks[mo.bi_id])
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
     def get_interval(self):

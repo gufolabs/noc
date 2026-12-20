@@ -35,7 +35,7 @@ class Script(BaseGetCapabilities[AlliedTelesisAT8000SProfile]):
         cmd = self.cli("show spanning-tree active")
         return "  enabled  " in cmd
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         with suppress(self.CLISyntaxError):
             s = []
             v = self.cli("show stack", cached=True)

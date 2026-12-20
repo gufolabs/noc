@@ -78,10 +78,10 @@ class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
         oid3,
         oid4,
         community_suffix=None,
-        bulk=False,
+        bulk: bool = False,
         min_index=None,
         max_index=None,
-        cached=False,
+        cached: bool = False,
     ):
         t1 = snmp.get_table(
             oid1,

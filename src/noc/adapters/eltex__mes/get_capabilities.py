@@ -51,7 +51,7 @@ class Script(BaseGetCapabilities[EltexMESProfile]):
         return self.rx_lacp_en.search(cmd) is not None
 
     @false_on_snmp_error
-    def has_lacp_snmp(self):
+    def has_lacp_snmp(self) -> bool:
         """
         Check box has lacp enabled on Eltex
         """
@@ -135,7 +135,7 @@ class Script(BaseGetCapabilities[EltexMESProfile]):
             # qos statistics interface
             return True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_stack()
         if s:
             caps["Stack | Members"] = len(s) if len(s) >= 1 else 0
@@ -144,7 +144,7 @@ class Script(BaseGetCapabilities[EltexMESProfile]):
         if s:
             caps["Metrics | QOS | Statistics"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         s = self.has_stack_snmp()
         if s:
             caps["Stack | Members"] = len(s) if len(s) >= 1 else 0

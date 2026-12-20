@@ -41,7 +41,7 @@ async def _write_chunk(obj):
     return data_str
 
 
-async def _run_script(current_user, oid, script, args, span_id=0, bi_id=None):
+async def _run_script(current_user, oid, script, args, span_id: int = 0, bi_id=None):
     service = get_service()
     with Span(
         server="MRT",

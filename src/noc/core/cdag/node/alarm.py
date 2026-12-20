@@ -175,7 +175,7 @@ class AlarmNode(BaseCDAGNode):
         self.state.active = False
         self.state.reference = None
 
-    def publish_message(self, msg, pool: str):
+    def publish_message(self, msg, pool: str) -> None:
         if self.config.dry_run or not self.config.pool:
             return
         svc = get_service()
@@ -184,7 +184,7 @@ class AlarmNode(BaseCDAGNode):
     def is_active(self) -> bool:
         return self.state.active
 
-    def reset_state(self):
+    def reset_state(self) -> None:
         """Reset Alarm Node state"""
         if not self.is_active():
             return

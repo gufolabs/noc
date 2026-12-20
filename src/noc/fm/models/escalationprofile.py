@@ -436,7 +436,7 @@ class EscalationProfile(Document):
         return r
 
     @classmethod
-    def watch_escalation(cls, pid: str, alarm: ActiveAlarm, force: bool = False):
+    def watch_escalation(cls, pid: str, alarm: ActiveAlarm, force: bool = False) -> None:
         """Check Alarm fow"""
         profile = EscalationProfile.get_by_id(pid)
         if not profile:

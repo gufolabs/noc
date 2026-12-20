@@ -101,7 +101,7 @@ class Beef:
             raise ValueError(msg)
         return d[k]
 
-    def decode_v1(self, data):
+    def decode_v1(self, data) -> None:
         self.version = self.get_or_die(data, "version")
         self.uuid = self.get_or_die(data, "uuid")
         self.spec = self.get_or_die(data, "spec")
@@ -138,7 +138,7 @@ class Beef:
         self.cli_encoding = self.get_or_die(data, "cli_encoding")
         self._cli_decoder = getattr(self, f"cli_decode_{self.cli_encoding}")
 
-    def get_data(self, decode=False):
+    def get_data(self, decode: bool = False):
         return {
             "version": "1",
             "uuid": self.uuid,

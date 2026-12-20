@@ -50,7 +50,7 @@ class L2DomainApplication(StateMixin, ExtDocApplication):
             row["count"] = counts.get(row["id"], 0)
         return data
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         if not nocustom and "pools" in r:
             for x in r["pools"]:

@@ -38,7 +38,12 @@ class BaseStream:
         self.socket: socket.socket | None = None
         self.connect_timeout: float = config.activator.connect_timeout
 
-    async def connect(self, address: str, port: int | None = None, timeout: float | None = None):  # noqa: ASYNC109  # feeds socket I/O timeout for the whole session
+    async def connect(
+        self,
+        address: str,
+        port: int | None = None,
+        timeout: float | None = None,  # noqa: ASYNC109  # feeds socket I/O timeout for the whole session
+    ) -> None:
         """Process connection sequence
 
         Args:
@@ -75,10 +80,10 @@ class BaseStream:
         except OSError as e:
             raise ConnectionRefusedError from e
 
-    async def startup(self):
+    async def startup(self) -> None:
         """Setup connection after startup"""
 
-    async def wait_for_read(self):
+    async def wait_for_read(self) -> None:
         """Wait until data available for read"""
 
         def on_readable() -> None:
@@ -97,7 +102,7 @@ class BaseStream:
         finally:
             loop.remove_reader(fileno)
 
-    async def wait_for_write(self):
+    async def wait_for_write(self) -> None:
         """Wait until socket will be available for write"""
         if not self.socket:
             return
@@ -124,7 +129,7 @@ class BaseStream:
             self.logger.debug("Connection reset")
             raise TimeoutError from e
 
-    async def write(self, data: bytes):
+    async def write(self, data: bytes) -> None:
         """Write data to socket
 
         Args:
@@ -139,14 +144,14 @@ class BaseStream:
                 raise TimeoutError from e
             data = data[sent:]
 
-    def close(self):
+    def close(self) -> None:
         # On SSH close call when 'SSH session reset' and if call stream.close second - socket is None
         # Check socket exists before close.
         if self.socket:
             self.socket.close()
             self.socket = None
 
-    def set_timeout(self, timeout: float | None = None):
+    def set_timeout(self, timeout: float | None = None) -> None:
         self._timeout = timeout
 
     @contextlib.contextmanager

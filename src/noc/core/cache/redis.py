@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Redis backend
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ class RedisCache(BaseCache):
             return default
         return v
 
-    def set(self, key, value, ttl=None, version=None):
+    def set(self, key, value, ttl=None, version=None) -> None:
         """
         Set key
         Returns:
@@ -70,7 +70,7 @@ class RedisCache(BaseCache):
         except ignorable_redis_errors:  # pylint: disable-msg=E0712
             metrics["error", ("type", "redis_set_failed")] += 1
 
-    def delete(self, key, version=None):
+    def delete(self, key, version=None) -> None:
         # pylint: disable-msg=E0712
         k = self.make_key(key, version)
         try:
@@ -88,7 +88,7 @@ class RedisCache(BaseCache):
             return None
         return {k: self.deserialize(v) for k, v in zip(keys, r)}
 
-    def set_many(self, data, ttl=None, version=None):
+    def set_many(self, data, ttl=None, version=None) -> None:
         # pylint: disable-msg=E0712
         ttl = ttl or config.redis.default_ttl
         pipe = self.redis.pipeline()
@@ -99,7 +99,7 @@ class RedisCache(BaseCache):
         except ignorable_redis_errors:
             metrics["error", ("type", "redis_set_many_failed")] += 1
 
-    def delete_many(self, keys, version=None):
+    def delete_many(self, keys, version=None) -> None:
         # pylint: disable-msg=E0712
         keys = [self.make_key(k, version) for k in keys]
         if not keys:

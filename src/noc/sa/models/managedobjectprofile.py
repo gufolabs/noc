@@ -855,7 +855,7 @@ class ManagedObjectProfile(DjangoBiSyncMixin, NOCModel):
         for mo in self.managedobject_set.order_by("pool").distinct("pool"):
             yield mo.pool
 
-    def can_escalate(self, depended=False):
+    def can_escalate(self, depended: bool = False):
         """Check alarms on objects within profile can be escalated"""
         if self.escalation_policy == "R":
             return bool(depended)
@@ -902,7 +902,7 @@ class ManagedObjectProfile(DjangoBiSyncMixin, NOCModel):
                 r.add({"S": SNMP_DIAG, "C": CLI_DIAG}[p])
         return r
 
-    def on_save(self):
+    def on_save(self) -> None:
         """
         Run jobs after change fields
         * access policy - reset credential cache and save diagnostics
@@ -1233,7 +1233,7 @@ class ManagedObjectProfile(DjangoBiSyncMixin, NOCModel):
         return self.style.get_css_class() if self.style else None
 
 
-def update_diagnostics_alarms(profile_id, box_alarm: bool, **kwargs):
+def update_diagnostics_alarms(profile_id, box_alarm: bool, **kwargs) -> None:
     """
     Update diagnostic statuses
     * if disable box - cleanup access alarms and reset diagnostic

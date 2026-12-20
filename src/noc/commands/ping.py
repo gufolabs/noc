@@ -32,7 +32,7 @@ class Command(BaseCommand):
     def handle(
         self, input: list[str] | None, addresses: list[str], jobs: int, *args, **options
     ) -> None:
-        async def runner():
+        async def runner() -> None:
             nonlocal lock
             lock = asyncio.Lock()
             tasks = [
@@ -41,7 +41,7 @@ class Command(BaseCommand):
             ]
             await asyncio.gather(*tasks)
 
-        async def ping_worker():
+        async def ping_worker() -> None:
             while True:
                 async with lock:
                     if not addr_list:

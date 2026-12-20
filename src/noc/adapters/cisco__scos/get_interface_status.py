@@ -48,10 +48,10 @@ class Script(BaseGetInterfaceStatus[CiscoSCOSProfile]):
         oid3,
         oid4,
         community_suffix=None,
-        bulk=False,
+        bulk: bool = False,
         min_index=None,
         max_index=None,
-        cached=False,
+        cached: bool = False,
     ):
         """
         Generator returning a rows of 4 snmp tables joined by index

@@ -56,7 +56,7 @@ class VLANFilterApplication(ExtDocApplication):
             row["match_labels"] = labels.get(str(row["id"]), [])
         return data
 
-    def lookup_vc(self, q, name, value):
+    def lookup_vc(self, q, name, value) -> None:
         """
         Resolve __vc lookups
         """

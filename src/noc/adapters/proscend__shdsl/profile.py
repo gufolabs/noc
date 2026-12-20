@@ -21,7 +21,7 @@ class ProscendSHDSLProfile(BaseProfile):
     pattern_prompt = rb"^\S*#"
     password_submit = b"\r"
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         if script.parent is None:
             password = script.credentials.get("password", "")
             if not password.endswith("\n\x15"):

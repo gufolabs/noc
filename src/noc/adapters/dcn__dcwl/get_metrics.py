@@ -22,7 +22,7 @@ class Script(GetMetricsScript):
     scale_x8 = {"Interface | Load | In", "Interface | Load | Out"}  # Scale 8 metric type
 
     @metrics(["CPU | Usage"], volatile=False, access="C")  # CLI version
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         with self.profile.shell(self):
             c = self.cli("cat /proc/loadavg")
             if c:
@@ -30,7 +30,7 @@ class Script(GetMetricsScript):
                 self.set_metric(id=("CPU | Usage", None), value=round(float(cpu) + 0.5), units="%")
 
     @metrics(["Memory | Total"], volatile=False, access="C")  # CLI version
-    def get_memory_total(self, metrics):
+    def get_memory_total(self, metrics) -> None:
         with self.profile.shell(self):
             memory_info = self.cli("cat /proc/meminfo")
             for line in memory_info.splitlines():
@@ -41,7 +41,7 @@ class Script(GetMetricsScript):
             self.set_metric(id=("Memory | Total", None), value=int(memory_total), units="byte")
 
     @metrics(["Memory | Usage"], volatile=False, access="C")  # CLI version
-    def get_memory_metrics(self, metrics):
+    def get_memory_metrics(self, metrics) -> None:
         with self.profile.shell(self):
             m = self.cli("cat /proc/meminfo")
             for mline in m.splitlines():
@@ -54,7 +54,7 @@ class Script(GetMetricsScript):
                     self.set_metric(id=("Memory | Usage", None), value=memory, units="%")
 
     @metrics(["Check | Result", "Check | RTT"], volatile=False, access="C")  # CLI version
-    def get_avail_metrics(self, metrics):
+    def get_avail_metrics(self, metrics) -> None:
         if not self.credentials["path"]:
             return
         for ip in self.credentials["path"].split(","):
@@ -87,7 +87,7 @@ class Script(GetMetricsScript):
                         value=bool(result["avg"]),
                     )
 
-    def get_beacon_iface(self, ifaces):
+    def get_beacon_iface(self, ifaces) -> None:
         """
         Beacon iface. Add Status and mapping for SSID <-> Radio interface
         """
@@ -122,7 +122,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",  # CLI version
     )
-    def get_interface_metrics(self, metrics):
+    def get_interface_metrics(self, metrics) -> None:
         """
         get interface metrics
         """

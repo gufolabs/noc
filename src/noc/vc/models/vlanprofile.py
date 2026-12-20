@@ -118,7 +118,7 @@ class VLANProfile(DocumentBiSyncMixin, Document):
             return f"{VLAN_ROLE_LABEL_SCOPE}::{self.name}"
         return f"{VLAN_ROLE_LABEL_SCOPE}::{self.role.value}"
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.role_label:
             Label.ensure_label(self.role_label, model_ids=["vc.VLAN", "inv.Interface"])
 

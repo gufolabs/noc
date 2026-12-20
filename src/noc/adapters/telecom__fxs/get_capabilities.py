@@ -15,7 +15,7 @@ class Script(BaseGetCapabilities[TelecomFXSProfile]):
     name = "Telecom.FXS.get_capabilities"
     cache = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         wan_ip = self.snmp.get("1.3.6.1.4.1.40248.4.1.6")
         mask = self.snmp.get("1.3.6.1.4.1.40248.4.1.7")
         gateway = self.snmp.get("1.3.6.1.4.1.40248.4.1.8")

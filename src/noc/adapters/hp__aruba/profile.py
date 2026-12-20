@@ -47,7 +47,7 @@ class HPArubaProfile(BaseProfile):
         return s
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         name = name.lower()
         if name.startswith("vlan"):
             return "SVI"

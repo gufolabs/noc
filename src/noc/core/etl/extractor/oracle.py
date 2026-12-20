@@ -82,7 +82,7 @@ class ORACLEExtractor(SQLExtractor):
             yield from cursor
 
     def iter_data_parallel(self, concurrency):
-        def fetch_sql(query, params):
+        def fetch_sql(query, params) -> None:
             cursor = self.get_cursor()
             cursor.execute(query, params)
             out = list(cursor)

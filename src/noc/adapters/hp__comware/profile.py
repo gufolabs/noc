@@ -80,7 +80,7 @@ class HPComwareProfile(BaseProfile):
         )
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.startswith("Bridge-Aggregation") or name.startswith("Route-Aggregation"):
             return "aggregated"
         if name.startswith("LoopBack") or name.startswith("InLoopBack"):

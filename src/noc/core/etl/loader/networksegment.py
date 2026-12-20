@@ -27,7 +27,7 @@ class NetworkSegmentLoader(BaseLoader):
     data_model = NetworkSegment
     model_mappings = {"profile": NetworkSegmentProfile}
 
-    def purge(self):
+    def purge(self) -> None:
         """
         Perform pending deletes
         """

@@ -102,7 +102,7 @@ class ProfileCheckRule(Document):
     def __str__(self):
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if "snmp" in self.method and self.param.startswith("."):
             msg = "SNMP Param must not be started with dot"

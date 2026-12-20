@@ -49,7 +49,7 @@ class VLANCheck(PolicyDiscoveryCheck):
             or oo.object_profile.vlan_vlandb_discovery != "D"
         )
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking VLANs")
         object_l2domain: L2Domain | None = self.object.get_effective_l2_domain()
         if not object_l2domain:
@@ -226,7 +226,7 @@ class VLANCheck(PolicyDiscoveryCheck):
             processed.add(v.id)
         return r
 
-    def refresh_discovery_timestamps(self, vlans: list[VLAN]):
+    def refresh_discovery_timestamps(self, vlans: list[VLAN]) -> None:
         """
         Bulk update discovery timestamps of all vlans from list
         Args:
@@ -240,7 +240,7 @@ class VLANCheck(PolicyDiscoveryCheck):
             VLAN._get_collection().bulk_write(bulk, ordered=True)
 
     @staticmethod
-    def send_seen_events(vlans: list[VLAN]):
+    def send_seen_events(vlans: list[VLAN]) -> None:
         """
         Send *seen* event to all vlans from list
         Args:

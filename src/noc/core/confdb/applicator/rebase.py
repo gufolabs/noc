@@ -11,12 +11,12 @@ from .base import BaseApplicator
 class RebaseApplicator(BaseApplicator):
     """Rebase all scheduled tree locations"""
 
-    def apply(self):
+    def apply(self) -> None:
         root = self.confdb.find("hints", "rebase")
         for node in root.iter_nodes():
             self.apply_node(node)
 
-    def apply_node(self, node):
+    def apply_node(self, node) -> None:
         f = node.find("from")
         if not f:
             return

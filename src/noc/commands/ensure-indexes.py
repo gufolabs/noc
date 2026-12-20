@@ -50,7 +50,7 @@ class Command(BaseCommand):
         # @todo: Detect changes
         self.print("OK")
 
-    def index_model(self, model_id, model):
+    def index_model(self, model_id, model) -> None:
         """
         Create necessary indexes for model
         Args:
@@ -93,7 +93,7 @@ class Command(BaseCommand):
         # Apply indexes
         model.ensure_indexes()
 
-    def index_datastreams(self):
+    def index_datastreams(self) -> None:
         for name in data_stream_loader:
             if not getattr(config.datastream, f"enable_{name}", False):
                 continue
@@ -101,11 +101,11 @@ class Command(BaseCommand):
             self.print(f"[{ds.name}] Indexing datastream")
             ds.ensure_collection()
 
-    def index_gridvcs(self):
+    def index_gridvcs(self) -> None:
         for repo in REPOS:
             GridVCS(repo).ensure_collection()
 
-    def index_cache(self):
+    def index_cache(self) -> None:
         # NOC modules
         from noc.core.cache.base import cache
 
@@ -114,7 +114,7 @@ class Command(BaseCommand):
         self.print(f"[{cache.__class__.__name__}] Indexing cache")
         cache.ensure_indexes()
 
-    def index_rca_lock(self):
+    def index_rca_lock(self) -> None:
         # NOC modules
         from noc.services.correlator.rcalock import RCALock
 

@@ -75,7 +75,7 @@ class Migration(BaseMigration):
             [f"{{{SNMPTRAP_DIAG}}}", f"{{{SYSLOG_DIAG}}}"],
         )
 
-    def sync_labels(self, labels):
+    def sync_labels(self, labels) -> None:
         # Create labels
         bulk = []
         l_coll = self.mongo_db["labels"]

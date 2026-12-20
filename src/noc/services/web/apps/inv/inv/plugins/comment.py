@@ -19,7 +19,7 @@ class CommentPlugin(InvPlugin):
     name = "comment"
     js = "NOC.inv.inv.plugins.comment.CommentPanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_set_comment",
@@ -32,7 +32,7 @@ class CommentPlugin(InvPlugin):
     def get_data(self, request: HttpRequest, o):
         return {"id": str(o.id), "comment": o.comment.read() or ""}
 
-    def api_set_comment(self, request: HttpRequest, id, comment):
+    def api_set_comment(self, request: HttpRequest, id, comment) -> bool:
         o = self.app.get_object_or_404(Object, id=id)
         o.comment.write(comment.encode("utf8"))
         return True

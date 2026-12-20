@@ -50,7 +50,7 @@ class Script(BaseGetCapabilities[JuniperJUNOSeProfile]):
         v = self.cli("show pppoe interface summary | include Total")
         return v.split(":")[1].strip()
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.has_pptp():
             caps["BRAS | PPTP"] = True
         if self.has_pppoe():

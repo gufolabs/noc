@@ -27,7 +27,7 @@ class MACCheck(DiscoveryCheck):
     XMAC_POLICIES = ("i", "c", "C")
     XMAC_FILTER_TYPE = {"D", "S"}  # Only Dynamic and Static MAC collected
 
-    def handler(self):
+    def handler(self) -> None:
         # Build filter policy
         allowed_vlans = set()
         # Collect macs
@@ -102,7 +102,7 @@ class MACCheck(DiscoveryCheck):
         if mac_direct_downlink:
             self.job.set_artefact("mac_direct_downlink", mac_direct_downlink)
 
-    def build_seen_objects(self, if_mac):
+    def build_seen_objects(self, if_mac) -> None:
         """
         Build seen_objects artefact
         Args:

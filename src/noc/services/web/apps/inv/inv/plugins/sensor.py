@@ -45,7 +45,7 @@ class SensorPlugin(InvPlugin):
             for s in Sensor.objects.filter(object__in=o.get_nested_ids())
         ]
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_set_sensor",

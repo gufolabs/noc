@@ -131,7 +131,7 @@ class AlarmCard(BaseCard):
         return r
 
     def get_alarms(self):
-        def get_children(ca: ActiveAlarm, include_groups=True):
+        def get_children(ca: ActiveAlarm, include_groups: bool = True) -> None:
             ca._children = []
             for ac in [ActiveAlarm, ArchivedAlarm]:
                 for aa in ac.objects.filter(root=ca.id):
@@ -143,7 +143,7 @@ class AlarmCard(BaseCard):
                     ca._children.append(aa)
                     get_children(aa, include_groups=False)
 
-        def flatten(ca, r, level):
+        def flatten(ca, r, level) -> None:
             ca._level = level
             ca.service_summary = {
                 "service": SummaryItem.items_to_dict(ca.direct_services),

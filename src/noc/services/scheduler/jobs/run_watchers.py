@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Watcher Job
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ MIN_NEXT_SHIFT_SEC = 30
 
 
 class RunWatchersJob(PeriodicJob):
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         model = get_model(self.attrs[self.ATTR_KEY])
         now = dt.datetime.now().replace(microsecond=0)
         self.logger.info("[%s] Run watcher", model)
@@ -43,10 +43,10 @@ class RunWatchersJob(PeriodicJob):
                 "[%s] Processed: %s, Action: %s, Stopeed: %s", model, num, actions, stopped
             )
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
-    def get_next_timestamp(self, interval, offset=0.0, ts=None):
+    def get_next_timestamp(self, interval, offset: float = 0.0, ts=None):
         """
         Returns next repeat interval
         """

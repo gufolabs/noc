@@ -113,7 +113,7 @@ class PhoneRange(Document):
             q["id__ne"] = exclude_range.id
         return PhoneRange.objects.filter(**q).order_by("-from_number", "to_number").first()
 
-    def clean(self):
+    def clean(self) -> None:
         self.from_number = clean_number(self.from_number or "")
         if not self.from_number:
             msg = "Empty from_number"
@@ -154,7 +154,7 @@ class PhoneRange(Document):
             q["exclude_range"] = self
         self.parent = PhoneRange.get_closest_range(**q)
 
-    def on_save(self):
+    def on_save(self) -> None:
         from .phonenumber import PhoneNumber
 
         # Borrow own phone numbers from parent
@@ -181,7 +181,7 @@ class PhoneRange(Document):
         ):
             r.save()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         # Move nested phone numbers to parent
         from .phonenumber import PhoneNumber
 
@@ -208,7 +208,7 @@ class PhoneRange(Document):
         for n in range(int(self.from_number), int(self.to_number) + 1):
             yield str(n)
 
-    def allocate_numbers(self):
+    def allocate_numbers(self) -> None:
         from .phonenumber import PhoneNumber
 
         # Alreacy created numbers
@@ -251,7 +251,7 @@ class PhoneRange(Document):
         return self.profile.get_css_class() if self.profile else None
 
 
-def allocate_numbers(range_id):
+def allocate_numbers(range_id) -> None:
     range = PhoneRange.get_by_id(range_id)
     if not range:
         return

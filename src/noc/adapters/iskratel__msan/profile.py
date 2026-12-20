@@ -84,7 +84,7 @@ class IskratelMSANProfile(BaseProfile):
     rx_iface = re.compile(r"[01]/\d+")
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if cls.rx_iface.match(name):
             return "physical"
         if name == "2/1":

@@ -2,7 +2,7 @@
 # ---------------------------------------------------------------------
 # Syslog Collector service
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -85,7 +85,7 @@ class SyslogCollectorService(BaseService):
         # Start tracking changes
         self.start_background_task(self.get_object_mappings())
 
-    def on_storm_raise_alarm(self, ip_address):
+    def on_storm_raise_alarm(self, ip_address) -> None:
         cfg = self.address_configs[ip_address]
         msg = {
             "$op": "raise",
@@ -95,12 +95,12 @@ class SyslogCollectorService(BaseService):
         }
         self._publish_message(cfg, msg)
 
-    def on_storm_close_alarm(self, ip_address):
+    def on_storm_close_alarm(self, ip_address) -> None:
         cfg = self.address_configs[ip_address]
         msg = {"$op": "clear"}
         self._publish_message(cfg, msg)
 
-    def _publish_message(self, cfg, msg: dict[str, Any]):
+    def _publish_message(self, cfg, msg: dict[str, Any]) -> None:
         msg["timestamp"] = dt.datetime.now().isoformat()
         msg["reference"] = f"{SYSLOGCOLLECTOR_STORM_ALARM_CLASS}{cfg.id}"
         self.publish(orjson.dumps(msg), stream=f"dispose.{config.pool}", partition=cfg.partition)
@@ -229,7 +229,7 @@ class SyslogCollectorService(BaseService):
                 },
             )
 
-    async def get_object_mappings(self):
+    async def get_object_mappings(self) -> None:
         """
         Subscribe and track datastream changes
         """
@@ -249,7 +249,7 @@ class SyslogCollectorService(BaseService):
                 self.logger.info("Failed to get object mappings: %s", e)
                 await asyncio.sleep(1)
 
-    async def report_invalid_sources(self):
+    async def report_invalid_sources(self) -> None:
         """
         Report invalid event sources
         """
@@ -274,7 +274,7 @@ class SyslogCollectorService(BaseService):
             if checks:
                 register_checks(checks, managed_object=cfg.bi_id)
 
-    async def update_source(self, data):
+    async def update_source(self, data) -> None:
         # Get old config
         old_cfg = self.source_configs.get(data["id"])
         if old_cfg:
@@ -318,7 +318,7 @@ class SyslogCollectorService(BaseService):
         # Update metrics
         metrics["sources_changed"] += 1
 
-    async def delete_source(self, id):
+    async def delete_source(self, id) -> None:
         cfg = self.source_configs.get(id)
         if not cfg:
             return

@@ -43,7 +43,7 @@ class ConvertFrom(EmbeddedDocument):
     def __str__(self):
         return self.unit
 
-    def clean(self):
+    def clean(self) -> None:
         try:
             get_fn(self.expr)
         except SyntaxError as e:

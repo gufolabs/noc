@@ -40,7 +40,7 @@ class MMLBase(BaseCLI):
         else:
             self.rx_mml_continue = None
 
-    async def send(self, cmd):
+    async def send(self, cmd) -> None:
         # @todo: Apply encoding
         cmd = smart_bytes(cmd)
         self.logger.debug("Send: %r", cmd)
@@ -145,7 +145,7 @@ class MMLBase(BaseCLI):
                 self.buffer = self.buffer[match.end()]
                 return r
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         if self.profile.shutdown_session:
             self.logger.debug("Shutdown session")
             self.profile.shutdown_session(self.script)

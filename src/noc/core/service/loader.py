@@ -8,7 +8,7 @@
 _service = None
 
 
-def set_service(svc):
+def set_service(svc) -> None:
     global _service
 
     _service = svc

@@ -97,7 +97,7 @@ class AssetCheck(DiscoveryCheck):
         # CPEs
         self.cpes: dict[str, tuple[str, str, str, str, str]] = self.load_cpe()
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking assets")
         result = self.object.scripts.get_inventory()
         self.find_managed()
@@ -154,7 +154,7 @@ class AssetCheck(DiscoveryCheck):
         cpe_id: str | None = None,
         crossing: list[dict[str, str]] | None = None,
         mode: str | None = None,
-    ):
+    ) -> None:
         # Check the vendor and the serial are sane
         # OEM transceivers return binary trash often
         if vendor:
@@ -421,7 +421,7 @@ class AssetCheck(DiscoveryCheck):
                 )
         return o_data, c_data
 
-    def sync_data(self, obj: Object, data: list[ObjectAttr]):
+    def sync_data(self, obj: Object, data: list[ObjectAttr]) -> None:
         """
         Sync script data with object
         """
@@ -461,7 +461,7 @@ class AssetCheck(DiscoveryCheck):
         if changed:
             obj.save()
 
-    def prepare_context(self, o_type: str, number: str | None):
+    def prepare_context(self, o_type: str, number: str | None) -> None:
         self.set_context("N", number)
         if o_type and o_type in self.rule_context:
             scope, reset_scopes = self.rule_context[o_type]
@@ -470,7 +470,7 @@ class AssetCheck(DiscoveryCheck):
             if reset_scopes:
                 self.reset_context(reset_scopes)
 
-    def update_name(self, obj: Object, cpe_id: str | None = None):
+    def update_name(self, obj: Object, cpe_id: str | None = None) -> None:
         cpe = None
         if cpe_id:
             cpe = self.cpes[cpe_id][0]
@@ -517,7 +517,7 @@ class AssetCheck(DiscoveryCheck):
             s = s.replace(f"{{{c}}}", str(ctx[c]))
         return s
 
-    def submit_connections(self):
+    def submit_connections(self) -> None:
         # Check connection rule is set
         if not self.rule:
             return
@@ -585,7 +585,7 @@ class AssetCheck(DiscoveryCheck):
                 if found:
                     break
 
-    def connect_p2p(self, o1: Object, c1: str, o2: Object, c2: str):
+    def connect_p2p(self, o1: Object, c1: str, o2: Object, c2: str) -> None:
         """
         Create P2P connection o1:c1 - o2:c2
         """
@@ -611,7 +611,7 @@ class AssetCheck(DiscoveryCheck):
         ):
             self.to_disconnect.remove((o1, o2))
 
-    def connect_twinax(self, o1: Object, c1: str, o2: Object, c2: str):
+    def connect_twinax(self, o1: Object, c1: str, o2: Object, c2: str) -> None:
         """
         Connect twinax object o1 and virtual connection c1 to o2:c2
         """
@@ -636,7 +636,7 @@ class AssetCheck(DiscoveryCheck):
         self.logger.info("Using twinax connection '%s' instead of '%s'", c, c1)
         self.connect_p2p(o1, c, o2, c2)
 
-    def sync_sensors(self):
+    def sync_sensors(self) -> None:
         obj_sensors: dict[tuple[Object | None, str], Sensor] = {
             (s.object, s.local_id): s for s in Sensor.objects.filter(managed_object=self.object)
         }
@@ -688,7 +688,7 @@ class AssetCheck(DiscoveryCheck):
         snmp_oid: str | None = None,
         ipmi_id: str | None = None,
         labels: list[str] | None = None,
-    ):
+    ) -> None:
         self.logger.info("[%s|%s] Creating new sensor '%s'", obj.name if obj else "-", "-", name)
         s = Sensor(
             profile=SensorProfile.get_default_profile(),
@@ -729,7 +729,7 @@ class AssetCheck(DiscoveryCheck):
         snmp_oid: str | None = None,
         ipmi_id: str | None = None,
         labels: list[str] | None = None,
-    ):
+    ) -> None:
         sensor.seen(source="asset")
         if not status:
             sensor.fire_event("down")
@@ -769,7 +769,7 @@ class AssetCheck(DiscoveryCheck):
             units = MeasurementUnits.get_by_name(DEFAULT_UNITS_NAME)
         return units
 
-    def submit_stack_members(self):
+    def submit_stack_members(self) -> None:
         if len(self.stack_member) < 2:
             return
         for o in self.stack_member:
@@ -786,7 +786,7 @@ class AssetCheck(DiscoveryCheck):
                 )
                 self.update_name(o)
 
-    def send(self):
+    def send(self) -> None:
         if self.unknown_part_no:
             platform = self.object.platform
             upn = self.get_unknown_part_no()
@@ -804,7 +804,7 @@ class AssetCheck(DiscoveryCheck):
 
     def register_unknown_part_no(
         self, vendor: Vendor, part_no: list[str] | str, description: str | None
-    ):
+    ) -> None:
         """
         Register missed part number
         """
@@ -815,7 +815,9 @@ class AssetCheck(DiscoveryCheck):
                 self.unknown_part_no[p].add(pp)
             UnknownModel.mark_unknown(vendor.code[0], self.object, p, description)
 
-    def register_sensors(self, sensors: list[dict[str, Any]], t_object: Object | None = None):
+    def register_sensors(
+        self, sensors: list[dict[str, Any]], t_object: Object | None = None
+    ) -> None:
         """"""
         for s in sensors:
             self.sensors[(t_object, s["name"])] = s
@@ -858,7 +860,7 @@ class AssetCheck(DiscoveryCheck):
         self.vendors[v] = o
         return o
 
-    def set_rule(self, rule: ConnectionRule):
+    def set_rule(self, rule: ConnectionRule) -> None:
         self.logger.debug("Setting connection rule '%s'", rule.name)
         # Compile context mappings
         self.rule_context = {}
@@ -869,7 +871,7 @@ class AssetCheck(DiscoveryCheck):
         for r in rule.rules:
             self.rule[r.match_type].append(r)
 
-    def set_context(self, name: str, value: str | None):
+    def set_context(self, name: str, value: str | None) -> None:
         self.ctx[name] = value
         n = f"N{name}"
         if n not in self.ctx:
@@ -878,7 +880,7 @@ class AssetCheck(DiscoveryCheck):
             self.ctx[n] += 1
         self.logger.debug("Set context %s = %s -> %s", name, value, str_dict(self.ctx))
 
-    def reset_context(self, names: list[str]):
+    def reset_context(self, names: list[str]) -> None:
         for n in names:
             if n in self.ctx:
                 del self.ctx[n]
@@ -887,7 +889,7 @@ class AssetCheck(DiscoveryCheck):
                 del self.ctx[m]
         self.logger.debug("Reset context scopes %s -> %s", ", ".join(names), str_dict(self.ctx))
 
-    def find_managed(self):
+    def find_managed(self) -> None:
         """
         Get all objects managed by managed object
         """
@@ -901,7 +903,7 @@ class AssetCheck(DiscoveryCheck):
             ).values_list("id")
         )
 
-    def check_management(self):
+    def check_management(self) -> None:
         """
         Unmanage all left objects
         """
@@ -1164,7 +1166,7 @@ class AssetCheck(DiscoveryCheck):
                 name += f"#{sm}"
         return name
 
-    def disconnect_connections(self):
+    def disconnect_connections(self) -> None:
         for o1, o2 in self.to_disconnect:
             self.logger.info("Disconnect: %s:%s ->X<- %s", o1, o2.parent_connection, o2)
             o1.log(

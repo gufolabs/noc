@@ -48,13 +48,13 @@ class ReportApplication(Application):
         """
         return [f[7:] for f in dir(self) if f.startswith("report_")]
 
-    def get_data(self, **kwargs):
+    def get_data(self, **kwargs) -> None:
         """
         Return report results to render
         Overriden in subclasses
         """
 
-    def report_html(self, request, result, query):
+    def report_html(self, request, result, query) -> None:
         """
         Returns render report as HTML
         Args:
@@ -65,7 +65,7 @@ class ReportApplication(Application):
         return [t("app-group-reports"), self.title]
 
     @view(url=r"^$", url_name="view", access="view", menu=get_menu)
-    def view_report(self, request: HttpRequest, format="html"):
+    def view_report(self, request: HttpRequest, format: str = "html"):
         """
         Render report
         """
@@ -169,7 +169,7 @@ class ReportByConfigApplication(Application):
         return f"main.{cls.report_id}"
 
     @property
-    def js_app_class(self):
+    def js_app_class(self) -> str:
         return "NOC.main.desktop.Report"
 
     @property

@@ -25,7 +25,7 @@ class Script(BaseGetInterfaceStatusEx[NSNTIMOSProfile]):
             r[ifindex] = v
         return r
 
-    def apply_table(self, r, mib, name, f=None):
+    def apply_table(self, r, mib, name, f=None) -> None:
         if not f:
 
             def f(x):

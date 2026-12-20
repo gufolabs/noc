@@ -59,7 +59,7 @@ class KeyField(EmbeddedDocument):
         return {"field_name": self.field_name, "model": self.model}
 
     @property
-    def field_type(self):
+    def field_type(self) -> str:
         return "UInt64"
 
 
@@ -153,7 +153,7 @@ class MetricScope(Document):
     def get_by_table_name(cls, tname) -> MetricScope | None:
         return MetricScope.objects.filter(table_name=tname).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         for label in self.labels:
             Label.ensure_label(
                 label.label,

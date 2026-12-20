@@ -68,7 +68,7 @@ class AddressItem(EmbeddedDocument):
     sources: list[InputSource] = ListField(EnumField(InputSource))
     # session
 
-    def clean(self):
+    def clean(self) -> None:
         self.address_bin = IP.prefix(self.address).d
 
 
@@ -196,7 +196,7 @@ class ServiceInstance(Document):
     def get_by_id(cls, oid: str | ObjectId) -> ServiceInstance | None:
         return ServiceInstance.objects.filter(id=oid).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         if not hasattr(self, "_changed_fields") or "asset_refs" in self._changed_fields:
             ServiceInstance.refresh_local_network_instances([self])
 
@@ -240,7 +240,7 @@ class ServiceInstance(Document):
             asset_refs=config.asset_refs,
         )
 
-    def update_config(self, cfg: ServiceInstanceConfig):
+    def update_config(self, cfg: ServiceInstanceConfig) -> None:
         """Update instance Data from config"""
         if self.asset_refs != cfg.asset_refs:
             self.asset_refs = cfg.asset_refs
@@ -254,7 +254,7 @@ class ServiceInstance(Document):
         source: InputSource,
         last_seen: dt.datetime | None = None,
         dry_run: bool = False,
-    ):
+    ) -> None:
         """Update source"""
         if source not in self.sources:
             self.sources.append(source)
@@ -270,7 +270,7 @@ class ServiceInstance(Document):
                 expires=self.expires,
             )
 
-    def unseen(self, source: InputSource, dry_run: bool = False, force: bool = False):
+    def unseen(self, source: InputSource, dry_run: bool = False, force: bool = False) -> None:
         """Remove from source"""
         if source in self.sources:
             self.sources.remove(source)
@@ -288,7 +288,7 @@ class ServiceInstance(Document):
             # Clean Source, ETL - Remove Remote_id, NRI Port, Addresses
             ServiceInstance.objects.filter(id=self.id).update(sources=self.sources)
 
-    def refresh_managed_object(self, o: ManagedObject | None = None, bulk=None):
+    def refresh_managed_object(self, o: ManagedObject | None = None, bulk=None) -> None:
         """
         Update ManagedObject on instance
         Args:
@@ -312,7 +312,7 @@ class ServiceInstance(Document):
             if oo:
                 ServiceSummary.refresh_object(oo)
 
-    def reset_object(self, bulk=None):
+    def reset_object(self, bulk=None) -> None:
         """Clean ManagedObject from Instance"""
         if not self.managed_object:
             return
@@ -507,7 +507,7 @@ class ServiceInstance(Document):
         source: InputSource,
         session: str | None = None,
         addresses: list[str] | None = None,
-    ):
+    ) -> None:
         """Remove endpoint address from instance"""
         address = []
         for a in self.addresses:
@@ -518,7 +518,7 @@ class ServiceInstance(Document):
             address.append(a)
         self.addresses = address
 
-    def bind_resource(self, o):
+    def bind_resource(self, o) -> None:
         """Add Resource to ServiceInstance"""
         if not hasattr(o, "as_resource"):
             msg = f"Model {get_model_id(o)} not Supported Resource Method"
@@ -531,7 +531,7 @@ class ServiceInstance(Document):
         if self.managed_object:
             ServiceSummary.refresh_object(self.managed_object)
 
-    def clean_resource(self, code: str):
+    def clean_resource(self, code: str) -> None:
         """
         Clean resource by Key
         Attrs:
@@ -553,7 +553,7 @@ class ServiceInstance(Document):
         source: InputSource,
         update_ts: dt.datetime | None = None,
         bulk=None,
-    ):
+    ) -> None:
         """
         Update resources for service instance
         Attrs:
@@ -649,7 +649,7 @@ class ServiceInstance(Document):
         return r
 
     @classmethod
-    def refresh_local_network_instances(cls, instances=None):
+    def refresh_local_network_instances(cls, instances=None) -> None:
         """"""
         # NOC modules
         from noc.inv.models.interface import Interface

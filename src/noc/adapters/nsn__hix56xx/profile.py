@@ -25,7 +25,7 @@ class NSNhiX56xxProfile(BaseProfile):
     command_save_config = "wr mem\n"
     pattern_prompt = rb"^(?P<hostname>\S+?)(?:-\d+)?(?:\((config|bridge)[^\)]*\))?#"
 
-    def shutdown_session(self, script):
+    def shutdown_session(self, script) -> None:
         script.cli("terminal no length")
 
     def convert_interface_name(self, s):

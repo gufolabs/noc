@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Remove duplicates by object from discoveryid
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from pymongo.collection import Collection
 from noc.inv.models.discoveryid import DiscoveryID
 
 
-def fix():
+def fix() -> None:
     collection: Collection = DiscoveryID._get_collection()
     objects = collection.aggregate(
         [

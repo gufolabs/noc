@@ -214,7 +214,7 @@ class Command(BaseCommand):
         *args,
         **options,
     ) -> None:
-        async def main():
+        async def main() -> None:
             queue = asyncio.Queue()
             async with asyncio.TaskGroup() as task_group:
                 for i in range(self.jobs):
@@ -250,7 +250,7 @@ class Command(BaseCommand):
         self.version = self.VERSION_MAP[version]
         asyncio.run(main())
 
-    async def poll_task(self, queue):
+    async def poll_task(self, queue) -> None:
         for a in self.addresses:
             await queue.put(a)
         for i in range(self.jobs):
@@ -269,7 +269,7 @@ class Command(BaseCommand):
             user = cls.parse_credentials(user)
             yield None, user, SnmpVersion.v3
 
-    async def poll_worker(self, queue, community, username, oid, timeout, version, name):  # noqa: ASYNC109  # SNMP request timeout, passed to SnmpSession
+    async def poll_worker(self, queue, community, username, oid, timeout, version, name) -> None:  # noqa: ASYNC109  # SNMP request timeout, passed to SnmpSession
         while True:
             a = await queue.get()
             if a:

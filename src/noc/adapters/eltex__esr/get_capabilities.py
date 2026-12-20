@@ -17,7 +17,7 @@ class Script(BaseGetCapabilities[EltexESRProfile]):
     name = "Eltex.ESR.get_capabilities"
 
     @false_on_cli_error
-    def has_ipv6_cli(self):
+    def has_ipv6_cli(self) -> bool:
         """
         Check box has IPv6 ND enabled
         """
@@ -25,7 +25,7 @@ class Script(BaseGetCapabilities[EltexESRProfile]):
         return True
 
     @false_on_cli_error
-    def has_lldp_cli(self):
+    def has_lldp_cli(self) -> bool:
         """
         Check box has LLDP enabled
         """

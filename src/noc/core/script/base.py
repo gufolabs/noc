@@ -148,7 +148,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         streaming=None,
         controller=None,
         labels: set[str] | None = None,
-    ):
+    ) -> None:
         self.service = service
         self.tos = config.activator.tos
         self.pool = config.pool
@@ -253,7 +253,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 self._http = HTTP(self)
         return self._http
 
-    def apply_matchers(self):
+    def apply_matchers(self) -> None:
         """Process matchers and apply is_XXX properties"""
 
         def get_matchers(c, matchers):
@@ -496,7 +496,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         """Clean up config from all unnecessary trash"""
         return self.profile.cleaned_config(config)
 
-    def strip_first_lines(self, text, lines=1):
+    def strip_first_lines(self, text, lines: int = 1):
         """Strip first *lines*"""
         t = text.split("\n")
         if len(t) <= lines:
@@ -600,7 +600,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         s = self.root
         return s.call_cache[repr(key1)][repr(key2)]
 
-    def set_cache(self, key1, key2, value):
+    def set_cache(self, key1, key2, value) -> None:
         """Set cached result"""
         key1 = repr(key1)
         key2 = repr(key2)
@@ -625,18 +625,18 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         """
         return CacheContextManager(self)
 
-    def enter_config(self):
+    def enter_config(self) -> None:
         """Enter configuration mote"""
         if self.profile.command_enter_config:
             self.cli(self.profile.command_enter_config)
 
-    def leave_config(self):
+    def leave_config(self) -> None:
         """Leave configuration mode"""
         if self.profile.command_leave_config:
             self.cli(self.profile.command_leave_config)
             self.cli("")  # Guardian empty command to wait until configuration is finally written
 
-    def save_config(self, immediately=False):
+    def save_config(self, immediately: bool = False) -> None:
         """Save current config"""
         if immediately:
             if self.profile.command_save_config:
@@ -644,12 +644,12 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         else:
             self.schedule_to_save()
 
-    def schedule_to_save(self):
+    def schedule_to_save(self) -> None:
         self.need_to_save = True
         if self.parent:
             self.parent.schedule_to_save()
 
-    def set_motd(self, motd):
+    def set_motd(self, motd) -> None:
         self._motd = motd
 
     @property
@@ -659,7 +659,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             return self._motd
         return self.get_cli_stream().get_motd()
 
-    def re_search(self, rx, s, flags=0):
+    def re_search(self, rx, s, flags: int = 0):
         """Match s against regular expression rx using re.search
         Raise UnexpectedResultError if regular expression is not matched.
         Returns match object.
@@ -672,7 +672,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             raise UnexpectedResultError
         return match
 
-    def re_match(self, rx, s, flags=0):
+    def re_match(self, rx, s, flags: int = 0):
         """Match s against regular expression rx using re.match
         Raise UnexpectedResultError if regular expression is not matched.
         Returns match object.
@@ -730,10 +730,10 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         """
         return "".join(self.hexbin[c] for c in "".join(f"{ord(d):02x}" for d in s))
 
-    def push_prompt_pattern(self, pattern):
+    def push_prompt_pattern(self, pattern) -> None:
         self.get_cli_stream().push_prompt_pattern(pattern)
 
-    def pop_prompt_pattern(self):
+    def pop_prompt_pattern(self) -> None:
         self.get_cli_stream().pop_prompt_pattern()
 
     def has_oid(self, oid):
@@ -893,7 +893,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                         raise UnexpectedResultError
         return self.cli_stream
 
-    def close_cli_stream(self):
+    def close_cli_stream(self) -> None:
         if self.parent:
             return
         if self.cli_stream:
@@ -905,7 +905,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 self.cli_stream.close()
             self.cli_stream = None
 
-    def close_snmp(self):
+    def close_snmp(self) -> None:
         if self.parent:
             return
         if self._snmp:
@@ -944,7 +944,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 self.mml_session_store.put(self.session, self.mml_stream)
         return self.mml_stream
 
-    def close_mml_stream(self):
+    def close_mml_stream(self) -> None:
         if self.parent:
             return
         if self.mml_stream:
@@ -987,7 +987,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 self.rtsp_session_store.put(self.session, self.rtsp_stream)
         return self.rtsp_stream
 
-    def close_rtsp_stream(self):
+    def close_rtsp_stream(self) -> None:
         if self.parent:
             return
         if self.rtsp_stream:
@@ -999,12 +999,12 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 self.rtsp_stream.close()
             self.cli_stream = None
 
-    def close_current_session(self):
+    def close_current_session(self) -> None:
         if self.session:
             self.close_session(self.session)
 
     @classmethod
-    def close_session(cls, session_id):
+    def close_session(cls, session_id) -> None:
         """Explicit session closing"""
         cls.cli_session_store.remove(session_id, shutdown=True)
         cls.mml_session_store.remove(session_id, shutdown=True)
@@ -1067,7 +1067,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             return None
         return self.capabilities.get("SNMP | Bulk | Max Repetition")
 
-    def has_capability(self, capability, allow_zero=False):
+    def has_capability(self, capability, allow_zero: bool = False):
         """Check whether equipment supports capability"""
         if allow_zero:
             return self.capabilities.get(capability) is not None
@@ -1077,7 +1077,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         """Context manager to silently ignore specified exceptions"""
         return IgnoredExceptionsContextManager(iterable)
 
-    def iter_pairs(self, g, offset=0):
+    def iter_pairs(self, g, offset: int = 0):
         """Convert iterable g to a pairs
         i.e.
         [1, 2, 3, 4] -> [(1, 2), (3, 4)]
@@ -1098,16 +1098,16 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
     def to_keep_cli_session(self):
         return self.keep_cli_session
 
-    def start_tracking(self):
+    def start_tracking(self) -> None:
         self.logger.debug("Start tracking")
         self.to_track = True
 
-    def stop_tracking(self):
+    def stop_tracking(self) -> None:
         self.logger.debug("Stop tracking")
         self.to_track = False
         self.cli_tracked_data = {}
 
-    def push_cli_tracking(self, r, state):
+    def push_cli_tracking(self, r, state) -> None:
         if state == "prompt":
             if self.cli_tracked_command in self.cli_tracked_data:
                 self.cli_tracked_data[self.cli_tracked_command].append(r)
@@ -1118,7 +1118,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         else:
             self.cli_fsm_tracked_data[state] = [r]
 
-    def push_snmp_tracking(self, oid, tlv):
+    def push_snmp_tracking(self, oid, tlv) -> None:
         self.logger.debug("PUSH SNMP %s: %r", oid, tlv)
 
     def iter_cli_tracking(self):
@@ -1232,5 +1232,5 @@ class ScriptsHub:
 class PartialResult:
     __slots__ = ["result"]
 
-    def __int__(self, **kwargs):
+    def __int__(self, **kwargs) -> None:
         self.result = kwargs

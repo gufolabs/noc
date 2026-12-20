@@ -79,7 +79,7 @@ class CheckTTJob(Job):
             r[ids[oid]] = str(job_id)
         return r
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         tts = self.object.get_system()
         waited_ids = self.get_waited_tt_ids()
         last_ts: dt.datetime = dt.datetime.now()
@@ -159,7 +159,7 @@ class CheckTTJob(Job):
             case TTAction.LOG:
                 return ActionConfig(action=AlarmAction.LOG, subject=change.message)
 
-    def processed_changes(self, job: AlarmJob, changes: list[tuple[User, TTChange]]):
+    def processed_changes(self, job: AlarmJob, changes: list[tuple[User, TTChange]]) -> None:
         """
         Processed Alarm Action
         Args:
@@ -174,7 +174,7 @@ class CheckTTJob(Job):
                     action=cfg, user=user, tt_system=self.object, timestamp=change.timestamp or now
                 )
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         # Get next run
         if status == self.E_EXCEPTION:
             ts = dt.datetime.now() + dt.timedelta(seconds=60)

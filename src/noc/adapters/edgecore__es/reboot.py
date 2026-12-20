@@ -14,5 +14,5 @@ class Script(BaseScript):
     name = "EdgeCore.ES.reboot"
     interface = IReboot
 
-    def execute(self):
+    def execute(self) -> None:
         self.cli("reload \ny", nowait=True)

@@ -35,7 +35,9 @@ rg_pending_link = re.compile(
 
 
 class ReportPendingLinks:
-    def __init__(self, ids, cache_key=None, ignore_profiles=None, filter_exists_link=False) -> None:
+    def __init__(
+        self, ids, cache_key=None, ignore_profiles=None, filter_exists_link: bool = False
+    ) -> None:
         self.ids = ids
         self.ignore_profiles = ignore_profiles
         self.filter_exists_link = filter_exists_link
@@ -48,7 +50,7 @@ class ReportPendingLinks:
             self.out = self.load(self.ids, self.ignore_profiles, self.filter_exists_link)
 
     @staticmethod
-    def load(ids, ignore_profiles=None, filter_exists_link=False):
+    def load(ids, ignore_profiles=None, filter_exists_link: bool = False):
         problems = defaultdict(dict)  # id -> problem
         mos_job = [
             f"discovery-noc.services.discovery.jobs.box.job.BoxDiscoveryJob-{int(mo_id)}"
@@ -194,8 +196,8 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
         request,
         pool=None,
         obj_profile=None,
-        show_already_linked=False,
-        filter_ignore_iface=True,
+        show_already_linked: bool = False,
+        filter_ignore_iface: bool = True,
         **kwargs,
     ):
         problem = {

@@ -112,7 +112,7 @@ class BaseReportColumn:
                 yield v
                 prev_id = v[0]
 
-    def extract(self):
+    def extract(self) -> Iterable[Any]:
         """
         Generate list of rows. Each row is a list of fields. First value - is id
         """
@@ -166,7 +166,7 @@ class BaseReportColumn:
         for _ in self.sync_ids_i:
             yield self.unknown_value
 
-    def get_dictionary(self, filter_unknown=False):
+    def get_dictionary(self, filter_unknown: bool = False):
         """
         return Dictionary id: value
         """
@@ -333,7 +333,7 @@ class ReportConfig:
     filters: list[ReportFilter]
     dataretentiondays: int
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         self.columns = list(self.fields)
 
 
@@ -361,7 +361,7 @@ class ReportDataSource:
         rows: int | None = None,
         groups: list[str] | None = None,
         user: User | None = None,
-    ):
+    ) -> None:
         self.query_fields: list[str] = fields
         self.fields: dict[str, ReportField] = self.get_fields(fields)  # OrderedDict
         self.fields_summary = self.get_summary_fields(fields)

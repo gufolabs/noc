@@ -36,7 +36,7 @@ class CPEApplication(StateMixin, ExtDocApplication):
         # style_cache[profile.id] = s
         return s
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         if not isinstance(o, CPE):
             return r

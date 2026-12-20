@@ -42,5 +42,5 @@ class Script(BaseGetInterfaces[EricssonSEOSProfile]):
             }
         return self.INTERFACE_TYPES.get(self._iftype_map[ifindex], "other")
 
-    def is_subinterface(self, iface):
+    def is_subinterface(self, iface) -> bool:
         return False

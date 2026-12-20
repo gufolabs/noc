@@ -297,7 +297,7 @@ class XMLParser:
     #
     # Called on tag opening
     #
-    def start_element(self, name, attrs):
+    def start_element(self, name, attrs) -> None:
         if name == "rackset":
             self.rackset = RackSet(id=attrs.get("id", None), label=attrs.get("label", None))
         elif name == "rack":
@@ -333,10 +333,10 @@ class XMLParser:
                 reserved=int(attrs.get("reserved", 0)),
             )
 
-    def end_element(self, name):
+    def end_element(self, name) -> None:
         pass
 
-    def char_data(self, name):
+    def char_data(self, name) -> None:
         pass
 
 

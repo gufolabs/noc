@@ -217,7 +217,7 @@ class Command(BaseCommand):
         path: str | None,
         storage: str | None,
         script,
-        pretty=False,
+        pretty: bool = False,
         yaml=False,
         access_preference: str = "SC",
         arguments: list[str] | None = None,

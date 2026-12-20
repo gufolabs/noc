@@ -23,6 +23,6 @@ class Migration(BaseMigration):
         for m in self.TAG_MODELS:
             self.db.add_column(m, "tags", AutoCompleteTagsField(null=True, blank=True))
 
-    def backwards(self):
+    def backwards(self) -> None:
         for m in self.TAG_MODELS:
             self.db.delete_column(m, "tags")

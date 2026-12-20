@@ -409,7 +409,7 @@ class ExtDocApplication(ExtApplication):
         perm_name = f"{self.get_app_id().replace('.', ':')}:secret"
         return perm_name in Permission.get_effective_permissions(get_user())
 
-    def set_file(self, files, o, file_attrs=None):
+    def set_file(self, files, o, file_attrs=None) -> bool:
         """
         Proccessed uploaded file
         """
@@ -418,10 +418,10 @@ class ExtDocApplication(ExtApplication):
     def has_field_editable(self, field):
         return ModelProtectionProfile.has_editable(get_model_id(self.model), get_user(), field)
 
-    def instance_to_dict_list(self, o, fields=None, nocustom=False):
+    def instance_to_dict_list(self, o, fields=None, nocustom: bool = False):
         return self.instance_to_dict(o, fields=fields, nocustom=False)
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = {}
         for n, f in o._fields.items():
             if fields and n not in fields:

@@ -115,7 +115,7 @@ class CredentialCheckRuleApplication(ExtDocApplication):
         q["id__in"] = self.get_affected_rules(mo["effective_labels"])
         return q
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         r["suggest_protocols"] = [
             {"protocol": p, "protocol__label": p} for p in r.get("suggest_protocols", [])

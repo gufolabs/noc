@@ -18,11 +18,11 @@ DEFAULT_INTERVAL = 600
 class IPPingDiscoveryJob(MODiscoveryJob):
     model = PrefixProfile
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         with Span(sample=0):
             AddressCheck(self).run()
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
     def get_interval(self):

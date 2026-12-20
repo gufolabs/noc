@@ -132,7 +132,7 @@ class Command(BaseCommand):
     def handle_load(
         self, fields: str | None, input: list[str], chunk: int, rm: bool, *args, **kwargs
     ) -> None:
-        async def upload(table: str, data: list[bytes]):
+        async def upload(table: str, data: list[bytes]) -> None:
             CHUNK = 1000
             n_parts = len(config.clickhouse.cluster_topology.split(","))
             async with MessageStreamClient() as client:
@@ -317,7 +317,7 @@ class Command(BaseCommand):
         *args,
         **kwargs,
     ) -> None:
-        async def upload(data: bytes):
+        async def upload(data: bytes) -> None:
             async with MessageStreamClient() as client:
                 await client.publish(data, stream="metrics", partition=0)
 

@@ -37,7 +37,7 @@ class ReportDiscoveryIDPoisonApplication(SimpleReport):
 
         return ReportForm
 
-    def get_data(self, request: HttpRequest, pool=None, filter_dup_macs=False, **kwargs):
+    def get_data(self, request: HttpRequest, pool=None, filter_dup_macs: bool = False, **kwargs):
         data = []
         # Find object with equal ID
         find = DiscoveryID._get_collection().aggregate(

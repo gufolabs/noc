@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -52,7 +52,7 @@ class ServiceLoader(BaseLoader):
             )
         ]
 
-    def post_save(self, o: ServiceModel, fields: dict[str, Any]):
+    def post_save(self, o: ServiceModel, fields: dict[str, Any]) -> None:
         if not fields:
             capabilities, instances = [], []
         else:

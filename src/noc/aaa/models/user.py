@@ -238,7 +238,7 @@ class User(NOCModel):
             return False
         return not (self.valid_until and self.valid_until < now)
 
-    def set_unusable_password(self):
+    def set_unusable_password(self) -> None:
         """
         Sets a value that will never be a valid hash.
 
@@ -297,7 +297,7 @@ class User(NOCModel):
         full_name = f"{self.first_name} {self.last_name}"
         return full_name.strip()
 
-    def register_login(self, ts=None):
+    def register_login(self, ts=None) -> None:
         """
         Register user login
         Args:

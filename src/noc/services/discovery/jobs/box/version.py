@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Version check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ class VersionCheck(DiscoveryCheck):
     name = "version"
     required_script = "get_version"
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking version")
         result = self.object.scripts.get_version()
         changed = False

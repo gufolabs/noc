@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # HouseKeeping check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ class HouseKeepingCheck(DiscoveryCheck):
 
     name = "hk"
 
-    def handler(self):
+    def handler(self) -> None:
         if self.object.object_profile.hk_handler:
             if self.object.object_profile.hk_handler.allow_housekeeping:
                 handler = self.object.object_profile.hk_handler.get_handler()

@@ -50,10 +50,10 @@ class Script(BaseGetCapabilities[HPProCurveProfile]):
         return "Yes" in r
 
     @false_on_cli_error
-    def has_display_cli(self):
+    def has_display_cli(self) -> bool:
         self.cli("display interface brief", cached=True)
         return True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if not self.has_display_cli():
             caps["HP | ProCurve | CLI | Old"] = True

@@ -105,7 +105,7 @@ class Migration(BaseMigration):
         protocol = self.protocol_code_map[p_code]
         return {"protocol": protocol, "direction": d_code, "discriminator": vd_code}
 
-    def load_protocols(self):
+    def load_protocols(self) -> None:
         coll = self.mongo_db["protocols"]
         for p in coll.find():
             self.protocol_code_map[p["code"]] = p["_id"]

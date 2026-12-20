@@ -346,7 +346,7 @@ class Label(Document):
         return Label.objects.filter(name=name).first()
 
     @classmethod
-    def _reset_caches(cls, name):
+    def _reset_caches(cls, name) -> None:
         with suppress(KeyError):
             del cls._name_cache[cls, name]  # Key is (cls, name)
 
@@ -364,7 +364,7 @@ class Label(Document):
         return r
 
     @classmethod
-    def _refresh_object_labels(cls, obj: Any):
+    def _refresh_object_labels(cls, obj: Any) -> None:
         """Refresh effective labels on object"""
         # Sync Labels
         if not hasattr(obj, "effective_labels"):
@@ -409,7 +409,7 @@ class Label(Document):
             ):
                 yield ds, mo_id
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Deny rename Labels
         """
@@ -430,7 +430,7 @@ class Label(Document):
             for key, value in settings.items():
                 setattr(self, key, value)
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.is_scoped and not self.is_wildcard and not self.is_matched:
             self._ensure_wildcards()
         Label._reset_caches(self.name)
@@ -449,7 +449,7 @@ class Label(Document):
             coll = Label._get_collection()
             coll.update_many({"name": re.compile(f"{self.scope}::[^*].+")}, {"$set": settings})
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         """ """
         if self.is_wildcard and Label.objects.filter(name__startswith=self.name[:-1]).first():
             msg = "Cannot delete wildcard label with matched labels"
@@ -622,13 +622,13 @@ class Label(Document):
         name,
         model_ids: list[str],
         description=None,
-        is_protected=False,
-        bg_color1=0xFFFFFF,
-        fg_color1=0x000000,
-        bg_color2=0xFFFFFF,
-        fg_color2=0x000000,
-        expose_metric=False,
-        expose_datastream=False,
+        is_protected: bool = False,
+        bg_color1: int = 0xFFFFFF,
+        fg_color1: int = 0x000000,
+        bg_color2: int = 0xFFFFFF,
+        fg_color2: int = 0x000000,
+        expose_metric: bool = False,
+        expose_datastream: bool = False,
     ) -> Label | None:
         """
         Ensure label is exists, create when necessary
@@ -679,7 +679,7 @@ class Label(Document):
             )
         return labels
 
-    def _ensure_wildcards(self):
+    def _ensure_wildcards(self) -> None:
         """
         Create all necessary wildcards for a scoped labels
         """
@@ -721,7 +721,7 @@ class Label(Document):
             r[REGEX_LABEL_SCOPES[ri.scope]].append(ri.regexp)
         return r
 
-    def _refresh_prefixfilter_labels(self):
+    def _refresh_prefixfilter_labels(self) -> None:
         """
         Recalculate labels on model
         """
@@ -757,7 +757,7 @@ class Label(Document):
                 with pg_connection.cursor() as cursor:
                     cursor.execute(sql, params)
 
-    def _refresh_regex_labels(self):
+    def _refresh_regex_labels(self) -> None:
         """
         Recalculate labels on model
         """
@@ -876,7 +876,7 @@ class Label(Document):
             m_cls: Target model class
         """
 
-        def on_pre_save(sender, instance=None, document=None, *args, **kwargs):
+        def on_pre_save(sender, instance=None, document=None, *args, **kwargs) -> None:
             instance = instance or document
             # Clean up labels
             labels = Label.merge_labels([instance.labels or []])
@@ -893,7 +893,7 @@ class Label(Document):
                 ):
                     label.delete()
 
-        def on_post_init_set_name(sender, instance=None, document=None, *args, **kwargs):
+        def on_post_init_set_name(sender, instance=None, document=None, *args, **kwargs) -> None:
             # For rename detect
             instance = instance or document
             instance._last_name = instance.name
@@ -953,7 +953,7 @@ class Label(Document):
             parent_op=parent_op,
             *args,
             **kwargs,
-        ):
+        ) -> None:
             instance = instance or document
             matched_scopes = matched_scopes or {""}
             # Ensure matches
@@ -1002,7 +1002,7 @@ class Label(Document):
         remove_labels: list[str] | None = None,
         instance_filters: list[tuple[str, Any]] | None = None,
         effective_only: bool = True,
-    ):
+    ) -> None:
         """
         Change model labels field with DB query
         if set add_labels - append this labels to effective_labels field for instances settings by filter_ids
@@ -1066,7 +1066,7 @@ class Label(Document):
         remove_labels: list[str] | None = None,
         instance_filters: list[tuple[str, Any]] | None = None,
         effective_only: bool = True,
-    ):
+    ) -> None:
         """
         Change model labels field with DB query
         if set add_labels - append this labels to effective_labels field for instances settings by filter_ids
@@ -1106,7 +1106,7 @@ class Label(Document):
         model_id: str,
         labels: list[str],
         instance_filters: list[tuple[str, Any]] | None = None,
-    ):
+    ) -> None:
         """
         Add Labels on models effective_labels field
         Args:
@@ -1126,7 +1126,7 @@ class Label(Document):
         model_id: str,
         labels: list[str],
         instance_filters: list[tuple[str, Any]] | None = None,
-    ):
+    ) -> None:
         """
         Remove labels from effective_labels field on models
         Args:
@@ -1236,7 +1236,7 @@ class Label(Document):
             profile_field=profile_field,
             *args,
             **kwargs,
-        ):
+        ) -> None:
             """ """
             profile_model = get_model(profile_model_id)
             if not hasattr(profile_model, "match_rules"):
@@ -1266,7 +1266,7 @@ class Label(Document):
             profile_field=profile_field,
             *args,
             **kwargs,
-        ):
+        ) -> None:
             instance = instance or document
             if document:
                 changed_fields = getattr(document, "_changed_fields", None)
@@ -1410,9 +1410,9 @@ class Label(Document):
         cls,
         model_id: str,
         model_profile_id: str,
-        profile_field="profile",
+        profile_field: str = "profile",
         query_filter: list[tuple[str, str]] | None = None,
-    ):
+    ) -> None:
         """
         Update profile by match rule
         Args:

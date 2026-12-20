@@ -188,7 +188,7 @@ class ConnectionType(Document):
                 return item.value
         return None
 
-    def get_effective_data(self):
+    def get_effective_data(self) -> None:
         """
         Calculate effective data
         """

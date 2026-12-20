@@ -128,7 +128,7 @@ class Command(BaseCommand):
     def get_interface(managed_object, name):
         return Interface.objects.filter(managed_object=managed_object.id, name=name).first()
 
-    def bulk_op(self, id, **kwargs):
+    def bulk_op(self, id, **kwargs) -> None:
         op_set = {}
         op_unset = {}
         for k in kwargs:
@@ -151,14 +151,14 @@ class Command(BaseCommand):
             except BulkWriteError as e:
                 self.stdout.write("Bulk write error: '%s'\n", e.details)
 
-    def update_nri(self, id, **kwargs):
+    def update_nri(self, id, **kwargs) -> None:
         self.bulk_op(id, error=None, warn=None, **kwargs)
 
-    def update_warn(self, id, msg):
+    def update_warn(self, id, msg) -> None:
         self.stderr.write(f"% {msg}\n")
         self.bulk_op(id, warn=msg)
 
-    def update_error(self, id, msg):
+    def update_error(self, id, msg) -> None:
         self.stderr.write(f"% {msg}\n")
         self.bulk_op(id, warn=None, error=msg)
 

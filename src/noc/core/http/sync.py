@@ -67,7 +67,7 @@ class HttpClient(GufoHttpClient):
         user_agent: str | None = None,
         user: str | None = None,
         password: str | None = None,
-        allow_proxy=False,
+        allow_proxy: bool = False,
         proxies=None,
         resolver=None,
     ) -> None:

@@ -123,11 +123,11 @@ class Job:
         self.logger = PrefixLoggerAdapter(scheduler.logger, self.get_display_key())
         self.context: dict[str, Any] = {}
 
-    def load_context(self, data):
+    def load_context(self, data) -> None:
         self.context = data or {}
         self.init_context()
 
-    def init_context(self):
+    def init_context(self) -> None:
         """
         Perform context initialization
         """
@@ -137,7 +137,7 @@ class Job:
             if ctx not in self.context:
                 self.context[ctx] = {}
 
-    def run(self):
+    def run(self) -> None:
         with Span(
             server=self.scheduler.name,
             service=self.attrs[self.ATTR_CLASS],
@@ -241,7 +241,7 @@ class Job:
                         context_key=ctx_key,
                     )
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         """
         Job handler, must be sublclassed
         """
@@ -256,7 +256,7 @@ class Job:
         """
         return {"pk": self.attrs[self.ATTR_KEY]}
 
-    def dereference(self):
+    def dereference(self) -> bool:
         """
         Retrieve referenced object from database
         """
@@ -285,7 +285,7 @@ class Job:
             return smart_text(self.object)
         return self.attrs[self.ATTR_KEY]
 
-    def can_run(self):
+    def can_run(self) -> bool:
         """
         Check wrether the job can be launched
         Returns:
@@ -296,13 +296,13 @@ class Job:
     def get_group(self):
         return self.group_name
 
-    def remove_job(self):
+    def remove_job(self) -> None:
         """
         Remove job from schedule
         """
         self.scheduler.remove_job_by_id(self.attrs[self.ATTR_ID])
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         """
         Schedule next run depending on status.
         Drop job by default
@@ -319,9 +319,9 @@ class Job:
         pool=None,
         ts=None,
         delta=None,
-        keep_ts=False,
+        keep_ts: bool = False,
         shard=None,
-    ):
+    ) -> None:
         """
         Submit new job or change schedule for existing one
         Args:
@@ -341,7 +341,7 @@ class Job:
         scheduler.submit(name, key=key, data=data, ts=ts, delta=delta, keep_ts=keep_ts, shard=shard)
 
     @classmethod
-    def remove(cls, scheduler, name=None, key=None, pool=None):
+    def remove(cls, scheduler, name=None, key=None, pool=None) -> None:
         from .scheduler import Scheduler
 
         scheduler = Scheduler(name=scheduler, pool=pool)
@@ -363,7 +363,7 @@ class Job:
         return self.context_cache_key % ctx
 
     @classmethod
-    def retry_after(cls, delay, msg=""):
+    def retry_after(cls, delay, msg: str = "") -> None:
         """
         Must be called from job handler to deal with temporary problems.
         Current job handler will be terminated and job
@@ -387,7 +387,7 @@ class Job:
         return max_runs and runs >= max_runs
 
     @staticmethod
-    def get_next_timestamp(interval, offset=0.0, ts=None):
+    def get_next_timestamp(interval, offset: float = 0.0, ts=None):
         """
         Calculate next timestamp
         Args:

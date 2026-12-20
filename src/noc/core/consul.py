@@ -24,7 +24,7 @@ class ConsulHTTPClient(consul.base.HTTPClient):
     asyncio version of consul http client
     """
 
-    async def _request(self, callback, url, method="GET", body: str | bytes | None = None):
+    async def _request(self, callback, url, method: str = "GET", body: str | bytes | None = None):
         async with HttpClient(
             connect_timeout=config.consul.connect_timeout,
             timeout=config.consul.request_timeout,
@@ -87,7 +87,7 @@ class ConsulHTTPClient(consul.base.HTTPClient):
         url = self.uri(path, params)
         return self._request(callback, url, method="POST", body=data)
 
-    def close(self): ...
+    def close(self) -> None: ...
 
 
 class ConsulClient(consul.base.Consul):

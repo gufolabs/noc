@@ -32,7 +32,7 @@ class PhoneNumberApplication(StateMixin, ExtDocApplication):
     def instance_to_lookup(self, o, fields=None):
         return {"id": str(o.id), "label": str(o), "dialplan": o.dialplan.name}
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         def sg_to_list(items):
             return [
                 {"group": str(x), "group__label": str(ResourceGroup.get_by_id(x))} for x in items

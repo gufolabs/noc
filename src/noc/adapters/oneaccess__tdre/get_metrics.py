@@ -45,13 +45,13 @@ class Script(GetMetricsScript):
     SLA_UDP_RTT = "SLA | UDP RTT"
     SLA_JITTER = "SLA | JITTER"
 
-    def collect_profile_metrics(self, metrics):
+    def collect_profile_metrics(self, metrics) -> None:
         if self.has_capability("OneAccess | IP | SLA | Probes"):
             self.logger.debug("Merics %s", metrics)
             if self.ALL_SLA_METRICS.intersection({m.metric for m in metrics}):
                 self.collect_ip_sla_metrics(metrics)
 
-    def collect_ip_sla_metrics(self, metrics):
+    def collect_ip_sla_metrics(self, metrics) -> None:
         # if not (self.ALL_SLA_METRICS & set(metrics)):
         #    return  # NO SLA metrics requested
         ts = self.get_ts()

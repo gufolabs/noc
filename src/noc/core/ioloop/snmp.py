@@ -54,13 +54,13 @@ def _get_parser(
 async def snmp_get(
     address,
     oids,
-    port=161,
-    community="public",
+    port: int = 161,
+    community: str = "public",
     version=SNMP_v2c,
     timeout=10,  # noqa: ASYNC109  # SNMP request timeout, passed to snimpy session
     tos=None,
     udp_socket: UDPSocket | None = None,
-    raw_varbinds=False,
+    raw_varbinds: bool = False,
     display_hints=None,
     response_parser: _ResponseParser | None = None,
     rate_limit: AsyncRateLimit | None = None,
@@ -177,11 +177,11 @@ async def snmp_get(
 async def snmp_count(
     address,
     oid,
-    port=161,
-    community="public",
+    port: int = 161,
+    community: str = "public",
     version=SNMP_v2c,
-    timeout=10,  # noqa: ASYNC109  # SNMP request timeout, passed to snimpy session
-    bulk=False,
+    timeout: int = 10,  # noqa: ASYNC109  # SNMP request timeout, passed to snimpy session
+    bulk: bool = False,
     filter=None,
     max_repetitions=BULK_MAX_REPETITIONS,
     tos=None,
@@ -270,7 +270,7 @@ async def snmp_getnext(
     inside async coroutine
     """
 
-    def true(x, y):
+    def true(x, y) -> bool:
         return True
 
     logger.debug("[%s] SNMP GETNEXT %s", address, oid)
@@ -358,14 +358,14 @@ async def snmp_getnext(
 async def snmp_set(
     address,
     varbinds,
-    port=161,
-    community="public",
+    port: int = 161,
+    community: str = "public",
     version=SNMP_v2c,
-    timeout=10,  # noqa: ASYNC109  # SNMP request timeout, passed to snimpy session
+    timeout: int = 10,  # noqa: ASYNC109  # SNMP request timeout, passed to snimpy session
     tos=None,
     udp_socket=None,
     rate_limit: AsyncRateLimit | None = None,
-):
+) -> bool:
     """
     Perform SNMP set request and returns Future to be used
     inside async coroutine

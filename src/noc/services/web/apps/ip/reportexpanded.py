@@ -52,7 +52,7 @@ class ExpandedReport(SimpleReport):
     title = t("app-title-reportexpanded")
 
     def get_data(self, vrf, afi, prefix, **kwargs):
-        def get_row(p, level=0):
+        def get_row(p, level: int = 0):
             vlan = VLAN.get_by_id(p.vlan.id) if p.vlan else None
             s = "--" * level
             r = [s + p.prefix, p.state.name, str(vlan) if vlan else ""]
@@ -62,7 +62,7 @@ class ExpandedReport(SimpleReport):
             r += [p.description, p]
             return r
 
-        def get_info(prefix, level=0):
+        def get_info(prefix, level: int = 0):
             data = [get_row(prefix, level)]
             for c in prefix.children_set.order_by("prefix"):
                 data += get_info(c, level + 1)

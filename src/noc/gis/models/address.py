@@ -60,7 +60,7 @@ class Address(DocumentBiSyncMixin, Document):
     remote_id = StringField()
 
     @classmethod
-    def update_primary(cls, sender, document, **kwargs):
+    def update_primary(cls, sender, document, **kwargs) -> None:
         """
         Reset other primary addresses from building
         """
@@ -102,7 +102,7 @@ class Address(DocumentBiSyncMixin, Document):
                 {"_id": document.building.id}, {"$set": {"sort_order": so}}
             )
 
-    def display_ru(self, levels=0, to_level=None, sep=", "):
+    def display_ru(self, levels: int = 0, to_level=None, sep: str = ", "):
         """
         Russian-style short display
         Args:

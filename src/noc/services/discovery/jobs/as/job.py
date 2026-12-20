@@ -16,22 +16,22 @@ from .prefix import PrefixCheck
 class ASDiscoveryJob(MODiscoveryJob):
     model = AS
 
-    def handler(self, whois_route=None, **kwargs):
+    def handler(self, whois_route=None, **kwargs) -> None:
         if whois_route:
             self.set_artefact("whois_route", whois_route)
         with Span(sample=0):
             PrefixCheck(self).run()
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
-    def get_interval(self):
+    def get_interval(self) -> None:
         return None
 
-    def get_failed_interval(self):
+    def get_failed_interval(self) -> None:
         return None
 
-    def update_alarms(self):
+    def update_alarms(self) -> None:
         """
         Disable umbrella alarms creation
         """

@@ -167,7 +167,7 @@ class VRF(DjangoBiSyncMixin, NOCModel):
         """
         return VRF.get_by_vpn_id(cls.GLOBAL_RD)
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Create root entries for all enabled AFIs
         """
@@ -248,7 +248,7 @@ class VRF(DjangoBiSyncMixin, NOCModel):
     def get_search_result_url(cls, obj_id):
         return f"/api/card/view/vrf/{obj_id}/"
 
-    def delete(self, *args, **kwargs):
+    def delete(self, *args, **kwargs) -> None:
         # Cleanup prefixes
         self.afi_ipv4 = False
         self.afi_ipv6 = False

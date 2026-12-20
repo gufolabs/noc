@@ -31,11 +31,11 @@ class EricssonMINILINKProfile(BaseProfile):
         "PPP": "tunnel",
     }
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         script.cli("")  # Do not remove thid. Need to build prompt pattern
         self.add_script_method(script, "cli_clean", self.cli_clean)
 
-    def cli_clean(self, script, cmd, cached=False):
+    def cli_clean(self, script, cmd, cached: bool = False):
         """
         Modify rogue_chars pattern
         """

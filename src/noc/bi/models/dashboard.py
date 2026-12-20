@@ -145,7 +145,7 @@ class Dashboard(Document):
             **kwargs,
         )
 
-    def clean_access(self, item=None):
+    def clean_access(self, item=None) -> None:
         """
         Clean access rights
         update2 = {"$push": {"access": {"$each": [{"user": i.user.id, "level": i.level} for i in items]}}}

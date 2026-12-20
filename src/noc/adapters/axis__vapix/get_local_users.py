@@ -16,7 +16,7 @@ class Script(BaseGetLocalUsers[AxisVAPIXProfile]):
 
     axpairs = {"axadmin": "superuser", "axoper": "operator", "axview": "view"}
 
-    def adduser(self, section, userclass):
+    def adduser(self, section, userclass) -> None:
         users = self.axconfig.get(section).split(",")
         for user in users:
             if user not in self.userlist:

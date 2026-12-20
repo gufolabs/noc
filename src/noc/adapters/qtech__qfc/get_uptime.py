@@ -24,7 +24,7 @@ class Script(BaseGetUptime[QtechQFCProfile]):
     name = "Qtech.QFC.get_uptime"
     requires = []
 
-    def check_oid(self):
+    def check_oid(self) -> str:
         if self.is_lite:
             return "103.0.12.0"
         return "102.0.19.0"

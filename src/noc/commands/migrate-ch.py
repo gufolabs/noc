@@ -57,20 +57,20 @@ class Command(BaseCommand):
         changed |= ensure_ch_policies(connect=self.connect)
         self.print("CHANGED" if changed else "OK")
 
-    def ch_connect(self):
+    def ch_connect(self) -> None:
         """
         Connect to database
         """
         self.connect = connection(host=self.host, port=self.port, read_only=False)
 
-    def ensure_db(self):
+    def ensure_db(self) -> None:
         """
         Ensure clickhouse database is exists
         """
         self.print("Ensuring database")
         self.connect.ensure_db()
 
-    def create_dictionaries_db(self):
+    def create_dictionaries_db(self) -> None:
         self.print("Ensuring Dictionary database")
         self.connect.execute(
             post="CREATE DATABASE IF NOT EXISTS dictionaries ENGINE = Dictionary", nodb=True

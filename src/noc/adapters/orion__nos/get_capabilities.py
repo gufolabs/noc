@@ -32,7 +32,7 @@ class Script(BaseGetCapabilities[OrionNOSProfile]):
         return "Disable" not in cmd
 
     @false_on_cli_error
-    def has_oam_cli(self):
+    def has_oam_cli(self) -> bool:
         """
         Check box has Ethernet OAM enabled
         """

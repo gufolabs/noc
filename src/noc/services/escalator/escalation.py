@@ -129,7 +129,7 @@ class EscalationSequence(BaseSequence):
         timestamp_policy: str = "a",
         force: bool = False,
         prev_escalation: str | None = None,
-    ):
+    ) -> None:
         super().__init__(alarm_id=alarm_id, login=login)
         self.alarm = self.get_alarm(alarm_id)
         self.prev_escalation = ObjectId(prev_escalation) if prev_escalation else None
@@ -425,7 +425,7 @@ class EscalationSequence(BaseSequence):
         self.log_alarm(f"Already escalated with TT #{tt}")
         return True
 
-    def create_tt(self, esc_item: AEscalationItem, ctx: dict[str, Any]):
+    def create_tt(self, esc_item: AEscalationItem, ctx: dict[str, Any]) -> None:
         """
         Create trouble ticket for alarm
         """
@@ -671,7 +671,7 @@ class EscalationSequence(BaseSequence):
                 break
         yield from self.alarm.iter_grouped()
 
-    def check_escalated(self):
+    def check_escalated(self) -> None:
         """
         Process escalation doc and fill already escalated alarms.
         Note: Must be called under the lock
@@ -706,7 +706,7 @@ class EscalationSequence(BaseSequence):
                 item.current_escalation = esc_status[item.alarm]
                 item.current_tt_id = esc_tt[item.alarm]
 
-    def check_maintenance(self):
+    def check_maintenance(self) -> None:
         """
         Process escalation doc and mark alarms covered by maintenance.
         Note: Must be called under the lock
@@ -1040,7 +1040,7 @@ class CloseCheckSequence(BaseSequence):
         alarm_ids = [i.alarm for i in self.escalation_doc.items]
         yield from ActiveAlarm.objects.filter(id__in=alarm_ids)
 
-    def process(self):
+    def process(self) -> None:
         """
         Perform deescalation check. Run escalation sequence for all active alarms.
         """
@@ -1077,7 +1077,7 @@ def escalate(
     prev_escalation: str | None = None,
     *args,
     **kwargs,
-):
+) -> None:
     """
     Delayed job to start escalation process. Wrapper for EscalationSequence
     """
@@ -1102,7 +1102,7 @@ def notify_close(
     close_tt: bool = False,
     login: str = "correlator",
     queue: str | None = None,
-):
+) -> None:
     with suppress(BaseSequence.StopSequence):
         DeescalationSequence(
             alarm_id=alarm_id,

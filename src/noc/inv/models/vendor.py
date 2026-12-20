@@ -94,7 +94,7 @@ class Vendor(DocumentBiSyncMixin, Document):
     def get_by_code(cls, code):
         return cls._get_by_code(code)
 
-    def clean(self):
+    def clean(self) -> None:
         # Convert code to list
         if isinstance(self.code, str):
             self.code = [self.code]
@@ -105,7 +105,7 @@ class Vendor(DocumentBiSyncMixin, Document):
             self.full_name = self.name
         super().clean()
 
-    def on_save(self):
+    def on_save(self) -> None:
         if not hasattr(self, "_changed_fields") or "name" in self._changed_fields:
             from .platform import Platform
 

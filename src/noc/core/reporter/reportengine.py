@@ -112,7 +112,7 @@ class ReportEngine:
         canceled: bool = False,
         error_text: str | None = None,
         user: str | None = None,
-    ):
+    ) -> None:
         """
         Returns:
             Returned value.
@@ -150,7 +150,7 @@ class ReportEngine:
         output_stream: bytes,
         band: Band,
         selected_fields: list[str] | None,
-    ):
+    ) -> None:
         """Render document"""
         formatter = data_formatter_loader.get(template.formatter)
         fmt = formatter(band, template, output_type, output_stream, selected_fields)

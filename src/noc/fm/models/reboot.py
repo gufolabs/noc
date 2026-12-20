@@ -40,7 +40,7 @@ class Reboot(Document):
         managed_object: ManagedObject,
         ts: dt.datetime | None = None,
         last: dt.datetime | None = None,
-    ):
+    ) -> None:
         """
         Register reboot.
         Populated via Uptime.register(...)

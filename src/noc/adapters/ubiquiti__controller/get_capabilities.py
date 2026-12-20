@@ -17,7 +17,7 @@ from .profile import UbiquitiControllerProfile
 class Script(BaseGetCapabilities[UbiquitiControllerProfile]):
     name = "Ubiquiti.Controller.get_capabilities"
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         v = self.http.post(
             "/v2/api/sites/overview/",
             orjson.dumps({}),

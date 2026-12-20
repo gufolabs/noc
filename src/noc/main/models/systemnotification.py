@@ -47,7 +47,7 @@ class SystemNotification(NOCModel):
             return None
 
     @classmethod
-    def notify(cls, name, subject, body, link=None):
+    def notify(cls, name, subject, body, link=None) -> None:
         n = cls.get_notification_group(name)
         if n:
             n.notify(subject=subject, body=body, link=link)

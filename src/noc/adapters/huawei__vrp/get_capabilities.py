@@ -183,7 +183,7 @@ class Script(BaseGetCapabilities[HuaweiVRPProfile]):
         """
         return self.cli("display lacp statistics eth-trunk")
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.has_ndp_cli():
             caps["Huawei | NDP"] = True
         s = self.has_stack()
@@ -209,7 +209,7 @@ class Script(BaseGetCapabilities[HuaweiVRPProfile]):
         if np:
             caps["Huawei | NQA | Probes"] = np
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         slots, modules, transceivers = self.get_inventory()
         if slots:
             caps["Slot | Members"] = len(slots) if len(slots) != 1 else 0

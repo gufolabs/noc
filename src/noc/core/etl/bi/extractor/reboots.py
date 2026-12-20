@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Outage Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -68,5 +68,5 @@ class RebootsExtractor(BaseExtractor):
         return d.get("ts")
 
     @classmethod
-    def is_enabled(cls):
+    def is_enabled(cls) -> bool:
         return False

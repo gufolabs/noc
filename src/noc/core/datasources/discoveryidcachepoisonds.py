@@ -45,7 +45,7 @@ class DiscoveryIDCachePoisonDS(BaseDataSource):
     async def iter_query(
         cls,
         fields: Iterable[str] | None = None,
-        filter_dup_macs=False,
+        filter_dup_macs: bool = False,
         pool: Pool | None = None,
         *args,
         **kwargs,

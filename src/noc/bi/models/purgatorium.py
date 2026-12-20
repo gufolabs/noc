@@ -103,7 +103,7 @@ class Purgatorium(Model):
     # maybe_managed_object - bool
 
     @classmethod
-    def fix_column_type(cls, connect, name: str):
+    def fix_column_type(cls, connect, name: str) -> None:
         """Fix column name"""
         print("ReCreate column remote_system")
         if name == "remote_system":

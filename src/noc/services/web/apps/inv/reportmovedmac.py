@@ -182,8 +182,8 @@ class ReportMovedMacApplication(ExtApplication):
         administrative_domain=None,
         columns=None,
         o_format=None,
-        enable_autowidth=False,
-        exclude_serial_change=False,
+        enable_autowidth: bool = False,
+        exclude_serial_change: bool = False,
         **kwargs,
     ):
         def translate_row(row, cmap):

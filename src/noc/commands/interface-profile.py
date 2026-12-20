@@ -80,7 +80,7 @@ class Command(BaseCommand):
         il = max(il, 15)
         return f"    %-{il}s  %-12s  %-30s  %s ;%s\n"
 
-    def show_interface(self, tpl, i, status, effective_labels=None):
+    def show_interface(self, tpl, i, status, effective_labels=None) -> None:
         if i.description:
             d = i.description[:30]
         else:

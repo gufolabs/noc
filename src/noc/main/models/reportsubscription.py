@@ -57,7 +57,7 @@ class ReportSubscription(Document):
             self.user = user
 
     @classmethod
-    def send_reports(cls):
+    def send_reports(cls) -> None:
         """
         Calculate and send all reports for today
         """
@@ -73,12 +73,12 @@ class ReportSubscription(Document):
                 if path and s.notification_group:
                     s.send_report(path)
 
-    def update_status(self, status):
+    def update_status(self, status) -> None:
         self._get_collection().update_one(
             {"_id": self.id}, {"$set": {"last_status": status, "last_run": dt.datetime.now()}}
         )
 
-    def can_run(self):
+    def can_run(self) -> bool:
         """
         Check report must be built today
         """
@@ -121,7 +121,7 @@ class ReportSubscription(Document):
         logger.info("[%s] Done in %.2fs (%d bytes)", self.file_name, delta, len(data))
         return path
 
-    def send_report(self, path):
+    def send_report(self, path) -> None:
         addresses = [r.contact for r in self.notification_group.members if r.method == "mail"]
         with path.open() as f:
             data = f.read()
@@ -136,13 +136,13 @@ class ReportSubscription(Document):
                 attachments=[{"filename": self.file_name, "data": data}],
             )
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.has_subscriptions():
             self.submit_job()
         else:
             self.remove_job()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         if not self.has_subscriptions():
             self.remove_job()
 
@@ -150,11 +150,11 @@ class ReportSubscription(Document):
     def has_subscriptions(cls):
         return ReportSubscription.objects.filter(is_active=True).count() > 0
 
-    def submit_job(self):
+    def submit_job(self) -> None:
         logger.info("Submitting job")
         Job.submit("scheduler", self.JCLS)
 
-    def remove_job(self):
+    def remove_job(self) -> None:
         logger.info("Removing job")
         Job.remove("scheduler", self.JCLS)
 
@@ -163,14 +163,14 @@ class ReportJob(Job):
     name = "daily"
     HOUR = 1  # @todo: Configurable
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         site.autodiscover()
         ReportSubscription.send_reports()
 
-    def dereference(self):
+    def dereference(self) -> bool:
         return True
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         ts = dt.date.today() + dt.timedelta(days=1)
         ts = dt.datetime.combine(ts, dt.time(hour=self.HOUR))
         self.scheduler.set_next_run(

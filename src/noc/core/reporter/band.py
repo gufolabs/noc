@@ -54,7 +54,7 @@ class Band:
         parent: Band | None = None,
         orientation: BandOrientation = BandOrientation.HORIZONTAL,
         data: dict[str, Any] | None = None,
-    ):
+    ) -> None:
         self.name = name
         self.parent = parent
         self.children_bands: list[Band] = []
@@ -76,7 +76,7 @@ class Band:
             f"data: {len(self.data)})"
         )
 
-    def diagram(self, max_width=100, panel_width=60, level_offset=4) -> str:
+    def diagram(self, max_width: int = 100, panel_width: int = 60, level_offset: int = 4) -> str:
         """Generate pretty textual diagram of band and all its children"""
 
         def get_panel(data: list[str], offset: int, width: int) -> str:
@@ -138,7 +138,7 @@ class Band:
 
         return get_cropped_band_image(self, 0)
 
-    def print_diagram(self):
+    def print_diagram(self) -> None:
         print(self.diagram())
 
     @property
@@ -170,7 +170,7 @@ class Band:
             return list(self.data)
         return r[0].columns
 
-    def add_children(self, bands: list[Band]):
+    def add_children(self, bands: list[Band]) -> None:
         """
         Add children Band
         Attrs:
@@ -179,7 +179,7 @@ class Band:
         for b in bands:
             self.add_child(b)
 
-    def add_child(self, band: Band):
+    def add_child(self, band: Band) -> None:
         """Add child band"""
         band.parent = self
         self.children_bands.append(band)
@@ -244,7 +244,7 @@ class Band:
             for row in r.to_dicts():
                 yield tuple(row.get(f, "") for f in fields)
 
-    def add_dataset(self, data: DataSet, name: str | None = None):
+    def add_dataset(self, data: DataSet, name: str | None = None) -> None:
         """
         Add dataset
         Attrs:
@@ -253,7 +253,7 @@ class Band:
         """
         self.datasets[name or self.name] = data
 
-    def set_data(self, data: dict[str, Any]):
+    def set_data(self, data: dict[str, Any]) -> None:
         """Set Band Data"""
         self.data.update(data.copy())
 

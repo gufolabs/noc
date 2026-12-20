@@ -174,7 +174,7 @@ class TTSystem(Document):
         now = dt.datetime.now()
         return now <= self.failed_till
 
-    def register_failure(self):
+    def register_failure(self) -> None:
         cooldown = self.failure_cooldown
         if not cooldown:
             return
@@ -182,7 +182,7 @@ class TTSystem(Document):
         logger.info("[%s] Setting failure status till %s", self.name, d)
         self._get_collection().update_one({"_id": self.id}, {"$set": {"failed_till": d}})
 
-    def register_update(self, last_update_ts, last_update_id: str | None = None):
+    def register_update(self, last_update_ts, last_update_id: str | None = None) -> None:
         """
         Save last fetched update info
         Args:
@@ -222,7 +222,7 @@ class TTSystem(Document):
             return obj.get_mapping(self.remote_system)
         return None
 
-    def ensure_update_job(self):
+    def ensure_update_job(self) -> None:
         """Ensure update job"""
         if not self.check_updates_interval:
             Job.remove(

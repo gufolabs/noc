@@ -85,7 +85,7 @@ class ObjectContainerTopology(TopologyBase):
             cont = Object.get_by_id(ns_id)
             yield PathItem(title=str(cont.name), id=str(cont.id), level=level)
 
-    def load(self):
+    def load(self) -> None:
         """
         Load all managed objects from Object Group
         """

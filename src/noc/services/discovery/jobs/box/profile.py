@@ -30,7 +30,7 @@ class ProfileCheck(DiscoveryCheck):
     _rules_cache = cachetools.TTLCache(10, ttl=60)
     snmp_version_def = None
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking profile accordance")
         profile = self.get_profile()
         if not profile:

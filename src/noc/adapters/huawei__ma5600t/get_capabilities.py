@@ -74,7 +74,7 @@ class Script(BaseGetCapabilities[HuaweiMA5600TProfile]):
             r.append(oid.split(".")[-1])
         return r
 
-    def get_mac_table_cli(self):
+    def get_mac_table_cli(self) -> bool:
         """
         Check box has 'display mac-address' command supported
         """
@@ -84,7 +84,7 @@ class Script(BaseGetCapabilities[HuaweiMA5600TProfile]):
             return False
         return True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.has_olt_cli():
             caps["Network | PON | OLT"] = True
         r = self.has_slot_temperature()
@@ -94,7 +94,7 @@ class Script(BaseGetCapabilities[HuaweiMA5600TProfile]):
         if r:
             caps["Huawei | MA5600T | CLI | MAC"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         if self.has_olt_snmp():
             caps["Network | PON | OLT"] = True
         r = self.has_slot_temperature()

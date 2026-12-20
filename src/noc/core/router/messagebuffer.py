@@ -28,7 +28,7 @@ class MBuffer:
     def __init__(
         self,
         max_size: int | None = None,
-    ):
+    ) -> None:
         self.queue: deque = deque()
         self.buf: dict[str, Any] = {}
         self.lock = Lock()
@@ -36,7 +36,7 @@ class MBuffer:
         self.req_gets: int = 0
         self.max_size = max_size or config.msgstream.max_message_size
 
-    def put(self, msg: Message, group_key: str | None = None):
+    def put(self, msg: Message, group_key: str | None = None) -> None:
         """
         Put block of data to buffer
         Returns:

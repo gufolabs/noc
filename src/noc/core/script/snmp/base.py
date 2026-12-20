@@ -159,7 +159,7 @@ class SNMP:
     def script(self):
         return self._script()
 
-    def set_timeout_limits(self, n):
+    def set_timeout_limits(self, n) -> None:
         """Set sequental timeouts l
 
         Args:
@@ -168,7 +168,7 @@ class SNMP:
         self.timeouts_limit = n
         self.timeouts = n
 
-    def close(self):
+    def close(self) -> None:
         if self.socket:
             self.logger.debug("Closing UDP socket")
             # self.socket.close()
@@ -220,9 +220,9 @@ class SNMP:
         cached: bool = False,
         version: int | None = None,
         timeout: int = 10,
-        raw_varbinds=False,
+        raw_varbinds: bool = False,
         display_hints: dict[str, Callable] | None = None,
-        strict_value=False,
+        strict_value: bool = False,
     ) -> Any | dict[str, Any]:
         """Perform SNMP GET request by gufo_snmp library
         Args:
@@ -297,7 +297,7 @@ class SNMP:
         self.logger.debug("[%s] GET result: %r", address, result)
         return result
 
-    def set(self, *args):
+    def set(self, *args) -> None:
         """Perform SNMP GET request by gufo_snmp library
 
         Args:
@@ -439,7 +439,7 @@ class SNMP:
                 self.logger.error("SNMP error code %s", str(e))
                 raise self.SNMPError(code=str(e)) from e
 
-    def get_table(self, oid, community_suffix=None, cached=False, display_hints=None):
+    def get_table(self, oid, community_suffix=None, cached: bool = False, display_hints=None):
         """GETNEXT wrapper. Returns a hash of <index> -> <value>"""
         r = {}
         for o, v in self.getnext(
@@ -448,7 +448,9 @@ class SNMP:
             r[int(o.split(".")[-1])] = v
         return r
 
-    def join_tables(self, oid1, oid2, community_suffix=None, cached=False, display_hints=None):
+    def join_tables(
+        self, oid1, oid2, community_suffix=None, cached: bool = False, display_hints=None
+    ):
         """Generator returning a rows of two snmp tables joined by index"""
         t1 = self.get_table(
             oid1, community_suffix=community_suffix, cached=cached, display_hints=display_hints
@@ -514,7 +516,7 @@ class SNMP:
         for i in sorted(index):
             yield [".".join(str(x) for x in i)] + [t.get(i) for t in tables]
 
-    def join(self, oids, community_suffix=None, cached=False, join="left"):
+    def join(self, oids, community_suffix=None, cached: bool = False, join: str = "left"):
         """Query list of tables, merge by oid index
         Tables are records of:
         * <oid>.<index> = value
@@ -544,7 +546,7 @@ class SNMP:
             for k in sorted(keys):
                 yield tuple([k] + [t.get(k) for t in tables])
 
-    def get_chunked(self, oids, chunk_size=20, timeout_limits=3):
+    def get_chunked(self, oids, chunk_size: int = 20, timeout_limits: int = 3):
         """Fetch list of oids splitting to several operations when necessary
 
         Args:

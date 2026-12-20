@@ -151,5 +151,5 @@ class SensorComponentTarget:
         return None
 
     @property
-    def composed_metrics(self):
+    def composed_metrics(self) -> None:
         return None

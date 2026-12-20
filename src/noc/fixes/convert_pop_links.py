@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Convert legacy PoP links
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from noc.gis.models.layer import Layer
 from noc.inv.models.objectconnection import ObjectConnection
 
 
-def fix():
+def fix() -> None:
     for d in ObjectConnection._get_collection().find({"data.level": {"$exists": True}}):
         layer = Layer.get_by_code(f"pop_links{int(d['data']['level'] // 10)}")
         oc = ObjectConnection.objects.filter(id=d["_id"]).first()

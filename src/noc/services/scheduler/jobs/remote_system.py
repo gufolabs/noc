@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ETL Sync Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,10 +29,10 @@ SEND_METRICS_CHUK_SIZE = 5_000
 class RemoteSystemJob(PeriodicJob):
     model = RemoteSystem
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         """Processed Sync"""
 
-    def process_detail(self, details: list[StepResult], duration: float = 0):
+    def process_detail(self, details: list[StepResult], duration: float = 0) -> None:
         """Process details"""
         # Send report
         summary = defaultdict(dict)
@@ -55,7 +55,7 @@ class RemoteSystemJob(PeriodicJob):
             headers=self.object.get_mx_message_headers(),
         )
 
-    def register_error(self, step, error):
+    def register_error(self, step, error) -> None:
         if self.object.sync_notification != "D":
             self.object.register_error(
                 step,
@@ -76,7 +76,7 @@ class RemoteSystemJob(PeriodicJob):
 class ETLSyncJob(RemoteSystemJob):
     # catch lock, run, processed error
     # Add Lock to model
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         # Check run, if node changed and not archived, need manual reset
         # if self.object.last_successful_load and not self.object.check_last_state():
         #     self.object.set_error(
@@ -109,7 +109,7 @@ class ETLSyncJob(RemoteSystemJob):
 class ETLEventSyncJob(RemoteSystemJob):
     model = RemoteSystem
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         """Processed FM Event"""
         r = self.object.extract(extractors=["fmevent"], quiet=True)
         self.logger.info("[extract] Duration")
@@ -142,7 +142,7 @@ class ETLEventSyncJob(RemoteSystemJob):
 class ETLMetricSyncJob(RemoteSystemJob):
     model = RemoteSystem
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         """Processed Pull metrics on Remote System"""
         extractor = self.object.get_metric_extractor()
         if not extractor:
@@ -202,7 +202,7 @@ class ETLMetricSyncJob(RemoteSystemJob):
             self.send_parts(parts)
 
     @classmethod
-    def send_parts(cls, parts):
+    def send_parts(cls, parts) -> None:
         svc = get_service()
 
         for partition, items in parts.items():
@@ -220,7 +220,7 @@ class ETLMetricSyncJob(RemoteSystemJob):
     def can_run(self):
         return self.object.enable_metrics and self.object.remote_collectors_policy == "D"
 
-    def get_interval(self):
+    def get_interval(self) -> int:
         """
         Returns next repeat interval
         """

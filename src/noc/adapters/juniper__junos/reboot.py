@@ -14,5 +14,5 @@ class Script(BaseScript):
     name = "Juniper.JUNOS.reboot"
     interface = IReboot
 
-    def execute(self):
+    def execute(self) -> None:
         self.cli("request system reboot")

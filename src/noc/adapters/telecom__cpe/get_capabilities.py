@@ -22,7 +22,7 @@ class Script(BaseGetCapabilities[TelecomCPEProfile]):
         re.IGNORECASE,
     )
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         about = self.snmp.get("1.3.6.1.2.1.1.52.1.0")
         match = self.re_about.match(about)
         if match:

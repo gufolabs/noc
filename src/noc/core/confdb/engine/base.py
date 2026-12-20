@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Predicate Engine
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,7 +42,7 @@ class Engine:
         ast.fix_missing_locations(tree)
         return compile(tree, "<ast>", "eval")
 
-    def _expr_to_python(self, expr):
+    def _expr_to_python(self, expr) -> None:
         """Convert expression to python expression
 
         Args:
@@ -62,7 +62,7 @@ class Engine:
         g = eval(expr, {}, {"self": self, "_input": self.iter_initial(**kwargs)})
         yield from g
 
-    def any(self, expr, **kwargs):
+    def any(self, expr, **kwargs) -> bool:
         """Run query and return True if any result found
 
         Args:
@@ -73,15 +73,15 @@ class Engine:
             return True
         return False
 
-    def dump(self, format="tree"):
+    def dump(self, format: str = "tree"):
         return self.db.marshall(format)
 
-    def insert_bulk(self, iter):
+    def insert_bulk(self, iter) -> None:
         if not self.db:
             self.db = ConfDB()
         self.db.insert_bulk(iter)
 
-    def trim_and_append(self, path, value):
+    def trim_and_append(self, path, value) -> bool:
         """Trim all children nodes of path and append value
 
         Args:
@@ -110,7 +110,7 @@ class Engine:
         root = self.db.db
         return root.find_path(args)
 
-    def rebase(self, src, dst):
+    def rebase(self, src, dst) -> None:
         assert self.db, "Database is not initialized"
         root = self.db.db
         # Find source
@@ -181,7 +181,7 @@ class Engine:
             return v(ctx)
         return v
 
-    def cleanup(self):
+    def cleanup(self) -> None:
         """Remove temporary nodes"""
         assert self.db, "Database is not initialized"
         current = self.db.db
@@ -571,7 +571,7 @@ class Engine:
             yield ctx
 
     def fn_Group(self, _input, *args, **kwargs):
-        def update_context(g_ctx, new_ctx):
+        def update_context(g_ctx, new_ctx) -> None:
             if stack:
                 for k in new_ctx:
                     if k in stack:

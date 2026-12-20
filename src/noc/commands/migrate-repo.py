@@ -51,7 +51,7 @@ def get_hg_files():
     return [l.strip() for l in p.stdout.readlines()]
 
 
-def import_file(repo, id, path):
+def import_file(repo, id, path) -> None:
     print(f"Imporing {path}:")
     for rev, date in get_hg_revisions(path):
         print(f"r{rev} ")
@@ -60,7 +60,7 @@ def import_file(repo, id, path):
     print()
 
 
-def migrate_dns():
+def migrate_dns() -> None:
     files = {Path(f).name: f for f in get_hg_files()}
     c = connection.cursor()
     c.execute("SELECT id, name FROM dns_dnszone")
@@ -69,7 +69,7 @@ def migrate_dns():
             import_file("dns", id, files[name])
 
 
-def migrate_config():
+def migrate_config() -> None:
     files = set(get_hg_files())
     c = connection.cursor()
     c.execute("SELECT id, repo_path FROM sa_managedobject")

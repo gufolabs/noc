@@ -209,7 +209,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",  # CLI version
     )
-    def get_ip_sla_icmp_echo_metrics_cli(self, metrics):
+    def get_ip_sla_icmp_echo_metrics_cli(self, metrics) -> None:
         """
         Returns collected ip sla metrics in form
         probe id -> {
@@ -343,7 +343,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # CLI version
     )
-    def get_interface_cbqos_metrics_snmp(self, metrics: list[MetricConfig]):
+    def get_interface_cbqos_metrics_snmp(self, metrics: list[MetricConfig]) -> None:
         ifaces = {m.ifindex: m for m in metrics if m.ifindex}
         config = self.get_cbqos_config_snmp()
         oids: dict[str, tuple[str, tuple[str, str, int, str], MetricConfig, list[str]]] = {}
@@ -389,7 +389,7 @@ class Script(GetMetricsScript):
         # print(r)
         # "noc::traffic_class::*", "noc::interface::*"
 
-    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect SLA metrics for Cisco
         """
@@ -441,7 +441,9 @@ class Script(GetMetricsScript):
         if jitter_probes:
             self.get_ip_sla_udp_jitter_metrics_snmp(jitter_probes)
 
-    def get_ip_sla_icmp_metrics_snmp(self, metrics: dict[tuple[str, str], MetricCollectorConfig]):
+    def get_ip_sla_icmp_metrics_snmp(
+        self, metrics: dict[tuple[str, str], MetricCollectorConfig]
+    ) -> None:
         ts = self.get_ts()
         for metric, m_oid in SLA_ICMP_METRIC_MAP.items():
             for oid, value in self.snmp.getnext(mib[m_oid]):
@@ -462,7 +464,7 @@ class Script(GetMetricsScript):
                     units="s",  # Second
                 )
 
-    def get_ip_sla_udp_jitter_metrics_snmp(self, metrics: list[MetricCollectorConfig]):
+    def get_ip_sla_udp_jitter_metrics_snmp(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Returns collected ip sla metrics in form
         probe id -> {
@@ -503,7 +505,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["Telephony | Active DS0s"], volatile=False, access="S")
-    def get_active_ds0s(self, metrics):
+    def get_active_ds0s(self, metrics) -> None:
         """
         Returns active DS0 channels
         """

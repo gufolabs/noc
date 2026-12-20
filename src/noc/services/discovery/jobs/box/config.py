@@ -20,7 +20,7 @@ class ConfigCheck(DiscoveryCheck):
     required_script = "get_config"
     fatal_errors = {}
 
-    def handler(self):
+    def handler(self) -> None:
         # Get config
         self.logger.info("Checking config")
         config = self.get_config()

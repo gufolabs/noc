@@ -159,7 +159,7 @@ class Permission(NOCModel):
         return perms
 
     @classmethod
-    def sync(cls):
+    def sync(cls) -> None:
         # NOC modules
         from noc.services.web.base.site import site
 

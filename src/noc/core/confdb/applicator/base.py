@@ -12,8 +12,8 @@ class BaseApplicator:
         self.confdb = confdb
         self.config = {}
 
-    def apply(self):
+    def apply(self) -> None:
         pass
 
-    def can_apply(self):
+    def can_apply(self) -> bool:
         return True

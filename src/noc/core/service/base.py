@@ -483,8 +483,8 @@ class BaseService:
         asgi_app = wrap_asgi_with_proxy_headers(app, trusted_hosts="*")
         startup_complete = asyncio.Event()
 
-        async def app_with_startup_signal(scope, receive, send):
-            async def send_with_startup_signal(message):
+        async def app_with_startup_signal(scope, receive, send) -> None:
+            async def send_with_startup_signal(message) -> None:
                 await send(message)
                 if message["type"] == "lifespan.startup.complete":
                     startup_complete.set()
@@ -916,7 +916,9 @@ class BaseService:
                 if to_sleep > 0:
                     await asyncio.sleep(to_sleep)
 
-    def register_metrics(self, table: str, metrics: list[dict[str, Any]], key: int | None = None):
+    def register_metrics(
+        self, table: str, metrics: list[dict[str, Any]], key: int | None = None
+    ) -> None:
         """Schedule metrics to be sent to the `table`.
 
         Args:

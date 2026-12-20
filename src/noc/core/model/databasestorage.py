@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Database File Storage (PostgreSQL only)
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -42,7 +42,7 @@ class DatabaseStorage(Storage):
 
         return connection.cursor()
 
-    def _open(self, name, mode="rb"):
+    def _open(self, name, mode: str = "rb"):
         """
         Internal implementation of the open()
 
@@ -101,7 +101,7 @@ class DatabaseStorage(Storage):
         cursor.execute(f"SELECT COUNT(*) FROM {self.db_table} WHERE {self.name_field}=%s", [name])
         return cursor.fetchone()[0] > 0
 
-    def path(self, name):
+    def path(self, name) -> None:
         """
         Returns full filesystem path as specified in Storage API.
         Raises NotImplementedError because Storage is not related to filesystem
@@ -128,10 +128,10 @@ class DatabaseStorage(Storage):
             return row[0]
         return 0
 
-    def url(self, name):
+    def url(self, name) -> None:
         pass
 
-    def delete(self, name):
+    def delete(self, name) -> None:
         """
         Deletes file
         Args:
@@ -191,7 +191,7 @@ class DatabaseStorage(Storage):
             return {"name": "name", "size": row[0], "mtime": row[1]}
         return None
 
-    def set_mtime(self, name, mtime):
+    def set_mtime(self, name, mtime) -> None:
         """
         Set file's mtime
         Returns:

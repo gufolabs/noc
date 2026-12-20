@@ -128,7 +128,7 @@ class Command(BaseCommand):
                         error_report()
 
     @contextmanager
-    def log(self, message, newline=False):
+    def log(self, message, newline: bool = False):
         """
         Progress log wrapper. Usage:
         with self.log(message):
@@ -165,10 +165,10 @@ class Command(BaseCommand):
         except ManagedObject.DoesNotExist:
             return None
 
-    def wipe_default(self, o):
+    def wipe_default(self, o) -> None:
         o.delete()
 
-    def wipe_managed_object(self, o):
+    def wipe_managed_object(self, o) -> None:
         """
         Wipe Managed Object
         Args:
@@ -199,7 +199,7 @@ class Command(BaseCommand):
             return None
 
     @staticmethod
-    def clean_django_log_entry(user):
+    def clean_django_log_entry(user) -> None:
         # Third-party modules
         from django.db import connection as pg_connect
 
@@ -207,7 +207,7 @@ class Command(BaseCommand):
         query = f"DELETE FROM django_admin_log WHERE user_id = {int(user.id)}"
         cursor.execute(query)
 
-    def wipe_user(self, o):
+    def wipe_user(self, o) -> None:
         """
         Wipe User
         Args:

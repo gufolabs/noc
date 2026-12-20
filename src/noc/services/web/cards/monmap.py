@@ -74,7 +74,7 @@ class MonMapCard(BaseCard):
 
         return res
 
-    def get_object(self, id=None):
+    def get_object(self, id=None) -> None:
         if id:
             self.root = Object.get_by_id(id)
         else:
@@ -237,7 +237,7 @@ class MonMapCard(BaseCard):
         return os
 
     @staticmethod
-    def get_alarms_info(mo_ids, alarms_all=False):
+    def get_alarms_info(mo_ids, alarms_all: bool = False):
         q = {"severity": {"$exists": True}, "managed_object": {"$exists": True}}
         if not alarms_all:
             q["managed_object"]["$in"] = mo_ids
@@ -253,7 +253,7 @@ class MonMapCard(BaseCard):
             r[o["managed_object"]] = o["severity"]
         return r
 
-    def f_glyph_summary(self, s, collapse=False):
+    def f_glyph_summary(self, s, collapse: bool = False):
         def get_summary(d, profile):
             # d - {profile_id1: [(color1, sum1), (color2, sum2), ...], profile_id2: [ ... ]}
             v = ["<table>", "<tbody style='text-align: right;'>"]
@@ -264,7 +264,7 @@ class MonMapCard(BaseCard):
 
             else:
 
-                def show_in_summary(p):
+                def show_in_summary(p) -> bool:
                     return True
 
             # for p, c in sorted(d.items(), key=lambda x: -x[1]):
@@ -319,7 +319,7 @@ class MonMapCard(BaseCard):
         return "&nbsp;".join(r)
 
     @staticmethod
-    def get_objects_summary_met(mos_ids, info_all=False):
+    def get_objects_summary_met(mos_ids, info_all: bool = False):
         kk = {}
         pipeline = []
         name = "service"

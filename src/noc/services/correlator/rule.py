@@ -50,7 +50,7 @@ class VarTransformRule:
             update_oper_status=item.update_oper_status,
         )
 
-    def transform(self, v: dict[str, Any], var_ctx: dict[str, Any]):
+    def transform(self, v: dict[str, Any], var_ctx: dict[str, Any]) -> None:
         """Transform vars"""
         if self.value_type:
             v[self.name] = self.value_type.clean_value(v[self.name])

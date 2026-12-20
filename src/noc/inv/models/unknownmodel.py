@@ -48,7 +48,7 @@ class UnknownModel(Document):
         )
 
     @classmethod
-    def clear_unknown(cls, vendor, part_numbers):
+    def clear_unknown(cls, vendor, part_numbers) -> None:
         cls._get_collection().delete_many(
             {"vendor": {"$in": vendor}, "part_no": {"$in": part_numbers}}
         )

@@ -134,7 +134,7 @@ class ResourcePool(Document):
     def get_lock_name(self):
         return f"rp:{self.id}"
 
-    def get_allocator(self, limit=1, **hints) -> Callable:
+    def get_allocator(self, limit: int = 1, **hints) -> Callable:
         """Return ResourceAllocator method"""
         li = get_locked_items()
         if self.get_lock_name() not in li:
@@ -150,7 +150,7 @@ class ResourcePool(Document):
         return self.allocate
 
     @classmethod
-    def get_metrics(cls, pools: list[ResourcePool]):
+    def get_metrics(cls, pools: list[ResourcePool]) -> None:
         """
         Getting metrics for pools: total, used (by count)
         1. Group by type

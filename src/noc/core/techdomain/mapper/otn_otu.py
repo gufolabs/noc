@@ -50,7 +50,7 @@ class DWDMOTUMapper(BaseMapper):
                 }
             )
 
-        def render_path(path: list[PathItem], forward: bool):
+        def render_path(path: list[PathItem], forward: bool) -> None:
             """
             Append path to map.
 

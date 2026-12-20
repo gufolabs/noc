@@ -142,7 +142,7 @@ class QueryField:
         measure: MeasurementUnits | None = None,
         function: str | Function | None = None,
         metric_type: MetricType | None = None,
-    ):
+    ) -> None:
         self.field: str = field
         if isinstance(function, str):
             self.function = self.function_alias[function]
@@ -195,7 +195,7 @@ class QuerySet:
         self,
         proxy: MetricScopeProxy,
         group_by: tuple[str, ...] | None = None,
-    ):
+    ) -> None:
         """
         # Cached return values
         Attrs:
@@ -298,7 +298,7 @@ class QuerySet:
             f"GROUP BY {', '.join(sorted(group_by))}" if group_by else "",
         )
 
-    def query_metrics(self):
+    def query_metrics(self) -> None:
         """Run build query and fill query_cache result"""
         ch = ch_connection()
         # print("Query metrics", self.requested_fields, self.fields.keys())
@@ -337,7 +337,7 @@ class QuerySet:
     def parse_query(cls, sql: str) -> Self:
         """Build Queryset by SQL Expression"""
 
-    def add_query_field(self, query: QueryField | str, alias: str | None = None):
+    def add_query_field(self, query: QueryField | str, alias: str | None = None) -> None:
         """Add Query field for build request"""
         if isinstance(query, str) and self.is_meta_field(query):
             query = QueryField(field=query)
@@ -441,7 +441,7 @@ class MetricScopeProxy:
         self,
         scope: MetricScope,
         query: str | None = None,
-    ):
+    ) -> None:
         """
         Multiple QuerySet for different group_by query
         Attrs:
@@ -454,7 +454,7 @@ class MetricScopeProxy:
         self.queries: dict[tuple[str, ...] | None, QuerySet] = {}
         self.query_conditions: list[Condition] = []
 
-    def add_conditions(self, conditions: dict[str, Any]):
+    def add_conditions(self, conditions: dict[str, Any]) -> None:
         """Add query condition"""
         # Key conditions, Meta Conditions, Label condition
         for c in conditions:
@@ -558,7 +558,7 @@ class MetricProxy:
         self._scopes[scope.table_name] = msp
         return msp
 
-    def fill_all_scopes(self):
+    def fill_all_scopes(self) -> None:
         """Request all scopes for object"""
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject

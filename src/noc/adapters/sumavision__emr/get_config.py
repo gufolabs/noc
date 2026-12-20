@@ -20,7 +20,7 @@ path_to_temp_files = "/tmp/noc"
 path_to_files = "for_sumavision"
 
 
-def check_path_existence(path):
+def check_path_existence(path) -> None:
     folders = path.split("/")
     path = "/"
     for folder in folders:
@@ -30,7 +30,7 @@ def check_path_existence(path):
                 Path(path).mkdir()
 
 
-def clear_dir(path):
+def clear_dir(path) -> None:
     p = Path(path)
     if not p.exists():
         return

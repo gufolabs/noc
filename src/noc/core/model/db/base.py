@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Autocommit pg database wrapper
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class DatabaseOperations(PGDatabaseOperations):
 class DatabaseWrapper(PGDatabaseWrapper):
     ops_class = DatabaseOperations
 
-    def _savepoint_allowed(self):
+    def _savepoint_allowed(self) -> bool:
         return False
 
     def get_new_connection(self, conn_params):
@@ -51,7 +51,7 @@ class DatabaseWrapper(PGDatabaseWrapper):
         psycopg2.extras.register_default_jsonb(conn_or_curs=connection, loads=lambda x: x)
         return connection
 
-    def init_connection_state(self):
+    def init_connection_state(self) -> None:
         """
         Returns:
             Returned value.
@@ -59,8 +59,8 @@ class DatabaseWrapper(PGDatabaseWrapper):
         self.connection.autocommit = True
         self.connection.set_client_encoding("UTF8")
 
-    def _set_isolation_level(self, level):
+    def _set_isolation_level(self, level) -> None:
         pass
 
-    def _set_autocommit(self, state):
+    def _set_autocommit(self, autocommit) -> None:
         pass

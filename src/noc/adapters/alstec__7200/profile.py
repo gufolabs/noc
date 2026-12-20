@@ -27,7 +27,7 @@ class Alstec7200Profile(BaseProfile):
     terminal_length = 0
     rx_length = re.compile(r"^Terminal length\.+ (?P<length>\d+)", re.MULTILINE)
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         match = self.rx_length.search(script.cli("show terminal length"))
         if int(match.group("length")) != 0:
             self.terminal_length = match.group("length")
@@ -35,7 +35,7 @@ class Alstec7200Profile(BaseProfile):
             script.logger.debug("Disabling CLI Paging...")
             script.cli("terminal length 0")
 
-    def shutdown_session(self, script):
+    def shutdown_session(self, script) -> None:
         if self.terminal_length_changed:
             script.cli(f"terminal length {self.terminal_length}")
 

@@ -168,11 +168,11 @@ class ReportObjectDetailApplication(ExtApplication):
         resource_group=None,
         pool=None,
         segment=None,
-        avail_status=False,
+        avail_status: bool = False,
         columns=None,
         ids=None,
         detail_stat=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
     ):
         def row(row):
             def qe(v):

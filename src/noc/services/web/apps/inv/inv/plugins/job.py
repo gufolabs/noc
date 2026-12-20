@@ -21,7 +21,7 @@ class JobPlugin(InvPlugin):
     js = "NOC.inv.inv.plugins.job.JobPanel"
     required_feature = Feature.JOBS
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
 
     def get_data(self, request: HttpRequest, obj: Object):

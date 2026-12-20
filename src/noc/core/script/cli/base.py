@@ -33,16 +33,16 @@ class BaseCLI:
         # Current error to raise on TimeoutError
         self.timeout_exception_cls = CLIConnectionReset
 
-    def close(self):
+    def close(self) -> None:
         self.script.close_current_session()
         self.close_stream()
 
-    def close_stream(self):
+    def close_stream(self) -> None:
         if self.stream:
             self.logger.debug("Closing stream")
             if self.is_started and self.profile.command_exit:
 
-                async def send_command_exit():
+                async def send_command_exit() -> None:
                     with suppress(Exception):
                         await self.send(smart_bytes(self.profile.command_exit))
 
@@ -53,11 +53,11 @@ class BaseCLI:
     def is_closed(self):
         return not self.stream
 
-    def set_script(self, script):
+    def set_script(self, script) -> None:
         self.script = script
         self.logger = PrefixLoggerAdapter(self.script.logger, self.name)
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         raise NotImplementedError
 
     def set_timeout(
@@ -77,7 +77,7 @@ class BaseCLI:
         """Stream factory. Must be overriden in subclasses."""
         raise NotImplementedError
 
-    async def start_stream(self):
+    async def start_stream(self) -> None:
         self.stream = self.get_stream()
         address = self.script.credentials.get("address")
         self.logger.debug("Connecting %s", address)

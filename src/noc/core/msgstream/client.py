@@ -64,7 +64,7 @@ class MessageStreamClient:
     async def __aenter__(self) -> Self:
         return self
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
         await self.client.close()
 
     async def subscribe(
@@ -106,7 +106,7 @@ class MessageStreamClient:
             wait_for_stream=wait_for_stream,
         )
 
-    async def publish_request(self, req: PublishRequest, wait_for_stream: bool = False):
+    async def publish_request(self, req: PublishRequest, wait_for_stream: bool = False) -> None:
         await self.publish(
             req.data,
             stream=req.stream,

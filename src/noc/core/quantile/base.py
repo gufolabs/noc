@@ -45,7 +45,7 @@ class Stream:
         self.merged = []
         self.merged_width = 0
 
-    def f(self, r, n):
+    def f(self, r, n) -> float:
         """
         Error function invariant
         Args:
@@ -59,7 +59,7 @@ class Stream:
     def _delta(self, r, n):
         return max(int(self.f(r, n)) - 1, 0)
 
-    def insert(self, v):
+    def insert(self, v) -> None:
         """
         Submit value to stream
         Returns:
@@ -71,7 +71,7 @@ class Stream:
         if len(self.samples) >= self.buff_size:
             self.flush()
 
-    def _maybe_sort(self):
+    def _maybe_sort(self) -> None:
         """
         Order samples when necessary
         Returns:
@@ -82,7 +82,7 @@ class Stream:
         self.sorted = True
         self.samples = sorted(self.samples, key=operator.attrgetter("value"))
 
-    def flush(self):
+    def flush(self) -> None:
         """
         Flush unmerged samples into merged stream
         Returns:
@@ -215,7 +215,7 @@ class Stream:
             p = c
         return 0.0
 
-    def reset(self):
+    def reset(self) -> None:
         """
         Reset all data
         Returns:
@@ -317,7 +317,7 @@ class Summary:
         self.next_shift = None
         self.lock = threading.Lock()
 
-    def register(self, value):
+    def register(self, value) -> None:
         """
         Register measured `value` to all slots
         Args:
@@ -343,7 +343,7 @@ class Summary:
             self._maybe_rotate()
             return [self.slots[s + 1].query(q) for s in args]
 
-    def _maybe_rotate(self):
+    def _maybe_rotate(self) -> None:
         """
         Rotate and flush slots when necessary
         Returns:

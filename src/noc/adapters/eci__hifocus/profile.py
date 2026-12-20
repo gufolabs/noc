@@ -37,7 +37,7 @@ class ECIHiFOCuSProfile(BaseProfile):
     # telnet_send_on_connect = "\r"
     # convert_mac = BaseProfile.convert_mac_to_dashed
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         if script.parent is None:
             user = script.credentials.get("user") or ""
             # Add three random chars to begin of `user`
@@ -86,7 +86,7 @@ class ECIHiFOCuSProfile(BaseProfile):
                 continue
             yield self.rx_column_split.split(line)
 
-    def get_boards(self, script, shelf_num=0):
+    def get_boards(self, script, shelf_num: int = 0):
         """
         Parse board table and return active
         Returns:

@@ -35,7 +35,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_cpu_usage(self, metrics):
+    def get_cpu_usage(self, metrics) -> None:
         t = self.snmp.get_tables(
             [
                 "1.3.6.1.4.1.35265.1.29.37.1.2",  # cpuUsr
@@ -69,7 +69,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_memory_usage(self, metrics):
+    def get_memory_usage(self, metrics) -> None:
         mem_real = self.snmp.get("1.3.6.1.4.1.2021.4.5.0", cached=True)  # memTotalReal
         mem_free = self.snmp.get("1.3.6.1.4.1.2021.4.11.0", cached=True)  # memTotalFree
         mem_usage = percent(mem_real - mem_free, mem_real)
@@ -98,7 +98,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_trunk_metrics(self, metrics):
+    def get_trunk_metrics(self, metrics) -> None:
         metric_oid_map = {
             "Telephony | Trunk | Enable": "1.3.6.1.4.1.35265.1.29.46.1.1.4",
             "Telephony | Trunk | Capacity": "1.3.6.1.4.1.35265.1.29.46.1.1.5",

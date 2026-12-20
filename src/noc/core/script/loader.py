@@ -74,7 +74,7 @@ class ScriptLoader(BaseLoader):
                 self.scripts[name] = script
             return script
 
-    def reload(self):
+    def reload(self) -> None:
         """Reset script cache and release all modules"""
         with self.lock:
             self.logger.info("Reloading scripts")
@@ -87,7 +87,7 @@ class ScriptLoader(BaseLoader):
     def is_valid_name(self, name):
         return ".." not in name
 
-    def find_scripts(self):
+    def find_scripts(self) -> None:
         """Scan all available scripts"""
         ns = set()
         # Scan generic scripts for `requires` dependencies

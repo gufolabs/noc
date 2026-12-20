@@ -110,7 +110,7 @@ class ReportMetricsDetailApplication(ExtApplication):
         administrative_domain=None,
         columns=None,
         o_format=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
         **kwargs,
     ):
         map_table = {

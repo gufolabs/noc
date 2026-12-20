@@ -58,7 +58,7 @@ class PrefixAccess(NOCModel):
             f"{self.user.username}: {self.vrf.name}({self.afi}): {self.prefix}: {', '.join(perms)}"
         )
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Field validation
         """
@@ -114,7 +114,7 @@ class PrefixAccess(NOCModel):
         )
 
     @classmethod
-    def read_Q(cls, user, field="prefix", table=""):
+    def read_Q(cls, user, field: str = "prefix", table: str = ""):
         """
         Returns django Q with read restrictions.
         Q can be applied to prefix

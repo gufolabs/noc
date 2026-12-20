@@ -207,7 +207,7 @@ def send_message(
     headers: dict[str, bytes] | None,
     sharding_key: int = 0,
     fwd_to: str | None = None,
-):
+) -> None:
     """
     Build message and schedule to send to mx service
 
@@ -243,7 +243,7 @@ def send_notification(
     notification_method: str = "mail",
     fwd_to: str | None = None,
     **kwargs,
-):
+) -> None:
     """
     Send notification to notification_group ot address
     Attrs:

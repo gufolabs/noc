@@ -202,7 +202,7 @@ class RTSPBase(BaseCLI):
             self.buffer += r
             return r
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         if self.profile.shutdown_session:
             self.logger.debug("Shutdown session")
             self.profile.shutdown_session(self.script)

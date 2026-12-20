@@ -16,11 +16,11 @@ from .mac import MACDiscoveryCheck
 class SegmentDiscoveryJob(MODiscoveryJob):
     model = NetworkSegment
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         with Span(sample=0):
             MACDiscoveryCheck(self).run()
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
     def get_interval(self):

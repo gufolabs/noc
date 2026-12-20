@@ -19,7 +19,7 @@ ext_map = {
 }
 
 
-def fix():
+def fix() -> None:
     root = Path(config.path.etl_import)
     if not root.exists():
         return  # Nothing to convert

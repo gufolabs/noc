@@ -10,14 +10,14 @@ from noc.config import config
 from noc.core.defer import call_later
 
 
-def schedule_discovery(event, managed_object):
+def schedule_discovery(event, managed_object) -> None:
     """
     Reschedule discovery processes
     """
     managed_object.run_discovery(config.correlator.discovery_delay)
 
 
-def schedule_discovery_config(event, managed_object):
+def schedule_discovery_config(event, managed_object) -> None:
     """
     Reschedule discovery config processes
     """
@@ -32,7 +32,7 @@ def schedule_discovery_config(event, managed_object):
     )
 
 
-def on_system_start(event, managed_object):
+def on_system_start(event, managed_object) -> None:
     """
     Called when reboot detected
     """
@@ -42,7 +42,7 @@ def on_system_start(event, managed_object):
         )
 
 
-def on_config_change(event, managed_object):
+def on_config_change(event, managed_object) -> None:
     """
     Called when config change detected
     """

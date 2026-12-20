@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # mx service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class MXService(BaseService):
         self.slot_number = 0
         self.total_slots = 0
 
-    async def init_api(self):
+    async def init_api(self) -> None:
         # Postpone initialization process until config datastream is fully processed
         self.ready_event = asyncio.Event()
         self.router = Router()

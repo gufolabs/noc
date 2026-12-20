@@ -32,14 +32,14 @@ class Script(GetMetricsScript):
     }
 
     @metrics(["CPU | Load | 1min"], volatile=False, access="C")  # CLI version
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         v = self.cli("show process cpu")
         v = parse_table(v)
         if v:
             self.set_metric(id=("CPU | Load | 1min", None), value=float(v[-1][-1][:-1]))
 
     @metrics(["Memory | Load | 1min"], volatile=False, access="C")  # CLI version
-    def get_memory_metrics(self, metrics):
+    def get_memory_metrics(self, metrics) -> None:
         try:
             v = self.cli("show resources")
         except self.CLISyntaxError:
@@ -66,7 +66,7 @@ class Script(GetMetricsScript):
         matcher="is_builtin_controller",
         access="C",  # CLI version
     )
-    def get_interface_metrics(self, metrics):
+    def get_interface_metrics(self, metrics) -> None:
         v = self.cli("show box-shso counters")
         v = self.profile.parse_kv_out(v)
         metric_map = {
@@ -92,7 +92,7 @@ class Script(GetMetricsScript):
         matcher="is_builtin_controller",
         access="C",  # CLI version
     )
-    def get_boxshso_metrics(self, metrics):
+    def get_boxshso_metrics(self, metrics) -> None:
         modules = {
             "black_box": "show box-shso bb",
             "battery_pack": "show box-shso bp",

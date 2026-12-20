@@ -28,7 +28,7 @@ class IOLoopContext:
             asyncio._set_running_loop(None)
         return self.new_loop
 
-    def drop_context(self):
+    def drop_context(self) -> None:
         loop = self.new_loop
         try:
             # Cancel all tasks
@@ -51,7 +51,7 @@ class IOLoopContext:
     def __enter__(self):
         return self.get_context()
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         self.drop_context()
 
 

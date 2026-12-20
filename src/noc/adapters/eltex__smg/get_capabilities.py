@@ -13,5 +13,5 @@ class Script(GetCapabilitiesScript):
     name = "Eltex.SMG.get_capabilities"
     cache = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Network | SMG"] = True

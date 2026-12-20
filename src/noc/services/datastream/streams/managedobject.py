@@ -100,7 +100,7 @@ class ManagedObjectDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_project(mo: ManagedObject, r):
+    def _apply_project(mo: ManagedObject, r) -> None:
         if not mo.project:
             return
         r["project"] = {"code": str(mo.project.code), "name": qs(mo.project.name)}
@@ -112,18 +112,18 @@ class ManagedObjectDataStream(DataStream):
             r["project"]["remote_id"] = mo.project.remote_id
 
     @staticmethod
-    def _apply_pool(mo, r):
+    def _apply_pool(mo, r) -> None:
         if mo.pool:
             r["pool"] = mo.pool.name
 
     @staticmethod
-    def _apply_remote_system(mo: ManagedObject, r):
+    def _apply_remote_system(mo: ManagedObject, r) -> None:
         if mo.remote_system:
             r["remote_system"] = {"id": str(mo.remote_system.id), "name": qs(mo.remote_system.name)}
             r["remote_id"] = mo.remote_id
 
     @staticmethod
-    def _apply_version(mo: ManagedObject, r):
+    def _apply_version(mo: ManagedObject, r) -> None:
         if mo.vendor:
             r["vendor"] = qs(mo.vendor.name)
             if mo.platform:
@@ -132,7 +132,7 @@ class ManagedObjectDataStream(DataStream):
             r["version"] = qs(mo.version.version)
 
     @staticmethod
-    def _apply_segment(mo: ManagedObject, r):
+    def _apply_segment(mo: ManagedObject, r) -> None:
         if not mo.segment:
             return
         r["segment"] = {"id": str(mo.segment.id), "name": qs(mo.segment.name)}
@@ -144,7 +144,7 @@ class ManagedObjectDataStream(DataStream):
             r["segment"]["remote_id"] = mo.segment.remote_id
 
     @staticmethod
-    def _apply_administrative_domain(mo: ManagedObject, r):
+    def _apply_administrative_domain(mo: ManagedObject, r) -> None:
         if not mo.administrative_domain:
             return
         r["administrative_domain"] = {
@@ -159,7 +159,7 @@ class ManagedObjectDataStream(DataStream):
             r["administrative_domain"]["remote_id"] = mo.administrative_domain.remote_id
 
     @staticmethod
-    def _apply_object_profile(mo: ManagedObject, r):
+    def _apply_object_profile(mo: ManagedObject, r) -> None:
         # Object profile
         r["object_profile"] = {
             "id": str(mo.object_profile.id),
@@ -181,7 +181,7 @@ class ManagedObjectDataStream(DataStream):
             r["object_profile"]["remote_id"] = mo.object_profile.remote_id
 
     @staticmethod
-    def _apply_caps(mo: ManagedObject, r):
+    def _apply_caps(mo: ManagedObject, r) -> None:
         # Get caps
         cdata = mo.get_caps()
         if not cdata:
@@ -190,7 +190,7 @@ class ManagedObjectDataStream(DataStream):
         r["capabilities"] = caps
 
     @staticmethod
-    def _apply_forwarding_instances(mo: ManagedObject, r):
+    def _apply_forwarding_instances(mo: ManagedObject, r) -> None:
         instances = sorted(
             ForwardingInstance._get_collection().find({"managed_object": mo.id}),
             key=operator.itemgetter("name"),
@@ -223,7 +223,7 @@ class ManagedObjectDataStream(DataStream):
         r["forwarding_instances"] = result
 
     @staticmethod
-    def _apply_interfaces(mo: ManagedObject, r):
+    def _apply_interfaces(mo: ManagedObject, r) -> None:
         # id -> (object id, name)
         ifcache = {}
         # Get interfaces
@@ -354,7 +354,7 @@ class ManagedObjectDataStream(DataStream):
         return {"id": str(profile.id), "name": qs(profile.name)}
 
     @staticmethod
-    def _apply_chassis_id(mo: ManagedObject, r):
+    def _apply_chassis_id(mo: ManagedObject, r) -> None:
         di: DiscoveryID = DiscoveryID.objects.filter(object=mo.id).first()
         if not di:
             return
@@ -371,7 +371,7 @@ class ManagedObjectDataStream(DataStream):
             r["chassis_id"] = rr
 
     @staticmethod
-    def _apply_resource_groups(mo: ManagedObject, r):
+    def _apply_resource_groups(mo: ManagedObject, r) -> None:
         if mo.effective_service_groups:
             r["service_groups"] = ManagedObjectDataStream._get_resource_groups(
                 mo.effective_service_groups, mo.static_service_groups
@@ -399,7 +399,7 @@ class ManagedObjectDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_asset(mo: ManagedObject, r):
+    def _apply_asset(mo: ManagedObject, r) -> None:
         asset = [ManagedObjectDataStream._get_asset(o) for o in mo.get_inventory()]
         if not asset:
             return
@@ -463,14 +463,14 @@ class ManagedObjectDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_config(mo: ManagedObject, r):
+    def _apply_config(mo: ManagedObject, r) -> None:
         rev = mo.config.get_last_revision()
         if not rev:
             return
         r["config"] = {"revision": str(rev.id), "size": rev.length, "updated": rev.ts.isoformat()}
 
     @staticmethod
-    def _apply_service(iface, svc_id, services):
+    def _apply_service(iface, svc_id, services) -> None:
         svc = services.get(svc_id)
         if not svc:
             return

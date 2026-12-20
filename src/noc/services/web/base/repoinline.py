@@ -11,7 +11,7 @@ from django.http import Http404
 
 
 class RepoInline:
-    def __init__(self, field, access="read") -> None:
+    def __init__(self, field, access: str = "read") -> None:
         self.field = field
         self.app = None
         self.parent_model = None
@@ -19,7 +19,7 @@ class RepoInline:
         self.check_access = None
         self.logger = None
 
-    def contribute_to_class(self, app, name):
+    def contribute_to_class(self, app, name) -> None:
         # Get last revision
         app.add_view(
             f"api_{name}_get",
@@ -66,7 +66,7 @@ class RepoInline:
             api=True,
         )
 
-    def set_app(self, app):
+    def set_app(self, app) -> None:
         self.app = app
         self.logger = app.logger
         self.parent_model = self.app.model

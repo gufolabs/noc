@@ -61,7 +61,7 @@ class MetricConfig:
         oid=None,
         ifindex=None,
         service=None,
-    ):
+    ) -> None:
         self.id: int = id
         self.metric: str = metric
         self.labels: list[str] = labels
@@ -105,7 +105,7 @@ _mt_seq = itertools.count(0)
 
 
 def metrics(
-    metrics, has_script=None, has_capability=None, matcher=None, access=None, volatile=True
+    metrics, has_script=None, has_capability=None, matcher=None, access=None, volatile: bool = True
 ):
     """
     Decorator to use inside get_metrics script to denote functions
@@ -188,7 +188,7 @@ class MetricScriptBase(type):
         return m
 
     @classmethod
-    def apply_snmp_rules(mcs, script):
+    def apply_snmp_rules(mcs, script) -> None:
         """
         Initialize SNMP rules from JSON
         Args:
@@ -237,7 +237,7 @@ class MetricScriptBase(type):
                 yield entry
 
     @classmethod
-    def apply_snmp_rules_from_json(mcs, script, path: Path):
+    def apply_snmp_rules_from_json(mcs, script, path: Path) -> None:
         data = path.read_text(encoding="utf-8")
         try:
             data = orjson.loads(data)
@@ -260,7 +260,7 @@ class MetricScriptBase(type):
         Generate SNMP handler for @metrics
         """
 
-        def f(self, metrics):
+        def f(self, metrics) -> None:
             self.schedule_snmp_oids(rule, metric, metrics)
 
         fn = mcs.get_snmp_handler_name(metric)
@@ -546,13 +546,13 @@ class Script(BaseScript, metaclass=MetricScriptBase):
                 if h.mt_access == sec and is_applicable(h):
                     yield h
 
-    def collect_profile_metrics(self, metrics):
+    def collect_profile_metrics(self, metrics) -> None:
         """
         Profile extension for very custom logic
         """
         # pylint: disable=unnecessary-pass
 
-    def schedule_snmp_oids(self, rule, metric, metrics):
+    def schedule_snmp_oids(self, rule, metric, metrics) -> None:
         """
         Schedule SNMP oid collection for given metrics.
         Used as partial function to build @metrics handler
@@ -577,7 +577,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
                 # Mark as seen to stop further processing
                 self.seen_ids.add(m.id)
 
-    def collect_snmp_metrics(self):
+    def collect_snmp_metrics(self) -> None:
         """
         Collect all scheduled SNMP metrics
         """
@@ -672,7 +672,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         sla_probe: int | None = None,
         cpe: int | None = None,
         service: int | None = None,
-    ):
+    ) -> None:
         """
         Append metric to output
             Opaque id, as in request.
@@ -769,7 +769,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         volatile=False,
         access="S",
     )
-    def get_interface_lastchange(self, metrics):
+    def get_interface_lastchange(self, metrics) -> None:
         uptime = self.snmp.get("1.3.6.1.2.1.1.3.0")
         oids = {mib["IF-MIB::ifLastChange", str(m.ifindex)]: m for m in metrics if m.ifindex}
         result = self.snmp.get_chunked(
@@ -790,7 +790,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
 
     SENSOR_OID_SCALE: dict[str, int | Callable[..., float]] = {}  # oid -> scale
 
-    def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect sensor metrics method. Configured by profile
         """
@@ -813,12 +813,12 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             except Exception:
                 continue
 
-    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect for SLA metrics method. Replaced by profile
         """
 
-    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect for CPE metrics method. Replaced by profile
         """

@@ -96,7 +96,7 @@ class DiagnosticItem(BaseModel):
         """Detect item changed"""
         return self.is_dirty
 
-    def reset_changed(self):
+    def reset_changed(self) -> None:
         """Reset changed flag"""
         self.is_dirty = False
 

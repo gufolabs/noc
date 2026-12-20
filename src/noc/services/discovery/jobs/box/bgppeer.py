@@ -56,7 +56,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
       Match("virtual-router", vr, "forwarding-instance", instance, "protocols", "bgp", "neighbors", peer, "export-filter", export_filter_name)
     ) and Group("vr", "instance", "peer")"""
 
-    def handler(self):
+    def handler(self) -> None:
         peers = self.get_bgp_peer()
         if peers is None:
             return
@@ -80,7 +80,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
                 r[(local_as, p.remote_address)] = p
         return r
 
-    def sync_peers(self, peers: dict[tuple[AS, IP], DiscoveredPeer]):
+    def sync_peers(self, peers: dict[tuple[AS, IP], DiscoveredPeer]) -> None:
         """
         Apply Peers to database
         Attrs:
@@ -97,7 +97,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
             else:
                 self.create_bgp_peer(las, peers[las, remote_ip])
 
-    def apply_bgp_peer_changes(self, peer: Peer, discovered_peer: DiscoveredPeer):
+    def apply_bgp_peer_changes(self, peer: Peer, discovered_peer: DiscoveredPeer) -> None:
         """Apply BGP Peer changes and send signals"""
         changes = []
         if peer.remote_asn != discovered_peer.remote_as:
@@ -126,7 +126,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
             peer.fire_event("down")
         peer.fire_event("seen")
 
-    def create_bgp_peer(self, local_as: AS, peer: DiscoveredPeer):
+    def create_bgp_peer(self, local_as: AS, peer: DiscoveredPeer) -> None:
         """Create Peer on Database"""
         now = dt.datetime.now().replace(microsecond=0)
         p = Peer(
@@ -188,7 +188,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
     def get_policy(self) -> str:
         return self.object.object_profile.bgpeer_discovery_policy
 
-    def get_data_from_script(self):
+    def get_data_from_script(self) -> None:
         """Not implemented for BGP Discovery"""
 
     def get_data_from_confdb(self) -> list[dict[str, Any]] | None:

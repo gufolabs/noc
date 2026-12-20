@@ -208,7 +208,7 @@ class ClassifierService(BaseService):
             async_cursor=config.classifier.allowed_async_cursor,
         )
 
-    async def get_event_rules_mappings(self):
+    async def get_event_rules_mappings(self) -> None:
         """Subscribe and track datastream changes"""
         # Register RPC aliases
         client = EventRuleDataStreamClient("cfgeventrules", service=self)
@@ -225,7 +225,7 @@ class ClassifierService(BaseService):
                 self.logger.info("Failed to get Event Classification Rules: %s", e)
                 await asyncio.sleep(1)
 
-    async def get_event_config_mappings(self):
+    async def get_event_config_mappings(self) -> None:
         """Subscribe and track datastream changes"""
         # Register RPC aliases
         client = EventConfigDataStreamClient("cfgevent", service=self)
@@ -242,7 +242,7 @@ class ClassifierService(BaseService):
                 self.logger.info("Failed to get Event Configs: %s", e)
                 await asyncio.sleep(1)
 
-    async def get_object_mappings(self):
+    async def get_object_mappings(self) -> None:
         """
         Coroutine to request object mappings
         """
@@ -261,7 +261,7 @@ class ClassifierService(BaseService):
                 self.logger.info("Failed to get object mappings: %s", e)
                 await asyncio.sleep(1)
 
-    def load_link_action(self):
+    def load_link_action(self) -> None:
         self.default_link_action = None
         if config.classifier.default_interface_profile:
             p = InterfaceProfile.objects.filter(
@@ -271,7 +271,7 @@ class ClassifierService(BaseService):
                 self.logger.info("Setting default link event action to %s", p.link_events)
                 self.default_link_action = p.link_events
 
-    async def load_event_configs(self):
+    async def load_event_configs(self) -> None:
         for ec in EventClass.objects.filter():
             await self.update_config(EventClass.get_event_config(ec))
         self.logger.info("Loading configs: %s", self.add_configs)
@@ -282,7 +282,7 @@ class ClassifierService(BaseService):
         event_config: EventConfig,
         resolved_vars: dict[str, Any],
         mo: ManagedObject | None,
-    ):
+    ) -> None:
         """
         Send event message to MX service
         Args:
@@ -332,7 +332,7 @@ class ClassifierService(BaseService):
         event_config: EventConfig,
         message: str,
         managed_object: ManagedObject | None = None,
-    ):
+    ) -> None:
         """
         Register Event log
         Args:
@@ -450,7 +450,7 @@ class ClassifierService(BaseService):
             metrics[EventMetrics.CR_CLASSIFIED] += 1
         return EventAction.LOG, event_config, r_vars
 
-    async def dispose_event(self, event: Event, mo: ManagedObject):
+    async def dispose_event(self, event: Event, mo: ManagedObject) -> None:
         """
         Register Alarm
         Args:
@@ -486,7 +486,7 @@ class ClassifierService(BaseService):
         )
         metrics[EventMetrics.CR_DISPOSED] += 1
 
-    async def dispose_reference(self, event: Event):
+    async def dispose_reference(self, event: Event) -> None:
         """Raise alarm by reference string"""
         self.logger.info(
             "[%s|%s|%s] Disposing by reference",
@@ -633,7 +633,7 @@ class ClassifierService(BaseService):
             mo = ManagedObject.get_by_id(int(target.id))
         return mo
 
-    async def on_event(self, msg: Message):
+    async def on_event(self, msg: Message) -> None:
         # Process Span (trace)
         # Decode message
         try:
@@ -769,7 +769,7 @@ class ClassifierService(BaseService):
         elif e_action == EventAction.DISPOSITION:
             await self.dispose_reference(event)
 
-    async def report(self):
+    async def report(self) -> None:
         t = perf_counter()
         if self.last_ts:
             r = []
@@ -820,7 +820,7 @@ class ClassifierService(BaseService):
         resolved_vars: dict[str, Any],
         mo: ManagedObject | None = None,
         error: str | None = None,
-    ):
+    ) -> None:
         """
         Send Event to Clickhouse (Archive)
         Args:
@@ -943,14 +943,14 @@ class ClassifierService(BaseService):
         self.event_config_ready.set()
         self.logger.info("%d Event Configs has been loaded", self.add_configs)
 
-    async def update_source(self, data):
+    async def update_source(self, data) -> None:
         changed = self.source_lookup.update_source(data)
         # Update metrics
         if changed:
             metrics["sources_changed"] += 1
             self.add_sources += 1
 
-    async def delete_source(self, id):
+    async def delete_source(self, id) -> None:
         changed = self.source_lookup.delete_source(id)
         if changed:
             metrics["sources_deleted"] += 1

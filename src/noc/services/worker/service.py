@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # worker service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ class WorkerService(BaseService):
         self.slot_number, self.total_slots = await self.acquire_slot()
         await self.subscribe_stream("jobs", self.slot_number, self.on_job, async_cursor=True)
 
-    async def on_job(self, msg: Message):
+    async def on_job(self, msg: Message) -> None:
         self.logger.debug("[%s|%s] New job", msg.partition, msg.offset)
         metrics["jobs_received"] += 1
         # Decode job

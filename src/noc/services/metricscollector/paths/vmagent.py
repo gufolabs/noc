@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # send endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -158,7 +158,7 @@ class VMAgentAPI:
             )
         return JSONResponse({}, status_code=200)
 
-    def setup_endpoints(self):
+    def setup_endpoints(self) -> None:
         self.router.add_api_route(
             path=f"/api/{self.api_name}/vmagent/send",
             endpoint=self.send,

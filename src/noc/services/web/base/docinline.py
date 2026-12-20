@@ -84,7 +84,7 @@ class DocInline:
             if callable(h):
                 self.custom_fields[fn[6:]] = h
 
-    def contribute_to_class(self, app, name):
+    def contribute_to_class(self, app, name) -> None:
         # Add List handler
         app.add_view(
             f"api_{name}_list",
@@ -131,7 +131,7 @@ class DocInline:
             api=True,
         )
 
-    def set_app(self, app):
+    def set_app(self, app) -> None:
         self.app = app
         self.logger = app.logger
         self.parent_model = self.app.model

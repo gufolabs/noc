@@ -36,7 +36,7 @@ class DB:
             self.execute("SELECT COUNT(*) FROM pg_class WHERE relname=%s", [table_name])[0][0]
         )
 
-    def create_table(self, table_name, fields):
+    def create_table(self, table_name, fields) -> None:
         assert len(table_name) <= self.MAX_NAME_LENGTH, "Too long table name"
         columns = [self.column_sql(table_name, field_name, field) for field_name, field in fields]
         self.execute(
@@ -44,7 +44,7 @@ class DB:
         )
         self.execute_deferred_sql()
 
-    def delete_table(self, table_name, cascade=True):
+    def delete_table(self, table_name, cascade: bool = True) -> None:
         tn = self.quote_name(table_name)
         if cascade:
             self.execute(f"DROP TABLE {tn} CASCADE;")
@@ -70,16 +70,16 @@ class DB:
             [table_name, name],
         )[0][0]
 
-    def add_column(self, table_name, name, field):
+    def add_column(self, table_name, name, field) -> None:
         sql = f"ALTER TABLE {self.quote_name(table_name)} ADD COLUMN {self.column_sql(table_name, name, field)};"
         self.execute(sql)
         self.execute_deferred_sql()
 
-    def delete_column(self, table_name, field_name):
+    def delete_column(self, table_name, field_name) -> None:
         sql = f"ALTER TABLE {self.quote_name(table_name)} DROP COLUMN {self.quote_name(field_name)} CASCADE;"
         self.execute(sql)
 
-    def rename_column(self, table_name, old, new):
+    def rename_column(self, table_name, old, new) -> None:
         if old == new:
             return
         sql = f"ALTER TABLE {self.quote_name(table_name)} RENAME COLUMN {self.quote_name(old)} TO {self.quote_name(new)};"
@@ -103,7 +103,7 @@ class DB:
         except DatabaseError:
             return []
 
-    def create_index(self, table_name, column_names, unique=False):
+    def create_index(self, table_name, column_names, unique: bool = False) -> None:
         if not column_names:
             return
         # Generate index name
@@ -129,7 +129,7 @@ class DB:
         self,
         model_name,
         db_table,
-        pk_field_name="id",
+        pk_field_name: str = "id",
         pk_field_type=AutoField,
         pk_field_args=None,
         pk_field_kwargs=None,
@@ -169,7 +169,9 @@ class DB:
         MockModel._meta = MockOptions(MockModel)
         return MockModel
 
-    def column_sql(self, table_name, field_name, field, with_name=True, field_prepared=False):
+    def column_sql(
+        self, table_name, field_name, field, with_name: bool = True, field_prepared: bool = False
+    ):
         """
         Create the SQL snippet for a column.
         """
@@ -242,7 +244,7 @@ class DB:
         {connection.ops.deferrable_sql()}
         """
 
-    def execute_deferred_sql(self):
+    def execute_deferred_sql(self) -> None:
         for sql in self.deferred_sql:
             self.execute(sql)
         self.deferred_sql = []

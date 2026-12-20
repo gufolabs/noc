@@ -14,7 +14,7 @@ from .base import BaseApplicator
 
 
 class InterfaceDiscoveryApplicator(BaseApplicator):
-    def apply(self):
+    def apply(self) -> None:
         self.confdb.insert_bulk(self.iter_interfaces_discovery())
         self.confdb.insert_bulk(self.iter_subinterfaces_discovery())
 

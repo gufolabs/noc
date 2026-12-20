@@ -180,7 +180,7 @@ class Peer(NOCModel):
         if config.datastream.enable_peer:
             yield "peer", self.id
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         if self.import_filter_name is not None and not self.import_filter_name.strip():
             self.import_filter_name = None
         if self.export_filter_name is not None and not self.export_filter_name.strip():
@@ -290,14 +290,14 @@ class Peer(NOCModel):
         if peer:
             return Peer.get_peer(peer)
 
-    def touch_rpsl(self):
+    def touch_rpsl(self) -> None:
         c_rpsl = self.rpsl.read()
         n_rpsl = self.get_rpsl()
         if c_rpsl == n_rpsl:
             return  # Not changed
         self.rpsl.write(n_rpsl)
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.peering_point:
             self.touch_rpsl()
 
@@ -318,7 +318,7 @@ class Peer(NOCModel):
         if si:
             return si.managed_object
 
-    def set_oper_status(self, status: BGPState, timestamp: dt.datetime | None = None):
+    def set_oper_status(self, status: BGPState, timestamp: dt.datetime | None = None) -> None:
         """
         Set Operational Status for Service
         Args:

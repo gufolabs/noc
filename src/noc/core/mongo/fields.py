@@ -48,7 +48,7 @@ class PlainReferenceField(BaseField):
     def dereference_uncached(self, value):
         return self.document_type.objects.filter(pk=value).first()
 
-    def set_dereference(self):
+    def set_dereference(self) -> None:
         if hasattr(self.document_type, "get_by_id"):
             self.dereference = self.dereference_cached
         else:
@@ -109,7 +109,7 @@ class PlainReferenceField(BaseField):
             return None
         return self.to_mongo(value)
 
-    def set_cache(self, ttl=None):
+    def set_cache(self, ttl=None) -> None:
         self.ttl = ttl
 
 
@@ -186,7 +186,7 @@ class ForeignKeyField(BaseField):
             return o[0]
         return None
 
-    def set_dereference(self):
+    def set_dereference(self) -> None:
         if hasattr(self.document_type, "get_by_id"):
             self.dereference = self.dereference_cached
         else:
@@ -210,7 +210,7 @@ class ForeignKeyField(BaseField):
             raise ValidationError(msg)
         return value
 
-    def __set__(self, instance, value):
+    def __set__(self, instance, value) -> None:
         if not value:
             value = None
         elif isinstance(value, str):
@@ -228,7 +228,7 @@ class ForeignKeyField(BaseField):
             id_ = document
         return id_
 
-    def lookup_member(self, name):
+    def lookup_member(self, name) -> None:
         return None
 
     def prepare_query_value(self, op, value):

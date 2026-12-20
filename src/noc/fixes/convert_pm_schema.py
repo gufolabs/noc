@@ -38,7 +38,7 @@ MIGRATE_CHUNK = 30
 client: ClickhouseClient | None = None
 
 
-def fix():
+def fix() -> None:
     global client
     client = connection()
     if CH_REPLICAS:

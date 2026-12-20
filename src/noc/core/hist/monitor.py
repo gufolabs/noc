@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Internal monitoring metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ def get_hist(*args):
     return hist
 
 
-def apply_hists(d):
+def apply_hists(d) -> None:
     """
     Apply histogram values to dict d
     Args:

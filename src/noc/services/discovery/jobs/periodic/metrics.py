@@ -36,7 +36,7 @@ class MetricsCheck(DiscoveryCheck):
 
     SLA_CAPS = ["Cisco | IP | SLA | Probes"]
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Collecting metrics")
         # Build get_metrics input parameters
         metrics: list[dict[str, Any]] = []

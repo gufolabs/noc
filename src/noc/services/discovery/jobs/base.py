@@ -78,7 +78,7 @@ class MODiscoveryJob(PeriodicJob):
         # Additional artefacts can be passed between checks in one session
         self.artefacts = {}
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         if self.check_timings:
             self.logger.info(
                 "Timings: %s",
@@ -118,10 +118,10 @@ class MODiscoveryJob(PeriodicJob):
             upsert=True,
         )
 
-    def get_running_policy(self):
+    def get_running_policy(self) -> None:
         raise NotImplementedError
 
-    def can_run(self):
+    def can_run(self) -> bool:
         # Check object is managed
         if (
             Interaction.BoxDiscovery not in self.object.interactions
@@ -146,7 +146,7 @@ class MODiscoveryJob(PeriodicJob):
         fatal: bool = False,
         diagnostic: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """
         Set discovery problem
         Args:
@@ -187,7 +187,7 @@ class MODiscoveryJob(PeriodicJob):
         if fatal:
             self.has_fatal_error = True
 
-    def set_fatal_error(self):
+    def set_fatal_error(self) -> None:
         self.has_fatal_error = True
 
     def get_caps(self):
@@ -198,7 +198,7 @@ class MODiscoveryJob(PeriodicJob):
             self.caps = self.object.get_caps()
         return self.caps
 
-    def update_caps(self, caps, source, scope: str | None = None):
+    def update_caps(self, caps, source, scope: str | None = None) -> None:
         self.caps = self.object.update_caps(caps, source=source, scope=scope, logger=self.logger)
 
     def allow_sessions(self):
@@ -222,7 +222,7 @@ class MODiscoveryJob(PeriodicJob):
             r.add(dc.diagnostic)
         return r
 
-    def update_diagnostics(self, problems: list[ProblemItem]):
+    def update_diagnostics(self, problems: list[ProblemItem]) -> None:
         """
         Syn problems to object diagnostic statuses
         """
@@ -254,7 +254,7 @@ class MODiscoveryJob(PeriodicJob):
         problems: list[ProblemItem],
         group_cls: str | None = None,
         group_reference: str | None = None,
-    ):
+    ) -> None:
         """
         Sync problems to alarm and use active_problems context variable
         for check active alarm group.
@@ -336,16 +336,16 @@ class MODiscoveryJob(PeriodicJob):
 
         return not (not prev_status and not current_status)
 
-    def can_update_alarms(self):
+    def can_update_alarms(self) -> bool:
         return False
 
-    def get_fatal_alarm_weight(self):
+    def get_fatal_alarm_weight(self) -> int:
         return 1
 
-    def get_alarm_weight(self):
+    def get_alarm_weight(self) -> int:
         return 1
 
-    def set_artefact(self, name, value=None):
+    def set_artefact(self, name, value=None) -> None:
         """
         Set artefact (opaque structure to be passed to following checks)
         Args:
@@ -433,7 +433,7 @@ class DiscoveryCheck:
     def get_caps(self):
         return self.job.get_caps()
 
-    def update_caps(self, caps, source, scope: str | None = None):
+    def update_caps(self, caps, source, scope: str | None = None) -> None:
         self.job.update_caps(caps, source, scope=scope)
 
     def has_capability(self, cap):
@@ -442,7 +442,7 @@ class DiscoveryCheck:
     def has_any_capability(self, caps):
         return any(self.has_capability(c) for c in caps)
 
-    def has_required_capabilities(self):
+    def has_required_capabilities(self) -> bool:
         if not self.required_capabilities:
             return True
         caps = self.get_caps()
@@ -456,7 +456,7 @@ class DiscoveryCheck:
                 return False
         return True
 
-    def has_required_artefacts(self):
+    def has_required_artefacts(self) -> bool:
         if not self.required_artefacts:
             return True
         for ra in self.required_artefacts:
@@ -465,7 +465,7 @@ class DiscoveryCheck:
                 return False
         return True
 
-    def run(self):
+    def run(self) -> None:
         if not self.is_enabled():
             self.logger.info("Check is disabled. Skipping")
             return
@@ -510,7 +510,7 @@ class DiscoveryCheck:
                 error_report(logger=self.logger)
                 span.set_error_from_exc(e)
 
-    def handler(self):
+    def handler(self) -> None:
         pass
 
     @staticmethod
@@ -585,7 +585,7 @@ class DiscoveryCheck:
             obj.update_caps(caps, source="discovery", bulk=bulk)  # scope Discovery Scope
         return changes
 
-    def log_changes(self, msg: str, changes: list[tuple[str, Any]]):
+    def log_changes(self, msg: str, changes: list[tuple[str, Any]]) -> None:
         """
         Log changes
         Args:
@@ -649,7 +649,7 @@ class DiscoveryCheck:
             self.if_ip_cache[key] = li
         return self.if_ip_cache[key]
 
-    def set_interface(self, name, iface):
+    def set_interface(self, name, iface) -> None:
         """
         Fill interface cache
         """
@@ -672,7 +672,7 @@ class DiscoveryCheck:
             self.profile_cache[name] = p
         return self.profile_cache[name]
 
-    def clear_links(self):
+    def clear_links(self) -> None:
         """
         Clear all object's links
         """
@@ -696,7 +696,7 @@ class DiscoveryCheck:
         fatal: bool = False,
         diagnostic: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """
         Set discovery problem
         Args:
@@ -719,7 +719,7 @@ class DiscoveryCheck:
             **kwargs,
         )
 
-    def set_artefact(self, name, value=None):
+    def set_artefact(self, name, value=None) -> None:
         """
         Set artefact (opaque structure to be passed to following checks)
         Args:
@@ -748,7 +748,7 @@ class DiscoveryCheck:
         """
         return self.job.has_artefact(name)
 
-    def invalidate_neighbor_cache(self, obj=None):
+    def invalidate_neighbor_cache(self, obj=None) -> None:
         """
         Reset cached neighbors for object.
 
@@ -794,7 +794,7 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
         self.interface_aliases = {}  # (object, alias) -> port name
         self._own_mac_check_cache = {}
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking %s topology", self.name)
         # Check object has interfaces
         if not self.has_capability("DB | Interfaces"):
@@ -1371,7 +1371,7 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
             remote_interface,
         )
 
-    def reject_link(self, local_object, local_interface, remote_object, remote_interface):
+    def reject_link(self, local_object, local_interface, remote_object, remote_interface) -> None:
         self.logger.info(
             "Reject link: %s:%s -- %s:%s",
             local_object,
@@ -1542,7 +1542,7 @@ class TopologyDiscoveryCheck(DiscoveryCheck):
         # mo2 is in upper segment, use remote segment policy
         return mo2.segment.profile.is_preferable_method(self.name, link.discovery_method)
 
-    def set_interface_alias(self, object, interface_name, alias):
+    def set_interface_alias(self, object, interface_name, alias) -> None:
         """
         Set interface alias
         Aliases will be finally resolved by clean_interface
@@ -1590,13 +1590,13 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
         self.logger.info("Requesting data from device")
         return self.get_data_from_script()
 
-    def get_data_from_script(self):
+    def get_data_from_script(self) -> None:
         """
         Actually get data from script. Should be overriden
         """
         return
 
-    def can_get_data_from_script(self):
+    def can_get_data_from_script(self) -> bool:
         """
         Check if object has all prerequisites to get data from script
         """
@@ -1615,7 +1615,7 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
         """
         return
 
-    def can_get_data_from_confdb(self):
+    def can_get_data_from_confdb(self) -> bool:
         """
         Check if object has all prerequisites to get data from ConfDB
         """

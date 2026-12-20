@@ -84,10 +84,10 @@ class ObjectConnection(Document):
         for c in self.connection:
             c.object.refresh_pop_links()
 
-    def clean(self):
+    def clean(self) -> None:
         self.set_line()
 
-    def set_line(self):
+    def set_line(self) -> None:
         if not self.layer:
             return
         if len(self.connection) != 2:

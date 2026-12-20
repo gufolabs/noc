@@ -111,7 +111,7 @@ class AddressRange(NOCModel):
             if zone:
                 yield "dnszone", zone.id
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Field validation
         """
@@ -124,8 +124,8 @@ class AddressRange(NOCModel):
             check_ipv6(self.from_address)
             check_ipv6(self.to_address)
 
-    def save(self, *args, **kwargs):
-        def generate_fqdns():
+    def save(self, *args, **kwargs) -> None:
+        def generate_fqdns() -> None:
             # Prepare FQDN template
             t = Template(self.fqdn_template)
             # Sync FQDNs

@@ -113,7 +113,7 @@ class SubInterface(Document):
         if "ipv4_addresses" in changed_fields or "id" in changed_fields:
             yield "cfgtarget", self.managed_object.id
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         # NOC modules
         from noc.fm.models.activealarm import ActiveAlarm
 

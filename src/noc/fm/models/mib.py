@@ -113,7 +113,7 @@ class MIB(Document):
             s["display_hint"] = syntax["format"]
         return s
 
-    def _init_mib(self, data):
+    def _init_mib(self, data) -> None:
         """
         Initialize new mib.
 
@@ -138,7 +138,7 @@ class MIB(Document):
         if bulk:
             MIBData._get_collection().bulk_write(bulk)
 
-    def load_data(self, data):
+    def load_data(self, data) -> None:
         """
         Load mib data from list of {oid:, name:, description:, syntax:}
         """
@@ -285,7 +285,7 @@ class MIB(Document):
     def depended_by(self):
         return MIB.objects.filter(depends_on=self.name)
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Gracefully wipe out MIB data
         """

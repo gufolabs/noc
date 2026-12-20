@@ -435,5 +435,5 @@ class JSONObject:
     def get_access_preference(self):
         return self.access_preference
 
-    def get_controller_credentials(self):
+    def get_controller_credentials(self) -> None:
         return None

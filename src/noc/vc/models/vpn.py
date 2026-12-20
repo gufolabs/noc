@@ -86,14 +86,14 @@ class VPN(DocumentBiSyncMixin, Document):
     def get_by_id(cls, oid: str | ObjectId) -> VPN | None:
         return VPN.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.id and "parent" in self._changed_fields and self.has_loop:
             msg = "Creating VPN loop"
             raise ValidationError(msg)
 
     @property
-    def has_loop(self):
+    def has_loop(self) -> bool:
         """
         Check if object creates loop
         """

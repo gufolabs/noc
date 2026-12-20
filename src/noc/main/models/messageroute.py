@@ -154,7 +154,7 @@ class MessageRoute(Document):
     def __str__(self):
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         if self.type == MessageType.METRICS and self.action == "notification":
             raise ValidationError({"action": "For type 'metric' Notification is not allowed"})
         if self.action == "stream" and not self.stream:

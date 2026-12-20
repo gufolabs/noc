@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Caps check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ class SLACheck(DiscoveryCheck):
         GENERIC_PROFILE: set(),
     }
 
-    def has_required_capabilities(self):
+    def has_required_capabilities(self) -> bool:
         if not super().has_required_capabilities():
             return False
         object_caps = self.object.get_caps()
@@ -45,7 +45,7 @@ class SLACheck(DiscoveryCheck):
         self.logger.info("Has no required capabilities. Skipping")
         return False
 
-    def handler(self):
+    def handler(self) -> None:
         # Get configured probes
         self.logger.info("Checking SLA Probes")
         new_probes = {}

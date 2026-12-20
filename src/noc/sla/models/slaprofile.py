@@ -180,7 +180,7 @@ class SLAProfile(DocumentBiSyncMixin, Document):
         r = [m.interval or self.metrics_default_interval for m in self.metrics]
         return min(r) if r else 0
 
-    def on_save(self):
+    def on_save(self) -> None:
         labels = [ll for ll in self.labels if Label.get_effective_setting(ll, "enable_slaprobe")]
         if not labels:
             return

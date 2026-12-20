@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Convert legacy PoP links
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from noc.gis.models.layer import Layer
 from noc.inv.models.objectconnection import ObjectConnection
 
 
-def fix():
+def fix() -> None:
     layer = Layer.get_by_code("conduits")
     for oc in ObjectConnection.objects.filter(type="conduits"):
         oc.layer = layer

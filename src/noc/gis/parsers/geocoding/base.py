@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Base classes for geocoding parsers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,10 +15,10 @@ class GeocodingParser:
     def __init__(self) -> None:
         pass
 
-    def parse(self, f):
+    def parse(self, f) -> None:
         pass
 
-    def feed_building(self, b_id, addr, coords):
+    def feed_building(self, b_id, addr, coords) -> None:
         print(f"BUILDING({self.ID_ADDR}={b_id})", addr, coords)
 
     def get_centroid(self, points):

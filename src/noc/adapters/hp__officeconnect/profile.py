@@ -30,7 +30,7 @@ class HPOfficeConnectProfile(BaseProfile):
         return num
 
     @classmethod
-    def get_interface_type(cls, name: str):
+    def get_interface_type(cls, name: str) -> str:
         name = name.lower()
         if name.startswith("trk"):
             return "aggregated"

@@ -226,7 +226,7 @@ class State(DocumentBiSyncMixin, Document):
     def get_by_id(cls, oid: str | ObjectId) -> State | None:
         return State.objects.filter(id=oid).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         chenged_fields = getattr(self, "_changed_fields", None)
         if (
             (chenged_fields and "is_default" in self._changed_fields) or not chenged_fields
@@ -258,7 +258,7 @@ class State(DocumentBiSyncMixin, Document):
                     yield "managedobject", mo_id
                 yield "cfgmetricsources", f"sa.ManagedObject::{bi_id}"
 
-    def on_enter_state(self, obj):
+    def on_enter_state(self, obj) -> None:
         """
         Called when object enters state
         """
@@ -297,7 +297,7 @@ class State(DocumentBiSyncMixin, Document):
                     "[%s|%s] Invalid job handler %s, skipping", obj, self.name, self.job_handler
                 )
 
-    def on_leave_state(self, obj):
+    def on_leave_state(self, obj) -> None:
         """
         Called when object leaves state
         """
@@ -315,7 +315,7 @@ class State(DocumentBiSyncMixin, Document):
                 else:
                     logger.debug("[%s|%s] Invalid handler %s, skipping", obj, self.name, hn)
 
-    def fire_transition(self, transition, obj, bulk=None):
+    def fire_transition(self, transition, obj, bulk=None) -> None:
         """
         Process transition from state
         """
@@ -329,7 +329,7 @@ class State(DocumentBiSyncMixin, Document):
         # Raises on_enter handler
         obj.set_state(transition.to_state, bulk=bulk)
 
-    def fire_event(self, event, obj, bulk=None):
+    def fire_event(self, event, obj, bulk=None) -> None:
         """
         Fire transition by event name
         """
@@ -356,7 +356,7 @@ class State(DocumentBiSyncMixin, Document):
     def can_set_label(cls, label):
         return Label.get_effective_setting(label, setting="enable_workflowstate")
 
-    def clean(self):
+    def clean(self) -> None:
         for mid in self.workflow.allowed_models:
             try:
                 get_model(mid)
@@ -415,7 +415,7 @@ class State(DocumentBiSyncMixin, Document):
             ),
         )
 
-    def sync_referred_labels(self):
+    def sync_referred_labels(self) -> None:
         """
         Update labels on referred models
         * filter - state=state_id

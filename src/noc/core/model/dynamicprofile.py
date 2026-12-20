@@ -101,7 +101,7 @@ def dynamic_profile(
         profile_field=profile_field,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         instance = instance or document
         if document:
             changed_fields = getattr(document, "_changed_fields", None) or []
@@ -164,7 +164,7 @@ def update_profiles(
     profile_field: str = "profile",
     profile_id: str | None = None,
     user: str | None = None,
-):
+) -> None:
     """Update profile"""
 
     def get_label(oo):

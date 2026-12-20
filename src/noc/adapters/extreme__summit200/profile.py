@@ -24,7 +24,7 @@ class ExtremeSummit200Profile(BaseProfile):
     config_volatile = [r"generated \S{3} \S{3} \d+ \d\S+\d \d{4}"]
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if is_int(name):
             return "physical"
         return "SVI"

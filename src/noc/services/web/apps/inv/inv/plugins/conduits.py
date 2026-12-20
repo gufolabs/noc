@@ -36,7 +36,7 @@ class ConduitsPlugin(InvPlugin):
     SINGLE_CONNECTION_MODELS = {"Ducts | Cable Entry"}
     CONDUITS_MODEL = "Ducts | Conduits"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_get_neighbors",

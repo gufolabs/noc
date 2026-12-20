@@ -176,7 +176,7 @@ class Sensor(DocumentBiSyncMixin, Document):
                 if mo:
                     yield "cfgmetricstarget", f"sa.ManagedObject::{mo.bi_id}"
 
-    def clean(self):
+    def clean(self) -> None:
         if self.extra_labels:
             self.labels += [
                 ll
@@ -206,7 +206,7 @@ class Sensor(DocumentBiSyncMixin, Document):
             return self.profile.alias_template
         return None
 
-    def seen(self, source: str | None = None):
+    def seen(self, source: str | None = None) -> None:
         """
         Seen sensor
         """
@@ -216,7 +216,7 @@ class Sensor(DocumentBiSyncMixin, Document):
         self.fire_event("seen")
         self.touch()  # Worflow expired
 
-    def unseen(self, source: str | None = None):
+    def unseen(self, source: str | None = None) -> None:
         """
         Unseen sensor
         """
@@ -316,7 +316,7 @@ class Sensor(DocumentBiSyncMixin, Document):
         units: MeasurementUnits | None = None,
         bulk: defaultdict[int, list[dict[str, Any]]] | None = None,
         shards: int | None = None,
-    ):
+    ) -> None:
         """Set Sensor value to PM Database"""
         ts = ts or dt.datetime.now().replace(microsecond=0)
         units = units or self.munits
@@ -452,7 +452,7 @@ class Sensor(DocumentBiSyncMixin, Document):
         to_remove: list[tuple[ObjectEffect, str, str | None]] | None,
         dry_run: bool = False,
         bulk=None,
-    ):
+    ) -> None:
         """Update watchers"""
 
         updates = []

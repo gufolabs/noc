@@ -186,7 +186,7 @@ class ObjectDiagnosticConfig(DocumentBiSyncMixin, Document):
             return True
         return any(match.is_match(labels) for match in self.match)
 
-    def clean(self):
+    def clean(self) -> None:
         if self in self.diagnostics:
             raise ValidationError({"diagnostics": "Same diagnostic in depend check not allowed"})
 

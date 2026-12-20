@@ -164,7 +164,7 @@ class AuthProfile(DjangoBiSyncMixin, NOCModel):
     def get_by_id(cls, oid: int) -> AuthProfile | None:
         return AuthProfile.objects.filter(id=oid).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         from .managedobject import CREDENTIAL_CACHE_VERSION
 
         cache.delete_many(

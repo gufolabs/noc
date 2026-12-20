@@ -294,7 +294,7 @@ class OutputDocument(BaseModel):
     output_type: OutputType
 
     @property
-    def content_type(self):
+    def content_type(self) -> str:
         """
         application/zip
         Returns:

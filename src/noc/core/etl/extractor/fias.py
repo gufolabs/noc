@@ -97,13 +97,13 @@ class AdmDivExtractor(BaseExtractor):
         self.check_path(self.cache_path)
         self.csv_path = None
 
-    def check_path(self, path):
+    def check_path(self, path) -> None:
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
             dirpath.mkdir(parents=True)
 
-    def download(self):
+    def download(self) -> None:
         with HttpClient() as client:
             code, _, res = client.get(self.oktmo_url)
         self.csv_path = Path(self.cache_path) / "oktmo.csv"
@@ -114,7 +114,7 @@ class AdmDivExtractor(BaseExtractor):
     def extract(self, incremental: bool = False, **kwargs) -> None:
         super().extract(incremental=incremental)
 
-    def check_twice_code(self, ter, kod1, kod2, kod3):
+    def check_twice_code(self, ter, kod1, kod2, kod3) -> bool:
         """
         Checking duble oktmo code
 
@@ -191,13 +191,13 @@ class StreetExtractor(BaseExtractor):
 
         self.parent_admdiv_data = self.parent_admdiv_data()
 
-    def check_path(self, path):
+    def check_path(self, path) -> None:
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
             dirpath.mkdir(parents=True)
 
-    def download(self):
+    def download(self) -> None:
         if (
             not self.zip_path.is_file()
             or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()
@@ -318,13 +318,13 @@ class AddressExtractor(BaseExtractor):
         self.street = self.street_data()
         self.building = self.building_data()
 
-    def check_path(self, path):
+    def check_path(self, path) -> None:
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
             dirpath.mkdir(parents=True)
 
-    def download(self):
+    def download(self) -> None:
         if (
             not self.zip_path.is_file()
             or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()
@@ -414,7 +414,7 @@ class BuildingExtractor(BaseExtractor):
 
         self.adm_div = self.adm_div_data()
 
-    def check_path(self, path):
+    def check_path(self, path) -> None:
         # check exists cache_path
         dirpath = Path(path)
         if not dirpath.exists() or not dirpath.is_dir():
@@ -432,7 +432,7 @@ class BuildingExtractor(BaseExtractor):
             div_data.add(id)
         return div_data
 
-    def download(self):
+    def download(self) -> None:
         if (
             not self.zip_path.is_file()
             or datetime.fromtimestamp(self.zip_path.stat().st_ctime).date() != datetime.now().date()

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Update ObjectUplink
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ def iter_ids_batch():
         match = {"_id": {"$gt": d[-1]}}
 
 
-def fix():
+def fix() -> None:
     max_value = NetworkSegment._get_collection().estimated_document_count()
     for ns in progressbar.progressbar(iter_ids_batch(), max_value=max_value):
         try:

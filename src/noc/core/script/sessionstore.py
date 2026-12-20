@@ -42,7 +42,7 @@ class SessionStore:
                 return None
             return item.stream
 
-    def remove(self, session: str, shutdown: bool = False):
+    def remove(self, session: str, shutdown: bool = False) -> None:
         with self._lock:
             item = self._sessions.get(session)
             if not item:
@@ -59,7 +59,7 @@ class SessionStore:
                 del self._sessions[session]
             item.stream.close()
 
-    def put(self, session: str, stream: BaseCLI, timeout: int | None = None):
+    def put(self, session: str, stream: BaseCLI, timeout: int | None = None) -> None:
         with self._lock:
             item = self._sessions.get(session)
             if item:
@@ -69,7 +69,7 @@ class SessionStore:
                 self._sessions[session] = item
             self._set_timer(item, timeout)
 
-    async def _timer_task(self, session: str, timeout: float):  # noqa: ASYNC109  # timer duration
+    async def _timer_task(self, session: str, timeout: float) -> None:  # noqa: ASYNC109  # timer duration
         # Running on main service's event loop
         try:
             await asyncio.sleep(timeout)
@@ -83,8 +83,8 @@ class SessionStore:
         if not item.stream.is_closed():
             item.stream.close()
 
-    def _set_timer(self, item: Session, timer: int | None = None):
-        def _run_timer(session: str, t: int | None):
+    def _set_timer(self, item: Session, timer: int | None = None) -> None:
+        def _run_timer(session: str, t: int | None) -> None:
             # Running on main service's event loop
             with self._lock:
                 i = self._sessions.get(session)

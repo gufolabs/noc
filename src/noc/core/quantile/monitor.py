@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Internal monitoring metrics
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -60,7 +60,7 @@ def get_quantile(*args):
     return quantile
 
 
-def apply_quantiles(d):
+def apply_quantiles(d) -> None:
     """
     Apply histogram values to dict d
     Args:

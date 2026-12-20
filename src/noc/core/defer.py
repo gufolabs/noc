@@ -35,7 +35,7 @@ def call_later(
     shard: int | None = None,
     max_runs: int | None = None,
     **kwargs,
-):
+) -> None:
     """
     Schedule to run callable *name* in scheduler process
     Args:

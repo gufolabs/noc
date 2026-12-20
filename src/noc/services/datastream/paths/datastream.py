@@ -83,10 +83,10 @@ class DatastreamAPI:
                 logger.info("[%s] Failed to initialize datastream", name)
         return r
 
-    async def wait(self, ds_name):
+    async def wait(self, ds_name) -> None:
         self.start_watchers()
 
-        def notify(loop):
+        def notify(loop) -> None:
             loop.call_soon(event.set)
             # asyncio.get_running_loop().call_soon(event.set)
 
@@ -123,7 +123,7 @@ class DatastreamAPI:
             return False
         return True
 
-    def setup_watchers(self):
+    def setup_watchers(self) -> None:
         # Detect we have working .watch() implementation
         if self.has_watch():
             has_watch = True
@@ -146,7 +146,7 @@ class DatastreamAPI:
             thread.daemon = True
             thread.start()
 
-    def _run_callbacks(self, queue):
+    def _run_callbacks(self, queue) -> None:
         """
         Execute callbacks from queue
         """
@@ -157,7 +157,7 @@ class DatastreamAPI:
                 break
             cb(self.loop)
 
-    def watch_waiter(self, coll, queue):
+    def watch_waiter(self, coll, queue) -> None:
         """
         Waiter thread tracking mongo's ChangeStream
         """
@@ -174,7 +174,7 @@ class DatastreamAPI:
                     logger.error("Unrecoverable watch error: %s", e)
                     time.sleep(1)
 
-    def sleep_waiter(self, coll, queue):
+    def sleep_waiter(self, coll, queue) -> None:
         """
         Simple timeout waiter
         """
@@ -265,7 +265,7 @@ class DatastreamAPI:
             ds_format: str | None = Query(None, alias="format"),
             x_noc_api_access: str | None = Header(None),
             host: str | None = Header(None),
-        ):
+        ) -> None:
             if not x_noc_api_access:
                 raise HTTPException(status_code=400, detail="X-NOC-API-Access header invalid")
             a_set = get_access_tokens_set(datastream, ds_format) & set(x_noc_api_access.split(","))
@@ -274,7 +274,7 @@ class DatastreamAPI:
 
         return verify_token
 
-    def setup_datastream(self):
+    def setup_datastream(self) -> None:
         for ds in self.get_datastreams():
             self.router.add_api_route(
                 path=f"/api/datastream/{ds.name}",

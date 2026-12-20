@@ -62,7 +62,7 @@ class Script(BaseGetInterfaces[Alstec24xxProfile]):
         "mac address": "mac",
     }
 
-    def fix_last_port_description(self, interfaces):
+    def fix_last_port_description(self, interfaces) -> None:
         """
         For last N interfaces fill description and MAC
         """

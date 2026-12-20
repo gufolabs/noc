@@ -115,7 +115,7 @@ class FirmwarePolicy(Document):
             return next(iter(sorted(fps, key=lambda x: PRIORITY_ORDER.index(x.status)))).status
         return None
 
-    def on_save(self):
+    def on_save(self) -> None:
         # NOC modules
         from noc.sa.models.managedobject import CREDENTIAL_CACHE_VERSION
 
@@ -148,7 +148,7 @@ class FirmwarePolicy(Document):
             )
             # self.set_labels(labels)
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         if self.labels:
             Label.remove_model_labels(
                 "sa.ManagedObject",
@@ -233,7 +233,7 @@ class FirmwarePolicy(Document):
             ManagedObject.objects.filter(version__in=firmwares).values_list("id", flat=True)
         )
 
-    def set_labels(self, labels: list[str] | None = None):
+    def set_labels(self, labels: list[str] | None = None) -> None:
         # Third-party modules
         from django.db import connection
 
@@ -248,7 +248,7 @@ class FirmwarePolicy(Document):
         cursor = connection.cursor()
         cursor.execute(sql, [labels or self.labels, fws])
 
-    def reset_labels(self):
+    def reset_labels(self) -> None:
         # Third-party modules
         from django.db import connection
 

@@ -86,14 +86,14 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
         to_date=None,
         object_profile=None,
         filter_default=None,
-        exclude_zero=True,
+        exclude_zero: bool = True,
         interface_profile=None,
         resource_group=None,
         administrative_domain=None,
         columns=None,
         description=None,
         o_format=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
         **kwargs,
     ):
         def load(mo_ids):

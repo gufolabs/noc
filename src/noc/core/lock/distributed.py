@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Distributed Lock
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ class DistributedLock(BaseLock):
         self.collection = self.get_collection()
         self.release_all()
 
-    def release_all(self):
+    def release_all(self) -> None:
         """
         Release all locks held by owner
         """
@@ -112,7 +112,7 @@ class DistributedLock(BaseLock):
                 )
                 time.sleep(timeout)
 
-    def release_by_lock_id(self, lock_id: str):
+    def release_by_lock_id(self, lock_id: str) -> None:
         """
         Release lock by id
         """

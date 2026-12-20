@@ -48,7 +48,7 @@ class Node:
         return node
 
     def dump(self) -> str:
-        def _dump(node, indent=0):
+        def _dump(node, indent: int = 0):
             prefix = "  " * indent
             r = [f"{prefix}{node!r}"]
             for c in node.children:
@@ -83,7 +83,7 @@ class Node:
                     yield from c.iter_matched(tokens[1:])
                     break
 
-    def append(self, pattern, handler, matcher=None):
+    def append(self, pattern, handler, matcher=None) -> None:
         if pattern:
             token = pattern[0]
             node = self.get_children(token)
@@ -105,7 +105,7 @@ class RootNode(Node):
     def __repr__(self) -> str:
         return "<RootNode>"
 
-    def match(self, token):
+    def match(self, token) -> bool:
         return True
 
     def iter_matched(self, tokens):
@@ -148,12 +148,12 @@ class BaseNormalizerMetaclass(type):
         return n
 
     @classmethod
-    def parse_syntax(mcs, ncls, syntax):
+    def parse_syntax(mcs, ncls, syntax) -> None:
         for t in syntax:
             mcs.process_token(ncls, t, ())
 
     @classmethod
-    def process_token(mcs, ncls, sdef, path):
+    def process_token(mcs, ncls, sdef, path) -> None:
         path = (*path, sdef)
         if sdef.children:
             for c in sdef.children:
@@ -164,7 +164,7 @@ class BaseNormalizerMetaclass(type):
             )
 
     @classmethod
-    def contribute_gen(mcs, ncls, path, replace=False):
+    def contribute_gen(mcs, ncls, path, replace: bool = False) -> None:
         sdef = path[-1]
         # Check function name is not duplicated
         assert not hasattr(ncls, sdef.gen), f"Duplicated generator name: {sdef.gen}"
@@ -204,7 +204,7 @@ class BaseNormalizer(metaclass=BaseNormalizerMetaclass):
         self.rebase_id = itertools.count()
         self.errors_policy = errors_policy
 
-    def set_context(self, name, value):
+    def set_context(self, name, value) -> None:
         self.context[name] = value
 
     def get_context(self, name, default=None):

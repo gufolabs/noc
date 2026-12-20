@@ -519,10 +519,10 @@ class JsonDSAPI:
         """
         return []
 
-    async def api_test(self):
+    async def api_test(self) -> str:
         return "1"
 
-    def setup_routes(self):
+    def setup_routes(self) -> None:
         self.router.add_api_route(
             path=f"/api/grafanads/{self.api_name}/search",
             endpoint=self.api_grafanads_search,

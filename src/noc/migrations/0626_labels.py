@@ -54,7 +54,7 @@ class Migration(BaseMigration):
         # Add labels
         self.sync_labels(labels)
 
-    def sync_labels(self, labels):
+    def sync_labels(self, labels) -> None:
         # Create labels
         bulk = []
         l_coll = self.mongo_db["labels"]

@@ -25,7 +25,7 @@ class Script(GetMetricsScript):
     )
 
     @metrics(["CPU | Usage"], volatile=False, access="S")  # CLI version
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         # "    5 Secs (  8.5038%)   60 Secs ( 13.5686%)  300 Secs ( 12.9707%)"
         v = self.snmp.get("1.3.6.1.4.1.11.5.7.5.7.1.1.1.1.4.9.0")
         if not v:

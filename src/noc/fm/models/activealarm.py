@@ -276,7 +276,7 @@ class ActiveAlarm(Document):
             .next()["min_wait_ts"]
         )
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if not self.last_update:
             self.last_update = self.timestamp
@@ -312,7 +312,7 @@ class ActiveAlarm(Document):
             # Update effective labels
             self.effective_labels = list(chain.from_iterable(self.iter_effective_labels(self)))
 
-    def safe_save(self, **kwargs):
+    def safe_save(self, **kwargs) -> None:
         """
         Create new alarm or update existing if still exists
         """
@@ -332,8 +332,8 @@ class ActiveAlarm(Document):
         user="",
         delta=None,
         severity: int | AlarmSeverity | None = None,
-        to_save=True,
-    ):
+        to_save: bool = True,
+    ) -> None:
         """
         Change alarm severity
         """
@@ -358,14 +358,14 @@ class ActiveAlarm(Document):
     def log_message(
         self,
         message,
-        to_save=True,
+        to_save: bool = True,
         bulk: list[Any] | None = None,
         source: str | None = None,
         tt_id: str | None = None,
         timestamp: dt.datetime | None = None,
         is_internal: bool = True,
         quiet: bool = False,
-    ):
+    ) -> None:
         timestamp = timestamp or dt.datetime.now()
         if bulk is not None:
             bulk.append(
@@ -597,7 +597,7 @@ class ActiveAlarm(Document):
         self._components = ComponentHub(self.alarm_class, self.managed_object, self.vars)
         return self._components
 
-    def subscribe(self, user: User):
+    def subscribe(self, user: User) -> None:
         """
         Change alarm's subscribers
         """
@@ -609,7 +609,7 @@ class ActiveAlarm(Document):
         )
         self.save()
 
-    def unsubscribe(self, user: User):
+    def unsubscribe(self, user: User) -> None:
         """Remove alarm subscription for user"""
         self.stop_watch(Effect.SUBSCRIPTION, str(user.id))
         self.log_message(
@@ -626,7 +626,7 @@ class ActiveAlarm(Document):
     def is_link_alarm(self) -> bool:
         return hasattr(self.components, "interface")
 
-    def acknowledge(self, user: User, msg="", touch: bool = True):
+    def acknowledge(self, user: User, msg: str = "", touch: bool = True) -> None:
         """Acknowledge alarm by user"""
         self.ack_ts = dt.datetime.now()
         self.ack_user = user.username
@@ -639,7 +639,7 @@ class ActiveAlarm(Document):
         if touch:
             self.touch_watch()
 
-    def unacknowledge(self, user: User, msg="", touch: bool = True):
+    def unacknowledge(self, user: User, msg: str = "", touch: bool = True) -> None:
         """Delete acknowledge alarm by user"""
         self.ack_ts = None
         self.ack_user = None
@@ -653,7 +653,7 @@ class ActiveAlarm(Document):
 
     def register_clear(
         self, msg: str, user: User | None = None, timestamp: dt.datetime | None = None
-    ):
+    ) -> None:
         """
         Register Alarm Clear Request on Correlator
         Send clear signal to the correlator
@@ -714,7 +714,7 @@ class ActiveAlarm(Document):
         job: str | None = None,
         keep_args: bool = False,
         **kwargs,
-    ):
+    ) -> None:
         """
         Adding watch
         Args:
@@ -755,7 +755,7 @@ class ActiveAlarm(Document):
         if after or self.wait_ts:
             self.wait_ts = self.get_wait_ts()
 
-    def stop_watch(self, effect: Effect, key: str):
+    def stop_watch(self, effect: Effect, key: str) -> None:
         """Stop waiting callback"""
         r = []
         for w in self.watchers:
@@ -781,7 +781,7 @@ class ActiveAlarm(Document):
         is_update: bool = False,
         effect: Effect | None = None,
         dry_run: bool = False,
-    ):
+    ) -> None:
         """
         Processed watchers
         Args:
@@ -844,7 +844,7 @@ class ActiveAlarm(Document):
             return self.custom_style
         return AlarmSeverity.get_severity(self.severity).style
 
-    def rewrite_alarm_class(self, alarm_class: AlarmClass, dry_run: bool = False):
+    def rewrite_alarm_class(self, alarm_class: AlarmClass, dry_run: bool = False) -> None:
         """Replace Alarm Class on Active Alarm"""
         if alarm_class == self.alarm_class:
             return
@@ -854,7 +854,7 @@ class ActiveAlarm(Document):
         if not dry_run:
             ActiveAlarm.objects.filter(id=self.id).update(alarm_class=self.alarm_class)
 
-    def refresh_alarm_class(self, dry_run: bool = False):
+    def refresh_alarm_class(self, dry_run: bool = False) -> None:
         """Check current alarm class is actual, and update it"""
         # Calculate Effective AlarmClass
         ac = self.effective_alarm_class
@@ -958,13 +958,13 @@ class ActiveAlarm(Document):
                 severity = w.args["max_severity"]
         return severity
 
-    def update_summary(self, force: bool = False):
+    def update_summary(self, force: bool = False) -> None:
         """
         Recalculate all summaries for given alarm.
         Performs recursive descent
         """
 
-        def update_dict(d1, d2):
+        def update_dict(d1, d2) -> None:
             for k in d2:
                 if k in d1:
                     d1[k] += d2[k]
@@ -1233,7 +1233,7 @@ class ActiveAlarm(Document):
                 bulk.append(UpdateOne({"_id": root}, op))
         return bulk
 
-    def set_root(self, root_alarm: ActiveAlarm, rca_type=RCA_OTHER):
+    def set_root(self, root_alarm: ActiveAlarm, rca_type=RCA_OTHER) -> None:
         """
         Set root cause
         """
@@ -1260,7 +1260,7 @@ class ActiveAlarm(Document):
         # Bulk
         # root_alarm.touch_watch(is_update=True)
 
-    def reset_root(self):
+    def reset_root(self) -> None:
         """Reset Root cause"""
         self.root = None
         self.log_message("Detached from root for not recovered", to_save=True)
@@ -1275,7 +1275,7 @@ class ActiveAlarm(Document):
         template: Template | None = None,
         supress_job: bool = False,
         **kwargs,
-    ):
+    ) -> None:
         if close_tt:
             self.add_watch(
                 Effect.TT_SYSTEM,
@@ -1320,7 +1320,7 @@ class ActiveAlarm(Document):
         #     # Already closed, update archive
         #     ArchivedAlarm._get_collection().update_one(q, op)
 
-    def set_escalation_context(self):
+    def set_escalation_context(self) -> None:
         current_context, _current_span = get_current_span()
         if current_context or self.escalation_ctx:
             self.escalation_ctx = current_context
@@ -1328,7 +1328,7 @@ class ActiveAlarm(Document):
                 {"_id": self.id}, {"$set": {"escalation_ctx": current_context}}
             )
 
-    def set_clear_notification(self, notification_group, template):
+    def set_clear_notification(self, notification_group, template) -> None:
         self.add_watch(
             Effect.NOTIFICATION_GROUP,
             str(notification_group.id),
@@ -1477,7 +1477,7 @@ class ActiveAlarm(Document):
         is_clear: bool = False,
         is_update: bool = False,
         job_id: str | None = None,
-    ):
+    ) -> None:
         """"""
         # NOC modules
         from noc.main.models.pool import Pool
@@ -1504,7 +1504,7 @@ class ActiveAlarm(Document):
         is_clear: bool = False,
         is_update: bool = False,
         pool: str | None = None,
-    ):
+    ) -> None:
         """Refresh Alarm Job by changes"""
         shard = 0
         if not pool and self.managed_object:
@@ -1687,7 +1687,7 @@ class ComponentHub:
         alarm_class: AlarmClass,
         managed_object: ManagedObject,
         vars: dict[str, Any] | None = None,
-    ):
+    ) -> None:
         self.logger = logging.getLogger(__name__)
         self.__alarm_class = alarm_class
         self.__managed_object = managed_object

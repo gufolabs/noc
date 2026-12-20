@@ -70,7 +70,7 @@ class ActionLog:
         document_id: str | None = None,
         template: Template | None = None,
         **kwargs,
-    ):
+    ) -> None:
         self.action = action
         self.key = key
         # To ctx ?
@@ -99,7 +99,7 @@ class ActionLog:
     def __repr__(self):
         return self.__str__()
 
-    def set_status(self, result: ActionResult):
+    def set_status(self, result: ActionResult) -> None:
         """Update Action result"""
         self.status = result.status
         self.error = result.error

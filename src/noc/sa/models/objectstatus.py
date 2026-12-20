@@ -110,7 +110,7 @@ class ObjectStatus(Document):
         return s
 
     @classmethod
-    def set_status(cls, object, status, ts=None):
+    def set_status(cls, object, status, ts=None) -> bool:
         """
         Update object status
         Args:
@@ -143,7 +143,7 @@ class ObjectStatus(Document):
         return True
 
     @classmethod
-    def update_status_bulk(cls, statuses: list[tuple[int, bool, int | None]]):
+    def update_status_bulk(cls, statuses: list[tuple[int, bool, int | None]]) -> None:
         """
         Update statuses bulk
         """

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # CPE Status check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class CPEStatusCheck(DiscoveryCheck):
     UNKNOWN_STATUS = "unknown"
     ACTIVE_STATUS = "active"
 
-    def handler(self):
+    def handler(self) -> None:
         has_cpe = self.has_capability("DB | CPEs")
         if not has_cpe:
             self.logger.info("No CPE discovered. Skipping cpe status check")

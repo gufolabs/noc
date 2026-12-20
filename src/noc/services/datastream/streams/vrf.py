@@ -50,7 +50,7 @@ class VRFGroupDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_state(vrf, r):
+    def _apply_state(vrf, r) -> None:
         r["state"] = {
             "id": str(vrf.state.id),
             "name": qs(vrf.state.name),
@@ -60,11 +60,11 @@ class VRFGroupDataStream(DataStream):
             r["state"]["allocated_till"] = vrf.allocated_till.isoformat()
 
     @staticmethod
-    def _apply_profile(vrf, r):
+    def _apply_profile(vrf, r) -> None:
         r["profile"] = {"id": str(vrf.profile.id), "name": qs(vrf.profile.name)}
 
     @staticmethod
-    def _apply_project(vrf, r):
+    def _apply_project(vrf, r) -> None:
         if not vrf.project:
             return
         r["project"] = {"id": str(vrf.project.id), "name": qs(vrf.project.name)}

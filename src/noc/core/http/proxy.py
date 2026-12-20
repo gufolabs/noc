@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 SYSTEM_PROXIES = {}
 
 
-def setup_proxies():
+def setup_proxies() -> None:
     def get_addr(a):
         if "://" in a:
             aa = a.split("://", 1)[1]
@@ -44,7 +44,7 @@ def setup_proxies():
 _urllib_proxies_installed = False
 
 
-def setup_urllib_proxies():
+def setup_urllib_proxies() -> None:
     global _urllib_proxies_installed
 
     if _urllib_proxies_installed:

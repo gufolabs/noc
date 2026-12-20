@@ -42,7 +42,7 @@ class BaseCalculator:
             description=self.description,
         )
 
-    def calculate(**kwargs):
+    def calculate(**kwargs) -> None:
         """
         Returns a list of pairs or None
         """

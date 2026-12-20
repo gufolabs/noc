@@ -19,7 +19,7 @@ from noc.main.models.systemnotification import SystemNotification
 logger = logging.getLogger(__name__)
 
 
-def update():
+def update() -> None:
     """
     Update domains expiration
     """
@@ -39,7 +39,7 @@ def update():
         zone.save()
 
 
-def notify():
+def notify() -> None:
     """
     Notify domain expiration
     """

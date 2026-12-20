@@ -172,7 +172,7 @@ class NodeItem(EmbeddedDocument):
             r["container"] = str(self.object_filter.container.id)
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         # NOC modules
         from noc.inv.models.mapsettings import MapSettings
 

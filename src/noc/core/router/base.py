@@ -56,7 +56,7 @@ class Router:
         self.rebuild_chains([b"*", b"job"])
         # self.out_queue: Optional[QBuffer] = None
 
-    def load(self):
+    def load(self) -> None:
         """Load up all the rules and populate the chains"""
         # NOC modules
         from noc.main.models.messageroute import MessageRoute
@@ -91,7 +91,7 @@ class Router:
             headers=headers,
         )
 
-    def change_route(self, data):
+    def change_route(self, data) -> None:
         """
         Update route in chain
         If change Chain -
@@ -137,7 +137,7 @@ class Router:
         if to_rebuild:
             self.rebuild_chains(to_rebuild)
 
-    def delete_route(self, route_id: str):
+    def delete_route(self, route_id: str) -> None:
         """
         Delete Route from Chains
         Attrs:
@@ -151,7 +151,7 @@ class Router:
         if r_type:
             self.rebuild_chains(r_type, deleted=True)
 
-    def rebuild_chains(self, r_types: Iterable[bytes] | None = None, deleted: bool = False):
+    def rebuild_chains(self, r_types: Iterable[bytes] | None = None, deleted: bool = False) -> None:
         """
         Rebuild Router Chains
         Need lock ?
@@ -203,13 +203,13 @@ class Router:
         partition: int | None = None,
         key: bytes | None = None,
         headers: dict[str, bytes] | None = None,
-    ):
+    ) -> None:
         # if self.out_queue:
         #    self.out_queue.put(stream, partition, data=value)
         # else:
         self.svc.publish(value=value, stream=stream, partition=partition, headers=headers)
 
-    def route_sync(self, msg: Message):
+    def route_sync(self, msg: Message) -> None:
         """
         Synchronize method
             msg: Route Message
@@ -264,7 +264,7 @@ class Router:
             return None
         return key % partitions
 
-    async def route_message(self, msg: Message, msg_id: str | None = None):
+    async def route_message(self, msg: Message, msg_id: str | None = None) -> None:
         """
         Route message by rule
         Attrs:

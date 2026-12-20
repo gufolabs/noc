@@ -201,7 +201,7 @@ class ManagedObjectsExtractor(BaseExtractor):
         return {rb["_id"]: {"n_reboots": rb["count"]} for rb in data}
 
     @staticmethod
-    def get_availability(start_date, stop_date, skip_zero_avail=False):
+    def get_availability(start_date, stop_date, skip_zero_avail: bool = False):
         # now = datetime.datetime.now()
         b = start_date
         d = stop_date

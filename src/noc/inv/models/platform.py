@@ -97,7 +97,7 @@ class Platform(DocumentBiSyncMixin, Document):
     def __str__(self):
         return self.full_name
 
-    def clean(self):
+    def clean(self) -> None:
         self.full_name = f"{self.vendor.name} {self.name}"
         if self.aliases:
             self.aliases = sorted(a for a in self.aliases if a != self.name)
@@ -162,7 +162,7 @@ class Platform(DocumentBiSyncMixin, Document):
     @cachetools.cached(
         _ensure_cache, key=lambda c, v, n, strict=False, labels=None: f"{v.id}-{n}", lock=id_lock
     )
-    def ensure_platform(cls, vendor, name, strict=False, labels=None):
+    def ensure_platform(cls, vendor, name, strict: bool = False, labels=None):
         """
         Get or create platform by vendor and code
         Args:
@@ -224,7 +224,7 @@ class Platform(DocumentBiSyncMixin, Document):
             return dt.date.today() > max(deadline)
         return False
 
-    def merge_platform(self, alias):
+    def merge_platform(self, alias) -> None:
         """
         Merge *alias* platform
         Args:

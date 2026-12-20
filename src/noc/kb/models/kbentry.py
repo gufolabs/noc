@@ -65,7 +65,7 @@ class KBEntry(NOCModel):
             return f"KB{int(self.id)}: {self.subject}"
         return f"New: {self.subject}"
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         save model, compute body's diff and save event history
         """
@@ -115,7 +115,7 @@ class KBEntry(NOCModel):
         return None
 
     @classmethod
-    def last_modified(cls, num=20):
+    def last_modified(cls, num: int = 20):
         """
         Returns a list of last modified KB Entries
         """
@@ -133,7 +133,7 @@ class KBEntry(NOCModel):
         )
         return [KBEntry.objects.get(id=r[0]) for r in c.fetchall()]
 
-    def log_preview(self, user):
+    def log_preview(self, user) -> None:
         """
         Write article preview log
         """
@@ -149,7 +149,7 @@ class KBEntry(NOCModel):
         return self.kbentrypreviewlog_set.count()
 
     @classmethod
-    def most_popular(cls, num=20):
+    def most_popular(cls, num: int = 20):
         """
         Returns most popular articles
         """

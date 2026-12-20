@@ -121,7 +121,7 @@ class Uptime(Document):
         return ts
 
     @staticmethod
-    def send_reboot(mo, ts: dt.datetime, last: dt.datetime):
+    def send_reboot(mo, ts: dt.datetime, last: dt.datetime) -> None:
         svc = get_service()
         # Send reboot
         svc.register_metrics(

@@ -27,7 +27,7 @@ class ImageStoreApplication(ExtDocApplication):
     def field_filename(self, o: ImageStore):
         return o.file.filename if o.file else None
 
-    def set_file(self, files, o: ImageStore, file_attrs=None):
+    def set_file(self, files, o: ImageStore, file_attrs=None) -> bool:
         if "file" not in files:
             msg = "File is not set"
             raise ValueError(msg)

@@ -44,7 +44,7 @@ class BaseDashboard:
         """
         return {}
 
-    def render(self):
+    def render(self) -> None:
         """
         Render dashboard and return grafana's dashboard JSON
         """
@@ -55,7 +55,7 @@ class BaseDashboard:
         Load dashboard templates from path and return template dict, key is folder.filename without .json
         """
 
-        def load_file(file: Traversable):
+        def load_file(file: Traversable) -> None:
             if file.suffix == ".json":
                 with file.open() as data_file:
                     try:

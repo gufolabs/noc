@@ -22,7 +22,7 @@ class Script(BaseGetCapabilities[EltexMES5448Profile]):
     rx_stp_en = re.compile(r"Spanning Tree:\s+Enabled")
 
     @false_on_cli_error
-    def has_lldp_cli(self):
+    def has_lldp_cli(self) -> bool:
         """
         Check box has lldp enabled on Eltex
         """

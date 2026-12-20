@@ -41,7 +41,7 @@ class DataPlugin(InvPlugin):
         ]
     ]
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_save_data",
@@ -311,7 +311,7 @@ class DataPlugin(InvPlugin):
         interface: str | None = None,
         key: str | None = None,
         value: str | None = None,
-    ):
+    ) -> None:
         o = self.app.get_object_or_404(Object, id=id)
         match interface:
             case "Common":

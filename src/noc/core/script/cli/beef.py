@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BeefCLI
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class BeefStream(TelnetStream):
         self.read_buffer = []
         self.read_event = asyncio.Event()
 
-    def close(self):
+    def close(self) -> None:
         self.cli = None
 
     async def connect(self, address: str, port: int | None = None):
@@ -40,20 +40,20 @@ class BeefStream(TelnetStream):
                     self.read_event.clear()
                 return data
 
-    async def write(self, data: bytes, raw: bool = False):
+    async def write(self, data: bytes, raw: bool = False) -> None:
         try:
             self.read_buffer += list(self.beef.iter_cli_reply(data))
         except KeyError:
             self.read_buffer.append(self.cli.SYNTAX_ERROR_CODE)
         self.read_event.set()
 
-    async def wait_for_read(self):
+    async def wait_for_read(self) -> None:
         pass
 
-    async def wait_for_write(self):
+    async def wait_for_write(self) -> None:
         pass
 
-    async def enter_state(self, state):
+    async def enter_state(self, state) -> None:
         self.read_buffer += list(self.beef.iter_fsm_state_reply(state))
         self.read_event.set()
 
@@ -69,7 +69,7 @@ class BeefCLI(CLI):
     def get_stream(self) -> BaseStream:
         return BeefStream(self)
 
-    def set_state(self, state):
+    def set_state(self, state) -> None:
         changed = self.state != state
         super().set_state(state)
         # Force state enter reply
@@ -78,7 +78,7 @@ class BeefCLI(CLI):
             self.state_tasks.add(task)
             task.add_done_callback(self.state_tasks.discard)
 
-    async def reply_state(self, state):
+    async def reply_state(self, state) -> None:
         self.logger.debug("Replying '%s' state", state)
         beef = self.script.request_beef()
         for reply in beef.iter_fsm_state_reply(state):
@@ -93,6 +93,6 @@ class BeefCLI(CLI):
     def is_beef(self) -> bool:
         return True
 
-    async def send_pager_reply(self, data, match):
+    async def send_pager_reply(self, data, match) -> None:
         """Beef need no pagers"""
         self.collected_data.append(data)

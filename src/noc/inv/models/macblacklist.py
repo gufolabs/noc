@@ -77,7 +77,7 @@ class MACBlacklist(Document):
     def __str__(self):
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         self.from_mac = str(MAC(self.from_mac))
         self.to_mac = str(MAC(self.to_mac))

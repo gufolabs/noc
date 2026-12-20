@@ -16,7 +16,7 @@ from .profile import AlliedTelesisAT9900Profile
 class Script(BaseGetCapabilities[AlliedTelesisAT9900Profile]):
     name = "AlliedTelesis.AT9900.get_capabilities"
 
-    def has_lldp_snmp(self):
+    def has_lldp_snmp(self) -> bool:
         """
         Check box has lldp enabled
         """

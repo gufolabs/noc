@@ -24,7 +24,7 @@ class ConnectionFailure(Exception):
     """
 
 
-def disconnect(alias=DEFAULT_CONNECTION_NAME):
+def disconnect(alias=DEFAULT_CONNECTION_NAME) -> None:
     """Close the connection with a given alias."""
     connection = _vim_connections.pop(alias, None)
     if connection:
@@ -34,7 +34,7 @@ def disconnect(alias=DEFAULT_CONNECTION_NAME):
     _vim_connection_settings.pop(alias, None)
 
 
-def disconnect_all():
+def disconnect_all() -> None:
     """Close all registered database."""
     for alias in list(_vim_connections.keys()):
         disconnect(alias)
@@ -46,7 +46,7 @@ def register_connection(
     port=None,
     username=None,
     password=None,
-):
+) -> None:
     """Register connection settings"""
     conn_settings = {
         "host": host,
@@ -93,7 +93,7 @@ def connect(host=None, alias=DEFAULT_CONNECTION_NAME, **kwargs):
     return get_connection(alias)
 
 
-def get_connection(alias=DEFAULT_CONNECTION_NAME, reconnect=False):
+def get_connection(alias=DEFAULT_CONNECTION_NAME, reconnect: bool = False):
     """Return a connection with a given alias."""
     # If the requested alias already exists in the _connections list, return
     # it immediately.

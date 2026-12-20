@@ -545,7 +545,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         access="create",
         validate={"ids": ListOfParameter(element=ModelParameter(ManagedObject), convert=True)},
     )
-    def api_action_set_managed(self, request: HttpRequest, ids):
+    def api_action_set_managed(self, request: HttpRequest, ids) -> str:
         for o in ids:
             if not o.has_access(request.user):
                 continue
@@ -558,7 +558,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         access="create",
         validate={"ids": ListOfParameter(element=ModelParameter(ManagedObject), convert=True)},
     )
-    def api_action_set_unmanaged(self, request: HttpRequest, ids):
+    def api_action_set_unmanaged(self, request: HttpRequest, ids) -> str:
         for o in ids:
             if not o.has_access(request.user):
                 continue
@@ -823,7 +823,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         access="launch",
         validate={"ids": ListOfParameter(element=ModelParameter(ManagedObject), convert=True)},
     )
-    def api_action_run_discovery(self, request: HttpRequest, ids):
+    def api_action_run_discovery(self, request: HttpRequest, ids) -> str:
         d = 0
         for o in ids:
             if not o.has_access(request.user):
@@ -941,7 +941,9 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         },
         access="config",
     )
-    def api_confdb_query(self, request: HttpRequest, id, query="", cleanup=True, dump=False):
+    def api_confdb_query(
+        self, request: HttpRequest, id, query: str = "", cleanup: bool = True, dump: bool = False
+    ):
         o = self.get_object_or_404(ManagedObject, id=id)
         if not o.has_access(request.user):
             return self.response_forbidden("Access denied")

@@ -118,7 +118,7 @@ class Firmware(DocumentBiSyncMixin, Document):
     def __hash__(self):
         return hash(f"{self.profile.id}{self.vendor.id}{self.version}")
 
-    def clean(self):
+    def clean(self) -> None:
         self.full_name = f"{self.profile.name} {self.version}"
         super().clean()
 

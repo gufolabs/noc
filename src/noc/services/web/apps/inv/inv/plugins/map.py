@@ -31,7 +31,7 @@ class MapPlugin(InvPlugin):
     name = "map"
     js = "NOC.inv.inv.plugins.map.MapPanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_get_layer",

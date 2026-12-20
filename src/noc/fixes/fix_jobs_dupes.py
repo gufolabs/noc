@@ -11,7 +11,7 @@ from noc.core.scheduler.job import Job
 from noc.core.scheduler.scheduler import CALLJOB_JCLS, Scheduler
 
 
-def fix():
+def fix() -> None:
     db = get_db()
     names = [n for n in db.list_collection_names() if n.startswith(Scheduler.COLLECTION_BASE)]
     print(f"Found [{len(names)}] scheduler collections")

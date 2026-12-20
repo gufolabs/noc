@@ -54,7 +54,7 @@ class JobApplication(ExtDocApplication):
     default_ordering = ["-id"]
     require_feature = Feature.JOBS
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields, nocustom)
         if isinstance(o, Job):
             r["effective_environment"] = o.effective_environment

@@ -43,7 +43,7 @@ class Command(BaseCommand):
         """
         return isinstance(klass._meta, dict)
 
-    def delete_label(self, model, field, label_name):
+    def delete_label(self, model, field, label_name) -> None:
         self.print(f"began cleaning {model}...")
         model_ins = get_model(model)
         if self.is_document(model_ins):
@@ -68,7 +68,7 @@ class Command(BaseCommand):
 
         self.print(f"finished {model}\n")
 
-    def reading_models(self, label):
+    def reading_models(self, label) -> None:
         for model, field in models:
             self.delete_label(model, field, label)
 

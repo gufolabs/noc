@@ -586,7 +586,7 @@ class AlarmApplication(ExtApplication):
                 subscribers.append({"id": u.id, "name": u.get_full_name(), "login": u.username})
         return subscribers
 
-    def get_nested_alarms(self, alarm, include_groups=True):
+    def get_nested_alarms(self, alarm, include_groups: bool = True):
         """
         Return nested alarms as a part of NodeInterface
         Args:
@@ -640,7 +640,7 @@ class AlarmApplication(ExtApplication):
         return children
 
     @api.post(r"^(?P<id>[a-z0-9]{24})/post/", access="launch", validate={"msg": UnicodeParameter()})
-    def api_post(self, request: HttpRequest, id, msg):
+    def api_post(self, request: HttpRequest, id, msg) -> bool:
         alarm = get_alarm(id)
         if not alarm:
             self.response_not_found()
@@ -655,7 +655,7 @@ class AlarmApplication(ExtApplication):
             "msg": UnicodeParameter(),
         },
     )
-    def api_comment_post(self, request: HttpRequest, ids, msg):
+    def api_comment_post(self, request: HttpRequest, ids, msg) -> bool:
         alarms = list(ActiveAlarm.objects.filter(id__in=ids))
         alarms += list(ArchivedAlarm.objects.filter(id__in=ids))
         if not alarms:
@@ -686,7 +686,7 @@ class AlarmApplication(ExtApplication):
             "msg": UnicodeParameter(default=""),
         },
     )
-    def api_acknowledge(self, request: HttpRequest, id, msg=""):
+    def api_acknowledge(self, request: HttpRequest, id, msg: str = ""):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
@@ -704,7 +704,7 @@ class AlarmApplication(ExtApplication):
             "msg": UnicodeParameter(default=""),
         },
     )
-    def api_unacknowledge(self, request: HttpRequest, id, msg=""):
+    def api_unacknowledge(self, request: HttpRequest, id, msg: str = ""):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
@@ -742,7 +742,7 @@ class AlarmApplication(ExtApplication):
             "msg": UnicodeParameter(default=""),
         },
     )
-    def api_clear(self, request: HttpRequest, id, msg=""):
+    def api_clear(self, request: HttpRequest, id, msg: str = ""):
         alarm = get_alarm(id)
         if not alarm.alarm_class.user_clearable:
             return {"status": False, "error": "Deny clear alarm by user"}
@@ -811,8 +811,8 @@ class AlarmApplication(ExtApplication):
         return {"new_alarms": n, "sound": sound, "volume": volume}
 
     @classmethod
-    def f_glyph_summary(cls, s, collapse=False):
-        def be_true(p):
+    def f_glyph_summary(cls, s, collapse: bool = False):
+        def be_true(p) -> bool:
             return True
 
         def be_show(p):
@@ -924,7 +924,7 @@ class AlarmApplication(ExtApplication):
 
     @classmethod
     def f_summary(cls, s):
-        def be_true(p):
+        def be_true(p) -> bool:
             return True
 
         def be_show(p):

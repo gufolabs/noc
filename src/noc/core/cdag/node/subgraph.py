@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # subgraph node
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -98,7 +98,7 @@ class SubgraphNode(BaseCDAGNode):
         description: str | None = None,
         config: dict[str, Any] | None = None,
         sticky: bool = False,
-    ):
+    ) -> None:
         # Clean up config
         cfg: SubgraphConfig = self.clean_config(config)
         # Get graph config

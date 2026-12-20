@@ -94,7 +94,7 @@ class DiagnosticHub:
         sync_alarm: bool = True,
         sync_labels: bool = True,
         logger: logging.Logger | None = None,
-    ):
+    ) -> None:
         self.logger: logging.Logger = logger or logging.getLogger(__name__)
         self.__diagnostics: dict[str, DiagnosticItem] = None  # Actual diagnostic state
         self.__registry: DiagnosticCheckRegister = DiagnosticCheckRegister(self.logger)
@@ -117,7 +117,7 @@ class DiagnosticHub:
         if name in self.__diagnostics:
             return self.__diagnostics[name]
 
-    def set_dry_run(self):
+    def set_dry_run(self) -> None:
         self.dry_run = True
 
     def __getitem__(self, name: str) -> DiagnosticItem:
@@ -144,7 +144,7 @@ class DiagnosticHub:
         self.bulk_changes = 0
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         self.bulk_mode = False
         if not self.bulk_changes:
             return
@@ -195,7 +195,7 @@ class DiagnosticHub:
         for d in self.iter_diagnostics():
             yield d.config
 
-    def __load_diagnostics(self):
+    def __load_diagnostics(self) -> None:
         """Loading Diagnostic from Object Config"""
         r = {}
         values = self.__object.get_diagnostic_values()
@@ -206,7 +206,7 @@ class DiagnosticHub:
         self.__diagnostics = r
         # Rearrange
 
-    def __load_checks(self):
+    def __load_checks(self) -> None:
         """Loading all diagnostic checks"""
         if self.__diagnostics is None:
             self.__load_diagnostics()
@@ -250,7 +250,7 @@ class DiagnosticHub:
         changed_ts: dt.datetime | None = None,
         data: dict[str, Any] | None = None,
         to_sync: bool = True,
-    ):
+    ) -> None:
         """
         Set diagnostic ok/fail state
         Args:
@@ -294,7 +294,7 @@ class DiagnosticHub:
         if to_sync:
             self.sync_diagnostics()
 
-    def refresh_status(self, diagnostic: str, dry_run: bool = False):
+    def refresh_status(self, diagnostic: str, dry_run: bool = False) -> None:
         state, c_reason = self[diagnostic].get_check_status()
         if state is None:
             # Partial, more checks needed
@@ -306,7 +306,7 @@ class DiagnosticHub:
         checks: list[CheckResult],
         dry_run: bool = False,
         source: InputSource = InputSource.UNKNOWN,
-    ):
+    ) -> None:
         """
         Update checks on diagnostic and calculate state
         * Map diagnostic -> checks
@@ -339,12 +339,12 @@ class DiagnosticHub:
         if changed:
             self.sync_diagnostics()
 
-    def reload_diagnostics(self):
+    def reload_diagnostics(self) -> None:
         """Load Diagnostics from object"""
         self.__diagnostics = None
         self.__load_diagnostics()
 
-    def refresh_diagnostics(self):
+    def refresh_diagnostics(self) -> None:
         """Refresh Diagnostic state"""
         changed = False
         if self.__object and hasattr(self.__object, "iter_instance_checks"):
@@ -356,7 +356,9 @@ class DiagnosticHub:
         if changed:
             self.sync_diagnostics()
 
-    def reset_diagnostics(self, diagnostics: list[str], reason: str | None = "By Reset Diagnostic"):
+    def reset_diagnostics(
+        self, diagnostics: list[str], reason: str | None = "By Reset Diagnostic"
+    ) -> None:
         """
         Reset diagnostic data.
         * update config for resetting diagnostic
@@ -371,7 +373,7 @@ class DiagnosticHub:
                 self[d].reset(reason=reason)
         self.sync_diagnostics()
 
-    def sync_diagnostics(self, dry_run: bool = False):
+    def sync_diagnostics(self, dry_run: bool = False) -> None:
         """
         Sync diagnostics with object
         * sync state
@@ -440,7 +442,7 @@ class DiagnosticHub:
         update: list[DiagnosticItem] | None,
         remove: list[str] | None = None,
         sync_labels: bool = True,
-    ):
+    ) -> None:
         """
         Sync diagnostics state with object
         """
@@ -484,7 +486,7 @@ class DiagnosticHub:
         diagnostics: list[DiagnosticItem],
         alarm_disable: bool = False,
         dry_run: bool = False,
-    ):
+    ) -> None:
         """
         Raise & clear Alarm for diagnostic. Only diagnostics with alarm_class set will be synced.
         If diagnostics param is set and alarm_class is not set - clear alarm
@@ -594,7 +596,7 @@ class DiagnosticHub:
         reason: str | None = None,
         data: dict[str, Any] | None = None,
         ts: dt.datetime | None = None,
-    ):
+    ) -> None:
         """
         Save diagnostic state changes to Archive.
         1. Send data to BI Model
@@ -658,7 +660,7 @@ class DiagnosticHub:
             )
         # Send Notification
 
-    def register_diagnostic_metrics(self, metrics: list[MetricValue]):
+    def register_diagnostic_metrics(self, metrics: list[MetricValue]) -> None:
         """
         Metrics Labels:
           noc::diagnostic::<name>
@@ -697,7 +699,7 @@ class DiagnosticHub:
         for table, data in r.items():
             svc.register_metrics(table, list(data.values()), key=self.__object.bi_id)
 
-    def apply_context_data(self, d: DiagnosticItem, data: dict[str, Any]):
+    def apply_context_data(self, d: DiagnosticItem, data: dict[str, Any]) -> None:
         self.__data |= data
         if not d.config.diagnostic_ctx:
             return
@@ -706,11 +708,11 @@ class DiagnosticHub:
                 h = getattr(self.__object, ctx.set_method)
                 h(data[ctx.name])
 
-    def sync_diagnostic_data(self):
+    def sync_diagnostic_data(self) -> None:
         """Synchronize object data with diagnostic"""
 
 
-def update_diagnostic_checks(results: dict[str, dict[str, Any]]):
+def update_diagnostic_checks(results: dict[str, dict[str, Any]]) -> None:
     """Update changed Diagnostic statuses"""
     # NOC modules
     from noc.models import get_model

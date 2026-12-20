@@ -20,7 +20,7 @@ class IDCheck(DiscoveryCheck):
     name = "id"
     required_script = "get_discovery_id"
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking chassis id")
         result = self.object.scripts.get_discovery_id()
         cm = result.get("chassis_mac")

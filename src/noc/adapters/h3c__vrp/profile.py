@@ -32,7 +32,7 @@ class H3CVRPProfile(BaseProfile):
         "is_S3600_platform": {"platform": {"$regex": r".*S3600.*"}},
     }
 
-    def generate_prefix_list(self, name, pl, strict=True):
+    def generate_prefix_list(self, name, pl, strict: bool = True):
         p = f"ip ip-prefix {name} permit %s"
         if not strict:
             p += " le 32"

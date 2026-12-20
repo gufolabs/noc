@@ -25,7 +25,7 @@ class ObjectValidationPolicyApplication(ExtDocApplication):
         "update": ["cm:confdbquery:lookup", "cm:confdbquery:read"],
     }
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         v = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         if v.get("rules") and (not fields or "rules" in fields):
             for rule, edoc in zip(o.rules, v["rules"]):

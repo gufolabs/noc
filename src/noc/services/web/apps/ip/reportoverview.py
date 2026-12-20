@@ -119,10 +119,10 @@ class Node:
                 self.height = 1
         return self.height
 
-    def populate(self):
+    def populate(self) -> None:
         pass
 
-    def update_report(self, r, current_level, max_level):
+    def update_report(self, r, current_level, max_level) -> None:
         if self.height > 1:
             r.append(f"<td rowspan='{self.height}' class='block'>")
         else:
@@ -137,7 +137,7 @@ class Node:
                 r += ["<td></td>"] * (max_level - current_level)
             r.append("</tr><tr>")
 
-    def get_html(self):
+    def get_html(self) -> str:
         return ""
 
     @staticmethod
@@ -157,7 +157,7 @@ class VRFGroupNode(Node):
         self.vrfs = list(vrf_group.vrf_set.all())
         super().__init__(app)
 
-    def populate(self):
+    def populate(self) -> None:
         if self.vrfs:
             vid = f"{{{','.join(str(v.id) for v in self.vrfs)}}}"
             root = Prefix.objects.get(vrf=self.vrfs[0], prefix="0.0.0.0/0")
@@ -175,7 +175,7 @@ class VRFNode(Node):
         self.vrf = vrf
         super().__init__(app)
 
-    def populate(self):
+    def populate(self) -> None:
         root = Prefix.objects.get(vrf=self.vrf, prefix="0.0.0.0/0")
         self.children.extend(PrefixNode(self.app, p) for p in root.children_set.order_by("prefix"))
 
@@ -202,7 +202,7 @@ class PrefixNode(Node):
     def __repr__(self):
         return f"<{self.__class__.__name__} {self.prefix}>"
 
-    def populate(self):
+    def populate(self) -> None:
         if not self.app.prefix_children.get(self.prefix.id):
             return
         self.children.extend(
@@ -230,7 +230,7 @@ class PrefixNode(Node):
                 r.append(f"<br/>{f.label}: {v}")
         return "".join(r)
 
-    def update_usage(self):
+    def update_usage(self) -> None:
         if self.prefix.afi != "4":
             return
         p = IP.prefix(self.prefix.prefix)
@@ -258,7 +258,7 @@ class GPrefixNode(PrefixNode):
         self.vrfs = vrfs
         super().__init__(app, prefix)
 
-    def populate(self):
+    def populate(self) -> None:
         self.children = [
             GPrefixNode(self.app, p, self.vrfs)
             for p in Prefix.objects.raw(

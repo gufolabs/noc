@@ -33,7 +33,7 @@ class NRIPortmapperCheck(DiscoveryCheck):
 
     name = "nri_portmap"
 
-    def sensors_map(self):
+    def sensors_map(self) -> None:
         self.logger.info("NRI Sensor Mapper")
         q = Q()
         for m in self.object.iter_remote_mappings():
@@ -53,7 +53,7 @@ class NRIPortmapperCheck(DiscoveryCheck):
                 datastreams=get_datastreams(self.object),
             )
 
-    def handler(self):
+    def handler(self) -> None:
         self.sensors_map()
         self.logger.info("NRI Portmapper")
         if not self.object.remote_system:

@@ -279,7 +279,7 @@ class BaseMapper:
             ]
         ).to_str()
 
-    def reverse_graph(self, g: dict[str, Any]):
+    def reverse_graph(self, g: dict[str, Any]) -> None:
         """Reverse direction of the graph."""
 
         def swap(d: dict[str, str], x: str, y: str) -> None:

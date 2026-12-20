@@ -187,7 +187,7 @@ class Workflow(DocumentBiSyncMixin, Document):
             w_states = w_states.filter(workflow__in=wfs)
         return [s.id for s in w_states]
 
-    def set_wiping_state(self, state):
+    def set_wiping_state(self, state) -> None:
         from .state import State
 
         logger.info("[%s] Set wiping state to: %s", self.name, state.name)
@@ -204,7 +204,7 @@ class Workflow(DocumentBiSyncMixin, Document):
             with suppress(KeyError):
                 del _wiping_state_cache[key]
 
-    def set_default_state(self, state):
+    def set_default_state(self, state) -> None:
         from .state import State
 
         logger.info("[%s] Set default state to: %s", self.name, state.name)
@@ -221,7 +221,7 @@ class Workflow(DocumentBiSyncMixin, Document):
             with suppress(KeyError):
                 del _default_state_cache[key]
 
-    def clean(self):
+    def clean(self) -> None:
         for mid in self.allowed_models:
             try:
                 get_model(mid)

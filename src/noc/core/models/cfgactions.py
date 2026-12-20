@@ -77,7 +77,7 @@ class ActionType(enum.Enum):
         cfg: dict[str, Any],
         immediate: bool = True,
         **kwargs,
-    ):
+    ) -> None:
         if not immediate:
             # job = self.get_job(obj, key, **cfg, **kwargs)
             # worker or runner
@@ -112,22 +112,22 @@ class ActionType(enum.Enum):
         return None
 
     @staticmethod
-    def send_workflow_event(obj, wf_event: str, **kwargs):
+    def send_workflow_event(obj, wf_event: str, **kwargs) -> None:
         """Send Workflow signal"""
         obj.fire_event(wf_event)
 
     @staticmethod
-    def send_obj_event(obj, **kwargs):
+    def send_obj_event(obj, **kwargs) -> None:
         """Send Event signal"""
         obj.event(**kwargs)
 
     @staticmethod
-    def diagnostic_refresh(obj, **kwargs):
+    def diagnostic_refresh(obj, **kwargs) -> None:
         """Refresh Diagnostics"""
         obj.diagnostic.refresh_diagnostics(**kwargs)
 
     @staticmethod
-    def set_oper_status(obj, status, ts: dt.datetime | None = None, **kwargs):
+    def set_oper_status(obj, status, ts: dt.datetime | None = None, **kwargs) -> None:
         """"""
         obj.set_oper_status(status=status, timestamp=ts)
 
@@ -139,7 +139,7 @@ class ActionType(enum.Enum):
         ts: dt.datetime | None = None,
         reason: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """UP/Down Diagnostic"""
         if status:
             state = DiagnosticState.enabled
@@ -160,7 +160,7 @@ class ActionType(enum.Enum):
         check: str | None = None,
         audit: int | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """Run ManagedObject discovery"""
         if audit:
             audit = Interaction(int(audit))
@@ -194,7 +194,7 @@ class ActionType(enum.Enum):
         obj,
         action_name: str,
         **kwargs,
-    ):
+    ) -> None:
         """Run Action Command on ManagedObject Action Proxy"""
         # Map vars
         scr = getattr(obj.actions, action_name)
@@ -208,7 +208,7 @@ class ActionType(enum.Enum):
         command: str | None = None,
         user: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """Audit interaction"""
         # NOC modules
         from noc.sa.models.interactionlog import InteractionLog

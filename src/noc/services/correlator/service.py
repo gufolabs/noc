@@ -184,7 +184,7 @@ class CorrelatorService(BaseService):
         self.load_triggers()
         self.load_alarm_rules()
 
-    def load_config(self):
+    def load_config(self) -> None:
         self.logger.debug("Loading config")
         rca_forward, rca_reverse = defaultdict(list), defaultdict(list)
         # Disposition Rules
@@ -270,7 +270,7 @@ class CorrelatorService(BaseService):
             n_oar,
         )
 
-    def load_triggers(self):
+    def load_triggers(self) -> None:
         self.logger.info("Loading triggers")
         self.triggers = {}
         n = 0
@@ -289,7 +289,7 @@ class CorrelatorService(BaseService):
             n += 1
         self.logger.info("%d triggers has been loaded to %d classes", n, cn)
 
-    def load_alarm_rules(self):
+    def load_alarm_rules(self) -> None:
         """
         Load Alarm Rules
         """
@@ -300,7 +300,7 @@ class CorrelatorService(BaseService):
             n += 1
         self.logger.info("%d Alam Rules have been loaded", n)
 
-    def mark_as_failed(self, event: Event):
+    def mark_as_failed(self, event: Event) -> None:
         """
         Write error log and mark event as failed
         """
@@ -439,7 +439,7 @@ class CorrelatorService(BaseService):
         alarm: ActiveAlarm,
         timestamp: dt.datetime,
         severity: int | None = None,
-    ):
+    ) -> None:
         """
         Refresh active alarm data
         """
@@ -825,7 +825,7 @@ class CorrelatorService(BaseService):
             remote_id=event.remote_id,
         )
 
-    async def correlate(self, a: ActiveAlarm):
+    async def correlate(self, a: ActiveAlarm) -> None:
         # Topology RCA
         if a.alarm_class.topology_rca and a.managed_object:
             await self.topology_rca(a)
@@ -1533,12 +1533,12 @@ class CorrelatorService(BaseService):
         await self.clear_groups(groups, ts=ts)
         return alarm
 
-    async def dispose_event(self, e: Event):
+    async def dispose_event(self, e: Event) -> None:
         """
         Dispose event according to disposition rule
         """
 
-        def save_to_disposelog(action: str, a: ActiveAlarm | None = None):
+        def save_to_disposelog(action: str, a: ActiveAlarm | None = None) -> None:
             # Send dispose information to clickhouse
             data = {
                 "date": e.timestamp.date(),
@@ -1913,7 +1913,7 @@ class CorrelatorService(BaseService):
             refs: Iterable of group reference hashes
         """
 
-        def update_totals(totals, group_refs, summary):
+        def update_totals(totals, group_refs, summary) -> None:
             if not group_refs or not summary:
                 return
             for g_ref in group_refs:
@@ -1987,7 +1987,7 @@ class CorrelatorService(BaseService):
         """
         self.status_changes.append((oid, status, ts))
 
-    async def update_object_statuses(self):
+    async def update_object_statuses(self) -> None:
         """Update object statuses"""
         # NOC modules
         from noc.sa.models.managedobject import ManagedObjectStatus

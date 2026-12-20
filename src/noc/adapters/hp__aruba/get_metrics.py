@@ -21,7 +21,7 @@ class Script(GetMetricsScript):
         has_capability="SNMP | HOST-RESOURCES-MIB | CPU Cores | Idx",
         access="S",
     )
-    def get_host_resource_cpu_usage(self, metrics):
+    def get_host_resource_cpu_usage(self, metrics) -> None:
         idx = [
             int(x)
             for x in self.capabilities["SNMP | HOST-RESOURCES-MIB | CPU Cores | Idx"].split(" | ")

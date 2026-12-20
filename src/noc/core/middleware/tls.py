@@ -33,7 +33,7 @@ def tls_middleware(get_response):
     return middleware
 
 
-def set_user(user):
+def set_user(user) -> None:
     """
     Set up TLS user
     """

@@ -26,7 +26,7 @@ class PatternSet:
         ] = {}  # (profile, chain) -> [rule, ..., rule]
         self.add_patterns = 0
 
-    def load(self):
+    def load(self) -> None:
         """
         Load Ignore Patterns from database
         """
@@ -45,7 +45,7 @@ class PatternSet:
         self.i_patterns = i_patterns
         logger.info("%d Ignore patterns are loaded in the %d chains", n, len(self.i_patterns))
 
-    def update_pattern(self, rid: str, data):
+    def update_pattern(self, rid: str, data) -> None:
         """Update rule from lookup"""
         source = data["sources"][0]
         r = []
@@ -68,7 +68,7 @@ class PatternSet:
             self.add_patterns += 1
         self.i_patterns[source] = r
 
-    def delete_pattern(self, rid: str):
+    def delete_pattern(self, rid: str) -> None:
         """Remove rule from lookup"""
         r = []
         for source in self.i_patterns:

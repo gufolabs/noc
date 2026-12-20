@@ -211,10 +211,10 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             r[name] = value
         return r
 
-    def add_cleaner(self, name: str, cleaner: Callable[[Any], Any]):
+    def add_cleaner(self, name: str, cleaner: Callable[[Any], Any]) -> None:
         self.cleaners[name].append(cleaner)
 
-    def setup_cleaners(self):  # noqa: B027 - Intentional default implementation
+    def setup_cleaners(self) -> None:  # noqa: B027 - Intentional default implementation
         """
         Install model cleaners
         """
@@ -357,7 +357,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
                 description="Get summary items by field",
             )
 
-    def setup_write(self):
+    def setup_write(self) -> None:
         """
         Setup write endpoints
         """
@@ -402,7 +402,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             response_model=StatusResponse,
         )
 
-    def setup_delete(self):
+    def setup_delete(self) -> None:
         """
         Setup delete endpoint
         """

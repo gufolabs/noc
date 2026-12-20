@@ -21,10 +21,10 @@ class Command(BaseCommand):
 
     PB_LENGTH = 80
 
-    def printbox(self, line: str):
+    def printbox(self, line: str) -> None:
         self.print(f"| {line.ljust(self.PB_LENGTH)} |")
 
-    def printbox_border(self):
+    def printbox_border(self) -> None:
         self.print("=" * (self.PB_LENGTH + 4))
 
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:

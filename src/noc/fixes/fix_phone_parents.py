@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Fix broken phone parents
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ from noc.phone.models.phonenumber import PhoneNumber
 from noc.phone.models.phonerange import PhoneRange
 
 
-def fix():
+def fix() -> None:
     # Fix phone ranges with broken parents
     range_id = set()
     parents = defaultdict(list)  # parent -> ids

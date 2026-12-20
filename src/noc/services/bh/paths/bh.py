@@ -26,7 +26,7 @@ router = APIRouter()
 
 @router.post("/api/bh/bulk_ping/")
 async def bulk_ping(req: PingRequest):
-    async def ping_worker():
+    async def ping_worker() -> None:
         nonlocal result
         while True:
             async with lock:
@@ -55,7 +55,7 @@ async def bulk_ping(req: PingRequest):
 
 @router.post("/api/bh/bulk_snmp/")
 async def bulk_snmp(req: SNMPRequest):
-    async def snmp_worker():
+    async def snmp_worker() -> None:
         nonlocal result
         while True:
             async with lock:

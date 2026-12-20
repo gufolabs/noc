@@ -115,7 +115,7 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
             "service__label": str(si.service) if si.service else None,
         }
 
-    def instance_to_dict(self, o: Interface, fields=None, nocustom=False):
+    def instance_to_dict(self, o: Interface, fields=None, nocustom: bool = False):
         r = {
             "id": str(o.id),
             "name": o.name,

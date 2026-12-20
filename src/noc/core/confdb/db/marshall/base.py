@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from typing import Any
 
 # Third-party modules
 from gufo.loader import Loader
@@ -13,12 +14,14 @@ from gufo.loader import Loader
 # NOC modules
 from noc.config import config
 
+from ..node import Node
+
 
 class BaseMarshaller:
     name = None
 
     @classmethod
-    def marshall(cls, node):
+    def marshall(cls, node) -> Any:
         """Serialize Node
 
         Args:
@@ -30,7 +33,7 @@ class BaseMarshaller:
         raise NotImplementedError
 
     @classmethod
-    def unmarshall(cls, data):
+    def unmarshall(cls, data) -> Node:
         """Deserialize raw data to Node
 
         Args:

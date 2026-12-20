@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Fix MAC index
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ from noc.inv.models.discoveryid import DiscoveryID
 BATCH_SIZE = 10000
 
 
-def fix():
+def fix() -> None:
     collection = DiscoveryID._get_collection()
     bulk = []
     for d in DiscoveryID._get_collection().find():

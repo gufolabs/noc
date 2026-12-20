@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Wait TT
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ from noc.fm.models.utils import get_alarm
 logger = logging.getLogger(__name__)
 
 
-def wait_tt(alarm_id):
+def wait_tt(alarm_id) -> None:
     logger.info("[%s] Checking escalated TT", alarm_id)
     alarm = get_alarm(alarm_id)
     if alarm is None:

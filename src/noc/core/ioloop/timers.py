@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Various ioloop timers
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -34,24 +34,24 @@ class PeriodicCallback:
         self._start_time: float | None = None
         self._tasks: set[asyncio.Future[Any]] = set()
 
-    def start(self):
+    def start(self) -> None:
         self._running = True
         self._schedule_next()
 
-    def stop(self):
+    def stop(self) -> None:
         self._running = False
         if self._timer:
             self._timer.cancel()
             self._timer = None
 
-    def set_interval(self, interval: int):
+    def set_interval(self, interval: int) -> None:
         self.interval = float(interval) / 1000.0
         if self._running and self._timer:
             self._timer.cancel()
             self._timer = None
             self._schedule_next()
 
-    def _run(self):
+    def _run(self) -> None:
         self._timer = None
         try:
             task = asyncio.ensure_future(self.cb())
@@ -60,7 +60,7 @@ class PeriodicCallback:
         finally:
             self._schedule_next()
 
-    def _schedule_next(self):
+    def _schedule_next(self) -> None:
         loop = asyncio.get_running_loop()
         now = loop.time()
         if self._start_time is None:

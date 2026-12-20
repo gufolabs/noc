@@ -21,7 +21,7 @@ class XMACCheck(TopologyDiscoveryCheck):
 
     name = "xmac"
 
-    def handler(self):
+    def handler(self) -> None:
         macs = self.get_artefact("mac_direct_downlink")
         if not macs:
             self.logger.info("No suitable MACs. Skipping")

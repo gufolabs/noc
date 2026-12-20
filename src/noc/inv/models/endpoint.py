@@ -109,7 +109,7 @@ class Endpoint(Document):
             parts = document.resource.split(":", 2)
             document.root_resource = f"{parts[0]}:{parts[1]}"
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         """Clean up endpoint."""
         # NOC modules
         from noc.core.techdomain.profile.channel import ProfileChannelController

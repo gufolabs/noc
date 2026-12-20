@@ -60,7 +60,7 @@ class StringParameter(BaseParameter[str]):
         default: str | None = None,
         help: str | None = None,
         choices: Iterable[str] | None = None,
-    ):
+    ) -> None:
         self.choices = set(choices) if choices else None
         super().__init__(default=default, help=help)
 
@@ -97,7 +97,7 @@ class EnumParameter[T: Enum](BaseParameter[T]):
 class SecretParameter(BaseParameter[str]):
     def __init__(
         self, default: str | None = None, help: str | None = None, path: Path | None = None
-    ):
+    ) -> None:
         if path and path.exists():
             # Read defaults from file
             with path.open() as fp:
@@ -139,7 +139,7 @@ class IntParameter(BaseParameter[int]):
         help: str | None = None,
         min: int | None = None,
         max: int | None = None,
-    ):
+    ) -> None:
         self.min = min
         self.max = max
         super().__init__(default=default, help=None)
@@ -343,7 +343,7 @@ class ServiceParameter(BaseParameter[list[ServiceItem]]):
         help: str | None = None,
         full_result: bool = True,
         critical: bool = True,
-    ):
+    ) -> None:
         if isinstance(service, str):
             self.services = [service]
         else:

@@ -59,7 +59,7 @@ class Match(EmbeddedDocument):
             r += f";EX:{self.exclude_labels}"
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if not self.labels and not self.exclude_labels and not self.resource_groups:
             raise ValueError
 
@@ -139,7 +139,7 @@ class MetricActionItem(EmbeddedDocument):
         if self.metric_type:
             return str(self.metric_type.id)
 
-    def clean(self):
+    def clean(self) -> None:
         ma_params = {}
         if not self.metric_action:
             self.metric_action_params = {}

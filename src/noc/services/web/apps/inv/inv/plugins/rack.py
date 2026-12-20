@@ -21,7 +21,7 @@ class RackPlugin(InvPlugin):
     name = "rack"
     js = "NOC.inv.inv.plugins.rack.RackPanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_set_rackload",

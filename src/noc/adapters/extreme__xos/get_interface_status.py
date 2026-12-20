@@ -85,7 +85,7 @@ class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
         community_suffix=None,
         min_index=None,
         max_index=None,
-        cached=False,
+        cached: bool = False,
     ):
         t1 = snmp.get_table(
             oid1,

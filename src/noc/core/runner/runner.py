@@ -38,7 +38,7 @@ class Runner:
         self,
         concurrency: int = 10,
         queue: asyncio.Queue[tuple[ObjectId | None, dict[str, Any]]] | None = None,
-    ):
+    ) -> None:
         self._jobs: dict[ObjectId, Job] = {}
         self._tasks: set[asyncio.Task] = set()
         self._semaphore = asyncio.Semaphore(concurrency)

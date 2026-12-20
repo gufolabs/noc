@@ -66,7 +66,7 @@ class Script(BaseGetCapabilities[ExtremeXOSProfile]):
             s.append(i[1])
         return s
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_stack()
         if s:
             caps["Stack | Members"] = len(s) if len(s) != 1 else 0

@@ -42,7 +42,7 @@ class IsolatorClass:
             return a(value)
         return self.default(num, value)
 
-    def default(self, num, index):
+    def default(self, num, index) -> None:
         """
         Last metthod
         """
@@ -270,7 +270,7 @@ class StatusIsolator(IsolatorClass):
         raise NotImplementedError
 
     # @todo split to CLI porblem, SNMP (Access Problem) ... etc
-    def is_p(self, num, value, inverse=False):
+    def is_p(self, num, value, inverse: bool = False):
         """
         Problem match
         Args:

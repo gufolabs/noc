@@ -56,7 +56,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
         r"discover-interface-list: (?P<list>\S+)\s*\n", re.MULTILINE
     )
 
-    def get_tunnel(self, tun_type, f, afi, ipif):
+    def get_tunnel(self, tun_type, f, afi, ipif) -> None:
         self.si["tunnel"] = {}
         tun = self.si["tunnel"]
         tun["type"] = tun_type

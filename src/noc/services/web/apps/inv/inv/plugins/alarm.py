@@ -31,7 +31,7 @@ class AlarmPlugin(InvPlugin):
     ROOT_ALARM_CLS = "fa fa-exclamation-triangle"
     ALARM_CLS = "fa fa-exclamation"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
 
     def get_data(self, request: HttpRequest, obj: Object):

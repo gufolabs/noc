@@ -81,7 +81,7 @@ class Command(BaseCommand):
             return d["last_extract"]
         return None
 
-    def set_last_extract(self, name, ts):
+    def set_last_extract(self, name, ts) -> None:
         coll = get_db()["bi_timestamps"]
         coll.update_one({"_id": name}, {"$set": {"last_extract": ts}}, upsert=True)
 
@@ -184,7 +184,7 @@ class Command(BaseCommand):
     def handle_rebuild_dictionary(
         self, dictionaries: list[str] | None = None, *args, **options
     ) -> None:
-        async def upload(table: str, data: list[bytes]):
+        async def upload(table: str, data: list[bytes]) -> None:
             CHUNK = 500
             n_parts = len(config.clickhouse.cluster_topology.split(","))
             async with MessageStreamClient() as client:
@@ -252,7 +252,7 @@ class Command(BaseCommand):
             e.clean(force=force)
 
     def handle_load(self) -> None:
-        async def upload(table: str, data: list[bytes]):
+        async def upload(table: str, data: list[bytes]) -> None:
             CHUNK = 500
             n_parts = len(config.clickhouse.cluster_topology.split(","))
             async with MessageStreamClient() as client:

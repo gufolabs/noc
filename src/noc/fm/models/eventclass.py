@@ -266,7 +266,7 @@ class EventClass(DocumentBiSyncMixin, Document):
 
         return _get_handlers(self)
 
-    def clean(self):
+    def clean(self) -> None:
         try:
             jinja2.Template(self.subject_template)
         except jinja2.TemplateSyntaxError as e:

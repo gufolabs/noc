@@ -233,7 +233,7 @@ class NetworkSegmentProfile(DocumentBiSyncMixin, Document):
     def get_by_id(cls, oid: str | ObjectId) -> NetworkSegmentProfile | None:
         return NetworkSegmentProfile.objects.filter(id=oid).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         if hasattr(self, "_changed_fields") and "discovery_interval" in self._changed_fields:
             from .networksegment import NetworkSegment
 

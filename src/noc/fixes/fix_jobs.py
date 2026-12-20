@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Fix suspended jobs
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from noc.main.models.pool import Pool
 from noc.sa.models.managedobject import ManagedObject
 
 
-def fix():
+def fix() -> None:
     print("Scanning ...")
     for p in Pool.objects.all():
         print(f"\npool [{p.name}] ...")

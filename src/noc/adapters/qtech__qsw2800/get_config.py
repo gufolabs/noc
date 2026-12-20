@@ -14,7 +14,7 @@ from .profile import QtechQSW2800Profile
 class Script(BaseGetConfig[QtechQSW2800Profile]):
     name = "Qtech.QSW2800.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         if policy == "s":
             config = self.cli("show startup-config")

@@ -199,7 +199,7 @@ class MetricAction(Document):
     def get_by_id(cls, oid: str | ObjectId) -> MetricAction | None:
         return MetricAction.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         if not self.compose_inputs or not self.compose_inputs[0].metric_type:
             raise ValidationError({"compose_inputs": "Empty MetricType"})
         if not self.compose_expression:

@@ -32,7 +32,7 @@ class ScopeConfig:
     before_exit: str | None = None
     enter: bool = True
 
-    def update_config(self, config: ScopeConfig):
+    def update_config(self, config: ScopeConfig) -> None:
         if config.command is not None:
             self.command = config.command
         # if config.exit_command is not None:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ConfigValidation check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class ConfigValidationCheck(DiscoveryCheck):
     required_artefacts = ["config_acquired"]
     umbrella_cls = "Config | Policy Violations"
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Running config validation")
         is_changed = self.get_artefact("config_changed") or False
         # New ConfDB path, problems are passed via alarms

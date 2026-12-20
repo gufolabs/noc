@@ -16,7 +16,9 @@ class CapabilityIndexRule(OIDRule):
 
     name = "capindex"
 
-    def __init__(self, oid, type=None, scale=1, units="1", start=0, capability=None) -> None:
+    def __init__(
+        self, oid, type=None, scale: int = 1, units: str = "1", start: int = 0, capability=None
+    ) -> None:
         super().__init__(oid, type=type, scale=scale, units=units)
         self.start = start
         self.capability = capability

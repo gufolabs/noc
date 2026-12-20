@@ -30,7 +30,7 @@ class BaseParameter:
     Abstract parameter
     """
 
-    def __init__(self, required=True, default=None) -> None:
+    def __init__(self, required: bool = True, default=None) -> None:
         self.required = required
         self.default = default
         if default is not None:
@@ -173,7 +173,7 @@ class NoneParameter(Parameter):
     Checks value is None
     """
 
-    def __init__(self, required=True) -> None:
+    def __init__(self, required: bool = True) -> None:
         super().__init__(required=required)
 
     def clean(self, value):
@@ -188,7 +188,12 @@ class StringParameter(Parameter):
     """
 
     def __init__(
-        self, required=True, default=None, choices=None, aliases=None, strip_value=False
+        self,
+        required: bool = True,
+        default=None,
+        choices=None,
+        aliases=None,
+        strip_value: bool = False,
     ) -> None:
         self.choices = set(choices) if choices else None
         self.aliases = aliases
@@ -237,7 +242,7 @@ class REStringParameter(StringParameter):
     Check value is string matching regular expression
     """
 
-    def __init__(self, regexp, required=True, default=None) -> None:
+    def __init__(self, regexp, required: bool = True, default=None) -> None:
         self.rx = re.compile(regexp)  # Compile before calling the constructor
         super().__init__(required=required, default=default)
 
@@ -289,7 +294,7 @@ class IntParameter(Parameter):
     Check value is integer
     """
 
-    def __init__(self, required=True, default=None, min_value=None, max_value=None) -> None:
+    def __init__(self, required: bool = True, default=None, min_value=None, max_value=None) -> None:
         self.min_value = min_value
         self.max_value = max_value
         super().__init__(required=required, default=default)
@@ -315,7 +320,7 @@ class FloatParameter(Parameter):
     Check value is float
     """
 
-    def __init__(self, required=True, default=None, min_value=None, max_value=None) -> None:
+    def __init__(self, required: bool = True, default=None, min_value=None, max_value=None) -> None:
         self.min_value = min_value
         self.max_value = max_value
         super().__init__(required=required, default=default)
@@ -360,7 +365,7 @@ class InstanceOfParameter(Parameter):
     Check value is an instance of class
     """
 
-    def __init__(self, cls, required=True, default=None) -> None:
+    def __init__(self, cls, required: bool = True, default=None) -> None:
         super().__init__(required=required, default=default)
         self.cls = cls
         if isinstance(cls, str):
@@ -391,7 +396,7 @@ class SubclassOfParameter(Parameter):
     Check value is subclass of given class
     """
 
-    def __init__(self, cls, required=True, default=None) -> None:
+    def __init__(self, cls, required: bool = True, default=None) -> None:
         super().__init__(required=required, default=default)
         self.cls = cls
         if isinstance(cls, str):
@@ -429,7 +434,7 @@ class ListOfParameter(ListParameter):
     Check value is a list of given parameter type
     """
 
-    def __init__(self, element, required=True, default=None, convert=False) -> None:
+    def __init__(self, element, required: bool = True, default=None, convert: bool = False) -> None:
         self.element = element
         self.is_list = isinstance(element, (list, tuple))
         self.convert = convert
@@ -474,7 +479,12 @@ class StringListParameter(ListOfParameter):
     """
 
     def __init__(
-        self, required=True, default=None, convert=False, choices=None, strict=False
+        self,
+        required: bool = True,
+        default=None,
+        convert: bool = False,
+        choices=None,
+        strict: bool = False,
     ) -> None:
         self.strict = strict
         super().__init__(
@@ -498,7 +508,7 @@ class LabelParameter(Parameter):
 
     def __init__(
         self,
-        required=True,
+        required: bool = True,
         default=None,
         choices=None,
         aliases=None,
@@ -536,13 +546,13 @@ class LabelParameter(Parameter):
 class LabelListParameter(ListOfParameter):
     def __init__(
         self,
-        required=True,
+        required: bool = True,
         default=None,
-        convert=False,
+        convert: bool = False,
         choices=None,
         default_scope=None,
         allowed_scopes=None,
-    ):
+    ) -> None:
         super().__init__(
             element=LabelParameter(
                 choices=choices, default_scope=default_scope, allowed_scopes=allowed_scopes
@@ -558,7 +568,9 @@ class DictParameter(Parameter):
     Check value is a dict
     """
 
-    def __init__(self, required=True, default=None, attrs=None, truncate=False) -> None:
+    def __init__(
+        self, required: bool = True, default=None, attrs=None, truncate: bool = False
+    ) -> None:
         super().__init__(required=required, default=default)
         self.attrs = attrs or {}
         self.truncate = truncate
@@ -641,7 +653,9 @@ class DictListParameter(ListOfParameter):
     Check value is a list of dicts of given structure
     """
 
-    def __init__(self, required=True, default=None, attrs=None, convert=False) -> None:
+    def __init__(
+        self, required: bool = True, default=None, attrs=None, convert: bool = False
+    ) -> None:
         super().__init__(
             element=DictParameter(attrs=attrs), required=required, default=default, convert=convert
         )
@@ -682,7 +696,7 @@ class IPv4Parameter(StringParameter):
     Check value is IPv4 address
     """
 
-    def __init__(self, required=True, default=None, accept_bin=True) -> None:
+    def __init__(self, required: bool = True, default=None, accept_bin: bool = True) -> None:
         self.accept_bin = accept_bin
         super().__init__(required=required, default=default)
 
@@ -811,7 +825,7 @@ class VLANIDParameter(IntParameter):
     Check value is VLAN ID
     """
 
-    def __init__(self, required=True, default=None) -> None:
+    def __init__(self, required: bool = True, default=None) -> None:
         super().__init__(required=required, default=default, min_value=1, max_value=4095)
 
 
@@ -820,7 +834,7 @@ class VLANStackParameter(ListOfParameter):
     Check value is a stack of of VLAN ID
     """
 
-    def __init__(self, required=True, default=None) -> None:
+    def __init__(self, required: bool = True, default=None) -> None:
         super().__init__(element=IntParameter(), required=required, default=default, convert=True)
 
     def clean(self, value):
@@ -835,7 +849,7 @@ class VLANStackParameter(ListOfParameter):
 class IntEnumParameter(IntParameter):
     """Check Parameter on Enum class"""
 
-    def __init__(self, enum, required=True, default=None) -> None:
+    def __init__(self, enum, required: bool = True, default=None) -> None:
         self.enum = enum
         super().__init__(required=required, default=default)
 
@@ -869,7 +883,7 @@ class MACAddressParameter(StringParameter):
     Check value is MAC address
     """
 
-    def __init__(self, required=True, default=None, accept_bin=True) -> None:
+    def __init__(self, required: bool = True, default=None, accept_bin: bool = True) -> None:
         self.accept_bin = accept_bin
         super().__init__(required=required, default=default)
 
@@ -986,7 +1000,7 @@ class RDParameter(Parameter):
 
 
 class ObjectIdParameter(REStringParameter):
-    def __init__(self, required=True, default=None) -> None:
+    def __init__(self, required: bool = True, default=None) -> None:
         super().__init__("^[0-9a-f]{24}$", required=required, default=default)
 
 
@@ -1028,7 +1042,7 @@ class ModelParameter(Parameter):
     Model reference parameter
     """
 
-    def __init__(self, model, required=True) -> None:
+    def __init__(self, model, required: bool = True) -> None:
         super().__init__(required=required)
         self.model = model
 
@@ -1056,7 +1070,7 @@ class DocumentParameter(Parameter):
     Document reference parameter
     """
 
-    def __init__(self, document, required=True) -> None:
+    def __init__(self, document, required: bool = True) -> None:
         super().__init__(required=required)
         self.document = document
         self.has_get_by_id = bool(getattr(self.document, "get_by_id", None))
@@ -1077,7 +1091,7 @@ class DocumentParameter(Parameter):
 
 
 class EmbeddedDocumentParameter(Parameter):
-    def __init__(self, document, required=True) -> None:
+    def __init__(self, document, required: bool = True) -> None:
         super().__init__(required=required)
         self.document = document
 
@@ -1142,7 +1156,7 @@ class ColorParameter(Parameter):
 class ASNParameter(IntParameter):
     """Check Value is ASN Number"""
 
-    def __init__(self, required=True, default=None) -> None:
+    def __init__(self, required: bool = True, default=None) -> None:
         super().__init__(required=required, default=default, min_value=1, max_value=4_294_967_295)
 
     def clean(self, value):

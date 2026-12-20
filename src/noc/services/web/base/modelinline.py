@@ -110,7 +110,7 @@ class ModelInline[T: type[NOCModel]]:
             ]
         return self.query_fields + self._custom_query_fields
 
-    def contribute_to_class(self, app, name):
+    def contribute_to_class(self, app, name) -> None:
         # Add List handler
         app.add_view(
             f"api_{name}_list",
@@ -157,7 +157,7 @@ class ModelInline[T: type[NOCModel]]:
             api=True,
         )
 
-    def set_app(self, app):
+    def set_app(self, app) -> None:
         self.app = app
         self.logger = app.logger
         self.parent_model = self.app.model

@@ -60,13 +60,13 @@ class Script(BaseGetCapabilities[Alcatel7302Profile]):
             r.append(str(slot))
         return r
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_slots_cli()
         if s:
             caps["Slot | Members"] = len(s) if len(s) != 1 else 0
             caps["Slot | Member Ids"] = " | ".join(s)
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         s = self.has_slots_snmp()
         if s:
             caps["Slot | Members"] = len(s) if len(s) != 1 else 0

@@ -138,10 +138,10 @@ class ReportLinkDetailApplication(ExtApplication):
         resource_group=None,
         pool=None,
         segment=None,
-        avail_status=False,
+        avail_status: bool = False,
         columns=None,
         ids=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
     ):
         def row(row):
             def qe(v):

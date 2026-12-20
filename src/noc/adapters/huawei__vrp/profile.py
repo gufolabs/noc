@@ -214,7 +214,7 @@ class HuaweiVRPProfile(BaseProfile):
             return cls.INTERFACE_TYPES.get(cls.rx_iftype.match(name).group(1))
         return cls.INTERFACE_TYPES.get(name)
 
-    def generate_prefix_list(self, name, pl, strict=True):
+    def generate_prefix_list(self, name, pl, strict: bool = True):
         me = f"ip ip-prefix {name} permit %s"
         mne = f"ip ip-prefix {name} permit %s le %d"
         r = [f"undo ip ip-prefix {name}"]
@@ -333,7 +333,7 @@ class HuaweiVRPProfile(BaseProfile):
         return r
 
     @staticmethod
-    def parse_ifaces(e=""):
+    def parse_ifaces(e: str = ""):
         # Parse display interfaces output command for Huawei
         r = defaultdict(dict)
         current_iface = ""
@@ -372,7 +372,7 @@ class HuaweiVRPProfile(BaseProfile):
         return r
 
     @staticmethod
-    def update_dict(s, d):
+    def update_dict(s, d) -> None:
         for k in d:
             if k in s:
                 s[k] += d[k]

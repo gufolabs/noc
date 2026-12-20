@@ -16,7 +16,7 @@ class UnsupportedSNMPVersion(Exception):
     pass
 
 
-def decode_trap(packet, raw=False):
+def decode_trap(packet, raw: bool = False):
     """
     Returns:
         Returned value.

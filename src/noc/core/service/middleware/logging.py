@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Logging Middleware
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ from noc.core.perf import metrics
 class LoggingMiddleware:
     def __init__(
         self, app, logger=None, is_wsgi_app: bool = False, collect_req_api_metric: bool = False
-    ):
+    ) -> None:
         self.app = app
         self.logger = logger
         self.is_wsgi_app = is_wsgi_app

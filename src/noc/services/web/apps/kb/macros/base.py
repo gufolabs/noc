@@ -38,7 +38,7 @@ class BaseMacro:
         return cls.handle(cls.parse_args(args), text)
 
     @classmethod
-    def handle(cls, args, text):
+    def handle(cls, args, text) -> None:
         """
         Specific macro handler to be overriden in child classes
         Accepts a hash of args and text and returns formatted HTML

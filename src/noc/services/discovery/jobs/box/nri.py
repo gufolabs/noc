@@ -57,7 +57,7 @@ class NRICheck(TopologyDiscoveryCheck):
         """
         return remote_interface
 
-    def set_nri_aliases(self, mo):
+    def set_nri_aliases(self, mo) -> None:
         """
         Fill interface alias cache with nri names
         """

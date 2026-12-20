@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Rebuild Datastream Handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from noc.models import get_model
 logger = logging.getLogger(__name__)
 
 
-def generate_changes(model_id):
+def generate_changes(model_id) -> None:
     m = get_model(model_id)
     for r in m.objects.filter():
         change_tracker.register(

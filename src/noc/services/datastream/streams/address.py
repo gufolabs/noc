@@ -55,7 +55,7 @@ class AddressDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_state(address, r):
+    def _apply_state(address, r) -> None:
         r["state"] = {
             "id": str(address.state.id),
             "name": qs(address.state.name),
@@ -68,17 +68,17 @@ class AddressDataStream(DataStream):
             r["state"]["allocated_till"] = address.allocated_till.isoformat()
 
     @staticmethod
-    def _apply_profile(address, r):
+    def _apply_profile(address, r) -> None:
         r["profile"] = {"id": str(address.profile.id), "name": qs(address.profile.name)}
 
     @staticmethod
-    def _apply_project(address, r):
+    def _apply_project(address, r) -> None:
         if not address.project:
             return
         r["project"] = {"id": str(address.project.id), "name": qs(address.project.name)}
 
     @staticmethod
-    def _apply_vrf(address, r):
+    def _apply_vrf(address, r) -> None:
         if not address.vrf or address.vrf.is_global:
             return
         r["vrf"] = {"id": str(address.vrf.id), "name": str(address.vrf.name)}

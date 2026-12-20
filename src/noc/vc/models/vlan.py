@@ -201,7 +201,7 @@ class VLAN(DocumentBiSyncMixin, Document):
         user: Any | None = None,
         confirm: bool = True,
         reservation_id: str | None = None,
-    ):
+    ) -> None:
         """
         Set record As reserve
         Args:

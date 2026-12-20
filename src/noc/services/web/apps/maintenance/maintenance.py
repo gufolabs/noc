@@ -119,7 +119,7 @@ class MaintenanceApplication(ExtDocApplication):
         out = {"total": len(r), "success": True, "data": r}
         return self.response(out, status=self.OK)
 
-    def instance_to_dict_list(self, o: Maintenance, fields=None, nocustom=False):
+    def instance_to_dict_list(self, o: Maintenance, fields=None, nocustom: bool = False):
         return {
             "id": str(o.id),
             "description": o.description,

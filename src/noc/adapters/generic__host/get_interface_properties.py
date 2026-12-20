@@ -44,10 +44,10 @@ class Script(BaseGetInterfaceProperties[GenericHostProfile]):
     def execute_snmp(
         self,
         interface=None,
-        enable_ifindex=False,
-        enable_interface_mac=False,
-        enable_admin_status=False,
-        enable_oper_status=False,
+        enable_ifindex: bool = False,
+        enable_interface_mac: bool = False,
+        enable_admin_status: bool = False,
+        enable_oper_status: bool = False,
     ) -> list[GetInterfaceProperties]:
         iter_tables = []
         ifindex = None

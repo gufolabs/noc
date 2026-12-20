@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Segment Alarm card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,14 +22,14 @@ class SegmentAlarmCard(BaseCard):
     model = NetworkSegment
 
     def get_data(self):
-        def update_dict(d1, d2):
+        def update_dict(d1, d2) -> None:
             for k in d2:
                 if k in d1:
                     d1[k] += d2[k]
                 else:
                     d1[k] = d2[k]
 
-        def process_segment(r, segment):
+        def process_segment(r, segment) -> None:
             # Self alarms
             if segment.id in aseg:
                 for a in aseg[segment.id]:
@@ -60,7 +60,7 @@ class SegmentAlarmCard(BaseCard):
                 process_segment(sr, ns)
                 r["children"].append(sr)
 
-        def update_summary(r):
+        def update_summary(r) -> None:
             services = r["summary"]["service"]
             subscribers = r["summary"]["subscriber"]
             for a in r["alarms"]:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Fill Active/ArchivedAlarm managed object profile
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,8 +20,8 @@ BULK_SIZE = 50
 IN_SIZE = 1000
 
 
-def fix():
-    def fix_model(model):
+def fix() -> None:
+    def fix_model(model) -> None:
         coll = model._get_collection()
         ins = defaultdict(list)
         bulk = []

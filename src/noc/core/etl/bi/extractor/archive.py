@@ -32,13 +32,13 @@ class ArchivingExtractor(BaseExtractor):
     archive_meta = {}
     archive_intervals = {}
 
-    def require_db_connect(self):
+    def require_db_connect(self) -> None:
         if self._archive_db:
             return
         connect()
         self._archive_db = get_db()
 
-    def clean(self, force=False):
+    def clean(self, force: bool = False) -> None:
         if self.enable_archive:
             self.archive()
         super().clean()
@@ -88,7 +88,7 @@ class ArchivingExtractor(BaseExtractor):
             "record_count": coll.count({"clear_timestamp": {"$exists": True}}),
         }  # Record count
 
-    def fill_meta(self):
+    def fill_meta(self) -> None:
         for collection_name in self.iter_archived_collections():
             coll = self._archive_db.get_collection(collection_name)
             meta_doc = coll.find_one({"type": "metadata"})
@@ -107,7 +107,7 @@ class ArchivingExtractor(BaseExtractor):
             return []
         return [self.archive_intervals[d] for d in dates[lower:upper]]
 
-    def archive(self):
+    def archive(self) -> None:
         """
         Move data to archive collection
         Returns:

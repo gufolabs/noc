@@ -32,7 +32,7 @@ def did(tag_class: int, is_constructed: int, tag_id: int) -> int:
 
 
 class BERDecoder:
-    def __init__(self, display_hints=None, include_raw=False) -> None:
+    def __init__(self, display_hints=None, include_raw: bool = False) -> None:
         self.last_oid: str | None = None
         self.oid_msg: bytes | None = None
         self.raw_pdu: bytes | None = None
@@ -72,7 +72,7 @@ class BERDecoder:
             )
             raise ValueError(msg_0) from e
 
-    def parse_eoc(self, msg):
+    def parse_eoc(self, msg) -> None:
         return None
 
     def parse_boolean(self, msg: bytes) -> bool:

@@ -15,7 +15,7 @@ from noc.core.compressor.base import compressor_loader
 from noc.core.etl.models.base import etl_model_loader
 
 
-def fix():
+def fix() -> None:
     root = Path(config.path.etl_import)
     if not root.exists():
         return  # Nothing to convert
@@ -46,7 +46,7 @@ def iter_cleaned(g):
         yield line.replace("\x00", "")
 
 
-def ensure_format(path):
+def ensure_format(path) -> None:
     path = str(Path(path))
     comp = compressor_loader.get(config.etl.compression)
     if comp.ext:

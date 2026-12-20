@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # ManagedObject's dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ class MOCardDashboard(MODashboard):
     template = "dash_mo_card.j2"
 
     def resolve_object_data(self, object):
-        def interface_profile_has_metrics(profile):
+        def interface_profile_has_metrics(profile) -> bool:
             """
             Check interface profile has metrics
             """

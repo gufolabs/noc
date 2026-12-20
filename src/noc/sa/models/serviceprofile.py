@@ -77,7 +77,7 @@ class DiagnosticSettings(EmbeddedDocument):
     # For instance ?
     failed_status = EnumField(Status, required=False)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.handler and not self.handler.allow_diagnostics_checks:
             msg = "Only Diagnostic Checks handler allowed"
@@ -251,7 +251,7 @@ class CalculatedStatusRule(EmbeddedDocument):
             return condition_map[self.op](weight, self.weight)
         return True
 
-    def calculate_weight(self, weights: tuple[int, ...], max_weight=1) -> float:
+    def calculate_weight(self, weights: tuple[int, ...], max_weight: int = 1) -> float:
         if self.weight_function == "C":
             return len(weights)
         if self.weight_function == "MIN":
@@ -476,7 +476,7 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
     def get_by_code(cls, code: str) -> ServiceProfile | None:
         return ServiceProfile.objects.filter(code=code).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         cf = frozenset(getattr(self, "_changed_fields", []))
         if not hasattr(self, "_changed_fields") or "interface_profile" in self._changed_fields:
             defer(
@@ -552,7 +552,7 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
     def is_enabled_notification(self) -> bool:
         return self.status_change_notification != "d"
 
-    def get_resource_policy(self, type: str = "service"):
+    def get_resource_policy(self, type: str = "service") -> None:
         """
         Return resource binding policy
         Attrs:
@@ -642,7 +642,7 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
         return [(queries[x] if x else x, r[x]) for x in r]
 
     @classmethod
-    def _reset_caches(cls, id):
+    def _reset_caches(cls, id) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, id]  # Key is (cls, id)
 
@@ -657,7 +657,7 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
             yield s.get_config()
 
 
-def refresh_interface_profiles(sp_id, ip_id):
+def refresh_interface_profiles(sp_id, ip_id) -> None:
     # NOC modules
     from noc.inv.models.interface import Interface
 

@@ -131,10 +131,10 @@ class Command(BaseCommand):
             "--detail", default=False, action="store_true", help="Show bucket elements"
         )
 
-    def init_json(self):
+    def init_json(self) -> None:
         pass
 
-    def init_csv(self):
+    def init_csv(self) -> None:
         self.writer = csv.writer(sys.stdout)
         self.writer.writerow(
             [
@@ -153,10 +153,10 @@ class Command(BaseCommand):
             ]
         )
 
-    def format_json(self, job):
+    def format_json(self, job) -> None:
         self.print(job)
 
-    def format_csv(self, job):
+    def format_csv(self, job) -> None:
         # s = job["schedule"] or {}
         self.writer.writerow(
             [
@@ -207,7 +207,7 @@ class Command(BaseCommand):
         raise NotImplementedError
 
     @staticmethod
-    def get_next_timestamp(interval, offset=0.0, ts=None):
+    def get_next_timestamp(interval, offset: float = 0.0, ts=None):
         """
         Calculate next timestamp
         Args:
@@ -447,7 +447,7 @@ class Command(BaseCommand):
         self,
         scheduler: Scheduler,
         min_duration: int = 5,
-        buckets=5,
+        buckets: int = 5,
         slots: list[int] | None = None,
         detail: bool = False,
         *args,
@@ -485,7 +485,7 @@ class Command(BaseCommand):
         self,
         scheduler: Scheduler,
         min_duration: int = 5,
-        buckets=5,
+        buckets: int = 5,
         slots: list[int] | None = None,
         detail: bool = False,
         *args,

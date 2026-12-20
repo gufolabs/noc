@@ -63,7 +63,7 @@ class Favorites(Document):
             fv.save()
 
     @classmethod
-    def remove_item(cls, user: User, app_id: str, item: Any):
+    def remove_item(cls, user: User, app_id: str, item: Any) -> None:
         fv = Favorites.objects.filter(user=user.id, app=app_id).first()
         fi = list(fv.favorites) or []
         if fv and item and item in fi:
@@ -73,7 +73,7 @@ class Favorites(Document):
             fv.save()
 
     @classmethod
-    def remove_items(cls, user: User, app_id: str, items: Iterable[Any]):
+    def remove_items(cls, user: User, app_id: str, items: Iterable[Any]) -> None:
         fv = Favorites.objects.filter(user=user.id, app=app_id).first()
         if not fv:
             return

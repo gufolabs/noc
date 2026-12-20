@@ -78,7 +78,7 @@ class ProfileDiagnostic:
             for (m, url) in self.urls
         )
 
-    def parse_checks(self, checks: list[CheckResult]):
+    def parse_checks(self, checks: list[CheckResult]) -> None:
         """Update checks data"""
         for c in checks:
             if c.check.startswith("SNMP"):

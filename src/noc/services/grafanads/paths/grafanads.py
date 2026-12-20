@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # GrafanaDS API endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,5 +12,5 @@ router = APIRouter()
 
 
 @router.get("/api/grafanads/")
-def api_grafanads():
+def api_grafanads() -> str:
     return "OK"

@@ -91,7 +91,7 @@ class SKSSKSProfile(BaseProfile):
             ifname = interface
         return ifname
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # additional command to `terminal datadump`
         script.cli("terminal length 0", ignore_errors=True)
 
@@ -101,11 +101,11 @@ class SKSSKSProfile(BaseProfile):
         def __init__(self, script) -> None:
             self.script = script
 
-        def __enter__(self):
+        def __enter__(self) -> None:
             """Enter e1 context"""
             self.script.cli("e1")
 
-        def __exit__(self, exc_type, exc_val, exc_tb):
+        def __exit__(self, exc_type, exc_val, exc_tb) -> None:
             """Leave e1 context"""
             if exc_type is None:
                 self.script.cli("end")

@@ -63,7 +63,7 @@ class Command(BaseCommand):
     # Progress output
     #
 
-    def out(self, s):
+    def out(self, s) -> None:
         if isinstance(s, str):
             sys.stdout.write(s.encode("utf-8"))
         else:
@@ -74,7 +74,7 @@ class Command(BaseCommand):
     # Convert single MoinMoin page
     #
 
-    def convert_page(self, page):
+    def convert_page(self, page) -> None:
         # Convert (hex) sequences to unicode
         def convert_hexseq(m):
             seq = m.group(1)

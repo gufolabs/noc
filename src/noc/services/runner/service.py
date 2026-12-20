@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # runner service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ class RunnerService(BaseService):
         )
         await self.subscribe_stream(STREAM, self.slot_number, self.on_msg)
 
-    async def on_msg(self, msg: Message):
+    async def on_msg(self, msg: Message) -> None:
         metrics["requests"] += 1
         data: dict[str, Any] = orjson.loads(msg.value)
         # Parse request
@@ -87,7 +87,7 @@ class RunnerService(BaseService):
             self.logger.error("Failed to submit job: %s", e)
             metrics["failed_submits"] += 1
 
-    async def sync_task(self):
+    async def sync_task(self) -> None:
         while True:
             try:
                 with ErrorReport(logger=self.logger):
@@ -95,7 +95,7 @@ class RunnerService(BaseService):
             except Exception:
                 self.logger.error("Recovering from error")
 
-    async def _sync_task(self):
+    async def _sync_task(self) -> None:
         """Save state chages to database (implementaion)"""
         coll = get_db()["jobs"]
         while True:
@@ -120,7 +120,7 @@ class RunnerService(BaseService):
                 metrics["sync_changes"] += len(bulk)
             await asyncio.sleep(1.0)
 
-    async def restore_state(self):
+    async def restore_state(self) -> None:
         def create_job(doc: dict[str, Any]) -> Job:
             job = Job.from_dict(doc, jmap=jobs)
             jobs[job.id] = job

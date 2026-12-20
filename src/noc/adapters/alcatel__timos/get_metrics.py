@@ -21,7 +21,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_subscribers_metrics_snmp(self, metrics):
+    def get_subscribers_metrics_snmp(self, metrics) -> None:
         """
         total sessions ['0', '', '', '']
         slot sessions ['0', <slot_num>, '', '']

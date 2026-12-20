@@ -14,6 +14,6 @@ from .profile import IREPolusHorizonProfile
 class Script(BaseGetCapabilities[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_capabilities"
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         crate, cu_slot = self.profile.get_cu_slot(self)
         caps["IRE-Polus | ControlUnit | Location"] = f"{crate}/{cu_slot}"

@@ -18,7 +18,7 @@ class Migration(BaseMigration):
 
     aliases = ["ip.0022_drop_project"]
 
-    def migrate_project(self, table):
+    def migrate_project(self, table) -> None:
         r = self.db.execute(
             f"""
             SELECT COUNT(*)

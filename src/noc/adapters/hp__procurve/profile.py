@@ -55,7 +55,7 @@ class HPProCurveProfile(BaseProfile):
         return (a > b) - (a < b)
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.lower().startswith("trk"):
             return "aggregated"
         if name.lower().startswith("vlan"):

@@ -34,7 +34,7 @@ class AngtelTopazProfile(BaseProfile):
             interface = f"Vlan {interface}"
         return self.convert_interface_name_cisco(interface)
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Do not erase this.
         # Account, obtained through RADIUS required this.
         # v = script.cli("show privilege")

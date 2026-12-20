@@ -42,7 +42,7 @@ class SystemTemplate(NOCModel):
         return self.template.render_body(lang=LANG, **kwargs)
 
     @classmethod
-    def notify_users(cls, name, users, **kwargs):
+    def notify_users(cls, name, users, **kwargs) -> None:
         """
         Send notifications via template to users
         Args:

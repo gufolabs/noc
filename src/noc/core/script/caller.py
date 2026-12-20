@@ -53,7 +53,7 @@ class Session:
         self._hints = [None]
         self._pool = None
 
-    def _get_hints(self):
+    def _get_hints(self) -> None:
         """Get activator address
 
         Args:
@@ -66,7 +66,7 @@ class Session:
             msg = f"activator-{self._pool}"
             raise RPCNoService(msg) from e
 
-    def __call__(self, name, args, timeout=None, streaming=None, return_metrics=False):
+    def __call__(self, name, args, timeout=None, streaming=None, return_metrics: bool = False):
         # Call SAE for credentials
         data = open_sync_rpc("sae", calling_service=CALLING_SERVICE).get_credentials(
             self._object_id
@@ -91,7 +91,7 @@ class Session:
             data["controller"],
         )
 
-    def close(self):
+    def close(self) -> None:
         if not self._hints[0]:
             return  # Not open
         try:
@@ -125,7 +125,7 @@ class SessionContext:
         smap[self._object_id] = Session(self._object_id, self._idle_timeout)
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         session = self.cv_sessions_smap.get().pop(self._object_id)
         if self._prev_context:
             # Restore previous context

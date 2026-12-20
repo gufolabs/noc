@@ -102,7 +102,7 @@ class SAEAPI(JSONRPCAPI):
         args=None,
         timeout=None,  # noqa: ASYNC109  # NBI API param, forwarded to activator
         streaming=None,
-        return_metrics=False,
+        return_metrics: bool = False,
     ):
         """
         Execute SA script against ManagedObject

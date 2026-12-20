@@ -50,7 +50,7 @@ class CapsItem(EmbeddedDocument):
                 r[cn] = ci.value
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if self.capability:
             self.value = self.capability.clean_value(self.value)
 
@@ -81,7 +81,7 @@ class ModelCapsItem(BaseModel):
                 r[cn] = ci.value
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if self.capability:
             self.value = self.capability.clean_value(self.value)
 
@@ -99,7 +99,7 @@ class CapsSettings(EmbeddedDocument):
     def __str__(self):
         return f"{self.capability.name}: D:{self.default_value}; M: {self.allow_manual}"
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.default_value:
             self.capability.clean_value(self.default_value)

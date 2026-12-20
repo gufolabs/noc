@@ -48,7 +48,7 @@ class ObjectLoader(BaseLoader):
         self.clean_map["model"] = clean_model
         self.l_f_m = ObjectModel.objects.get(uuid=LOST_AND_FOUND_UUID)
 
-    def merge_data(self, o: ObjectM, data: list[dict[str, Any]]):
+    def merge_data(self, o: ObjectM, data: list[dict[str, Any]]) -> None:
         # @todo add test to merge_data
         r = {(attr.interface, attr.attr, attr.scope): attr.value for attr in o.data if attr.scope}
         self.logger.debug("Merge data object: %s, Data: %s", o.data, data)

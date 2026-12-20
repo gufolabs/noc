@@ -72,7 +72,7 @@ class Command(BaseCommand):
         for oid in oids:
             self.lookup_mib(oid)
 
-    def lookup_mib(self, v):
+    def lookup_mib(self, v) -> None:
         try:
             r = self.svc.lookup(v)
             if r.get("status"):
@@ -86,7 +86,7 @@ class Command(BaseCommand):
         for oid in oids:
             self.get_mib(oid)
 
-    def get_mib(self, v):
+    def get_mib(self, v) -> None:
         try:
             r = self.svc.get_text(v)
             if r.get("status"):
@@ -225,7 +225,7 @@ class Command(BaseCommand):
         with self.open_output(kwargs.get("output")) as f:
             f(data)
 
-    def prepare_dirs(self, path):
+    def prepare_dirs(self, path) -> None:
         d = Path(path).parent
         if not d.is_dir():
             self.print("Creating directory %s", d)
@@ -248,7 +248,7 @@ class Command(BaseCommand):
                 self.die(f"Cannot load MIBs: {', '.join(left_paths)}")
             left_paths = [x for x in left_paths if x not in done]
 
-    def upload_mib(self, path, local=False):
+    def upload_mib(self, path, local: bool = False) -> bool:
         """
         Upload mib from file
         """

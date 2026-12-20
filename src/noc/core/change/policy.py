@@ -241,7 +241,7 @@ class SimpleChangeTrackerPolicy(BaseChangeTrackerPolicy):
         if not c_reaction_suppress.get() and item.model_id in REACTION_MODELS:
             defer(REACTION_HANDLER, key=item.key, changes=[item])
 
-    def register_ds(self, items: list[tuple[str, str]] | None):
+    def register_ds(self, items: list[tuple[str, str]] | None) -> None:
         defers: dict[int, dict[str, set[str]]] = {}
         for ds_name, item_id in items:
             key = hash_int(item_id)

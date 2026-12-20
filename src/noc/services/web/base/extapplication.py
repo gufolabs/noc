@@ -164,16 +164,16 @@ class ExtApplication(Application):
         # raise NotImplementedError
         return {}, order
 
-    def cleaned_query(self, q):
+    def cleaned_query(self, q) -> dict[Any, Any]:
         raise NotImplementedError
 
-    def queryset(self, request, query=None):
+    def queryset(self, request, query=None) -> Any:
         raise NotImplementedError
 
-    def instance_to_dict(self, o):
+    def instance_to_dict(self, o) -> dict[str, Any]:
         raise NotImplementedError
 
-    def instance_to_dict_list(self, o, fields=None):
+    def instance_to_dict_list(self, o, fields=None) -> list[dict[str, Any]]:
         raise NotImplementedError
 
     def parse_request_query(self, request) -> dict[str, Any]:
@@ -318,7 +318,7 @@ class ExtApplication(Application):
         return self.apply_bulk_fields(data)
 
     @api.post(r"^favorites/app/(?P<action>set|reset)/$", access=PermitLogged())
-    def api_favorites_app(self, request: HttpRequest, action):
+    def api_favorites_app(self, request: HttpRequest, action) -> bool:
         """
         Set/reset favorite app status
         """
@@ -333,7 +333,7 @@ class ExtApplication(Application):
         return True
 
     @api.post(r"^favorites/item/(?P<item>[0-9a-f]+)/(?P<action>set|reset)/$", access=PermitLogged())
-    def api_favorites_items(self, request: HttpRequest, item, action):
+    def api_favorites_items(self, request: HttpRequest, item, action) -> bool:
         """
         Set/reset favorite items
         """

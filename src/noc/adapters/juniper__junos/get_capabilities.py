@@ -41,7 +41,7 @@ class Script(BaseGetCapabilities[JuniperJUNOSProfile]):
         return "Enabled" in r
 
     @false_on_snmp_error
-    def has_lldp_snmp(self):
+    def has_lldp_snmp(self) -> bool:
         """
         Check box has lldp enabled
         """
@@ -96,7 +96,7 @@ class Script(BaseGetCapabilities[JuniperJUNOSProfile]):
         return "lacp subsystem not running" not in r
 
     @false_on_snmp_error
-    def has_lacp_snmp(self):
+    def has_lacp_snmp(self) -> bool:
         """
         Check box has lacp enabled on Eltex
         """
@@ -111,7 +111,7 @@ class Script(BaseGetCapabilities[JuniperJUNOSProfile]):
         return len(v)
 
     @false_on_cli_error
-    def has_cli_help(self):
+    def has_cli_help(self) -> bool:
         """
         Check device CLI help.. command supported
         """
@@ -136,14 +136,14 @@ class Script(BaseGetCapabilities[JuniperJUNOSProfile]):
         dhcp = self.snmp.get("1.3.6.1.4.1.2636.3.51.1.1.1.2.0")
         return is_int(dhcp) and int(dhcp) > 0
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         np = self.get_rpm_probes()
         if np > 0:
             caps["Juniper | RPM | Probes"] = np
         if self.has_cli_help():
             caps["Juniper | CLI | Help"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         np = 0
         # jnxRpmResSumSent
         for v, r in self.snmp.getnext("1.3.6.1.4.1.2636.3.50.1.2.1.2", bulk=False):

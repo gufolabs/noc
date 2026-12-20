@@ -23,7 +23,7 @@ _async_connections = {}
 _dbs = {}
 
 
-def connect_async():
+def connect_async() -> None:
     """
     Connect to the mongo database
 

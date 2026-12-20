@@ -55,7 +55,7 @@ class RCALock:
         await self.acquire()
         return self
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
         await self.release()
 
     async def acquire(self) -> None:

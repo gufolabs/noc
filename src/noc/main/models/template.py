@@ -31,7 +31,7 @@ from noc.settings import LANGUAGES
 id_lock = Lock()
 
 
-def template_validator(value):
+def template_validator(value) -> None:
     if not value:
         return
     try:

@@ -14,5 +14,5 @@ class Script(BaseScript):
     name = "Arista.EOS.reboot"
     interface = IReboot
 
-    def execute(self):
+    def execute(self) -> None:
         self.cli("reload now", nowait=True)

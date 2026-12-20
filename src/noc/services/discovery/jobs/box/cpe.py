@@ -43,7 +43,7 @@ class CPECheck(DiscoveryCheck):
         "site": "WiFi | AP | Site",
     }
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking CPEs")
         result = self.object.scripts.get_cpe()
         processed = set()
@@ -117,7 +117,7 @@ class CPECheck(DiscoveryCheck):
             scope="cpe",
         )
 
-    def submit_managed_object(self, cpe: CPE):
+    def submit_managed_object(self, cpe: CPE) -> None:
         """
         Create ManagedObject for CPE instance
         """

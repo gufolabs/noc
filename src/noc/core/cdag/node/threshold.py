@@ -115,7 +115,7 @@ class ThresholdNode(BaseCDAGNode):
         yield from enumerate(ta_ListThresholdItem.validate_python(self.config.thresholds))
 
     # check pool
-    def get_value(self, x: ValueType, target: Any, **kwargs):
+    def get_value(self, x: ValueType, target: Any, **kwargs) -> None:
         logger.debug("[%s] Getting threshold value: %s", target.bi_id, x)
         for num, th in self.iter_thresholds():
             if self.is_active(str(num)) and th.is_clear_match(x):
@@ -212,7 +212,9 @@ class ThresholdNode(BaseCDAGNode):
             return False
         return any(t.active for t in self.state.thresholds.values())
 
-    def set_state(self, threshold: str, reference: str | None = None, pool: str | None = None):
+    def set_state(
+        self, threshold: str, reference: str | None = None, pool: str | None = None
+    ) -> None:
         if threshold in self.state.thresholds:
             self.state.thresholds[threshold].active = True
             self.state.thresholds[threshold].last_raise = dt.datetime.now().replace(microsecond=0)
@@ -226,7 +228,7 @@ class ThresholdNode(BaseCDAGNode):
                 pool=pool,
             )
 
-    def reset_state(self, threshold: str | None = None):
+    def reset_state(self, threshold: str | None = None) -> None:
         """Reset Alarm Node state"""
         if not self.is_active(threshold):
             return
@@ -239,7 +241,7 @@ class ThresholdNode(BaseCDAGNode):
             self.clear_alarm(th, "Reset by change node config")
             state.active = False
 
-    def publish_message(self, msg, pool: str):
+    def publish_message(self, msg, pool: str) -> None:
         if self.config.dry_run or not pool:
             return
         svc = get_service()

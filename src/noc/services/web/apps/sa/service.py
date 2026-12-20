@@ -137,7 +137,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
             q = super().get_Q(request, query)
         return q
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         def sg_to_list(items):
             return [
                 {"group": str(x), "group__label": str(ResourceGroup.get_by_id(x))} for x in items

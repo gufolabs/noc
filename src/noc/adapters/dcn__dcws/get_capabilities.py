@@ -15,10 +15,10 @@ class Script(BaseGetCapabilities[DCNDCWSProfile]):
     name = "DCN.DCWS.get_capabilities"
     cache = True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.is_platform_dcws:
             caps["CPE | Controller"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         if self.is_platform_dcws:
             caps["CPE | Controller"] = True

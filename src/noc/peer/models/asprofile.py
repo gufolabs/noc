@@ -49,7 +49,7 @@ class MatchRule(EmbeddedDocument):
             r["asn"] = {"$any": ranges_to_list(self.include_expression)}
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if self.include_expression:
             try:
                 ranges_to_list(self.include_expression)
@@ -110,7 +110,7 @@ class ASProfile(Document):
             asp.save()
         return asp
 
-    def clean(self):
+    def clean(self) -> None:
         if self.gen_rpsl and self.validation_policy != "S":
             raise ValidationError(message="RPSL Generate working only with validation_policy = 'S'")
         super().clean()

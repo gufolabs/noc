@@ -246,5 +246,5 @@ class Command(BaseCommand):
                     self.print("    @ Stop processing")
                     break
 
-    def run_alarm(self, alarm):
+    def run_alarm(self, alarm) -> None:
         AlarmEscalation.watch_escalations(alarm)

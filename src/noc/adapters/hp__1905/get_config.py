@@ -15,7 +15,7 @@ class Script(BaseGetConfig[HP1905Profile]):
     name = "HP.1905.get_config"
 
     def execute(
-        self, TFTP_root="", TFTP_IP="", file_name="", **kwargs
+        self, TFTP_root: str = "", TFTP_IP: str = "", file_name: str = "", **kwargs
     ) -> list[GetConfigItem] | str:  # Try snmp first
         #
         #

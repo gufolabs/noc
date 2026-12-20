@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Write channel service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class RemoteSystemChannel:
         collector: str,
         batch_delay: int | None = None,
         logger: logging.Logger | None = None,
-    ):
+    ) -> None:
         self.service = service
         self.collector = collector
         self.remote_system: RemoteSystemConfig = remote_system
@@ -65,7 +65,7 @@ class RemoteSystemChannel:
         values: list[tuple[int, float]],
         labels: Iterable[str] | None = None,
         sensor_id: str | None = None,
-    ):
+    ) -> None:
         """Feed the message. Returns optional offset of last saved message"""
         # Try sensor
         if sensor_id:
@@ -124,14 +124,14 @@ class RemoteSystemChannel:
             return False
         return self.records >= self.min_batch_size
 
-    async def schedule_flush(self):
+    async def schedule_flush(self) -> None:
         if not self.feed_ready.is_set():
             return  # Already scheduled
         self.expired = None
         self.feed_ready.clear()
         await self.service.flush_queue.put(self)
 
-    def flush_complete(self):
+    def flush_complete(self) -> None:
         """Called when data are safely flushed"""
         self.data = defaultdict(dict)
         self.sensors_data = {}
@@ -161,7 +161,7 @@ class RemoteSystemEventChannel:
         collector: str,
         batch_delay: int | None = None,
         logger: logging.Logger | None = None,
-    ):
+    ) -> None:
         self.service = service
         self.collector = collector
         self.remote_system: RemoteSystemConfig = remote_system
@@ -190,7 +190,7 @@ class RemoteSystemEventChannel:
     def is_banned(self) -> bool:
         return False
 
-    async def feed(self, event: Event):
+    async def feed(self, event: Event) -> None:
         """Register Event"""
         await self.feed_ready.wait()
         self.events.append(event)
@@ -199,7 +199,7 @@ class RemoteSystemEventChannel:
         if not self.expired:
             self.expired = perf_counter() + self.ttl
 
-    async def feed_etl(self, event: FMEventObject):
+    async def feed_etl(self, event: FMEventObject) -> None:
         """Register Event"""
         await self.feed_ready.wait()
         self.received_events[event.id] = event
@@ -208,7 +208,7 @@ class RemoteSystemEventChannel:
         if not self.expired:
             self.expired = perf_counter() + self.ttl
 
-    async def feed_resolved_event(self, event_id: str, r_event_id: str, ts: int):
+    async def feed_resolved_event(self, event_id: str, r_event_id: str, ts: int) -> None:
         """Register Resolved Event"""
         await self.feed_ready.wait()
         if r_event_id not in self.received_events:
@@ -236,14 +236,14 @@ class RemoteSystemEventChannel:
         """Check if channel is ready to flush"""
         return False
 
-    async def schedule_flush(self):
+    async def schedule_flush(self) -> None:
         if not self.feed_ready.is_set():
             return  # Already scheduled
         self.expired = None
         self.feed_ready.clear()
         await self.service.flush_queue.put(self)
 
-    def flush_complete(self):
+    def flush_complete(self) -> None:
         """Called when data are safely flushed"""
         self.events = []
         self.send_events |= self.received_events

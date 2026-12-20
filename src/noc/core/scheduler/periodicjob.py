@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Periodic Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ class PeriodicJob(Job):
     def get_failed_interval(self):
         return self.failed_interval
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         if status in (self.E_SUCCESS, self.E_EXCEPTION):
             interval = self.get_interval()
         elif status in (self.E_FAILED, self.E_DEFERRED):

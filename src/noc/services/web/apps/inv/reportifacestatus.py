@@ -122,7 +122,7 @@ class ReportInterfaceStatusApplication(ExtApplication):
         zero=None,
         def_profile=None,
         columns=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
     ):
         def humanize_speed(speed):
             if not speed:

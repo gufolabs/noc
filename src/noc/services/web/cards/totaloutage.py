@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Total Outage card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ class TotalOutageCard(BaseCard):
     default_template_name = "totaloutage"
 
     def get_data(self):
-        def update_dict(d1, d2):
+        def update_dict(d1, d2) -> None:
             for k in d2:
                 if k in d1:
                     d1[k] += d2[k]

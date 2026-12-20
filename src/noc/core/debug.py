@@ -211,8 +211,8 @@ def format_frames(frames, reverse=config.traceback.reverse):
     return "\n".join(r)
 
 
-def check_fatal_errors(t: type, v: Exception):
-    def die(msg, *args, **kwargs):
+def check_fatal_errors(t: type, v: Exception) -> None:
+    def die(msg, *args, **kwargs) -> None:
         logger.error(msg, *args, **kwargs)
         logger.error("Exiting due to fatal error")
         os._exit(1)
@@ -272,7 +272,7 @@ def get_traceback(reverse=config.traceback.reverse, fp=None, exc_info=None):
     return "\n".join(r)
 
 
-def excepthook(t, v, tb):
+def excepthook(t, v, tb) -> None:
     """
     Override default exception handler
     """
@@ -289,7 +289,7 @@ def excepthook(t, v, tb):
     sys.stdout.flush()
 
 
-def error_report(reverse=config.traceback.reverse, logger=logger, suppress_log=False):
+def error_report(reverse=config.traceback.reverse, logger=logger, suppress_log: bool = False):
     fp = error_fingerprint()
     r = get_traceback(reverse=reverse, fp=fp)
     if not suppress_log:
@@ -331,7 +331,7 @@ def error_report(reverse=config.traceback.reverse, logger=logger, suppress_log=F
     return r
 
 
-def frame_report(frame, caption=None, logger=logger):
+def frame_report(frame, caption=None, logger=logger) -> None:
     now = dt.datetime.now()
     r = []
     if caption:
@@ -381,7 +381,7 @@ def error_fingerprint():
     return str(uuid.UUID(bytes=eh[:16], version=5))
 
 
-def dump_stacks(thread_id=None):
+def dump_stacks(thread_id=None) -> None:
     """
     Dump all or selected active threads' stacks
     """
@@ -404,9 +404,9 @@ class ErrorReport:
         self.reverse = reverse
         self.logger = logger
 
-    def __enter__(self):
+    def __enter__(self) -> None:
         pass
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         if exc_type:
             error_report(self.reverse, self.logger)

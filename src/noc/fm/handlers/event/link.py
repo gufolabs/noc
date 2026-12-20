@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Link handlers
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,11 +9,11 @@
 from noc.inv.models.interface import Interface
 
 
-def _get_interface(object, name):
+def _get_interface(object, name) -> None:
     Interface._get_collection().update_many({"managed_object": object.id})
 
 
-def oper_up(event, managed_object):
+def oper_up(event, managed_object) -> None:
     """
     Set oper status to up
     """
@@ -27,7 +27,7 @@ def oper_up(event, managed_object):
         # event.set_hint("link_status", True)
 
 
-def oper_down(event, managed_object):
+def oper_down(event, managed_object) -> None:
     """
     Set oper status to down
     """

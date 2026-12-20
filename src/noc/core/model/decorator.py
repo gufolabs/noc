@@ -52,7 +52,7 @@ def _get_field_snapshot(sender, instance):
     return {f.name: g(f) for f in sender._meta.local_fields}
 
 
-def _on_model_save_handler(sender, instance, *args, **kwargs):
+def _on_model_save_handler(sender, instance, *args, **kwargs) -> None:
     if hasattr(instance, "initial_data"):
         ns = _get_field_snapshot(sender, instance)
         instance.changed_fields = {
@@ -63,7 +63,7 @@ def _on_model_save_handler(sender, instance, *args, **kwargs):
     instance.on_save()
 
 
-def _on_document_save_handler(sender, document, *args, **kwargs):
+def _on_document_save_handler(sender, document, *args, **kwargs) -> None:
     document.on_save()
 
 
@@ -95,11 +95,11 @@ def on_save(cls):
     return cls
 
 
-def _on_model_delete_handler(sender, instance, *args, **kwargs):
+def _on_model_delete_handler(sender, instance, *args, **kwargs) -> None:
     instance.on_delete()
 
 
-def _on_document_delete_handler(sender, document, *args, **kwargs):
+def _on_document_delete_handler(sender, document, *args, **kwargs) -> None:
     document.on_delete()
 
 
@@ -130,7 +130,7 @@ def on_delete(cls):
     return cls
 
 
-def _on_init_handler(sender, instance=None, *args, **kwargs):
+def _on_init_handler(sender, instance=None, *args, **kwargs) -> None:
     if not instance:
         # If mongo document instance
         instance = kwargs.get("document")
@@ -197,7 +197,7 @@ def on_delete_check(
         Result of class decorator to check and process constraints before.
     """
 
-    def on_delete_handler(sender, instance=None, *args, **kwargs):
+    def on_delete_handler(sender, instance=None, *args, **kwargs) -> None:
         if not instance:
             # If mongo document instance
             instance = kwargs.get("document")
@@ -354,7 +354,7 @@ def on_delete_check(
     return decorator
 
 
-def tree(cls=None, *, field="parent"):
+def tree(cls=None, *, field: str = "parent"):
     """Class decorator checking cycling"""
 
     if cls is None:
@@ -362,7 +362,7 @@ def tree(cls=None, *, field="parent"):
 
     def tree_recursion_check_handler(
         sender, instance=None, document=None, parent_field=field, *args, **kwargs
-    ):
+    ) -> None:
         instance = instance or document
         parent = getattr(instance, parent_field, None)
         seen = {instance.id}

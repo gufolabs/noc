@@ -114,7 +114,7 @@ class Command(BaseCommand):
 
     def handle_export(
         self,
-        list_collection=False,
+        list_collection: bool = False,
         export_path: str | None = None,
         export_collections: list[str] | None = None,
         export_model_names: list[str] | None = None,

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Set object coordinates according to data
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2014 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from noc.inv.models.object import Object
 
 
-def fix():
+def fix() -> None:
     for d in Object._get_collection().find(
         {"data": {"$elemMatch": {"interface": "geopoint", "attr": "x"}}}, {"_id": 1}
     ):

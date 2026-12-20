@@ -241,7 +241,7 @@ class DesktopApplication(ExtApplication):
         return {r.key: r.value for r in UserState.objects.filter(user_id=uid, key=name)}
 
     @api.delete("^state/(?P<name>.+)/$", access=PermitLogged())
-    def api_clear_state(self, request: HttpRequest, name):
+    def api_clear_state(self, request: HttpRequest, name) -> bool:
         """
         Clear user state
         """
@@ -250,7 +250,7 @@ class DesktopApplication(ExtApplication):
         return True
 
     @api.post("^state/(?P<name>.+)/$", access=PermitLogged())
-    def api_set_state(self, request: HttpRequest, name):
+    def api_set_state(self, request: HttpRequest, name) -> bool:
         """
         Clear user state
         """

@@ -32,7 +32,7 @@ class ReportConfigApplication(ExtDocApplication):
     menu = t("nav-reportconfig")
     model = Report
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields, nocustom)
         if isinstance(o, Report):
             bands = []
@@ -124,7 +124,7 @@ class ReportConfigApplication(ExtDocApplication):
 
     @api.get(r"^(?P<report_id>\S+)/form/$", access="run")
     def api_form_report(self, request: HttpRequest, report_id):
-        def update_choice_widget(result: dict, cond_param: str, target_name: str):
+        def update_choice_widget(result: dict, cond_param: str, target_name: str) -> None:
             for cfg in result["params"]:
                 if cfg["name"] == cond_param:
                     cfg["reportMeta"] = {}

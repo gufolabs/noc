@@ -33,7 +33,7 @@ class ECISAMProfile(BaseProfile):
 
     matchers = {"is_version_ipni": {"version": {"$regex": r"IPNI"}}}
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         if script.parent is None:
             user = script.credentials.get("user", "")
             # Add three random chars to begin of `user`

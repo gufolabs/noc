@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MetricsNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ class MetricsNode(BaseCDAGNode):
         if scope not in scope_cleaners:
             scope_cleaners[scope] = cleaners
 
-    def send_mx_sensor(self, data, sensor, target):
+    def send_mx_sensor(self, data, sensor, target) -> None:
         """Send collected metrics to MX Route"""
         if not sensor or not sensor.mx_alias:
             return
@@ -124,7 +124,7 @@ class MetricsNode(BaseCDAGNode):
             group_key=f"{self.config.scope}-{key}",
         )
 
-    def send_mx(self, data, target):
+    def send_mx(self, data, target) -> None:
         """
         Send collected metrics to MX Router
         Args:

@@ -154,7 +154,7 @@ class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
             return self.zk_check_interval
         return self.profile.zk_check_interval
 
-    def _invalidate_cache(self):
+    def _invalidate_cache(self) -> None:
         cls = type(self)
         with id_lock:
             self._id_cache[cls, self.id] = self

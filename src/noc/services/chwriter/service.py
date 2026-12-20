@@ -135,7 +135,7 @@ class CHWriterService(BaseService):
             async for msg in client.client:
                 await self.channels[msg.subject[3:]].feed(msg)
 
-    async def flush_data(self):
+    async def flush_data(self) -> None:
         """
         Flush data
         """
@@ -213,7 +213,7 @@ class CHWriterService(BaseService):
                 # Unfreeze channel
                 ch.flush_complete()
 
-    async def report(self):
+    async def report(self) -> None:
         nm = metrics["records_written"].value
         t = perf_counter()
         if self.last_ts:
@@ -227,14 +227,14 @@ class CHWriterService(BaseService):
         self.last_metrics = nm
         self.last_ts = t
 
-    async def check_channels(self):
+    async def check_channels(self) -> None:
         ts = perf_counter()
         expired = [c for c in self.channels.values() if c.is_expired(ts)]
         for ch in expired:
             self.logger.debug("[%s] Flushing due to timeout", ch.table)
             await ch.schedule_flush()
 
-    def stop(self):
+    def stop(self) -> None:
         # Stop consuming new messages
         self.stopping = True
         # .stop() will wait until queued data will be really published

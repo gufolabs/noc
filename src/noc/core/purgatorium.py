@@ -157,7 +157,7 @@ def register(
     checks: list[ProtocolCheckResult] | None = None,
     capabilities: list[CapsItem] | None = None,
     **kwargs,
-):
+) -> None:
     """
     Register host on Purgatorium DB
     Args:

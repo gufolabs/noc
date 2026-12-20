@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Set SNMP | v2c capability if SNMP cap is set
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from noc.sa.models.managedobject import ManagedObject
 
 
-def fix():
+def fix() -> None:
     for mo in ManagedObject.objects.all():
         caps = mo.get_caps()
         if caps.get("SNMP") and not caps.get("SNMP | v1") and not caps.get("SNMP | v2c"):

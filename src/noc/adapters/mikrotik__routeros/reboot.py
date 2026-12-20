@@ -14,5 +14,5 @@ class Script(BaseScript):
     name = "MikroTik.RouterOS.reboot"
     interface = IReboot
 
-    def execute(self):
+    def execute(self) -> None:
         self.cli("/system reboot", nowait=True)

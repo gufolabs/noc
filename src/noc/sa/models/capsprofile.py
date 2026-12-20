@@ -51,7 +51,7 @@ class CapsSettings(EmbeddedDocument):
     def __str__(self):
         return f"{self.capability.name}: D:{self.default_value}; M: {self.allow_manual}"
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.default_value:
             self.capability.clean_value(self.default_value)
@@ -312,5 +312,5 @@ class CapsProfile(Document):
             r += [m for m in self.L3_SECTIONS if l3_is_enabled(m)]
         return r
 
-    def on_save(self):
+    def on_save(self) -> None:
         """"""

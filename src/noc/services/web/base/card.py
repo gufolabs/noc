@@ -10,6 +10,7 @@ import hashlib
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path
+from typing import Any
 
 # Third-party modules
 from fastapi import APIRouter, Request
@@ -51,13 +52,13 @@ class BaseAPI:
         self.router = router
         self.setup_routes()
 
-    def get_routes(self):
+    def get_routes(self) -> list[dict[str, Any]]:
         """
         Returns a list of available API methods
         """
         raise NotImplementedError
 
-    def setup_routes(self):
+    def setup_routes(self) -> None:
         """
         Setup FastAPI router by adding routes
         """

@@ -48,7 +48,7 @@ class VLANItem(EmbeddedDocument):
     def __str__(self):
         return f"{self.vlan}: {self.name}"
 
-    def clean(self):
+    def clean(self) -> None:
         # Validate vlan and name
         VLANFilter.compile(self.vlan)
         Template(self.name).render({"vlan": 1})
@@ -82,7 +82,7 @@ class VLANTemplate(Document):
     def get_by_id(cls, oid: str | ObjectId) -> VLANTemplate | None:
         return VLANTemplate.objects.filter(id=oid).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         # Allocate vlans when necessary
         if self.to_allocate_vlans:
             defer(
@@ -103,7 +103,7 @@ class VLANTemplate(Document):
                     vi.profile,
                 )
 
-    def allocate_template(self, l2_domain: str):
+    def allocate_template(self, l2_domain: str) -> None:
         """ """
         from .vlan import VLAN
 
@@ -122,7 +122,7 @@ class VLANTemplate(Document):
             vlan.save()
 
 
-def allocate_vlans(template_id):
+def allocate_vlans(template_id) -> None:
     # NOC modules
     from noc.vc.models.l2domain import L2Domain
     from noc.vc.models.l2domainprofile import L2DomainProfile

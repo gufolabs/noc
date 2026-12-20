@@ -241,7 +241,7 @@ class Protocol(DocumentBiSyncMixin, Document):
         return Protocol.objects.filter(code=code).first()
 
     @classmethod
-    def _reset_caches(cls, id):
+    def _reset_caches(cls, id) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 

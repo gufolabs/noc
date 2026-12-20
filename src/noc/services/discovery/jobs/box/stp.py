@@ -22,7 +22,7 @@ class STPCheck(TopologyDiscoveryCheck):
     required_script = "get_spanning_tree"
     required_capabilities = ["Network | STP"]
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking %s topology", self.name)
         roots = self.cached_neighbors(
             self.object, f"mo-neighbors-stp-root-{self.object.id}", self.get_root_ports

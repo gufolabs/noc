@@ -115,7 +115,7 @@ class SourceLookup:
                 del self.source_map[m]
         return True
 
-    def update_mappings(self, sid, new: Iterable[str], old: Iterable[str] | None = None):
+    def update_mappings(self, sid, new: Iterable[str], old: Iterable[str] | None = None) -> None:
         """"""
         # Delete Old Mappings
         for m in set(old or []) - set(new):

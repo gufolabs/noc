@@ -20,7 +20,7 @@ class AcmePacketNetNetProfile(BaseProfile):
     rx_media = re.compile(r"s\d+p\d+")
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name[:2] == "lo":
             return "loopback"
         if cls.rx_mgmt.match(name):

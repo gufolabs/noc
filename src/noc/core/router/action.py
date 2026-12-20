@@ -159,7 +159,7 @@ class MetricAction(Action):
         self.mx_metrics_scopes = {}
         self.load_handlers()
 
-    def load_handlers(self):
+    def load_handlers(self) -> None:
         # NOC modules
         from noc.main.models.metricstream import MetricStream
 
@@ -225,7 +225,7 @@ class MessageAction(Action):
             return None
         return NotificationGroup.get_by_id(int(self.ng))
 
-    def register_escalation(self):
+    def register_escalation(self) -> None:
         """Register Notification escalation"""
 
     def render_template(

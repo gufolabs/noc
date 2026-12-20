@@ -41,10 +41,10 @@ class SelfMonService(BaseService):
         self.runner_thread.daemon = True
         self.runner_thread.start()
 
-    def reorder(self):
+    def reorder(self) -> None:
         self.collectors = sorted(self.collectors, key=operator.attrgetter("next_run"))
 
-    def run_round(self):
+    def run_round(self) -> None:
         self.logger.info("Running checks")
         now = time.time()
         for c in self.collectors:
@@ -58,7 +58,7 @@ class SelfMonService(BaseService):
             c.schedule_next()
         self.reorder()
 
-    def runner(self):
+    def runner(self) -> None:
         """
         Runner thread worker
         """

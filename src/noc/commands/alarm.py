@@ -196,7 +196,7 @@ class Command(BaseCommand):
             msg["vars"] = a_vars
         self.publish(mo, msg)
 
-    def run_scr_action(self, config: AlarmConfig):
+    def run_scr_action(self, config: AlarmConfig) -> None:
         time.sleep(config.delay)
         for rr in range(config.repeat or 1):
             for r in config.alarms:
@@ -300,7 +300,7 @@ class Command(BaseCommand):
         )
         return f"e:{managed_object.id}:{alarm_class.id}:{var_suffix}"
 
-    def publish(self, managed_object: ManagedObject | None, msg):
+    def publish(self, managed_object: ManagedObject | None, msg) -> None:
         svc = get_service()
         if managed_object:
             stream, partition = managed_object.alarms_stream_and_partition
@@ -316,7 +316,7 @@ class Command(BaseCommand):
         before: str | None = None,
         before_days: int | None = None,
         force: bool = False,
-        fast=False,
+        fast: bool = False,
         alarm_class=None,
         **options,
     ) -> None:

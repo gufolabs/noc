@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Various checks
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from noc.fm.models.utils import get_alarm
 logger = logging.getLogger(__name__)
 
 
-def check_close_consequence(alarm_id):
+def check_close_consequence(alarm_id) -> None:
     logger.info("[%s] Checking close", alarm_id)
     alarm = get_alarm(alarm_id)
     if alarm is None:

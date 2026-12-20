@@ -398,7 +398,7 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
         error: str,
         recommended_actions: str | None = None,
         ts: dt.datetime | None = None,
-    ):
+    ) -> None:
         ts = ts or dt.datetime.now()
         send_message(
             {
@@ -437,17 +437,17 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
             MessageMeta.WATCH_FOR: get_subscription_id(self),
         }
 
-    def on_save(self):
+    def on_save(self) -> None:
         self.ensure_job()
         self.ensure_event_job()
         self.ensure_metric_job()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         scheduler = Scheduler(self.SCHEDULER)
         scheduler.remove_job(jcls=self.JCLS, key=self.id)
         scheduler.remove_job(jcls=self.JCLS_EVENT, key=self.id)
 
-    def ensure_job(self):
+    def ensure_job(self) -> None:
         """Create or remove scheduler job"""
         scheduler = Scheduler(self.SCHEDULER)
         if self.enable_sync and self.sync_interval:
@@ -457,7 +457,7 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
                 return
         scheduler.remove_job(jcls=self.JCLS, key=self.id)
 
-    def ensure_event_job(self):
+    def ensure_event_job(self) -> None:
         """Create or remove scheduler job"""
         scheduler = Scheduler(self.SCHEDULER)
         if self.enable_sync and self.event_sync_interval:
@@ -467,7 +467,7 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
                 return
         scheduler.remove_job(jcls=self.JCLS_EVENT, key=self.id)
 
-    def ensure_metric_job(self):
+    def ensure_metric_job(self) -> None:
         """Create or remove scheduler job"""
         scheduler = Scheduler(self.SCHEDULER)
         if self.enable_metrics and self.remote_collectors_policy == "D":
@@ -511,7 +511,7 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
             raise ValueError(msg)
         return rs, remote_id
 
-    def reset_lock(self):
+    def reset_lock(self) -> None:
         """"""
 
     @property
@@ -545,7 +545,7 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
             "items": [],
         }
 
-    def push_events(self, events: list[dict[str, Any]], deferred: list[str]):
+    def push_events(self, events: list[dict[str, Any]], deferred: list[str]) -> None:
         """Push events from Collector"""
         # NOC modules
         from noc.core.service.loader import get_service
@@ -571,7 +571,9 @@ class RemoteSystem(DocumentBiSyncMixin, Document):
             )
 
 
-def processed_remote_event(remote_system: str, events: list[dict[str, Any]], deferred: list[str]):
+def processed_remote_event(
+    remote_system: str, events: list[dict[str, Any]], deferred: list[str]
+) -> None:
     """"""
     rs = RemoteSystem.get_by_name(remote_system)
     if not rs:

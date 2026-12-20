@@ -28,7 +28,7 @@ class Script(BaseGetCopperTDRDiag[CiscoIOSProfile]):
     )
     rx_pair_nc = re.compile(r"^\s+Pair (?P<pair>A|B|C|D)\s+N/A\s+N/A\s+(?P<status>Not Completed)")
 
-    def parce_pair(self, pair, status, distance=0, variance=None):
+    def parce_pair(self, pair, status, distance: int = 0, variance=None):
         if status == "Normal":
             st = "T"
         elif status == "Open":

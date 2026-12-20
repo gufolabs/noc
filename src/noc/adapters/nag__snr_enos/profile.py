@@ -42,7 +42,7 @@ class NAGSNReNOSProfile(BaseProfile):
 
     rx_pager = re.compile(r"0 for no pausing")
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # For old models
         script.cli("terminal length 200", ignore_errors=True)
         # For new models

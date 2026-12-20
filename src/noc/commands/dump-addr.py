@@ -31,7 +31,7 @@ class Command(BaseCommand):
 
     LEVELS = 10
 
-    def dump_division(self, writer, d, ctr, level):
+    def dump_division(self, writer, d, ctr, level) -> None:
         if d.short_name:
             level = [*level, f"{d.short_name} {d.name}"]
         else:

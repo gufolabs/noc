@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ProbeNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -160,11 +160,11 @@ class ProbeNode(BaseCDAGNode):
         self.set_state(ts, x)
         return self._upscale(fn(**kwargs), scale)
 
-    def set_state(self, lt, lv):
+    def set_state(self, lt, lv) -> None:
         self.state.lt = lt
         self.state.lv = lv
 
-    def set_fatal_error(self, error: str):
+    def set_fatal_error(self, error: str) -> None:
         """Set fatal error on probe processed"""
         self.fatal_error = unscope(error)
 
@@ -286,7 +286,7 @@ class ProbeNode(BaseCDAGNode):
         cls._MS_CONVERT = data
 
     @classmethod
-    def reset_convert(cls):
+    def reset_convert(cls) -> None:
         """
         Remove conversion override set by .set_convert()
         Returns:
@@ -304,7 +304,7 @@ class ProbeNode(BaseCDAGNode):
         cls._SCALE = data
 
     @classmethod
-    def reset_scale(cls):
+    def reset_scale(cls) -> None:
         """
         Remove scale-based override set by .set_scale()
         Returns:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Report Source Base Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class ReportSource:
             Result of report format describe.
         """
 
-    def get_parameters(self):
+    def get_parameters(self) -> None:
         """
         Return Available report Parameters
         Returns:

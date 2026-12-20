@@ -28,7 +28,7 @@ class APITokenApplication(ExtApplication):
         self.response_not_found()
 
     @api.post("^(?P<type>[^/]+)/$", access=PermitLogged(), validate={"token": StringParameter()})
-    def api_set_token(self, request: HttpRequest, type, token=None):
+    def api_set_token(self, request: HttpRequest, type, token=None) -> None:
         APIToken._get_collection().update_many(
             {"type": type, "user": request.user.id}, {"$set": {"token": token}}, upsert=True
         )

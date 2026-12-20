@@ -27,7 +27,7 @@ class AlarmsCheck(DiscoveryCheck):
 
     required_script = "get_alarms"
 
-    def handler(self):
+    def handler(self) -> None:
         mos = []
         self.logger.info("Checking Alarm CPEs")
         result = self.object.scripts.get_alarms()  # result get_alarms
@@ -90,7 +90,7 @@ class AlarmsCheck(DiscoveryCheck):
         except ManagedObject.DoesNotExist:
             return None
 
-    def raise_event(self, mo_id, pool_name, raw_vars):
+    def raise_event(self, mo_id, pool_name, raw_vars) -> None:
         d = dt.datetime.strptime(raw_vars["ts"], "%Y-%m-%dT%H:%M:%S")
         ts = time.mktime(d.timetuple())
         msg = {"ts": ts, "object": mo_id, "source": "other", "data": raw_vars}

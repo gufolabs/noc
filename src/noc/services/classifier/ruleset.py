@@ -73,7 +73,7 @@ class RuleSet:
                 self.rules[key].add_rule(rule)
             self.add_rules += 1
 
-    def delete_rule(self, rid: str):
+    def delete_rule(self, rid: str) -> None:
         """Remove rule from lookup"""
         rule = None
         for rl in self.rules.values():
@@ -83,7 +83,7 @@ class RuleSet:
         else:
             logger.info("[%s] Rule with id not found", rid)
 
-    def load(self, skip_load_rules: bool = False):
+    def load(self, skip_load_rules: bool = False) -> None:
         """
         Load rules from database
         """
@@ -126,7 +126,7 @@ class RuleSet:
         self.rules = {k: RuleLookup(rules[k]) for k in rules}
         logger.info("%d rules are loaded in the %d chains", n, len(self.rules))
 
-    def load_enumerations(self):
+    def load_enumerations(self) -> None:
         logger.info("Loading enumerations")
         n = 0
         # self.enumerations = {}

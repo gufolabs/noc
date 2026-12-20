@@ -20,7 +20,7 @@ class Script(GetMetricsScript):
     OID_RULES = [PlatformRule]
 
     @metrics(["Check | Result", "Check | RTT"], volatile=False, access="C")  # CLI version
-    def get_avail_metrics(self, metrics):
+    def get_avail_metrics(self, metrics) -> None:
         if not self.credentials["path"]:
             return
         for ip in self.credentials["path"].split(","):
@@ -54,7 +54,7 @@ class Script(GetMetricsScript):
                     )
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
-    def get_mac_totalused_snmp(self, metrics):
+    def get_mac_totalused_snmp(self, metrics) -> None:
         response = [mac for _, mac in self.snmp.getnext("1.3.6.1.4.1.41752.3.5.1.3.2.1.1.8.6")]
         if response:
             self.set_metric(
@@ -71,7 +71,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_radio_metrics(self, metrics):
+    def get_radio_metrics(self, metrics) -> None:
         oid_index_map, base_oid = (
             {
                 "Radio | Frequency": 7,

@@ -165,7 +165,7 @@ class WorkflowApplication(ExtDocApplication):
         transitions,
         allowed_models,
         **kwargs,
-    ):
+    ) -> None:
         if id == self.NEW_ID:
             wf = Workflow()
         else:

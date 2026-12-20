@@ -23,7 +23,7 @@ class FacadePlugin(InvPlugin):
     name = "facade"
     js = "NOC.inv.inv.plugins.facade.FacadePanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_facade",

@@ -184,32 +184,32 @@ class CustomField(NOCModel):
     def db_drop_statement(self):
         return f'ALTER TABLE {self.table} DROP COLUMN "{self.db_column}"'
 
-    def execute(self, sql):
+    def execute(self, sql) -> None:
         logger.debug("Execute: %s", sql)
         c = connection.cursor()
         c.execute(sql)
 
-    def activate_field(self):
+    def activate_field(self) -> None:
         logger.info("Activating field %s.%s", self.table, self.name)
         if self.is_table:
             self.execute(self.db_create_statement)
 
-    def deactivate_field(self):
+    def deactivate_field(self) -> None:
         logger.info("Deactivating field %s.%s", self.table, self.name)
         if self.is_table:
             self.execute(self.db_drop_statement)
 
-    def create_index(self):
+    def create_index(self) -> None:
         logger.info("Creating index %s", self.index_name)
         if self.is_table:
             self.execute(f"CREATE INDEX {self.index_name} ON {self.table}({self.db_column})")
 
-    def drop_index(self):
+    def drop_index(self) -> None:
         logger.info("Dropping index %s", self.index_name)
         if self.is_table:
             self.execute(f"DROP INDEX {self.index_name}")
 
-    def rename(self, old):
+    def rename(self, old) -> None:
         logger.info(
             "Renaming custom field %s.%s to %s.%s",
             old.table,
@@ -220,7 +220,7 @@ class CustomField(NOCModel):
         if self.is_table:
             self.execute(f'ALTER TABLE {self.table} RENAME "{old.name}" TO "{self.db_column}"')
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Create actual database field
         """
@@ -285,7 +285,7 @@ class CustomField(NOCModel):
             return cls._table_fields.get(table, [])
 
     @classmethod
-    def install_fields(cls):
+    def install_fields(cls) -> None:
         """
         Install custom fields to models.
         Must be called after all models are initialized
@@ -314,7 +314,7 @@ class CustomField(NOCModel):
                 for f in cls._cfields[t]:
                     f.install_field()
 
-    def install_field(self):
+    def install_field(self) -> None:
         """
         Install custom field to model
         """
@@ -444,11 +444,11 @@ class CustomField(NOCModel):
         return None
 
     @classmethod
-    def on_new_model(cls, sender, *args, **kwargs):
+    def on_new_model(cls, sender, *args, **kwargs) -> None:
         for f in cls._cfields.get(sender._meta.db_table, []):
             f.install_field()
 
     @classmethod
-    def on_new_document(cls, sender, *args, **kwargs):
+    def on_new_document(cls, sender, *args, **kwargs) -> None:
         for f in cls._cfields.get(sender._meta.get("collection"), []):
             f.install_field()

@@ -52,7 +52,7 @@ class PrefixDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_state(prefix, r):
+    def _apply_state(prefix, r) -> None:
         r["state"] = {
             "id": str(prefix.state.id),
             "name": qs(prefix.state.name),
@@ -65,23 +65,23 @@ class PrefixDataStream(DataStream):
             r["state"]["allocated_till"] = prefix.allocated_till.isoformat()
 
     @staticmethod
-    def _apply_profile(prefix, r):
+    def _apply_profile(prefix, r) -> None:
         r["profile"] = {"id": str(prefix.profile.id), "name": qs(prefix.profile.name)}
 
     @staticmethod
-    def _apply_project(prefix, r):
+    def _apply_project(prefix, r) -> None:
         if not prefix.project:
             return
         r["project"] = {"id": str(prefix.project.id), "name": qs(prefix.project.name)}
 
     @staticmethod
-    def _apply_vrf(prefix, r):
+    def _apply_vrf(prefix, r) -> None:
         if not prefix.vrf or prefix.vrf.is_global:
             return
         r["vrf"] = {"id": str(prefix.vrf.id), "name": str(prefix.vrf.name)}
 
     @staticmethod
-    def _apply_asn(prefix, r):
+    def _apply_asn(prefix, r) -> None:
         if not prefix.asn or not prefix.asn.asn:
             return
         r["as"] = {

@@ -36,18 +36,18 @@ class ObjectFile(Document):
     def __str__(self) -> str:
         return self.name or str(self.id)
 
-    def delete_file(self):
+    def delete_file(self) -> None:
         if self.file:
             self.file.delete()
 
     @classmethod
-    def delete_files(cls, sender, document, target=None):
+    def delete_files(cls, sender, document, target=None) -> None:
         for o in ObjectFile.objects.filter(object=document.id):
             o.delete_file()
             o.delete()
 
     @classmethod
-    def on_delete(cls, sender, document, target=None):
+    def on_delete(cls, sender, document, target=None) -> None:
         document.delete_file()
 
 

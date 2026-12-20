@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Maintenance
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ from noc.sa.models.managedobject import ManagedObject
 logger = logging.getLogger(__name__)
 
 
-def start_maintenance(maintenance_id):
+def start_maintenance(maintenance_id) -> None:
     logger.info("[%s] Start maintenance", maintenance_id)
     m = Maintenance.get_by_id(maintenance_id)
     if not m:
@@ -77,7 +77,7 @@ def start_maintenance(maintenance_id):
     metrics["maintenance_tt_create"] += 1
 
 
-def close_maintenance(maintenance_id):
+def close_maintenance(maintenance_id) -> None:
     logger.info("[%s] Close maintenance", maintenance_id)
     m = Maintenance.get_by_id(maintenance_id)
     if not m:

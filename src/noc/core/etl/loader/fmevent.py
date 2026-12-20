@@ -59,7 +59,7 @@ class FMEventLoader(BaseLoader):
         event.target.pool = e.object.pool or "default"
         return event
 
-    def load(self, return_wo_changes: bool = False):
+    def load(self, return_wo_changes: bool = False) -> None:
         """
         Import new data
         """
@@ -89,5 +89,5 @@ class FMEventLoader(BaseLoader):
         self.logger.info("Last extract event TS: %s", self.system.remote_system.last_extract_event)
         self.logger.info("Send FM Event: %s", num)
 
-    def check(self, chain):
+    def check(self, chain) -> int:
         return 0

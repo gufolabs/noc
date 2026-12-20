@@ -14,11 +14,11 @@ from . import base
 async def resolve_async(
     name,
     hint=None,
-    wait=True,
+    wait: bool = True,
     timeout=None,  # noqa: ASYNC109  # wait-timeout for dcs.resolve
-    full_result=False,
-    near=False,
-    critical=False,
+    full_result: bool = False,
+    near: bool = False,
+    critical: bool = False,
 ):
     dcs = base.dcs
     if near:
@@ -41,7 +41,13 @@ async def resolve_async(
 
 
 def resolve(
-    name, hint=None, wait=True, timeout=None, full_result=False, near=False, critical=False
+    name,
+    hint=None,
+    wait: bool = True,
+    timeout=None,
+    full_result: bool = False,
+    near: bool = False,
+    critical: bool = False,
 ):
     """
     Returns *hint* when service is active or new service
