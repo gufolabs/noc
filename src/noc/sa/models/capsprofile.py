@@ -13,7 +13,6 @@ import threading
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -27,6 +26,7 @@ from mongoengine.fields import (
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.inv.models.capability import Capability
 from noc.main.models.label import Label
 
@@ -80,7 +80,7 @@ class CapsSettings(EmbeddedDocument):
 @on_delete_check(
     check=[("sa.ManagedObjectProfile", "caps_profile"), ("sa.ServiceProfile", "caps_profile")]
 )
-class CapsProfile(Document):
+class CapsProfile(DocumentByIdMixin, Document):
     meta = {"collection": "capsprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -254,18 +254,12 @@ class CapsProfile(Document):
     L2_SECTIONS = ["bfd", "cdp", "fdp", "huawei_ndp", "lacp", "lldp", "oam", "rep", "stp", "udld"]
     L3_SECTIONS = ["hsrp", "vrrp", "vrrpv3", "bgp", "ospf", "ospfv3", "isis", "ldp", "rsvp"]
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> CapsProfile | None:
-        return CapsProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

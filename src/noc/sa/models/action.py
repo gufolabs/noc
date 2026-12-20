@@ -20,7 +20,6 @@ from typing import Any
 # Third-party modules
 import cachetools
 import jinja2
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -37,6 +36,7 @@ from mongoengine.fields import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.mongo.fields import PlainReferenceField
@@ -150,7 +150,7 @@ class ActionParameter(EmbeddedDocument):
         ("fm.AlarmDiagnosticConfig", "on_raise_action"),
     ]
 )
-class Action(Document):
+class Action(DocumentByIdMixin, Document):
     meta = {
         "collection": "actions",
         "strict": False,
@@ -176,16 +176,10 @@ class Action(Document):
     #
     params = EmbeddedDocumentListField(ActionParameter)
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _name_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Action | None:
-        return Action.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

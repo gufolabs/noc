@@ -10,7 +10,6 @@
 from __future__ import annotations
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EnumField, StringField
 
@@ -18,12 +17,13 @@ from mongoengine.fields import BooleanField, EnumField, StringField
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.fm.enum import EventSource
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 DATASTREAM_RULE_PREFIX = "ignore_pattern"
 
 
 @change
-class IgnorePattern(Document):
+class IgnorePattern(DocumentByIdMixin, Document):
     meta = {
         "collection": "ignorepatterns",
         "strict": False,
@@ -38,10 +38,6 @@ class IgnorePattern(Document):
 
     def __str__(self):
         return f"{self.source}: {self.pattern}"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> IgnorePattern | None:
-        return IgnorePattern.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgeventrules:

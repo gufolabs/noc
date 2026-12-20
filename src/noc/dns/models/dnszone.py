@@ -27,6 +27,7 @@ from noc.core.gridvcs.manager import GridVCSField
 from noc.core.ip import IPv6
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.core.validators import is_ipv4, is_ipv6
 from noc.main.models.label import Label
@@ -49,7 +50,7 @@ ZONE_REVERSE_IPV6 = "6"
 @on_init
 @change
 @on_delete_check(check=[("dns.DNSZoneRecord", "zone")])
-class DNSZone(NOCModel):
+class DNSZone(ModelByIdMixin, NOCModel):
     """
     DNS Zone
 
@@ -111,16 +112,10 @@ class DNSZone(NOCModel):
     zone = GridVCSField("dnszone")
 
     # Caches
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> DNSZone | None:
-        return DNSZone.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

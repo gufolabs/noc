@@ -9,11 +9,9 @@
 from __future__ import annotations
 
 # Python modules
-from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -28,18 +26,19 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 
 from .division import Division
 from .entrance import Entrance
 
-id_lock = Lock()
-
 
 @on_save
 @on_delete_check(check=[("gis.Address", "building"), ("inv.CoveredBuilding", "building")])
-class Building(DocumentBiSyncMixin, Document):
+class Building(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 10000
+    _id_cache_ttl: ClassVar[int] = 60
     meta = {
         "collection": "buildings",
         "strict": False,
@@ -80,13 +79,6 @@ class Building(DocumentBiSyncMixin, Document):
     remote_system = ReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
-
-    _id_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Building | None:
-        return Building.objects.filter(id=oid).first()
 
     @property
     def primary_address(self):

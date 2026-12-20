@@ -15,7 +15,6 @@ from threading import Lock
 from typing import Self
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import EmbeddedDocumentListField, ListField, LongField, StringField
@@ -27,6 +26,7 @@ from noc.core.cache.base import cache
 from noc.core.change.decorator import change
 from noc.core.mac import MAC
 from noc.core.model.decorator import on_delete
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.perf import metrics
 from noc.inv.models.interface import Interface
@@ -34,7 +34,6 @@ from noc.inv.models.macblacklist import MACBlacklist
 from noc.inv.models.subinterface import SubInterface
 from noc.sa.models.managedobject import ManagedObject
 
-id_lock = Lock()
 mac_lock = Lock()
 
 
@@ -73,7 +72,7 @@ class MACRange(EmbeddedDocument):
 
 @change(audit=False)
 @on_delete
-class DiscoveryID(Document):
+class DiscoveryID(DocumentByIdMixin, Document):
     """
     Managed Object's discovery identity
     """
@@ -92,17 +91,11 @@ class DiscoveryID(Document):
     udld_id = StringField()  # UDLD local identifier
     macs = ListField(LongField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _mac_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
     _udld_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return self.object.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> DiscoveryID | None:
-        return DiscoveryID.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_managedobject:

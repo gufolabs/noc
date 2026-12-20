@@ -15,7 +15,6 @@ from pathlib import Path
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
 from mongoengine.fields import ListField, StringField, URLField, UUIDField
@@ -25,6 +24,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -42,7 +42,7 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="vendor",
 )
-class Vendor(DocumentBiSyncMixin, Document):
+class Vendor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Equipment vendor
     """
@@ -69,17 +69,11 @@ class Vendor(DocumentBiSyncMixin, Document):
     # Vendor's site
     site = URLField(required=False)
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _code_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Vendor | None:
-        return Vendor.objects.filter(id=oid).first()
 
     @classmethod
     def _get_by_code(cls, code):

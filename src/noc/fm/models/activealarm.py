@@ -28,7 +28,6 @@ from typing import (
 
 # Third-party modules
 import orjson
-from bson import ObjectId
 from cachetools import TTLCache
 from jinja2 import Template as Jinja2Template
 from mongoengine.document import Document
@@ -55,6 +54,7 @@ from noc.core.debug import error_report
 from noc.core.defer import call_later, defer
 from noc.core.fm.enum import RCA_DOWNLINK_MERGE, RCA_NONE, RCA_OTHER, GroupType
 from noc.core.handler import get_handler
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
 from noc.inv.models.endpoint import Endpoint
@@ -86,7 +86,7 @@ if HAS_FGALARMS:
 
 
 @change(audit=False)
-class ActiveAlarm(Document):
+class ActiveAlarm(DocumentByIdMixin, Document):
     meta = {
         "collection": "alarms.active",
         "strict": False,
@@ -196,10 +196,6 @@ class ActiveAlarm(Document):
 
     def __str__(self):
         return str(self.id)
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> ActiveAlarm | None:
-        return ActiveAlarm.objects.filter(id=oid).first()
 
     @classmethod
     def get_by_tt_id(cls, tt_id: str) -> ActiveAlarm | None:

@@ -11,11 +11,8 @@ from __future__ import annotations
 # Python modules
 import enum
 from collections.abc import Iterable
-from threading import Lock
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine import Document, EmbeddedDocument
 from mongoengine.fields import (
     DateTimeField,
@@ -33,6 +30,7 @@ from noc.core.change.decorator import change
 from noc.core.etl.remotemappings import mappings
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
@@ -44,8 +42,6 @@ from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 
 from .agentprofile import AgentProfile
-
-id_lock = Lock()
 
 
 class AgentType(enum.Enum):
@@ -96,7 +92,7 @@ def gen_key() -> str:
     check=[("sa.Service", "agent"), ("inv.Sensor", "agent"), ("sla.SLAProbe", "agent")],
     clean=[("sa.DiscoveredObject", "agent")],
 )
-class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Agent(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "agents",
         "strict": False,
@@ -139,15 +135,8 @@ class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     # Remote Mappings
     mappings = EmbeddedDocumentListField(RemoteMappingItem)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Agent | None:
-        return Agent.objects.filter(id=oid).first()
 
     def get_effective_check_interval(self) -> int:
         if self.zk_check_interval:
@@ -156,9 +145,8 @@ class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
 
     def _invalidate_cache(self) -> None:
         cls = type(self)
-        with id_lock:
-            self._id_cache[cls, self.id] = self
-            self._id_cache[cls, str(self.id)] = self
+        with cls._id_lock:
+            cls._id_cache[self.id] = self
         with cls._bi_id_lock:
             cls._bi_id_cache[cls, self.bi_id] = self
 

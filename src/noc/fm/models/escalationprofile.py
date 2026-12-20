@@ -10,12 +10,9 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -33,6 +30,7 @@ from noc.core.change.decorator import change
 from noc.core.fm.enum import AlarmAction, GroupType
 from noc.core.fm.request import ActionConfig, ActionItem, AlarmActionRequest, AllowedAction
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.tt.types import EscalationMember, TTSystemConfig
@@ -43,8 +41,6 @@ from noc.fm.models.ttsystem import TTSystem
 from noc.main.models.notificationgroup import NotificationGroup
 from noc.main.models.template import Template
 from noc.main.models.timepattern import TimePattern
-
-id_lock = Lock()
 
 
 class EscalationItem(EmbeddedDocument):
@@ -234,7 +230,7 @@ class EscalationAction(EmbeddedDocument):
         ("fm.AlarmRule", "escalation_profile"),
     ]
 )
-class EscalationProfile(Document):
+class EscalationProfile(DocumentByIdMixin, Document):
     """
     Description Escalation chain
     Attributes:
@@ -245,6 +241,9 @@ class EscalationProfile(Document):
             * Manual
             * Close Alarm (after end)
     """
+
+    _id_cache_maxsize: ClassVar[int] = 50
+    _id_cache_ttl: ClassVar[int] = 60
 
     meta = {"collection": "escalationprofiles", "strict": False, "auto_create_index": False}
 
@@ -292,15 +291,9 @@ class EscalationProfile(Document):
     telemetry_sample = IntField(default=0)
 
     # Caches
-    _id_cache = cachetools.TTLCache(maxsize=50, ttl=60)
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> EscalationProfile | None:
-        return EscalationProfile.objects.filter(id=oid).first()
 
     def get_actions(
         self,

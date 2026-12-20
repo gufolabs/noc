@@ -10,22 +10,18 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-id_lock = Lock()
 
 
 @on_delete_check(
@@ -39,7 +35,7 @@ id_lock = Lock()
         ("inv.CPEProfile", "glyph"),
     ]
 )
-class Glyph(Document):
+class Glyph(DocumentByIdMixin, Document):
     meta = {
         "collection": "glyphs",
         "strict": False,
@@ -54,15 +50,8 @@ class Glyph(Document):
     uuid = UUIDField(unique=True, binary=True)
     code = IntField(unique=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Glyph | None:
-        return Glyph.objects.filter(id=oid).first()
 
     @property
     def json_data(self) -> dict[str, Any]:

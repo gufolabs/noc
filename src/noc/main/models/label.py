@@ -18,10 +18,9 @@ from functools import partial
 from itertools import accumulate
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
-import bson
 import cachetools
 import orjson
 from django.db import connection as pg_connection
@@ -41,6 +40,7 @@ from pymongo import UpdateMany
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -151,13 +151,16 @@ class PrefixFilterItem(EmbeddedDocument):
     ],
     ignore=[],
 )
-class Label(Document):
+class Label(DocumentByIdMixin, Document):
     """
     Scope
     Value
     * Deny rename Labels
     * noc:: - Builtin NOC Labels Scope
     """
+
+    _id_cache_maxsize: ClassVar[int] = 100
+    _id_cache_ttl: ClassVar[int] = 120
 
     meta = {
         "collection": "labels",
@@ -223,7 +226,6 @@ class Label(Document):
     # Object id in remote system
     remote_id = StringField()
     # Caches
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=120)
     _name_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
     _setting_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
     _rx_labels_cache = cachetools.TTLCache(maxsize=100, ttl=120)
@@ -334,11 +336,6 @@ class Label(Document):
         Returns True if the label is matched
         """
         return self.name[-1] in MATCH_OPS
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Label | None:
-        return Label.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

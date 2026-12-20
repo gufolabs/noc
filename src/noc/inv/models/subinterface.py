@@ -13,7 +13,6 @@ from collections.abc import Iterable
 from typing import Any
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import IntField, ListField, StringField
 
@@ -22,6 +21,7 @@ from noc.config import config
 from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.project.models.project import Project
@@ -43,7 +43,7 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 @on_delete
 @Label.model
 @change(audit=False)
-class SubInterface(Document):
+class SubInterface(DocumentByIdMixin, Document):
     meta = {
         "collection": "subinterfaces",
         "strict": False,
@@ -98,10 +98,6 @@ class SubInterface(Document):
 
     def __str__(self):
         return f"{self.managed_object.name} {self.name}"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> SubInterface | None:
-        return SubInterface.objects.filter(id=oid).first()
 
     @property
     def allow_subinterface_metrics(self):

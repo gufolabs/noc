@@ -23,6 +23,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.validators import check_rd
 from noc.core.vpn import get_vpn_id
 from noc.core.wf.decorator import workflow
@@ -55,7 +56,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(ModelBiSyncMixin, NOCModel):
+class VRF(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     VRF
 
@@ -143,13 +144,7 @@ class VRF(ModelBiSyncMixin, NOCModel):
             return "global"
         return self.name
 
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _vpn_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> VRF | None:
-        return VRF.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_vpn_id_cache, lock=id_lock)

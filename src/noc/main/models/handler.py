@@ -10,12 +10,9 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField, UUIDField
 
@@ -23,10 +20,9 @@ from mongoengine.fields import BooleanField, StringField, UUIDField
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-id_lock = Lock()
 
 
 @on_delete_check(
@@ -47,7 +43,7 @@ id_lock = Lock()
         ("main.MessageRoute", "transmute_handler"),
     ]
 )
-class Handler(Document):
+class Handler(DocumentByIdMixin, Document):
     meta = {
         "collection": "handlers",
         "strict": False,
@@ -82,8 +78,6 @@ class Handler(Document):
     allow_resource = BooleanField()
     allow_reaction = BooleanField()
     allow_action = BooleanField()
-
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return self.name
@@ -146,11 +140,6 @@ class Handler(Document):
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Handler | None:
-        return Handler.objects.filter(id=oid).first()
 
     def get_handler(self):
         return get_handler(self.handler)

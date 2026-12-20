@@ -15,7 +15,6 @@ from collections.abc import Iterable
 from threading import Lock
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
@@ -23,8 +22,8 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
-id_lock = Lock()
 re_lock = Lock()
 
 
@@ -42,7 +41,7 @@ class IfDescPatternRule(EmbeddedDocument):
         ("inv.InterfaceProfile", "ifdesc_patterns"),
     ]
 )
-class IfDescPatterns(Document):
+class IfDescPatterns(DocumentByIdMixin, Document):
     meta = {
         "collection": "ifdescpatterns",
         "strict": False,
@@ -53,16 +52,10 @@ class IfDescPatterns(Document):
     resolve_remote_port_by_object = BooleanField(default=False)
     patterns = EmbeddedDocumentListField(IfDescPatternRule)
 
-    _id_cache = cachetools.TTLCache(100, ttl=60)
     _re_cache = {}
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> IfDescPatterns | None:
-        return IfDescPatterns.objects.filter(id=oid).first()
 
     def clean(self) -> None:
         super().clean()

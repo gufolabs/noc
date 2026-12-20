@@ -14,7 +14,6 @@ from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, StringField, UUIDField
@@ -22,6 +21,7 @@ from mongoengine.fields import BooleanField, IntField, StringField, UUIDField
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -31,7 +31,7 @@ DEFAULT_ZOOM = 11
 
 
 @on_delete_check(check=[("inv.Object", "layer"), ("inv.ObjectConnection", "layer")])
-class Layer(Document):
+class Layer(DocumentByIdMixin, Document):
     meta = {
         "collection": "layers",
         "strict": False,
@@ -83,16 +83,10 @@ class Layer(Document):
     # Text symbolizers
     show_labels = BooleanField(default=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Layer | None:
-        return Layer.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

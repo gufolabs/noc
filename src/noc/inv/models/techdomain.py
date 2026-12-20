@@ -15,7 +15,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -30,6 +29,7 @@ from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -51,7 +51,7 @@ class DiscriminatorItem(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.Channel", "tech_domain")])
-class TechDomain(DocumentBiSyncMixin, Document):
+class TechDomain(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technological Domain.
 
@@ -107,16 +107,10 @@ class TechDomain(DocumentBiSyncMixin, Document):
     allow_up2mp = BooleanField()
     allow_star = BooleanField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.code
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> TechDomain | None:
-        return TechDomain.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

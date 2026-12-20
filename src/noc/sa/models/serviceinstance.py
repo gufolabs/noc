@@ -15,7 +15,6 @@ from collections.abc import Iterable
 from typing import Any, Self, cast
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BinaryField,
@@ -38,6 +37,7 @@ from noc.core.change.decorator import change
 from noc.core.checkers.base import Check
 from noc.core.ip import IP
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.inputsources import InputSource
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
@@ -74,7 +74,7 @@ class AddressItem(EmbeddedDocument):
 
 @change(audit=False)
 @on_save
-class ServiceInstance(Document):
+class ServiceInstance(DocumentByIdMixin, Document):
     """
     Service Instance.
 
@@ -191,10 +191,6 @@ class ServiceInstance(Document):
         if self.type == InstanceType.NETWORK_CHANNEL and self.remote_id:
             return f"[{self.type}|{self.remote_id}] {name}"
         return f"[{self.type}] {name}"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> ServiceInstance | None:
-        return ServiceInstance.objects.filter(id=oid).first()
 
     def on_save(self) -> None:
         if not hasattr(self, "_changed_fields") or "asset_refs" in self._changed_fields:

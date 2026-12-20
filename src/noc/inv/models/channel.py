@@ -8,12 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -26,6 +21,7 @@ from mongoengine.fields import (
 from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.crm.models.subscriber import Subscriber
 from noc.crm.models.supplier import Supplier
@@ -34,8 +30,6 @@ from noc.main.models.remotesystem import RemoteSystem
 from noc.project.models.project import Project
 
 from .techdomain import TechDomain
-
-id_lock = Lock()
 
 
 class ConstraintItem(EmbeddedDocument):
@@ -60,7 +54,7 @@ class ParamItem(EmbeddedDocument):
 
 @Label.model
 @on_delete_check(check=[("inv.Channel", "parent"), ("inv.Endpoint", "channel")])
-class Channel(DocumentBiSyncMixin, Document):
+class Channel(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Channel.
     """
@@ -94,15 +88,8 @@ class Channel(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Channel | None:
-        return Channel.objects.filter(id=oid).first()
 
     @property
     def is_unidirectional(self) -> bool:

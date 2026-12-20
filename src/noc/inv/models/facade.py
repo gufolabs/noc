@@ -15,7 +15,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField, UUIDField
 
@@ -23,6 +22,7 @@ from mongoengine.fields import ListField, StringField, UUIDField
 from noc.core.collection.config import CollectionConfig
 from noc.core.facade.utils import SLOT_PREFIX_LEN, is_slot_id, slot_to_id
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.svg import SVG
@@ -38,7 +38,7 @@ id_lock = threading.Lock()
         ("inv.ObjectModel", "rear_facade"),
     ]
 )
-class Facade(Document):
+class Facade(DocumentByIdMixin, Document):
     meta = {
         "collection": "facades",
         "strict": False,
@@ -58,16 +58,10 @@ class Facade(Document):
     # List of slots found
     slots = ListField(StringField(), required=False)
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _name_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Facade | None:
-        return Facade.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

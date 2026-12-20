@@ -15,7 +15,6 @@ from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -35,6 +34,7 @@ from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.core.collection.config import CollectionConfig
 from noc.core.datasources.base import data_source_loader
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -232,7 +232,7 @@ class Permission(EmbeddedDocument):
     launch = BooleanField(default=False)  # Run to
 
 
-class Report(Document):
+class Report(DocumentByIdMixin, Document):
     meta = {
         "collection": "reports",
         "strict": False,
@@ -272,18 +272,12 @@ class Report(Document):
     permissions = EmbeddedDocumentListField(Permission)
     localization = MapField(DictField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Report | None:
-        return Report.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

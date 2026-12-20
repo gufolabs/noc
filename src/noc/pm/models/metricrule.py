@@ -16,7 +16,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from django.db.models.query_utils import Q as d_q
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -36,6 +35,7 @@ from noc.core.cdag.factory.config import GraphConfig, NodeItem
 from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.fm.models.alarmclass import AlarmClass
 from noc.main.models.label import Label
@@ -43,7 +43,6 @@ from noc.main.models.pool import Pool
 from noc.pm.models.metricaction import MetricAction
 from noc.pm.models.metrictype import MetricType
 
-id_lock = Lock()
 rule_lock = Lock()
 rules_lock = Lock()
 
@@ -176,7 +175,7 @@ class MetricActionItem(EmbeddedDocument):
 
 
 @change
-class MetricRule(Document):
+class MetricRule(DocumentByIdMixin, Document):
     meta = {
         "collection": "metricrules",
         "strict": False,
@@ -188,17 +187,11 @@ class MetricRule(Document):
     match = EmbeddedDocumentListField(Match)
     actions = EmbeddedDocumentListField(MetricActionItem)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _rule_cache = cachetools.TTLCache(100, ttl=30)
     _rules_cache = cachetools.TTLCache(10, ttl=60)
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> MetricRule | None:
-        return MetricRule.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_rule_cache, lock=rule_lock)

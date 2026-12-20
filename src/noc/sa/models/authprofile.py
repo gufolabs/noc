@@ -8,11 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.db.models.query_utils import Q
@@ -24,11 +20,10 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
-
-id_lock = Lock()
 
 
 class MatchRule(BaseModel):
@@ -56,7 +51,7 @@ MatchRules = RootModel[list[MatchRule | None]]
 @Label.model
 @on_save
 @on_delete_check(check=[("sa.ManagedObject", "auth_profile")])
-class AuthProfile(ModelBiSyncMixin, NOCModel):
+class AuthProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -154,15 +149,8 @@ class AuthProfile(ModelBiSyncMixin, NOCModel):
     snmp_priv_key = models.CharField(max_length=32, null=True, blank=True)
     snmp_ctx_name = models.CharField(max_length=32, null=True, blank=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> AuthProfile | None:
-        return AuthProfile.objects.filter(id=oid).first()
 
     def on_save(self) -> None:
         from .managedobject import CREDENTIAL_CACHE_VERSION

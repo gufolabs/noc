@@ -16,6 +16,7 @@ from django.db import models
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.main.models.label import Label
 
 from .dnszone import DNSZone
@@ -24,7 +25,7 @@ from .dnszone import DNSZone
 @Label.model
 @on_init
 @change
-class DNSZoneRecord(NOCModel):
+class DNSZoneRecord(ModelByIdMixin, NOCModel):
     """
     Zone RRs
 
@@ -54,10 +55,6 @@ class DNSZoneRecord(NOCModel):
 
     def __str__(self):
         return f"{self.zone.name} {' '.join(x for x in (self.name, self.type, self.content) if x)}"
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> DNSZoneRecord | None:
-        return DNSZoneRecord.objects.filter(id=oid).first()
 
     def get_changed_instance(self):
         return self.zone

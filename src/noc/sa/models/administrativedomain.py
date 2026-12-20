@@ -24,6 +24,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init, tree
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.main.models.label import Label
 from noc.main.models.pool import Pool
 from noc.main.models.remotesystem import RemoteSystem
@@ -52,7 +53,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     clean_lazy_labels="adm_domain",
 )
-class AdministrativeDomain(ModelBiSyncMixin, NOCModel):
+class AdministrativeDomain(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Administrative Domain
 
@@ -89,16 +90,10 @@ class AdministrativeDomain(ModelBiSyncMixin, NOCModel):
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> AdministrativeDomain | None:
-        return AdministrativeDomain.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_administrativedomain:

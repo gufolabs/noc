@@ -15,7 +15,6 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     IntField,
@@ -25,10 +24,10 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.text import ranges_to_list
 
 rx_l2_filter = re.compile(r"^\s*\d+\s*(-\d+\s*)?(,\s*\d+\s*(-\d+)?)*$")
-id_lock = Lock()
 match_lock = Lock()
 
 
@@ -42,7 +41,7 @@ match_lock = Lock()
     ]
 )
 @on_save
-class VLANFilter(Document):
+class VLANFilter(DocumentByIdMixin, Document):
     meta = {
         "collection": "vlanfilters",
         "strict": False,
@@ -57,16 +56,10 @@ class VLANFilter(Document):
     include_vlans = ListField(IntField(min_value=1, max_value=4095))
     exclude_vlans = ListField(IntField(min_value=1, max_value=4095))
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _match_cache = cachetools.TTLCache(maxsize=50, ttl=120)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> VLANFilter | None:
-        return VLANFilter.objects.filter(id=oid).first()
 
     def save(self, *args, **kwargs):
         """

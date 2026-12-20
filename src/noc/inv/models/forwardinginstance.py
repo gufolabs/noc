@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
 
@@ -17,13 +16,14 @@ from mongoengine.fields import ListField, StringField
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.sa.models.managedobject import ManagedObject
 
 
 @change(audit=False)
 @on_delete_check(ignore=[("inv.SubInterface", "forwarding_instance")])
-class ForwardingInstance(Document):
+class ForwardingInstance(DocumentByIdMixin, Document):
     """
     Non-default forwarding instances
     """
@@ -49,10 +49,6 @@ class ForwardingInstance(Document):
 
     def __str__(self):
         return f"{self.managed_object.name}: {self.name or 'default'}"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> ForwardingInstance | None:
-        return ForwardingInstance.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_managedobject:

@@ -16,7 +16,6 @@ from pathlib import Path
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from bson.int64 import Int64
 from mongoengine import signals
 from mongoengine.document import Document
@@ -30,6 +29,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.base import new_bi_id
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import DateField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -52,7 +52,7 @@ MAX_PLATFORM_LENGTH = 200
     ],
     clean_lazy_labels="platform",
 )
-class Platform(DocumentBiSyncMixin, Document):
+class Platform(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "platforms",
         "strict": False,
@@ -92,7 +92,6 @@ class Platform(DocumentBiSyncMixin, Document):
     # Labels
     labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self):
@@ -112,11 +111,6 @@ class Platform(DocumentBiSyncMixin, Document):
                 if a == self.name:
                     continue
                 self.merge_platform(a)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Platform | None:
-        return Platform.objects.filter(id=oid).first()
 
     def to_json(self) -> str:
         r = {

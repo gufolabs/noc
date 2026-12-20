@@ -11,11 +11,8 @@ from __future__ import annotations
 # Python modules
 import logging
 from collections.abc import Iterable
-from threading import Lock
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from jinja2 import Template
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -29,13 +26,13 @@ from mongoengine.queryset.visitor import Q
 # NOC modules
 from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.text import ranges_to_list
 
 from .vlanfilter import VLANFilter
 from .vlanprofile import VLANProfile
 
 logger = logging.getLogger(__name__)
-id_lock = Lock()
 
 
 class VLANItem(EmbeddedDocument):
@@ -56,7 +53,7 @@ class VLANItem(EmbeddedDocument):
 
 @on_save
 @on_delete_check(check=[("vc.L2DomainProfile", "vlan_template"), ("vc.L2Domain", "vlan_template")])
-class VLANTemplate(Document):
+class VLANTemplate(DocumentByIdMixin, Document):
     meta = {
         "collection": "vlantemplates",
         "strict": False,
@@ -72,15 +69,8 @@ class VLANTemplate(Document):
     vlans = EmbeddedDocumentListField(VLANItem)
     to_allocate_vlans = BooleanField(default=False)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> VLANTemplate | None:
-        return VLANTemplate.objects.filter(id=oid).first()
 
     def on_save(self) -> None:
         # Allocate vlans when necessary

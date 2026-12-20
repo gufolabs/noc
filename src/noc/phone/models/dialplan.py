@@ -8,23 +8,17 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
-
-id_lock = Lock()
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 
 @on_delete_check(check=[("phone.PhoneRange", "dialplan"), ("phone.PhoneNumber", "dialplan")])
-class DialPlan(Document):
+class DialPlan(DocumentByIdMixin, Document):
     meta = {"collection": "dialplans", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -32,15 +26,8 @@ class DialPlan(Document):
     # Phone mask (regular expression)
     mask = StringField()
 
-    _id_cache = cachetools.TTLCache(100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> DialPlan | None:
-        return DialPlan.objects.filter(id=oid).first()
 
     def get_category(self, number):
         """

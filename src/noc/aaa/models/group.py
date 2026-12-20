@@ -8,18 +8,13 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
 from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
-
-id_lock = Lock()
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 
 
 @on_delete_check(
@@ -29,7 +24,7 @@ id_lock = Lock()
         ("aaa.ModelProtectionProfile", "groups"),
     ]
 )
-class Group(NOCModel):
+class Group(ModelByIdMixin, NOCModel):
     class Meta:
         app_label = "aaa"
         # Point to django"s auth_user table
@@ -38,12 +33,5 @@ class Group(NOCModel):
 
     name = models.CharField(max_length=80, unique=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Group | None:
-        return Group.objects.filter(id=oid).first()

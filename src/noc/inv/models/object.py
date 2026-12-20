@@ -44,6 +44,7 @@ from noc.core.gridvcs.manager import GridVCSField
 from noc.core.middleware.tls import get_user
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.gis.models.layer import DEFAULT_ZOOM, Layer
@@ -122,7 +123,7 @@ class ObjectQuerySet(QuerySet):
     ],
     delete=[("inv.Sensor", "object")],
 )
-class Object(DocumentBiSyncMixin, Document):
+class Object(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Inventory object
     """
@@ -167,17 +168,10 @@ class Object(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-
     REBUILD_CONNECTIONS = ["links", "conduits"]
 
     def __str__(self) -> str:
         return self.name or str(self.id)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Object | None:
-        return Object.objects.filter(id=oid).first()
 
     def resource_label(self) -> str:
         """

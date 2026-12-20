@@ -8,12 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
@@ -21,6 +16,7 @@ from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -30,8 +26,6 @@ from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 
 from .vpnprofile import VPNProfile
-
-id_lock = Lock()
 
 
 class RouteTargetItem(EmbeddedDocument):
@@ -49,7 +43,7 @@ class RouteTargetItem(EmbeddedDocument):
 @Label.model
 @on_delete_check(check=[("vc.VPN", "parent")])
 @workflow
-class VPN(DocumentBiSyncMixin, Document):
+class VPN(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vpns",
         "strict": False,
@@ -76,15 +70,8 @@ class VPN(DocumentBiSyncMixin, Document):
     # @todo: last_seen
     # @todo: expired
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> VPN | None:
-        return VPN.objects.filter(id=oid).first()
 
     def clean(self) -> None:
         super().clean()

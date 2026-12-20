@@ -39,6 +39,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mx import (
     MX_TO,
     NOTIFICATION_METHODS,
@@ -188,7 +189,7 @@ MessageTypes = RootModel[list[MessageTypeItem]]
         ("main.NotificationGroupUserSettings", "notification_group"),
     ],
 )
-class NotificationGroup(NOCModel):
+class NotificationGroup(ModelByIdMixin, NOCModel):
     """
     Notification Groups
 
@@ -252,16 +253,10 @@ class NotificationGroup(NOCModel):
         default=list,
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> NotificationGroup | None:
-        return NotificationGroup.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

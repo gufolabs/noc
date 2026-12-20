@@ -10,11 +10,9 @@ from __future__ import annotations
 
 # Python modules
 import operator
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import EmbeddedDocumentListField, IntField, ListField, StringField
@@ -23,13 +21,12 @@ from mongoengine.queryset.visitor import Q
 # NOC modules
 from noc.core.cache.base import cache
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.label import Label
 
 from .firmware import Firmware
 from .platform import Platform
-
-id_lock = Lock()
 
 FS_RECOMMENDED = "r"
 FS_ACCEPTABLE = "a"
@@ -52,7 +49,7 @@ class ManagementPolicy(EmbeddedDocument):
 @on_delete
 @on_save
 @Label.model
-class FirmwarePolicy(Document):
+class FirmwarePolicy(DocumentByIdMixin, Document):
     meta = {
         "collection": "firmwarepolicy",
         "strict": False,
@@ -95,16 +92,10 @@ class FirmwarePolicy(Document):
     snmp_rate_limit = IntField(default=0)
     management = EmbeddedDocumentListField(ManagementPolicy)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _effective_policy_cache = cachetools.TTLCache(maxsize=100, ttl=600)
 
     def __str__(self):
         return f"{self.platform}: {self.condition} {self.firmware.version}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> FirmwarePolicy | None:
-        return FirmwarePolicy.objects.filter(id=oid).first()
 
     @classmethod
     def get_status(cls, version: Firmware, platform: Platform | None = None) -> str | None:

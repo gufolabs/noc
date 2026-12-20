@@ -8,12 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, ListField, StringField
 
@@ -21,6 +16,7 @@ from mongoengine.fields import BooleanField, IntField, ListField, StringField
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 # NOC models
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -29,13 +25,11 @@ from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.style import Style
 from noc.wf.models.workflow import Workflow
 
-id_lock = Lock()
-
 
 @Label.model
 @change
 @on_delete_check(check=[("crm.Subscriber", "profile")])
-class SubscriberProfile(DocumentBiSyncMixin, Document):
+class SubscriberProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -58,15 +52,8 @@ class SubscriberProfile(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> SubscriberProfile | None:
-        return SubscriberProfile.objects.filter(id=oid).first()
 
     @classmethod
     def can_set_label(cls, label):

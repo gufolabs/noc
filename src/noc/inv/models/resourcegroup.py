@@ -11,13 +11,11 @@ from __future__ import annotations
 # Python modules
 import logging
 import threading
-from contextlib import suppress
 
 # Third-party modules
 import bson
 import cachetools
 import orjson
-from bson import ObjectId
 from django.db import connection as pg_connection
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
@@ -30,6 +28,7 @@ from noc.core.change.decorator import change
 from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.main.models.label import Label
@@ -107,7 +106,7 @@ class MatchLabels(EmbeddedDocument):
     ],
     clean_lazy_labels="resourcegroup",
 )
-class ResourceGroup(DocumentBiSyncMixin, Document):
+class ResourceGroup(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -143,7 +142,6 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=120)
     _lazy_labels_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
@@ -151,14 +149,8 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
         return f"{self.name} ({self.technology.name})"
 
     @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ResourceGroup | None:
-        return ResourceGroup.objects.filter(id=oid).first()
-
-    @classmethod
     def _reset_caches(cls, id) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
+        cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):

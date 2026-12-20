@@ -15,7 +15,6 @@ from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -29,6 +28,7 @@ from mongoengine.fields import (
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.resourcepool import ResourcePool
 from noc.main.models.label import Label
@@ -55,7 +55,7 @@ class PoolItem(EmbeddedDocument):
 @Label.model
 @change
 @on_delete_check(check=[("vc.L2Domain", "profile")])
-class L2DomainProfile(DocumentBiSyncMixin, Document):
+class L2DomainProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "l2domainprofiles",
         "strict": False,
@@ -94,7 +94,6 @@ class L2DomainProfile(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -102,11 +101,6 @@ class L2DomainProfile(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> L2DomainProfile | None:
-        return L2DomainProfile.objects.filter(id=oid).first()
 
     @classmethod
     def can_set_label(cls, label):

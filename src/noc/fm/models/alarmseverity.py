@@ -12,16 +12,17 @@ from __future__ import annotations
 import itertools
 from pathlib import Path
 from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -36,10 +37,13 @@ id_lock = Lock()
         ("fm.AlarmRule", "max_severity"),
     ]
 )
-class AlarmSeverity(Document):
+class AlarmSeverity(DocumentByIdMixin, Document):
     """
     Alarm severities
     """
+
+    _id_cache_maxsize: ClassVar[int] = 50
+    _id_cache_ttl: ClassVar[int] = 60
 
     meta = {
         "collection": "alarmseverities",
@@ -64,7 +68,6 @@ class AlarmSeverity(Document):
     sound = StringField(default="alarm")
     volume = IntField(default=100)
 
-    _id_cache = cachetools.TTLCache(maxsize=50, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=50, ttl=60)
     _css_cache = cachetools.TTLCache(maxsize=1000, ttl=600)
     _order_cache = {}
@@ -81,11 +84,6 @@ class AlarmSeverity(Document):
 
     def __eq__(self, other):
         return self.severity == other.severity
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> AlarmSeverity | None:
-        return AlarmSeverity.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

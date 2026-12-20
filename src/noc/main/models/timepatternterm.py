@@ -15,6 +15,7 @@ from django.db import models
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.timepattern import TimePattern as TP
 
 from .timepattern import TimePattern
@@ -22,7 +23,7 @@ from .timepattern import TimePattern
 
 @on_init
 @change
-class TimePatternTerm(NOCModel):
+class TimePatternTerm(ModelByIdMixin, NOCModel):
     """
     Time pattern terms
 
@@ -41,10 +42,6 @@ class TimePatternTerm(NOCModel):
 
     def __str__(self):
         return f"{self.time_pattern.name}: {self.term}"
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> TimePatternTerm | None:
-        return TimePatternTerm.objects.filter(id=oid).first()
 
     @classmethod
     def check_syntax(cls, term) -> None:

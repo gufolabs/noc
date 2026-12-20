@@ -13,7 +13,6 @@ import datetime as dt
 from collections import defaultdict
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, IntField, ListField, ObjectIdField, StringField
 
@@ -21,6 +20,7 @@ from mongoengine.fields import DateTimeField, IntField, ListField, ObjectIdField
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceListField
 from noc.main.models.label import Label
 
@@ -28,7 +28,7 @@ from noc.main.models.label import Label
 @on_delete
 @on_save
 @change(audit=False)
-class Link(Document):
+class Link(DocumentByIdMixin, Document):
     """
     Network links.
     Always contains a list of 2*N references.
@@ -88,10 +88,6 @@ class Link(Document):
             si = ", ".join(str(i) for i in self.interfaces)
             return f"({si})"
         return f"Stale link ({self.id})"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> Link | None:
-        return Link.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_managedobject:

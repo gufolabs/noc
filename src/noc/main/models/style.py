@@ -9,19 +9,16 @@
 from __future__ import annotations
 
 # Python modules
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from django.db import models
 
 # NOC modules
 # NOC models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
-
-id_lock = Lock()
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 
 
 @on_delete_check(
@@ -46,7 +43,7 @@ id_lock = Lock()
         ("vc.L2DomainProfile", "style"),
     ]
 )
-class Style(NOCModel):
+class Style(ModelByIdMixin, NOCModel):
     """
     CSS Style
 
@@ -75,15 +72,8 @@ class Style(NOCModel):
     is_active = models.BooleanField(default=True)
     description = models.TextField(null=True, blank=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Style | None:
-        return Style.objects.filter(id=oid).first()
 
     @property
     def style(self) -> dict[str, str]:

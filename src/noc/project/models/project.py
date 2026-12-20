@@ -8,11 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
 from django.db import models
 
 # NOC modules
@@ -20,11 +16,10 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.topology.types import ShapeOverlayForm, ShapeOverlayPosition
 from noc.main.models.glyph import Glyph
 from noc.main.models.remotesystem import RemoteSystem
-
-id_lock = Lock()
 
 
 @on_delete_check(
@@ -48,7 +43,7 @@ id_lock = Lock()
         ("vc.VLAN", "project"),
     ]
 )
-class Project(ModelBiSyncMixin, NOCModel):
+class Project(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Projects are used to track investment projects expenses and profits
 
@@ -86,12 +81,5 @@ class Project(ModelBiSyncMixin, NOCModel):
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 
-    _id_cache = cachetools.TTLCache(100, ttl=60)
-
     def __str__(self):
         return self.code
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Project | None:
-        return Project.objects.filter(id=oid).first()

@@ -13,8 +13,6 @@ import threading
 from typing import Any
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -29,6 +27,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.config import config
 from noc.core.change.decorator import change
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, PlainReferenceListField
 from noc.core.mx import MESSAGE_HEADERS, MessageMeta, MessageType
 from noc.inv.models.resourcegroup import ResourceGroup
@@ -108,7 +107,7 @@ class MRAHeader(EmbeddedDocument):
 
 
 @change
-class MessageRoute(Document):
+class MessageRoute(DocumentByIdMixin, Document):
     meta = {"collection": "messageroutes", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -139,13 +138,6 @@ class MessageRoute(Document):
     notification_group = ForeignKeyField(NotificationGroup)
     render_template = ForeignKeyField(Template)
     headers = EmbeddedDocumentListField(MRAHeader)
-
-    _id_cache = cachetools.TTLCache(100, ttl=60)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> MessageRoute | None:
-        return MessageRoute.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmxroute:

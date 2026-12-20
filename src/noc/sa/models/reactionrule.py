@@ -18,7 +18,6 @@ from typing import Any
 # Third-party modules
 # from pathlib import Path
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -40,6 +39,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.cfgactions import ActionType
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.runner.job import JobRequest
@@ -259,7 +259,7 @@ class Match(EmbeddedDocument):
 @tree(field="replace_rule")
 @on_delete_check(check=[("sa.ReactionRule", "replace_rule")])
 @change
-class ReactionRule(DocumentBiSyncMixin, Document):
+class ReactionRule(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "reactionrules",
         "strict": False,
@@ -344,18 +344,12 @@ class ReactionRule(DocumentBiSyncMixin, Document):
     action_script: str | None = StringField(required=False)
     # Diagnostic, State Needed
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _rule_cache = cachetools.TTLCache(100, ttl=60)
     _matcher_cache = cachetools.TTLCache(100, ttl=120)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ReactionRule | None:
-        return ReactionRule.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

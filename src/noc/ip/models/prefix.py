@@ -11,11 +11,9 @@ from __future__ import annotations
 # Python modules
 from collections import defaultdict
 from collections.abc import Iterable
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from django.contrib.postgres.fields import ArrayField
 from django.db import connection, models
 from django.db.models.query_utils import Q
@@ -30,6 +28,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
 from noc.inv.models.resourcepool import ResourcePool
@@ -45,8 +44,6 @@ from .addressprofile import AddressProfile
 from .afi import AFI_CHOICES
 from .prefixprofile import PrefixProfile
 from .vrf import VRF
-
-id_lock = Lock()
 
 
 class PoolItem(BaseModel):
@@ -69,7 +66,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(ModelBiSyncMixin, NOCModel):
+class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Allocated prefix
 
@@ -197,15 +194,9 @@ class Prefix(ModelBiSyncMixin, NOCModel):
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 
     csv_ignored_fields = ["parent"]
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return f"{self.vrf.name}({self.afi}): {self.prefix}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Prefix | None:
-        return Prefix.objects.filter(id=oid).first()
 
     @classmethod
     def get_by_resource_pool(cls, pool: ResourcePool) -> list[Prefix]:

@@ -13,12 +13,9 @@ import datetime as dt
 import logging
 from collections import defaultdict
 from collections.abc import Iterable
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
-import cachetools
 import orjson
 from mongoengine.document import Document
 from mongoengine.fields import (
@@ -37,6 +34,7 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -61,7 +59,6 @@ from .sensorprofile import SensorProfile
 SOURCES = {"objectmodel", "asset", "etl", "manual"}
 SCHEDULER = "scheduler"
 
-id_lock = Lock()
 logger = logging.getLogger(__name__)
 
 MODBUS_FORMAT = ["i16_be", "u16_be"]
@@ -76,7 +73,7 @@ NS = 1_000_000_000
 @change(audit=False)
 @watchers
 @workflow
-class Sensor(DocumentBiSyncMixin, Document):
+class Sensor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "sensors",
         "strict": False,
@@ -141,8 +138,6 @@ class Sensor(DocumentBiSyncMixin, Document):
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     SUPPORTED_EFFECTS = frozenset([ObjectEffect.WF_EVENT, ObjectEffect.WIPING])
 
     def __str__(self):
@@ -151,11 +146,6 @@ class Sensor(DocumentBiSyncMixin, Document):
         if self.managed_object:
             return f"{self.managed_object}: {self.local_id}"
         return f"{self.units}: {self.local_id}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Sensor | None:
-        return Sensor.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:
@@ -496,8 +486,7 @@ def sync_object(obj: Object) -> None:
     ] or ["rtu"]
     agent = obj.get_effective_agent()
     mo = obj.get_data("management", "managed_object")
-    if mo:
-        mo = ManagedObject.get_by_id(mo)
+    mo = ManagedObject.get_by_id(mo) if mo else None
     # Create new sensors
     for sensor in obj.model.sensors:
         if sensor.name in obj_sensors:
@@ -513,7 +502,7 @@ def sync_object(obj: Object) -> None:
             )
         if s.agent != agent:
             s.agent = agent
-        if s.managed_object != mo:
+        if mo is not None and s.managed_object != mo:
             s.managed_object = mo
         if s.units != sensor.units:
             s.units = sensor.units

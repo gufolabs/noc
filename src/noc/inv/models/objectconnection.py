@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Third-party modules
 import geojson
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     DictField,
@@ -24,6 +23,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.gis.models.layer import Layer
 from noc.inv.models.object import Object
@@ -43,7 +43,7 @@ class ObjectConnectionItem(EmbeddedDocument):
 @change
 @on_save
 @on_delete
-class ObjectConnection(Document):
+class ObjectConnection(DocumentByIdMixin, Document):
     """
     Inventory object connections
     """
@@ -66,10 +66,6 @@ class ObjectConnection(Document):
     def __str__(self) -> str:
         conns = ", ".join(str(c) for c in self.connection)
         return f"<{conns}>"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> ObjectConnection | None:
-        return ObjectConnection.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_managedobject:

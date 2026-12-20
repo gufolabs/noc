@@ -34,6 +34,7 @@ from noc.core.gridvcs.manager import GridVCSField
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.fields import DocumentReferenceField, INETField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mx import MX_PROFILE_ID, MessageType, send_message
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -51,7 +52,7 @@ logger = logging.getLogger(__name__)
 @workflow
 @change
 @on_save
-class Peer(NOCModel):
+class Peer(ModelByIdMixin, NOCModel):
     """
     BGP Peering session
 
@@ -167,10 +168,6 @@ class Peer(NOCModel):
         if self.peering_point:
             return f" {self.remote_asn} ({self.remote_ip}@{self.peering_point.hostname})"
         return f" {self.remote_asn} ({self.remote_ip})"
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> Peer | None:
-        return Peer.objects.filter(id=oid).first()
 
     @property
     def name(self) -> str:

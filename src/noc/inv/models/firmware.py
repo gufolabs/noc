@@ -15,7 +15,6 @@ from contextlib import suppress
 from pathlib import Path
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
@@ -26,6 +25,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -44,7 +44,7 @@ id_lock = threading.Lock()
         ("inv.FirmwarePolicy", "firmware"),
     ]
 )
-class Firmware(DocumentBiSyncMixin, Document):
+class Firmware(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "firmwares",
         "strict": False,
@@ -68,7 +68,6 @@ class Firmware(DocumentBiSyncMixin, Document):
     # Full name, combined from profile and version
     full_name = StringField()
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
     _object_settings_cache = cachetools.TTLCache(100, ttl=600)
 
@@ -121,11 +120,6 @@ class Firmware(DocumentBiSyncMixin, Document):
     def clean(self) -> None:
         self.full_name = f"{self.profile.name} {self.version}"
         super().clean()
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Firmware | None:
-        return Firmware.objects.filter(id=oid).first()
 
     def to_json(self) -> str:
         return to_json(

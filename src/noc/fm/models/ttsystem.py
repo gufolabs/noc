@@ -15,7 +15,6 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -29,6 +28,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.tt.base import BaseTTSystem
 from noc.core.tt.types import TTSystemConfig
@@ -47,7 +47,7 @@ CHECK_TT_JOB = "noc.services.escalator.jobs.check_tt.CheckTTJob"
     check=[("sa.ManagedObject", "tt_system")],
     clean_lazy_labels="ttsystem",
 )
-class TTSystem(Document):
+class TTSystem(DocumentByIdMixin, Document):
     meta = {"collection": "ttsystem", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -101,16 +101,10 @@ class TTSystem(Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> TTSystem | None:
-        return TTSystem.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

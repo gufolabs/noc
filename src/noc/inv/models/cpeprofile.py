@@ -11,14 +11,12 @@ from __future__ import annotations
 # Python modules
 from collections import defaultdict
 from collections.abc import Callable
-from contextlib import suppress
 from dataclasses import dataclass
 from functools import partial
 from threading import Lock, RLock
 from typing import Any, Self, cast
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -41,6 +39,7 @@ from noc.core.change.model import ChangeField
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.glyph import Glyph
 from noc.main.models.label import Label
@@ -120,7 +119,7 @@ class CPEProfileMetrics(EmbeddedDocument):
 @change
 @Label.model
 @on_delete_check(check=[("inv.CPE", "profile")])
-class CPEProfile(DocumentBiSyncMixin, Document):
+class CPEProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "cpeprofiles",
         "strict": False,
@@ -164,7 +163,6 @@ class CPEProfile(DocumentBiSyncMixin, Document):
     # Labels
     labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
     _cpe_profile_rules = cachetools.TTLCache(maxsize=10, ttl=300)
@@ -174,11 +172,6 @@ class CPEProfile(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> CPEProfile | None:
-        return CPEProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)
@@ -211,8 +204,7 @@ class CPEProfile(DocumentBiSyncMixin, Document):
 
     @classmethod
     def _reset_caches(cls, id) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
+        cls.invalidate_id_cache(id)
 
     def iter_changed_datastream(self, changed_fields=None):
         # NOC modules

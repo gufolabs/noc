@@ -13,8 +13,6 @@ import threading
 from pathlib import Path
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
@@ -23,6 +21,7 @@ from noc.core.adapters.base import BooleanParameter, IntParameter, StringParamet
 from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -73,7 +72,7 @@ class ConfDBQueryParam(EmbeddedDocument):
         ("cm.ObjectValidationPolicy", "rules.filter_query"),
     ]
 )
-class ConfDBQuery(Document):
+class ConfDBQuery(DocumentByIdMixin, Document):
     meta = {
         "collection": "confdbqueries",
         "strict": False,
@@ -98,15 +97,8 @@ class ConfDBQuery(Document):
     allow_interface_classification = BooleanField(default=False)
     require_raw = BooleanField(default=False)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ConfDBQuery | None:
-        return ConfDBQuery.objects.filter(id=oid).first()
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)

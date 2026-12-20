@@ -57,6 +57,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.script.scheme import SSH, SNMPCredential
 from noc.core.script.scheme import Protocol as CredProtocol
@@ -160,7 +161,6 @@ m_valid = DictListParameter(
     }
 )
 
-id_lock = Lock()
 rule_lock = Lock()
 
 
@@ -176,7 +176,7 @@ rule_lock = Lock()
     ],
     clean_lazy_labels="managedobjectprofile",
 )
-class ManagedObjectProfile(ModelBiSyncMixin, NOCModel):
+class ManagedObjectProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -785,7 +785,6 @@ class ManagedObjectProfile(ModelBiSyncMixin, NOCModel):
     # Trapcollector Storm Threshold
     trapcollector_storm_threshold = models.IntegerField(default=1000)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _object_profile_metrics = cachetools.TTLCache(maxsize=1000, ttl=300)
     _object_profile_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _object_profile_rules = cachetools.TTLCache(maxsize=10, ttl=300)
@@ -794,11 +793,6 @@ class ManagedObjectProfile(ModelBiSyncMixin, NOCModel):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> ManagedObjectProfile | None:
-        return ManagedObjectProfile.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         # NOC modules
