@@ -18,10 +18,7 @@ helper = CollectionTestHelper(ActionCommands)
 
 
 def teardown_module(module=None):
-    """
-    Reset all helper caches when leaving module
-    :return:
-    """
+    """Reset all helper caches when leaving the module."""
     helper.teardown()
 
 

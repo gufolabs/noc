@@ -191,10 +191,14 @@ def get_managedobjectprofile():
 
 def get_by_path(mo, path):
     """
-    Return config value by path or None
-    :param mo: Managed object
-    :param path: dot-separated path
-    :return: value or None
+    Return a config value by path or None.
+
+    Args:
+        mo: Managed object.
+        path: Dot-separated path.
+
+    Returns:
+        The config value at the path, or None if any part is missing.
     """
     v = _configs[mo.id]
     for part in path.split("."):

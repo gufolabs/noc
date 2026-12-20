@@ -112,7 +112,7 @@ To transmit results, SA interfaces are used.
 
 A `SA Interface` is a special entity in NOC designed to facilitate interaction between components.
 
-SA interfaces are located in the `sa/interfaces` directory. They are available for specifying in profile scripts. There is also the possibility to define custom interfaces through [Custom](../../custom/index.md).
+Interfaces are defined in the `noc.core.interface` package, and the ready-made script interfaces live in `noc.core.adapters` (e.g. `noc.core.adapters.get_version`). They are available for specifying in profile scripts. There is also the possibility to define custom interfaces through [Custom](../../custom/index.md).
 
 In a *SA Interface*, the structure of data transmitted and returned by a script is described. The transmitted data includes script parameters, and the returned data includes the results of the script's execution. It specifies:
 
@@ -121,24 +121,39 @@ In a *SA Interface*, the structure of data transmitted and returned by a script 
 * Default values
 * Field mandatory status
 
-If the data does not pass validation, an exception is raised. As an example, let's consider the `noc.sa.interfaces.igetversion.IGetVersion` interface.
+If the data does not pass validation, an exception is raised. As an example, let's consider the `noc.core.adapters.get_version.IGetVersion` interface.
 
-::: noc.sa.interfaces.igetversion:IGetVersion
-    selection:
-        docstring_style: restructured-text
-        members: true
-    rendering:
-        heading_level: 4
-        show_source: true
-        show_root_heading: true
-        show_if_no_docstring: true
-        show_signature_annotations: true
+```python
+class GetVersion(TypedDict, total=False):
+    """Script result: device identity and software version.
+
+    Attributes:
+        vendor: Vendor name, e.g. "Cisco"
+        platform: Platform/model name, e.g. "IOSv"
+        version: Software version string
+        image: System image filename
+        attributes: Vendor-specific data (serial number, uptime, etc.)
+    """
+
+    vendor: Required[str]
+    platform: Required[str]
+    version: Required[str]
+    image: NotRequired[str]
+    attributes: NotRequired[dict[str, object]]
+
+
+class IGetVersion(BaseInterface):
+    """Device version information."""
+
+    returns = GetVersion
+```
 
 The description clearly shows what result to expect from the script. In this case, for successful transmission, we need to generate a dictionary (`dict`) with keys:
 
-* `vendor` - a text field `StringParameter()`
-* `version` - a text field `StringParameter()`
-* `platform` - a text field `StringParameter()`
+* `vendor` - a text field, required
+* `platform` - a text field, required
+* `version` - a text field, required
+* `image` (optional parameter) - a text field with the system image filename
 * `attributes` (optional parameter) - a dictionary, and the list of keys is not limited. This means that the developer can choose what to include in it.
 
 The result looks something like this:
@@ -147,9 +162,9 @@ The result looks something like this:
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
+    "image": "image.bin",
     "attributes":
                 {
-                "image": "image.bin",
                 "type": "type1",
                 "count": 2
                 }
@@ -163,17 +178,19 @@ r = {
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
-    "attributes": {"image": "image.bin", "type": "type1", "count": 2},
+    "image": "image.bin",
+    "attributes": {"type": "type1", "count": 2},
 }
 
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.get_version import IGetVersion
 
 IGetVersion().clean_result(r)
 {
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
-    "attributes": {"image": "image.bin", "type": "type1", "count": 2},
+    "image": "image.bin",
+    "attributes": {"type": "type1", "count": 2},
 }
 ```
 
@@ -302,31 +319,23 @@ For convenience, parameters can be passed in a JSON file format, which does not 
 
 ## BaseProfile class
 
-::: noc.core.profile.base:BaseProfile
-    selection:
-        docstring_style: restructured-text
-        filters:
-          - "!add_script_method"
-          - "!initialize"
-          - "!get_telnet_naws"
-          - "!allow_cli_session"
-          - "!send_backspaces"
-          - "!get_config_tokenizer"
-          - "!get_config_normalizer"
-          - "!get_confdb_defaults"
-          - "!iter_config_applicators"
-          - "!iter_collators"
-          - "!get_http_request_middleware"
-          - "!get_snmp_display_hints"
-          - "!get_snmp_response_parser"
-          - "!has_confdb_support"
-          - "!_get_patterns"
-          - "!_get_rogue_chars_cleaners"
-          - "!get_snmp_rate_limit"
-          - "!cleaned_input"
-    rendering:
-        heading_level: 3
-        show_source: false
-        show_category_heading: true
-        show_root_toc_entry: false
-        members_order: "source"
+```python
+class BaseProfile(metaclass=BaseProfileMetaclass):
+    """Equipment profile. Contains all equipment personality and specific."""
+
+    name: str | None = None
+
+    pattern_prompt: ClassVar[bytes] = rb"^\S*[>#]"
+    pattern_more: ClassVar[list[tuple[bytes, bytes]]] = [(rb"^---MORE---", b"\n")]
+    pattern_syntax_error: ClassVar[bytes | None] = None
+
+    command_disable_pager = None
+    command_enter_config = None
+    command_leave_config = None
+    command_save_config = None
+    command_exit = None
+    rogue_chars = [b"\r"]
+
+    snmp_metrics_get_chunk = 15
+    snmp_metrics_get_timeout = 3
+```

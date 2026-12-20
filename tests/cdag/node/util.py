@@ -37,10 +37,7 @@ class NodeCDAG:
         self.tx.activate("node", name, value)
 
     def get_value(self) -> ValueType | None:
-        """
-        Get measured value, None if node is not activated
-        :return:
-        """
+        """Get the measured value, or None if the node is not activated."""
         i = self.tx.get_inputs(self.measure_node)
         return i.get("x")  # None node has `x` input
 

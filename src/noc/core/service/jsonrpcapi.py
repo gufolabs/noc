@@ -42,7 +42,7 @@ class NOCJSONRPCResponse(JSONResponse):
     does not process the response content.
 
     This response keeps the ``JSONResponse`` interface while encoding its
-    content with :func:`orjson.dumps`. The resulting bytes are used directly as
+    content with ``orjson.dumps()``. The resulting bytes are used directly as
     the HTTP response body, with the ``application/json`` media type provided
     by the parent class.
 

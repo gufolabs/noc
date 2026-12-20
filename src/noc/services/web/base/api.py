@@ -83,7 +83,7 @@ class ViewAPI:
     API view decorator factory.
 
     Provides HTTP method-specific decorators that create API endpoints
-    using the common :func:`view` decorator.
+    using the common ``view()`` decorator.
 
     Example:
         @api.get("^brief_lookup/$",

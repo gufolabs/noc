@@ -92,9 +92,10 @@ _ALLOW_XFAIL = {
 
 def _allow_xfail(module: str) -> bool:
     """
-    Allow module to be xfail due to import errors
-    :param module: Module name
-    :return:
+    Check whether a module is allowed to be xfailed due to import errors.
+
+    Args:
+        module: Module name.
     """
     # VMware adapters depend on the optional pyvmomi extra
     vmware_modules = {"noc.adapters.vim", "noc.adapters.connection"}

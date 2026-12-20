@@ -47,7 +47,7 @@ class DCSBase(ABC):
     thread and event loop are started lazily, on the first request that
     needs a long-lived (tracked) resolver. Every other operation is a
     plain coroutine expected to run on the caller's event loop, or on a
-    temporary loop created by :func:`noc.core.ioloop.util.run_sync`.
+    temporary loop created by ``noc.core.ioloop.util.run_sync()``.
     """
 
     # Resolver class
@@ -66,7 +66,7 @@ class DCSBase(ABC):
         Enter tripwire mode.
 
         All DCS operations performed while the tripwire is active raise
-        :class:`DCSTripwireError`. Used to enforce invariants such as
+        ``DCSTripwireError``. Used to enforce invariants such as
         "module imports must not perform service resolution".
 
         Args:
@@ -101,7 +101,7 @@ class DCSBase(ABC):
         Context manager for tripwire mode.
 
         Any DCS operation attempted within the context raises
-        :class:`DCSTripwireError`. The tripwire is guaranteed to be
+        ``DCSTripwireError``. The tripwire is guaranteed to be
         released even when the context body raises.
 
         Args:
@@ -118,7 +118,7 @@ class DCSBase(ABC):
 
     def _assert_not_blocked(self) -> None:
         """
-        Raise :class:`DCSTripwireError` when the tripwire is active.
+        Raise ``DCSTripwireError`` when the tripwire is active.
         """
         if self._tripwire is not None:
             raise DCSTripwireError(self._tripwire)
@@ -126,7 +126,7 @@ class DCSBase(ABC):
     def __init__(self) -> None:
         self.logger = logging.getLogger(__name__)
         # Dedicated runner thread and event loop for tracked resolvers.
-        # Started lazily on first use (see :meth:`_ensure_runner_thread`).
+        # Started lazily on first use (see ``_ensure_runner_thread()``).
         self.thread: threading.Thread | None = None
         self.loop: asyncio.AbstractEventLoop | None = None
         self._thread_lock = threading.Lock()

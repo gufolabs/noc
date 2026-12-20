@@ -8,12 +8,12 @@
 """
 Profile loader.
 
-Loads :class:`BaseProfile` subclasses from the ``adapters`` packages
+Loads ``BaseProfile`` subclasses from the ``adapters`` packages
 (core and ``noc.custom``) using the generic Gufo Loader infrastructure.
 
 Public keys are logical dotted profile names (e.g. ``"Cisco.IOS"``).
 They are mapped to flat adapter module names (e.g. ``cisco__ios``) with
-:func:`mangle_profile_name`. The mapping is not reversible, so
+``mangle_profile_name()``. The mapping is not reversible, so
 enumeration of logical names (``iter_profiles()``) still requires
 importing profile modules.
 """

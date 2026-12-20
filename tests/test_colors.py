@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.colors unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -22,7 +22,5 @@ from noc.core.colors import get_colors
     ],
 )
 def test_color(config: int, expected: list[str]) -> None:
-    """
-    :return:
-    """
+    """Check that get_colors returns the expected palette."""
     assert list(get_colors(config)) == expected

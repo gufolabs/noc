@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.ecma48 unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,37 +24,25 @@ def test_c(config: list[int], expected: int) -> None:
 
 @pytest.mark.parametrize(("config", "expected"), [(b"Lorem Ipsum", b"Lorem Ipsum")])
 def test_strip_normal(config: bytes, expected: bytes) -> None:
-    """
-    Normal text leaved untouched
-    :return:
-    """
+    """Check that normal text is left untouched."""
     assert strip_control_sequences(config) == expected
 
 
 @pytest.mark.parametrize(("config", "expected"), [(char_range(0, 31), b"\t\n\r")])
 def test_control_survive(config, expected) -> None:
-    """
-    CR,LF and ESC survive from C0 set
-    :return:
-    """
+    """Check that CR, LF, and ESC survive from the C0 set."""
     assert strip_control_sequences(config) == expected
 
 
 @pytest.mark.parametrize(("config", "expected"), [(char_range(64, 95, b"\x1b"), b"\x1b[")])
 def test_C1_stripped(config, expected) -> None:
-    """
-    C1 set stripped (ESC+[ survive)
-    :return:
-    """
+    """Check that the C1 set is stripped (ESC+[ survives)."""
     assert strip_control_sequences(config) == expected
 
 
 @pytest.mark.parametrize(("config", "expected"), [(b"\x1b", b"\x1b")])
 def test_incomplete_C1(config: bytes, expected: bytes) -> None:
-    """
-    Incomplete C1 passed
-    :return:
-    """
+    """Check that an incomplete C1 sequence is passed through."""
     assert strip_control_sequences(config) == expected
 
 
@@ -69,21 +57,17 @@ def test_incomplete_C1(config: bytes, expected: bytes) -> None:
 )
 def test_CSI(config: bytes, expected: bytes) -> None:
     """
-    CSI without P and I stripped
-    CSI with I stripped
-    CSI with P and I stripped
-    Cleaned stream
-    :return:
+    Check that CSI sequences are stripped from the stream.
+
+    Covers CSI sequences without P and I, with I, and with both P and I,
+    as well as a fully cleaned stream.
     """
     assert strip_control_sequences(config) == expected
 
 
 @pytest.mark.parametrize(("config", "expected"), [(b"\x1b[", b"\x1b[")])
 def test_incomplete_CSI(config: bytes, expected: bytes) -> None:
-    """
-    Incomplete CSI passed
-    :return:
-    """
+    """Check that an incomplete CSI sequence is passed through."""
     assert strip_control_sequences(config) == expected
 
 
@@ -97,10 +81,10 @@ def test_incomplete_CSI(config: bytes, expected: bytes) -> None:
 )
 def test_backspace(config: bytes, expected: bytes) -> None:
     """
-    Single backspace
-    Triple backspace
-    Backspaces followed with spaces
-    :return:
+    Check backspace handling.
+
+    Covers a single backspace, three consecutive backspaces, and
+    backspaces followed by spaces.
     """
     assert strip_control_sequences(config) == expected
 
@@ -121,8 +105,5 @@ def test_backspace(config: bytes, expected: bytes) -> None:
     ],
 )
 def test_ascii_mess(config: bytes, expected: bytes) -> None:
-    """
-    ASCII mess
-    :return:
-    """
+    """Check that an ASCII mess stream is cleaned correctly."""
     assert strip_control_sequences(config) == expected

@@ -15,11 +15,14 @@ from noc.core.hash import dict_hash_int
 
 def check_query(query: str, args: dict[str, Any], expected: list[dict[str, Any]]) -> bool:
     """
-    ConfDB Query result order is undefined,
-    so we need additional helper to check
-    if all results matched
+    Check that ConfDB query results match the expected list.
 
-    :return:
+    The query result order is undefined, so expected and actual results
+    are compared by content hash. Unexpected or missing results are
+    printed.
+
+    Returns:
+        True if all expected results matched, False otherwise.
     """
     e = Engine()
     left: dict[int, dict[str, Any]] = {dict_hash_int(ctx): ctx for ctx in expected}

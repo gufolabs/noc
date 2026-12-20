@@ -53,10 +53,11 @@ def define_env(env):
     @env.macro
     def mr(iid: int) -> str:
         """
-        Link to Merge Request. Usage:
+        Generate a link to a Merge Request.
 
+        ```
         {{ mr(123) }}
-        :return:
+        ```
         """
         return f"[MR{iid}]({GITLAB_ROOT}/merge_requests/{iid})"
 
