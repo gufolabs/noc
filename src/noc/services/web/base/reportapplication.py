@@ -8,6 +8,9 @@
 # Python modules
 import logging
 
+# Third-party modules
+from django.http import HttpRequest
+
 # NOC modules
 from noc.config import config
 from noc.core.i18n import t
@@ -62,7 +65,7 @@ class ReportApplication(Application):
         return [t("app-group-reports"), self.title]
 
     @view(url=r"^$", url_name="view", access="view", menu=get_menu)
-    def view_report(self, request, format="html"):
+    def view_report(self, request: HttpRequest, format="html"):
         """
         Render report
         """

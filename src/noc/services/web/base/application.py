@@ -524,7 +524,7 @@ class Application(metaclass=ApplicationBase):
         raise Exception(msg)
 
     @api.get("^launch_info/$", access="launch")
-    def api_launch_info(self, request):
+    def api_launch_info(self, request: HttpRequest):
         return self.get_launch_info(request)
 
     # name -> {access: ..., map_script: ..., timeout: ...}

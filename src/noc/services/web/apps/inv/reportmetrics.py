@@ -16,7 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 # Third-party modules
 import xlsxwriter
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, StringParameter
@@ -97,7 +97,7 @@ class ReportMetricsDetailApplication(ExtApplication):
     )
     def api_report(
         self,
-        request,
+        request: HttpRequest,
         reporttype=None,
         from_date=None,
         to_date=None,

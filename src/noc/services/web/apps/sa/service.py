@@ -272,7 +272,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     )
     def api_update_instance(
         self,
-        request,
+        request: HttpRequest,
         sid: str,
         iid: str,
         name: str | None = None,
@@ -299,7 +299,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     )
     def api_register_instance(
         self,
-        request,
+        request: HttpRequest,
         sid: str,
         i_type: str,
         name: str | None = None,
@@ -319,7 +319,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     )
     def api_unregister_instance(
         self,
-        request,
+        request: HttpRequest,
         sid: str,
         iid: str,
     ):
@@ -348,7 +348,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     )
     def api_instance_bind(
         self,
-        request,
+        request: HttpRequest,
         sid: str,
         iid: str,
         managed_object: ManagedObject | None = None,
@@ -376,7 +376,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     )
     def api_instance_unbind(
         self,
-        request,
+        request: HttpRequest,
         sid: str,
         iid: str,
         r_type: str,

@@ -27,7 +27,7 @@ from django.db.models.fields import (
     related,
 )
 from django.db.utils import IntegrityError
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.aaa.models.modelprotectionprofile import ModelProtectionProfile
@@ -586,7 +586,7 @@ class ExtModelApplication(ExtApplication):
         return self.instance_to_dict(o, fields=fields)
 
     @api.get(r"^$", access="read")
-    def api_list(self, request):
+    def api_list(self, request: HttpRequest):
         try:
             return self.list_data(request, self.instance_to_dict_list)
         except Exception as e:
@@ -594,7 +594,7 @@ class ExtModelApplication(ExtApplication):
             return self.response({"status": False, "message": str(e)}, status=self.INTERNAL_ERROR)
 
     @api.get(r"^lookup/$", access="lookup")
-    def api_lookup(self, request):
+    def api_lookup(self, request: HttpRequest):
         try:
             return self.list_data(request, self.instance_to_lookup)
         except ValueError:
@@ -604,7 +604,7 @@ class ExtModelApplication(ExtApplication):
             return self.response({"status": False, "message": str(e)}, status=self.INTERNAL_ERROR)
 
     @api.post(r"^$", access="create")
-    def api_create(self, request):
+    def api_create(self, request: HttpRequest):
         if self.site.is_json(request.META.get("CONTENT_TYPE")):
             attrs, m2m_attrs = self.split_mtm(self.deserialize(request.body))
         else:
@@ -672,7 +672,7 @@ class ExtModelApplication(ExtApplication):
             return self.response(rs, status=self.CREATED)
 
     @api.get(r"^(?P<id>\d+)/?$", access="read")
-    def api_read(self, request, id):
+    def api_read(self, request: HttpRequest, id):
         """
         Returns dict with object's fields and values
         """
@@ -690,7 +690,7 @@ class ExtModelApplication(ExtApplication):
             return self.response({"status": False, "message": str(e)}, status=self.INTERNAL_ERROR)
 
     @api.put(r"^(?P<id>\d+)/?$", access="update")
-    def api_update(self, request, id):
+    def api_update(self, request: HttpRequest, id):
         if self.site.is_json(request.META.get("CONTENT_TYPE")):
             attrs, m2m_attrs = self.split_mtm(self.deserialize(request.body))
         else:
@@ -762,7 +762,7 @@ class ExtModelApplication(ExtApplication):
         return self.response(r, status=self.OK)
 
     @api.delete(r"^(?P<id>\d+)/?$", access="delete")
-    def api_delete(self, request, id):
+    def api_delete(self, request: HttpRequest, id):
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:
@@ -819,7 +819,7 @@ class ExtModelApplication(ExtApplication):
         return data
 
     @api.post(r"^actions/group_edit/$", access="update")
-    def api_action_group_edit(self, request):
+    def api_action_group_edit(self, request: HttpRequest):
         validator = DictParameter(
             attrs={"ids": ListOfParameter(element=ModelParameter(self.model), convert=True)}
         )

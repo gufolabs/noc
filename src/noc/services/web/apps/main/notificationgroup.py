@@ -75,7 +75,7 @@ class NotificationGroupApplication(ExtModelApplication):
     )
     def api_change_user_subscription(
         self,
-        request,
+        request: HttpRequest,
         group_id,
         user_policy: str | None = None,
         time_pattern: TimePattern | None = None,
