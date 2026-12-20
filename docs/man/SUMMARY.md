@@ -40,7 +40,6 @@
 * [migrate-ch](migrate-ch.md)
 * [migrate](migrate.md)
 * [mongo](mongo.md)
-* [newapp](newapp.md)
 * [notify](notify.md)
 * [nri-link](nri-link.md)
 * [nri](nri.md)
