@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 # Third-party modules
 import polars as pl
-from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseNotFound
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseNotFound
 
 # NOC modules
 from noc.core.adapters.base import IntParameter, ObjectIdParameter, StringParameter
@@ -115,7 +115,7 @@ class ReportAlarmDetailApplication(ExtApplication):
     )
     def api_report(
         self,
-        request,
+        request: HttpRequest,
         o_format,
         from_date=None,
         to_date=None,

@@ -406,7 +406,7 @@ class InvApplication(ExtApplication):
         },
     )
     def api_remove_group(
-        self, request, container: str, action: str, keep_connections: bool = False
+        self, request: HttpRequest, container: str, action: str, keep_connections: bool = False
     ):
         obj = self.get_object_or_404(Object, id=container)
         match action:
@@ -482,7 +482,7 @@ class InvApplication(ExtApplication):
     )
     def api_get_crossing_proposals(
         self,
-        request,
+        request: HttpRequest,
         o1: str,
         o2: str | None = None,
         left_filter: str | None = None,
@@ -552,7 +552,7 @@ class InvApplication(ExtApplication):
     )
     def api_connect(
         self,
-        request,
+        request: HttpRequest,
         **kwargs,
     ):
         def register_error(link: dict[str, Any], err: str) -> None:
@@ -650,7 +650,7 @@ class InvApplication(ExtApplication):
     )
     def api_disconnect(
         self,
-        request,
+        request: HttpRequest,
         object,
         name,
         remote_name,
@@ -730,7 +730,7 @@ class InvApplication(ExtApplication):
     )
     def api_clone(
         self,
-        request,
+        request: HttpRequest,
         container: str,
         clone_connections: bool,
     ):

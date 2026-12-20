@@ -156,7 +156,7 @@ class WorkflowApplication(ExtDocApplication):
     )
     def api_save_config(
         self,
-        request,
+        request: HttpRequest,
         id,
         name,
         description,

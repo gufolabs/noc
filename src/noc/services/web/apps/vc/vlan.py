@@ -200,7 +200,7 @@ class VLANApplication(StateMixin, ExtDocApplication):
     )
     def api_allocate_vlan(
         self,
-        request,
+        request: HttpRequest,
         l2_domain: L2Domain,
         pool: ResourcePool = None,
         vlan_id: int | None = None,

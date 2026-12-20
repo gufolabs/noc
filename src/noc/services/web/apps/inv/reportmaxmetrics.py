@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 # Third-party modules
 import xlsxwriter
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 from pymongo import ReadPreference
 
 # NOC modules
@@ -80,7 +80,7 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
     )
     def api_report(
         self,
-        request,
+        request: HttpRequest,
         reporttype=None,
         from_date=None,
         to_date=None,

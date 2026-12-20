@@ -16,7 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 # Third-party modules
 import bson
 import xlsxwriter
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.adapters.base import StringParameter
@@ -72,7 +72,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
     )
     def api_report(
         self,
-        request,
+        request: HttpRequest,
         from_date,
         to_date,
         o_format,

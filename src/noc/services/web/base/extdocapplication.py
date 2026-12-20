@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 from mongoengine.errors import NotUniqueError, ValidationError
 from mongoengine.fields import (
     BinaryField,
@@ -118,7 +118,7 @@ class CategoryTreeMixin:
         return super().cleaned_query(q)
 
     @api.get(r"^tree_lookup/$", access="lookup")
-    def api_lookup_tree(self, request):
+    def api_lookup_tree(self, request: HttpRequest):
         names = [d.name for d in self.model.objects.only("name") if d.name]
         data = self.get_category_nodes(names, request.GET.get("parent"))
         return {"total": len(data), "status": True, "data": data}
@@ -510,18 +510,18 @@ class ExtDocApplication(ExtApplication):
         return r
 
     @api.get(r"^$", access="read")
-    def api_list(self, request):
+    def api_list(self, request: HttpRequest):
         return self.list_data(request, self.instance_to_dict_list)
 
     @api.get(r"^lookup/$", access="lookup")
-    def api_lookup(self, request):
+    def api_lookup(self, request: HttpRequest):
         try:
             return self.list_data(request, self.instance_to_lookup)
         except ValueError:
             return self.response(self.lookup_default, status=self.OK)
 
     @api.get(r"^tree_lookup/$", access="lookup")
-    def api_lookup_tree(self, request):
+    def api_lookup_tree(self, request: HttpRequest):
         def trim(s):
             return str(s).rsplit(" | ")[-1]
 
@@ -543,7 +543,7 @@ class ExtDocApplication(ExtApplication):
         return {"total": count, "status": True, "data": data}
 
     @api.post("^$", access="create")
-    def api_create(self, request):
+    def api_create(self, request: HttpRequest):
         is_json = self.site.is_json(request.META.get("CONTENT_TYPE"))
         try:
             attrs = self.clean(
@@ -595,7 +595,7 @@ class ExtDocApplication(ExtApplication):
         r"^(?P<id>[0-9a-f]{24}|\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$",
         access="read",
     )
-    def api_read(self, request, id):
+    def api_read(self, request: HttpRequest, id):
         """
         Returns dict with object's fields and values
         """
@@ -614,7 +614,7 @@ class ExtDocApplication(ExtApplication):
         r"^(?P<id>[0-9a-f]{24}|\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$",
         access="update",
     )
-    def api_update(self, request, id):
+    def api_update(self, request: HttpRequest, id):
         try:
             attrs = self.clean(self.deserialize(request.body))
         except ValueError as e:
@@ -653,7 +653,7 @@ class ExtDocApplication(ExtApplication):
         r"^(?P<id>[0-9a-f]{24}|\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$",
         access="delete",
     )
-    def api_delete(self, request, id):
+    def api_delete(self, request: HttpRequest, id):
         try:
             o = self.queryset(request).get(**{self.pk: id})
         except self.model.DoesNotExist:
@@ -713,7 +713,7 @@ class ExtDocApplication(ExtApplication):
         return data
 
     @api.post(r"^actions/group_edit/$", access="update")
-    def api_action_group_edit(self, request):
+    def api_action_group_edit(self, request: HttpRequest):
         validator = DictParameter(
             attrs={"ids": ListOfParameter(element=DocumentParameter(self.model), convert=True)}
         )

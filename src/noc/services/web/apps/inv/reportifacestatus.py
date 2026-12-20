@@ -16,7 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 # Third-party modules
 import xlsxwriter
 from bson import ObjectId
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 from pymongo import ReadPreference
 
 # NOC modules
@@ -114,7 +114,7 @@ class ReportInterfaceStatusApplication(ExtApplication):
     )
     def api_report(
         self,
-        request,
+        request: HttpRequest,
         o_format,
         administrative_domain=None,
         resource_group=None,
