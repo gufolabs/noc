@@ -40,7 +40,6 @@ id_lock = threading.Lock()
         ("sa.ActionCommands", "profile"),
         ("sa.ManagedObject", "profile"),
         ("sa.ProfileCheckRule", "profile"),
-        ("dev.Spec", "profile"),
         ("peer.PeeringPoint", "profile"),
     ]
 )

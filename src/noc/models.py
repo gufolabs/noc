@@ -158,8 +158,6 @@ _MODELS = {
     "main.TimePattern": "noc.main.models.timepattern.TimePattern",
     "main.TimePatternTerm": "noc.main.models.timepatternterm.TimePatternTerm",
     "main.UserState": "noc.main.models.userstate.UserState",
-    "dev.Quiz": "noc.dev.models.quiz.Quiz",
-    "dev.Spec": "noc.dev.models.spec.Spec",
     # project models
     "project.Project": "noc.project.models.project.Project",
     # gis models
@@ -386,8 +384,6 @@ COLLECTIONS = [
     "main.Glyph",
     "fm.SyntaxAlias",
     "sa.Profile",
-    "dev.Quiz",
-    "dev.Spec",
     "sa.Action",
     "inv.Capability",
     "pm.Scale",

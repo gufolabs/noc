@@ -2,7 +2,6 @@ app-group-aaa: Пользователи и доступ
 app-group-bi: BI
 app-group-cm: Управление конфигурацией
 app-group-crm: Учёт клиентов (CRM)
-app-group-dev: Разработка
 app-group-dns: DNS
 app-group-fm: Управление авариями
 app-group-gis: ГИС
@@ -385,7 +384,6 @@ app-title-profilecheckrule: Правило проверки профиля
 app-title-project: Проект
 app-title-protocol: Протокол
 app-title-pyrule: PyRule
-app-title-quiz: Анкеты
 app-title-rack: Стойка
 app-title-reactionrule: Reaction Rules
 app-title-referenced: Referenced
@@ -479,7 +477,6 @@ app-title-show-recently-closed: Отобразить последние закр
 app-title-slaprobe: SLA Probe
 app-title-slaprofile: SLA Profile
 app-title-snmp: SNMP
-app-title-spec: Spec
 app-title-state: Состояния
 app-title-street: Улица
 app-title-style: Стиль
@@ -1960,7 +1957,6 @@ label-allowed-models-2: Разрешённые модели
 label-allowing-manual-editor: Разршить редакт. польз.
 label-alterable-output: Дополнительные форматы
 label-alternative-path: Альтернативный путь
-label-answers: Вопросы
 label-api-code: Код API
 label-api-key: Api Key
 label-api-role: Роль API
@@ -1976,7 +1972,6 @@ label-attic: Чердак
 label-attrs: Атрибуты
 label-auth-key: Ключ аутентификации
 label-auth-proto: Протокол аутентификации
-label-author: Автор
 label-auto-generated: Создано автоматически?
 label-auto-reload: "Авто обновленое:"
 label-auto-reload-off: "Auto reload: OFF"
@@ -2144,7 +2139,6 @@ label-diagnostics-config: Diagnostics Config
 label-diameter-mm: Диаметр (мм)
 label-disable-all-interaction: Отключить взаимодействия
 label-disable-when-change: Disable When Change
-label-disclaimer: Описание
 label-discovered: Обнаружен
 label-discovery-interval: Интервал сегментной линковки по MAC
 label-discriminator: Дискриминатор
@@ -2577,8 +2571,6 @@ label-project-distance-m: Проектная дистанция (м)
 label-provides-resources: Предоставляет ресурсы
 label-query: Запрос
 label-query-parameters: Параметры запроса
-label-question: Вопрос
-label-questions: Вопросы
 label-quick-jump: Быстрый Переход...
 label-rack: "Стойка:"
 label-raise-alarm-to-target: Авария на ответчик
@@ -2822,7 +2814,6 @@ label-warning-nbsp-this-prefix-is-empty-please-add-nested-addresses: Отсут�
 label-warning-nbsp-this-prefix-is-empty-please-add-nested-prefixes: ВНИМАНИЕ!!!&nbsp;Префикс пуст! Пожалуйста, добавьте вложенные префиксы.
 label-weekdays-expr: Weekdays Expr.
 label-wf-states: WF States
-label-when: Когда
 label-width: Ширина
 label-window-function: Функция "окна"
 label-workflow: Процесс
@@ -3885,7 +3876,6 @@ nav-profilecheckrule: Правила проверки профиля
 nav-project: Проекты
 nav-protocol: Протоколы
 nav-pyrule: PyRule
-nav-quiz: Анкеты
 nav-reactionrule: Reaction Rule
 nav-remotesystem: Внешние системы
 nav-reportalarmcomments: Комментарии аварий
@@ -3911,7 +3901,6 @@ nav-service: Сервисы
 nav-serviceprofile: Профили сервиса
 nav-slaprobe: SLA Пробы
 nav-slaprofile: Профиль SLA
-nav-spec: Спецификации
 nav-state: Состояния
 nav-street: Улицы
 nav-style: Стили
