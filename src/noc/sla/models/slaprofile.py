@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import partial
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -33,6 +33,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.style import Style
@@ -64,10 +65,12 @@ class SLAProfileMetrics(EmbeddedDocument):
 @on_save
 @change
 @on_delete_check(check=[("sla.SLAProbe", "profile")])
-class SLAProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SLAProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     SLA profile and settings
     """
+
+    _name_cache_maxsize: ClassVar[int] = 1000
 
     meta = {"collection": "sla_profiles", "strict": False, "auto_create_index": False}
     name = StringField(unique=True, required=True)
@@ -95,7 +98,6 @@ class SLAProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     labels = ListField(StringField())
 
     # Caches
-    _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _slaprofile_metrics = cachetools.TTLCache(maxsize=1000, ttl=60)
 
@@ -104,14 +106,6 @@ class SLAProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> SLAProfile | None:
-        try:
-            return SLAProfile.objects.get(name=name)
-        except SLAProfile.DoesNotExist:
-            return None
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

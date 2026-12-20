@@ -38,6 +38,7 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.scheduler.scheduler import Scheduler
 
@@ -111,7 +112,7 @@ class EnvItem(EmbeddedDocument):
     ],
     delete=[("main.NotificationGroupSubscription", "remote_system")],
 )
-class RemoteSystem(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class RemoteSystem(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "remotesystem",
         "strict": False,
@@ -214,7 +215,6 @@ class RemoteSystem(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     load_error = StringField()
     object_url_template = StringField()
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _api_key_cache = cachetools.TTLCache(maxsize=10, ttl=60)
     _active_collector = cachetools.TTLCache(maxsize=10, ttl=120)
 
@@ -226,11 +226,6 @@ class RemoteSystem(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> RemoteSystem | None:
-        return RemoteSystem.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_api_key_cache, lock=id_lock)

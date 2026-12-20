@@ -11,22 +11,19 @@ from __future__ import annotations
 # Python modules
 import bisect
 from pathlib import Path
-from threading import Lock
 from typing import Any, Self
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-id_lock = Lock()
 
 DISPLAY_INTERVALS = (
     ("y", 31557617),  # 60 * 60 * 24 * 7 * 52
@@ -39,7 +36,7 @@ DISPLAY_INTERVALS = (
 
 
 @on_delete_check(check=[("pm.MetricType", "scale")])
-class Scale(DocumentByIdMixin, Document):
+class Scale(DocumentByCodeMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "scales",
         "strict": False,
@@ -64,17 +61,10 @@ class Scale(DocumentByIdMixin, Document):
     # Exponent
     exp = IntField(default=0)
 
-    _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     DEFAULT_SCALE_NAME = "-"
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code: str) -> Scale | None:
-        return Scale.objects.filter(code=code).first()
 
     @classmethod
     def get_default_scale(cls) -> Self:

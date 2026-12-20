@@ -13,11 +13,9 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from threading import Lock
 from typing import Any, Self
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     DynamicField,
@@ -41,6 +39,7 @@ from noc.core.discriminator import (
 )
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 # from mongoengine.errors import ValidationError
@@ -49,8 +48,6 @@ from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.protodcsources.base import BaseDiscriminatorSource
 from noc.inv.models.technology import Technology
-
-id_lock = Lock()
 
 PROTOCOL_DIRECTION_CODES = {">", "<", "*"}
 rx_mode = re.compile(r"^(.+?)\s*\((.+)\)")
@@ -178,7 +175,7 @@ class DiscriminatorAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])
-class Protocol(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Protocol(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -223,15 +220,8 @@ class Protocol(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     # use_helper
     # helper = StringField()
 
-    _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.code
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code) -> Protocol | None:
-        return Protocol.objects.filter(code=code).first()
 
     @classmethod
     def _reset_caches(cls, id) -> None:

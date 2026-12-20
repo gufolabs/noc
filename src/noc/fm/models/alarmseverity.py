@@ -22,6 +22,7 @@ from mongoengine.fields import IntField, StringField, UUIDField
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
@@ -37,10 +38,12 @@ id_lock = Lock()
         ("fm.AlarmRule", "max_severity"),
     ]
 )
-class AlarmSeverity(DocumentByIdMixin, Document):
+class AlarmSeverity(DocumentByCodeMixin, DocumentByIdMixin, Document):
     """
     Alarm severities
     """
+
+    _code_cache_maxsize: ClassVar[int] = 50
 
     _id_cache_maxsize: ClassVar[int] = 50
     _id_cache_ttl: ClassVar[int] = 60
@@ -68,7 +71,6 @@ class AlarmSeverity(DocumentByIdMixin, Document):
     sound = StringField(default="alarm")
     volume = IntField(default=100)
 
-    _code_cache = cachetools.TTLCache(maxsize=50, ttl=60)
     _css_cache = cachetools.TTLCache(maxsize=1000, ttl=600)
     _order_cache = {}
     _weight_cache = {}
@@ -84,11 +86,6 @@ class AlarmSeverity(DocumentByIdMixin, Document):
 
     def __eq__(self, other):
         return self.severity == other.severity
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code: str) -> AlarmSeverity | None:
-        return AlarmSeverity.objects.filter(code=code).first()
 
     @classmethod
     def get_from_labels(cls, labels: list[str]) -> AlarmSeverity | None:

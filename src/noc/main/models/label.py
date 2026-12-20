@@ -13,7 +13,6 @@ import logging
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable
-from contextlib import suppress
 from functools import partial
 from itertools import accumulate
 from pathlib import Path
@@ -41,6 +40,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -80,7 +80,6 @@ PREFIXFILTER_LABEL_SCOPES = {
     "subinterface_ipv4_addresses": ("inv.SubInterface", "ipv4_addresses"),
 }
 
-id_lock = Lock()
 re_lock = Lock()
 rx_labels_lock = Lock()
 setting_lock = Lock()
@@ -151,13 +150,16 @@ class PrefixFilterItem(EmbeddedDocument):
     ],
     ignore=[],
 )
-class Label(DocumentByIdMixin, Document):
+class Label(DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Scope
     Value
     * Deny rename Labels
     * noc:: - Builtin NOC Labels Scope
     """
+
+    _name_cache_maxsize: ClassVar[int] = 1000
+    _name_cache_ttl: ClassVar[int] = 300
 
     _id_cache_maxsize: ClassVar[int] = 100
     _id_cache_ttl: ClassVar[int] = 120
@@ -226,7 +228,6 @@ class Label(DocumentByIdMixin, Document):
     # Object id in remote system
     remote_id = StringField()
     # Caches
-    _name_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
     _setting_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
     _rx_labels_cache = cachetools.TTLCache(maxsize=100, ttl=120)
     _rx_cache = cachetools.TTLCache(maxsize=100, ttl=600)
@@ -338,14 +339,8 @@ class Label(DocumentByIdMixin, Document):
         return self.name[-1] in MATCH_OPS
 
     @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Label | None:
-        return Label.objects.filter(name=name).first()
-
-    @classmethod
     def _reset_caches(cls, name) -> None:
-        with suppress(KeyError):
-            del cls._name_cache[cls, name]  # Key is (cls, name)
+        cls.invalidate_name_cache(name)
 
     @classmethod
     def from_names(self, labels: list[str]) -> list[Label]:

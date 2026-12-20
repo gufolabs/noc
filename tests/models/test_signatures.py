@@ -36,6 +36,11 @@ def int_or_oid(x) -> str:
             id="get_by_name",
         ),
         pytest.param(
+            "get_by_code",
+            [("code", "str")],
+            id="get_by_code",
+        ),
+        pytest.param(
             "get_by_bi_id",
             [("bi_id", "int")],
             id="get_by_bi_id",

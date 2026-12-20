@@ -22,6 +22,7 @@ from mongoengine.fields import ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -45,7 +46,7 @@ id_lock = Lock()
         ("sa.ManagedObjectProfile", "address_profile_confdb"),
     ]
 )
-class AddressProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AddressProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "addressprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -70,7 +71,6 @@ class AddressProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -78,11 +78,6 @@ class AddressProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> AddressProfile | None:
-        return AddressProfile.objects.filter(name=name).first()
 
     @classmethod
     def can_set_label(cls, label):

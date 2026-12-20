@@ -11,10 +11,9 @@ from __future__ import annotations
 # Python modules
 import threading
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField, UUIDField
 
@@ -23,6 +22,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.facade.utils import SLOT_PREFIX_LEN, is_slot_id, slot_to_id
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.svg import SVG
@@ -38,7 +38,8 @@ id_lock = threading.Lock()
         ("inv.ObjectModel", "rear_facade"),
     ]
 )
-class Facade(DocumentByIdMixin, Document):
+class Facade(DocumentByNameMixin, DocumentByIdMixin, Document):
+    _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
         "collection": "facades",
         "strict": False,
@@ -58,15 +59,8 @@ class Facade(DocumentByIdMixin, Document):
     # List of slots found
     slots = ListField(StringField(), required=False)
 
-    _name_cache = cachetools.TTLCache(1000, ttl=60)
-
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Facade | None:
-        return Facade.objects.filter(name=name).first()
 
     @property
     def json_data(self) -> dict[str, Any]:

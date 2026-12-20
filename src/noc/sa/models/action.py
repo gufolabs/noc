@@ -15,10 +15,9 @@ from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import suppress
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
-import cachetools
 import jinja2
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -37,6 +36,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.mongo.fields import PlainReferenceField
@@ -150,7 +150,8 @@ class ActionParameter(EmbeddedDocument):
         ("fm.AlarmDiagnosticConfig", "on_raise_action"),
     ]
 )
-class Action(DocumentByIdMixin, Document):
+class Action(DocumentByNameMixin, DocumentByIdMixin, Document):
+    _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
         "collection": "actions",
         "strict": False,
@@ -176,15 +177,8 @@ class Action(DocumentByIdMixin, Document):
     #
     params = EmbeddedDocumentListField(ActionParameter)
 
-    _name_cache = cachetools.TTLCache(1000, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Action | None:
-        return Action.objects.filter(name=name).first()
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)

@@ -24,6 +24,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -79,7 +80,7 @@ class EnumValue(EmbeddedDocument):
         ("pm.MeasurementUnits", "convert_from.unit"),
     ]
 )
-class MeasurementUnits(DocumentByIdMixin, Document):
+class MeasurementUnits(DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "measurementunits",
         "strict": False,
@@ -112,18 +113,12 @@ class MeasurementUnits(DocumentByIdMixin, Document):
     # Enumerations
     enum = EmbeddedDocumentListField(EnumValue)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_MU_NAME = "Scalar"
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> MeasurementUnits | None:
-        return MeasurementUnits.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

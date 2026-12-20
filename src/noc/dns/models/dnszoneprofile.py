@@ -8,11 +8,7 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
 from django.db import models
 
 # NOC modules
@@ -21,17 +17,16 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.by_name.model import ModelByNameMixin
 from noc.main.models.notificationgroup import NotificationGroup
 
 from .dnsserver import DNSServer
-
-id_lock = Lock()
 
 
 @on_init
 @change
 @on_delete_check(check=[("dns.DNSZone", "profile")])
-class DNSZoneProfile(ModelByIdMixin, NOCModel):
+class DNSZoneProfile(ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     DNS Zone profile is a set of common parameters, shared between zones.
 
@@ -70,15 +65,8 @@ class DNSZoneProfile(ModelByIdMixin, NOCModel):
     )
     description = models.TextField(blank=True, null=True)
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> DNSZoneProfile | None:
-        return DNSZoneProfile.objects.filter(name=name).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if not config.datastream.enable_dnszone:

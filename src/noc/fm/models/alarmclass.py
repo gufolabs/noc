@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -37,6 +37,7 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -136,10 +137,12 @@ class AlarmClassVar(EmbeddedDocument):
         ("fm.AlarmRule", "alarm_class"),
     ]
 )
-class AlarmClass(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AlarmClass(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Alarm class
     """
+
+    _name_cache_maxsize: ClassVar[int] = 1000
 
     meta = {
         "collection": "alarmclasses",
@@ -207,7 +210,6 @@ class AlarmClass(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     recover_time = IntField(required=False, default=300)
     labels = ListField(StringField())
 
-    _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _name_rx_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     _handlers_cache = {}
@@ -215,11 +217,6 @@ class AlarmClass(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> AlarmClass | None:
-        return AlarmClass.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_name_rx_cache, lock=id_lock)

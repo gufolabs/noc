@@ -11,9 +11,9 @@ from __future__ import annotations
 # Python modules
 import threading
 import time
+from typing import ClassVar
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField
 
@@ -22,6 +22,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 
 # NOC Modules
 from noc.main.models.label import Label
@@ -43,24 +44,19 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="pool",
 )
-class Pool(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Pool(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _name_cache_maxsize: ClassVar[int] = 1000
     meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, min_length=1, max_length=16, regex="^[0-9a-zA-Z]{1,16}$")
     description = StringField()
     discovery_reschedule_limit = IntField(default=50)
 
-    _name_cache = cachetools.TTLCache(1000, ttl=60)
     reschedule_lock = threading.Lock()
     reschedule_ts = {}  # pool id -> timestamp
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> Pool | None:
-        return Pool.objects.filter(name=name).first()
 
     @classmethod
     def get_default_fm_pool(cls) -> Pool | None:

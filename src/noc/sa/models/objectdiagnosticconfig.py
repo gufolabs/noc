@@ -40,6 +40,7 @@ from noc.core.diagnostic.types import CtxItem, DiagnosticConfig, DiagnosticState
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -116,7 +117,7 @@ class DiagnosticCheck(EmbeddedDocument):
         return r
 
 
-class ObjectDiagnosticConfig(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ObjectDiagnosticConfig(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "objectdiagnosticconfigs",
         "strict": False,
@@ -156,18 +157,12 @@ class ObjectDiagnosticConfig(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     run_policy = StringField(choices=["F", "A"], default="A")
     run_order = StringField(choices=["S", "E"], default="S")  # On start, On End
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _active_diagnostic_cache = cachetools.TTLCache(maxsize=10, ttl=600)
     _object_diagnostics_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _diagnostic_rules = cachetools.TTLCache(maxsize=15, ttl=600)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> ObjectDiagnosticConfig | None:
-        return ObjectDiagnosticConfig.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_active_diagnostic_cache, lock=id_lock)

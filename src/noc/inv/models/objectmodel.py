@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from enum import Enum
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 from uuid import UUID
 
 # Third-party modules
@@ -42,6 +42,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.discriminator import discriminator
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -479,10 +480,12 @@ class ObjectModelSensor(EmbeddedDocument):
 @change
 @on_delete_check(check=[("inv.ModelMapping", "model"), ("inv.Object", "model")])
 @on_save
-class ObjectModel(DocumentByIdMixin, Document):
+class ObjectModel(DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _name_cache_maxsize: ClassVar[int] = 1000
 
     meta = {
         "collection": "objectmodels",
@@ -525,17 +528,11 @@ class ObjectModel(DocumentByIdMixin, Document):
     glyph = PlainReferenceField(Glyph, required=False)
     # Labels
     labels = ListField(StringField())
-    _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _model_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
     _uuid_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> ObjectModel | None:
-        return ObjectModel.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_uuid_cache, lock=id_lock)

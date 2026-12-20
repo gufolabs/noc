@@ -20,6 +20,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, IntField
 from noc.aaa.models.group import Group
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import ForeignKeyField
 
 id_lock = Lock()
@@ -45,7 +46,7 @@ class AuthLDAPGroup(EmbeddedDocument):
 
 
 @on_save
-class AuthLDAPDomain(DocumentByIdMixin, Document):
+class AuthLDAPDomain(DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "authldapdomain", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -122,16 +123,10 @@ class AuthLDAPDomain(DocumentByIdMixin, Document):
         "ldap": {"givenName": "first_name", "sn": "last_name", "mail": "email"},
     }
 
-    _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> AuthLDAPDomain | None:
-        return AuthLDAPDomain.objects.filter(name=name).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

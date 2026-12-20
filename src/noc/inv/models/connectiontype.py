@@ -10,11 +10,9 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -29,13 +27,12 @@ from mongoengine.fields import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .facade import Facade
-
-id_lock = Lock()
 
 
 class ConnectionMatcher(EmbeddedDocument):
@@ -74,10 +71,12 @@ class ModelAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])
-class ConnectionType(DocumentByIdMixin, Document):
+class ConnectionType(DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _name_cache_maxsize: ClassVar[int] = 1000
 
     meta = {
         "collection": "connectiontypes",
@@ -123,15 +122,9 @@ class ConnectionType(DocumentByIdMixin, Document):
     female_facade = PlainReferenceField(Facade, required=False)
 
     OPPOSITE_GENDER = {"s": "s", "m": "f", "f": "m"}
-    _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> ConnectionType | None:
-        return ConnectionType.objects.filter(name=name).first()
 
     @property
     def json_data(self) -> dict[str, Any]:

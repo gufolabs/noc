@@ -10,11 +10,9 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -29,13 +27,12 @@ from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.main.models.handler import Handler
-
-id_lock = Lock()
 
 
 class DiscriminatorItem(EmbeddedDocument):
@@ -51,7 +48,7 @@ class DiscriminatorItem(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.Channel", "tech_domain")])
-class TechDomain(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class TechDomain(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technological Domain.
 
@@ -107,15 +104,8 @@ class TechDomain(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     allow_up2mp = BooleanField()
     allow_star = BooleanField()
 
-    _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.code
-
-    @classmethod
-    @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code: str) -> TechDomain | None:
-        return TechDomain.objects.filter(code=code).first()
 
     @property
     def json_data(self) -> dict[str, Any]:

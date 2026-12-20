@@ -30,6 +30,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.copy import deep_copy
 from noc.core.escape import json_escape as q
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.path import safe_json_path
 from noc.core.validators import is_objectid
 
@@ -108,10 +109,12 @@ class ModelInterfaceAttr(EmbeddedDocument):
         return value
 
 
-class ModelInterface(DocumentByIdMixin, Document):
+class ModelInterface(DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _name_cache_ttl: ClassVar[int] = 10
 
     _id_cache_maxsize: ClassVar[int] = 100
     _id_cache_ttl: ClassVar[int] = 10
@@ -132,16 +135,10 @@ class ModelInterface(DocumentByIdMixin, Document):
     attrs = EmbeddedDocumentListField(ModelInterfaceAttr)
     uuid = UUIDField(binary=True)
 
-    _name_cache = cachetools.TTLCache(100, 10)
     _attr_cache = cachetools.TTLCache(1000, 10)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_name_cache, lock=id_lock)
-    def get_by_name(cls, name: str) -> ModelInterface | None:
-        return ModelInterface.objects.filter(name=name).first()
 
     def get_attr(self, name: str) -> ModelInterfaceAttr | None:
         for a in self.attrs:
