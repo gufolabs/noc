@@ -13,7 +13,7 @@ bi_hash
 new_bi_id
     Generate a new BI identifier.
 BiSyncMixin
-    Common bi_id lookup support (lock, cache, get_by_bi_id) shared by all stores.
+    Common bi_id lookup support: per-model lock, cache, and get_by_bi_id.
 DocumentBiSyncMixin
     bi_id field support for MongoEngine documents.
 DjangoBiSyncMixin
@@ -54,11 +54,9 @@ def _get_siphash_seed():
 
 SIPHASH_SEED = _get_siphash_seed()
 
-# Shared TTL cache for bi_id lookups across all models
-# Cache key is a (model class, bi_id) pair
-_bi_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-# Lock protecting the shared cache
-_bi_id_lock = Lock()
+# Size and TTL of the per-model bi_id lookup caches
+BI_ID_CACHE_MAXSIZE = 1000
+BI_ID_CACHE_TTL = 60
 
 
 def bi_hash(v: str | SupportsStr) -> int:
@@ -99,8 +97,8 @@ def _bi_id_cache_key(cls: type, bi_id: int) -> tuple[type, int]:
     """
     Build a cache key for bi_id lookups.
 
-    The model class is part of the key to keep lookups
-    of different models isolated within the shared cache.
+    The model class is part of the key so cache entries can be
+    prefilled or invalidated on a per-class basis.
 
     Args:
         cls: Model class the lookup was requested for
@@ -112,23 +110,19 @@ def _bi_id_cache_key(cls: type, bi_id: int) -> tuple[type, int]:
     return cls, bi_id
 
 
-class BiSyncMixin:
+def _make_get_by_bi_id(cache: cachetools.TTLCache, lock: Lock):
     """
-    Common bi_id support shared by all stores.
+    Build a get_by_bi_id classmethod bound to the given cache.
 
-    Attributes:
-        _bi_id_cache: TTL cache for bi_id lookups, shared across all models
-        _bi_id_lock: Lock protecting the shared cache
+    Args:
+        cache: TTL cache used for lookups
+        lock: Lock protecting the cache
 
-    Methods contributed to the class:
-        get_by_bi_id: Return object by its BI id
+    Returns:
+        Classmethod returning an object by its BI id.
     """
 
-    _bi_id_cache = _bi_id_cache
-    _bi_id_lock = _bi_id_lock
-
-    @classmethod
-    @cachetools.cached(_bi_id_cache, lock=_bi_id_lock, key=_bi_id_cache_key)
+    @cachetools.cached(cache, lock=lock, key=_bi_id_cache_key)
     def get_by_bi_id(cls, bi_id: int) -> Self | None:
         """
         Return object by its BI id.
@@ -141,6 +135,38 @@ class BiSyncMixin:
         """
         # Manager is provided by the concrete model class
         return cls.objects.filter(bi_id=bi_id).first()  # type: ignore  # noqa: PGH003
+
+    return classmethod(get_by_bi_id)
+
+
+class BiSyncMixin:
+    """
+    Common bi_id support shared by all stores.
+
+    Each subclass gets its own bi_id lookup cache and lock, assigned
+    in __init_subclass__.
+
+    Attributes:
+        _bi_id_cache: TTL cache for bi_id lookups, one per model class
+        _bi_id_lock: Lock protecting the cache
+
+    Methods contributed to the class:
+        get_by_bi_id: Return object by its BI id
+    """
+
+    _bi_id_cache = cachetools.TTLCache(maxsize=BI_ID_CACHE_MAXSIZE, ttl=BI_ID_CACHE_TTL)
+    _bi_id_lock = Lock()
+    get_by_bi_id = _make_get_by_bi_id(_bi_id_cache, _bi_id_lock)
+
+    def __init_subclass__(cls, **kwargs) -> None:
+        """
+        Assign a per-class bi_id lookup cache and a matching cached
+        get_by_bi_id method to every subclass.
+        """
+        super().__init_subclass__(**kwargs)
+        cls._bi_id_cache = cachetools.TTLCache(maxsize=BI_ID_CACHE_MAXSIZE, ttl=BI_ID_CACHE_TTL)
+        cls._bi_id_lock = Lock()
+        cls.get_by_bi_id = _make_get_by_bi_id(cls._bi_id_cache, cls._bi_id_lock)
 
 
 class DocumentBiSyncMixin(BiSyncMixin):

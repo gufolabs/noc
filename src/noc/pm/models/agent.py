@@ -159,7 +159,8 @@ class Agent(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         with id_lock:
             self._id_cache[cls, self.id] = self
             self._id_cache[cls, str(self.id)] = self
-            self._bi_id_cache[cls, self.bi_id] = self
+        with cls._bi_id_lock:
+            cls._bi_id_cache[cls, self.bi_id] = self
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:
