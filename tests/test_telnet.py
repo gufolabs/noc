@@ -8,6 +8,7 @@
 # Python modules
 import logging
 from io import BytesIO
+from typing import Any, cast
 
 # Third-party modules
 import pytest
@@ -24,7 +25,7 @@ class ScriptStub(BaseScript):
     def __init__(self) -> None:
         super().__init__(None, {})
 
-    def interface(self):
+    def interface(self):  # type: ignore  # noqa: PGH003
         return
 
 
@@ -46,7 +47,7 @@ class CLIStub(BaseCLI):
 
 class MyTelnetStream(TelnetStream):
     def __init__(self) -> None:
-        super().__init__(CLIStub())
+        super().__init__(cast("Any", CLIStub()))
         self.writer = BytesIO()
 
     async def write(self, data: bytes, raw: bool = False):

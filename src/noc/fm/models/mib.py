@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import re
 import threading
+from collections.abc import Mapping
 from contextlib import suppress
 
 # Third-party modules
@@ -322,7 +323,7 @@ class MIB(Document):
             o.save()
 
     @classmethod
-    def resolve_vars(cls, vars: dict[str, bytes], include_raw: bool = False):
+    def resolve_vars(cls, vars: Mapping[str, bytes | str], include_raw: bool = False):
         """
         Resolve FM key -> value dict according to MIBs
         """

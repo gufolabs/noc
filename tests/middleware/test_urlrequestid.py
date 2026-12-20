@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import pytest
 
@@ -28,7 +31,7 @@ from noc.core.script.http.middleware.base import middleware_loader
 )
 def test_(url: str, config, expected: str) -> None:
     http = HTTP(None)
-    mw_cls = middleware_loader.get("urlrequestid")
+    mw_cls: Any = middleware_loader.get("urlrequestid")
     middleware = mw_cls(http, **config)
     for _ in range(3):
         r_url, r_body, r_headers = middleware.process_request(url, {}, {})

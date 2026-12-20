@@ -31,7 +31,7 @@ def get_scripts():
 
 
 @pytest.fixture(scope="session", params=get_scripts())
-def sa_script(request):
+def sa_script(request: pytest.FixtureRequest) -> str:
     return request.param
 
 
@@ -39,17 +39,17 @@ def test_iter_scripts() -> None:
     assert len(list(loader.iter_scripts())) > 0
 
 
-def test_script_loading(sa_script) -> None:
+def test_script_loading(sa_script: str) -> None:
     script = loader.get_script(sa_script)
     assert script is not None
 
 
-def test_script_type(sa_script) -> None:
+def test_script_type(sa_script: str) -> None:
     script = loader.get_script(sa_script)
     assert issubclass(script, BaseScript)
 
 
-def test_script_name(sa_script) -> None:
+def test_script_name(sa_script: str) -> None:
     script = loader.get_script(sa_script)
     assert script.name, "Script should has name"
     profile_name, sn = script.name.rsplit(".", 1)
@@ -62,7 +62,7 @@ def test_script_name(sa_script) -> None:
     assert script.__module__ in expected, f"Unexpected module {script.__module__}"
 
 
-def test_script_interface(sa_script) -> None:
+def test_script_interface(sa_script: str) -> None:
     script = loader.get_script(sa_script)
     assert getattr(script, "interface", None) is not None, "Script should has 'interface' attribute"
     assert issubclass(script.interface, BaseInterface)

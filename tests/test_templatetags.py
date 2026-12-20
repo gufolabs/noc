@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Template tags test
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -76,7 +76,11 @@ v1=7
         (PYTHON3_TPL, {"v": 2}, PYTHON3_OUT),
     ],
 )
-def test_templatetags(template, context, expected) -> None:
+def test_templatetags(
+    template,
+    context: dict[str, int],
+    expected,
+) -> None:
     ctx = django.template.Context(context)
     result = django.template.Template(template).render(ctx)
     assert result == expected

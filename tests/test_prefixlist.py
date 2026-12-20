@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.prefixlist unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ from noc.core.prefixlist import optimize_prefix_list, optimize_prefix_list_maxle
         (["192.168.0.0/24", "192.168.0.0/24"], ["192.168.0.0/24"]),
     ],
 )
-def test_prefixlist(config, expected) -> None:
+def test_prefixlist(config: list[str], expected: list[str]) -> None:
     assert optimize_prefix_list(config) == expected
 
 
@@ -49,5 +49,5 @@ def test_prefixlist(config, expected) -> None:
         (["192.168.0.0/24", "192.168.0.0/24"], "[(<IPv4 192.168.0.0/24>, 24)]"),
     ],
 )
-def test_prefixlist_maxlen(config, expected) -> None:
+def test_prefixlist_maxlen(config: list[str], expected: str) -> None:
     assert str(optimize_prefix_list_maxlen(config)) == expected

@@ -206,7 +206,7 @@ def test_float_parameter(raw, config, expected: float) -> None:
         (15.2, {"max_value": 10.2}),
     ],
 )
-def test_float_parameter_error(raw, config) -> None:
+def test_float_parameter_error(raw, config: dict[str, float]) -> None:
     with pytest.raises(ValueError):
         assert FloatParameter(**config).clean(raw)
 

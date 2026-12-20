@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test OpNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -37,7 +37,12 @@ from .util import NodeCDAG
         ("div", 1.0, 2, 0.5),
     ],
 )
-def test_op_node(op: str, x, y, expected) -> None:
+def test_op_node(
+    op: str,
+    x: float,
+    y: int,
+    expected: float,
+) -> None:
     cdag = NodeCDAG(op)
     assert cdag.is_activated() is False
     cdag.activate("x", x)

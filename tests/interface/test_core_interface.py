@@ -236,7 +236,7 @@ def test_interface_script_clean_result_with_profile() -> None:
     from noc.core.adapters.types import IfName
 
     class IIfName(BaseInterface):
-        returns = IfName
+        returns = IfName  # type: ignore  # noqa: PGH003
 
     profile = SimpleNamespace(convert_interface_name=lambda v: str(v.upper()))
     assert IIfName().script_clean_result(profile, result="eth0") == "ETH0"
@@ -315,4 +315,4 @@ def test_get_choices_errors() -> None:
     with pytest.raises(ValueError, match="has no choices"):
         IGetSLAProbes.get_choices("vrf")
     with pytest.raises(TypeError):
-        IGetSLAProbes.get_choices()  # no args
+        IGetSLAProbes.get_choices()  # type: ignore  # noqa: PGH003  # no args

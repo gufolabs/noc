@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test engine's NotMatch function
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -52,7 +52,11 @@ EMPTY_CONF = []
         ),
     ],
 )
-def test_match(conf, query, output) -> None:
+def test_match(
+    conf,
+    query: str,
+    output,
+) -> None:
     db = ConfDB()
     db.insert_bulk(conf)
     e = Engine().with_db(db)

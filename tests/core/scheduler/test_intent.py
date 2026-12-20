@@ -29,15 +29,15 @@ def _update_op(ops: list[UpdateOne | DeleteOne], jid: str) -> UpdateOne:
 
 
 def _filter(op: UpdateOne | DeleteOne) -> dict[str, Any]:
-    return cast("UpdateOne", op)._filter  # type: ignore[attr-defined]
+    return cast("Any", op)._filter
 
 
 def _set_op(op: UpdateOne) -> dict[str, Any]:
-    return op._doc["$set"]  # type: ignore[attr-defined]
+    return cast("Any", op)._doc["$set"]
 
 
 def _inc_op(op: UpdateOne) -> dict[str, Any]:
-    return op._doc.get("$inc", {})  # type: ignore[attr-defined]
+    return cast("Any", op)._doc.get("$inc", {})
 
 
 def test_reschedule_defaults() -> None:

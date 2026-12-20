@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import pytest
 
@@ -26,7 +29,7 @@ from noc.core.script.http.middleware.base import middleware_loader
 def test_jsonsession(body, config, session_id, expected) -> None:
     http = HTTP(None)
     http.set_session_id(session_id)
-    mw_cls = middleware_loader.get("jsonsession")
+    mw_cls: Any = middleware_loader.get("jsonsession")
     middleware = mw_cls(http, **config)
     url = "http://127.0.0.1"
     # POST

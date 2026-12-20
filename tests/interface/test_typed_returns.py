@@ -158,12 +158,12 @@ def _assert_both_fail(old, new, data):
         new.clean_result(data)
 
 
-def test_typed_returns_are_parameters():
+def test_typed_returns_are_parameters() -> None:
     for cls in (IGetVersion, IGetConfig, IGetChassisID, IGetBGPPeer):
         assert isinstance(cls.returns, Parameter)
 
 
-def test_class_level_defaults():
+def test_class_level_defaults() -> None:
     # Class-level Annotated form (doc §3): GetVersion = Annotated[GetVersion, defaults(...)]
     # NOC modules
     from noc.core.interface.schema import defaults, from_annotation
@@ -172,8 +172,8 @@ def test_class_level_defaults():
         name: Required[str]
         kind: NotRequired[Literal["a", "b"]]
 
-    Item = Annotated[Item, defaults(kind="a")]
-    p = from_annotation(Item)
+    ItemAnn = Annotated[Item, defaults(kind="a")]
+    p = from_annotation(ItemAnn)
     assert isinstance(p, DictParameter)
     assert p.attrs["name"].required
     assert p.attrs["kind"].default == "a"
@@ -203,7 +203,7 @@ VERSION_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), VERSION_DATA)
-def test_get_version_identity(data, should_fail):
+def test_get_version_identity(data, should_fail) -> None:
     old, new = _OldIGetVersion(), IGetVersion()
     if should_fail:
         _assert_both_fail(old, new, data)
@@ -219,12 +219,12 @@ CONFIG_DATA: tuple[Any, ...] = (
 
 
 @pytest.mark.parametrize("data", CONFIG_DATA)
-def test_get_config_identity(data):
+def test_get_config_identity(data) -> None:
     old, new = _OldIGetConfig(), IGetConfig()
     _assert_identity(old, new, data)
 
 
-def test_get_config_optional_keys():
+def test_get_config_optional_keys() -> None:
     # Intentional divergence: GetConfigItem keys are optional.
     # The old DSL failed on a missing key and the union fallback
     # stringified the whole list; the new contract passes the
@@ -254,7 +254,7 @@ CHASSIS_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), CHASSIS_DATA)
-def test_get_chassis_id_identity(data, should_fail):
+def test_get_chassis_id_identity(data, should_fail) -> None:
     old, new = _OldIGetChassisID(), IGetChassisID()
     if should_fail:
         _assert_both_fail(old, new, data)
@@ -290,7 +290,7 @@ BGP_DATA: tuple[tuple[Any, bool], ...] = (
 
 
 @pytest.mark.parametrize(("data", "should_fail"), BGP_DATA)
-def test_get_bgp_peer_identity(data, should_fail):
+def test_get_bgp_peer_identity(data, should_fail) -> None:
     old, new = _OldIGetBGPPeer(), IGetBGPPeer()
     profile = _Profile()
     if should_fail:

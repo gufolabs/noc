@@ -429,7 +429,7 @@ class DictParameter(Parameter):
         self.attrs = attrs or {}
         self.truncate = truncate
         self._defaults = {
-            k: attrs[k].default for k in self.attrs if self.attrs[k].default is not None
+            k: self.attrs[k].default for k in self.attrs if self.attrs[k].default is not None
         }
         self._required_input = {k for k in self.attrs if self.attrs[k].required}
 
@@ -537,7 +537,7 @@ class DateTimeParameter(StringParameter):
                 us = int(us.rstrip("Z"), 10)
                 return dt_part + dt.timedelta(microseconds=us)
             return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
-        if isinstance(value, dt):
+        if isinstance(value, dt.datetime):
             return value
         self.raise_error(value)
 
@@ -568,7 +568,7 @@ class DateTimeShiftParameter(StringParameter):
                 us = int(us.rstrip("Z"), 10)
                 return dt_part + dt.timedelta(microseconds=us)
             return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
-        if isinstance(value, dt):
+        if isinstance(value, dt.datetime):
             return value
         self.raise_error(value)
 

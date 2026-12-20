@@ -84,7 +84,10 @@ event_config = EventConfig(
         )
     ],
 )
-def test_dedup(events, expected: int) -> None:
+def test_dedup(
+    events: list[tuple[int, dict[str, str]]],
+    expected: int,
+) -> None:
     dedup_filter: DedupFilter = DedupFilter()
     r = 0
     path = Path(__file__).resolve().parent
@@ -145,7 +148,10 @@ def test_dedup(events, expected: int) -> None:
         )
     ],
 )
-def test_suppress(events, expected: int) -> None:
+def test_suppress(
+    events: list[tuple[int, dict[str, str]]],
+    expected: int,
+) -> None:
     suppress_filter: SuppressFilter = SuppressFilter()
     r = 0
     path = Path(__file__).resolve().parent

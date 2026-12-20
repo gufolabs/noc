@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Comparison operations test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,7 +31,13 @@ from .util import NodeCDAG
         ("ne", {"epsilon": 0.01}, 1.0, 1.1, 1),
     ],
 )
-def test_comp_node(op: str, conf, x, y, expected) -> None:
+def test_comp_node(
+    op: str,
+    conf,
+    x: float,
+    y: float,
+    expected: int,
+) -> None:
     cdag = NodeCDAG(op, config=conf)
     assert cdag.is_activated() is False
     cdag.activate("x", x)

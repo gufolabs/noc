@@ -20,5 +20,9 @@ Copy of `mongoengine-stubs` from `mongo-types` (0.15.1) with local patches:
   and NOC code accesses Django-style keys such as `db_table` on model
   unions that may also hold documents; the TypedDict made those unions
   unresolvable.
+- `fields.pyi`: `ListField.__new__` overloads accept the `unique` keyword
+  argument. Without it, `ListField(StringField(), unique=True)` falls back
+  to the unparameterized `ListField[_T]`, and the `__get__` overloads stop
+  matching on model classes that declare unique list fields.
 
 When upgrading `mongo-types`, re-copy the stubs and re-apply the patches.

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test Alarm Action
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,6 +12,8 @@ import pytest
 from noc.aaa.models.user import User
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig
+from noc.fm.models.activealarm import ActiveAlarm
+from noc.fm.models.ttsystem import TTSystem
 from noc.services.correlator.actionlog import ActionLog
 from noc.services.correlator.alarmaction import AlarmActionRunner
 from noc.services.correlator.alarmjob import Item
@@ -20,17 +22,17 @@ from .utils import get_alarm_mock, get_tt_system_mock
 
 
 @pytest.fixture(scope="module")
-def alarm():
+def alarm() -> ActiveAlarm:
     return get_alarm_mock()
 
 
 @pytest.fixture(scope="module")
-def user():
+def user() -> User:
     return User(username="test User", first_name="Test")
 
 
 @pytest.fixture(scope="module")
-def tt_system():
+def tt_system() -> TTSystem:
     return get_tt_system_mock()
 
 
@@ -43,11 +45,11 @@ def tt_system():
         ActionConfig(action=AlarmAction.CLEAR),
     ]
 )
-def action_config(request):
+def action_config(request: pytest.FixtureRequest) -> ActionConfig:
     return request.param
 
 
-def test_alarm_action(alarm, action_config: ActionConfig, user) -> None:
+def test_alarm_action(alarm: ActiveAlarm, action_config: ActionConfig, user: User) -> None:
     runner = AlarmActionRunner([Item.from_alarm(alarm=alarm)], dry_run=True)
     alarm_ctx = alarm.get_message_ctx()
     aa = ActionLog.from_request(action_config, started_at=alarm.timestamp)
@@ -109,11 +111,13 @@ def test_alarm_action(alarm, action_config: ActionConfig, user) -> None:
         ),
     ]
 )
-def tt_action_config(request):
+def tt_action_config(request: pytest.FixtureRequest) -> ActionConfig:
     return request.param
 
 
-def test_escalation_action(alarm, tt_action_config: ActionConfig, tt_system) -> None:
+def test_escalation_action(
+    alarm: ActiveAlarm, tt_action_config: ActionConfig, tt_system: TTSystem
+) -> None:
     """"""
     # Scenario 1 - escalation with no error
     # Scenario 2 - escalation with error with retry

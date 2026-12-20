@@ -7,23 +7,25 @@
 
 # Python modules
 import datetime as dt
-import os
+from typing import Any, cast
 
 # Third-party modules
-import pytest
 import orjson
+import pytest
 from gufo.blob.sync import open_blob
 
 # NOC modules
-from noc.services.classifier.ruleset import RuleSet
-from noc.services.classifier.eventconfig import EventConfig
+from noc.config import config
 from noc.core.fm.event import Event
+from noc.fm.models.eventclass import EventClass
+from noc.fm.models.eventclassificationrule import EventClassificationRule
 from noc.fm.models.mib import MIB
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.profile import Profile
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.config import config
+from noc.services.classifier.eventconfig import EventConfig
+from noc.services.classifier.ruleset import RuleSet
+from tests.database import DatabaseInfo
+
 from .utils import CollectionTestHelper
 
 helper = CollectionTestHelper(EventClassificationRule)
@@ -44,8 +46,10 @@ def teardown_module(module=None):
 
 
 @pytest.fixture(scope="module", params=helper.get_fixture_params(), ids=helper.fixture_id)
-def event_class_rule(database, request):
-    yield helper.get_object(request.param)
+def event_class_rule(
+    database: DatabaseInfo, request: pytest.FixtureRequest
+) -> EventClassificationRule:
+    return helper.get_object(request.param)
 
 
 def iter_json_loader(urls):
@@ -69,25 +73,28 @@ def iter_json_loader(urls):
 
 
 @pytest.fixture(scope="module")
-def ruleset(database):
+def ruleset(database: DatabaseInfo) -> RuleSet:
     ruleset = RuleSet()
     ruleset.load()
     return ruleset
 
 
 @pytest.fixture(params=list(iter_json_loader(config.tests.events_paths)))
-def event(database, request):
-    path, cfg = request.param
+def event(
+    database: DatabaseInfo, request: pytest.FixtureRequest
+) -> tuple[Event, EventClass, dict[str, str]]:
+    _path, cfg = request.param
     coll = cfg.get("$collection", COLLECTION_NAME)
-    assert coll == COLLECTION_NAME, "Invalid collection %s" % coll
+    assert coll == COLLECTION_NAME, f"Invalid collection {coll}"
     ec = EventClass.get_by_name(cfg.get("eventclass__name", DEFAULT_EVENT_CLASS))
+    assert ec is not None
     mo = ManagedObject(
         id=MO_ID,
         name=MO_NAME,
         address=MO_ADDRESS,
         profile=Profile.get_by_name(cfg.get("profile__name", DEFAULT_PROFILE)),
     )
-    now = datetime.datetime.now()
+    now = dt.datetime.now()
     data = cfg.get("data", [])
     source = data.pop("source", "other")
     event = Event(
@@ -97,23 +104,21 @@ def event(database, request):
         source=source,
         data=data,
     )
-    request.fixturename = "events-%s" % cfg.get("uuid")
-    # request.fspath = path
-    return event, ec, cfg.get("vars", {})
+    return event, ec, cast("dict[str, str]", cfg.get("vars", {}))
 
 
-def test_event(database, ruleset, event) -> None:
+def test_event(database: DatabaseInfo, ruleset: RuleSet, event) -> None:
     e, expected_class, expected_vars = event
     e_vars = e.raw_vars.copy()
     if e.source == "SNMP Trap":
         e_vars.update(MIB.resolve_vars(e.raw_vars))
-    rule, r_vars = ruleset.find_rule(e, e_vars)
+    rule, _r_vars = ruleset.find_rule(e, e_vars)
     assert rule is not None, "Cannot find matching rule"
-    assert rule.event_class == expected_class, "Mismatched event class %s vs %s" % (
-        rule.event_class.name,
-        expected_class.name,
+    rule_any = cast("Any", rule)
+    assert rule_any.event_class == expected_class, (
+        f"Mismatched event class {rule_any.event_class.name} vs {expected_class.name}"
     )
-    ruleset.eval_vars(event, rule.event_class, e_vars)
+    ruleset.eval_vars(event, rule_any.event_class, e_vars)
     assert e_vars == expected_vars, "Mismatched vars"
 
 
@@ -126,14 +131,17 @@ def test_event(database, ruleset, event) -> None:
 #     return request.param
 
 
-def test_rules_collection_cases(database, ruleset, event_class_rule) -> None:
+def test_rules_collection_cases(
+    database: DatabaseInfo, ruleset: RuleSet, event_class_rule: EventClassificationRule
+) -> None:
     for e, v in event_class_rule.iter_cases():
         rule, e_vars = ruleset.find_rule(e, v)
         assert rule is not None, "Cannot find matching rule"
-        assert rule.event_class_id == str(
-            event_class_rule.event_class.id
-        ), f"Mismatched event class '{rule.event_class_name}' vs '{event_class_rule.event_class.name}'"
-        var_ctx = {"message": e.message}
+        assert e_vars is not None, "Find rule must return vars"
+        assert rule.event_class_id == str(event_class_rule.event_class.id), (
+            f"Mismatched event class '{rule.event_class_name}' vs '{event_class_rule.event_class.name}'"
+        )
+        var_ctx: dict[str, Any] = {"message": e.message}
         var_ctx |= v
         var_ctx |= e_vars
         for t in rule.vars_transform or []:

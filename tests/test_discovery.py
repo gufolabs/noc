@@ -10,6 +10,7 @@ import logging
 import yaml
 from collections import defaultdict
 from types import SimpleNamespace
+from typing import Any
 
 # Third-party modules
 import cachetools
@@ -63,7 +64,7 @@ class ServiceStub:
 
 
 class BeefCallWrapper:
-    def __init__(self, obj, name) -> None:
+    def __init__(self, obj: Any, name: str) -> None:
         self.name = name
         self.object = obj
 
@@ -211,7 +212,7 @@ def get_discovery_object_name(x):
 
 
 @pytest.fixture(scope="module", params=get_discovery_configs(), ids=get_discovery_object_name)
-def discovery_object(request):
+def discovery_object(request: pytest.FixtureRequest) -> ManagedObject:
     name, _address, pool_name, beef_storage_url, beef_path, data = request.param
     beef = Beef.load(beef_storage_url, beef_path)
     mo = ManagedObject(
@@ -227,8 +228,8 @@ def discovery_object(request):
     )
     mo.save()
     # Store beef path
-    mo._beef_storage = beef_storage_url
-    mo._beef_path = beef_path
+    mo._beef_storage = beef_storage_url  # type: ignore  # noqa: PGH003
+    mo._beef_path = beef_path  # type: ignore  # noqa: PGH003
     # Shortcut scripts to beef
     mo.set_scripts_caller(BeefCallWrapper)
     _configs[mo.id] = data
@@ -251,11 +252,11 @@ def run_job(jcls, mo, checks):
     assert not job.problems
 
 
-def test_box_basic(discovery_object) -> None:
+def test_box_basic(discovery_object: ManagedObject) -> None:
     run_job(BoxDiscoveryJob, discovery_object, ["version", "caps", "id", "interface"])
 
 
-def test_get_generic_models(db_mongo) -> None:
+def test_get_generic_models(db_mongo: None) -> None:
     models = AssetCheck.get_generic_models()
     assert isinstance(models, list)
 
@@ -274,7 +275,7 @@ def make_asset_check() -> AssetCheck:
     return AssetCheck(job)
 
 
-def test_get_lost_and_found_models(db_mongo) -> None:
+def test_get_lost_and_found_models(db_mongo: None) -> None:
     AssetCheck._lost_and_found_models_cache.clear()
     # Remove leftovers from previous runs (bypass on_delete handlers,
     # which require Postgres)
@@ -288,7 +289,7 @@ def test_get_lost_and_found_models(db_mongo) -> None:
     ObjectModel._get_collection().delete_many({"name": "Test L&F Model"})
 
 
-def test_get_lost_and_found(db_mongo) -> None:
+def test_get_lost_and_found(db_mongo: None) -> None:
     AssetCheck._lost_and_found_models_cache.clear()
     # Remove leftovers from previous runs (bypass on_delete handlers,
     # which require Postgres)
@@ -326,12 +327,18 @@ def test_get_lost_and_found(db_mongo) -> None:
 
     check = make_asset_check()
     # The closest Lost&Found wins
-    assert check.get_lost_and_found(dev).id == lf_mid.id
+    lf = check.get_lost_and_found(dev)
+    assert lf is not None
+    assert lf.id == lf_mid.id
     # The instance cache is populated for every container on the path
-    assert check._lost_and_found[mid_grp.id].id == lf_mid.id
+    lf_grp = check._lost_and_found[mid_grp.id]
+    assert lf_grp is not None
+    assert lf_grp.id == lf_mid.id
     assert check._lost_and_found[root_grp.id] is None
     # Repeated lookups are served from the instance cache
-    assert check.get_lost_and_found(dev).id == lf_mid.id
+    lf = check.get_lost_and_found(dev)
+    assert lf is not None
+    assert lf.id == lf_mid.id
     # A container must not be matched against its own Lost&Found child,
     # otherwise moving it there would create a parent cycle.
     # It must fall back to a root Lost&Found instead.
@@ -345,15 +352,16 @@ def test_get_lost_and_found(db_mongo) -> None:
         assert lf.model.container_type == ContainerType.LOST_AND_FOUND
 
 
-def test_version_vendor(discovery_object) -> None:
+def test_version_vendor(discovery_object: ManagedObject) -> None:
     expected = get_by_path(discovery_object, "checks.version.vendor")
     if not expected:
         pytest.skip("vendor is not expected")
-    assert discovery_object.vendor
-    assert discovery_object.vendor.code == expected
+    vendor = discovery_object.vendor
+    assert vendor is not None
+    assert vendor.code == expected
 
 
-def test_version_platform(discovery_object) -> None:
+def test_version_platform(discovery_object: ManagedObject) -> None:
     expected = get_by_path(discovery_object, "checks.version.platform")
     if not expected:
         pytest.skip("platform is not expected")
@@ -361,7 +369,7 @@ def test_version_platform(discovery_object) -> None:
     assert discovery_object.platform.name == expected
 
 
-def test_version_version(discovery_object) -> None:
+def test_version_version(discovery_object: ManagedObject) -> None:
     expected = get_by_path(discovery_object, "checks.version.version")
     if not expected:
         pytest.skip("version is not expected")
@@ -379,7 +387,7 @@ def test_capabilities(discovery_object) -> None:
         assert caps[expected["name"]] == expected["value"]
 
 
-def test_id_hostname(discovery_object) -> None:
+def test_id_hostname(discovery_object: ManagedObject) -> None:
     expected = get_by_path(discovery_object, "checks.id.hostname")
     if not expected:
         pytest.skip("hostname is not expected")
@@ -388,7 +396,7 @@ def test_id_hostname(discovery_object) -> None:
     assert d.hostname == expected
 
 
-def test_id_macs(discovery_object) -> None:
+def test_id_macs(discovery_object: ManagedObject) -> None:
     xmacs = get_by_path(discovery_object, "checks.id.macs")
     if not xmacs:
         pytest.skip("macs are not expected")

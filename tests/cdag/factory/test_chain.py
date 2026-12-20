@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test factory chain
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -104,7 +104,11 @@ nodes:
         )
     ],
 )
-def test_factory_ns_chain(ctx, configs, out_state) -> None:
+def test_factory_ns_chain(
+    ctx: dict[str, str],
+    configs,
+    out_state,
+) -> None:
     # Empty graph with no state
     cdag = CDAG("test", {})
     # Apply config

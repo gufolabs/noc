@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test noc.core.hash functions
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ def test_hash_int(value, expected: int) -> None:
         ({"k": 1, "v": "None"}, 1975760527053142894),
     ],
 )
-def test_dict_hash_int(value, expected) -> None:
+def test_dict_hash_int(value, expected: int) -> None:
     assert dict_hash_int(value) == expected
 
 
@@ -64,5 +64,5 @@ def test_dict_hash_int(value, expected) -> None:
         ({"k": 1, "v": "None"}, 1975760527053142894),
     ],
 )
-def test_dict_hash_int_args(value, expected) -> None:
+def test_dict_hash_int_args(value, expected: int) -> None:
     assert dict_hash_int_args(**value) == expected

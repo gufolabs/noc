@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # AdministrativeDomainModel tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ from noc.core.etl.models.typing import Reference
         ),
     ],
 )
-def test_from_iter(input, expected) -> None:
+def test_from_iter(input, expected: dict[str, str]) -> None:
     if expected is ValueError:
         with pytest.raises(ValueError):
             AdministrativeDomain.from_iter(input)

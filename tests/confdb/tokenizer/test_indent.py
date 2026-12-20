@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # indent tokenizer tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -154,6 +154,10 @@ TOKENS4 = [
         (CFG4, {"line_comment": "!", "end_of_context": "#"}, TOKENS4),
     ],
 )
-def test_tokenizer(input, config, expected) -> None:
+def test_tokenizer(
+    input,
+    config: dict[str, str],
+    expected,
+) -> None:
     tokenizer = IndentTokenizer(input, **config)
     assert list(tokenizer) == expected

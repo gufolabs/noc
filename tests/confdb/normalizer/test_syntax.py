@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test ConfDB syntax and generators
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,11 @@ from noc.core.confdb.normalizer.base import BaseNormalizer
         ("make_prompt", {"prompt": "SW1>"}, ["system", "prompt", "SW1>", {"replace": True}]),
     ],
 )
-def test_syntax_gen(name: str, args: dict[str, str], paths) -> None:
+def test_syntax_gen(
+    name: str,
+    args: dict[str, str],
+    paths: list[dict[str, bool] | str],
+) -> None:
     normalizer = BaseNormalizer(None, None)
     gen = getattr(normalizer, name, None)
     assert gen, f"Generator '{gen}' is not defined"

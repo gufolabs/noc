@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test engine's Fact predicate
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -86,7 +86,13 @@ OUT3 = """interfaces
         ),
     ],
 )
-def test_fact(conf, input, query, out_conf, output) -> None:
+def test_fact(
+    conf,
+    input: dict,
+    query,
+    out_conf,
+    output,
+) -> None:
     db = ConfDB()
     db.insert_bulk(CONF1)
     e = Engine().with_db(db)

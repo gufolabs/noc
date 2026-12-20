@@ -227,7 +227,7 @@ def _get(container, path):
 
 
 @pytest.mark.parametrize("case", CASES)
-def test_enum_result(case):
+def test_enum_result(case) -> None:
     """
     Enum member and plain string payloads must converge to the
     same canonical plain-str data
@@ -242,7 +242,7 @@ def test_enum_result(case):
         assert type(_get(from_members, path)) is str, path
 
 
-def test_enum_result_default_injection():
+def test_enum_result_default_injection() -> None:
     """
     Enum fields keep their defaults metadata
     """
@@ -276,7 +276,7 @@ def test_enum_result_default_injection():
     assert type(peers2[0]["peers"][0]["type"]) is str
 
 
-def test_enum_result_alias():
+def test_enum_result_alias() -> None:
     """
     Aliases metadata still applies over an enum field
     """
@@ -299,7 +299,7 @@ def test_enum_result_alias():
     assert vpn2[0]["type"] == "vrf"
 
 
-def test_enum_result_invalid_rejected():
+def test_enum_result_invalid_rejected() -> None:
     """
     Values outside the enum choices are rejected
     """
@@ -315,7 +315,7 @@ def test_enum_result_invalid_rejected():
             IGetSLAProbes().clean_result([{**base, "type": bad}])
 
 
-def test_enum_input_capability():
+def test_enum_input_capability() -> None:
     """
     Input parameters built from enum choices accept both forms
     """
@@ -325,7 +325,7 @@ def test_enum_input_capability():
     assert out["only"] == ["bgp", "lldp"]
 
 
-def test_enum_input_config_policy():
+def test_enum_input_config_policy() -> None:
     """
     Old-DSL input parameter built from an enum
     """
@@ -335,7 +335,7 @@ def test_enum_input_config_policy():
         IGetConfig().clean(policy="x")
 
 
-def test_plain_enum_rejected():
+def test_plain_enum_rejected() -> None:
     """
     Non-str IntEnum/Enum contracts are rejected at import time
     """

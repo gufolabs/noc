@@ -2,9 +2,13 @@
 Tests of Object.get_path().
 """
 
+# Python modules
+from typing import Any, cast
+
 # NOC modules
 from noc.inv.models.object import Object, _path_cache
 from noc.inv.models.objectmodel import ObjectModel
+from tests.database import DatabaseInfo
 
 
 def _make_object(model: ObjectModel, name: str, parent: Object | None = None) -> Object:
@@ -13,7 +17,7 @@ def _make_object(model: ObjectModel, name: str, parent: Object | None = None) ->
     return o
 
 
-def test_object_get_path(database) -> None:
+def test_object_get_path(database: DatabaseInfo) -> None:
     m = ObjectModel(name="TestGetPath", description="")
     m.save()
 
@@ -23,11 +27,11 @@ def test_object_get_path(database) -> None:
     c = _make_object(m, "c", b)
 
     # Full chain from the root
-    assert c.get_path() == [root.id, a.id, b.id, c.id]
+    assert cast("Any", c).get_path() == [root.id, a.id, b.id, c.id]
     # Intermediate object
-    assert b.get_path() == [root.id, a.id, b.id]
+    assert cast("Any", b).get_path() == [root.id, a.id, b.id]
     # Root object
-    assert root.get_path() == [root.id]
+    assert cast("Any", root).get_path() == [root.id]
     # Levels
     assert c.level == 3
     assert b.level == 2
@@ -39,5 +43,5 @@ def test_object_get_path(database) -> None:
     c.save()
     # Invalidate the cached path
     _path_cache.pop(str(c.id), None)
-    assert c.get_path() == [root.id, c.id]
+    assert cast("Any", c).get_path() == [root.id, c.id]
     assert c.level == 1

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test noc.core.video
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ def test_unknown_resolution() -> None:
         (122, None, "Hi422P"),
     ],
 )
-def test_get_h264_profile_by_name(id: int, constraint, name: str) -> None:
+def test_get_h264_profile_by_name(id: int, constraint: None, name: str) -> None:
     profile = get_h264_profile_by_name(name)
     assert profile
     assert isinstance(profile, H264Profile)
@@ -80,7 +80,7 @@ def test_get_h264_profile_by_name(id: int, constraint, name: str) -> None:
         (122, None, "Hi422P"),
     ],
 )
-def test_get_h264_profile_by_id(id: int, constraint, name: str) -> None:
+def test_get_h264_profile_by_id(id: int, constraint: None, name: str) -> None:
     profile = get_h264_profile_by_id(id, constraint)
     assert profile
     assert isinstance(profile, H264Profile)

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.expr tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ from noc.core.expr import get_fn, get_vars
         ("(delta * 8) / time_delta", ["delta", "time_delta"]),
     ],
 )
-def test_get_vars(expr: str, expected) -> None:
+def test_get_vars(expr: str, expected: list[str]) -> None:
     vars = get_vars(expr)
     assert vars == expected
 
@@ -39,7 +39,7 @@ def test_get_vars(expr: str, expected) -> None:
         ("(delta * 8) / time_delta", {"delta": 100, "time_delta": 10}, 80),
     ],
 )
-def test_get_fn(expr: str, args, expected: int) -> None:
+def test_get_fn(expr: str, args: dict[str, int], expected: int) -> None:
     fn = get_fn(expr)
     value = fn(**args)
     assert value == expected

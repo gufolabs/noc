@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Math functions test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ from .util import NodeCDAG
         ("atan", 1.633123935319537e16, pi / 2),
     ],
 )
-def test_math_node(fn, x, expected) -> None:
+def test_math_node(fn: str, x: float, expected: float) -> None:
     cdag = NodeCDAG(fn)
     assert cdag.is_activated() is False
     cdag.activate("x", x)

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test sa.profilecheckrules collection
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,10 +13,11 @@ from collections import defaultdict
 import pytest
 
 # NOC modules
-from noc.sa.models.profilecheckrule import ProfileCheckRule
-from .utils import CollectionTestHelper
-from noc.core.validators import is_oid
 from noc.core.mib import mib
+from noc.core.validators import is_oid
+from noc.sa.models.profilecheckrule import ProfileCheckRule
+
+from .utils import CollectionTestHelper
 
 
 class PCRHelper(CollectionTestHelper):
@@ -46,14 +47,14 @@ def teardown_module(module=None):
 
 
 @pytest.fixture(scope="module", params=helper.get_fixture_params(), ids=helper.fixture_id)
-def model(request):
-    yield helper.get_object(request.param)
+def model(request: pytest.FixtureRequest) -> ProfileCheckRule:
+    return helper.get_object(request.param)
 
 
 rx_mib = re.compile(r"^[0-9a-z][0-9a-z\-_]::[0-9a-z][0-9a-z\-_]*(\.\d+)*$", re.IGNORECASE)
 
 
-def test_oid(model) -> None:
+def test_oid(model: ProfileCheckRule) -> None:
     def check_oid(oid):
         if oid == "0.0":
             # For ISKRATEL VDSL-2 sysObjectID ProfileCheckRule
@@ -66,15 +67,17 @@ def test_oid(model) -> None:
 
     if model.method != "snmp_v2c_get":
         pytest.skip("Not relevant")
-    assert check_oid(mib[model.param]), "Invalid OID: '%s'" % model.param
+    assert model.param is not None, "OID rule requires param"
+    assert check_oid(mib[model.param]), f"Invalid OID: '{model.param}'"
     if model.match_method != "eq":
         pytest.skip("Not relevant")
     assert check_oid(model.value)
 
 
-def test_oid_unique(model) -> None:
+def test_oid_unique(model: ProfileCheckRule) -> None:
     if model.method != "snmp_v2c_get" or model.match_method != "eq":
         pytest.skip("Not relevant")
-    assert (
-        helper.get_oid_count(mib[model.param], model.value) == 0
-    ), "'%s' == '%s' is not unique" % (model.param, model.value)
+    assert model.param is not None, "OID rule requires param"
+    assert helper.get_oid_count(mib[model.param], model.value) == 0, (
+        f"'{model.param}' == '{model.value}' is not unique"
+    )

@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # subgraph node test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from typing import Any, cast
 
 # Third-party modules
 import pytest
@@ -60,7 +63,7 @@ def test_inputs() -> None:
 
 def test_config() -> None:
     node = NodeCDAG("subgraph", config=CONFIG).get_node()
-    vnode = node.cdag.get_node("n")
+    vnode = cast("Any", node).cdag.get_node("n")
     assert vnode.config.value == 2
 
 

@@ -9,6 +9,7 @@
 import re
 import yaml
 from pathlib import Path
+from typing import cast
 
 # Third-party modules
 import pytest
@@ -85,9 +86,7 @@ def test_profile(path) -> None:
     # Setup normalizer
     normalizer_name, normalizer_conf = profile.get_config_normalizer(mo)
     if not normalizer_name.startswith("noc."):
-        normalizer_name = (
-            f"noc.adapters.{mangle_profile_name(profile.name)}.confdb.normalizer.{normalizer_name}"
-        )
+        normalizer_name = f"noc.adapters.{mangle_profile_name(cast('str', profile.name))}.confdb.normalizer.{normalizer_name}"
     normalizer_cls = get_handler(normalizer_name)
     assert normalizer_cls, "Normalizer not found"
     normalizer = normalizer_cls(mo, tokenizer, **normalizer_conf)

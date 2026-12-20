@@ -21,7 +21,7 @@ def matches(category: str, name: str) -> bool:
     return re.fullmatch(category_regex(category), name) is not None
 
 
-def test_category_name():
+def test_category_name() -> None:
     assert category_name("Network | LLDP | Vlan_Absent") == "Network | LLDP"
     assert category_name("Network | LLDP") == "Network"
     assert category_name("Network") == "Network"
@@ -30,7 +30,7 @@ def test_category_name():
     )
 
 
-def test_category_regex():
+def test_category_regex() -> None:
     # Exact match
     assert matches("Network | LLDP", "Network | LLDP")
     # Direct child
@@ -52,7 +52,7 @@ def test_category_regex():
     assert not matches("C++ | X", "C+++ | X")
 
 
-def test_get_category_nodes_root():
+def test_get_category_nodes_root() -> None:
     names = [
         "Network",
         "Network | LLDP",
@@ -68,7 +68,7 @@ def test_get_category_nodes_root():
     ]
 
 
-def test_get_category_nodes_children():
+def test_get_category_nodes_children() -> None:
     names = [
         "Network | LLDP",
         "Network | LLDP | Vlan_Absent",

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.geo.bbox tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -25,7 +25,10 @@ from noc.core.geo import get_bbox
         ([0, 10, 0, -100], [[[0, -90], [10, -90], [10, 0], [0, 00], [0, -90]]]),
     ],
 )
-def test_get_bbox(input, expected) -> None:
+def test_get_bbox(
+    input: list[int],
+    expected: list[list[list[int]]],
+) -> None:
     bbox = get_bbox(*input)
     assert isinstance(bbox, Polygon)
     assert bbox.type == "Polygon"

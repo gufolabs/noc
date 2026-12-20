@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test core.clickhouse package
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class Pair(NestedModel):
 
 
 class MyModel(Model):
-    class Meta:
+    class Meta:  # type: ignore  # noqa: PGH003
         db_table = "mymodel"
 
     date = DateField()
@@ -49,7 +49,10 @@ class MyModel(Model):
         )
     ],
 )
-def test_to_json(data, expected) -> None:
+def test_to_json(
+    data,
+    expected,
+) -> None:
     assert MyModel.to_json(**data) == expected
 
 

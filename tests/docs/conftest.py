@@ -10,6 +10,7 @@ import re
 import yaml
 from collections.abc import Iterable
 from pathlib import Path
+from typing import cast
 
 # Third-party modules
 import pytest
@@ -55,6 +56,10 @@ class ToC:
         if isinstance(item, str):
             k = item
             v = item
+        elif isinstance(item, list):
+            for lkv in item:
+                self.add_item(path, lkv)
+            return
         else:
             k = next(iter(item.keys()))
             v = item[k]
@@ -62,10 +67,13 @@ class ToC:
             for lkv in v:
                 self.add_item([*path, k], lkv)
         else:
+            assert isinstance(v, str)
             self.items[(*path, k)] = v
             s_path = DOCS_DIR / v
             if s_path.is_dir():
-                summary = [{sk: v + sv} for sk, sv in self.iter_summary(v)]
+                summary = cast(
+                    "list[T_NAV_ITEM]", [{sk: v + sv} for sk, sv in self.iter_summary(v)]
+                )
                 if summary:
                     self.add_item(path, {k: summary})
 

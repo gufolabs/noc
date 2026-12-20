@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test Alarm Job
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,32 +13,35 @@ import pytest
 from noc.aaa.models.user import User
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig, AlarmActionRequest
+from noc.fm.models.activealarm import ActiveAlarm
+from noc.fm.models.ttsystem import TTSystem
+from noc.main.models.notificationgroup import NotificationGroup
 from noc.services.correlator.alarmjob import AlarmJob
 
 from .utils import get_alarm_mock, get_notification_group_mock, get_tt_system_mock
 
 
 @pytest.fixture
-def alarm():
+def alarm() -> ActiveAlarm:
     return get_alarm_mock()
 
 
 @pytest.fixture(scope="module")
-def user():
+def user() -> User:
     return User(username="test User", first_name="Test")
 
 
 @pytest.fixture(scope="module")
-def tt_system():
+def tt_system() -> TTSystem:
     return get_tt_system_mock()
 
 
 @pytest.fixture(scope="module")
-def notification_group():
+def notification_group() -> NotificationGroup:
     return get_notification_group_mock()
 
 
-def test_run_request(alarm, user, tt_system) -> None:
+def test_run_request(alarm: ActiveAlarm, user: User, tt_system: TTSystem) -> None:
     """Test run request, test condition"""
     req = AlarmActionRequest(
         ctx=0,
@@ -81,7 +84,7 @@ def test_run_request(alarm, user, tt_system) -> None:
     # test on update alarm_watch
 
 
-def test_state(alarm, user, tt_system) -> None:
+def test_state(alarm: ActiveAlarm, user: User, tt_system: TTSystem) -> None:
     """test save state validation and save"""
     # Test State
     req = AlarmActionRequest(
@@ -126,7 +129,7 @@ def test_state(alarm, user, tt_system) -> None:
     )
 
 
-def test_repeat(alarm, notification_group) -> None:
+def test_repeat(alarm: ActiveAlarm, notification_group: NotificationGroup) -> None:
     """test repeat, test repeat on error step"""
     req = AlarmActionRequest(
         ctx=0,
@@ -168,7 +171,7 @@ def test_repeat(alarm, notification_group) -> None:
     # test repeat on error step
 
 
-def test_run_once(alarm, user, tt_system) -> None:
+def test_run_once(alarm: ActiveAlarm, user: User, tt_system: TTSystem) -> None:
     """"""
     # not run_once if failed
 

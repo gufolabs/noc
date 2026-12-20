@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.script.metrics tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ from noc.core.script.metrics import (
         (10.0, 10.0, 100.0),
     ],
 )
-def test_percent(value: float, total, expected: float) -> None:
+def test_percent(value: float, total: float, expected: float) -> None:
     assert percent(value, total) == expected
 
 
@@ -48,7 +48,7 @@ def test_percent(value: float, total, expected: float) -> None:
         (10.0, 10.0, 50.0),
     ],
 )
-def test_percent_usage(value: float, total, expected: float) -> None:
+def test_percent_usage(value: float, total: float, expected: float) -> None:
     assert percent_usage(value, total) == expected
 
 
@@ -63,7 +63,7 @@ def test_percent_usage(value: float, total, expected: float) -> None:
         (10.0, 10.0, 0.0),
     ],
 )
-def test_percent_invert(value: float, total, expected: float) -> None:
+def test_percent_invert(value: float, total: float, expected: float) -> None:
     assert percent_invert(value, total) == expected
 
 
@@ -95,7 +95,7 @@ def test_is1(value: int, expected: int) -> None:
 
 
 @pytest.mark.parametrize(("value", "expected"), [(-1, 1), (0, 1), (1, 0)])
-def test_invert0(value, expected: int) -> None:
+def test_invert0(value: int, expected: int) -> None:
     assert invert0(value) == expected
 
 

@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class SegmentMock:
-    id: str = ObjectId()
+    id: ObjectId = ObjectId()
     name: str = "Test Segment"
     is_redundant: bool = False
 
@@ -45,8 +45,8 @@ class MOMock:
         return True
 
 
-def get_alarm_class_mock(name):
-    AlarmClass.config = property(lambda x: None)
+def get_alarm_class_mock(name: str) -> AlarmClass:
+    AlarmClass.config = property(lambda x: None)  # type: ignore  # noqa: PGH003
     return AlarmClass(
         id=ObjectId(),
         name=name,
@@ -56,7 +56,7 @@ def get_alarm_class_mock(name):
 
 
 def get_alarm_mock() -> ActiveAlarm:
-    AlarmClass.config = property(lambda x: None)
+    AlarmClass.config = property(lambda x: None)  # type: ignore  # noqa: PGH003
     alarm_class = AlarmClass(
         id=ObjectId(),
         name="NOC | Managed Object | Ping Failed",
@@ -75,8 +75,8 @@ def get_alarm_mock() -> ActiveAlarm:
         reference=b"xxxx",
         log=[],
     )
-    alarm.safe_save = lambda: None
-    alarm.save = lambda: None
+    alarm.safe_save = lambda *args, **kwargs: None
+    alarm.save = lambda *args, **kwargs: None  # type: ignore  # noqa: PGH003
     alarm.has_merged_downlinks = lambda: False
     return alarm
 
@@ -91,7 +91,7 @@ def get_tt_system_mock() -> TTSystem:
         promote_items="D",
         connection="https://stub",
     )
-    tt_system.save = lambda: None
+    tt_system.save = lambda *args, **kwargs: None
     return tt_system
 
 

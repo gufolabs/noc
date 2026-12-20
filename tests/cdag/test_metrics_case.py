@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Metrics collection simulation
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from typing import Any, cast
 
 # NOC modules
 from noc.core.cdag.factory.yaml import YAMLCDAGFactory
@@ -195,21 +198,21 @@ def test_case() -> None:
     cdag = CDAG("test", state=state)
     factory = YAMLCDAGFactory(cdag, CONFIG)
     factory.construct()
-    sender = cdag.nodes["sender"]
+    sender: Any = cdag.nodes["sender"]
     probes = {n.node_id: n for n in cdag.nodes.values() if n.name == "probe"}
-    default_units = {n.node_id: n.config.unit for n in probes.values()}
+    default_units = {n.node_id: cast("Any", n.config).unit for n in probes.values()}
     skip_fields = {"ts", "labels", "_units"}
     for data, expected in SCENARIO:
         print(data)
         tx = cdag.begin()
         # Activate metrics
-        units = data.get("_units") or {}
+        units: dict[str, str] = cast("dict[str, str]", data.get("_units") or {})
         ts = data["ts"]
         for n in data:
             if n in skip_fields:
                 continue
             mu = units.get(n) or default_units[n]
-            probe = probes[n]
+            probe: Any = probes[n]
             probe.activate(tx, "ts", ts)
             probe.activate(tx, "x", data[n])
             probe.activate(tx, "unit", mu)

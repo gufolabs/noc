@@ -7,7 +7,7 @@
 
 # Python modules
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import pytest
@@ -98,7 +98,7 @@ def test_ipv4_len(p1: IPv4, p2: int) -> None:
     ],
 )
 def test_ipv4_comparison(
-    p1: str, p2: str, c: int, eq: bool, ne: bool, lt: bool, le: bool, gt: bool, ge: bool
+    p1, p2, c: int, eq: bool, ne: bool, lt: bool, le: bool, gt: bool, ge: bool
 ) -> None:
     p1 = IPv4(p1)
     p2 = IPv4(p2)
@@ -112,7 +112,7 @@ def test_ipv4_comparison(
 
 
 @pytest.mark.parametrize(("p1", "p2"), [("192.168.0.1", "192.168.0.2")])
-def test_ipv4_hash(p1: str, p2: str) -> None:
+def test_ipv4_hash(p1, p2) -> None:
     p1 = IPv4(p1)
     p2 = IPv4(p2)
     s = {p1}
@@ -647,7 +647,15 @@ def test_ipv6_len(p1: str, p2: int) -> None:
     ],
 )
 def test_ipv6_comparison(
-    p1: str, p2: str, c, eq: bool, ne: bool, lt: bool, le: bool, gt: bool, ge: bool
+    p1,
+    p2,
+    c: int,
+    eq: bool,
+    ne: bool,
+    lt: bool,
+    le: bool,
+    gt: bool,
+    ge: bool,
 ) -> None:
     p1 = IPv6(p1)
     p2 = IPv6(p2)
@@ -1068,7 +1076,8 @@ def test_prefixdb_ipv6(
     ],
 )
 def test_is_private(p: str, result: bool) -> None:
-    assert IP.prefix(p).is_private is result
+    prefix = cast("Any", IP.prefix(p))
+    assert prefix.is_private is result
 
 
 @pytest.mark.parametrize(
@@ -1081,7 +1090,8 @@ def test_is_private(p: str, result: bool) -> None:
     ],
 )
 def test_is_link_local(p: str, result: bool) -> None:
-    assert IP.prefix(p).is_link_local is result
+    prefix = cast("Any", IP.prefix(p))
+    assert prefix.is_link_local is result
 
 
 @pytest.mark.parametrize(
@@ -1094,4 +1104,5 @@ def test_is_link_local(p: str, result: bool) -> None:
     ],
 )
 def test_is_loopback(p: str, result: bool) -> None:
-    assert IP.prefix(p).is_loopback is result
+    prefix = cast("Any", IP.prefix(p))
+    assert prefix.is_loopback is result

@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Juniper.JUNOS Profile test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from typing import Any, cast
 
 # Third-party modules
 import pytest
@@ -112,6 +115,6 @@ show chassis environment | display json
 )
 def test_clear_json(x: str, expected: str) -> None:
     profile = loader.get_profile("Juniper.JUNOS")
-
-    r = profile.clear_json(profile, x)
+    assert profile is not None
+    r = cast("Any", profile).clear_json(profile, x)
     assert r == expected

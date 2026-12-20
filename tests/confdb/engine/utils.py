@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Various testing utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -30,8 +30,8 @@ def check_query(query: str, args: dict[str, Any], expected: list[dict[str, Any]]
             del left[ctx_hash]
         else:
             not_found.add(ctx)
-    for ctx_hash in not_found:
-        print(f"Unexpected return result: {not_found[ctx_hash]}")
+    for ctx in not_found:
+        print(f"Unexpected return result: {ctx}")
     for ctx in left:
         print(f"Missed result:  {ctx}")
     return not left and not not_found

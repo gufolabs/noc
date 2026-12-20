@@ -7,7 +7,7 @@
 
 # Python modules
 from enum import StrEnum
-from typing import assert_type
+from typing import Any, assert_type
 
 # Third-party modules
 import pytest
@@ -39,7 +39,7 @@ from noc.core.config.params import (
         ({"choices": ["a", "b", "c", "1"]}, 1, "1"),
     ],
 )
-def test_string_parameter(cfg: dict[str, object], value: object, expected: str) -> None:
+def test_string_parameter(cfg: dict[str, Any], value: object, expected: str) -> None:
     class Config(BaseConfig):
         string = StringParameter(**cfg)
 
@@ -56,7 +56,7 @@ def test_string_parameter(cfg: dict[str, object], value: object, expected: str) 
         ({"choices": ["a", "b", "c"], "default": "b"}, "b"),
     ],
 )
-def test_string_parameter_defaults(cfg: dict[str, object], expected: str) -> None:
+def test_string_parameter_defaults(cfg: dict[str, Any], expected: str) -> None:
     class Config(BaseConfig):
         string = StringParameter(**cfg)
 
@@ -216,7 +216,7 @@ def test_int_parameter_none() -> None:
         ({"default": "42"}, 42),
     ],
 )
-def test_int_parameter_default(cfg: dict[str, object], expected: int) -> None:
+def test_int_parameter_default(cfg: dict[str, Any], expected: int) -> None:
     class Config(BaseConfig):
         integer = IntParameter(**cfg)
 
@@ -239,7 +239,7 @@ def test_int_parameter_default(cfg: dict[str, object], expected: int) -> None:
         ({"min": 10, "max": 20}, "10", 10),
     ],
 )
-def test_int_parameter_range(cfg: dict[str, object], value: object, expected: int) -> None:
+def test_int_parameter_range(cfg: dict[str, Any], value: object, expected: int) -> None:
     class Config(BaseConfig):
         ranged = IntParameter(**cfg)
 
@@ -257,7 +257,7 @@ def test_int_parameter_range(cfg: dict[str, object], value: object, expected: in
         ({"min": 10, "max": 20}, 25),
     ],
 )
-def test_int_parameter_range_error(cfg: dict[str, object], value: object) -> None:
+def test_int_parameter_range_error(cfg: dict[str, Any], value: object) -> None:
     class Config(BaseConfig):
         ranged = IntParameter(**cfg)
 
@@ -298,7 +298,7 @@ def test_bool_parameter_none() -> None:
 
 
 @pytest.mark.parametrize(("cfg", "expected"), [])
-def test_bool_parameter_default(cfg: dict[str, object], expected: bool) -> None:
+def test_bool_parameter_default(cfg: dict[str, Any], expected: bool) -> None:
     class Config(BaseConfig):
         boolean = BooleanParameter(**cfg)
 
@@ -315,9 +315,7 @@ def test_bool_parameter_default(cfg: dict[str, object], expected: bool) -> None:
         ({"item": BooleanParameter()}, ["mo", "yes", "t", "y"], [False, True, True, True]),
     ],
 )
-def test_list_parameter(
-    cfg: dict[str, object], value: list[object], expected: list[object]
-) -> None:
+def test_list_parameter(cfg: dict[str, Any], value: list[object], expected: list[object]) -> None:
     class Config(BaseConfig):
         items = ListParameter(**cfg)
 
@@ -434,7 +432,7 @@ def test_seconds_parameter_none() -> None:
 @pytest.mark.parametrize(
     ("cfg", "expected"), [({"default": 15}, 15), ({"default": "15"}, 15), ({"default": "1h"}, 3600)]
 )
-def test_seconds_parameter_default(cfg: dict[str, object], expected: int) -> None:
+def test_seconds_parameter_default(cfg: dict[str, Any], expected: int) -> None:
     class Config(BaseConfig):
         s = SecondsParameter(**cfg)
 

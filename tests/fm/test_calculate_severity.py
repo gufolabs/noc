@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test calculate alarm severity
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,22 +10,23 @@ import pytest
 
 # NOC modules
 from noc.aaa.models.user import User
+from noc.fm.models.activealarm import ActiveAlarm
 from noc.fm.models.alarmwatch import Effect
 
 from .utils import get_alarm_mock
 
 
 @pytest.fixture
-def alarm():
+def alarm() -> ActiveAlarm:
     return get_alarm_mock()
 
 
 @pytest.fixture(scope="module")
-def user():
+def user() -> User:
     return User(username="test User", first_name="Test")
 
 
-def test_base_severity(alarm) -> None:
+def test_base_severity(alarm: ActiveAlarm) -> None:
     """
     Change based severity
     """
@@ -35,7 +36,7 @@ def test_base_severity(alarm) -> None:
     assert severity == 2000
 
 
-def test_limit_severity_severity(alarm) -> None:
+def test_limit_severity_severity(alarm: ActiveAlarm) -> None:
     """
     Test Limit min/max severity
     Set User Severity
@@ -49,7 +50,7 @@ def test_limit_severity_severity(alarm) -> None:
     assert severity == 1500
 
 
-def test_severity_policies(alarm) -> None:
+def test_severity_policies(alarm: ActiveAlarm) -> None:
     """
     Test severity policies
     """

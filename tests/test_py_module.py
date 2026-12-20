@@ -8,9 +8,10 @@
 # Python modules
 import ast
 import importlib
-from collections.abc import Iterable, Iterator
+from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from pathlib import Path
+from typing import cast
 
 # Third-party modules
 import cachetools
@@ -31,7 +32,7 @@ class DBBlockedError(RuntimeError):
 
 
 @contextmanager
-def block_databases() -> Iterator[None]:
+def block_databases() -> Generator[None]:
     """
     Block all database access (MongoDB, PostgreSQL, ClickHouse).
 
@@ -162,5 +163,5 @@ def test_init(path: Path) -> None:
     data = path.read_text()
     if "TESTS: ALLOW_NON_EMPTY_INIT" in data:
         pytest.skip("allowed to be non-empty")
-    n = compile(data, path, "exec", ast.PyCF_ONLY_AST)
+    n = cast("ast.Module", compile(data, path, "exec", ast.PyCF_ONLY_AST))
     assert bool(n.body) or not bool(data), f"{path} must be empty"

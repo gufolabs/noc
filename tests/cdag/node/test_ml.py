@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test ML functions
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -35,7 +35,12 @@ from .util import NodeCDAG
         ),
     ],
 )
-def test_ml_node(op: str, config, measures: list[float], expected: list[float]) -> None:
+def test_ml_node(
+    op: str,
+    config: dict[str, int],
+    measures: list[float],
+    expected: list[float],
+) -> None:
     state = {}
     cdag = NodeCDAG(op, config=config, state=state)
     for ms, exp in zip(measures, expected):

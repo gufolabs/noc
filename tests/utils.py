@@ -1,16 +1,15 @@
 # ----------------------------------------------------------------------
 # Testing utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 import inspect
-from typing import Protocol
 
 
-def check_protocol(proto: Protocol, impl: type[object]) -> None:
+def check_protocol(proto: type, impl: type[object]) -> None:
     """Check implementation follows protocol."""
 
     def check_method(name: str, proto_value) -> None:
