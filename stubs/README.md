@@ -30,5 +30,25 @@ Copy of `mongoengine-stubs` from `mongo-types` (0.15.1) with local patches:
   `BaseField.__new__`, whose first positional parameter is `db_field: str`,
   so `ReferenceField(SomeModel)` is rejected even though the runtime
   accepts a document class as well as a string.
+- `fields.pyi`: `LongField`, `BinaryField`, `DateField`, `FileField` and the
+  GeoJSON family (`GeoJsonBaseField`, `PointField`, `LineStringField`,
+  `PolygonField`, `MultiPointField`, `MultiLineStringField`,
+  `MultiPolygonField`) are declared. These fields exist at runtime but are
+  missing from the upstream stubs, so importing them raised
+  `missing-module-member`. `LongField` mirrors `IntField`, `DateField`
+  mirrors `DateTimeField`, and the GeoJSON fields type their value as a
+  GeoJSON `dict[str, Any]` (mongoengine returns the normalized dict
+  representation on read). `BinaryField` follows the standard
+  `_ST`/`_GT` overloads with `bytes`, and `FileField` is typed `Any`
+  because its value is a GridFS proxy that is not stubbed.
+- `queryset/__init__.pyi`: `Q` is re-exported (imported and listed in
+  `__all__`) so that `from mongoengine.queryset import Q` resolves; the
+  upstream `__all__` only lists `QuerySet`.
+- `fields.pyi`: `BaseField` is intentionally not re-exported. Making
+  `from mongoengine.fields import BaseField` resolvable re-validates all
+  NOC custom fields that subclass `BaseField` and declare only `__init__`
+  (e.g. `PlainReferenceField`), which currently adds hundreds of
+  `invalid-argument-type` diagnostics. Re-apply once those fields declare
+  their constructor via `__new__`.
 
 When upgrading `mongo-types`, re-copy the stubs and re-apply the patches.
