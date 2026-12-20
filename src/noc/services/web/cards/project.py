@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # project card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from noc.crm.models.supplier import Supplier
 from noc.dns.models.dnszone import DNSZone
 from noc.inv.models.interface import Interface
 from noc.inv.models.subinterface import SubInterface
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
 from noc.peer.models.asn import AS
@@ -38,7 +38,7 @@ class ProjectCard(BaseCard):
         # Get project's Prefixes
         prefixes = list(Prefix.objects.filter(project=self.object).order_by("prefix"))
         # Get project's addresses
-        addresses = list(Address.objects.filter(project=self.object).order_by("address"))
+        addresses = list(IPAddress.objects.filter(project=self.object).order_by("address"))
         # Get project's DNS zones
         dns_zones = list(DNSZone.objects.filter(project=self.object).order_by("name"))
         # Get project's managed objects

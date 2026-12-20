@@ -294,7 +294,7 @@ _MODELS = {
     "cm.ObjectNotify": "noc.cm.models.objectnotify.ObjectNotify",
     "cm.ObjectValidationPolicy": "noc.cm.models.objectvalidationpolicy.ObjectValidationPolicy",
     # ip models
-    "ip.Address": "noc.ip.models.address.Address",
+    "ip.Address": "noc.ip.models.ipaddress.IPAddress",
     "ip.AddressProfile": "noc.ip.models.addressprofile.AddressProfile",
     "ip.AddressRange": "noc.ip.models.addressrange.AddressRange",
     "ip.Prefix": "noc.ip.models.prefix.Prefix",

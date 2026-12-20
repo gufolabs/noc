@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Wipe managed object
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ from noc.inv.models.interface import Interface
 from noc.inv.models.link import Link
 from noc.inv.models.macdb import MACDB
 from noc.inv.models.subinterface import SubInterface
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.sa.models.managedobject import ManagedObject, ManagedObjectAttribute
 
 logger = logging.getLogger(__name__)
@@ -71,7 +71,7 @@ def wipe(o):
     ForwardingInstance.objects.filter(managed_object=o.id).delete()
     # Unbind from IPAM
     log.debug("Unbind from IPAM")
-    for a in Address.objects.filter(managed_object=o):
+    for a in IPAddress.objects.filter(managed_object=o):
         a.managed_object = None
         a.save()
     # Wipe outages

@@ -23,8 +23,8 @@ from noc.core.validators import is_int, is_ipv4, is_ipv6
 from noc.dns.models.dnszone import DNSZone
 from noc.dns.models.dnszoneprofile import DNSZoneProfile
 from noc.dns.models.dnszonerecord import DNSZoneRecord
-from noc.ip.models.address import Address
 from noc.ip.models.addressprofile import AddressProfile
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.vrf import VRF
 
 
@@ -369,7 +369,7 @@ class Command(BaseCommand):
         Create IPAM record
         """
         afi = "6" if ":" in address else "4"
-        a = Address.objects.filter(vrf=vrf, afi=afi, address=address).first()
+        a = IPAddress.objects.filter(vrf=vrf, afi=afi, address=address).first()
         if a:
             if force:
                 if a.fqdn != fqdn:
@@ -382,7 +382,7 @@ class Command(BaseCommand):
                 self.print(f"Address {a.address} ({a.fqdn}) is already exists in IPAM, ignoring")
         else:
             # Not found
-            a = Address(
+            a = IPAddress(
                 vrf=vrf,
                 afi=afi,
                 address=address,

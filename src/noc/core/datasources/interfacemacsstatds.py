@@ -18,7 +18,7 @@ from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.mac import MAC
 from noc.inv.models.macvendor import MACVendor
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 
@@ -78,7 +78,7 @@ class InterfaceMACsStatDS(BaseDataSource):
             kwargs:
         """
         ip_mac_binding = dict(
-            Address.objects.filter().exclude(mac=None).values_list("mac", "address")
+            IPAddress.objects.filter().exclude(mac=None).values_list("mac", "address")
         )
         if period_active:
             period_active = 86400 * period_active

@@ -21,10 +21,10 @@ from noc.core.forms import NOCForm
 from noc.core.i18n import t
 from noc.core.ip import IP, IPv4, IPv6
 from noc.core.validators import is_ipv4, is_ipv6
-from noc.ip.models.address import Address
 
 # from noc.core.comp import smart_text
 from noc.ip.models.addressprofile import AddressProfile
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
 
@@ -140,7 +140,7 @@ class ToolsAppplication(Application):
                     is_ipv6(ip) and not p.contains(IPv6(ip))
                 ):
                     continue
-                a = Address.objects.filter(vrf=vrf, afi=afi, address=ip).first()
+                a = IPAddress.objects.filter(vrf=vrf, afi=afi, address=ip).first()
                 if a:
                     if a.fqdn != fqdn:
                         a.fqdn = fqdn
@@ -149,7 +149,7 @@ class ToolsAppplication(Application):
                         change += 1
                 else:
                     # Not found
-                    a = Address(
+                    a = IPAddress(
                         vrf=vrf,
                         afi=afi,
                         address=ip,
