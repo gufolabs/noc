@@ -76,7 +76,7 @@ class Vendor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
         return self.name
 
     @classmethod
-    def _get_by_code(cls, code):
+    def _get_by_code(cls, code: str) -> Vendor | None:
         """
         Uncached version of get_by_code
         """
@@ -85,7 +85,7 @@ class Vendor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)
-    def get_by_code(cls, code):
+    def get_by_code(cls, code: str) -> Vendor | None:
         return cls._get_by_code(code)
 
     def clean(self) -> None:
