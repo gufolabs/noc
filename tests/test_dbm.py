@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # noc.core.convert.dbm unittests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,6 +17,6 @@ def test_dbm2mw(config: int, expected: float) -> None:
     assert dbm2mw(config) == expected
 
 
-@pytest.mark.parametrize(("config", "expected"), [(1, 0.0), (10, 10.0), (0.0, 0.0)])
+@pytest.mark.parametrize(("config", "expected"), [(1, 0.0), (10, 10.0), (0.0, 0.0), (-4000, 0.0)])
 def test_mw2dbm(config, expected: float) -> None:
     assert mw2dbm(config) == expected
