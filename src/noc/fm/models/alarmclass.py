@@ -32,11 +32,11 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 

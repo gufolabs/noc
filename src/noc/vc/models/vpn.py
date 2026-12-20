@@ -19,8 +19,8 @@ from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label

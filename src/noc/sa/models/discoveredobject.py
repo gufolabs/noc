@@ -36,9 +36,10 @@ from pymongo import UpdateOne
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin, bi_hash
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.base import bi_hash
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.purgatorium import (
     ETL_SOURCE,

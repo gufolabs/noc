@@ -29,9 +29,9 @@ from mongoengine.fields import (
 from mongoengine.queryset.visitor import Q
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import TopologyBase, loader
 from noc.inv.models.resourcepool import ResourcePool

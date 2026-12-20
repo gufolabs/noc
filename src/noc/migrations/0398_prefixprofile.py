@@ -10,9 +10,9 @@ import bson
 import bson.int64
 
 # NOC modules
-from noc.core.bi.mixin import bi_hash
 from noc.core.migration.base import BaseMigration
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.bi.base import bi_hash
 
 
 class Migration(BaseMigration):

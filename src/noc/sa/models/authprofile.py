@@ -19,11 +19,11 @@ from django.db.models.query_utils import Q
 from pydantic import BaseModel, RootModel, field_validator
 
 # NOC modules
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -56,7 +56,7 @@ MatchRules = RootModel[list[MatchRule | None]]
 @Label.model
 @on_save
 @on_delete_check(check=[("sa.ManagedObject", "auth_profile")])
-class AuthProfile(DjangoBiSyncMixin, NOCModel):
+class AuthProfile(ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name

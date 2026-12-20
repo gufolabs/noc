@@ -34,7 +34,6 @@ from noc.core.adapters.base import (
     IntParameter,
     ObjectIdParameter,
 )
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.cache.base import cache
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
@@ -57,6 +56,7 @@ from noc.core.matcher import build_matcher
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.scheduler.job import Job
 from noc.core.script.scheme import SSH, SNMPCredential
 from noc.core.script.scheme import Protocol as CredProtocol
@@ -176,7 +176,7 @@ rule_lock = Lock()
     ],
     clean_lazy_labels="managedobjectprofile",
 )
-class ManagedObjectProfile(DjangoBiSyncMixin, NOCModel):
+class ManagedObjectProfile(ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name

@@ -31,12 +31,12 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.escape import json_escape as q
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.models.valuetype import ValueType
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path

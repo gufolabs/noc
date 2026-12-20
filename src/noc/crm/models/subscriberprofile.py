@@ -18,9 +18,9 @@ from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, ListField, StringField
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 
 # NOC models
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField

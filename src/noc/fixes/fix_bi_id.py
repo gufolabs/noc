@@ -10,7 +10,7 @@ import bson
 from pymongo import UpdateOne
 
 # NOC modules
-from noc.core.bi.mixin import bi_hash
+from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.mongo.connection import get_db
 
 BI_COLLECTIONS = [

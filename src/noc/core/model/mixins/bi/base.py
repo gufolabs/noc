@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
-# BI sync mixins
+# BI sync mixins: shared helpers and base mixin
 # ----------------------------------------------------------------------
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 """
-BI identifier helpers and synchronization mixins.
+Store-agnostic BI identifier helpers and the common synchronization mixin.
 
 bi_hash
     Calculate a stable BI hash value for the given object.
@@ -14,10 +14,10 @@ new_bi_id
     Generate a new BI identifier.
 BiSyncMixin
     Common bi_id lookup support: per-model lock, cache, and get_by_bi_id.
-DocumentBiSyncMixin
-    bi_id field support for MongoEngine documents.
-DjangoBiSyncMixin
-    bi_id field support for Django models.
+
+This module must not import store-specific ORMs (Django or MongoEngine).
+Store-specific mixins live in the sibling :mod:`document` and :mod:`model`
+modules.
 """
 
 # Python modules
@@ -28,8 +28,6 @@ from typing import Self
 # Third-party modules
 import bson
 import cachetools
-from django.db import models
-from mongoengine.fields import LongField
 from siphash24 import siphash24
 
 # NOC modules
@@ -152,6 +150,14 @@ class BiSyncMixin:
 
     Methods contributed to the class:
         get_by_bi_id: Return object by its BI id
+
+    Concrete models inherit through the store mixin (DocumentBiSyncMixin
+    or ModelBiSyncMixin), which must be listed before the Document or
+    NOCModel base class:
+
+    Example:
+        class EventClass(DocumentBiSyncMixin, Document):
+            name = StringField(required=True)
     """
 
     _bi_id_cache = cachetools.TTLCache(maxsize=BI_ID_CACHE_MAXSIZE, ttl=BI_ID_CACHE_TTL)
@@ -167,31 +173,3 @@ class BiSyncMixin:
         cls._bi_id_cache = cachetools.TTLCache(maxsize=BI_ID_CACHE_MAXSIZE, ttl=BI_ID_CACHE_TTL)
         cls._bi_id_lock = Lock()
         cls.get_by_bi_id = _make_get_by_bi_id(cls._bi_id_cache, cls._bi_id_lock)
-
-
-class DocumentBiSyncMixin(BiSyncMixin):
-    """
-    bi_id field support for MongoEngine documents.
-
-    Attributes:
-        bi_id: Unique, required BI identifier with auto-generated default
-    """
-
-    bi_id: int = LongField(unique=True, required=True, default=new_bi_id)
-
-
-class DjangoBiSyncMixin(BiSyncMixin, models.Model):
-    """
-    bi_id field support for Django models.
-
-    The mixin is an abstract model, so the field is registered in the
-    concrete model _meta.
-
-    Attributes:
-        bi_id: Unique, non-null BI identifier with auto-generated default
-    """
-
-    bi_id: int = models.BigIntegerField(unique=True, null=False, default=new_bi_id)
-
-    class Meta:
-        abstract = True

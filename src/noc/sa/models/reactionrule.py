@@ -33,13 +33,13 @@ from mongoengine.fields import (
 from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
-from noc.core.bi.mixin import DocumentBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeItem
 from noc.core.change.policy import REACTION_MODELS
 from noc.core.collection.config import CollectionConfig
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check, tree
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.models.cfgactions import ActionType
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.runner.job import JobRequest

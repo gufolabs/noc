@@ -19,11 +19,11 @@ from django.db import models
 
 # NOC modules
 from noc.config import config
-from noc.core.bi.mixin import DjangoBiSyncMixin
 from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init, tree
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.main.models.label import Label
 from noc.main.models.pool import Pool
 from noc.main.models.remotesystem import RemoteSystem
@@ -52,7 +52,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     clean_lazy_labels="adm_domain",
 )
-class AdministrativeDomain(DjangoBiSyncMixin, NOCModel):
+class AdministrativeDomain(ModelBiSyncMixin, NOCModel):
     """
     Administrative Domain
 
