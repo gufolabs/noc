@@ -24,5 +24,11 @@ Copy of `mongoengine-stubs` from `mongo-types` (0.15.1) with local patches:
   argument. Without it, `ListField(StringField(), unique=True)` falls back
   to the unparameterized `ListField[_T]`, and the `__get__` overloads stop
   matching on model classes that declare unique list fields.
+- `fields.pyi`: `ReferenceField` and `LazyReferenceField` declare their
+  constructor signature via `__new__` instead of the upstream `__init__`.
+  Without this, `ty` validates the call against the inherited
+  `BaseField.__new__`, whose first positional parameter is `db_field: str`,
+  so `ReferenceField(SomeModel)` is rejected even though the runtime
+  accepts a document class as well as a string.
 
 When upgrading `mongo-types`, re-copy the stubs and re-apply the patches.
