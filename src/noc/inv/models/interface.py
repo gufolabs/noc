@@ -17,7 +17,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -41,6 +40,7 @@ from noc.core.change.decorator import change
 from noc.core.diagnostic.hub import DIAGNOCSTIC_LABEL_SCOPE
 from noc.core.model.decorator import on_delete, on_delete_check
 from noc.core.model.mixins.bi.base import bi_hash
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -80,7 +80,7 @@ logger = logging.getLogger(__name__)
         ("inv.MACDB", "interface"),
     ],
 )
-class Interface(DocumentCapsMixin, Document):
+class Interface(DocumentByIdMixin, DocumentCapsMixin, Document):
     """
     Interfaces
     """
@@ -151,10 +151,6 @@ class Interface(DocumentCapsMixin, Document):
 
     def __str__(self):
         return f"{self.managed_object.name}: {self.name}"
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> Interface | None:
-        return Interface.objects.filter(id=oid).first()
 
     @classmethod
     def get_by_ifindex(

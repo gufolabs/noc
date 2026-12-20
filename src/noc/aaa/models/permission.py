@@ -19,12 +19,13 @@ from django.db.models import CharField, ManyToManyField
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 
 perm_lock = Lock()
 id_lock = Lock()
 
 
-class Permission(NOCModel):
+class Permission(ModelByIdMixin, NOCModel):
     """
     Permissions.
 
@@ -47,17 +48,11 @@ class Permission(NOCModel):
     users = ManyToManyField(User, related_name="permissions")
     groups = ManyToManyField(Group, related_name="permissions")
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=3)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Permission | None:
-        return Permission.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

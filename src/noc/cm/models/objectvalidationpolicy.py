@@ -13,14 +13,13 @@ import threading
 from collections.abc import Iterable
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from jinja2 import Template
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, DictField, EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
 from noc.fm.models.alarmclass import AlarmClass
@@ -45,7 +44,7 @@ class ObjectValidationRule(EmbeddedDocument):
 
 
 @on_delete_check(check=[("sa.ManagedObjectProfile", "object_validation_policy")])
-class ObjectValidationPolicy(Document):
+class ObjectValidationPolicy(DocumentByIdMixin, Document):
     meta = {"collection": "objectvalidationpolicies", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -53,15 +52,8 @@ class ObjectValidationPolicy(Document):
     filter_query = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(ObjectValidationRule)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ObjectValidationPolicy | None:
-        return ObjectValidationPolicy.objects.filter(id=oid).first()
 
     def iter_problems(self, engine) -> Iterable[ProblemItem]:
         """

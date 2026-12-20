@@ -20,6 +20,7 @@ from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.validators import check_ipv4, check_ipv6
 from noc.main.models.label import Label
 
@@ -29,7 +30,7 @@ from .vrf import VRF
 
 @Label.model
 @change
-class AddressRange(NOCModel):
+class AddressRange(ModelByIdMixin, NOCModel):
     """
     Attributes:
         is_locked: Check to deny address creation or editing within the range
@@ -94,10 +95,6 @@ class AddressRange(NOCModel):
 
     def __str__(self):
         return f"{self.vrf.name} (IPv{self.afi}): {self.from_address} -- {self.to_address}"
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> AddressRange | None:
-        return AddressRange.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if not config.datastream.enable_dnszone:

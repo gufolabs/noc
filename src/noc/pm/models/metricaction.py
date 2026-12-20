@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -43,6 +42,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn, get_vars
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -168,7 +168,7 @@ class ActivationConfig(EmbeddedDocument):
 
 @change
 @on_delete_check(check=[("pm.MetricRule", "actions.metric_action")])
-class MetricAction(Document):
+class MetricAction(DocumentByIdMixin, Document):
     meta = {
         "collection": "metricactions",
         "strict": False,
@@ -194,10 +194,6 @@ class MetricAction(Document):
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> MetricAction | None:
-        return MetricAction.objects.filter(id=oid).first()
 
     def clean(self) -> None:
         if not self.compose_inputs or not self.compose_inputs[0].metric_type:

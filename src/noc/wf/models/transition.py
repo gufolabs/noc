@@ -16,7 +16,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -32,6 +31,7 @@ from mongoengine.fields import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -84,7 +84,7 @@ class TransitionVertex(EmbeddedDocument):
         return hash((self.x, self.y))
 
 
-class Transition(DocumentBiSyncMixin, Document):
+class Transition(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "transitions",
         "indexes": [
@@ -130,7 +130,6 @@ class Transition(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _active_transition_cache = cachetools.TTLCache(maxsize=100, ttl=600)
 
     def __str__(self):
@@ -188,11 +187,6 @@ class Transition(DocumentBiSyncMixin, Document):
     @property
     def json_name(self):
         return str(self)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Transition | None:
-        return Transition.objects.filter(id=oid).first()
 
     def clean(self) -> None:
         if not self.from_state or not self.to_state:

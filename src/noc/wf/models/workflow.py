@@ -17,7 +17,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -32,6 +31,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.main.models.remotesystem import RemoteSystem
@@ -68,7 +68,7 @@ _wiping_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
         ("vc.L2DomainProfile", "workflow"),
     ]
 )
-class Workflow(DocumentBiSyncMixin, Document):
+class Workflow(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "workflows",
         "strict": False,
@@ -93,7 +93,6 @@ class Workflow(DocumentBiSyncMixin, Document):
 
     DEFAULT_WORKFLOW_NAME = "Default"
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _wiping_states_cache = cachetools.TTLCache(maxsize=100, ttl=900)
     _productive_states_cache = cachetools.TTLCache(maxsize=100, ttl=300)
@@ -130,11 +129,6 @@ class Workflow(DocumentBiSyncMixin, Document):
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Workflow | None:
-        return Workflow.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

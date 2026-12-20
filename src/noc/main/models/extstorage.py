@@ -14,13 +14,13 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from gufo.blob.sync import BlobBase, BlobError, open_blob
 from mongoengine.document import Document
 from mongoengine.fields import StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 id_lock = Lock()
 
@@ -32,7 +32,7 @@ id_lock = Lock()
         ("sa.ManagedObjectProfile", "config_download_storage"),
     ]
 )
-class ExtStorage(Document):
+class ExtStorage(DocumentByIdMixin, Document):
     meta = {"collection": "extstorages", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -48,7 +48,6 @@ class ExtStorage(Document):
         ]
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     StorageErrors = (BlobError, KeyError)
@@ -57,12 +56,7 @@ class ExtStorage(Document):
         return self.name
 
     @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ExtStorage | None:
-        return ExtStorage.objects.filter(id=oid).first()
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
+    @cachetools.cached(_name_cache, lock=id_lock)
     def get_by_name(cls, name: str) -> ExtStorage | None:
         return ExtStorage.objects.filter(name=name).first()
 

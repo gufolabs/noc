@@ -23,6 +23,7 @@ from django.db import models
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mx import MessageType
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -59,7 +60,7 @@ def template_validator(value) -> None:
         ("maintenance.Maintenance", "template"),
     ]
 )
-class Template(NOCModel):
+class Template(ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -93,7 +94,6 @@ class Template(NOCModel):
     )
     context_data: str = models.TextField(blank=True, null=True)
     # ? RU
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _message_type_cache = cachetools.TTLCache(maxsize=10, ttl=300)
 
@@ -131,11 +131,6 @@ class Template(NOCModel):
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> Template | None:
-        return Template.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

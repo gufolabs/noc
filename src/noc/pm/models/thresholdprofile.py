@@ -10,11 +10,8 @@ from __future__ import annotations
 
 # Python modules
 from pathlib import Path
-from threading import Lock
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     EmbeddedDocumentListField,
@@ -27,6 +24,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -35,8 +33,6 @@ from noc.fm.models.alarmclass import AlarmClass
 from noc.fm.models.eventclass import EventClass
 from noc.main.models.handler import Handler
 from noc.main.models.template import Template
-
-id_lock = Lock()
 
 
 class ThresholdConfig(EmbeddedDocument):
@@ -113,7 +109,7 @@ class ThresholdConfig(EmbeddedDocument):
         ("inv.InterfaceProfile", "metrics__threshold_profile"),
     ]
 )
-class ThresholdProfile(Document):
+class ThresholdProfile(DocumentByIdMixin, Document):
     meta = {
         "collection": "thresholdprofiles",
         "strict": False,
@@ -150,15 +146,8 @@ class ThresholdProfile(Document):
     # thresholds config
     thresholds = EmbeddedDocumentListField(ThresholdConfig)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name or str(self.uuid)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ThresholdProfile | None:
-        return ThresholdProfile.objects.filter(id=oid).first()
 
     def get_window_function(self):
         """

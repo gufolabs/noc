@@ -13,14 +13,13 @@ import threading
 from collections.abc import Iterable
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from jinja2 import Template
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, DictField, EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
 from noc.fm.models.alarmclass import AlarmClass
@@ -45,7 +44,7 @@ class InterfaceValidationRule(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.InterfaceProfile", "interface_validation_policy")])
-class InterfaceValidationPolicy(Document):
+class InterfaceValidationPolicy(DocumentByIdMixin, Document):
     meta = {
         "collection": "interfacevalidationpolicies",
         "strict": False,
@@ -57,15 +56,8 @@ class InterfaceValidationPolicy(Document):
     filter_query = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(InterfaceValidationRule)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> InterfaceValidationPolicy | None:
-        return InterfaceValidationPolicy.objects.filter(id=oid).first()
 
     def iter_problems(self, engine, ifname: str) -> Iterable[ProblemItem]:
         """

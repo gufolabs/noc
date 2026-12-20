@@ -15,7 +15,6 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -35,6 +34,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.escape import fm_unescape
 from noc.core.fm.event import Event, EventSource, MessageType, Target
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -129,7 +129,7 @@ class EventClassificationTestCase(EmbeddedDocument):
 
 
 @change
-class EventClassificationRule(Document):
+class EventClassificationRule(DocumentByIdMixin, Document):
     """
     Classification rules
     """
@@ -164,10 +164,6 @@ class EventClassificationRule(Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> EventClassificationRule | None:
-        return EventClassificationRule.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgeventrules:

@@ -15,7 +15,6 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -28,6 +27,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.config import config
 from noc.core.defer import call_later
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.fm.models.alarmclass import AlarmClass
 from noc.fm.models.ttsystem import TTSystem
@@ -39,7 +39,6 @@ from noc.sa.models.administrativedomain import AdministrativeDomain
 
 logger = logging.getLogger(__name__)
 ac_lock = Lock()
-id_lock = Lock()
 
 
 class AlarmClassItem(EmbeddedDocument):
@@ -72,7 +71,7 @@ class EscalationItem(EmbeddedDocument):
     stop_processing = BooleanField(default=False)
 
 
-class AlarmEscalation(Document):
+class AlarmEscalation(DocumentByIdMixin, Document):
     """
     Alarm escalations
     """
@@ -88,15 +87,9 @@ class AlarmEscalation(Document):
     max_escalation_retries = IntField(default=30)  # @fixme make it configurable
 
     _ac_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> AlarmEscalation | None:
-        return AlarmEscalation.objects.filter(id=oid).first()
 
     @property
     def delays(self):

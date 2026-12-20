@@ -15,12 +15,12 @@ from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.wf.models.workflow import Workflow
 
@@ -28,7 +28,7 @@ id_lock = Lock()
 
 
 @on_delete_check(check=[("pm.Agent", "profile")])
-class AgentProfile(Document):
+class AgentProfile(DocumentByIdMixin, Document):
     meta = {"collection": "agentprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -39,7 +39,6 @@ class AgentProfile(Document):
     )
     update_addresses = BooleanField(default=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -47,11 +46,6 @@ class AgentProfile(Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> AgentProfile | None:
-        return AgentProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

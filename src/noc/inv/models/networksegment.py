@@ -14,7 +14,6 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from django.db.models.aggregates import Count
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
@@ -33,6 +32,7 @@ from noc.core.cache.base import cache
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.core.topology.types import TopologyNode, TopologyNodeType
@@ -75,7 +75,7 @@ class VLANTranslation(EmbeddedDocument):
     ]
 )
 @on_save
-class NetworkSegment(DocumentBiSyncMixin, Document):
+class NetworkSegment(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "networksegments",
         "strict": False,
@@ -160,7 +160,6 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _border_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _vlan_domains_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _vlan_domains_mo_cache = cachetools.TTLCache(maxsize=100, ttl=60)
@@ -171,14 +170,8 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
         return self.name
 
     @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> NetworkSegment | None:
-        return NetworkSegment.objects.filter(id=oid).first()
-
-    @classmethod
     def _reset_caches(cls, id) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
+        cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
     def get_path(self):

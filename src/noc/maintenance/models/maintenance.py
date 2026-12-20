@@ -13,13 +13,10 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import cachetools
 import orjson
-from bson import ObjectId
 from django.db import connection as pg_connection
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
@@ -36,6 +33,7 @@ from mongoengine.fields import (
 from noc.core.change.decorator import change
 from noc.core.defer import call_later
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_TO_STAGE_NAME, MessageType, send_message
 from noc.core.watchers.decorator import watchers
@@ -52,7 +50,6 @@ from noc.sa.models.service import Service
 
 from .maintenancetype import MaintenanceType
 
-id_lock = Lock()
 logger = logging.getLogger(__name__)
 
 
@@ -105,7 +102,7 @@ class MaintenanceSegment(EmbeddedDocument):
 @change
 @watchers
 @on_delete
-class Maintenance(Document):
+class Maintenance(DocumentByIdMixin, Document):
     meta = {
         "collection": "maintenance",
         "strict": False,
@@ -166,19 +163,12 @@ class Maintenance(Document):
     # Object id in BI
     # bi_id = LongField(unique=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     MAINTENANCE_STOP_HANDLER = "noc.maintenance.models.maintenance.stop"
     MAINTENANCE_AFFECTED_HANDLER = "noc.maintenance.models.maintenance.update_affected_objects"
     SUPPORTED_EFFECTS = frozenset([ObjectEffect.WF_EVENT, ObjectEffect.MX_EVENT])
 
     def __str__(self):
         return f"[{'V' if self.is_completed else ' '}] {self.start}-{self.stop}: {self.subject}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Maintenance | None:
-        return Maintenance.objects.filter(id=oid).first()
 
     @classmethod
     def get_min_wait_ts(cls) -> dt.datetime | None:

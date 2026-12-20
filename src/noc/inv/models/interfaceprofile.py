@@ -38,6 +38,7 @@ from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.capsitem import CapsSettings
 from noc.main.models.handler import Handler
@@ -120,7 +121,7 @@ class InterfaceProfileMetrics(EmbeddedDocument):
         ("sa.ServiceProfile", "interface_profile"),
     ]
 )
-class InterfaceProfile(DocumentBiSyncMixin, Document):
+class InterfaceProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Interface SLA profile and settings
     """
@@ -241,7 +242,6 @@ class InterfaceProfile(DocumentBiSyncMixin, Document):
     # Labels
     labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
@@ -278,11 +278,6 @@ class InterfaceProfile(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> InterfaceProfile | None:
-        return InterfaceProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

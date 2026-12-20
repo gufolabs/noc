@@ -15,7 +15,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -34,6 +33,7 @@ from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
@@ -186,7 +186,7 @@ class Action(EmbeddedDocument):
 
 
 @change
-class AlarmRule(DocumentBiSyncMixin, Document):
+class AlarmRule(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "alarmrules",
         "strict": False,
@@ -238,18 +238,12 @@ class AlarmRule(DocumentBiSyncMixin, Document):
     alarm_class = PlainReferenceField(AlarmClass, required=False)
     stop_processing = BooleanField(default=False)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     DEFAULT_AC_NAME = "Group"
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> AlarmRule | None:
-        return AlarmRule.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

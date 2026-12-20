@@ -13,7 +13,6 @@ import datetime as dt
 from collections.abc import Iterable
 
 # Third-party modules
-from bson import ObjectId
 from jinja2 import Template as Jinja2Template
 from mongoengine.document import Document
 from mongoengine.fields import (
@@ -32,6 +31,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.fm.enum import RCA_NONE
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
 from noc.main.models.remotesystem import RemoteSystem
@@ -45,7 +45,7 @@ from .pathitem import HAS_FGALARMS, PathItem, _is_required_index
 
 
 @change(audit=False)
-class ArchivedAlarm(Document):
+class ArchivedAlarm(DocumentByIdMixin, Document):
     meta = {
         "collection": "alarms.archived",
         "strict": False,
@@ -134,10 +134,6 @@ class ArchivedAlarm(Document):
 
     def __str__(self):
         return str(self.id)
-
-    @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> ArchivedAlarm | None:
-        return ArchivedAlarm.objects.filter(id=oid).first()
 
     @classmethod
     def get_by_tt_id(cls, tt_id: str) -> ArchivedAlarm | None:

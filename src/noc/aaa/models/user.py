@@ -27,6 +27,7 @@ from noc.config import config
 from noc.core.i18n import t
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mx import NotificationContact
 from noc.core.password.check import check_password_policy
 from noc.core.password.hasher import UNUSABLE_PASSWORD, check_password, make_password, must_change
@@ -53,7 +54,7 @@ logger = logging.getLogger(__name__)
         ("bi.Dashboard", "owner"),
     ]
 )
-class User(NOCModel):
+class User(ModelByIdMixin, NOCModel):
     """
     Attributes:
         username: Required. 30 characters or fewer. Letters, digits and @/./+/-/_ only.
@@ -114,21 +115,11 @@ class User(NOCModel):
     blocked_till = models.DateTimeField(blank=True, null=True)
     failed_history = ArrayField(models.DateTimeField(), blank=True, null=True)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _contact_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.username
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> User | None:
-        return User.objects.filter(id=oid).first()
-
-    @classmethod
-    def get_by_id_uncached(cls, oid: int) -> User | None:
-        return User.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

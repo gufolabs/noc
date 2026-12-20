@@ -11,8 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import time
-from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 from bson import ObjectId
@@ -30,17 +29,15 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.core.cache.decorator import cachedmethod
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, RawDictField
 from noc.sa.models.managedobject import ManagedObject
 
 from .eventclass import EventClass
 from .eventlog import EventLog
 
-id_lock = Lock()
 
-
-class ActiveEvent(Document):
+class ActiveEvent(DocumentByIdMixin, Document):
     """
     Event in the Active state
     """
@@ -73,13 +70,11 @@ class ActiveEvent(Document):
     alarms = ListField(ObjectIdField())
     expires = DateTimeField(required=False)
 
+    _id_l2_key: ClassVar[str | None] = "activeevent-%s"
+    _id_l2_ttl: ClassVar[int | None] = 900
+
     def __str__(self):
         return f"{self.id}"
-
-    @classmethod
-    @cachedmethod(key="activeevent-%s", lock=lambda _: id_lock, ttl=900)
-    def get_by_id(cls, oid: str | ObjectId) -> ActiveEvent | None:
-        return ActiveEvent.objects.filter(id=oid).first()
 
     def mark_as_new(self, message=None) -> None:
         """

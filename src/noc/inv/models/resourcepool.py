@@ -18,8 +18,6 @@ from collections.abc import Callable
 from typing import Any
 
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, StringField
 
@@ -29,6 +27,7 @@ from noc.core.lock.base import get_locked_items
 # NOC Modules
 from noc.core.lock.distributed import DistributedLock
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.perf import metrics
 from noc.models import get_model
 
@@ -46,7 +45,7 @@ def get_api_code_default():
 
 
 @on_delete_check(check=[("vc.L2Domain", "pools.pool"), ("vc.L2DomainProfile", "pools.pool")])
-class ResourcePool(Document):
+class ResourcePool(DocumentByIdMixin, Document):
     """
     ResourcePool
 
@@ -90,15 +89,8 @@ class ResourcePool(Document):
     # Filled warning Threshold
     warn_threshold = IntField(min_value=0, max_value=100, default=0)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return f"{self.type}: {self.name}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ResourcePool | None:
-        return ResourcePool.objects.filter(id=oid).first()
 
     @property
     def resource_model(self):

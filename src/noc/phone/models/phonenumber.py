@@ -8,17 +8,13 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import DateTimeField, ListField, ObjectIdField, StringField
 
 # NOC modules
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.text import clean_number
@@ -33,12 +29,10 @@ from .numbercategory import NumberCategory
 from .phonenumberprofile import PhoneNumberProfile
 from .phonerange import PhoneRange
 
-id_lock = Lock()
-
 
 @resourcegroup
 @workflow
-class PhoneNumber(Document):
+class PhoneNumber(DocumentByIdMixin, Document):
     meta = {
         "collection": "phonenumbers",
         "strict": False,
@@ -83,15 +77,8 @@ class PhoneNumber(Document):
     static_client_groups = ListField(ObjectIdField())
     effective_client_groups = ListField(ObjectIdField())
 
-    _id_cache = cachetools.TTLCache(100, ttl=60)
-
     def __str__(self):
         return self.number
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> PhoneNumber | None:
-        return PhoneNumber.objects.filter(id=oid).first()
 
     def clean(self) -> None:
         super().clean()

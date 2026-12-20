@@ -18,7 +18,6 @@ from typing import Any
 # Third-party modules
 import cachetools
 import jinja2
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -37,6 +36,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -136,7 +136,7 @@ class AlarmClassVar(EmbeddedDocument):
         ("fm.AlarmRule", "alarm_class"),
     ]
 )
-class AlarmClass(DocumentBiSyncMixin, Document):
+class AlarmClass(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Alarm class
     """
@@ -207,7 +207,6 @@ class AlarmClass(DocumentBiSyncMixin, Document):
     recover_time = IntField(required=False, default=300)
     labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _name_rx_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
@@ -216,11 +215,6 @@ class AlarmClass(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> AlarmClass | None:
-        return AlarmClass.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

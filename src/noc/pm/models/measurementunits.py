@@ -15,7 +15,6 @@ from typing import Any, Self
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField, UUIDField
@@ -24,6 +23,7 @@ from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField,
 from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -79,7 +79,7 @@ class EnumValue(EmbeddedDocument):
         ("pm.MeasurementUnits", "convert_from.unit"),
     ]
 )
-class MeasurementUnits(Document):
+class MeasurementUnits(DocumentByIdMixin, Document):
     meta = {
         "collection": "measurementunits",
         "strict": False,
@@ -112,7 +112,6 @@ class MeasurementUnits(Document):
     # Enumerations
     enum = EmbeddedDocumentListField(EnumValue)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
@@ -120,11 +119,6 @@ class MeasurementUnits(Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> MeasurementUnits | None:
-        return MeasurementUnits.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

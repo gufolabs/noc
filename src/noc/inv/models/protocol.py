@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import re
 from collections.abc import Iterable
-from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
@@ -19,7 +18,6 @@ from typing import Any, Self
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     DynamicField,
@@ -43,6 +41,7 @@ from noc.core.discriminator import (
 )
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 # from mongoengine.errors import ValidationError
 from noc.core.mongo.fields import PlainReferenceField
@@ -179,7 +178,7 @@ class DiscriminatorAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])
-class Protocol(DocumentBiSyncMixin, Document):
+class Protocol(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -224,16 +223,10 @@ class Protocol(DocumentBiSyncMixin, Document):
     # use_helper
     # helper = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.code
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Protocol | None:
-        return Protocol.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)
@@ -242,8 +235,7 @@ class Protocol(DocumentBiSyncMixin, Document):
 
     @classmethod
     def _reset_caches(cls, id) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, str(id)]  # Key is (cls, id)
+        cls.invalidate_id_cache(id)
 
     def get_data(self, interface: str, key: str, **kwargs) -> Any:
         for item in self.data:

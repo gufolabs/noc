@@ -12,11 +12,10 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -40,6 +39,7 @@ from noc.core.defer import call_later
 from noc.core.expr import get_vars
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -105,7 +105,9 @@ class CollectorMappingItem(EmbeddedDocument):
         ("pm.MetricAction", "compose_metric_type"),
     ]
 )
-class MetricType(DocumentBiSyncMixin, Document):
+class MetricType(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 200
+    _id_cache_ttl: ClassVar[int] = 300
     meta = {
         "collection": "metrictypes",
         "strict": False,
@@ -162,7 +164,6 @@ class MetricType(DocumentBiSyncMixin, Document):
     collector_mappings = EmbeddedDocumentListField(CollectorMappingItem)
     # Optional required capability
     required_capability = PlainReferenceField(Capability)
-    _id_cache = cachetools.TTLCache(maxsize=200, ttl=300)
     _name_cache = cachetools.TTLCache(maxsize=200, ttl=300)
     _field_cache = cachetools.TTLCache(maxsize=200, ttl=300)
 
@@ -237,11 +238,6 @@ class MetricType(DocumentBiSyncMixin, Document):
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> MetricType | None:
-        return MetricType.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

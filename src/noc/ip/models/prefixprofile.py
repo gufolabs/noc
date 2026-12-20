@@ -15,7 +15,6 @@ from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -29,6 +28,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.inv.models.resourcepool import ResourcePool
@@ -64,7 +64,7 @@ class PoolItem(EmbeddedDocument):
         ("peer.ASProfile", "prefix_profile_whois_route"),
     ]
 )
-class PrefixProfile(DocumentBiSyncMixin, Document):
+class PrefixProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "prefixprofiles", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -108,7 +108,6 @@ class PrefixProfile(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
     DEFAULT_PROFILE_NAME = "default"
@@ -116,11 +115,6 @@ class PrefixProfile(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> PrefixProfile | None:
-        return PrefixProfile.objects.filter(id=oid).first()
 
     @classmethod
     def can_set_label(cls, label):

@@ -12,13 +12,9 @@ from __future__ import annotations
 import datetime as dt
 import logging
 from collections.abc import Iterable
-from contextlib import suppress
-from threading import Lock
 from typing import Any
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -38,6 +34,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -52,7 +49,6 @@ from noc.pm.models.metricrule import MetricRule
 from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 
-id_lock = Lock()
 CPE_TYPES = IGetCPE.get_choices("type")
 logger = logging.getLogger(__name__)
 
@@ -84,7 +80,7 @@ class ControllerItem(EmbeddedDocument):
 @workflow
 @Label.model
 @on_delete_check(clean=[("sa.ManagedObject", "cpe_id")])
-class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class CPE(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "cpes",
         "strict": False,
@@ -132,8 +128,6 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         if not self.state:
             return f"{self.label or self.id} ({self.controllers})"
@@ -148,11 +142,6 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
             if c.is_active:
                 return c
         return None
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> CPE | None:
-        return CPE.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_cfgmetricstarget:
@@ -183,8 +172,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
 
     @classmethod
     def _reset_caches(cls, cpe_id: int) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, str(cpe_id)]  # Key is (cls, id)
+        cls.invalidate_id_cache(cpe_id)
 
     def seen(
         self,

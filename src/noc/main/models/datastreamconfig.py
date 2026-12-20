@@ -15,11 +15,11 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField
 
 # NOC modules
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.handler import Handler
 
@@ -36,22 +36,16 @@ class DSFormat(EmbeddedDocument):
         return self.name
 
 
-class DataStreamConfig(Document):
+class DataStreamConfig(DocumentByIdMixin, Document):
     meta = {"collection": "datastreamconfigs", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
     formats = EmbeddedDocumentListField(DSFormat)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> DataStreamConfig | None:
-        return DataStreamConfig.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

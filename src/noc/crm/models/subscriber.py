@@ -8,18 +8,14 @@
 # Future imports
 from __future__ import annotations
 
-# Python modules
-from threading import Lock
-
 # Third-party modules
-import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -29,13 +25,11 @@ from noc.wf.models.state import State
 
 from .subscriberprofile import SubscriberProfile
 
-id_lock = Lock()
-
 
 @Label.model
 @on_delete_check(check=[("inv.Channel", "subscriber"), ("sa.Service", "subscriber")])
 @workflow
-class Subscriber(DocumentBiSyncMixin, Document):
+class Subscriber(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "subscribers",
         "indexes": ["name", "labels", "effective_labels"],
@@ -62,15 +56,8 @@ class Subscriber(DocumentBiSyncMixin, Document):
     # Object id in remote system
     remote_id = StringField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Subscriber | None:
-        return Subscriber.objects.filter(id=oid).first()
 
     @classmethod
     def can_set_label(cls, label):

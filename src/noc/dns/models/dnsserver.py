@@ -17,13 +17,14 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
 from noc.core.model.fields import INETField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 
 # Third-party modules modules
 
 
 @on_init
 @change
-class DNSServer(NOCModel):
+class DNSServer(ModelByIdMixin, NOCModel):
     """
     DNS Server is an database object representing real DNS server.
     Args:
@@ -47,10 +48,6 @@ class DNSServer(NOCModel):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> DNSServer | None:
-        return DNSServer.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if not config.datastream.enable_dnszone:

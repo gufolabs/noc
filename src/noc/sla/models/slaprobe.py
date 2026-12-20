@@ -17,7 +17,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -36,6 +35,7 @@ from noc.core.adapters.get_sla_probes import IGetSLAProbes
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -63,7 +63,7 @@ _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 @on_delete_check(
     clean=[("sa.Service", "sla_probe")],
 )
-class SLAProbe(DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class SLAProbe(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "sla_probes",
         "strict": False,
@@ -102,15 +102,8 @@ class SLAProbe(DocumentBiSyncMixin, DocumentCapsMixin, Document):
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
     def __str__(self):
         return f"{self.managed_object.name}: {self.name}"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> SLAProbe | None:
-        return SLAProbe.objects.filter(id=oid).first()
 
     @property
     def service(self):

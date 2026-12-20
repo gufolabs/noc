@@ -13,7 +13,6 @@ import datetime as dt
 from threading import Lock
 
 # Third-party modules
-import bson
 import cachetools
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, DateTimeField, EmbeddedDocumentListField, StringField
@@ -21,6 +20,7 @@ from mongoengine.fields import BooleanField, DateTimeField, EmbeddedDocumentList
 # NOC modules
 from noc.core.acl import match
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 id_lock = Lock()
 
@@ -47,7 +47,7 @@ class APIAccessACL(EmbeddedDocument):
 
 
 @on_delete_check(check=[("main.RemoteSystem", "api_key")])
-class APIKey(Document):
+class APIKey(DocumentByIdMixin, Document):
     meta = {"collection": "apikeys", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, required=True)
@@ -65,10 +65,6 @@ class APIKey(Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def get_by_id(cls, oid: str | bson.ObjectId) -> APIKey | None:
-        return APIKey.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_api_key_cache, lock=id_lock)

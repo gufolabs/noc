@@ -18,7 +18,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -35,6 +34,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP, IPv4
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
 from noc.core.purgatorium import ETL_SOURCE, SOURCES
@@ -218,7 +218,7 @@ class SourceItem(EmbeddedDocument):
 @change
 @on_save
 @on_delete_check(check=[("sa.DiscoveredObject", "rule")])
-class ObjectDiscoveryRule(Document):
+class ObjectDiscoveryRule(DocumentByIdMixin, Document):
     meta = {
         "collection": "objectdiscoveryrules",
         "strict": False,
@@ -273,17 +273,11 @@ class ObjectDiscoveryRule(Document):
     sync_approved = BooleanField(default=False)  # sync record on
     default_template: ModelTemplate | None = PlainReferenceField(ModelTemplate)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _prefix_cache = cachetools.TTLCache(maxsize=10, ttl=600)
     _rules_cache = cachetools.TTLCache(10, ttl=90)
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ObjectDiscoveryRule | None:
-        return ObjectDiscoveryRule.objects.filter(id=oid).first()
 
     @property
     def required_sources(self) -> frozenset[str]:

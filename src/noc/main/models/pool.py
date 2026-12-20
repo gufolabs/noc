@@ -14,7 +14,6 @@ import time
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import IntField, StringField
 
@@ -22,6 +21,7 @@ from mongoengine.fields import IntField, StringField
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 # NOC Modules
 from noc.main.models.label import Label
@@ -43,25 +43,19 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="pool",
 )
-class Pool(DocumentBiSyncMixin, Document):
+class Pool(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 
     name = StringField(unique=True, min_length=1, max_length=16, regex="^[0-9a-zA-Z]{1,16}$")
     description = StringField()
     discovery_reschedule_limit = IntField(default=50)
 
-    _id_cache = cachetools.TTLCache(1000, ttl=60)
     _name_cache = cachetools.TTLCache(1000, ttl=60)
     reschedule_lock = threading.Lock()
     reschedule_ts = {}  # pool id -> timestamp
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Pool | None:
-        return Pool.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

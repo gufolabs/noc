@@ -14,7 +14,6 @@ from pathlib import Path
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField, UUIDField
 
@@ -22,6 +21,7 @@ from mongoengine.fields import BooleanField, StringField, UUIDField
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -29,7 +29,7 @@ id_lock = threading.Lock()
 
 
 @on_delete_check(check=[("inv.ResourceGroup", "technology"), ("inv.Protocol", "technology")])
-class Technology(DocumentBiSyncMixin, Document):
+class Technology(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -57,16 +57,10 @@ class Technology(DocumentBiSyncMixin, Document):
     single_client = BooleanField(default=False)
     allow_children = BooleanField(default=False)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Technology | None:
-        return Technology.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

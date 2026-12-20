@@ -26,6 +26,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, INETField, MACField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -48,7 +49,7 @@ FREE_ADDRESS_STATE = "Free"
 @full_text_search
 @workflow
 @on_delete_check(check=[("ip.Address", "ipv6_transition")])
-class Address(ModelBiSyncMixin, NOCModel):
+class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         fqdn: Full-qualified Domain Name
@@ -161,10 +162,6 @@ class Address(ModelBiSyncMixin, NOCModel):
 
     def __str__(self):
         return f"{self.vrf.name}({self.afi}): {self.address}"
-
-    @classmethod
-    def get_by_id(cls, oid: int) -> Address | None:
-        return Address.objects.filter(id=oid).first()
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_address:

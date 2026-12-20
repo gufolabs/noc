@@ -16,7 +16,7 @@ from collections.abc import Iterable
 from contextlib import suppress
 from hashlib import sha512
 from threading import Lock
-from typing import Any, Self
+from typing import Any, ClassVar, Self
 
 # Third-party modules
 import cachetools
@@ -49,6 +49,7 @@ from noc.core.etl.remotemappings import mappings
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_init, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.models.inputsources import InputSource
 from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
@@ -264,7 +265,9 @@ class ServiceDependency(EmbeddedDocument):
     ],
     delete=[("sa.ServiceInstance", "service")],
 )
-class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Service(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 500
+    _id_cache_ttl: ClassVar[int] = 60
     meta = {
         "collection": "services",
         "strict": False,
@@ -386,15 +389,9 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         ],
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=500, ttl=60)
     _id_bi_id_map_cache = cachetools.LFUCache(maxsize=10000)
     _instance_cache = cachetools.TTLCache(maxsize=500, ttl=60)
     _mapping_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> Service | None:
-        return Service.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_id_bi_id_map_cache)

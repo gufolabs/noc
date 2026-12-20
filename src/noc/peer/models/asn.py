@@ -24,6 +24,7 @@ from noc.core.gridvcs.manager import GridVCSField
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.main.models.label import Label
 from noc.project.models.project import Project
@@ -42,7 +43,7 @@ id_lock = Lock()
     check=[("peer.Peer", "local_asn"), ("peer.PeeringPoint", "local_as"), ("ip.Prefix", "asn")]
 )
 @on_save
-class AS(NOCModel):
+class AS(ModelByIdMixin, NOCModel):
     """
     Attributes:
         asn: ASN
@@ -110,16 +111,10 @@ class AS(NOCModel):
     )
     rpsl = GridVCSField("rpsl_as")
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _asn_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
     def __str__(self):
         return f"AS{int(self.asn)} ({self.description})"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> AS | None:
-        return AS.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_asn_cache, lock=id_lock)

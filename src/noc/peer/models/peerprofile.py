@@ -23,6 +23,7 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, PydanticField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.wf.models.workflow import Workflow
 
 id_lock = Lock()
@@ -44,7 +45,7 @@ DataItems = RootModel[list[ModelDataItem]]
 @on_init
 @change
 @on_delete_check(check=[("peer.Peer", "profile"), ("sa.ManagedObjectProfile", "bgppeer_profile")])
-class PeerProfile(NOCModel):
+class PeerProfile(ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -99,7 +100,6 @@ class PeerProfile(NOCModel):
         max_length=1,
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
 
@@ -108,11 +108,6 @@ class PeerProfile(NOCModel):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: int) -> PeerProfile | None:
-        return PeerProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

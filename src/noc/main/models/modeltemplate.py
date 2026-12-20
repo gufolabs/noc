@@ -10,11 +10,10 @@ from __future__ import annotations
 
 # Python modules
 import threading
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from django.db.models.fields import CharField, IntegerField
 from django.db.models.fields.related import ForeignKey
 from jinja2 import Template as Jinja2Template
@@ -33,6 +32,7 @@ from pydantic import BaseModel
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, DocumentReferenceField
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
@@ -247,7 +247,9 @@ class ParamFormItem(EmbeddedDocument):
 
 
 @on_delete_check(check=[("sa.ObjectDiscoveryRule", "default_template")])
-class ModelTemplate(Document):
+class ModelTemplate(DocumentByIdMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 100
+    _id_cache_ttl: ClassVar[int] = 120
     meta = {
         "collection": "modeltemplates",
         "strict": False,
@@ -285,16 +287,10 @@ class ModelTemplate(Document):
     # instances
     default_state: State = PlainReferenceField(State)
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=120)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=300)
 
     def __str__(self):
         return f"{self.name} ({self.type})"
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ModelTemplate | None:
-        return ModelTemplate.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

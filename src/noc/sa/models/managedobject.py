@@ -21,7 +21,7 @@ from contextlib import suppress
 from dataclasses import dataclass
 from itertools import chain
 from threading import Lock
-from typing import Any, Self
+from typing import Any, ClassVar, Self
 
 # Third-party modules
 import cachetools
@@ -57,7 +57,6 @@ from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
 from noc.core.cache.base import cache
-from noc.core.cache.decorator import cachedmethod
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change, get_datastreams
 from noc.core.change.policy import change_tracker
@@ -105,6 +104,7 @@ from noc.core.model.fields import (
     PydanticField,
 )
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -471,7 +471,7 @@ class ManagedObjectManager(Manager):
         ("peer.Peer", "managed_object"),
     ],
 )
-class ManagedObject(ModelBiSyncMixin, ModelCapsMixin, NOCModel):
+class ManagedObject(ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
     """
     Managed Object
 
@@ -993,7 +993,9 @@ class ManagedObject(ModelBiSyncMixin, ModelCapsMixin, NOCModel):
         ],
     )
 
-    _id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
+    _id_l2_key: ClassVar[str | None] = "managedobject-id-%s"
+    _id_l2_version: ClassVar[int] = MANAGEDOBJECT_CACHE_VERSION
+
     _mapping_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _e_labels_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     _neighbor_cache = cachetools.TTLCache(1000, ttl=300)
@@ -1026,23 +1028,6 @@ class ManagedObject(ModelBiSyncMixin, ModelCapsMixin, NOCModel):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachedmethod(
-        operator.attrgetter("_id_cache"),
-        key="managedobject-id-%s",
-        lock=lambda _: id_lock,
-        version=MANAGEDOBJECT_CACHE_VERSION,
-    )
-    def get_by_id(cls, oid: int) -> ManagedObject | None:
-        """
-        Get ManagedObject by id. Cache returned instance for future use.
-        Args:
-            oid: Managed Object's id
-        Returns:
-            ManagedObject instance
-        """
-        return ManagedObject.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_mapping_cache, lock=id_lock)
@@ -2328,11 +2313,9 @@ class ManagedObject(ModelBiSyncMixin, ModelCapsMixin, NOCModel):
 
     @classmethod
     def _reset_caches(cls, mo_id: int, credential: bool = False) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[f"managedobject-id-{mo_id}"]
+        cls.invalidate_id_cache(mo_id)
         with suppress(KeyError):
             del cls._e_labels_cache[mo_id]
-        cache.delete(f"managedobject-id-{mo_id}", version=MANAGEDOBJECT_CACHE_VERSION)
         if credential:
             cache.delete(f"cred-{mo_id}", version=CREDENTIAL_CACHE_VERSION)
 
@@ -3472,6 +3455,8 @@ class ManagedObjectStatus(NOCModel):
             # Sent outages
             oid, start, stop = out
             mo = ManagedObject.get_by_id(oid)
+            if mo is None:
+                continue
             svc.register_metrics(
                 "outages",
                 [

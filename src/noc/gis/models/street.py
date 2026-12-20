@@ -9,11 +9,9 @@
 from __future__ import annotations
 
 # Python modules
-from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
-import bson
-import cachetools
 from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
@@ -27,16 +25,17 @@ from mongoengine.fields import (
 from noc.core.comp import smart_text
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 
 from .division import Division
 
-id_lock = Lock()
-
 
 @on_delete_check(check=[("gis.Address", "street")])
-class Street(DocumentBiSyncMixin, Document):
+class Street(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 10000
+    _id_cache_ttl: ClassVar[int] = 60
     meta = {
         "collection": "streets",
         "strict": False,
@@ -58,13 +57,6 @@ class Street(DocumentBiSyncMixin, Document):
     remote_id = StringField()
     start_date = DateTimeField()
     end_date = DateTimeField()
-
-    _id_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | bson.ObjectId) -> Street | None:
-        return Street.objects.filter(id=oid).first()
 
     def __str__(self):
         if self.short_name:

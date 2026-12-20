@@ -12,13 +12,11 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterable
-from contextlib import suppress
 from functools import partial
 from threading import Lock
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import (
     BooleanField,
@@ -40,6 +38,7 @@ from noc.core.diagnostic.types import CtxItem, DiagnosticConfig
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
@@ -336,7 +335,7 @@ class AlarmStatusRule(EmbeddedDocument):
     check=[("sa.Service", "profile")],
     clean_lazy_labels="serviceprofile",
 )
-class ServiceProfile(DocumentBiSyncMixin, Document):
+class ServiceProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Attributes:
         status_transfer_policy: Configure Transfer status to dependencies
@@ -456,7 +455,6 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
     # Labels
     labels = ListField(StringField())
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _code_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _alarm_rule_cache = cachetools.TTLCache(50, ttl=120)
 
@@ -465,11 +463,6 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ServiceProfile | None:
-        return ServiceProfile.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)
@@ -643,8 +636,7 @@ class ServiceProfile(DocumentBiSyncMixin, Document):
 
     @classmethod
     def _reset_caches(cls, id) -> None:
-        with suppress(KeyError):
-            del cls._id_cache[cls, id]  # Key is (cls, id)
+        cls.invalidate_id_cache(id)
 
     def iter_configured_instances(self) -> Iterable[ServiceInstanceConfig]:
         """Get configuration"""

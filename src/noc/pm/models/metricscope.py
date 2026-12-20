@@ -13,11 +13,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
@@ -27,6 +26,7 @@ from noc.config import config
 from noc.core.clickhouse.error import ClickhouseError
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.main.models.label import Label
@@ -116,7 +116,9 @@ class LabelItem(EmbeddedDocument):
 
 @on_delete_check(check=[("pm.MetricType", "scope"), ("main.MetricStream", "scope")])
 @on_save
-class MetricScope(Document):
+class MetricScope(DocumentByIdMixin, Document):
+    _id_cache_maxsize: ClassVar[int] = 30
+    _id_cache_ttl: ClassVar[int] = 300
     meta = {
         "collection": "metricscopes",
         "strict": False,
@@ -137,16 +139,10 @@ class MetricScope(Document):
     labels = EmbeddedDocumentListField(LabelItem)
     enable_timedelta = BooleanField(default=False)
 
-    _id_cache = cachetools.TTLCache(maxsize=30, ttl=300)
     _table_cache = cachetools.TTLCache(maxsize=30, ttl=300)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> MetricScope | None:
-        return MetricScope.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_table_cache, lock=id_lock)

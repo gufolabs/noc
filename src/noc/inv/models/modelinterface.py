@@ -11,11 +11,10 @@ from __future__ import annotations
 # Python modules
 from pathlib import Path
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
@@ -30,6 +29,7 @@ from noc.core.adapters.base import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.copy import deep_copy
 from noc.core.escape import json_escape as q
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.path import safe_json_path
 from noc.core.validators import is_objectid
 
@@ -108,10 +108,13 @@ class ModelInterfaceAttr(EmbeddedDocument):
         return value
 
 
-class ModelInterface(Document):
+class ModelInterface(DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _id_cache_maxsize: ClassVar[int] = 100
+    _id_cache_ttl: ClassVar[int] = 10
 
     meta = {
         "collection": "modelinterfaces",
@@ -129,17 +132,11 @@ class ModelInterface(Document):
     attrs = EmbeddedDocumentListField(ModelInterfaceAttr)
     uuid = UUIDField(binary=True)
 
-    _id_cache = cachetools.TTLCache(100, 10)
     _name_cache = cachetools.TTLCache(100, 10)
     _attr_cache = cachetools.TTLCache(1000, 10)
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ModelInterface | None:
-        return ModelInterface.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

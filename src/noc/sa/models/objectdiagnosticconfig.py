@@ -18,7 +18,6 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from bson import ObjectId
 from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -40,6 +39,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig, DiagnosticState
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -116,7 +116,7 @@ class DiagnosticCheck(EmbeddedDocument):
         return r
 
 
-class ObjectDiagnosticConfig(DocumentBiSyncMixin, Document):
+class ObjectDiagnosticConfig(DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "objectdiagnosticconfigs",
         "strict": False,
@@ -156,7 +156,6 @@ class ObjectDiagnosticConfig(DocumentBiSyncMixin, Document):
     run_policy = StringField(choices=["F", "A"], default="A")
     run_order = StringField(choices=["S", "E"], default="S")  # On start, On End
 
-    _id_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _active_diagnostic_cache = cachetools.TTLCache(maxsize=10, ttl=600)
     _object_diagnostics_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
@@ -164,11 +163,6 @@ class ObjectDiagnosticConfig(DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    @cachetools.cached(_id_cache, lock=id_lock)
-    def get_by_id(cls, oid: str | ObjectId) -> ObjectDiagnosticConfig | None:
-        return ObjectDiagnosticConfig.objects.filter(id=oid).first()
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)
