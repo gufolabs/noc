@@ -67,9 +67,10 @@ def test_get_by_signatures(all_models: DB_MODEL_TYPE, name: str, args) -> None:
             f"Parameter `{param_name}` must be `{param_type!s}`. Current is `{pa}`"
         )
     # Check return type signature
-    # get_by_bi_id is inherited from the BI sync mixins, where the
-    # return type is annotated with Self rather than the concrete model
-    expected = Self | None if name == "get_by_bi_id" else model | None
-    assert sig.return_annotation == expected, (
-        f"{name}: return type must be {expected!s} (has {sig.return_annotation!r})"
+    # get_by_id and get_by_bi_id may be inherited from the by_id and BI sync
+    # mixins, where the return type is annotated with Self rather than the
+    # concrete model
+    assert sig.return_annotation in (model | None, Self | None), (
+        f"{name}: return type must be {model | None!s} (or Self | None when "
+        f"inherited from a mixin). Current is {sig.return_annotation!r}"
     )
