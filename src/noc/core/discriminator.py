@@ -207,7 +207,7 @@ class OduDiscriminator:
         Return Multiplex Limit
         Args:
             d: Payload
-        # :param d2: Container
+
         Returns:
             Result of return multiplex limit.
         """

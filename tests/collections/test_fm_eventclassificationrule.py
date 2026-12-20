@@ -36,10 +36,7 @@ MO_ID = 1
 
 
 def teardown_module(module=None):
-    """
-    Reset all helper caches when leaving module
-    :return:
-    """
+    """Reset all helper caches when leaving the module."""
     helper.teardown()
 
 
@@ -50,9 +47,10 @@ def event_class_rule(database, request):
 
 def iter_json_loader(urls):
     """
-    Iterate over collections and return list of (path, data) pairs
-    :param urls: List of pyfilesystem URLs
-    :return:
+    Yield (path, data) pairs from the given collection URLs.
+
+    Args:
+        urls: List of pyfilesystem URLs.
     """
     if not urls:
         urls = []

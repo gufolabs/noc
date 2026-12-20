@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test all models
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,10 +17,7 @@ def test_iter_model_id() -> None:
 
 
 def test_model_loading(model_ids: str) -> None:
-    """
-    Check model referred by id can be loaded
-    :return:
-    """
+    """Check that a model referred by id can be loaded."""
     model = get_model(model_ids)
     assert model is not None, f"Cannot load model {model_ids}"
 

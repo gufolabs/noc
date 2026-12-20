@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test inv.objectmodels collection
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -18,10 +18,7 @@ helper = CollectionTestHelper(ObjectModel)
 
 
 def teardown_module(module=None):
-    """
-    Reset all helper caches when leaving module
-    :return:
-    """
+    """Reset all helper caches when leaving the module."""
     helper.teardown()
 
 

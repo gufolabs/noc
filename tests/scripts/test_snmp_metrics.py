@@ -17,10 +17,7 @@ from noc.core.profile.names import mangle_profile_name
 
 
 def get_json_paths():
-    """
-    Get all JSON paths from snmp_metrics
-    :return:
-    """
+    """Get all JSON paths from the snmp_metrics profiles."""
     r = []
     metrics_dirs = []
     profiles_root = config.noc_base / "sa" / "profiles"

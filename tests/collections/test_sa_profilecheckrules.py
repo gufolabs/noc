@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Test sa.profilecheckrules collection
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -38,10 +38,7 @@ helper = PCRHelper(ProfileCheckRule)
 
 
 def teardown_module(module=None):
-    """
-    Reset all helper caches when leaving module
-    :return:
-    """
+    """Reset all helper caches when leaving the module."""
     helper.teardown()
 
 

@@ -7,7 +7,7 @@
 """Manage a bounded pool of threads for asynchronous task submission.
 
 Submitted callables run in worker threads, and their results or exceptions are
-delivered through :class:`asyncio.Future` instances.
+delivered through ``asyncio.Future`` instances.
 """
 
 # Python modules

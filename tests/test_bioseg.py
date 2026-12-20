@@ -116,10 +116,7 @@ def test_keep_trial() -> None:
     ],
 )
 def test_merge_policy(a_power, a_id, t_power, t_id, expected) -> None:
-    """
-    Test MERGE rule
-    :return:
-    """
+    """Check the MERGE rule."""
     # Mock segments
     attacker = NetworkSegment(id=a_id, name="attacker")
     target = NetworkSegment(id=t_id, name="target")

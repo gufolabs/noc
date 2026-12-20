@@ -1294,7 +1294,7 @@ class Config(BaseConfig):
         Get repository and customized paths for a repository-relative path.
 
         The repository-relative path can be supplied as one path or as multiple
-        components, which are joined using :func:`os.path.join`. The returned
+        components, which are joined using ``os.path.join()``. The returned
         paths always include the repository path. If the corresponding path
         exists in the custom directory, it is included as well.
 
@@ -1304,7 +1304,7 @@ class Config(BaseConfig):
 
         Args:
             *args: Zero or more string path components, in the order expected
-                by :func:`os.path.join`. These form the path relative to the
+                by ``os.path.join()``. These form the path relative to the
                 repository root and, when configured, the custom root. When
                 omitted, the repository root is used.
             prefer_custom: If ``True``, return an existing custom path before

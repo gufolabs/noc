@@ -66,7 +66,7 @@ def dict_hash_int(d: dict[str, Any]) -> int:
 def dict_hash_int_args(**kwargs: Any) -> int:
     """Calculate deterministic integer hash for keyword arguments.
 
-    This is a convenience wrapper around :func:`dict_hash_int`.
+    This is a convenience wrapper around ``dict_hash_int()``.
 
     Args:
         **kwargs: Values to include in the hash calculation.

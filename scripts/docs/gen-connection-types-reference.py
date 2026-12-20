@@ -186,11 +186,7 @@ rx_split_alnum = re.compile(r"(\d+|[^0-9]+)")
 
 
 def _iter_split_alnum(s: str) -> Iterable[str]:
-    """
-    Iterator yielding alphabetic and numeric sections if string
-
-    :return:
-    """
+    """Yield the alphabetic and numeric sections of a string."""
     for match in rx_split_alnum.finditer(s):
         yield match.group(0)
 

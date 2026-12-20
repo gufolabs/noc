@@ -45,7 +45,7 @@ class BaseLoader:
         Args:
             module_name: Fully qualified name of the module to inspect.
             base_cls: Base class that the candidate must inherit from.
-            name: Object name passed to :meth:`is_valid_class`.
+            name: Object name passed to ``is_valid_class()``.
 
         Returns:
             The first valid class found, or ``None`` if loading fails or the
@@ -70,7 +70,7 @@ class BaseLoader:
         """Check whether a discovered class should be returned.
 
         Args:
-            kls: Candidate class discovered by :meth:`find_class`.
+            kls: Candidate class discovered by ``find_class()``.
             name: Object name requested by the caller.
 
         Returns:

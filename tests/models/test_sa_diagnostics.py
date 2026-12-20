@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # sa.ManagedObject diagnostics tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -51,10 +51,7 @@ class Object:
         }
 
     def iter_diagnostic_configs(self):
-        """
-        Iterate over object diagnostics
-        :return:
-        """
+        """Iterate over object diagnostics."""
         yield DiagnosticConfig(diagnostic="D1")
         yield DiagnosticConfig(diagnostic="D2")
         yield DiagnosticConfig(

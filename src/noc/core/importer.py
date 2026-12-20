@@ -34,7 +34,7 @@ class NOCLoader(importlib.abc.Loader):
     """
     Base loader for NOC-specific module namespaces.
 
-    Subclasses must implement :meth:`get_source`.
+    Subclasses must implement ``get_source()``.
 
     The loader follows PEP 451 import protocol and uses ``exec_module()``
     for module initialization.

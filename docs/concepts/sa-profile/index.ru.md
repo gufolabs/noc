@@ -111,7 +111,7 @@
     
     :term:`Интерфейс SA` - это специальная сущность NOC'а, предназначенная для обеспечение взаимодействия между компонентами. 
 
-Интерфейсы `SA` расположены в директории `sa/interfaces`. Они доступны для указания скриптов профиля. 
+Интерфейсы определены в пакете `noc.core.interface`, готовые интерфейсы скриптов находятся в `noc.core.adapters` (например, `noc.core.adapters.get_version`). Они доступны для указания в скриптах профиля. 
 Есть возможность определять собственные интерфейсы через [Custom](../../custom/index.md)
 
 В *Интерфейсе SA* описывается структура данных передаваемая и возвращаемая скриптом. Передаваемая - это параметры скрипта, а возвращаемая, результат работы. Описывается:
@@ -121,25 +121,40 @@
 * Значения по умолчанию
 * Обязательность поля
 
-Если данные не прошли проверку поднимется исключение. В качестве примера возьмём интерфейс `noc.sa.interfaces.igetversion.IGetVersion`
+Если данные не прошли проверку поднимется исключение. В качестве примера возьмём интерфейс `noc.core.adapters.get_version.IGetVersion`
 
-::: noc.sa.interfaces.igetversion:IGetVersion
-    selection:
-        docstring_style: restructured-text
-        members: true
-    rendering:
-        heading_level: 4
-        show_source: true
-        show_root_heading: true
-        show_if_no_docstring: true
-        show_signature_annotations: true
+```python
+class GetVersion(TypedDict, total=False):
+    """Script result: device identity and software version.
+
+    Attributes:
+        vendor: Vendor name, e.g. "Cisco"
+        platform: Platform/model name, e.g. "IOSv"
+        version: Software version string
+        image: System image filename
+        attributes: Vendor-specific data (serial number, uptime, etc.)
+    """
+
+    vendor: Required[str]
+    platform: Required[str]
+    version: Required[str]
+    image: NotRequired[str]
+    attributes: NotRequired[dict[str, object]]
+
+
+class IGetVersion(BaseInterface):
+    """Device version information."""
+
+    returns = GetVersion
+```
 
 Описание достаточно наглядно показывает какой результат ожидать от скрипта. 
 В данном случае, для успешной передачи нам необходимо сформировать словарь (`dict`) с ключами:
 
-* `vendor` - текстовое поле `StringParameter()`
-* `version` - текстовое поле `StringParameter()`
-* `platform` - текстовое поле `StringParameter()` 
+* `vendor` - текстовое поле, обязательно
+* `platform` - текстовое поле, обязательно
+* `version` - текстовое поле, обязательно
+* `image` (необязательный параметр) - текстовое поле с именем системного образа
 * `attributes` (необязательный параметр) - Словарь, при этом список ключей не ограничен. Это означает, что разработчик может самостоятельно выбрать что в нём передавать.
 
 Итог выглядит как-то так:
@@ -149,9 +164,9 @@
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
+    "image": "image.bin",
     "attributes":
                 {
-                "image": "image.bin",
                 "type": "type1",
                 "count": 2
                 }
@@ -165,17 +180,19 @@ r = {
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
-    "attributes": {"image": "image.bin", "type": "type1", "count": 2},
+    "image": "image.bin",
+    "attributes": {"type": "type1", "count": 2},
 }
 
-from noc.sa.interfaces.igetversion import IGetVersion
+from noc.core.adapters.get_version import IGetVersion
 
 IGetVersion().clean_result(r)
 {
     "vendor": "Cisco",
     "version": "12.4(5)",
     "platform": "IOS",
-    "attributes": {"image": "image.bin", "type": "type1", "count": 2},
+    "image": "image.bin",
+    "attributes": {"type": "type1", "count": 2},
 }
 ```
 
@@ -309,31 +326,23 @@ class Profile(BaseProfile):
 
 ## Базовый класс профиля
 
-::: noc.core.profile.base:BaseProfile
-    selection:
-        docstring_style: restructured-text
-        filters:
-          - "!add_script_method"
-          - "!initialize"
-          - "!get_telnet_naws"
-          - "!allow_cli_session"
-          - "!send_backspaces"
-          - "!get_config_tokenizer"
-          - "!get_config_normalizer"
-          - "!get_confdb_defaults"
-          - "!iter_config_applicators"
-          - "!iter_collators"
-          - "!get_http_request_middleware"
-          - "!get_snmp_display_hints"
-          - "!get_snmp_response_parser"
-          - "!has_confdb_support"
-          - "!_get_patterns"
-          - "!_get_rogue_chars_cleaners"
-          - "!get_snmp_rate_limit"
-          - "!cleaned_input"
-    rendering:
-        heading_level: 3
-        show_source: false
-        show_category_heading: true
-        show_root_toc_entry: false
-        members_order: "source"
+```python
+class BaseProfile(metaclass=BaseProfileMetaclass):
+    """Equipment profile. Contains all equipment personality and specific."""
+
+    name: str | None = None
+
+    pattern_prompt: ClassVar[bytes] = rb"^\S*[>#]"
+    pattern_more: ClassVar[list[tuple[bytes, bytes]]] = [(rb"^---MORE---", b"\n")]
+    pattern_syntax_error: ClassVar[bytes | None] = None
+
+    command_disable_pager = None
+    command_enter_config = None
+    command_leave_config = None
+    command_save_config = None
+    command_exit = None
+    rogue_chars = [b"\r"]
+
+    snmp_metrics_get_chunk = 15
+    snmp_metrics_get_timeout = 3
+```
