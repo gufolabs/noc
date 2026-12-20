@@ -255,31 +255,30 @@ class PolusParam:
     def from_code(cls, name, value, description: str | None = None, **kwargs) -> Self:
         """
         Parse param code
-
-        >>> PolusParam.from_code("FAN1SrNumber", 0000)
-        Param(name='SrNumber', value=0, prefix='FAN1', description=None)
-        >>> PolusParam.from_code("FAN1State", 0)
-        Param(name='State', value=0, prefix='FAN1', description=None)
-        >>> PolusParam.from_code("DiskSpace", 0)
-        Param(name='DiskSpace', value=0, prefix=None, description=None)
-        >>> PolusParam.from_code("ClOutSetAtt", 0)
-        Param(name='SetAtt', value=0, prefix='ClOut', description=None)
-        >>> PolusParam.from_code("ptDirInCat", 0)
-        Param(name='Cat', value=0, prefix='DirIn', description=None)
-        >>> PolusParam.from_code("Cl_1_SetState", 0)
-        Param(name='SetState', value=0, prefix='Cl_1', description=None)
-        >>> PolusParam.from_code("Cl_1_SetState", 0).port
-        'Cl_1'
-        >>> PolusParam.from_code("ptDirInCat", 0).port
-        'DirIn'
-        >>> PolusParam.from_code("SetFactory", 0).port
-
-        >>> PolusParam.from_code("Cl_2_QSFP28_Lane_3_RxPwr", -2).channel
-        '3'
-        >>> PolusParam.from_code("Cl_2_QSFP28_Lane_3_RxPwr", -2).component
-        'XCVR'
+        Examples:
+            PolusParam.from_code("FAN1SrNumber", 0)
+            -> PolusParam(name='FAN1SrNumber', value=0, code='SrNumber', prefix='FAN1', description=None)
+            PolusParam.from_code("FAN1State", 0)
+            -> PolusParam(name='FAN1State', value=0, code='State', prefix='FAN1', description=None)
+            PolusParam.from_code("DiskSpace", 0)
+            -> PolusParam(name='DiskSpace', value=0, code='DiskSpace', prefix=None, description=None)
+            PolusParam.from_code("ClOutSetAtt", 0)
+            -> PolusParam(name='ClOutSetAtt', value=0, code='SetAtt', prefix='ClOut', description=None)
+            PolusParam.from_code("ptDirInCat", 0)
+            -> PolusParam(name='ptDirInCat', value=0, code='Cat', prefix='DirIn', description=None)
+            PolusParam.from_code("Cl_1_SetState", 0)
+            -> PolusParam(name='Cl_1_SetState', value=0, code='SetState', prefix='Cl_1', description=None)
+            PolusParam.from_code("Cl_1_SetState", 0).port -> 'Cl_1'
+            PolusParam.from_code("ptDirInCat", 0).port -> 'ptDirIn'
+            PolusParam.from_code("SetFactory", 0).port -> None
+            PolusParam.from_code("Cl_2_QSFP28_Lane_3_RxPwr", -2).channel -> None
+            PolusParam.from_code("Cl_2_QSFP28_Lane_3_RxPwr", -2).component -> 'Cl_2'
         """
-        name, value, description = name.strip(), value.strip(), description.strip()
+        name = name.strip()
+        if isinstance(value, str):
+            value = value.strip()
+        if description is not None:
+            description = description.strip()
 
         if name.endswith("Max") or name.endswith("Min"):
             # Threshold param

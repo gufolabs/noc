@@ -339,6 +339,7 @@ def test_xml_to_table(config: list[str], expected: list[dict[str, str]]) -> None
         ([1, 2, 3], "1-3"),
         ([1, 2, 3, 5], "1-3,5"),
         ([1, 2, 3, 5, 6, 7], "1-3,5-7"),
+        ([1, 3, 5], "1,3,5"),
         (range(1, 4001), "1-4000"),
     ],
 )
@@ -352,6 +353,8 @@ def test_list_to_ranges(config, expected: str) -> None:
         ("1", [1]),
         ("1, 2", [1, 2]),
         ("1, 10-12", [1, 10, 11, 12]),
+        ("1,10-12", [1, 10, 11, 12]),
+        ("1,10 to 12", [1, 10, 11, 12]),
         ("1, 10-12, 15, 17-19", [1, 10, 11, 12, 15, 17, 18, 19]),
     ],
 )
@@ -398,6 +401,14 @@ def test_indent(config: str, expected: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("config", "n", "expected"),
+    [("foo\nbar", 2, "  foo\n  bar"), ("foo\nbar", 4, "    foo\n    bar")],
+)
+def test_indent_multispace(config: str, n: int, expected: str) -> None:
+    assert indent(config, n=n) == expected
+
+
+@pytest.mark.parametrize(
     ("config", "expected"),
     [
         ("Fa 0/1", ["Fa ", 0, "/", 1]),
@@ -422,6 +433,11 @@ def test_split_alnum(config: str, expected: list[int | str]) -> None:
 )
 def test_alnum_key(input: str, expected: str) -> None:
     assert alnum_key(input) == expected
+
+
+def test_alnum_key_ordering() -> None:
+    """Numeric segments compare numerically: 10 sorts after 2."""
+    assert sorted(("ge-1/0/10", "ge-1/0/2"), key=alnum_key) == ["ge-1/0/2", "ge-1/0/10"]
 
 
 @pytest.mark.parametrize(
@@ -468,7 +484,15 @@ def test_clean_number(config: str, expected: str) -> None:
 
 @pytest.mark.parametrize(
     ("config", "expected"),
-    [(None, "None"), ("s", "******"), ("sssssss", "s******s"), ("1", "******"), ([1, 2], "******")],
+    [
+        (None, "None"),
+        ("s", "******"),
+        ("x", "******"),
+        ("secret", "s******t"),
+        ("sssssss", "s******s"),
+        ("1", "******"),
+        ([1, 2], "******"),
+    ],
 )
 def test_safe_shadow(config, expected: str) -> None:
     assert safe_shadow(config) == expected

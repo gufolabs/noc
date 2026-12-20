@@ -88,26 +88,23 @@ class BERDecoder:
     }
 
     def parse_int(self, msg: bytes) -> int:
-        """
-        >>> BERDecoder().parse_int('')
-        0
-        >>> BERDecoder().parse_int('\\x00')
-        0
-        >>> BERDecoder().parse_int('\\x01')
-        1
-        >>> BERDecoder().parse_int('\\x7f')
-        127
-        >>> BERDecoder().parse_int('\\x00\\x80')
-        128
-        >>> BERDecoder().parse_int('\\x01\\x00')
-        256
-        >>> BERDecoder().parse_int('\\x80')
-        -128
-        >>> BERDecoder().parse_int('\\xff\\x7f')
-        -129
+        """Decode a BER-encoded integer from a bytes payload.
+
+        Examples of accepted encodings:
+            b"" -> 0
+            b"\\x00" -> 0
+            b"\\x01" -> 1
+            b"\\x7f" -> 127
+            b"\\x00\\x80" -> 128
+            b"\\x01\\x00" -> 256
+            b"\\x80" -> -128
+            b"\\xff\\x7f" -> -129
+
+        Args:
+            msg: BER-encoded integer payload.
 
         Returns:
-            integer
+            Decoded integer.
         """
         if not msg:
             return 0
@@ -194,9 +191,16 @@ class BERDecoder:
         return f"{int(msg[0])}.{int(msg[1])}.{int(msg[2])}.{int(msg[3])}"
 
     def parse_p_oid(self, msg: bytes) -> str:
-        """
-        >>> BERDecoder().parse_p_oid("+\\x06\\x01\\x02\\x01\\x01\\x05\\x00")
-        "1.3.6.1.2.1.1.5.0"
+        """Decode a BER-encoded object identifier from a bytes payload.
+
+        Example:
+            b"+\\x06\\x01\\x02\\x01\\x01\\x05\\x00" -> "1.3.6.1.2.1.1.5.0"
+
+        Args:
+            msg: BER-encoded OID payload.
+
+        Returns:
+            Dotted-decimal OID string.
         """
         self.last_oid = smart_text(parse_p_oid(msg))
         return self.last_oid
@@ -362,16 +366,12 @@ class BEREncoder:
         return self.struct_BB.pack(t, 0x80 | len(ll)) + ll + data
 
     def encode_octet_string(self, data):
-        """
-        >>> BEREncoder().encode_octet_string("test")
-        '\\x04\\x04test'
-        >>> BEREncoder().encode_octet_string("public")
-        '\\x04\\x06public'
-        >>> BEREncoder().encode_octet_string("")
-        '\\x04\\x00'
+        """Encode data as a BER octet string.
 
-        Returns:
-            Result of >>> berencoder().encode_octet_string("test").
+        Examples:
+            "test" -> b"\\x04\\x04test"
+            "public" -> b"\\x04\\x06public"
+            "" -> b"\\x04\\x00"
         """
         return self.encode_tlv(4, True, data)
 
@@ -386,21 +386,16 @@ class BEREncoder:
         return self.encode_tlv(0x80 + tag, False, data)
 
     def encode_int(self, data):
-        """
-        >>> BEREncoder().encode_int(0)
-        '\\x02\\x01\\x00'
-        >>> BEREncoder().encode_int(1)
-        '\\x02\\x01\\x01'
-        >>> BEREncoder().encode_int(127)
-        '\\x02\\x01\\x7f'
-        >>> BEREncoder().encode_int(128)
-        '\\x02\\x02\\x00\\x80'
-        >>> BEREncoder().encode_int(256)
-        '\\x02\\x02\\x01\\x00'
-        >>> BEREncoder().encode_int(-128)
-        '\\x02\\x01\\x80'
-        >>> BEREncoder().encode_int(-129)
-        '\\x02\\x02\\xff\\x7f'
+        """Encode an integer as a BER two's-complement integer.
+
+        Examples:
+            0 -> b"\\x02\\x01\\x00"
+            1 -> b"\\x02\\x01\\x01"
+            127 -> b"\\x02\\x01\\x7f"
+            128 -> b"\\x02\\x02\\x00\\x80"
+            256 -> b"\\x02\\x02\\x01\\x00"
+            -128 -> b"\\x02\\x01\\x80"
+            -129 -> b"\\x02\\x02\\xff\\x7f"
         """
         if data == 0:
             return b"\x02\x01\x00"
@@ -420,22 +415,15 @@ class BEREncoder:
         return self.encode_tlv(2, True, r)
 
     def encode_real(self, data):
-        """
-        >>> BEREncoder().encode_real(float("+inf"))
-        '\\t\\x01@'
-        >>> BEREncoder().encode_real(float("-inf"))
-        '\\t\\x01A'
-        >>> BEREncoder().encode_real(float("nan"))
-        '\\t\\x01B'
-        >>> BEREncoder().encode_real(float("-0"))
-        '\\t\\x01C'
-        >>> BEREncoder().encode_real(float("1"))
-        '\\t\\x080x031E+0'
-        >>> BEREncoder().encode_real(float("1.5"))
-        '\\t\\t0x0315E-1'
+        """Encode a real number as a BER decimal real.
 
-        Returns:
-            Result of >>> berencoder().encode_real(float("+inf")).
+        Examples:
+            float("+inf") -> b"\\t\\x01@"
+            float("-inf") -> b"\\t\\x01A"
+            float("nan") -> b"\\t\\x01B"
+            float("-0") -> b"\\t\\x01C"
+            1.0 -> b"\\t\\x080x031E+0"
+            1.5 -> b"\\t\\t0x0315E-1"
         """
         if data == self.INF:
             return self.encode_tlv(9, True, "\x40")
@@ -466,12 +454,10 @@ class BEREncoder:
         return b"\x05\x00"
 
     def encode_oid(self, data: str) -> bytes:
-        """
-        >>> BEREncoder().encode_oid("1.3.6.1.2.1.1.5.0")
-        '\\x06\\x08+\\x06\\x01\\x02\\x01\\x01\\x05\\x00'
+        """Encode a dotted-decimal OID string as a BER object identifier.
 
-        Returns:
-            Result of >>> berencoder().encode_oid("1.3.6.1.2.1.1.5.0").
+        Example:
+            "1.3.6.1.2.1.1.5.0" -> b"\\x06\\x08+\\x06\\x01\\x02\\x01\\x01\\x05\\x00"
         """
         return encode_oid(smart_bytes(data))
 

@@ -88,10 +88,9 @@ class EltexMES24xxProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1")
-        'Gi 1/0/1'
-        >>> EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1?")
-        'Gi 1/0/1'
+        Examples:
+            EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1") -> 'Gi 1/0/1'
+            EltexMES24xxProfile().convert_interface_name_cisco("gi1/0/1?") -> 'Gi 1/0/1'
         """
         if s.startswith("Slot"):
             # @todo InterfaceType check needed

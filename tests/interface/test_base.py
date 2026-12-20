@@ -34,6 +34,7 @@ from noc.core.interface.parameter import (
     NoneParameter,
     ObjectIdParameter,
     OIDParameter,
+    ORParameter,
     PrefixParameter,
     RDParameter,
     REParameter,
@@ -535,10 +536,29 @@ def test_oid_parameter_error(raw: str, config) -> None:
         ("10.10.10.10:10", {}, "10.10.10.10:10"),
         ("100000:500", {}, "100000:500"),
         ("100000L:100", {}, "100000:100"),
+        ("15.37977:999", {}, "1021017:999"),
     ],
 )
 def test_rd_parameter(raw: str, config, expected: str) -> None:
     assert RDParameter(**config).clean(raw) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [(10, 10), ("192.168.1.1", "192.168.1.1")],
+)
+def test_or_parameter(raw, expected) -> None:
+    assert ORParameter(IntParameter(), IPv4Parameter()).clean(raw) == expected
+
+
+def test_or_parameter_error() -> None:
+    with pytest.raises(ValueError):
+        ORParameter(IntParameter(), IPv4Parameter()).clean("xxx")
+
+
+def test_or_parameter_optional_none() -> None:
+    p = IntParameter(required=False) | IPv4Parameter(required=False)
+    assert p.clean(None) is None
 
 
 @pytest.mark.parametrize(

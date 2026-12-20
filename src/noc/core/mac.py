@@ -28,45 +28,28 @@ INPUT_TYPES = int | bytes | str
 
 
 class MAC(str):
-    """
-    MAC address validation and conversion class
+    """MAC address validation and conversion class.
 
-    >>> MAC("1234.5678.9ABC")
-    '12:34:56:78:9A:BC'
-    >>> MAC("1234.5678.9abc")
-    '12:34:56:78:9A:BC'
-    >>> MAC("0112.3456.789a.bc")
-    '12:34:56:78:9A:BC'
-    >>> MAC("1234.5678.9abc.def0")
-    Traceback (most recent call last):
-        ...
-    ValueError: Invalid MAC: '1234.5678.9abc.def0'
-    >>> MAC("12:34:56:78:9A:BC")
-    '12:34:56:78:9A:BC'
-    >>> MAC("12-34-56-78-9A-BC")
-    '12:34:56:78:9A:BC'
-    >>> MAC("0:13:46:50:87:5")
-    '00:13:46:50:87:05'
-    >>> MAC("123456-789abc")
-    '12:34:56:78:9A:BC'
-    >>> MAC("12-34-56-78-9A-BC-DE")   #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: Invalid MAC: '12:34:56:78:9A:BC:DE'
-    >>> MAC("AB-CD-EF-GH-HJ-KL")   #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: Invalid MAC: 'AB:CD:EF:GH:HJ:KL'
-    >>> MAC("aabb-ccdd-eeff")
-    'AA:BB:CC:DD:EE:FF'
-    >>> MAC("aabbccddeeff")
-    'AA:BB:CC:DD:EE:FF'
-    >>> MAC("AABBCCDDEEFF")
-    'AA:BB:CC:DD:EE:FF'
-    >>> MAC(0xAABBCCDDEEFF)
-    'AA:BB:CC:DD:EE:FF'
-    >>> MAC("AABBCCDDEEFF") + " -- " + MAC("0011.2233.4455")
-    'AA:BB:CC:DD:EE:FF -- 00:11:22:33:44:55'
+    The value is always normalized to the uppercase colon-separated form
+    ``HH:HH:HH:HH:HH:HH``.
+
+    Examples of accepted formats:
+        - Cisco: ``"1234.5678.9ABC"`` -> ``"12:34:56:78:9A:BC"``
+        - Cisco media: ``"0112.3456.789a.bc"`` -> ``"12:34:56:78:9A:BC"``
+        - Colon-separated (octets may be shortened): ``"0:13:46:50:87:5"``
+          -> ``"00:13:46:50:87:05"``
+        - HP: ``"123456-789abc"`` -> ``"12:34:56:78:9A:BC"``
+        - Dash-separated: ``"12-34-56-78-9A-BC"`` -> ``"12:34:56:78:9A:BC"``
+        - Unseparated: ``"aabbccddeeff"`` -> ``"AA:BB:CC:DD:EE:FF"``
+        - Integer: ``0xAABBCCDDEEFF`` -> ``"AA:BB:CC:DD:EE:FF"``
+        - Bytes: ``b"\xe0\xd9\xe3:\x07\xc0"`` -> ``"E0:D9:E3:3A:07:C0"``
+
+    Invalid input, such as ``"12-34-56-78-9A-BC-DE"`` or
+    ``"AB-CD-EF-GH-HJ-KL"``, raises ``ValueError``.
+
+    Being a ``str`` subclass, instances support string operations:
+    ``MAC("AABBCCDDEEFF") + " -- " + MAC("0011.2233.4455")`` yields
+    ``"AA:BB:CC:DD:EE:FF -- 00:11:22:33:44:55"``.
     """
 
     __slots__ = ()
@@ -125,32 +108,28 @@ class MAC(str):
         return qm("".join(r))
 
     def to_cisco(self) -> str:
-        """
-        Convert to Cisco-like format
+        """Convert to Cisco-like format.
 
-        >>> MAC("AA:BB:CC:DD:EE:FF").to_cisco()
-        'aabb.ccdd.eeff'
+        Example:
+            MAC("AA:BB:CC:DD:EE:FF").to_cisco() -> "aabb.ccdd.eeff"
         """
         r = self.lower().replace(":", "")
         return f"{r[:4]}.{r[4:8]}.{r[8:]}"
 
     def shift(self, count: int) -> str:
-        """
-        Return shifted MAC address
+        """Return shifted MAC address.
 
-        >>> MAC("AA:BB:CC:DD:EE:FF").shift(0)
-        'AA:BB:CC:DD:EE:FF'
-        >>> MAC("AA:BB:CC:DD:EE:FF").shift(1)
-        'AA:BB:CC:DD:EF:00'
-        >>> MAC("AA:BB:CC:DD:EE:FF").shift(256)
-        'AA:BB:CC:DD:EF:FF'
-        >>> MAC("AA:BB:CC:DD:EE:FF").shift(257)
-        'AA:BB:CC:DD:F0:00'
-        >>> MAC("AA:BB:CC:DD:EE:FF").shift(4096)
-        'AA:BB:CC:DD:FE:FF'
+        Examples:
+            MAC("AA:BB:CC:DD:EE:FF").shift(0) -> "AA:BB:CC:DD:EE:FF"
+            MAC("AA:BB:CC:DD:EE:FF").shift(1) -> "AA:BB:CC:DD:EF:00"
+            MAC("AA:BB:CC:DD:EE:FF").shift(256) -> "AA:BB:CC:DD:EF:FF"
+            MAC("AA:BB:CC:DD:EE:FF").shift(4096) -> "AA:BB:CC:DD:FE:FF"
+
+        Args:
+            count: Number of addresses to shift by.
 
         Returns:
-            Result of return shifted mac address.
+            Shifted MAC address in the colon-separated form.
         """
         # Convert to 64-bit integer
         v = 0

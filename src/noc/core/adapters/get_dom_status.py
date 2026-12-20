@@ -41,10 +41,11 @@ class IGetDOMStatus(BaseInterface):
     """
     Get Digital Optical Monitoring status
 
-    >>> IGetDOMStatus().clean_result([{"interface": "Gi 0/1",\
-                                       "optical_tx_dbm": "-2.5",\
-                                       "optical_rx_dbm": None}])
-    [{'interface': 'Gi 0/1', 'optical_rx_dbm': None, 'optical_tx_dbm': -2.5}]
+    Examples:
+        data = [{"interface": "Gi 0/1", "optical_tx_dbm": "-2.5",
+                 "optical_rx_dbm": None}]
+        IGetDOMStatus().clean_result(data)
+        -> [{"interface": "Gi 0/1", "optical_tx_dbm": -2.5}]
     """
 
     interface = InterfaceNameParameter(required=False)

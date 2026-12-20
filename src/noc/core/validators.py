@@ -34,17 +34,13 @@ rx_objectid = re.compile(r"^[0-9a-f]{24}$")
 # Validators returning boolean
 #
 def is_int(v: str | float | None) -> bool:
-    """
-    Check for valid integer
+    """Check for a valid integer.
 
-    >>> is_int(10)
-    True
-    >>> is_int("10")
-    True
-    >>> is_int("Ten")
-    False
-    >>> is_int(None)
-    False
+    Accepts integers and integer strings. Examples:
+        is_int(10) -> True
+        is_int("10") -> True
+        is_int("Ten") -> False
+        is_int(None) -> False
     """
     try:
         v = int(v)
@@ -56,19 +52,14 @@ def is_int(v: str | float | None) -> bool:
 
 
 def is_float(v: str | float | None) -> bool:
-    """
-    Check for valid float
+    """Check for a valid float.
 
-    >>> is_float(10)
-    True
-    >>> is_float(10.2)
-    True
-    >>> is_float("10.2")
-    True
-    >>> is_float("Ten")
-    False
-    >>> is_float(None)
-    False
+    Accepts numbers and numeric strings. Examples:
+        is_float(10) -> True
+        is_float(10.2) -> True
+        is_float("10.2") -> True
+        is_float("Ten") -> False
+        is_float(None) -> False
     """
     try:
         v = float(v)
@@ -80,15 +71,12 @@ def is_float(v: str | float | None) -> bool:
 
 
 def is_asn(v: str | int) -> bool:
-    """
-    Check value is valid 2-byte or 4-byte autonomous system number
+    """Check value is a valid 2-byte or 4-byte autonomous system number.
 
-    >>> is_asn(100)
-    True
-    >>> is_asn(100000)
-    True
-    >>> is_asn(-1)
-    False
+    Examples:
+        is_asn(100) -> True
+        is_asn(100000) -> True
+        is_asn(-1) -> False
     """
     try:
         v = int(v)
@@ -98,21 +86,15 @@ def is_asn(v: str | int) -> bool:
 
 
 def is_ipv4(v: str) -> bool:
-    """
-    Check value is valid IPv4 address
+    """Check value is a valid IPv4 address.
 
-    >>> is_ipv4("192.168.0.1")
-    True
-    >>> is_ipv4("192.168.0")
-    False
-    >>> is_ipv4("192.168.0.1.1")
-    False
-    >>> is_ipv4("192.168.1.256")
-    False
-    >>> is_ipv4("192.168.a.250")
-    False
-    >>> is_ipv4("11.24.0.09")
-    False
+    Examples:
+        is_ipv4("192.168.0.1") -> True
+        is_ipv4("192.168.0") -> False
+        is_ipv4("192.168.0.1.1") -> False
+        is_ipv4("192.168.1.256") -> False
+        is_ipv4("192.168.a.250") -> False
+        is_ipv4("11.24.0.09") -> False
     """
     X = v.split(".")
     if len(X) != 4:
@@ -124,33 +106,19 @@ def is_ipv4(v: str) -> bool:
 
 
 def is_ipv6(v: str) -> bool:
-    """
-    Check value is valid IPv6 address
+    """Check value is a valid IPv6 address.
 
-    >>> is_ipv6("::")
-    True
-    >>> is_ipv6("::1")
-    True
-    >>> is_ipv6("2001:db8::")
-    True
-    >>> is_ipv6("2001:db8:0000:0000:6232:6400::")
-    True
-    >>> is_ipv6("::ffff:192.168.0.1")
-    True
-    >>> is_ipv6("::ffff:192.168.0.256")
-    False
-    >>> is_ipv6("fe80::226:b0ff:fef7:c48c")
-    True
-    >>> is_ipv6("0:1:2:3:4:5:6:7:8")
-    False
-    >>> is_ipv6("0:1:2")
-    False
-    >>> is_ipv6("::g")
-    False
-    >>> is_ipv6("100:0:")
-    False
-    >>> is_ipv6("2a00:1118:f00f:fffe:c143:3284:1000::")
-    True
+    Accepts the full, compressed (``::``) and IPv4-mapped forms.
+    Examples:
+        is_ipv6("::") -> True
+        is_ipv6("::1") -> True
+        is_ipv6("2001:db8::") -> True
+        is_ipv6("2001:db8:0000:0000:6232:6400::") -> True
+        is_ipv6("::ffff:192.168.0.1") -> True
+        is_ipv6("::ffff:192.168.0.256") -> False
+        is_ipv6("fe80::226:b0ff:fef7:c48c") -> True
+        is_ipv6("0:1:2:3:4:5:6:7:8") -> False
+        is_ipv6("::g") -> False
     """
     if v == "::":
         return True
@@ -193,21 +161,15 @@ def is_ipv6(v: str) -> bool:
 
 
 def is_ipv4_prefix(v: str) -> bool:
-    """
-    Check value is valid IPv4 prefix
+    """Check value is a valid IPv4 prefix.
 
-    >>> is_ipv4_prefix("192.168.0.0")
-    False
-    >>> is_ipv4_prefix("192.168.0.0/16")
-    True
-    >>> is_ipv4_prefix("192.168.256.0/24")
-    False
-    >>> is_ipv4_prefix("192.168.0.0/g")
-    False
-    >>> is_ipv4_prefix("192.168.0.0/-1")
-    False
-    >>> is_ipv4_prefix("192.168.0.0/33")
-    False
+    Examples:
+        is_ipv4_prefix("192.168.0.0") -> False
+        is_ipv4_prefix("192.168.0.0/16") -> True
+        is_ipv4_prefix("192.168.256.0/24") -> False
+        is_ipv4_prefix("192.168.0.0/g") -> False
+        is_ipv4_prefix("192.168.0.0/-1") -> False
+        is_ipv4_prefix("192.168.0.0/33") -> False
     """
     x = v.split("/")
     if len(x) != 2:
@@ -225,21 +187,15 @@ is_cidr = is_ipv4_prefix
 
 
 def is_ipv6_prefix(v: str) -> bool:
-    """
-    Check value is valid IPv6 prefix
+    """Check value is a valid IPv6 prefix.
 
-    >>> is_ipv6_prefix("1::/32")
-    True
-    >>> is_ipv6_prefix("1::/-1")
-    False
-    >>> is_ipv6_prefix("1::/129")
-    False
-    >>> is_ipv6_prefix("1::/1/2")
-    False
-    >>> is_ipv6_prefix("1::/g")
-    False
-    >>> is_ipv6_prefix("192.168.0.0/32")
-    False
+    Examples:
+        is_ipv6_prefix("1::/32") -> True
+        is_ipv6_prefix("1::/-1") -> False
+        is_ipv6_prefix("1::/129") -> False
+        is_ipv6_prefix("1::/1/2") -> False
+        is_ipv6_prefix("1::/g") -> False
+        is_ipv6_prefix("192.168.0.0/32") -> False
     """
     x = v.split("/")
     if len(x) != 2:
@@ -254,66 +210,38 @@ def is_ipv6_prefix(v: str) -> bool:
 
 
 def is_prefix(v: str) -> bool:
-    """
-    Check value is valid IPv4 or IPv6 prefix
+    """Check value is a valid IPv4 or IPv6 prefix.
 
-    >>> is_prefix("192.168.0.0/16")
-    True
-    >>> is_prefix("1::/32")
-    True
+    Examples:
+        is_prefix("192.168.0.0/16") -> True
+        is_prefix("1::/32") -> True
     """
     return is_ipv4_prefix(v) or is_ipv6_prefix(v)
 
 
 def is_rd(v: str) -> bool:
-    """
-    Check value is valid Route Distinguisher
+    """Check value is a valid Route Distinguisher.
 
-    Special case RD: 0:0
-    >>> is_rd("0:0")
-    True
+    Three formats are accepted:
 
-    Type 0 RD: <2byte ASN> : <ID>
+    - Type 0: ``<2-byte ASN>:<ID>``, ID up to 4294967295. The special
+      value ``"0:0"`` is always accepted.
+    - Type 1: ``<IPv4>:<ID>``, ID up to 65535.
+    - Type 2: ``<4-byte ASN>:<ID>``, ID up to 65535.
 
-    >>> is_rd("100:10")
-    True
-    >>> is_rd("100:0")
-    True
-    >>> is_rd("100:4294967295")
-    True
-    >>> is_rd("0:-10")
-    False
-    >>> is_rd("0:4294967296")
-    False
-
-    Type 1 RD: <IPv4> : <ID>
-
-    >>> is_rd("10.10.10.10:0")
-    True
-    >>> is_rd("10.10.10.10:65535")
-    True
-    >>> is_rd("10.10.10.10:-1")
-    False
-    >>> is_rd("10.10.10.10:65536")
-    False
-
-    Type 2 RD: <4byte ASN> : <ID>
-
-    >>> is_rd("100000:0")
-    True
-    >>> is_rd("100000:65535")
-    True
-
-    Error handling
-
-    >>> is_rd("100000:-1")
-    False
-    >>> is_rd("100000:65536")
-    False
-    >>> is_rd("10:20:30")
-    False
-    >>> is_rd("100:b")
-    False
+    Examples:
+        is_rd("0:0") -> True
+        is_rd("100:10") -> True
+        is_rd("100:4294967295") -> True
+        is_rd("0:-10") -> False
+        is_rd("10.10.10.10:0") -> True
+        is_rd("10.10.10.10:65535") -> True
+        is_rd("10.10.10.10:-1") -> False
+        is_rd("100000:0") -> True
+        is_rd("100000:65535") -> True
+        is_rd("100000:-1") -> False
+        is_rd("10:20:30") -> False
+        is_rd("100:b") -> False
     """
     if v == "0:0":
         return True
@@ -339,37 +267,31 @@ def is_rd(v: str) -> bool:
 
 
 def is_as_set(v: str) -> bool:
-    """
-    Check value is valuid AS-SET
+    """Check value is a valid AS-SET.
 
-    >>> is_as_set("AS-TEST")
-    True
-    >>> is_as_set("AS100")
-    False
+    Examples:
+        is_as_set("AS-TEST") -> True
+        is_as_set("AS100") -> False
     """
     return rx_asset.match(v) is not None
 
 
 def is_fqdn(v: str) -> bool:
-    """
-    Check value is valid FQDN
+    """Check value is a valid FQDN.
 
-    >>> is_fqdn("test.example.com")
-    True
-    >>> is_fqdn("test")
-    False
+    Examples:
+        is_fqdn("test.example.com") -> True
+        is_fqdn("test") -> False
     """
     return rx_fqdn.match(v) is not None
 
 
 def is_re(v: str) -> bool:
-    """
-    Check value is valid regular expression
+    """Check value is a valid regular expression.
 
-    >>> is_re("1{1,2}")
-    True
-    >>> is_re("1[")
-    False
+    Examples:
+        is_re("1{1,2}") -> True
+        is_re("1[") -> False
     """
     try:
         re.compile(v)
@@ -379,19 +301,14 @@ def is_re(v: str) -> bool:
 
 
 def is_vlan(v: str | int) -> bool:
-    """
-    Check value is valid VLAN ID
+    """Check value is a valid VLAN ID (1-4095).
 
-    >>> is_vlan(1)
-    True
-    >>> is_vlan(-1)
-    False
-    >>> is_vlan(4095)
-    True
-    >>> is_vlan(4096)
-    False
-    >>> is_vlan("g")
-    False
+    Examples:
+        is_vlan(1) -> True
+        is_vlan(-1) -> False
+        is_vlan(4095) -> True
+        is_vlan(4096) -> False
+        is_vlan("g") -> False
     """
     try:
         v = int(v)
@@ -401,35 +318,17 @@ def is_vlan(v: str | int) -> bool:
 
 
 def is_mac(v: str | None) -> bool:
-    """
-    >>> is_mac("1234.5678.9ABC")
-    True
-    >>> is_mac("1234.5678.9abc")
-    True
-    >>> is_mac("0112.3456.789a.bc")
-    True
-    >>> is_mac("1234.5678.9abc.def0")
-    False
-    >>> is_mac("12:34:56:78:9A:BC")
-    True
-    >>> is_mac("12-34-56-78-9A-BC")
-    True
-    >>> is_mac("0:13:46:50:87:5")
-    True
-    >>> is_mac("123456-789abc")
-    True
-    >>> is_mac("12-34-56-78-9A-BC-DE")
-    False
-    >>> is_mac("AB-CD-EF-GH-HJ-KL")
-    False
-    >>> is_mac("aabb-ccdd-eeff")
-    True
-    >>> is_mac("aabbccddeeff")
-    True
-    >>> is_mac("AABBCCDDEEFF")
-    True
-    >>> is_mac("\\xa8\\xf9K\\x80\\xb4\\xc0")
-    False
+    """Check value is a valid MAC address in any of the formats accepted by
+    ``noc.core.mac.MAC`` (Cisco, HP, colon-separated, dash-separated,
+    unseparated).
+
+    Examples:
+        is_mac("1234.5678.9ABC") -> True
+        is_mac("12:34:56:78:9A:BC") -> True
+        is_mac("aabbccddeeff") -> True
+        is_mac("12-34-56-78-9A-BC-DE") -> False
+        is_mac("AB-CD-EF-GH-HJ-KL") -> False
+        is_mac("\\xa8\\xf9K\\x80\\xb4\\xc0") -> False
     """
     if v is None or len(v) < 12:
         return False
@@ -441,49 +340,41 @@ def is_mac(v: str | None) -> bool:
 
 
 def is_email(v: str) -> bool:
-    """
-    Check value is valid email
+    """Check value is a valid email.
 
-    >>> is_email("test@example.com")
-    True
-    >>> is_email("test")
-    False
+    Examples:
+        is_email("test@example.com") -> True
+        is_email("test") -> False
     """
     return rx_email.match(v) is not None
 
 
 def is_oid(v: str) -> bool:
-    """
-    Check OID
+    """Check value is a valid OID (at least six numeric components).
 
-    >>> is_oid("1.3.6.1.6.3.1.1.4.1.0")
-    True
-    >>> is_oid("1.3.6.1.6.3.1.1.4.a.1.0")
-    False
+    Examples:
+        is_oid("1.3.6.1.6.3.1.1.4.1.0") -> True
+        is_oid("1.3.6.1.6.3.1.1.4.a.1.0") -> False
     """
     return rx_oid.match(v) is not None
 
 
 def is_extension(v: str) -> bool:
-    """
-    Check value is file extension starting with dot
+    """Check value is a file extension starting with a dot.
 
-    >>> is_extension(".txt")
-    True
-    >>> is_extension("txt")
-    False
+    Examples:
+        is_extension(".txt") -> True
+        is_extension("txt") -> False
     """
     return rx_extension.match(v) is not None
 
 
 def is_mimetype(v: str) -> bool:
-    """
-    Check value is MIME Type
+    """Check value is a valid MIME type.
 
-    >>> is_mimetype("application/octet-stream")
-    True
-    >>> is_mimetype("application")
-    False
+    Examples:
+        is_mimetype("application/octet-stream") -> True
+        is_mimetype("application") -> False
     """
     return rx_mimetype.match(v) is not None
 
@@ -512,16 +403,15 @@ def is_objectid(v: str | None) -> bool:
 
 
 def generic_validator(check, error_message):
-    """
-    Validator factory
+    """Create a validating closure from a boolean checker function.
 
-    >>> v = generic_validator(is_int, "invalid int")
-    >>> v(6)
-    6
-    >>> v("g")
-    Traceback (most recent call last):
-    ...
-    ValidationError: [u'invalid int']
+    The returned function raises ``ValidationError`` with the given
+    message when the check fails, and returns the value as-is otherwise.
+
+    Example:
+        v = generic_validator(is_int, "invalid int")
+        v(6) -> 6
+        v("g") -> ValidationError: ["invalid int"]
     """
 
     # Validator closure

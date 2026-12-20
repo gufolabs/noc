@@ -63,6 +63,7 @@ def test_is_asn(raw: int, expected: bool) -> None:
         ("192.168.0.1.1", False),
         ("192.168.1.256", False),
         ("192.168.a.250", False),
+        ("11.24.0.09", False),
     ],
 )
 def test_is_ipv4(raw: str, expected: bool) -> None:

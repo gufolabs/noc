@@ -30,12 +30,22 @@ class QtechBFCPBICSProfile(BaseProfile):
     rx_sensor_name = re.compile(r"^\d+$")
     rx_discrete_name = re.compile(r"^\d+/\d+$")
 
+    SENSOR_NAME = {
+        0: "discrete input",
+        1: "load",
+        2: "pulse",
+        3: "vibration/shock",
+        4: "resistance",
+        9: "battery",
+        10: "ups",
+        21: "temperature",
+    }
+
     def convert_interface_name(self, s):
         """
-        >>> QtechBFCPBICSProfile().convert_interface_name("1")
-        'load'
-        >>> QtechBFCPBICSProfile().convert_interface_name("0/1")
-        'load'
+        Examples:
+            QtechBFCPBICSProfile().convert_interface_name("1") -> 'load'
+            QtechBFCPBICSProfile().convert_interface_name("0/1") -> 'discrete input 1'
         """
         match = self.rx_discrete_name.findall(s)
         if match:

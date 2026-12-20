@@ -42,8 +42,8 @@ class QtechQOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> QtechQOSProfile().convert_interface_name("P1")
-        'port1'
+        Examples:
+            QtechQOSProfile().convert_interface_name("P1") -> 'port1'
         """
         match = self.rx_ifname.match(s)
         if match:

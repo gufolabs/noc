@@ -32,8 +32,8 @@ class AlcatelTIMOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> AlcatelTIMOSProfile().convert_interface_name("0/1/1")
-        'port0/1/1'
+        Examples:
+            AlcatelTIMOSProfile().convert_interface_name("0/1/1") -> 'port0/1/1'
         """
         if self.rx_port_name.match(s):
             return f"port{s}"

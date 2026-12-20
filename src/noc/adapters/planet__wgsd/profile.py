@@ -46,8 +46,8 @@ class PlanetWGSDProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> PlanetWGSDProfile().convert_interface_name("19")
-        'vlan 19'
+        Examples:
+            PlanetWGSDProfile().convert_interface_name("19") -> 'vlan 19'
         """
         if is_int(s):
             return f"vlan {s}"

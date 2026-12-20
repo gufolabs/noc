@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Color scheme generator
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -25,16 +25,22 @@ def hsv_to_rgb(h, s, v):
 
 
 def get_colors(N):
-    """
-    Generate N contrast colors
-    >>> list(get_colors(1))
-    ['#ff0000']
-    >>> list(get_colors(2))
-    ['#ff0000', '#00ffff']
-    >>> list(get_colors(3))
-    ['#00ff00', '#ff0000', '#0000ff']
-    >>> list(get_colors(4))
-    ['#ff0000', '#00ffff', '#7fff00', '#7f00ff']
+    """Generate N contrast colors.
+
+    Colors are produced around the HSV color circle; the number of
+    distinct positions is capped at 12.
+
+    Examples:
+        list(get_colors(1)) -> ['#ff0000']
+        list(get_colors(2)) -> ['#ff0000', '#00ffff']
+        list(get_colors(3)) -> ['#00ff00', '#ff0000', '#0000ff']
+        list(get_colors(4)) -> ['#ff0000', '#00ffff', '#7fff00', '#7f00ff']
+
+    Args:
+        N: Number of colors to generate.
+
+    Returns:
+        Iterable of colors in ``#rrggbb`` notation.
     """
     MP = 12  # Maximum points on color circle
     p = min(N, MP)  # Points on color circle

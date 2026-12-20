@@ -30,16 +30,23 @@ class TtronicsKUBProfile(BaseProfile):
     rx_sensor_name = re.compile(r"^\d+$")
     rx_discrete_name = re.compile(r"^\d+/\d+$")
 
+    SENSOR_NAME = {
+        0: "voltage input",
+        1: "discrete input",
+        2: "controlled output",
+        3: "pulse sensor",
+        4: "vibration sensor",
+    }
+
     matchers = {
         "is_femto": {"platform": {"$regex": "FEMTO|Femto"}},
     }
 
     def convert_interface_name(self, s):
         """
-        >>> TtronicsKUBProfile().convert_interface_name("1")
-        'load'
-        >>> TtronicsKUBProfile().convert_interface_name("0/1")
-        'load'
+        Examples:
+            TtronicsKUBProfile().convert_interface_name("1") -> 'discrete input'
+            TtronicsKUBProfile().convert_interface_name("0/1") -> 'voltage input 1'
         """
         match = self.rx_discrete_name.findall(s)
         if match:

@@ -136,22 +136,19 @@ class HuaweiVRPProfile(BaseProfile):
             0 , if v1==v2
             >0 , if v1>v2
             None , if v1 and v2 cannot be compared
-
-        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.30")
-        0
-        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.40")
-        -1
-        >>> HuaweiVRPProfile().cmp_version("R006C02", "5.30 (V100R005C02B236)")
-        1
-        >>> HuaweiVRPProfile().cmp_version("5.30 (V100R003C00SPC100)", "5.30 (V100R005C02B236)")
-        -1
-        >>> HuaweiVRPProfile().cmp_version("5.80 (V100R005C02SPC100)", "5.80 (V100R005C02B236)")
-        0
-        >>> HuaweiVRPProfile().cmp_version("5.00 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
-        1
-        >>> HuaweiVRPProfile().cmp_version("3.10 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
-        -1
-        >>> HuaweiVRPProfile().cmp_version("100", "5.30 (V100R005C02B236)")
+        Examples:
+            HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.30") -> 0
+            HuaweiVRPProfile().cmp_version("5.30 (V100R005C02B236)", "5.40") -> -1
+            HuaweiVRPProfile().cmp_version("R006C02", "5.30 (V100R005C02B236)") -> 1
+            HuaweiVRPProfile().cmp_version("5.30 (V100R003C00SPC100)", "5.30 (V100R005C02B236)")
+            -> -1
+            HuaweiVRPProfile().cmp_version("5.80 (V100R005C02SPC100)", "5.80 (V100R005C02B236)")
+            -> 0
+            HuaweiVRPProfile().cmp_version("5.00 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
+            -> 1
+            HuaweiVRPProfile().cmp_version("3.10 (V100R005C02SPC100)", "3.80 (V100R005C02B236)")
+            -> -1
+            HuaweiVRPProfile().cmp_version("100", "5.30 (V100R005C02B236)") -> None
         """
         a, b = self.rx_ver.search(str(x)).groups()[1:], self.rx_ver.search(str(y)).groups()[1:]
         # if set(self.rx_ver.search(x).groups()) and self.rx_ver.search(y):
@@ -234,18 +231,14 @@ class HuaweiVRPProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> HuaweiVRPProfile().convert_interface_name("XGE2/0/0")
-        'XGigabitEthernet2/0/0'
-        >>> HuaweiVRPProfile().convert_interface_name("Ten-GigabitEthernet2/0/0")
-        'XGigabitEthernet2/0/0'
-        >>> HuaweiVRPProfile().convert_interface_name("GE2/0/0")
-        'GigabitEthernet2/0/0'
-        >>> HuaweiVRPProfile().convert_interface_name("G2/0/0")
-        'GigabitEthernet2/0/0'
-        >>> HuaweiVRPProfile().convert_interface_name("Eth2/0/0")
-        'Ethernet2/0/0'
-        >>> HuaweiVRPProfile().convert_interface_name("MEth2/0/0")
-        'M-Ethernet2/0/0'
+        Examples:
+            HuaweiVRPProfile().convert_interface_name("XGE2/0/0") -> 'XGigabitEthernet2/0/0'
+            HuaweiVRPProfile().convert_interface_name("Ten-GigabitEthernet2/0/0")
+            -> 'XGigabitEthernet2/0/0'
+            HuaweiVRPProfile().convert_interface_name("GE2/0/0") -> 'GigabitEthernet2/0/0'
+            HuaweiVRPProfile().convert_interface_name("G2/0/0") -> 'GigabitEthernet2/0/0'
+            HuaweiVRPProfile().convert_interface_name("Eth2/0/0") -> 'Ethernet2/0/0'
+            HuaweiVRPProfile().convert_interface_name("MEth2/0/0") -> 'M-Ethernet2/0/0'
         """
         s = str(s)  # avoid `expected string or buffer` error
         match = self.rx_interface_name.match(s)

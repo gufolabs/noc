@@ -35,8 +35,8 @@ class OpticinOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> OpticinOSProfile().convert_interface_name("Port15")
-        'Port 15'
+        Examples:
+            OpticinOSProfile().convert_interface_name("Port15") -> 'Port 15'
         """
         s = s.replace("Port1", "Port 1")
         return s.replace("Port2", "Port 2")

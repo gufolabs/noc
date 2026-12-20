@@ -8,7 +8,7 @@
 # the prefix will be directed left from current node.
 # The set bit means right direction.
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -124,68 +124,42 @@ class Node:
 
 
 def optimize_prefix_list(prefix_list):
-    """
-    Optimize prefix list. Prefix list is a list of prefixes.
-    Returns reduced list of prefixes
+    """Optimize prefix list.
 
-    Check optimization #1
-    >>> optimize_prefix_list(["192.168.128.0/24","192.168.0.0/16"])
-    ['192.168.0.0/16']
+    Accepts a list of prefixes and returns a reduced list that covers the
+    same address space.
 
-    Check optimization #2
-    >>> optimize_prefix_list(["192.168.0.0/16","192.168.128.0/24"])
-    ['192.168.0.0/16']
+    Examples:
+        ["192.168.128.0/24", "192.168.0.0/16"] -> ["192.168.0.0/16"]
+        ["192.168.0.0/24", "192.168.1.0/24"] -> ["192.168.0.0/23"]
+        ["192.168.{i}.0/24" for i in range(16)] -> ["192.168.0.0/20"]
+        ["192.168.0.0/24", "192.168.0.0/24"] -> ["192.168.0.0/24"]
 
-    Check optimization #3
-    >>> optimize_prefix_list(["192.168.0.0/24","192.168.1.0/24"])
-    ['192.168.0.0/23']
+    Args:
+        prefix_list: List of IPv4 prefixes in dotted notation.
 
-    Check optimization #4
-    >>> optimize_prefix_list(["192.168.0.0/24","192.168.1.0/24","192.168.2.0/24","192.168.3.0/24"])
-    ['192.168.0.0/22']
-
-    >>> optimize_prefix_list(["192.168.%d.0/24" % i for i in range(16)])
-    ['192.168.0.0/20']
-
-    >>> optimize_prefix_list(["192.168.%d.0/24" % i for i in range(17)])
-    ['192.168.0.0/20', '192.168.16.0/24']
-
-    Check duplication
-    >>> optimize_prefix_list(["192.168.0.0/24", "192.168.0.0/24"])
-    ['192.168.0.0/24']
+    Returns:
+        Reduced list of prefixes.
     """
     return Node(prefixes=prefix_list).get_prefixes()
 
 
 def optimize_prefix_list_maxlen(prefix_list):
-    """
-    Optimize prefix list. Prefix list is a list of prefixes.
-    Returns reduced list of prefixes
+    """Optimize prefix list keeping the maximum prefix length.
 
-    Check optimization #1
-    >>> optimize_prefix_list_maxlen(["192.168.128.0/24", "192.168.0.0/16"])
-    [(<IPv4 192.168.0.0/16>, 24)]
+    Accepts a list of prefixes and returns a reduced list of
+    ``(prefix, maxlen)`` tuples that covers the same address space.
 
-    Check optimization #2
-    >>> optimize_prefix_list_maxlen(["192.168.0.0/16", "192.168.128.0/24"])
-    [(<IPv4 192.168.0.0/16>, 24)]
+    Examples:
+        ["192.168.128.0/24", "192.168.0.0/16"] -> [(192.168.0.0/16, 24)]
+        ["192.168.0.0/24", "192.168.1.0/24"] -> [(192.168.0.0/23, 24)]
+        ["192.168.{i}.0/24" for i in range(17)] ->
+            [(192.168.0.0/20, 24), (192.168.16.0/24, 24)]
 
-    Check optimization #3
-    >>> optimize_prefix_list_maxlen(["192.168.0.0/24", "192.168.1.0/24"])
-    [(<IPv4 192.168.0.0/23>, 24)]
+    Args:
+        prefix_list: List of IPv4 prefixes in dotted notation.
 
-    Check optimization #4
-    >>> optimize_prefix_list_maxlen(["192.168.0.0/24", "192.168.1.0/24", "192.168.2.0/24", "192.168.3.0/24"])
-    [(<IPv4 192.168.0.0/22>, 24)]
-
-    >>> optimize_prefix_list_maxlen(["192.168.%d.0/24" % i for i in range(16)])
-    [(<IPv4 192.168.0.0/20>, 24)]
-
-    >>> optimize_prefix_list_maxlen(["192.168.%d.0/24" % i for i in range(17)])
-    [(<IPv4 192.168.0.0/20>, 24), (<IPv4 192.168.16.0/24>, 24)]
-
-    Check duplication
-    >>> optimize_prefix_list_maxlen(["192.168.0.0/24", "192.168.0.0/24"])
-    [(<IPv4 192.168.0.0/24>, 24)]
+    Returns:
+        Reduced list of ``(IPv4, maxlen)`` tuples.
     """
     return Node(prefixes=prefix_list).get_prefixes_maxlen()
