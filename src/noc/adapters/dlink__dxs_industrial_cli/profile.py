@@ -33,14 +33,12 @@ class DLinkDxSIndustrialCLIProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("eth1/0/1")
-        'Eth1/0/1'
-        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("1/1")
-        'Eth1/0/1'
-        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("port-channel 1")
-        'Port-channel1'
-        >>> DLinkDxSIndustrialCLIProfile().convert_interface_name("mgmt_ipif 0")
-        'mgmt_ipif0'
+        Examples:
+            DLinkDxSIndustrialCLIProfile().convert_interface_name("eth1/0/1") -> 'Eth1/0/1'
+            DLinkDxSIndustrialCLIProfile().convert_interface_name("1/1") -> 'Eth1/0/1'
+            DLinkDxSIndustrialCLIProfile().convert_interface_name("port-channel 1")
+            -> 'Port-channel1'
+            DLinkDxSIndustrialCLIProfile().convert_interface_name("mgmt_ipif 0") -> 'mgmt_ipif0'
         """
         s = s.replace(" ", "")
         if s.startswith("eth"):

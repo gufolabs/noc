@@ -165,8 +165,7 @@ def strip_html_tags(s: str) -> str:
 
 
 def xml_to_table(s: str, root: str, row: str) -> list[dict[str, str]]:
-    """
-    Extract a table from a simple XML document.
+    """Parse a simple well-formed XML table into a list of row dictionaries.
 
     The function searches for the specified root element, then extracts
     all child elements with the given row name. Each direct child element
@@ -181,14 +180,17 @@ def xml_to_table(s: str, root: str, row: str) -> list[dict[str, str]]:
         A list of dictionaries representing table rows. Returns an empty
         list if the specified root element is not found.
 
+    Examples:
+        Given the document
+        ``"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>"
+        "<response><action><row><a>1</a><b>2</b></row>"
+        "<row><a>3</a><b>4</b></row></action></response>"``,
+        ``xml_to_table(s, "action", "row")`` yields
+        ``[{"a": "1", "b": "2"}, {"a": "3", "b": "4"}]``.
+
     Notes:
         This function uses regular expressions and is intended only for
         simple, well-formed XML. It is not a general-purpose XML parser.
-    """
-    # pylint: disable=line-too-long
-    """
-    >>> xml_to_table('<?xml version="1.0" encoding="UTF-8" ?><response><action><row><a>1</a><b>2</b></row><row><a>3</a><b>4</b></row></action></response>','action','row') # noqa
-    [{'a': '1', 'b': '2'}, {'a': '3', 'b': '4'}]
     """
     # Detect root element
     root_re = re.compile(rf"<{root}>(.*)</{root}>", re.DOTALL | re.IGNORECASE)

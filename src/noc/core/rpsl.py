@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Routing Policy Specification Language (RFC2622) routines
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,8 +15,10 @@ def rpsl_format(rpsl: str | Iterable[str], ident: int | None = None) -> str:
     """
     Idents RPSL by aligning left side of values
     Emply strings and strings without ':' are silently dropped
-    >>> rpsl_format("key1: value1\\nkey2: value2\\n\\nto drop\\n",7)
-    'key1:  value1\\nkey2:  value2\\n'
+
+    Examples:
+        rpsl_format("key1: value1\nkey2: value2\n\nto drop\n", 7)
+        -> "key1:  value1\nkey2:  value2\n"
     """
     if ident is None:
         ident = RPLS_IDENT

@@ -109,16 +109,12 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
     def snmp_index(cls, int_type, shelfID, slotID, intNum):
         """
         Huawei MA5600T&MA5603T port -> ifindex converter
-        >>> Script.snmp_index("SHDSL", 0, 6, 10)
-        1476444800
-        >>> Script.snmp_index("Eth", 0, 7, 0)
-        234938368
-        >>> Script.snmp_index("ADSL", 0, 15, 46)
-        201452416
-        >>> Script.snmp_index("ADSL", 0, 0, 27)
-        201328320
-        >>> Script.snmp_index("VDSL", 0, 11, 46)
-        4160842624
+        Examples:
+            Script.snmp_index("SHDSL", 0, 6, 10) -> 1476444800
+            Script.snmp_index("Eth", 0, 7, 0) -> 234938368
+            Script.snmp_index("ADSL", 0, 15, 46) -> 201452416
+            Script.snmp_index("ADSL", 0, 0, 27) -> 201328320
+            Script.snmp_index("VDSL", 0, 11, 46) -> 4160842624
         """
 
         type_id = cls.type[int_type]

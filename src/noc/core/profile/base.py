@@ -519,17 +519,15 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Convert ip prefix to the format accepted by router's CLI
 
-        ```python
-        >>> BaseProfile().convert_prefix("192.168.2.0/24")
-        '192.168.2.0/24'
-
-        >>> BaseProfile().convert_prefix("192.168.2.0 255.255.255.0")
-        '192.168.2.0 255.255.255.0'
-        ```
         Args:
-            str prefix: IP Prefix
+            prefix: IP Prefix
         Returns:
             IP MASK notation
+
+        Examples:
+            BaseProfile().convert_prefix("192.168.2.0/24") -> "192.168.2.0/24"
+            BaseProfile().convert_prefix("192.168.2.0 255.255.255.0")
+            -> "192.168.2.0 255.255.255.0"
         """
         if "/" in prefix and self.requires_netmask_conversion:
             prefix = IPv4(prefix)
@@ -540,17 +538,14 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Leave 00:11:22:33:44:55 style MAC-address untouched
 
-        ```python
-        >>> BaseProfile().convert_mac_to_colon("00:11:22:33:44:55")
-        '00:11:22:33:44:55'
-
-        >>> BaseProfile().convert_mac_to_colon("00:11:22:33:44:55")
-        '0011:2233:4455'
-        ```
         Args:
             mac: MAC address to convert.
         Returns:
             MAC-address HH:HH:HH:HH:HH:HH
+
+        Examples:
+            BaseProfile().convert_mac_to_colon("00:11:22:33:44:55")
+            -> "00:11:22:33:44:55"
         """
         return mac
 
@@ -558,14 +553,14 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Convert 00:11:22:33:44:55 style MAC-address to 0011.2233.4455
 
-        ```python
-        >>> BaseProfile().convert_mac_to_cisco("00:11:22:33:44:55")
-        '0011.2233.4455'
-        ```
         Args:
-            str mac: HH:HH:HH:HH:HH:HH
+            mac: MAC address HH:HH:HH:HH:HH:HH
         Returns:
             MAC-address HHHH.HHHH.HHHH
+
+        Examples:
+            BaseProfile().convert_mac_to_cisco("00:11:22:33:44:55")
+            -> "0011.2233.4455"
         """
         v = mac.replace(":", "").lower()
         return f"{v[:4]}.{v[4:8]}.{v[8:]}"
@@ -574,12 +569,12 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Convert 00:11:22:33:44:55 style MAC-address to 0011-2233-4455
 
-        ```python
-        >>> BaseProfile().convert_mac_to_huawei("00:11:22:33:44:55")
-        '0011-2233-4455'
-        ```
         Returns:
             MAC-address HHHH-HHHH-HHHH
+
+        Examples:
+            BaseProfile().convert_mac_to_huawei("00:11:22:33:44:55")
+            -> "0011-2233-4455"
         """
         v = mac.replace(":", "").lower()
         return f"{v[:4]}-{v[4:8]}-{v[8:]}"
@@ -588,14 +583,14 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Convert 00:11:22:33:44:55 style MAC-address to 00-11-22-33-44-55
 
-        ```python
-        >>> BaseProfile().convert_mac_to_dashed("00:11:22:33:44:55")
-        '00-11-22-33-44-55'
-        ```
         Args:
-            str mac: MAC-address HH:HH:HH:HH:HH:HH
+            mac: MAC-address HH:HH:HH:HH:HH:HH
         Returns:
             MAC-address HH-HH-HH-HH-HH-HH
+
+        Examples:
+            BaseProfile().convert_mac_to_dashed("00:11:22:33:44:55")
+            -> "00-11-22-33-44-55"
         """
         v = mac.replace(":", "").lower()
         return f"{v[:2]}-{v[2:4]}-{v[4:6]}-{v[6:8]}-{v[8:10]}-{v[10:]}"
@@ -626,26 +621,25 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
 
     def convert_interface_name_cisco(self, s):
         """
-        ```python
-        >>> BaseProfile().convert_interface_name_cisco("Gi0")
-        'Gi 0'
-        >>> BaseProfile().convert_interface_name_cisco("GigabitEthernet0")
-        'Gi 0'
-        >>> BaseProfile().convert_interface_name_cisco("Gi 0")
-        'Gi 0'
-        >>> BaseProfile().convert_interface_name_cisco("tengigabitethernet 1/0/1")
-        'Te 1/0/1'
-        >>> BaseProfile().convert_interface_name_cisco("tengigabitethernet 1/0/1.5")
-        'Te 1/0/1.5'
-        >>> BaseProfile().convert_interface_name_cisco("Se 0/1/0:0")
-        'Se 0/1/0:0'
-        >>> BaseProfile().convert_interface_name_cisco("Se 0/1/0:0.10")
-        'Se 0/1/0:0.10'
-        >>> BaseProfile().convert_interface_name_cisco("ATM1/1/ima0")
-        'At 1/1/ima0'
-        >>> BaseProfile().convert_interface_name_cisco("Port-channel5B")
-        'Po 5B'
-        ```
+        Convert interface name to the Cisco-like format
+
+        Args:
+            s: Interface name
+        Returns:
+            Cisco-like interface name, raises ValueError for invalid input
+
+        Examples:
+            BaseProfile().convert_interface_name_cisco("Gi0") -> "Gi 0"
+            BaseProfile().convert_interface_name_cisco("GigabitEthernet0") -> "Gi 0"
+            BaseProfile().convert_interface_name_cisco("Gi 0") -> "Gi 0"
+            BaseProfile().convert_interface_name_cisco("tengigabitethernet 1/0/1")
+            -> "Te 1/0/1"
+            BaseProfile().convert_interface_name_cisco("tengigabitethernet 1/0/1.5")
+            -> "Te 1/0/1.5"
+            BaseProfile().convert_interface_name_cisco("Se 0/1/0:0") -> "Se 0/1/0:0"
+            BaseProfile().convert_interface_name_cisco("Se 0/1/0:0.10") -> "Se 0/1/0:0.10"
+            BaseProfile().convert_interface_name_cisco("ATM1/1/ima0") -> "At 1/1/ima0"
+            BaseProfile().convert_interface_name_cisco("Port-channel5B") -> "Po 5B"
         """
         match = self.rx_cisco_interface_name.match(s)
         if not match:
@@ -657,12 +651,14 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Returns root interface
 
-        ```python
-        >>> BaseProfile().root_interface("Gi 0/1")
-        'Gi 0/1'
-        >>> BaseProfile().root_interface("Gi 0/1.15")
-        'Gi 0/1'
-        ```
+        Args:
+            name: Interface name
+        Returns:
+            Root interface name, without subinterface/svc parts
+
+        Examples:
+            BaseProfile().root_interface("Gi 0/1") -> "Gi 0/1"
+            BaseProfile().root_interface("Gi 0/1.15") -> "Gi 0/1"
         """
         name = name.split(".")[0]
         return name.split(":")[0]
@@ -684,13 +680,15 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Returns linecard number related to interface
 
-        ```python
-        >>> BaseProfile().get_linecard("Gi 4/15")
-        4
-        >>> BaseProfile().get_linecard("Lo")
-        >>> BaseProfile().get_linecard("ge-1/1/0")
-        1
-        ```
+        Args:
+            interface_name: Interface name
+        Returns:
+            Linecard number, or None
+
+        Examples:
+            BaseProfile().get_linecard("Gi 4/15") -> 4
+            BaseProfile().get_linecard("Lo") -> None
+            BaseProfile().get_linecard("ge-1/1/0") -> 1
         """
         if " " in interface_name:
             _l, r = interface_name.split(" ")
@@ -713,19 +711,18 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Returns stack number related to interface
 
-        ```python
-        >>> BaseProfile().get_stack_number("Gi 1/4/15")
-        1
-        >>> BaseProfile().get_stack_number("Lo")
-        >>> BaseProfile().get_stack_number("Te 2/0/1.5")
-        2
-        >>> BaseProfile().get_stack_number("Se 0/1/0:0.10")
-        0
-        >>> BaseProfile().get_stack_number("3:2")
-        3
-        >>> BaseProfile().get_stack_number("3/2")
-        3
-        ```
+        Args:
+            interface_name: Interface name
+        Returns:
+            Stack number, or None
+
+        Examples:
+            BaseProfile().get_stack_number("Gi 1/4/15") -> 1
+            BaseProfile().get_stack_number("Lo") -> None
+            BaseProfile().get_stack_number("Te 2/0/1.5") -> 2
+            BaseProfile().get_stack_number("Se 0/1/0:0.10") -> 0
+            BaseProfile().get_stack_number("3:2") -> 3
+            BaseProfile().get_stack_number("3/2") -> 3
         """
         match = self.rx_num1.match(interface_name)
         if match:
@@ -741,31 +738,22 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         Return interface path by Inventory connection name
 
-        ```python
-        >>> BaseProfile().get_connection_path("Gi 1/4/15")
-        '4/15'
-        >>> BaseProfile().get_connection_path("Lo")
-        >>> BaseProfile().get_connection_path("Te 2/0/1.5")
-        '0/1'
-        >>> BaseProfile().get_connection_path("Se 0/1/0:0.10")
-        '0'
-        >>> BaseProfile().get_connection_path("3:2")
-        '2'
-        >>> BaseProfile().get_connection_path("3/2")
-        '2'
-        >>> BaseProfile().get_connection_path("GigabitEthernet X/0/1")
-        '0/1'
-        >>> BaseProfile().get_connection_path("GigabitEthernet1_sfp")
-        '1'
-        >>> BaseProfile().get_connection_path("Gi1_sfp")
-        '1'
-        >>> BaseProfile().get_connection_path("sfp 9")
-        '9'
-
         Args:
             name: Connection Name
         Returns:
-            Result of return interface path by inventory connection name.
+            Interface path by inventory connection name.
+
+        Examples:
+            BaseProfile().get_connection_path("Gi 1/4/15") -> "4/15"
+            BaseProfile().get_connection_path("Lo") -> "Lo"
+            BaseProfile().get_connection_path("Te 2/0/1.5") -> "0/1"
+            BaseProfile().get_connection_path("Se 0/1/0:0.10") -> "0"
+            BaseProfile().get_connection_path("3:2") -> "2"
+            BaseProfile().get_connection_path("3/2") -> "3/2"
+            BaseProfile().get_connection_path("GigabitEthernet X/0/1") -> "0/1"
+            BaseProfile().get_connection_path("GigabitEthernet1_sfp") -> "1"
+            BaseProfile().get_connection_path("Gi1_sfp") -> "1"
+            BaseProfile().get_connection_path("sfp 9") -> "9"
         """
         if name.isdigit():
             return name

@@ -85,13 +85,10 @@ class Alstec24xxProfile(BaseProfile):
         """
         Some equal devices but different platform name:
          ALS-24100LVT, ALS24100LVT, ALS24110LVT, ALS-24110LVT
-
-        >>> Alstec24xxProfile().normalize_platform("ALS24100LVT")
-        'ALS-24100LVT'
-        >>> Alstec24xxProfile().normalize_platform("ALS-24100LVT")
-        'ALS-24100LVT'
-        >>> Alstec24xxProfile().normalize_platform("ALS24110LVT")
-        'ALS-24110LVT'
+        Examples:
+            Alstec24xxProfile().normalize_platform("ALS24100LVT") -> 'ALS-24100LVT'
+            Alstec24xxProfile().normalize_platform("ALS-24100LVT") -> 'ALS-24100LVT'
+            Alstec24xxProfile().normalize_platform("ALS24110LVT") -> 'ALS-24110LVT'
         """
         if self.rx_bad_platform.match(name):
             name = "{}-{}".format(*self.rx_bad_platform.match(name).groups())

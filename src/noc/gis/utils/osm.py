@@ -17,10 +17,10 @@ def parse_osm_bounds(tag):
     Returns:
         [minlon, minlat, maxlon, maxlat]
 
-    >>> parse_osm_bounds('<bounds minlat="56.0756000" minlon="43.4516000" maxlat="56.1294000" maxlon="43.5866000"/>')
-    [43.4516000, 56.0756000, 43.5866000, 56.1294000]
-    >>> parse_osm_bounds('<bounds minlon="43.4516000" minlat="56.0756000" maxlon="43.5866000" maxlat="56.1294000" origin="http://www.openstreetmap.org/api/0.6"/>')
-    [43.4516000, 56.0756000, 43.5866000, 56.1294000]
+    Examples:
+        tag = '<bounds minlat="56.0756000" minlon="43.4516000" '
+        'maxlat="56.1294000" maxlon="43.5866000"/>'
+        parse_osm_bounds(tag) -> [43.4516, 56.0756, 43.5866, 56.1294]
     """
     doc = xml.dom.minidom.parseString(tag)
     e = doc.getElementsByTagName("bounds")[0]

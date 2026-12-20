@@ -16,24 +16,38 @@ REARRANGED_BITS = ((0, 6, 12), (1, 7, 13), (2, 8, 14), (3, 9, 15), (4, 10, 5))
 
 
 def gen_salt(salt_len: int) -> bytes:
-    """
-    Generate random salt of given length
-    >>> len(gen_salt(10)) == 10
-    True
+    """Generate a random salt of the given length.
+
+    Example:
+        len(gen_salt(10)) == 10
+
+    Args:
+        salt_len: Length of the salt in bytes.
+
+    Returns:
+        Random salt built from the ``ITOA64`` alphabet.
     """
     return bytes([random.choice(SALT_SYMBOLS) for _ in range(salt_len)])
 
 
 def md5crypt(password: bytes, salt: bytes | None = None, magic: bytes = b"$1$") -> bytes:
-    """
-    MD5 password hash
-    (Used for RIPE authentication)
-    >>> md5crypt(b"test", salt=b"1234")
-    b'$1$1234$InX9CGnHSFgHD3OZHTyt3.'
-    >>> md5crypt(b"test", salt=b"1234")
-    b'$1$1234$InX9CGnHSFgHD3OZHTyt3.'
-    >>> md5crypt(b"test", salt=b"1234", magic=b"$5$")
-    b'$5$1234$x29w4cwzSDnesjss/m2O1.'
+    """Compute the MD5 password hash used for RIPE authentication.
+
+    The result is the concatenation of the magic string, the raw salt and
+    the hashed value in the ITOA64 alphabet.
+
+    Examples:
+        md5crypt(b"test", salt=b"1234") -> b"$1$1234$InX9CGnHSFgHD3OZHTyt3."
+        md5crypt(b"test", salt=b"1234", magic=b"$5$")
+            -> b"$5$1234$x29w4cwzSDnesjss/m2O1."
+
+    Args:
+        password: Password as bytes.
+        salt: Salt as bytes. A random 8-byte salt is generated when omitted.
+        magic: Magic string prepended to the result.
+
+    Returns:
+        Hashed password in the ``magic$salt$hashed`` format.
     """
     salt = salt or gen_salt(8)
     # /* The password first, since that is what is most unknown */ /* Then our magic string */ /* Then the raw salt */

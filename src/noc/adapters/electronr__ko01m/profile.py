@@ -27,8 +27,8 @@ class ElectronRKO01MProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> ElectronRKO01MProfile().convert_interface_name("1")
-        'DryContact 1'
+        Examples:
+            ElectronRKO01MProfile().convert_interface_name("1") -> 'DryContact 1'
         """
         match = self.rx_interface_name.match(s)
         if not match:

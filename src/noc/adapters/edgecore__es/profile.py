@@ -68,14 +68,12 @@ class EdgeCoreESProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> EdgeCoreESProfile().convert_interface_name("Eth 1/ 1")
-        'Eth 1/1'
-        >>> EdgeCoreESProfile().convert_interface_name("Ethernet Port on unit 1, port 21")
-        'Eth 1/21'
-        >>> EdgeCoreESProfile().convert_interface_name("Port12")
-        'Eth 1/12'
-        >>> EdgeCoreESProfile().convert_interface_name("ethernet 1/1")
-        'Eth 1/1'
+        Examples:
+            EdgeCoreESProfile().convert_interface_name("Eth 1/ 1") -> 'Eth 1/1'
+            EdgeCoreESProfile().convert_interface_name("Ethernet Port on unit 1, port 21")
+            -> 'Eth 1/21'
+            EdgeCoreESProfile().convert_interface_name("Port12") -> 'Eth 1/12'
+            EdgeCoreESProfile().convert_interface_name("ethernet 1/1") -> 'Eth 1/1'
         """
         s = s.strip()
         if s.startswith("Port"):

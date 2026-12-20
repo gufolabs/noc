@@ -41,16 +41,16 @@ class TPLinkT2600GProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> TPLinkT2600GProfile().convert_interface_name("gigabitEthernet 1/0/24 : copper")
-        'Gi1/0/24'
-        >>> TPLinkT2600GProfile().convert_interface_name("24")
-        'Gi1/0/24'
-        >>> TPLinkT2600GProfile().convert_interface_name("ten-gigabitEthernet 1/0/25")
-        'Te1/0/25
+        Examples:
+            TPLinkT2600GProfile().convert_interface_name("gigabitEthernet 1/0/24 : copper")
+            -> 'Gi1/0/24'
+            TPLinkT2600GProfile().convert_interface_name("24") -> 'Gi1/0/24'
+            TPLinkT2600GProfile().convert_interface_name("ten-gigabitEthernet 1/0/25") -> 'Te1/0/25'
         """
         match = self.rx_ifname.match(s)
         if match:
-            if "Te" in match.group("type") or "ten" in match.group("type"):
+            t = match.group("type") or ""
+            if "Te" in t or "ten" in t:
                 return f"Te1/0/{int(match.group('number'))}"
             return f"Gi1/0/{int(match.group('number'))}"
         return s

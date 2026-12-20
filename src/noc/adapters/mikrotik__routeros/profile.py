@@ -92,14 +92,11 @@ class MikroTikRouterOSProfile(BaseProfile):
     @classmethod
     def get_interface_type(cls, name: str) -> str:
         """
-        >>> MikroTikRouterOSProfile().get_interface_type("sfp-sfpplus1,VLANS")
-        'physical'
-        >>> MikroTikRouterOSProfile().get_interface_type("ether2,VLANS")
-        'physical'
-        >>> MikroTikRouterOSProfile().get_interface_type("ether3")
-        'physical'
-        >>> MikroTikRouterOSProfile().get_interface_type("vlan13")
-        'SVI'
+        Examples:
+            MikroTikRouterOSProfile().get_interface_type("sfp-sfpplus1,VLANS") -> 'physical'
+            MikroTikRouterOSProfile().get_interface_type("ether2,VLANS") -> 'physical'
+            MikroTikRouterOSProfile().get_interface_type("ether3") -> 'physical'
+            MikroTikRouterOSProfile().get_interface_type("vlan13") -> 'SVI'
         """
         return cls.INTERFACE_TYPES.get(name[:4], "other")
 

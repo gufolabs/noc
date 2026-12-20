@@ -481,12 +481,12 @@ class IPv4(IP):
     ) -> list[IPv4]:
         """Convert an IPv4 address range to a minimal list of covering prefixes.
 
-        >>> IPv4.range_to_prefixes('192.168.0.2', '192.168.0.2')
-        [<IPv4 192.168.0.2/32>]
-        >>> IPv4.range_to_prefixes('192.168.0.2', '192.168.0.16')
-        [<IPv4 192.168.0.2/31>, <IPv4 192.168.0.4/30>, <IPv4 192.168.0.8/29>, <IPv4 192.168.0.16/32>]
-        >>> IPv4.range_to_prefixes('0.0.0.0', '255.255.255.255')
-        [<IPv4 0.0.0.0/0>]
+        Examples:
+            IPv4.range_to_prefixes("192.168.0.2", "192.168.0.2")
+                -> [192.168.0.2/32]
+            IPv4.range_to_prefixes("192.168.0.2", "192.168.0.16")
+                -> [192.168.0.2/31, 192.168.0.4/30, 192.168.0.8/29, 192.168.0.16/32]
+            IPv4.range_to_prefixes("0.0.0.0", "255.255.255.255") -> [0.0.0.0/0]
 
         Args:
             first: First address in the range (string or IPv4 instance).

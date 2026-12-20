@@ -95,18 +95,16 @@ class QtechQSW2800Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> QtechQSW2800Profile().convert_interface_name("Ethernet1/1")
-        'Ethernet1/1'
-        >>> QtechQSW2800Profile().convert_interface_name("Eth5/0/19")
-        'Ethernet5/0/19'
-        >>> QtechQSW2800Profile().convert_interface_name("1")
-        'Ethernet1/1'
+        Examples:
+            QtechQSW2800Profile().convert_interface_name("Ethernet1/1") -> 'Ethernet1/1'
+            QtechQSW2800Profile().convert_interface_name("Eth5/0/19") -> 'Ethernet5/0/19'
+            QtechQSW2800Profile().convert_interface_name("1") -> 'Ethernet1/1'
         """
         match = self.rx_ifname.match(s)
         if match:
             return f"Ethernet1/{int(match.group('number'))}"
         if self.rx_split_ifname.match(s):
-            return f"Ethernet{self.rx_split_ifname.match(s).group(1)}"
+            return f"Ethernet{self.rx_split_ifname.match(s).group(2)}"
         return s
 
     _IF_TYPES = {

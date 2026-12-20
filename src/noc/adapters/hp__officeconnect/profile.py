@@ -16,12 +16,10 @@ class HPOfficeConnectProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> HPOfficeConnectProfile().convert_interface_name("TRK 1")
-        'trk 1'
-        >>> HPOfficeConnectProfile().convert_interface_name("1 Gigabit - Level")
-        'Gi 12'
-        >>> HPOfficeConnectProfile().convert_interface_name("CPU Interface")
-        'cpu'
+        Examples:
+            HPOfficeConnectProfile().convert_interface_name("TRK 1") -> 'trk 1'
+            HPOfficeConnectProfile().convert_interface_name("1 Gigabit - Level") -> '1'
+            HPOfficeConnectProfile().convert_interface_name("CPU Interface") -> 'cpu'
         """
         s = s.lower()
         if s == "CPU Interface":

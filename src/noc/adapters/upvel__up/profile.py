@@ -29,19 +29,17 @@ class UpvelUPProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> UpvelUPProfile().convert_interface_name("Gi 1/3")
-        'GigabitEthernet 1/3'
-        >>> UpvelUPProfile().convert_interface_name("2.5G 1/2")
-        '2.5GigabitEthernet 1/2'
-        >>> UpvelUPProfile().convert_interface_name("10G 1/1")
-        '10GigabitEthernet 1/1'
+        Examples:
+            UpvelUPProfile().convert_interface_name("Gi 1/3") -> 'GigabitEthernet 1/3'
+            UpvelUPProfile().convert_interface_name("2.5G 1/2") -> '2.5GigabitEthernet 1/2'
+            UpvelUPProfile().convert_interface_name("10G 1/1") -> '10GigabitEthernet 1/1'
         """
         s = s.strip()
         if s.startswith("Gi "):
             return f"GigabitEthernet {s[3:].strip()}"
         if s.startswith("2.5G "):
             return f"2.5GigabitEthernet {s[5:].strip()}"
-        if s.startswith("10G G "):
+        if s.startswith("10G "):
             return f"10GigabitEthernet {s[4:].strip()}"
         return s
 

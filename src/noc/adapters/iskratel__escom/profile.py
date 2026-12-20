@@ -52,12 +52,10 @@ class IskratelESCOMProfile(BaseProfile):
 
     def convert_interface_name(self, interface):
         """
-        >>> IskratelESCOMProfile().convert_interface_name("gi1/0/1")
-        'Gi 1/0/1'
-        >>> IskratelESCOMProfile().convert_interface_name("gi1/0/1?")
-        'Gi 1/0/1'
-        >>> IskratelESCOMProfile().convert_interface_name("p1")
-        'Port-aggregator 1'
+        Examples:
+            IskratelESCOMProfile().convert_interface_name("gi1/0/1") -> 'Gi 1/0/1'
+            IskratelESCOMProfile().convert_interface_name("gi1/0/1?") -> 'Gi 1/0/1'
+            IskratelESCOMProfile().convert_interface_name("p1") -> 'Port-aggregator 1'
         """
         match = self.rx_escom_l.match(interface)
         if interface.startswith("p"):

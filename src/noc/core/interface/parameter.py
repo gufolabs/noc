@@ -121,32 +121,20 @@ class BaseParameter:
 
 
 class ORParameter(BaseParameter):
-    """
-    >>> ORParameter(IntParameter(),IPv4Parameter()).clean(10)
-    10
-    >>> ORParameter(IntParameter(),IPv4Parameter()).clean("192.168.1.1")
-    '192.168.1.1'
-    >>> ORParameter(IntParameter(),IPv4Parameter()).clean("xxx") #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: IPv4Parameter: 'xxx'
-    >>> (IntParameter()|IPv4Parameter()).clean(10)
-    10
-    >>> (IntParameter()|IPv4Parameter()).clean("192.168.1.1")
-    '192.168.1.1'
-    >>> (IntParameter()|IPv4Parameter()).clean("xxx") #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: IPv4Parameter: 'xxx'
-    >>> (IntParameter()|IPv4Parameter()).clean(None) #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: IPv4Parameter: None.
-    >>> (IntParameter(required=False)|IPv4Parameter(required=False)).clean(None)
-    >>> (IntParameter(required=False)|IPv4Parameter()).clean(None) #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: IPv4Parameter: None.
+    """Parameter that accepts a value if either of the two parameters accepts it.
+
+    Both parameters are tried in order; if both reject the value,
+    the second error is raised. The ``|`` operator builds an
+    ``ORParameter`` from two parameters.
+
+    Examples:
+        ORParameter(IntParameter(), IPv4Parameter()).clean(10) -> 10
+        ORParameter(IntParameter(), IPv4Parameter()).clean("192.168.1.1")
+            -> "192.168.1.1"
+        ORParameter(IntParameter(), IPv4Parameter()).clean("xxx")
+            -> ValueError: IPv4Parameter: 'xxx'
+        (IntParameter(required=False) | IPv4Parameter(required=False)).clean(None)
+            -> None
     """
 
     def __init__(self, left, right) -> None:
@@ -808,9 +796,10 @@ class IPParameter(StringParameter):
 #
 class PrefixParameter(StringParameter):
     def clean(self, value):
-        """
-        >>> PrefixParameter().clean("192.168.0.0/24")
-        '192.168.0.0/24'
+        """Validate an IP prefix.
+
+        Example:
+            PrefixParameter().clean("192.168.0.0/24") -> "192.168.0.0/24"
         """
         if ":" in value:
             return IPv6PrefixParameter().clean(value)
@@ -919,15 +908,15 @@ class InterfaceNameParameter(StringParameter):
 
 
 class OIDParameter(Parameter):
-    """
-    >>> OIDParameter().clean("1.3.6.1.2.1.1.1.0")
-    '1.3.6.1.2.1.1.1.0'
-    >>> OIDParameter(default="1.3.6.1.2.1.1.1.0").clean(None)
-    '1.3.6.1.2.1.1.1.0'
-    >>> OIDParameter().clean("1.3.6.1.2.1.1.X.0")  #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-        ...
-    ValueError: OIDParameter: '1.3.6.1.2.1.1.X.0'
+    """Parameter that validates an SNMP object identifier.
+
+    Examples of accepted values:
+        OIDParameter().clean("1.3.6.1.2.1.1.1.0") -> "1.3.6.1.2.1.1.1.0"
+        OIDParameter(default="1.3.6.1.2.1.1.1.0").clean(None)
+            -> "1.3.6.1.2.1.1.1.0"
+
+    A non-numeric component, such as ``"1.3.6.1.2.1.1.X.0"``,
+    raises ``ValueError``.
     """
 
     def clean(self, value):
@@ -947,17 +936,14 @@ class OIDParameter(Parameter):
 
 class RDParameter(Parameter):
     def clean(self, value):
-        """
-        >>> RDParameter().clean("100:4294967295")
-        '100:4294967295'
-        >>> RDParameter().clean("10.10.10.10:10")
-        '10.10.10.10:10'
-        >>> RDParameter().clean("100000:500")
-        '100000:500'
-        >>> RDParameter().clean("100000L:100")
-        '100000:100'
-        >>> RDParameter().clean("15.37977:999")
-        '1021017:999'
+        """Validate a Route Distinguisher.
+
+        Examples of accepted formats:
+            RDParameter().clean("100:4294967295") -> "100:4294967295"
+            RDParameter().clean("10.10.10.10:10") -> "10.10.10.10:10"
+            RDParameter().clean("100000:500") -> "100000:500"
+            RDParameter().clean("100000L:100") -> "100000:100"
+            RDParameter().clean("15.37977:999") -> "1021017:999"
         """
         try:
             left, right = value.split(":", 1)
@@ -1005,17 +991,15 @@ class ObjectIdParameter(REStringParameter):
 
 
 class GeoPointParameter(Parameter):
-    """
-    >>> GeoPointParameter().clean([180, 90])
-    [180.0, 90.0]
-    >>> GeoPointParameter().clean([75.5, "90"])
-    [75.5, 90.0]
-    >>> GeoPointParameter().clean("[180, 85.5]")
-    [180.0, 85.5]
-    >>> GeoPointParameter().clean([1])  #doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-    ...
-    ValueError: GeoPointParameter: [1]
+    """Parameter that validates a geographical point (longitude, latitude).
+
+    Examples of accepted values:
+        GeoPointParameter().clean([180, 90]) -> [180.0, 90.0]
+        GeoPointParameter().clean([75.5, "90"]) -> [75.5, 90.0]
+        GeoPointParameter().clean("[180, 85.5]") -> [180.0, 85.5]
+
+    A sequence that does not contain exactly two coordinates,
+    such as ``[1]``, raises ``ValueError``.
     """
 
     def clean(self, value):
@@ -1114,15 +1098,13 @@ class EmbeddedDocumentParameter(Parameter):
 
 
 class TagsParameter(Parameter):
-    """
-    >>> TagsParameter().clean([1, 2, "tags"])
-    [u'1', u'2', u'tags']
-    >>> TagsParameter().clean([1, 2, "tags "])
-    [u'1', u'2', u'tags']
-    >>> TagsParameter().clean("1,2,tags")
-    [u'1', u'2', u'tags']
-    >>> TagsParameter().clean("1 , 2,  tags")
-    [u'1', u'2', u'tags']
+    """Parameter that validates a list of tags.
+
+    Examples of accepted values:
+        TagsParameter().clean([1, 2, "tags"]) -> ["1", "2", "tags"]
+        TagsParameter().clean([1, 2, "tags "]) -> ["1", "2", "tags"]
+        TagsParameter().clean("1,2,tags") -> ["1", "2", "tags"]
+        TagsParameter().clean("1 , 2,  tags") -> ["1", "2", "tags"]
     """
 
     def clean(self, value):

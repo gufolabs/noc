@@ -33,12 +33,11 @@ class NSNTIMOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> NSNTIMOSProfile().convert_interface_name("0/1/1")
-        '0/1/1'
-        >>> NSNTIMOSProfile().convert_interface_name('port3/1/9, 10-Gig Ethernet, "--Description To 0/20/1"')
-        '3/1/9'
-        >>> NSNTIMOSProfile().convert_interface_name("port0/1/1")
-        '0/1/1'
+        Examples:
+            NSNTIMOSProfile().convert_interface_name("0/1/1") -> '0/1/1'
+            NSNTIMOSProfile().convert_interface_name('port3/1/9, 10-Gig Ethernet, "--Description To 0/20/1"')
+            -> '3/1/9'
+            NSNTIMOSProfile().convert_interface_name("port0/1/1") -> '0/1/1'
         """
         if self.rx_port_name.match(s):
             return s

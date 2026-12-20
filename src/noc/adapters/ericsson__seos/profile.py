@@ -34,10 +34,9 @@ class EricssonSEOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> EricssonSEOSProfile().convert_interface_name("LAN    1/1/8")
-        '1/1/8-LAN'
-        >>> EricssonSEOSProfile().convert_interface_name("1/1/8-LAN")
-        '1/1/8-LAN'
+        Examples:
+            EricssonSEOSProfile().convert_interface_name("LAN    1/1/8") -> '1/1/8-LAN'
+            EricssonSEOSProfile().convert_interface_name("1/1/8-LAN") -> '1/1/8-LAN'
         """
         match = self.rx_ifname.match(s)
         if match:

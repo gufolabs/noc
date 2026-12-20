@@ -25,6 +25,12 @@ def test_rpsl_format(config, expected: str) -> None:
     assert rpsl_format(config, 1) == expected
 
 
+def test_rpsl_format_string_input() -> None:
+    assert rpsl_format("key1: value1\nkey2: value2\n\nto drop\n", 7) == (
+        "key1:  value1\nkey2:  value2\n"
+    )
+
+
 @pytest.mark.parametrize(
     ("config1", "config2", "config3", "config4", "expected"),
     [("key1", "value1", "key2", "value2", "key1:value1\nkey2:value2\n")],

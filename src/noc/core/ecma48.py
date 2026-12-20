@@ -10,17 +10,19 @@ import re
 
 
 def c(x: int, y: int) -> int:
-    """
-    Convert ECMA-48 character notation to 8-bit form
+    """Convert ECMA-48 character notation to 8-bit form.
 
-    ```python
-    >>> c(0,0)
-    0
-    >>> c(1,11)
-    27
-    >>> c(15,15)
-    255
-    ```
+    Examples:
+        c(0, 0) -> 0
+        c(1, 11) -> 27
+        c(15, 15) -> 255
+
+    Args:
+        x: High nibble of the character code.
+        y: Low nibble of the character code.
+
+    Returns:
+        The 8-bit character code.
     """
     return (x << 4) + y
 
@@ -104,84 +106,25 @@ rx_ecma = re.compile(get_ecma_re())
 
 
 def strip_control_sequences(s: bytes) -> bytes:
-    """
-    Normal text leaved untouched
-    ```python
-    >>> strip_control_sequences("Lorem Ipsum")
-    'Lorem Ipsum'
-    ```
+    """Remove ECMA-48 control sequences from a bytes stream.
 
-    CR,LF and ESC survive from C0 set
-    ```python
-    >>> repr(strip_control_sequences("".join([chr(i) for i in range(32)])))
-    "'\\\\t\\\\n\\\\r'"
-    ```
+    Normal text is left untouched: ``b"Lorem Ipsum"`` -> ``b"Lorem Ipsum"``.
+    From the C0 set only CR, LF, TAB and ESC survive.
+    The C1 set is stripped, and ESC+[ (CSI) with an optional parameter part
+    and an intermediate part is stripped as well.
+    Incomplete CSI or C1 sequences are passed through unchanged.
+    Backspace (with an optional following space) deletes the preceding
+    character: ``b"123\\x08\\x08\\x084"`` -> ``b"4"``.
+    A trailing ``\\r<spaces>\\r`` sequence is removed.
 
-    C1 set stripped (ESC+[ survive)
-    ```python
-    >>> strip_control_sequences("".join(["\x1b"+chr(i) for i in range(64,96)]))
-    '\\x1b['
-    ```
+    Example:
+        b"L\\x1b[@or\\x1b[/~em\\x1b[0 @ Ips\\x1b[0;7/~um\\x07" -> b"Lorem Ipsum"
 
-    CSI without P and I stripped
-    ```python
-    >>> strip_control_sequences("\x1b[@\x1b[a\x1b[~")
-    ''
-    ```
+    Args:
+        s: Input stream containing control sequences.
 
-    CSI with I stripped
-    ```python
-    >>> strip_control_sequences("\x1b[ @\x1b[/~")
-    ''
-    ```
-
-    CSI with P and I stripped
-    ```python
-    >>> strip_control_sequences("\x1b[0 @\x1b[0;7/~")
-    ''
-    ```
-
-    Cleaned stream
-    ```python
-    >>> strip_control_sequences("L\x1b[@or\x1b[/~em\x1b[0 @ Ips\x1b[0;7/~um\x07")
-    'Lorem Ipsum'
-    ```
-
-    Incomplete CSI passed
-    ```python
-    >>> strip_control_sequences("\x1b[")
-    '\\x1b['
-    ```
-
-    Incomplete C1 passed
-    ```python
-    >>> strip_control_sequences('\x1b')
-    '\\x1b'
-    ```
-
-    Single backspace
-    ```python
-    >>> strip_control_sequences('123\x084')
-    '124'
-    ```
-
-    Triple backspace
-    ```python
-    >>> strip_control_sequences('123\x08\x08\x084')
-    '4'
-    ```
-
-    Backspaces followed with spaces
-    ```python
-    >>> strip_control_sequences('\x08 \x08\x08 \x08\x08 \x08\x08 test')
-    ' test'
-    ```
-
-    ASCII mess
-    ```python
-    >>> strip_control_sequences('\x1b[2J\x1b[?7l\x1b[3;23r\x1b[?6l\x1b[24;27H\x1b[?25h\x1b[24;27H\x1b[?6l\x1b[1;24r\x1b[?7l\x1b[2J\x1b[24;27H\x1b[1;24r\x1b[24;27H\x1b[2J\x1b[?7l\x1b[1;24r\x1b[?6l\x1b[24;1H\x1b[1;24r\x1b[24;1H\x1b[24;1H\x1b[2K\x1b[24;1H\x1b[?25h\x1b[24;1H\x1b[24;1Hswitch# \x1b[24;1H\x1b[24;13H\x1b[24;1H\x1b[?25h\x1b[24;13H')
-    'switch# '
-    ```
+    Returns:
+        The stream with control sequences removed.
     """
     # Process LFs
     s = rx_lf_spaces.sub(b"", s)

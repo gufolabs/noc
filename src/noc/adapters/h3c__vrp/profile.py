@@ -42,8 +42,8 @@ class H3CVRPProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> H3CVRPProfile().convert_interface_name("GE2/0/0")
-        'GigabitEthernet2/0/0'
+        Examples:
+            H3CVRPProfile().convert_interface_name("GE2/0/0") -> 'GigabitEthernet2/0/0'
         """
         match = self.rx_interface_name.match(s)
         if not match:

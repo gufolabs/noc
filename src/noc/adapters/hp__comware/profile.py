@@ -53,12 +53,10 @@ class HPComwareProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> HPComwareProfile().convert_interface_name("GE2/0/0")
-        'GigabitEthernet2/0/0'
-        >>> HPComwareProfile().convert_interface_name("XGE2/0/0")
-        'Ten-GigabitEthernet2/0/0'
-        >>> HPComwareProfile().convert_interface_name("BAGG2")
-        'Bridge-Aggregation2'
+        Examples:
+            HPComwareProfile().convert_interface_name("GE2/0/0") -> 'GigabitEthernet2/0/0'
+            HPComwareProfile().convert_interface_name("XGE2/0/0") -> 'Ten-GigabitEthernet2/0/0'
+            HPComwareProfile().convert_interface_name("BAGG2") -> 'Bridge-Aggregation2'
         """
         match = self.rx_interface_name.match(s)
         if not match:

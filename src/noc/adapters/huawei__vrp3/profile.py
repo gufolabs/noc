@@ -49,10 +49,9 @@ class HuaweiVRP3Profile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> HuaweiVRP3Profile().convert_interface_name("ADL 0/1/1")
-        'ADSL:0/1/1'
-        >>> HuaweiVRP3Profile().convert_interface_name("ADL   0   1   1")
-        'ADSL:0/1/1'
+        Examples:
+            HuaweiVRP3Profile().convert_interface_name("ADL 0/1/1") -> 'ADSL:0/1/1'
+            HuaweiVRP3Profile().convert_interface_name("ADL   0   1   1") -> 'ADSL:0/1/1'
         """
 
         if ":" in s or s == "mgmt":

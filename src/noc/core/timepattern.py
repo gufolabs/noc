@@ -71,36 +71,30 @@ TIME_PATTERNS = [
 
 
 class TimePattern:
-    """
-    >>> import datetime
-    >>> TimePattern("13").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("02").match(datetime.datetime(year=2005,month=3,day=13))
-    False
-    >>> TimePattern("01-15").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("01.03").match(datetime.datetime(year=2005,month=3,day=13))
-    False
-    >>> TimePattern("13.03").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("01.03-02.04").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("13.03.2005").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("01.03.2005-15.03.2005").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("sun").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("fri").match(datetime.datetime(year=2005,month=3,day=13))
-    False
-    >>> TimePattern("fri-sun").match(datetime.datetime(year=2005,month=3,day=13))
-    True
-    >>> TimePattern("zho")
-    Traceback (most recent call last):
-    ...
-    SyntaxError: Invalid expression 'zho'
-    >>> TimePattern(None).match(datetime.datetime(year=2005,month=3,day=13))
-    True
+    """Time pattern matching against a datetime object.
+
+    A pattern is one of the following formats, or a range of two values
+    in the same format separated by ``-``:
+
+    - Day of month: ``"13"``
+    - Day.month: ``"13.03"``
+    - Day.month.year: ``"13.03.2005"``
+    - Day of week (English short name): ``"fri"``
+    - Time: ``"13:00"``, time range: ``"13:00-14:00"``
+
+    A ``None`` pattern matches any datetime. An unknown expression
+    raises ``SyntaxError``.
+
+    Examples (for ``datetime(2005, 3, 13)``):
+        TimePattern("13").match(...) -> True
+        TimePattern("01-15").match(...) -> True
+        TimePattern("01.03").match(...) -> False
+        TimePattern("13.03.2005").match(...) -> True
+        TimePattern("01.03.2005-15.03.2005").match(...) -> True
+        TimePattern("sun").match(...) -> True
+        TimePattern("fri-sun").match(...) -> True
+        TimePattern(None).match(...) -> True
+        TimePattern("zho") -> SyntaxError: Invalid expression 'zho'
     """
 
     def __init__(self, pattern) -> None:

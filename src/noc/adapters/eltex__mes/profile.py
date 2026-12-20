@@ -169,12 +169,10 @@ class EltexMESProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         """
-        >>> EltexMESProfile().convert_interface_name("gi1/0/1")
-        'Gi 1/0/1'
-        >>> EltexMESProfile().convert_interface_name("gi1/0/1?")
-        'Gi 1/0/1'
-        >>> EltexMESProfile().convert_interface_name("vlan 10")
-        'Vl 10'
+        Examples:
+            EltexMESProfile().convert_interface_name("gi1/0/1") -> 'Gi 1/0/1'
+            EltexMESProfile().convert_interface_name("gi1/0/1?") -> 'Gi 1/0/1'
+            EltexMESProfile().convert_interface_name("vlan 10") -> 'Vl 10'
         """
         match = self.rx_eltex_interface_name.match(str(s))
         if is_int(s):

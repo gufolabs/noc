@@ -107,10 +107,8 @@ def fruchterman_reingold_layout(
         A dictionary of positions keyed by node
     Examples
     --------
-    >>> G = nx.path_graph(4)
-    >>> pos = nx.spring_layout(G)
-    # The same using longer but equivalent function name
-    >>> pos = nx.fruchterman_reingold_layout(G)
+    G = nx.path_graph(4)
+    pos = fruchterman_reingold_layout(G)
     """
     if center is None:
         center = np.zeros(dim)
