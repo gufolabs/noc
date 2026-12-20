@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Clickhouse engines
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ DEFAULT_MERGE_TREE_GRANULARITY = config.clickhouse.default_merge_tree_granularit
 
 
 class BaseEngine:
-    def get_create_sql(self):
+    def get_create_sql(self) -> None:
         raise NotImplementedError
 
 
@@ -26,7 +26,7 @@ class MergeTree(BaseEngine):
         primary_keys: tuple[str, ...] | None = None,
         partition_function: str | None = None,
         granularity=DEFAULT_MERGE_TREE_GRANULARITY,
-    ):
+    ) -> None:
         self.date_field = date_field
         self.partition_function = partition_function
         self.primary_keys = primary_keys
@@ -51,7 +51,7 @@ class MergeTree(BaseEngine):
 class AggregatingMergeTree(BaseEngine):
     def __init__(
         self, date_field, order_by, primary_keys=None, granularity=DEFAULT_MERGE_TREE_GRANULARITY
-    ):
+    ) -> None:
         self.date_field = date_field
         self.primary_keys = primary_keys
         self.order_by = order_by
@@ -77,7 +77,7 @@ class AggregatingMergeTree(BaseEngine):
 class ReplacingMergeTree(BaseEngine):
     def __init__(
         self, date_field, order_by, version_field=None, granularity=DEFAULT_MERGE_TREE_GRANULARITY
-    ):
+    ) -> None:
         self.date_field = date_field
         self.version_field = version_field
         self.order_by = order_by

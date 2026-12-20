@@ -33,7 +33,7 @@ class Outage(Document):
         return self.stop is None
 
     @classmethod
-    def register_outage(cls, object, status, ts=None):
+    def register_outage(cls, object, status, ts=None) -> None:
         """
         Change current outage status
         Args:

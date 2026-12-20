@@ -61,7 +61,7 @@ class Command(BaseCommand):
                     mib_name = f.split(".", 1)[0]
                     yield mib_name, str(Path(root) / f)
 
-    def sync_mibs(self, force=False):
+    def sync_mibs(self, force: bool = False) -> None:
         """
         Upload bundled MIBs
         """
@@ -113,7 +113,7 @@ class Command(BaseCommand):
         ts = time.strptime(s, "%Y-%m-%d")
         return dt.datetime(year=ts.tm_year, month=ts.tm_mon, day=ts.tm_mday)
 
-    def update_mib(self, mib, data, version=None):
+    def update_mib(self, mib, data, version=None) -> None:
         # Deserialize
         d = orjson.loads(data)
         # Update timestamp
@@ -127,7 +127,7 @@ class Command(BaseCommand):
         if d["data"]:
             mib.load_data(d["data"])
 
-    def create_mib(self, data):
+    def create_mib(self, data) -> None:
         # Deserialize
         d = orjson.loads(data)
         # Create MIB

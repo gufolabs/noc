@@ -71,7 +71,12 @@ def getnext_pdu(community, oid, request_id=None, version=SNMP_v2c):
 
 
 def getbulk_pdu(
-    community, oid, request_id=None, non_repeaters=0, max_repetitions=10, version=SNMP_v2c
+    community,
+    oid,
+    request_id=None,
+    non_repeaters: int = 0,
+    max_repetitions: int = 10,
+    version=SNMP_v2c,
 ):
     """
     Generate SNMP v2c GETBULK PDU

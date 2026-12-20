@@ -69,7 +69,7 @@ class TTCard(BaseCard):
             )
         return r
 
-    def redirect_to_alarm(self, tt_id):
+    def redirect_to_alarm(self, tt_id) -> None:
         """
         Find first alarm relative to URL
         """

@@ -8,6 +8,7 @@
 # Python modules
 import mimetypes
 import re
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest, HttpResponse
@@ -100,7 +101,7 @@ class KBEntryApplication(ExtModelApplication):
         attach.save()
         return self.response({"result": "Upload succesful"}, status=self.OK)
 
-    def update_file(self, files, o, attrs=None):
+    def update_file(self, files, o, file_attrs: dict[str, Any] | None = None) -> bool:
         left = {}  # name -> data
         for f in files:
             left[f] = files[f]
@@ -108,7 +109,7 @@ class KBEntryApplication(ExtModelApplication):
         # failed = False
         for name in left:
             f = left[name]
-            attr = attrs.get(name[4:], {})
+            attr = (file_attrs or {}).get(name[4:], {})
             attach = KBEntryAttachment.objects.filter(kb_entry=o, name=name)
             # @todo update attributes
             if not attach:

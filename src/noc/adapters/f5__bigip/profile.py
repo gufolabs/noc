@@ -55,5 +55,5 @@ class f5BIGIPProfile(BaseProfile):
             else:
                 data.append(s)
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         self.add_script_method(script, "parse_blocks", self.parse_blocks)

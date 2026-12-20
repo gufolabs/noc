@@ -447,7 +447,7 @@ class ManagedObjectCard(BaseCard):
                 )
         return r
 
-    def flatten_inventory(self, inv, level=0):
+    def flatten_inventory(self, inv, level: int = 0):
         r = []
         if not isinstance(inv, list):
             inv = [inv]

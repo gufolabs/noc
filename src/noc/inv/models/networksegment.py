@@ -176,7 +176,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
         return NetworkSegment.objects.filter(id=oid).first()
 
     @classmethod
-    def _reset_caches(cls, id):
+    def _reset_caches(cls, id) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
@@ -189,7 +189,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
             return [*self.parent.get_path(), self.id]
         return [self.id]
 
-    def clean(self):
+    def clean(self) -> None:
         if self.horizontal_transit_policy == "E":
             self.enable_horizontal_transit = True
         elif self.horizontal_transit_policy == "D":
@@ -251,7 +251,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
             ss |= s.get_siblings(seen)
         return ss
 
-    def run_discovery(self):
+    def run_discovery(self) -> None:
         """
         Run discovery on whole segment
         """
@@ -263,7 +263,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
     def has_children(self):
         return bool(NetworkSegment.objects.filter(parent=self.id).only("id").first())
 
-    def set_redundancy(self, status):
+    def set_redundancy(self, status) -> None:
         """
         Change interface redundancy status
         """
@@ -279,7 +279,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
             set_op["lost_redundancy"] = False
         NetworkSegment._get_collection().update_many(filter, {"$set": set_op})
 
-    def set_lost_redundancy(self, status):
+    def set_lost_redundancy(self, status) -> None:
         NetworkSegment._get_collection().update_one(
             {"_id": self.id}, {"$set": {"lost_redundancy": bool(status)}}
         )
@@ -300,7 +300,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
         def to_list(v):
             return [{"profile": k, "summary": v[k]} for k in sorted(v)]
 
-        def update_dict(d1, d2):
+        def update_dict(d1, d2) -> None:
             for kk in d2:
                 if kk in d1:
                     d1[kk] += d2[kk]
@@ -324,7 +324,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
         return r
 
     @classmethod
-    def update_summary(cls, network_segment):
+    def update_summary(cls, network_segment) -> None:
         """
         Update summaries
         """
@@ -339,7 +339,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
             r = ns.get_summary()
             NetworkSegment._get_collection().update_one({"_id": ns.id}, {"$set": r}, upsert=True)
 
-    def update_access(self):
+    def update_access(self) -> None:
         # NOC modules
         from noc.sa.models.administrativedomain import AdministrativeDomain
 
@@ -419,13 +419,13 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
             seen |= wave
         return list(seen)
 
-    def ensure_discovery_jobs(self):
+    def ensure_discovery_jobs(self) -> None:
         if self.profile and self.profile.discovery_interval > 0:
             Job.submit("scheduler", self.DISCOVERY_JOB, key=self.id, keep_ts=True)
         else:
             Job.remove("scheduler", self.DISCOVERY_JOB, key=self.id)
 
-    def on_save(self):
+    def on_save(self) -> None:
         # NOC modules
         from noc.sa.models.managedobject import MANAGEDOBJECT_CACHE_VERSION
 
@@ -509,7 +509,7 @@ class NetworkSegment(DocumentBiSyncMixin, Document):
     def iter_links(self):
         yield from Link.objects.filter(linked_segments__in=[self.id])
 
-    def update_links(self):
+    def update_links(self) -> None:
         # @todo intersect link only
         for link in self.iter_links():
             link.save()

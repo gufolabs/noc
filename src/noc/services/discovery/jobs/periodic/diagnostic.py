@@ -36,7 +36,7 @@ class DiagnosticCheck(DiscoveryCheck):
         self.run_order = run_order
         self.suggest_rules = CredentialCheckRule.get_suggests(self.object)
 
-    def handler(self):
+    def handler(self) -> None:
         # Processed Check ? Filter param
         with DiagnosticHub(
             self.object,
@@ -125,7 +125,7 @@ class DiagnosticCheck(DiscoveryCheck):
                 self.logger.error("RPC Error: %s", e)
         return [CheckResult.from_dict(c) for c in r]
 
-    def register_diagnostic_metrics(self, metrics: list[MetricValue]):
+    def register_diagnostic_metrics(self, metrics: list[MetricValue]) -> None:
         """
         Metrics Labels:
           noc::diagnostic::<name>

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Uptime check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class UptimeCheck(DiscoveryCheck):
     name = "uptime"
     required_script = "get_uptime"
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.debug("Checking uptime")
         uptime = self.object.scripts.get_uptime()
         self.logger.debug("Received uptime: %s", uptime)
@@ -44,7 +44,7 @@ class UptimeCheck(DiscoveryCheck):
             self.logger.info("Sending reboot message to mx")
             self.send_reboot_message(reboot_ts)
 
-    def register_diagnostic(self):
+    def register_diagnostic(self) -> None:
         """Register uptime diagnostic"""
         c_uptime = Uptime.objects.filter(object=self.object.id).first()
         if (

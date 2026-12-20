@@ -72,7 +72,7 @@ class MatchRule(EmbeddedDocument):
     def __str__(self):
         return ", ".join(self.labels)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if not self.resource_groups and not self.labels and not self.type:
             msg = "One of condition must be set"
@@ -210,7 +210,7 @@ class CPEProfile(DocumentBiSyncMixin, Document):
         return Label.get_effective_setting(label, setting="enable_cpeprofile")
 
     @classmethod
-    def _reset_caches(cls, id):
+    def _reset_caches(cls, id) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
@@ -237,7 +237,7 @@ class CPEProfile(DocumentBiSyncMixin, Document):
         for bi_id in mos:
             yield "cfgmetricstarget", f"sa.ManagedObject::{bi_id}"
 
-    def on_save(self):
+    def on_save(self) -> None:
         self._reset_caches(self.id)
 
     def get_metric_discovery_interval(self) -> int:

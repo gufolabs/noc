@@ -35,7 +35,7 @@ class DataFormatter:
         output_type: OutputType,
         output_stream: BytesIO,
         selected_fields: list[str] | None = None,
-    ):
+    ) -> None:
         self.root_band = root_band
         self.report_template = template
         self.output_type = output_type
@@ -59,7 +59,7 @@ class DataFormatter:
         if self.report_template.bands_format and band in self.report_template.bands_format:
             return self.report_template.bands_format[band]
 
-    def render_document(self):
+    def render_document(self) -> None:
         """
         Render document content. Override on child class
         Returns:

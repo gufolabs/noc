@@ -149,7 +149,7 @@ class ServiceSummary(Document):
         # NOC modules
         from noc.wf.models.workflow import Workflow
 
-        def add_dict(d1, d2):
+        def add_dict(d1, d2) -> None:
             """
             Add all d2 values to d1
             """
@@ -211,7 +211,7 @@ class ServiceSummary(Document):
         return ri
 
     @classmethod
-    def refresh_object(cls, managed_object):
+    def refresh_object(cls, managed_object) -> None:
         if hasattr(managed_object, "id"):
             managed_object = managed_object.id
         call_later(
@@ -219,7 +219,7 @@ class ServiceSummary(Document):
         )
 
     @classmethod
-    def _refresh_object(cls, managed_object):
+    def _refresh_object(cls, managed_object) -> None:
         # NOC modules
         from noc.inv.models.networksegment import NetworkSegment
         from noc.sa.models.managedobject import ManagedObject
@@ -396,7 +396,7 @@ class ServiceSummary(Document):
         return AlarmSeverity.severity_for_weight(cls.get_weight(summary))
 
     @classmethod
-    def get_direct_summary(cls, managed_objects, summary_all=False):
+    def get_direct_summary(cls, managed_objects, summary_all: bool = False):
         """
         ! Method works on mongodb version 3.4 and greater
         Calculate direct services and profiles for a list of managed objects
@@ -470,5 +470,5 @@ class ServiceSummary(Document):
         return services, subscribers
 
 
-def refresh_object(managed_object):
+def refresh_object(managed_object) -> None:
     ServiceSummary._refresh_object(managed_object)

@@ -17,5 +17,5 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         pass
 
-    def backwards(self):
+    def backwards(self) -> None:
         pass

@@ -47,13 +47,13 @@ class TimePatternTerm(NOCModel):
         return TimePatternTerm.objects.filter(id=oid).first()
 
     @classmethod
-    def check_syntax(cls, term):
+    def check_syntax(cls, term) -> None:
         """
         Checks Time Pattern syntax. Raises SyntaxError in case of error
         """
         TP(term)
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Check syntax before save
         """

@@ -47,7 +47,7 @@ class ModelProtectionProfileApplication(ExtDocApplication):
             fields = [f.name for f in model._meta.fields]
         return [{"id": name, "label": name} for name in fields if name not in IGNORED_FIELDS]
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         if isinstance(o, FieldAccess):
             return {
                 "name": o.name,

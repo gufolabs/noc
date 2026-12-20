@@ -14,7 +14,7 @@ from .profile import CiscoIOSProfile
 class Script(BaseGetInterfaceProperties[CiscoIOSProfile]):
     name = "Cisco.IOS.get_interface_properties"
 
-    def interface_filter(self, interface):
+    def interface_filter(self, interface) -> bool:
         """
         Check interface by name, False is ignored
         Args:

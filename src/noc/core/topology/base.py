@@ -148,7 +148,7 @@ class TopologyBase(ABC):
 
     def add_edge(
         self, o1: str, o2: str, attrs: dict[str, Any] | None = None, edge_type: str = "link"
-    ):
+    ) -> None:
         """Add link between interfaces to topology."""
         a = {"connector": "normal"}
         if attrs:
@@ -156,7 +156,7 @@ class TopologyBase(ABC):
         a.update({"type": edge_type})
         self.G.add_edge(o1, o2, **a)
 
-    def add_link(self, link):
+    def add_link(self, link) -> None:
         """Add Link to Graph edge."""
 
         def get_bandwidth(if_list):
@@ -254,7 +254,7 @@ class TopologyBase(ABC):
             )
             self.pn += 2
 
-    def add_parent(self, parent, child):
+    def add_parent(self, parent, child) -> None:
         """Add Child-Parent link."""
         # Create virtual ports
         if {"id": f"{parent}-children", "ports": ["children"]} not in self.G.nodes[child]["ports"]:
@@ -273,7 +273,7 @@ class TopologyBase(ABC):
             edge_type="parent",
         )
 
-    def load(self):  # noqa: B027 - Intentional default implementation
+    def load(self) -> None:  # noqa: B027 - Intentional default implementation
         """Fill nodes and edges on graph."""
 
     def order_nodes(self, uplink, downlinks):
@@ -348,7 +348,7 @@ class TopologyBase(ABC):
             return TreeLayout
         return SpringLayout
 
-    def layout(self):
+    def layout(self) -> None:
         """Fill node coordinates."""
         # Use node hints
         dpos = {}

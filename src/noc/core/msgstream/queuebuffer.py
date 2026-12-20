@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # QueueBuffer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ class QBuffer:
         self.lock = Lock()
         self.max_size = max_size or config.liftbridge.max_message_size
 
-    def put(self, stream: str, partition: int, data: list[dict[str, Any]]):
+    def put(self, stream: str, partition: int, data: list[dict[str, Any]]) -> None:
         """
         Put block of data to buffer
         Returns:

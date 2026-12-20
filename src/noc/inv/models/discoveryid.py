@@ -173,7 +173,7 @@ class DiscoveryID(Document):
         hostname: str | None = None,
         router_id: str | None = None,
         additional_macs: Iterable[str] | None = None,
-    ):
+    ) -> None:
         # Process ranges
         macs = cls._macs_as_ints(chassis_mac, additional_macs)
         ranges = list(cls._macs_to_ranges(macs))
@@ -394,14 +394,14 @@ class DiscoveryID(Document):
 
         return c_macs
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         # Reset cache
         macs = {m.first_mac for m in self.chassis_mac}
         if macs:
             cache.delete_many([f"discoveryid-mac-{m}" for m in macs])
 
     @classmethod
-    def clean_for_object(cls, mo):
+    def clean_for_object(cls, mo) -> None:
         if hasattr(mo, "id"):
             mo = mo.id
         for d in DiscoveryID.objects.filter(object=mo):
@@ -464,7 +464,7 @@ class DiscoveryID(Document):
         return r
 
     @classmethod
-    def update_udld_id(cls, object, local_id):
+    def update_udld_id(cls, object, local_id) -> None:
         """
         Update UDLD id if necessary
         Args:

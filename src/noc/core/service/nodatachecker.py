@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Message NoData Checker for collector services
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -50,7 +50,7 @@ class DataSourceRecord:
         ts = ts or int(perf_counter())
         return (ts - self.last_ts) > self.ttl
 
-    def update_data(self, ts: dt.datetime):
+    def update_data(self, ts: dt.datetime) -> None:
         """Update data ts"""
         self.data_ts = ts
         self.last_ts = int(perf_counter())
@@ -92,7 +92,7 @@ class NoDataChecker:
         nodata_round_duration: int | None = 60,
         alarm_class: str | None = None,
         collector: str | None = None,
-    ):
+    ) -> None:
         self.nodata_round_duration = nodata_round_duration
         self.nodata_record_ttl = nodata_record_ttl
         self.alarm_class = alarm_class
@@ -100,7 +100,7 @@ class NoDataChecker:
         self.collector = collector or self.service.name
         self.source_table: dict[tuple[str, str, str], DataSourceRecord] = {}
 
-    def initialize(self):
+    def initialize(self) -> None:
         """
         Launches periodical callback of verification round
         """
@@ -121,7 +121,7 @@ class NoDataChecker:
             (source_id, collector or self.collector, remote_system or "")
         ].is_no_data()
 
-    async def ttl_round_handler(self):
+    async def ttl_round_handler(self) -> None:
         """"""
         to_delete, no_data_count, messages = [], 0, {}
         ts = int(perf_counter())
@@ -152,7 +152,7 @@ class NoDataChecker:
         logger.info("End of NoData Check round: found %d no data devices", no_data_count)
         logger.info("Data Sources: %s", len(self.source_table))
 
-    async def register_status_messages(self, records: dict[str, dict[str, Any]]):
+    async def register_status_messages(self, records: dict[str, dict[str, Any]]) -> None:
         """Register status message"""
         logger.debug("Register status message on: %s", records)
         # id: str
@@ -174,7 +174,7 @@ class NoDataChecker:
         ts: dt.datetime,
         collector: str | None = None,
         remote_system: str | None = None,
-    ):
+    ) -> None:
         """
         Register received data from source
         Args:

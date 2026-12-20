@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Fix inventory tree
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ from noc.inv.models.objectmodel import ObjectModel
 logger = logging.getLogger("fix")
 
 
-def fix():
+def fix() -> None:
     # check "Lost&Found" container
     logger.info("Checking Lost&Found object")
     lostfound_model = ObjectModel.objects.get(uuid="b0fae773-b214-4edf-be35-3468b53b03f2")

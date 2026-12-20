@@ -33,7 +33,7 @@ class ZTEZXR10Profile(BaseProfile):
     config_volatile = [r"^ntp clock-period .*?^"]
     telnet_naws = b"\x7f\x7f\x7f\x7f"
 
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         ifnum: str = name.split()[0]
         if ifnum.isdigit():
             # SNMP: port 25

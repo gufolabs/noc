@@ -40,7 +40,7 @@ class ObjectGroupTopology(TopologyBase):
     def gen_id(self) -> str | None:
         return str(self.rg.id)
 
-    def load(self):
+    def load(self) -> None:
         """
         Load all managed objects from Object Group
         """

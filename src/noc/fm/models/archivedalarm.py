@@ -147,7 +147,7 @@ class ArchivedAlarm(Document):
         if config.datastream.enable_alarm:
             yield "alarm", str(self.id)
 
-    def log_message(self, message, source=None):
+    def log_message(self, message, source=None) -> None:
         self.log.append(
             AlarmLog(
                 timestamp=dt.datetime.now(),
@@ -198,7 +198,7 @@ class ArchivedAlarm(Document):
     def effective_style(self):
         return AlarmSeverity.get_severity(self.severity).style
 
-    def set_root(self, root_alarm):
+    def set_root(self, root_alarm) -> None:
         pass
 
     def reopen(self, message):
@@ -283,18 +283,18 @@ class ArchivedAlarm(Document):
             return
         yield from ArchivedAlarm.objects.filter(groups__in=self.groups)
 
-    def set_escalation_close_error(self, error):
+    def set_escalation_close_error(self, error) -> None:
         self.escalation_error = error
         self._get_collection().update_one(
             {"_id": self.id}, {"$set": {"escalation_close_error": error}}
         )
 
-    def close_escalation(self):
+    def close_escalation(self) -> None:
         now = dt.datetime.now()
         self.escalation_close_ts = now
         self._get_collection().update_one({"_id": self.id}, {"$set": {"escalation_close_ts": now}})
 
-    def set_escalation_close_ctx(self):
+    def set_escalation_close_ctx(self) -> None:
         current_context, _current_span = get_current_span()
         if current_context or self.escalation_close_ctx:
             self.escalation_close_ctx = current_context

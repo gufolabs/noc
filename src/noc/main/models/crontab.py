@@ -47,7 +47,7 @@ class CronTab(Document):
     def __str__(self):
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         try:
             self.get_entry()
         except ValueError as e:
@@ -100,7 +100,7 @@ class CronTab(Document):
         """
         return get_handler(self.handler)
 
-    def run(self):
+    def run(self) -> None:
         """
         Called by scheduler job
         """
@@ -112,14 +112,14 @@ class CronTab(Document):
     def get_scheduler(cls):
         return Scheduler(cls.SCHEDULER)
 
-    def on_save(self):
+    def on_save(self) -> None:
         self.ensure_job()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         self.is_active = False
         self.ensure_job()
 
-    def ensure_job(self):
+    def ensure_job(self) -> None:
         """
         Create or remove scheduler job
         """

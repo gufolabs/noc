@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service Mapper check
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ class NRIServiceCheck(DiscoveryCheck):
 
     name = "nri_service"
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("NRI Service Mapper")
         processed_instances = {}
         profiles = {}
@@ -113,7 +113,7 @@ class NRIServiceCheck(DiscoveryCheck):
         instances: dict[str, ServiceInstance],
         resources: dict[ServiceInstance, list[Any]],
         profiles: dict[Any, Interface],
-    ):
+    ) -> None:
         """Resolve Resource by nri_name"""
         # Check object has interfaces
         if not self.has_capability("DB | Interfaces"):
@@ -131,7 +131,7 @@ class NRIServiceCheck(DiscoveryCheck):
         addresses: dict[str, ServiceInstance],
         resources: dict[ServiceInstance, list[Any]],
         profiles: dict[Any, Interface],
-    ):
+    ) -> None:
         """Resolve Resource by IP Address"""
         if not self.has_capability("DB | Interfaces"):
             self.logger.info("No interfaces discovered. Skipping Addresses Portmap")

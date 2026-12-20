@@ -126,7 +126,7 @@ class AS(NOCModel):
     def get_by_asn(cls, asn):
         return AS.objects.filter(asn=asn).first()
 
-    def clean(self):
+    def clean(self) -> None:
         if self.profile.validation_policy == "S" and not (self.organisation and self.rir):
             raise ValidationError(message="On Strict Policy Organisation and RIR required")
         super().clean()
@@ -230,14 +230,14 @@ class AS(NOCModel):
             s += [f"remarks: {x}" for x in self.footer_remarks.split("\n")]
         return rpsl_format("\n".join(s))
 
-    def touch_rpsl(self):
+    def touch_rpsl(self) -> None:
         c_rpsl = self.rpsl.read()
         n_rpsl = self.get_rpsl()
         if c_rpsl == n_rpsl:
             return  # Not changed
         self.rpsl.write(n_rpsl)
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.profile.gen_rpsl:
             self.touch_rpsl()
 

@@ -22,25 +22,25 @@ class Script(GetMetricsScript):
     scale_x8 = {"Interface | Load | In", "Interface | Load | Out"}  # Scale 8 metric type
 
     @metrics(["CPU | Usage"], volatile=False, access="C")  # CLI version
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         c = self.cli("get monitoring cpu-usage")
         cpu = c.strip()
         self.set_metric(id=("CPU | Usage", None), value=round(float(cpu) + 0.5), units="%")
 
     @metrics(["Memory | Usage"], volatile=False, access="C")  # CLI version
-    def get_memory_metrics(self, metrics):
+    def get_memory_metrics(self, metrics) -> None:
         c = self.cli("get monitoring memory-usage")
         memory = c.strip()
         self.set_metric(id=("Memory | Usage", None), value=float(memory), units="%")
 
     @metrics(["Environment | Temperature"], volatile=False, access="C")  # CLI version
-    def get_temperature_metrics(self, metrics):
+    def get_temperature_metrics(self, metrics) -> None:
         c = self.cli("get monitoring temperature")
         temperature = c.strip()
         self.set_metric(id=("Environment | Temperature", None), value=float(temperature), units="C")
 
     @metrics(["Check | Result", "Check | RTT"], volatile=False, access="C")  # CLI version
-    def get_avail_metrics(self, metrics):
+    def get_avail_metrics(self, metrics) -> None:
         if not self.credentials["path"]:
             return
         check_id = 999
@@ -80,7 +80,7 @@ class Script(GetMetricsScript):
                         value=bool(result["success"]),
                     )
 
-    def get_beacon_iface(self, ifaces):
+    def get_beacon_iface(self, ifaces) -> None:
         """
         Beacon iface. Add Status and mapping for SSID <-> Radio interface
         """
@@ -112,7 +112,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",  # CLI version
     )
-    def get_interface_metrics(self, metrics):
+    def get_interface_metrics(self, metrics) -> None:
         ifaces = []
         radio_metrics = self.get_radio_metrics(metrics)
         # iface_metric_map = {

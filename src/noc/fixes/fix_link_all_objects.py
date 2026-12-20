@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Set Link.objects
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -39,7 +39,7 @@ def iter_ids_batch():
         time.sleep(1)
 
 
-def fix():
+def fix() -> None:
     max_value = Link.objects.filter().count()
     for link in progressbar.progressbar(iter_ids_batch(), max_value=max_value):
         # for link in Link.objects.filter(id__in=ids).timeout(False):

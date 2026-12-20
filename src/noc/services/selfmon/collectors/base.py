@@ -48,10 +48,10 @@ class BaseCollector:
         """
         return self.next_run <= t
 
-    def schedule_next(self):
+    def schedule_next(self) -> None:
         self.next_run = self.t0 + ((int(time.time()) - self.t0) // self.ttl + 1) * self.ttl
 
-    def run(self):
+    def run(self) -> None:
         self.logger.info("Running")
         left_metrics = set(self.last_metrics)
         # Collect metrics

@@ -58,8 +58,8 @@ class Script(BaseCommands[GenericHostProfile]):
     def execute_commands(
         self,
         commands: list[str],
-        ignore_cli_errors=False,
-        include_commands=False,
+        ignore_cli_errors: bool = False,
+        include_commands: bool = False,
         dry_run: bool = False,
     ):
         """"""

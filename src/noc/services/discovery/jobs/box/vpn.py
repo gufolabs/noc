@@ -44,7 +44,7 @@ class VPNCheck(DiscoveryCheck):
         Match("virtual-router", vr, "forwarding-instance", name, "vrf-target", "import", rt_import)
     ) and Group("vr", "name", stack={"rt_export", "rt_import"})"""
 
-    def handler(self):
+    def handler(self) -> None:
         vpns = self.get_vpns()
         self.sync_vpns(vpns)
 
@@ -65,7 +65,7 @@ class VPNCheck(DiscoveryCheck):
             vpns = self.apply_vpns(vpns, self.get_confdb_vpns())
         return vpns
 
-    def sync_vpns(self, vpns):
+    def sync_vpns(self, vpns) -> None:
         """
         Apply VPNs to database.
         Temporary solution, applies only type == "vrf"
@@ -222,7 +222,7 @@ class VPNCheck(DiscoveryCheck):
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
-    def create_vpn(self, vpn):
+    def create_vpn(self, vpn) -> None:
         """
         Create new vpn
         Args:
@@ -260,7 +260,7 @@ class VPNCheck(DiscoveryCheck):
         p.fire_event("seen")
         metrics["vpn_created"] += 1
 
-    def apply_vpn_changes(self, vpn, discovered_vpn):
+    def apply_vpn_changes(self, vpn, discovered_vpn) -> None:
         """
         Apply vpn changes and send signals
         Args:
@@ -290,7 +290,7 @@ class VPNCheck(DiscoveryCheck):
             metrics["vpn_update_denied"] += 1
         vpn.fire_event("seen")
 
-    def has_vpn_permission(self, vpn):
+    def has_vpn_permission(self, vpn) -> bool:
         """
         Check discovery has permission to manipulate vpn
         Args:

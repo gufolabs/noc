@@ -24,13 +24,13 @@ class UDPServerProtocol(asyncio.DatagramProtocol):
         super().__init__()
         self._server = server
 
-    def connection_made(self, transport):
+    def connection_made(self, transport) -> None:
         self.transport = transport
 
-    def datagram_received(self, data, addr):
+    def datagram_received(self, data, addr) -> None:
         self._server.on_read(data, addr)
 
-    def error_received(self, exc):
+    def error_received(self, exc) -> None:
         logger.error("UDP server received error %s", exc)
 
 
@@ -61,19 +61,19 @@ class UDPServer:
         sockets = self.bind_udp_sockets(port, address=address)
         await self.create_endpoints(sockets)
 
-    def start(self):
+    def start(self) -> None:
         pass
 
-    def stop(self):
+    def stop(self) -> None:
         for transport in self._transports:
             transport.close()
 
-    def on_read(self, data: bytes, address: tuple[str, int]):
+    def on_read(self, data: bytes, address: tuple[str, int]) -> None:
         """
         To be overriden
         """
 
-    async def create_endpoints(self, sockets):
+    async def create_endpoints(self, sockets) -> None:
         loop = asyncio.get_running_loop()
         for sock in sockets:
             transport, _ = await loop.create_datagram_endpoint(
@@ -194,7 +194,7 @@ class UDPServer:
     def has_frebind(self) -> bool:
         return self.get_ip_freebind() is not None
 
-    def setup_socket(self, sock: socket.socket):
+    def setup_socket(self, sock: socket.socket) -> None:
         """
         Called after socket created but before .bind().
         Can be overriden to adjust socket options in superclasses

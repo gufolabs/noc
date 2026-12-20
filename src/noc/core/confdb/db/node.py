@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Node
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -45,7 +45,7 @@ class Node:
                 return None
         return current
 
-    def merge_children(self, children):
+    def merge_children(self, children) -> None:
         """Apply children
 
         Args:
@@ -97,5 +97,5 @@ class Node:
     def has_children(self):
         return bool(self.children)
 
-    def trim(self):
+    def trim(self) -> None:
         self.children = None

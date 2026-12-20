@@ -26,7 +26,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         # DLINK-AGENT-MIB::agentCPUutilizationIn5sec
         oid = self.capabilities.get("Metrics | OID | CPU | Usage | Value")
         if oid:
@@ -37,7 +37,7 @@ class Script(GetMetricsScript):
                     self.set_metric(id=("CPU | Usage", None), value=round(float(cpu)), units="%")
 
     @metrics(["Interface | Speed"], volatile=False, access="S")
-    def get_interface_speed(self, metrics):
+    def get_interface_speed(self, metrics) -> None:
         oids = {mib["IF-MIB::ifSpeed", m.ifindex]: m for m in metrics if m.ifindex}
         result = self.snmp.get_chunked(
             oids=list(oids),
@@ -94,7 +94,7 @@ class Script(GetMetricsScript):
         volatile=False,
         matcher="is_des3200",
     )
-    def get_memory_usage(self, metrics):
+    def get_memory_usage(self, metrics) -> None:
         mem_total = self.snmp.get("1.3.6.1.4.1.171.12.1.1.9.1.2")
         if not mem_total:
             mem_total = self.snmp.get("1.3.6.1.4.1.171.10.75.10.2.1.2.1")

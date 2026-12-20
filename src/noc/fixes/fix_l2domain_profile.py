@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Fix l2domain profile
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.vc.models.l2domain import L2Domain
 from noc.vc.models.l2domainprofile import L2DomainProfile
 
 
-def fix():
+def fix() -> None:
     l2domain_profile_id = L2DomainProfile._get_collection().find_one(
         {"name": "default"}, {"_id": 1}
     )["_id"]

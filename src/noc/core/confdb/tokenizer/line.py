@@ -28,7 +28,7 @@ class LineTokenizer(BaseTokenizer):
         keep_indent: bool = False,
         string_quote: str | None = None,
         rewrite=None,
-    ):
+    ) -> None:
         super().__init__(data)
         self.eol = eol
         self.tab_width = tab_width

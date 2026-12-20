@@ -36,7 +36,7 @@ class IskratelMBANProfile(BaseProfile):
 
     rx_iface_match = re.compile(r"^(\w+?)(\d+)$")
 
-    def convert_interface_name(self, s, board=0):
+    def convert_interface_name(self, s, board: int = 0):
         if board and self.rx_iface_match.match(s):
             # appen boarn number to ifName
             return f"{self.rx_iface_match.match(s).group(1)}{board or ''}/{self.rx_iface_match.match(s).group(2)}"

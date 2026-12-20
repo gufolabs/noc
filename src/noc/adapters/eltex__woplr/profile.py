@@ -23,7 +23,7 @@ class EltexWOPLRProfile(BaseProfile):
     rx_physical = re.compile(r"^(wlan|eth|br|tun|gre)\d+$")
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         match = cls.rx_physical.match(name)
         if match and match.group(1) in {"eth", "wlan"}:
             return "physical"

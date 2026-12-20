@@ -158,7 +158,7 @@ class Command(BaseCommand):
         event.target.pool = e.object.pool or "default"
         return event
 
-    def load_events(self, path, remote_system: str):
+    def load_events(self, path, remote_system: str) -> None:
         """Load event from JSON File"""
         rs = RemoteSystem.get_by_name(remote_system)
         with Path(path).open() as f:
@@ -170,7 +170,7 @@ class Command(BaseCommand):
             e = self.get_fm_event(e, rs)
             publish(orjson.dumps(e.model_dump()), "events.default", partition=0)
 
-    def syslog_message(self, obj: ManagedObject, msg: str):
+    def syslog_message(self, obj: ManagedObject, msg: str) -> None:
         stream, partition = obj.events_stream_and_partition
         e = Event(
             ts=int(time.time()),

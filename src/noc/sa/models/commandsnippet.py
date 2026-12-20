@@ -107,7 +107,7 @@ class CommandSnippet(NOCModel):
             return "sa:runsnippet:" + self.permission_name
         return "sa:runsnippet:default"
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         super().save(*args, **kwargs)
         # Create permission if required
         if self.permission_name:

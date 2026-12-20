@@ -15,7 +15,9 @@ class Script(BaseGetConfig[EltexMESProfile]):
     name = "Eltex.MES.get_config"
     cache = True  # used in get_fqdn and get_local_users
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:  # Try snmp first
+    def execute_cli(
+        self, policy: str = "r", **kwargs
+    ) -> list[GetConfigItem] | str:  # Try snmp first
         #
         #
         # See bug NOC-291: http://bt.nocproject.org/browse/NOC-291

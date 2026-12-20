@@ -33,12 +33,12 @@ def default_line_wrapper(p_line: str) -> str:
 
 def parse_table(
     s,
-    allow_wrap=False,
-    allow_extend=False,
-    expand_columns=False,
-    max_width=0,
+    allow_wrap: bool = False,
+    allow_extend: bool = False,
+    expand_columns: bool = False,
+    max_width: int = 0,
     footer=None,
-    n_row_delim="",
+    n_row_delim: str = "",
     line_wrapper=default_line_wrapper,
     row_wrapper=None,
 ):

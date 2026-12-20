@@ -132,7 +132,7 @@ class Command(BaseCommand):
         for mo in mos:
             self.run_job(job, mo, checks, dump_buffer=dump_buffer)
 
-    def run_job(self, job, mo, checks, dump_buffer=False):
+    def run_job(self, job, mo, checks, dump_buffer: bool = False) -> None:
         if job == "segment":
             scheduler = Scheduler("scheduler", pool=None, service=ServiceStub())
         else:
@@ -185,7 +185,7 @@ class ServiceStub:
         self.port = 0
         self.publish = publish
 
-    def register_metrics(self, table, data, key=None):
+    def register_metrics(self, table, data, key=None) -> None:
         self.metrics[table] += data
 
     @staticmethod

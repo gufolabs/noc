@@ -25,5 +25,5 @@ class TerayonBWProfile(BaseProfile):
     pattern_more = [(rb"--More--", b" ")]
     rogue_chars = [re.compile(rb"\x1b\[19D\r\x00Terayon CMTS#"), b"\r"]
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         script.cli("\r")

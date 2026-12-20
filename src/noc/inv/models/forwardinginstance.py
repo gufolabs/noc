@@ -58,7 +58,7 @@ class ForwardingInstance(Document):
         if config.datastream.enable_managedobject:
             yield "managedobject", self.managed_object.id
 
-    def delete(self, *args, **kwargs):
+    def delete(self, *args, **kwargs) -> None:
         # Delete subinterfaces
         for si in self.subinterface_set.all():
             si.delete()

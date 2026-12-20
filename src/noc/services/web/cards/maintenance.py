@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Maintenance card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ class MaintenanceCard(BaseCard):
     default_title_template = "Maintenance: {{ object.subject }}"
 
     def get_data(self):
-        def update_dict(s, d):
+        def update_dict(s, d) -> None:
             for k in d:
                 if k in s:
                     s[k] += d[k]

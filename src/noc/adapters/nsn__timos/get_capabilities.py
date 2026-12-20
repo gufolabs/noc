@@ -52,7 +52,7 @@ class Script(BaseGetCapabilities[NSNTIMOSProfile]):
         return is_int(r) and r >= 1
 
     @false_on_cli_error
-    def has_oam_cli(self):
+    def has_oam_cli(self) -> bool:
         """
         Check box has oam enabled
         """

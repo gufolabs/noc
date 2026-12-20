@@ -17,7 +17,7 @@ class Script(GetMetricsScript):
     always_prefer = "S"
 
     @metrics(["Environment | Temperature"], volatile=False, access="S")  # SNMP version
-    def get_sensor_temperature_metrics(self, metrics):
+    def get_sensor_temperature_metrics(self, metrics) -> None:
         oids = [
             "1.3.6.1.4.1.40248.4.1.104",
             "1.3.6.1.4.1.40248.4.1.105",

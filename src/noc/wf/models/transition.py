@@ -194,7 +194,7 @@ class Transition(DocumentBiSyncMixin, Document):
     def get_by_id(cls, oid: str | ObjectId) -> Transition | None:
         return Transition.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         if not self.from_state or not self.to_state:
             msg = "Missed state"
             raise ValueError(msg)
@@ -211,7 +211,7 @@ class Transition(DocumentBiSyncMixin, Document):
             return True
         return any(rule.is_match(labels) for rule in self.required_rules)
 
-    def on_transition(self, obj):
+    def on_transition(self, obj) -> None:
         """
         Called during transition
         """

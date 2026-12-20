@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Convert Mongo Outages to Clickhouse
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ from noc.sa.models.managedobject import ManagedObject
 CHUNK = 500
 
 
-def fix():
+def fix() -> None:
     coll = Outage._get_collection()
     mo_map = {}
     for mo_id, mo_biid, mo_adm_dom in ManagedObject.objects.filter().values_list(

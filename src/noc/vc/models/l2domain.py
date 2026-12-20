@@ -157,7 +157,7 @@ class L2Domain(DocumentBiSyncMixin, Document):
             if p.pool == pool:
                 return {"vlan_filter": p.vlan_filter}
 
-    def clean(self):
+    def clean(self) -> None:
         pools = [pp.pool.id for pp in self.get_effective_pools()]
         if len(pools) != len(set(pools)):
             msg = "Resource Pool must by unique"
@@ -182,7 +182,7 @@ class L2Domain(DocumentBiSyncMixin, Document):
             msg = "Only l2domain VLAN Template type may be assign"
             raise ValidationError(msg)
 
-    def on_save(self):
+    def on_save(self) -> None:
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject
 
@@ -308,7 +308,7 @@ class L2Domain(DocumentBiSyncMixin, Document):
         cls,
         pools: list[ResourcePool],
         domains: list[L2Domain] | None = None,
-    ):
+    ) -> float:
         """"""
         return 0.0
 

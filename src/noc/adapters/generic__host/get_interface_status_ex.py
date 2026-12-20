@@ -76,7 +76,7 @@ class Script(BaseGetInterfaceStatusEx[GenericHostProfile]):
             ):
                 yield int(oid.rsplit(".", 1)[-1]), v
 
-    def apply_table(self, r, mib, name, f=None):
+    def apply_table(self, r, mib, name, f=None) -> None:
         f = f or (lambda x: x)
         for ifindex, v in self.get_iftable(mib, list(r)):
             s = r.get(ifindex)
@@ -97,7 +97,7 @@ class Script(BaseGetInterfaceStatusEx[GenericHostProfile]):
             return
         yield from self.get_iftable(self.get_ifname_oid())
 
-    def get_data(self, interfaces=None, raw_speed_value=False):
+    def get_data(self, interfaces=None, raw_speed_value: bool = False):
         # ifIndex -> ifName mapping
         r = {}  # ifindex -> data
         unknown_interfaces = []

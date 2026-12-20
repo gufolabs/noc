@@ -216,7 +216,7 @@ class Credentials:
     def get_cli_credential(
         self,
         protocol: CredProtocol | None = None,
-        raise_privilege=True,
+        raise_privilege: bool = True,
     ) -> CLICredential | None:
         if not self.user:
             return None
@@ -1115,7 +1115,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         if self.segment:
             yield "inv.Segment", str(self.segment.id)
 
-    def set_scripts_caller(self, caller):
+    def set_scripts_caller(self, caller) -> None:
         """
         Override default scripts caller
         Args:
@@ -1143,7 +1143,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         self._matchers = MatchersProxy(self)
         return self._matchers
 
-    def reset_matchers(self):
+    def reset_matchers(self) -> None:
         self._matchers = None
 
     @classmethod
@@ -1211,7 +1211,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             if len(si) == 1:
                 return si[0].managed_object
 
-    def on_save(self):
+    def on_save(self) -> None:
         # Invalidate caches
         deleted_cache_keys = [f"managedobject-name-to-id-{self.name}"]
         diagnostics = []
@@ -1335,7 +1335,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         self.ensure_discovery_jobs()
         # self.update_init()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         self._reset_caches(self.id, credential=True)
         self.event(self.EV_DELETED)
 
@@ -1400,7 +1400,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         except ManagedObjectAttribute.DoesNotExist:
             return default
 
-    def get_attr_bool(self, name, default=False):
+    def get_attr_bool(self, name, default: bool = False):
         """
         Return attribute as bool
         """
@@ -1409,7 +1409,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             return default
         return v.lower() in ["t", "true", "y", "yes", "1"]
 
-    def get_attr_int(self, name, default=0):
+    def get_attr_int(self, name, default: int = 0):
         """
         Return attribute as integer
         """
@@ -1421,7 +1421,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         except Exception:
             return default
 
-    def set_attr(self, name, value):
+    def set_attr(self, name, value) -> None:
         """
         Set attribute
         """
@@ -1433,7 +1433,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             v = ManagedObjectAttribute(managed_object=self, key=name, value=value)
         v.save()
 
-    def update_attributes(self, attr):
+    def update_attributes(self, attr) -> None:
         warnings.warn(
             "Capability should be used instead of Attributes."
             " Will be strict requirement in NOC 23.1",
@@ -1530,7 +1530,9 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             delta=delta or self.pool.get_delta(),
         )
 
-    def event(self, event_id: str, data: dict[str, Any] | None = None, delay=None, tag=None):
+    def event(
+        self, event_id: str, data: dict[str, Any] | None = None, delay=None, tag=None
+    ) -> None:
         """
         Process object-related event
         Args:
@@ -1556,7 +1558,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         if event_id in (self.EV_CONFIG_CHANGED, self.EV_VERSION_CHANGED):
             TextIndex.update_index(ManagedObject, self)
 
-    def save_config(self, data, validate=True):
+    def save_config(self, data, validate: bool = True):
         """
         Save new configuration to GridVCS
         Args:
@@ -1650,13 +1652,13 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             )
         return changed
 
-    def notify_config_changes(self, is_new, data, diff):
+    def notify_config_changes(self, is_new, data, diff) -> None:
         """
         Notify about config changes
         """
         self.event(self.EV_CONFIG_CHANGED, {"is_new": is_new, "config": data, "diff": diff})
 
-    def write_config(self, data):
+    def write_config(self, data) -> None:
         """
         Save config to GridVCS
         Args:
@@ -1665,7 +1667,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         logger.debug("[%s] Writing config", self.name)
         self.config.write(data)
 
-    def mirror_config(self, data, changed):
+    def mirror_config(self, data, changed) -> None:
         """
         Save config to mirror
         Args:
@@ -1718,7 +1720,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         except ExtStorage.StorageErrors as e:
             logger.error("[%s] Failed to mirror config: %s", self.name, e)
 
-    def to_validate(self, changed):
+    def to_validate(self, changed) -> bool:
         """
         Check if config is to be validated
         Args:
@@ -1833,7 +1835,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             kwargs["update_fields"] = self._allow_update_fields
         super().save(**kwargs)
 
-    def disable_discovery(self):
+    def disable_discovery(self) -> None:
         """
         Disable all discovery methods related with managed object
         """
@@ -1869,7 +1871,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         """
         return self.get_profile().get_linecard(ifname)
 
-    def ensure_discovery_jobs(self):
+    def ensure_discovery_jobs(self) -> None:
         """
         Check and schedule discovery jobs
         """
@@ -1906,7 +1908,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         else:
             Job.remove("discovery", self.PERIODIC_DISCOVERY_JOB, key=self.id, pool=self.pool.name)
 
-    def update_topology(self):
+    def update_topology(self) -> None:
         """
         Rebuild topology caches
         """
@@ -1964,7 +1966,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
     def open_session(self, idle_timeout=None):
         return SessionContext(self, idle_timeout)
 
-    def can_escalate(self, depended=False, tt_system: TTSystem | None = None):
+    def can_escalate(self, depended: bool = False, tt_system: TTSystem | None = None):
         """
         Check alarm can be escalated
         """
@@ -1975,7 +1977,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             return False
         return self.can_notify(depended)
 
-    def can_notify(self, depended=False):
+    def can_notify(self, depended: bool = False):
         """
         Check alarm can be notified via escalation
         """
@@ -2247,7 +2249,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
     def get_confdb(
         self,
         config=None,
-        cleanup=True,
+        cleanup: bool = True,
         errors_policy: str | None = None,
     ) -> Engine | None:
         """
@@ -2325,7 +2327,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         return self.object_profile.snmp_rate_limit
 
     @classmethod
-    def _reset_caches(cls, mo_id: int, credential: bool = False):
+    def _reset_caches(cls, mo_id: int, credential: bool = False) -> None:
         with suppress(KeyError):
             del cls._id_cache[f"managedobject-id-{mo_id}"]
         with suppress(KeyError):
@@ -2673,7 +2675,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             r[str(c.capability.id)] = c.get_config()
         return r
 
-    def update_init(self):
+    def update_init(self) -> None:
         """
         Update initial_data field
         """
@@ -2954,7 +2956,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         to_remove: list[tuple[ObjectEffect, str, str | None]] | None,
         dry_run: bool = False,
         bulk=None,
-    ):
+    ) -> None:
         """"""
         # NOC modules
         from noc.core.scheduler.scheduler import Scheduler
@@ -3156,7 +3158,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
             self._reset_caches(self.id, credential=True)
             self.update_init()
 
-    def reset_credential(self, snmp_only=False, cli_only=False) -> dict[str, Any]:
+    def reset_credential(self, snmp_only: bool = False, cli_only: bool = False) -> dict[str, Any]:
         """Reset credential"""
         r = {}
         for f, _ in self.credentials.iter_credential(snmp_only=snmp_only, cli_only=cli_only):
@@ -3254,7 +3256,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         affected_topology: bool = False,
         remote_system: RemoteSystem | None = None,
         remote_ids: list[str] | None = None,
-    ):
+    ) -> None:
         """Update Maintenance"""
         updated = defaultdict(list)
         ids = {o.id for o in objects}
@@ -3287,7 +3289,7 @@ class ManagedObject(DjangoBiSyncMixin, DjangoCapsMixin, NOCModel):
         #     )
 
     @classmethod
-    def reset_maintenance(cls, maintenance_id: str):
+    def reset_maintenance(cls, maintenance_id: str) -> None:
         """Reset Maintenance"""
         # Third-party modules
         from django.db import connection as pg_connection
@@ -3322,7 +3324,7 @@ class ManagedObjectAttribute(NOCModel):
     def __str__(self):
         return f"{self.managed_object}: {self.key}"
 
-    def on_save(self):
+    def on_save(self) -> None:
         cache.delete(f"cred-{self.managed_object.id}", version=CREDENTIAL_CACHE_VERSION)
 
 
@@ -3372,7 +3374,7 @@ class ManagedObjectStatus(NOCModel):
         return None, None
 
     @classmethod
-    def set_status(cls, object, status, ts=None):
+    def set_status(cls, object, status, ts=None) -> None:
         """
         Update object status
         Args:
@@ -3389,7 +3391,7 @@ class ManagedObjectStatus(NOCModel):
         cls,
         statuses: list[tuple[int, bool, dt.datetime | None]],
         update_jobs: bool = False,
-    ):
+    ) -> None:
         """
         Update statuses bulk
         Args:
@@ -3561,7 +3563,7 @@ class ManagedObjectWatchers(NOCModel):
         )
 
     @classmethod
-    def update_bulk(cls, updated: dict[int, list[WatchItem]]):
+    def update_bulk(cls, updated: dict[int, list[WatchItem]]) -> None:
         """Update bulk query"""
         # Third-party modules
         from django.db import connection as pg_connection
@@ -3660,7 +3662,7 @@ class MatchersProxy:
         self._object = obj
         self._data = None
 
-    def _rebuild(self):
+    def _rebuild(self) -> None:
         # Build version structure
         version = {}
         if self._object.vendor:

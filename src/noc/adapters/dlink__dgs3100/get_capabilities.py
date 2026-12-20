@@ -30,7 +30,7 @@ class Script(BaseGetCapabilities[DLinkDGS3100Profile]):
         return bool(self.rx_lldp.search(cmd))
 
     @false_on_cli_error
-    def has_stp_cli(self):
+    def has_stp_cli(self) -> bool:
         """
         Check box has STP enabled
         """

@@ -75,7 +75,7 @@ class CLI(BaseCLI):
         self.super_password_retries = self.profile.cli_retries_super_password
         self.cli_retries_unprivileged_mode = self.profile.cli_retries_unprivileged_mode
 
-    def set_state(self, state):
+    def set_state(self, state) -> None:
         self.logger.debug("Changing state to <%s>", state)
         self.state = state
 
@@ -107,7 +107,7 @@ class CLI(BaseCLI):
         with Span(server=self.script.credentials.get("address"), service=self.name, in_label=cmd):
             return run_sync(self.submit(parser))
 
-    async def start_stream(self):
+    async def start_stream(self) -> None:
         await super().start_stream()
         # Process motd
         if not self.is_started:
@@ -172,7 +172,7 @@ class CLI(BaseCLI):
         # Clean control sequences
         return self.profile.cleaned_input(s)
 
-    async def send(self, cmd: bytes, shadow=False) -> None:
+    async def send(self, cmd: bytes, shadow: bool = False) -> None:
         # cmd = str(cmd)
         self.logger.debug("Send: %r", cmd if not shadow else "*******")
         await self.stream.write(cmd)
@@ -327,7 +327,7 @@ class CLI(BaseCLI):
                         break
         return objects
 
-    async def send_pager_reply(self, data, match):
+    async def send_pager_reply(self, data, match) -> None:
         """Send proper pager reply"""
         pg = match.group(0)
         for p, c in self.patterns["more_patterns_commands"]:
@@ -359,7 +359,7 @@ class CLI(BaseCLI):
         patterns: dict[str, Any],
         timeout: float | None = None,
         error: type[Exception] | None = None,
-    ):
+    ) -> None:
         """Send command if not none and set reply patterns"""
         self.pattern_table = {}
         for pattern_name in patterns:
@@ -369,7 +369,7 @@ class CLI(BaseCLI):
             self.pattern_table[rx] = patterns[pattern_name]
         self.set_timeout(timeout, error=error)
 
-    async def on_start(self, data=None, match=None):
+    async def on_start(self, data=None, match=None) -> None:
         self.set_state("start")
         if self.profile.setup_sequence and not self.setup_complete:
             self.expect(
@@ -390,7 +390,7 @@ class CLI(BaseCLI):
                 error=CLIStartTimeout,
             )
 
-    async def on_username(self, data, match):
+    async def on_username(self, data, match) -> None:
         self.set_state("username")
         await self.send(
             smart_bytes(
@@ -410,7 +410,7 @@ class CLI(BaseCLI):
             error=CLIUsernameTimeout,
         )
 
-    async def on_password(self, data, match):
+    async def on_password(self, data, match) -> None:
         self.set_state("password")
         await self.send(
             smart_bytes(
@@ -477,7 +477,7 @@ class CLI(BaseCLI):
             self.patterns["prompt"] = self.patterns["unprivileged_prompt"]
             return await self.on_prompt(data, match)
 
-    async def on_failure(self, data, match, error_cls=None):
+    async def on_failure(self, data, match, error_cls=None) -> None:
         self.set_state("failure")
         error_cls = error_cls or CLIError
         raise error_cls(self.buffer or data or None)
@@ -499,7 +499,7 @@ class CLI(BaseCLI):
         )
         return d
 
-    async def on_super_username(self, data, match):
+    async def on_super_username(self, data, match) -> None:
         self.set_state("super_username")
         await self.send(
             smart_bytes(
@@ -519,7 +519,7 @@ class CLI(BaseCLI):
             error=CLISuperUsernameTimeout,
         )
 
-    async def on_super_password(self, data, match):
+    async def on_super_password(self, data, match) -> None:
         self.set_state("super_password")
         await self.send(
             smart_bytes(
@@ -546,7 +546,7 @@ class CLI(BaseCLI):
             error=CLISuperPasswordTimeout,
         )
 
-    async def on_setup_sequence(self, data, match):
+    async def on_setup_sequence(self, data, match) -> None:
         self.set_state("setup")
         self.logger.debug("Performing setup sequence: %s", self.profile.setup_sequence)
         lseq = len(self.profile.setup_sequence)
@@ -567,7 +567,7 @@ class CLI(BaseCLI):
         self.setup_complete = True
         await self.on_start(data, match)
 
-    def resolve_pattern_prompt(self, match):
+    def resolve_pattern_prompt(self, match) -> None:
         """Resolve adaptive pattern prompt"""
         old_pattern_prompt = self.patterns["prompt"].pattern
         pattern_prompt = old_pattern_prompt
@@ -592,14 +592,14 @@ class CLI(BaseCLI):
             self.logger.debug("Refining pattern prompt to %r", pattern_prompt)
         self.patterns["prompt"] = re.compile(pattern_prompt, re.DOTALL | re.MULTILINE)
 
-    def push_prompt_pattern(self, pattern):
+    def push_prompt_pattern(self, pattern) -> None:
         """Override prompt pattern"""
         self.logger.debug("New prompt pattern: %s", pattern)
         self.prompt_stack.append(self.patterns["prompt"])
         self.patterns["prompt"] = re.compile(pattern, re.DOTALL | re.MULTILINE)
         self.pattern_table[self.patterns["prompt"]] = self.on_prompt
 
-    def pop_prompt_pattern(self):
+    def pop_prompt_pattern(self) -> None:
         """Restore prompt pattern"""
         self.logger.debug("Restore prompt pattern")
         pattern = self.prompt_stack.pop(-1)
@@ -610,22 +610,22 @@ class CLI(BaseCLI):
         """Return collected message of the day"""
         return self.motd
 
-    def set_script(self, script):
+    def set_script(self, script) -> None:
         super().set_script(script)
         if self.motd:
             self.script.set_motd(self.motd)
 
-    def setup_session(self):
+    def setup_session(self) -> None:
         if self.profile.setup_session:
             self.logger.debug("Setup session")
             self.profile.setup_session(self.script)
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         if self.profile.shutdown_session:
             self.logger.debug("Shutdown session")
             self.profile.shutdown_session(self.script)
 
-    async def on_error_sequence(self, seq, command, error_text):
+    async def on_error_sequence(self, seq, command, error_text) -> None:
         """Process error sequence
 
         Args:

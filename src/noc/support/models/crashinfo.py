@@ -59,7 +59,7 @@ class Crashinfo(Document):
         return str(self.uuid)
 
     @classmethod
-    def scan(cls):
+    def scan(cls) -> None:
         """
         Scan cls.NEW_ROOT for new crashinfos
         """
@@ -112,7 +112,7 @@ class Crashinfo(Document):
         return None
 
     @classmethod
-    def on_delete(cls, sender, document, **kwargs):
+    def on_delete(cls, sender, document, **kwargs) -> None:
         path = document.json_path
         if path.exists():
             logger.debug("Removing file %s", path)
@@ -121,7 +121,7 @@ class Crashinfo(Document):
             except OSError as why:
                 logger.error("Cannot remove file %s: %s", path, why)
 
-    def report(self):
+    def report(self) -> None:
         logger.info("Reporting crashinfo %s", self.uuid)
         if self.status not in ("N", "r"):
             msg = "Cannot share not-new crashinfo"

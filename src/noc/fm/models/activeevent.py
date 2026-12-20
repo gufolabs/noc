@@ -81,7 +81,7 @@ class ActiveEvent(Document):
     def get_by_id(cls, oid: str | ObjectId) -> ActiveEvent | None:
         return ActiveEvent.objects.filter(id=oid).first()
 
-    def mark_as_new(self, message=None):
+    def mark_as_new(self, message=None) -> None:
         """
         Move to new queue for reclassification
         @todo: Rename method to *reclassify*
@@ -159,7 +159,7 @@ class ActiveEvent(Document):
         self.delete()
         return e
 
-    def drop(self):
+    def drop(self) -> None:
         """
         Mark event to be dropped. Only for use from event trigger pyrule.
         All further operations on event may lead to unpredictable results.
@@ -174,7 +174,7 @@ class ActiveEvent(Document):
         """
         return self.id is None
 
-    def log_message(self, message):
+    def log_message(self, message) -> None:
         self.log.append(
             EventLog(
                 timestamp=dt.datetime.now(),
@@ -186,7 +186,7 @@ class ActiveEvent(Document):
         self.save()
 
     @classmethod
-    def log_suppression(cls, event_id: ObjectId, timestamp: dt.datetime):
+    def log_suppression(cls, event_id: ObjectId, timestamp: dt.datetime) -> None:
         """
         Increase repeat count and update timestamp, if required
         """
@@ -230,7 +230,7 @@ class ActiveEvent(Document):
             return o.id
         return o
 
-    def contribute_to_alarm(self, alarm):
+    def contribute_to_alarm(self, alarm) -> None:
         if alarm.id in self.alarms:
             return
         self._get_collection().update_one(
@@ -239,7 +239,7 @@ class ActiveEvent(Document):
         self.alarms.append(alarm.id)
         self.expires = None
 
-    def do_not_dispose(self):
+    def do_not_dispose(self) -> None:
         """
         Skip dispose
         """

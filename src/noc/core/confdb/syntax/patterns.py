@@ -29,7 +29,7 @@ class BasePattern:
 
 class ANY(BasePattern):
     @staticmethod
-    def match(token):
+    def match(token) -> bool:
         return True
 
     def __repr__(self) -> str:
@@ -40,7 +40,7 @@ class REST(BasePattern):
     match_rest = True
 
     @staticmethod
-    def match(token):
+    def match(token) -> bool:
         return True
 
     def __repr__(self) -> str:

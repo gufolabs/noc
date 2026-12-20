@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Compact scheduler's collections
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from noc.core.scheduler.scheduler import Scheduler
 from noc.main.models.pool import Pool
 
 
-def fix():
+def fix() -> None:
     for p in Pool.objects.all():
         s = Scheduler("discovery", pool=p.name)
         c = s.get_collection()

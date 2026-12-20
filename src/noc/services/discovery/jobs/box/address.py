@@ -56,7 +56,7 @@ class AddressCheck(DiscoveryCheck):
     name = "address"
     do_detaching = True  # False for ip ping discovery job
 
-    def handler(self):
+    def handler(self) -> None:
         self.propagated_prefixes = set()
         addresses = self.get_addresses()
         self.sync_addresses(addresses)
@@ -83,7 +83,7 @@ class AddressCheck(DiscoveryCheck):
             addresses = self.apply_addresses(addresses, self.get_neighbor_addresses())
         return addresses
 
-    def sync_addresses(self, addresses):
+    def sync_addresses(self, addresses) -> None:
         """
         Apply addresses to database
         """
@@ -312,7 +312,7 @@ class AddressCheck(DiscoveryCheck):
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
-    def create_address(self, address: DiscoveredAddress):
+    def create_address(self, address: DiscoveredAddress) -> None:
         """
         Create new address
         Args:
@@ -357,7 +357,9 @@ class AddressCheck(DiscoveryCheck):
         self.fire_seen(a)
         metrics["address_created"] += 1
 
-    def apply_address_changes(self, address: Address, discovered_address: DiscoveredAddress):
+    def apply_address_changes(
+        self, address: Address, discovered_address: DiscoveredAddress
+    ) -> None:
         """
         Apply address changes and send signals
         Args:
@@ -481,7 +483,7 @@ class AddressCheck(DiscoveryCheck):
             or o.object_profile.enable_box_discovery_address_neighbor
         )
 
-    def ensure_afi(self, vrf, address):
+    def ensure_afi(self, vrf, address) -> None:
         """
         Ensure VRF has appropriate AFI enabled
         Args:
@@ -515,7 +517,7 @@ class AddressCheck(DiscoveryCheck):
             or address.address.startswith("fe80:")
         )
 
-    def fire_seen(self, address: Address):
+    def fire_seen(self, address: Address) -> None:
         """
         Fire `seen` event and process `seen_propagation_policy`
         """
@@ -524,7 +526,7 @@ class AddressCheck(DiscoveryCheck):
             return  # Disabled
         self.propagate_seen(address.prefix)
 
-    def propagate_seen(self, prefix):
+    def propagate_seen(self, prefix) -> None:
         """
         Propagate `seen` through prefix hierarchy
         """

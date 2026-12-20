@@ -37,7 +37,7 @@ class BaseAuthBackend:
         """
         raise self.LoginError
 
-    def change_credentials(self, **kwargs):
+    def change_credentials(self, **kwargs) -> None:
         """
         Change credentials.
         Raise LoginError when failed
@@ -45,7 +45,13 @@ class BaseAuthBackend:
         raise NotImplementedError
 
     def ensure_user(
-        self, username, is_active=True, first_name=None, last_name=None, email=None, **kwargs
+        self,
+        username,
+        is_active: bool = True,
+        first_name=None,
+        last_name=None,
+        email=None,
+        **kwargs,
     ):
         # NOC modules
         from noc.aaa.models.user import User
@@ -77,12 +83,12 @@ class BaseAuthBackend:
     def _user_in_group(self, user, group):
         return user.groups.filter(id=group.id).exists()
 
-    def ensure_group(self, user, group):
+    def ensure_group(self, user, group) -> None:
         if not self._user_in_group(user, group):
             self.logger.info("Adding user %s to group %s", user.username, group.name)
             user.groups.add(group)
 
-    def deny_group(self, user, group):
+    def deny_group(self, user, group) -> None:
         if self._user_in_group(user, group):
             self.logger.info("Removing user %s from group %s", user.username, group.name)
             user.groups.remove(group)

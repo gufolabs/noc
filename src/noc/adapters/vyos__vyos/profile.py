@@ -21,7 +21,7 @@ class VyOSVyOSProfile(BaseProfile):
     command_leave_config = "commit\nexit"
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.startswith("eth"):
             return "physical"
         if name.startswith("lo"):

@@ -196,7 +196,9 @@ class Command(BaseCommand):
         with path.open("wb") as f:
             f.write(orjson.dumps(data, option=orjson.OPT_INDENT_2))
 
-    def process_events(self, profile, ruleset, output_dir, filepath: Path, events: list[Event]):
+    def process_events(
+        self, profile, ruleset, output_dir, filepath: Path, events: list[Event]
+    ) -> None:
         """
         Classify events for file located on the path 'filepath'
         """
@@ -240,7 +242,7 @@ class Command(BaseCommand):
         self.save_output(outfile, out)
         self.print(str(stats))
 
-    def refresh_events(self, ruleset: RuleSet, path: Path):
+    def refresh_events(self, ruleset: RuleSet, path: Path) -> None:
         """
         Repeat classify events for JSON-file located on the path 'filepath'
         """

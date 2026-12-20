@@ -20,7 +20,7 @@ PATTERNS = [
 ]
 
 
-def fix():
+def fix() -> None:
     root = Path(config.path.etl_import)
     for pattern in PATTERNS:
         for path in root.glob(pattern):

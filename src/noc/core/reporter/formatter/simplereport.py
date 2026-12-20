@@ -37,7 +37,7 @@ class SimpleReportFormatter(DataFormatter):
         * Delimiter set for bands on common level
     """
 
-    def render_document(self):
+    def render_document(self) -> None:
         """"""
         report = Report()
         for s in self.render_sections():

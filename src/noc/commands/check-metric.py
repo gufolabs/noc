@@ -35,7 +35,7 @@ class Command(BaseCommand):
         except ValueError as e:
             self.die(f"Failed to parse JSON: {e}")
 
-    def print_csv(self, profile_list, metric_list):
+    def print_csv(self, profile_list, metric_list) -> None:
         self.stdout.write(f";{';'.join(m for m in metric_list)};\n")
 
         for p in profile_list:
@@ -51,7 +51,7 @@ class Command(BaseCommand):
                 self.stdout.write(";")
             self.stdout.write("\n")
 
-    def print_json(self, profile_list, metric_list):
+    def print_json(self, profile_list, metric_list) -> None:
         for p in profile_list:
             if not p["metrics"]:
                 continue

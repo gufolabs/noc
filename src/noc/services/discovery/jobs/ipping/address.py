@@ -89,5 +89,5 @@ class AddressCheck(BaseAddressCheck):
         self.logger.info("[%s] Processed address: %s", self.object.id, len(address))
         return address
 
-    def is_enabled(self):
+    def is_enabled(self) -> bool:
         return True

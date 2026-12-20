@@ -23,13 +23,13 @@ class Command(BaseCommand):
                 self.clean_managed_object(obj)
                 clean.add(obj.id)
 
-    def clean_managed_object(self, object):
+    def clean_managed_object(self, object) -> None:
         for o in Object.objects.filter(
             data__match={"interface": "management", "attr": "managed_object", "value": object.id}
         ):
             self.clean_obj(o)
 
-    def clean_obj(self, obj):
+    def clean_obj(self, obj) -> None:
         self.print(f"Cleaning {obj.model.name} {obj.name} ({obj.id})")
         # Clean children and inner connections
         for child in obj.iter_children():

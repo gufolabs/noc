@@ -100,7 +100,7 @@ class JuniperJUNOSeProfile(BaseProfile):
                     r.append(f"FastEthernet{match.group('slot')}/0")
         return r
 
-    def valid_interface_name(self, name):
+    def valid_interface_name(self, name) -> bool:
         if "." in name:
             try:
                 _ifname, unit = name.split(".")

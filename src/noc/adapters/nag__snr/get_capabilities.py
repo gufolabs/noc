@@ -64,7 +64,7 @@ class Script(BaseGetCapabilities[NAGSNRProfile]):
             s.append(i)
         return s
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         members = self.get_stack_members()
         if members:
             caps["Stack | Members"] = len(members) if len(members) != 1 else 0

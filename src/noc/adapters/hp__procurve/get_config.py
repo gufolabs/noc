@@ -14,7 +14,7 @@ from .profile import HPProCurveProfile
 class Script(BaseGetConfig[HPProCurveProfile]):
     name = "HP.ProCurve.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         if self.is_old_cli:
             config = self.cli("show config")

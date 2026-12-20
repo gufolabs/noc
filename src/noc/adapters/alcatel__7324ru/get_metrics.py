@@ -16,7 +16,7 @@ class Script(GetMetricsScript):
     interface = IGetMetrics
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
-    def get_mac_totalused(self, metrics):
+    def get_mac_totalused(self, metrics) -> None:
         """
         get quantity of mac_addresses
         """

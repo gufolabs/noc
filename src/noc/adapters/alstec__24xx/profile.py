@@ -56,7 +56,7 @@ class Alstec24xxProfile(BaseProfile):
     rx_physical_port = re.compile(r"^d\+\/\d+")
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.startswith("CPU"):
             return "SVI"
         if cls.rx_physical_port.match(name):

@@ -49,7 +49,7 @@ class ProtocolDiscriminatorSource(BaseDiscriminatorSource):
             if d.data == data[0]:
                 return d.code
 
-    def load_data(self):
+    def load_data(self) -> None:
         if self.codes:
             return
         for d in self.protocol.discriminators:

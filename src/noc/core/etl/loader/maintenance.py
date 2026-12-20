@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Maintenance loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ class MaintenanceLoader(BaseLoader):
         super().__init__(*args, **kwargs)
         self.clean_map["type"] = MaintenanceType.get_by_name
 
-    def post_save(self, o: MaintenanceModel, fields: dict[str, Any]):
+    def post_save(self, o: MaintenanceModel, fields: dict[str, Any]) -> None:
         """Processed maintenance object"""
         r = []
         for oo in fields.get("objects", []):

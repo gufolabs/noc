@@ -17,7 +17,7 @@ class Script(GetMetricsScript):
     interface = IGetMetrics
 
     @metrics(["Memory | Total"], volatile=False, access="S")  # SNMP version
-    def get_memory_total(self, metrics):
+    def get_memory_total(self, metrics) -> None:
         oid_total = "1.3.6.1.4.1.10002.1.1.1.1.1.0"
         value = self.snmp.get(oid_total)
 
@@ -27,7 +27,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["Memory | Usage"], volatile=False, access="S")  # SNMP version
-    def get_memory_usage(self, metrics):
+    def get_memory_usage(self, metrics) -> None:
         oid_total = "1.3.6.1.4.1.10002.1.1.1.1.1.0"
         oid_usage = "1.3.6.1.4.1.10002.1.1.1.1.2.0"
         memory_total = self.snmp.get(oid_total)
@@ -42,7 +42,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["CPU | Usage"], volatile=False, access="S")  # SNMP version
-    def get_cpu_usage(self, metrics):
+    def get_cpu_usage(self, metrics) -> None:
         # 1.3.6.1.4.1.41112.1.4.8.3 for SNMP, but OID not working on devices
         # model "M2 Titanium"
         result = self.snmp.get("1.3.6.1.4.1.41112.1.4.8.3")
@@ -50,7 +50,7 @@ class Script(GetMetricsScript):
             self.set_metric(id=("CPU | Usage", None), value=result, units="%")
 
     @metrics(["Environment | Temperature"], volatile=False, access="S")  # SNMP version
-    def get_temperature(self, metrics):
+    def get_temperature(self, metrics) -> None:
         # 1.3.6.1.4.1.41112.1.4.8.4.0 for SNMP, but OID not working on devices
         # model "M2 Titanium"
         value = self.snmp.get("1.3.6.1.4.1.41112.1.4.8.4.0")
@@ -58,7 +58,7 @@ class Script(GetMetricsScript):
             self.set_metric(id=("Environment | Temperature", None), value=value, units="C")
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
-    def get_mac_count(self, metrics):
+    def get_mac_count(self, metrics) -> None:
         count = 0
         for _, mac in self.snmp.getnext("1.3.6.1.4.1.41112.1.4.7.1.1"):
             if mac:
@@ -76,7 +76,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_iface_metrics(self, metrics):
+    def get_iface_metrics(self, metrics) -> None:
         metrics_indexes = [
             ("discards_in", 13),
             ("discards_out", 19),
@@ -143,7 +143,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_radio_metrics(self, metrics):
+    def get_radio_metrics(self, metrics) -> None:
         iface, units = "ath0", "dBm"
         tx_power = self.snmp.get("1.3.6.1.4.1.41112.1.4.1.1.6.1")
         signal = self.snmp.get("1.3.6.1.4.1.41112.1.4.5.1.5.1")

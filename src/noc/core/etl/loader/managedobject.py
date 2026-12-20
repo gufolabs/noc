@@ -83,14 +83,14 @@ class ManagedObjectLoader(BaseLoader):
         self.register_record(item)
         self.c_add += 1
 
-    def on_change_register(self, o: ManagedObject, n: ManagedObject):
+    def on_change_register(self, o: ManagedObject, n: ManagedObject) -> None:
         """
         Create change record
         """
         self.register_record(n)
         self.c_change += 1
 
-    def purge_register(self):
+    def purge_register(self) -> None:
         """
         Delete record
         """
@@ -110,7 +110,7 @@ class ManagedObjectLoader(BaseLoader):
                 is_delete=True,
             )
 
-    def register_record(self, item: ManagedObject):
+    def register_record(self, item: ManagedObject) -> None:
         vv = self.clean(item)
         data = {}
         name, pool = vv.pop("name"), vv.pop("pool")
@@ -161,7 +161,7 @@ class ManagedObjectLoader(BaseLoader):
         self.logger.info("Register discovered: %d", self.c_register)
         return r
 
-    def purge(self):
+    def purge(self) -> None:
         """
         Perform pending deletes
         """
@@ -181,7 +181,7 @@ class ManagedObjectLoader(BaseLoader):
                 pass
         self.pending_deletes = []
 
-    def post_save(self, o: ManagedObjectModel, fields: dict[str, Any]):
+    def post_save(self, o: ManagedObjectModel, fields: dict[str, Any]) -> None:
         if not fields or "capabilities" not in fields:
             return
         caps = {}

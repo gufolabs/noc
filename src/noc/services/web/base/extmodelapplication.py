@@ -452,7 +452,7 @@ class ExtModelApplication(ExtApplication):
             r["row_class"] = o.get_css_class() or ""
         return r
 
-    def lookup_tags(self, q, name, value):
+    def lookup_tags(self, q, name, value) -> None:
         if not value:
             return
         if isinstance(value, str):
@@ -463,14 +463,14 @@ class ExtModelApplication(ExtApplication):
         else:
             q[None] = [tq]
 
-    def lookup_labels(self, q, name, value):
+    def lookup_labels(self, q, name, value) -> None:
         if not value:
             return
         if isinstance(value, str):
             value = [value]
         q[f"{name}__contains"] = value
 
-    def update_m2m(self, o, name, values):
+    def update_m2m(self, o, name, values) -> None:
         if values is None:
             return  # Do not touch
         m = self.m2m_fields[name]
@@ -485,7 +485,7 @@ class ExtModelApplication(ExtApplication):
         for v in n_values - e_values:
             f.add(m.objects.get(id=v))
 
-    def update_m2ms(self, o, attrs):
+    def update_m2ms(self, o, attrs) -> None:
         """
         Update all m2m fields
         """
@@ -508,7 +508,7 @@ class ExtModelApplication(ExtApplication):
             return f, m2m
         return pdata, {}
 
-    def update_file(self, files, o, file_attrs=None):
+    def update_file(self, files, o, file_attrs=None) -> bool:
         """
         Proccessed uploaded file
         """
@@ -549,7 +549,7 @@ class ExtModelApplication(ExtApplication):
             extra["select"] = extra_select
         return extra, new_order
 
-    def can_create(self, user, obj):
+    def can_create(self, user, obj) -> bool:
         """
         Check user can create object. Used to additional
         restrictions after permissions check
@@ -560,7 +560,7 @@ class ExtModelApplication(ExtApplication):
         """
         return True
 
-    def can_update(self, user, obj):
+    def can_update(self, user, obj) -> bool:
         """
         Check user can update object. Used to additional
         restrictions after permissions check
@@ -571,7 +571,7 @@ class ExtModelApplication(ExtApplication):
         """
         return True
 
-    def can_delete(self, user, obj):
+    def can_delete(self, user, obj) -> bool:
         """
         Check user can delete object. Used to additional
         restrictions after permissions check

@@ -175,7 +175,7 @@ class CiscoIOSProfile(BaseProfile):
                 r.append(mne % (prefix, max_len))
         return "\n".join(r)
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         """
         Perform session initialization
         Process specific path parameters:

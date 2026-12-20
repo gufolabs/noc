@@ -33,7 +33,7 @@ class ReportNode:
 
     tag = None
 
-    def __init__(self, name=None):
+    def __init__(self, name=None) -> None:
         self.name = name
 
     def quote(self, s):
@@ -66,20 +66,20 @@ class ReportNode:
         """
         return f"</{self.tag}>"
 
-    def indent(self, s, n=1):
+    def indent(self, s, n: int = 1):
         """
         Indent block of code
         """
         i = INDENT * n
         return i + s.replace("\n", "\n" + i)
 
-    def to_html(self, **kwargs):
+    def to_html(self, **kwargs) -> str:
         """
         Return HTML presentation of Node
         """
         return ""
 
-    def to_csv(self, delimiter=","):
+    def to_csv(self, delimiter: str = ",") -> str:
         """
         Return CSV presentation of Node
         """
@@ -93,20 +93,20 @@ class Report(ReportNode):
 
     tag = "report"
 
-    def __init__(self, name=None):
+    def __init__(self, name=None) -> None:
         super().__init__(name=name)
         self.sections = []  # Must be ReportSection instances
 
-    def append_section(self, s):
+    def append_section(self, s) -> None:
         self.sections.append(s)
 
-    def to_html(self, include_buttons=True, **kwargs):
+    def to_html(self, include_buttons: bool = True, **kwargs):
         """
         Return HTML code for report
         """
         return "\n".join(s.to_html(include_buttons=include_buttons) for s in self.sections)
 
-    def to_csv(self, delimiter=","):
+    def to_csv(self, delimiter: str = ","):
         """
         Return CSV for report
         """
@@ -128,7 +128,7 @@ class TextSection(ReportSection):
 
     tag = "text"
 
-    def __init__(self, name=None, title=None, text=None):
+    def __init__(self, name=None, title=None, text=None) -> None:
         super().__init__(name=name)
         self.title = title
         self.text = text  # Either string o list of strings
@@ -186,7 +186,9 @@ class TableColumn(ReportNode):
     ALIGN_CENTER = 3
     H_ALIGN_MASK = 3
 
-    def __init__(self, name, title=None, align=None, format=None, total=None, total_label=None):
+    def __init__(
+        self, name, title=None, align=None, format=None, total=None, total_label=None
+    ) -> None:
         super().__init__(name=name)
         # self.name = name
         self.title = title or name
@@ -215,7 +217,7 @@ class TableColumn(ReportNode):
         """
         return self.total
 
-    def contribute_data(self, s):
+    def contribute_data(self, s) -> None:
         """
         Contribute data to totals
         """
@@ -401,13 +403,13 @@ class SectionRow:
     Delimiter row
     """
 
-    def __init__(self, name, title=None, subtotal=True):
+    def __init__(self, name, title=None, subtotal: bool = True) -> None:
         self.name = name
         self.title = title or name
         self.subtotal = subtotal
         self.data = {}
 
-    def contribute_data(self, column, d):
+    def contribute_data(self, column, d) -> None:
         if self.subtotal:
             try:
                 self.data[column].append(d)
@@ -422,7 +424,7 @@ class SectionRow:
 class TableSection(ReportSection):
     tag = "table"
 
-    def __init__(self, name=None, columns=None, enumerate=False, data=None):
+    def __init__(self, name=None, columns=None, enumerate: bool = False, data=None) -> None:
         super().__init__(name=name)
         self.columns = []
         for c in columns or []:
@@ -560,7 +562,7 @@ class TableSection(ReportSection):
         s.append("</table>")
         return "\n".join(s)
 
-    def to_csv(self, delimiter=","):
+    def to_csv(self, delimiter: str = ","):
         """
         Return CSV representation of table
         """
@@ -610,7 +612,7 @@ class SimpleReport(ReportApplication):
         """
         return self.get_data(**kwargs).to_csv()
 
-    def from_dataset(self, title, columns, data, enumerate=False):
+    def from_dataset(self, title, columns, data, enumerate: bool = False):
         """
         Shortcut to generate Report from dataset
         """
@@ -619,7 +621,7 @@ class SimpleReport(ReportApplication):
         r.append_section(TableSection(columns=columns, data=data, enumerate=enumerate))
         return r
 
-    def from_query(self, title, columns, query, params=None, enumerate=False):
+    def from_query(self, title, columns, query, params=None, enumerate: bool = False):
         """
         Shortcut to generate Report from SQL query
         """
@@ -634,6 +636,6 @@ class SimpleReport(ReportApplication):
 
 
 class PredefinedReport:
-    def __init__(self, title=None, args=None):
+    def __init__(self, title=None, args=None) -> None:
         self.title = title
         self.args = args or {}

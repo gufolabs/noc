@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  Various logging utilities
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,13 +31,13 @@ class PrefixLoggerAdapter:
         self.prefix = None
         self.set_prefix(prefix)
 
-    def set_prefix(self, prefix):
+    def set_prefix(self, prefix) -> None:
         if prefix:
             self.prefix = f"[{str(prefix).replace('][', '|').replace('] [', '|')}] "
         else:
             self.prefix = ""
 
-    def _log(self, level, msg, args, **kwargs):
+    def _log(self, level, msg, args, **kwargs) -> None:
         self.logger._log(level, self.prefix + msg, args, **kwargs)
         if self.target:
             if args:
@@ -49,27 +49,27 @@ class PrefixLoggerAdapter:
             )
             self.target.write(msg)
 
-    def debug(self, msg, *args, **kwargs):
+    def debug(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.DEBUG):
             self._log(logging.DEBUG, msg, args, **kwargs)
 
-    def info(self, msg, *args, **kwargs):
+    def info(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.INFO):
             self._log(logging.INFO, msg, args, **kwargs)
 
-    def warning(self, msg, *args, **kwargs):
+    def warning(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.WARNING):
             self._log(logging.WARNING, msg, args, **kwargs)
 
-    def error(self, msg, *args, **kwargs):
+    def error(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.ERROR):
             self._log(logging.ERROR, msg, args, **kwargs)
 
-    def critical(self, msg, *args, **kwargs):
+    def critical(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.CRITICAL):
             self._log(logging.CRITICAL, msg, args, **kwargs)
 
-    def exception(self, msg, *args, **kwargs):
+    def exception(self, msg, *args, **kwargs) -> None:
         if self.logger.isEnabledFor(logging.ERROR):
             kwargs["exc_info"] = 1
             self._log(logging.ERROR, msg, args, **kwargs)
@@ -126,7 +126,7 @@ class ColorFormatter(logging.Formatter):
         formatted = self._fmt % record.__dict__
         return formatted.replace("\n", "\n    ")
 
-    def setup_colors(self):
+    def setup_colors(self) -> None:
         """
         Set up terminal colors
         """

@@ -52,7 +52,7 @@ class BaseGroupTTSystem(BaseTTSystem):
         """
         return tt_id
 
-    def add_to_group_tt(self, gtt_id, obj):
+    def add_to_group_tt(self, gtt_id, obj) -> None:
         """
         Add object to the group tt
         Args:

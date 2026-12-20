@@ -34,7 +34,7 @@ class DiagnosticCheckRegister:
         """Loaded all checks flag"""
         return self.loaded
 
-    def add_checks(self, checks: list[Check], diagnostic: str):
+    def add_checks(self, checks: list[Check], diagnostic: str) -> None:
         """Add check config"""
         for c in checks:
             self.checks[c.key] = c
@@ -42,7 +42,7 @@ class DiagnosticCheckRegister:
                 self.w_checks[c.name].append(c)
             self.check_diagnostic_map[c.key].add(diagnostic)
 
-    def add_result(self, key: str, result: CheckResult):
+    def add_result(self, key: str, result: CheckResult) -> None:
         """Add result"""
         # Set TTL from config
         # result.ttl = result.ttl or self.checks[key].ttl or None
@@ -50,7 +50,7 @@ class DiagnosticCheckRegister:
         for diag in self.check_diagnostic_map.get(key, []):
             self.affected_diagnostics[diag].add(result)
 
-    def update_result(self, result: CheckResult):
+    def update_result(self, result: CheckResult) -> None:
         """Update check result"""
         if result.key not in self.checks and result.check not in self.w_checks:
             # Result for unknown Check
@@ -91,7 +91,7 @@ class DiagnosticCheckRegister:
     #        raise ValueError("Partial Result")
     #    return r
 
-    def reset_result(self):
+    def reset_result(self) -> None:
         """Reset processed result"""
         self.results = defaultdict(list)
 

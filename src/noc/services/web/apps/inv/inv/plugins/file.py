@@ -23,7 +23,7 @@ class FilePlugin(InvPlugin):
     name = "file"
     js = "NOC.inv.inv.plugins.file.FilePanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_upload",

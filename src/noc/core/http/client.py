@@ -324,7 +324,7 @@ def fetch_sync(
     request_timeout=DEFAULT_REQUEST_TIMEOUT,
     resolver=resolve_async,
     max_buffer_size=DEFAULT_BUFFER_SIZE,
-    follow_redirects=False,
+    follow_redirects: bool = False,
     max_redirects=DEFAULT_MAX_REDIRECTS,
     validate_cert=config.http_client.validate_certs,
     allow_proxy: bool = False,

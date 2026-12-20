@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cron Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,10 +13,10 @@ from noc.main.models.crontab import CronTab
 class CronJob(PeriodicJob):
     model = CronTab
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         self.object.run()
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         # Get next run
         ts = self.object.get_next()
         if not ts:

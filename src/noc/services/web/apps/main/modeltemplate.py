@@ -26,7 +26,7 @@ class ModelTemplateApplication(ExtDocApplication):
     query_fields = ["name__icontains", "description__icontains"]
     default_ordering = ["name"]
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         if isinstance(o, Param):
             field = [x for x in ModelTemplate.get_templating_fields() if x.id == r["name"]]

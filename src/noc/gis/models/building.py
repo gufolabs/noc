@@ -101,13 +101,13 @@ class Building(DocumentBiSyncMixin, Document):
 
     def fill_entrances(
         self,
-        first_entrance=1,
-        first_home=1,
-        n_entrances=1,
-        first_floor=1,
-        last_floor=1,
-        homes_per_entrance=1,
-    ):
+        first_entrance: int = 1,
+        first_home: int = 1,
+        n_entrances: int = 1,
+        first_floor: int = 1,
+        last_floor: int = 1,
+        homes_per_entrance: int = 1,
+    ) -> None:
         e_home = first_home
         for e in range(first_entrance, first_entrance + n_entrances):
             self.entrances.append(

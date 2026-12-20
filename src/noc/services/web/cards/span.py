@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Span handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ class Span:
         error_text,
         in_label,
         out_label,
-    ):
+    ) -> None:
         self.ts = dt.datetime.strptime(ts, "%Y-%m-%d %H:%M:%S")
         self.id = int(id)
         self.parent = int(parent) if parent else None
@@ -93,7 +93,7 @@ class SpanCard(BaseCard):
         spans = self.flatten_spans(root)
         return {"context": int(self.id), "root": root, "spans": spans}
 
-    def flatten_spans(self, span, level=0):
+    def flatten_spans(self, span, level: int = 0):
         span.level = level
         r = [span]
         for c in sorted(span.children, key=operator.attrgetter("ts")):

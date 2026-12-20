@@ -312,7 +312,7 @@ class ActivatorAPI(JSONRPCAPI):
         return f"{address} {oid}"
 
     @api
-    async def http_get(self, url, ignore_errors=False):
+    async def http_get(self, url, ignore_errors: bool = False):
         """
         Perform HTTP/HTTPS get and return result
         Args:
@@ -378,7 +378,7 @@ class ActivatorAPI(JSONRPCAPI):
 
     @api
     @executor("script")
-    def close_session(self, session_id):
+    def close_session(self, session_id) -> None:
         BaseScript.close_session(session_id)
 
     @staticmethod

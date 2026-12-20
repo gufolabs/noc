@@ -49,7 +49,7 @@ class ObjectModelApplication(CategoryTreeMixin, ExtDocApplication):
         )
         return q
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         if isinstance(o, ProtocolVariantItem):
             return str(o)
         r = super().instance_to_dict(o, fields, nocustom=nocustom)

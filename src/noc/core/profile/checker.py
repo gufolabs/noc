@@ -42,7 +42,7 @@ class ProfileChecker:
         snmp_community: str | None = None,
         calling_service: str = "profilechecker",
         snmp_version: list[int] | None = None,
-    ):
+    ) -> None:
         self.address = address
         self.pool = pool
         self.logger = PrefixLoggerAdapter(

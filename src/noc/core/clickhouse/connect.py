@@ -121,7 +121,7 @@ class ClickhouseClient:
             return body
         return [row.decode().split("\t") for row in body.splitlines()]
 
-    def ensure_db(self, db_name: str | None = None):
+    def ensure_db(self, db_name: str | None = None) -> None:
         self.execute(
             post=f"CREATE DATABASE IF NOT EXISTS {db_name or config.clickhouse.db};", nodb=True
         )

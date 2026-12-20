@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Rebuild datastreams from scratch
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from noc.commands.datastream import Command
 
 
-def fix():
+def fix() -> None:
     for ds in [
         "managedobject",
         "administrativedomain",

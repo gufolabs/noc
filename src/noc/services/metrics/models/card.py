@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Metrics card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -105,7 +105,7 @@ class Card:
     def get_probe(self, metric: str) -> ProbeNode | None:
         return self.probes.get(metric)
 
-    def add_probe(self, metric_field: str, probe: ProbeNode):
+    def add_probe(self, metric_field: str, probe: ProbeNode) -> None:
         self.probes[unscope(metric_field)] = probe
 
     @staticmethod
@@ -226,7 +226,7 @@ class Card:
         metrics["cdag_nodes", ("type", p.name)] += 1
         return p
 
-    def add_compose_probe(self, metric_field: str, k: MetricKey):
+    def add_compose_probe(self, metric_field: str, k: MetricKey) -> None:
         """Add composed node probe"""
         cp = self.add_node_probe(metric_field, k, is_composed=True)
         if not cp:
@@ -242,7 +242,7 @@ class Card:
                 p.subscribe(cp, m_field, dynamic=True, mark_bound=False)
         logger.debug("Add compose node: %s", cp)
 
-    def invalidate_card(self):
+    def invalidate_card(self) -> None:
         """Remove all subscribed node and set  is_dirty for applied rules"""
         for probe in self.probes.values():
             for node in self.iter_subscribed_nodes(probe):
@@ -281,7 +281,7 @@ class Card:
             self.set_dirty()
         return r
 
-    def set_dirty(self):
+    def set_dirty(self) -> None:
         self.is_dirty = True
 
     def get_rules(self) -> Iterable[tuple[str, str]]:
@@ -306,7 +306,7 @@ class Card:
             return ProbeNodeConfig(unit=self.component.units or "1")
         return None
 
-    def apply_rule(self, rule: Rule, k: MetricKey):
+    def apply_rule(self, rule: Rule, k: MetricKey) -> None:
         """"""
         namespace = self.get_key_hash(k)
         graph = CDAG(f"{namespace}::{rule.id}", state=self.init_state)
@@ -335,7 +335,7 @@ class Card:
         k: MetricKey,
         labels: list[str],
         rules: dict[str, Rule],
-    ):
+    ) -> None:
         """Refresh card. Update composed, Refresh Graph"""
         # Composed nodel
         if not self.config:

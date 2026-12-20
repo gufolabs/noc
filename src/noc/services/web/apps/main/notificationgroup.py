@@ -57,7 +57,7 @@ class NotificationGroupApplication(ExtModelApplication):
             "body": UnicodeParameter(),
         },
     )
-    def api_action_test(self, request: HttpRequest, ids, subject, body):
+    def api_action_test(self, request: HttpRequest, ids, subject, body) -> str:
         for g in ids:
             g.notify(subject=subject, body=body)
         return "Notification message has been sent"

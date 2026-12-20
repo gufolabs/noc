@@ -54,7 +54,7 @@ class Migration(BaseMigration):
         if not vc_migrate and vlans:
             self.vlan_migrate(l2domain_profile_id)
 
-    def vlan_migrate(self, default_l2d_profile_id):
+    def vlan_migrate(self, default_l2d_profile_id) -> None:
         v_coll = self.mongo_db["vlans"]
         v_coll.drop_indexes()
         # VLAN Segments
@@ -102,7 +102,7 @@ class Migration(BaseMigration):
                 [str(l2_d), str(ns_id)],
             )
 
-    def vc_migrate(self, default_l2d_profile_id, default_vlan_profile):
+    def vc_migrate(self, default_l2d_profile_id, default_vlan_profile) -> None:
         # Clean VLANs collection
         v_coll = self.mongo_db["vlans"]
         v_coll.drop_indexes()

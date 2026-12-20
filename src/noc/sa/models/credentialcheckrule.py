@@ -32,7 +32,7 @@ from noc.sa.models.authprofile import AuthProfile
 rules_lock = Lock()
 
 
-def check_model(oid):
+def check_model(oid) -> None:
     if not is_oid(oid):
         msg = f"Bad SNMP OID value: {oid}"
         raise ValidationError(msg)

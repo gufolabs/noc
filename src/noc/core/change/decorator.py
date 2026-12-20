@@ -43,7 +43,7 @@ def get_applied_rules(instance, op: str, changed_fields=None) -> list[str] | Non
     return list(ReactionRule.iter_rules(get_model_id(instance), op, ctx))
 
 
-def change(model=None, *, audit=True):
+def change(model=None, *, audit: bool = True):
     """
     @change decorator to enable generalized change tracking on the model.
     Returns:
@@ -64,7 +64,7 @@ def change(model=None, *, audit=True):
     return model
 
 
-def _track_document(model):
+def _track_document(model) -> None:
     """
     Setup document change tracking
     """
@@ -77,7 +77,7 @@ def _track_document(model):
     signals.post_init.connect(_on_init_handler, sender=model)
 
 
-def _track_model(model):
+def _track_model(model) -> None:
     """
     Setup model change tracking
     """
@@ -90,7 +90,7 @@ def _track_model(model):
     signals.post_init.connect(_on_init_handler, sender=model)
 
 
-def _on_document_change(sender, document, created=False, *args, **kwargs):
+def _on_document_change(sender, document, created: bool = False, *args, **kwargs) -> None:
     def get_changed(field_name: str) -> ChangeField | None:
         """
         Return changed field with new and old value
@@ -153,7 +153,7 @@ def _on_document_change(sender, document, created=False, *args, **kwargs):
     )
 
 
-def _on_document_delete(sender, document, *args, **kwargs):
+def _on_document_delete(sender, document, *args, **kwargs) -> None:
     model_id = get_model_id(document)
     op = "delete"
     logger.debug("[%s|%s] Delete detected: %s", model_id, document.id, op)
@@ -182,7 +182,7 @@ def _on_document_delete(sender, document, *args, **kwargs):
     )
 
 
-def _on_model_change(sender, instance, created=False, *args, **kwargs):
+def _on_model_change(sender, instance, created: bool = False, *args, **kwargs) -> None:
     def get_changed(field_name: str) -> ChangeField | None:
         """
         Return changed field with new and old value
@@ -232,7 +232,7 @@ def _on_model_change(sender, instance, created=False, *args, **kwargs):
     )
 
 
-def _on_model_delete(sender, instance, *args, **kwargs):
+def _on_model_delete(sender, instance, *args, **kwargs) -> None:
     model_id = get_model_id(instance)
     op = "delete"
     logger.debug("[%s|%s] Delete detected: %s", model_id, instance.id, op)

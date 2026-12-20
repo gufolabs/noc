@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Message Storm Protection for collector services
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -74,7 +74,7 @@ class StormProtection:
         storm_threshold_reduction: float,
         storm_record_ttl: int,
         alarm_class: str,
-    ):
+    ) -> None:
         self.storm_round_duration = storm_round_duration
         self.storm_threshold_reduction = storm_threshold_reduction
         self.storm_record_ttl = storm_record_ttl
@@ -92,7 +92,7 @@ class StormProtection:
         self.raise_alarm_handler = None
         self.close_alarm_handler = None
 
-    def initialize(self):
+    def initialize(self) -> None:
         """
         Launches periodical callback of verification round
         """
@@ -103,7 +103,7 @@ class StormProtection:
             self.storm_round_duration,
         )
 
-    async def storm_round_handler(self):
+    async def storm_round_handler(self) -> None:
         to_delete = []
         verbose_devices_quantity = 0
         for ip, record in self.storm_table.items():
@@ -134,21 +134,21 @@ class StormProtection:
             "End of storm protection round: found %d verbose devices", verbose_devices_quantity
         )
 
-    def register_message(self, ip_address: str, storm_threshold: int):
+    def register_message(self, ip_address: str, storm_threshold: int) -> None:
         self.storm_table[ip_address].storm_threshold = storm_threshold
         self.storm_table[ip_address].messages_count += 1
 
     def device_is_verbose(self, ip_address: str) -> bool:
         return self.storm_table[ip_address].verbose
 
-    def raise_alarm(self, ip_address: str):
+    def raise_alarm(self, ip_address: str) -> None:
         storm_record = self.storm_table[ip_address]
         if storm_record.raised_alarm:
             return
         self.raise_alarm_handler(ip_address)
         storm_record.raised_alarm = True
 
-    def close_alarm(self, ip_address: str):
+    def close_alarm(self, ip_address: str) -> None:
         self.close_alarm_handler(ip_address)
         self.storm_table[ip_address].raised_alarm = False
 

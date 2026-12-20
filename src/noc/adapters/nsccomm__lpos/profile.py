@@ -27,5 +27,5 @@ class NSCCommLPOSProfile(BaseProfile):
     matchers = {"is_sprinter": {"platform": {"$in": ["Sprinter TX"]}}}
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         return "physical"

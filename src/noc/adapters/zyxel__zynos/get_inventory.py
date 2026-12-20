@@ -37,7 +37,7 @@ class Script(BaseGetInventory[ZyxelZyNOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def remove_non_ascii(self, s, sub="?"):
+    def remove_non_ascii(self, s, sub: str = "?"):
         return "".join(i if ord(i) < 128 else sub for i in s)
 
     def execute(self) -> list[GetInventory]:

@@ -45,7 +45,7 @@ class ResourceState(NOCModel):
     def __str__(self):
         return self.name
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Reset default when necessary
         """

@@ -39,14 +39,14 @@ class DiscoveredObjectApplication(StateMixin, ExtDocApplication):
     query_fields = ["address", "description", "hostname"]  # Use all unique fields by default
     query_condition = "contains"
 
-    def instance_to_dict_list(self, o, fields=None, nocustom=False):
+    def instance_to_dict_list(self, o, fields=None, nocustom: bool = False):
         if isinstance(o, CheckStatus):
             if not o.port:
                 return o.name
             return f"{o.name}:{o.port}"
         return super().instance_to_dict_list(o, fields, nocustom)
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields, nocustom)
         if isinstance(o, DataItem):
             r["service_groups"] = [str(x) for x in o.service_groups]

@@ -40,7 +40,7 @@ class ServiceStub:
         self.loop: asyncio.BaseEventLoop | None = None
         self.publish_queue: MessageStreamQueue | None = None
 
-    def start(self):
+    def start(self) -> None:
         t = threading.Thread(target=self._start, daemon=True)
         t.start()
         # Wait for IOLoop is ready
@@ -53,7 +53,7 @@ class ServiceStub:
         self.is_publisher_stopped.wait()
         self.logger.debug("Publisher is stopped")
 
-    def _start(self):
+    def _start(self) -> None:
         self.loop = get_loop()
         # Initialize DCS
         self.dcs = dcs
@@ -66,7 +66,7 @@ class ServiceStub:
     def get_event_loop(self) -> asyncio.BaseEventLoop:
         return self.loop
 
-    def open_rpc(self, name, pool=None, sync=False, hints=None):
+    def open_rpc(self, name, pool=None, sync: bool = False, hints=None):
         """
         Returns RPC proxy object.
         """
@@ -79,7 +79,9 @@ class ServiceStub:
         for t in config.rpc.retry_timeout.split(","):
             yield float(t)
 
-    def register_metrics(self, table: str, data: list[dict[str, Any]], key: int | None = None):
+    def register_metrics(
+        self, table: str, data: list[dict[str, Any]], key: int | None = None
+    ) -> None:
         self._metrics[table] += data
 
     def init_publisher(self) -> None:
@@ -121,7 +123,7 @@ class ServiceStub:
         partition: int | None = None,
         key: bytes | None = None,
         headers: dict[str, bytes] | None = None,
-    ):
+    ) -> None:
         if not self.publish_queue:
             self.init_publisher()
         req = MessageStreamClient.get_publish_request(
@@ -135,7 +137,7 @@ class ServiceStub:
         message_type: MessageType,
         headers: dict[str, bytes] | None = None,
         sharding_key: int = 0,
-    ):
+    ) -> None:
         """
         Build message and schedule to send to mx service
 

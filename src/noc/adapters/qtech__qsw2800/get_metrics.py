@@ -46,7 +46,7 @@ class Script(GetMetricsScript):
         access="S",
         volatile=False,
     )  # SNMP version
-    def get_optical_transciever_metrics(self, metrics):
+    def get_optical_transciever_metrics(self, metrics) -> None:
         for iface in metrics:
             ifindex = iface.ifindex
             ilabels = iface.labels
@@ -108,7 +108,7 @@ class Script(GetMetricsScript):
                 )
 
     @metrics(["Object | MAC | TotalUsed"], access="S")  # SNMP version
-    def get_count_mac_snmp(self, metrics):
+    def get_count_mac_snmp(self, metrics) -> None:
         mac_total_used = 0
         for _, mac_num in self.snmp.getnext("1.3.6.1.2.1.17.7.1.2.1.1.2"):
             if mac_num:

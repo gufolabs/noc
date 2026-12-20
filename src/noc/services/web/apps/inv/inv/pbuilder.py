@@ -26,7 +26,7 @@ class CrossingProposalsBuilder:
         right_filter: str | None = None,
         cable_filter: str | None = None,
         internal: bool = False,
-    ):
+    ) -> None:
         self.lo = lo
         self.ro = ro
         self.left_filter = left_filter
@@ -119,7 +119,7 @@ class _SideBuilder:
         right_filter: str | None = None,
         internal: bool = False,
         cable: Object | None = None,
-    ):
+    ) -> None:
         self.o_from = o_from
         self.left_filter = left_filter
         self.o_to = o_to

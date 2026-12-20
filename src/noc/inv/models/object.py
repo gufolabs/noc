@@ -194,10 +194,10 @@ class Object(DocumentBiSyncMixin, Document):
                 if o.data and o.get_data("management", "managed_object"):
                     yield "managedobject", o.get_data("management", "managed_object")
 
-    def clean(self):
+    def clean(self) -> None:
         self.set_point()
 
-    def set_point(self):
+    def set_point(self) -> None:
         # NOC modules
         from noc.gis.map import map
 
@@ -219,7 +219,7 @@ class Object(DocumentBiSyncMixin, Document):
         self.layer = layer
         self.point = map.get_db_point(x, y)
 
-    def on_save(self):
+    def on_save(self) -> None:
         def get_coordless_objects(o):
             r = {str(o.id)}
             for co in Object.objects.filter(parent=o.id):
@@ -695,7 +695,7 @@ class Object(DocumentBiSyncMixin, Document):
             return self
         return self.parent.get_box()
 
-    def disconnect_p2p(self, name: str):
+    def disconnect_p2p(self, name: str) -> None:
         """
         Remove connection *name*
         """
@@ -806,7 +806,7 @@ class Object(DocumentBiSyncMixin, Document):
         data: dict[str, Any] | None = None,
         type: str | None = None,
         layer: Layer | None = None,
-    ):
+    ) -> None:
         """
         Connect two genderless connections
         """
@@ -1002,7 +1002,7 @@ class Object(DocumentBiSyncMixin, Document):
         return None
 
     @classmethod
-    def detach_children(cls, sender, document, target=None):
+    def detach_children(cls, sender, document, target=None) -> None:
         if not document.is_container:
             return
         if not target:
@@ -1038,7 +1038,7 @@ class Object(DocumentBiSyncMixin, Document):
                 yield local_name, remote_side.object, remote_side.name
 
     @classmethod
-    def delete_disconnect(cls, sender, document, target=None):
+    def delete_disconnect(cls, sender, document, target=None) -> None:
         from .objectconnection import ObjectConnection
 
         for c in ObjectConnection.objects.filter(connection__object=document.id):
@@ -1171,7 +1171,7 @@ class Object(DocumentBiSyncMixin, Document):
                     return Object.get_by_id(h)
         return current
 
-    def update_pop_links(self, delay: int = 20):
+    def update_pop_links(self, delay: int = 20) -> None:
         call_later("noc.inv.util.pop_links.update_pop_links", delay, pop_id=self.id)
 
     def get_address_text(self) -> str | None:
@@ -1231,7 +1231,7 @@ class Object(DocumentBiSyncMixin, Document):
                     part_path.path = [PathItem.from_object(self, c), *part_path.path]
                     yield part_path
 
-    def set_connection_interface(self, name, if_name):
+    def set_connection_interface(self, name, if_name) -> None:
         for cdata in self.connections:
             if cdata.name == name:
                 cdata.interface_name = if_name
@@ -1239,10 +1239,10 @@ class Object(DocumentBiSyncMixin, Document):
         # New item
         self.connections.append(ObjectConnectionData(name=name, interface_name=if_name))
 
-    def reset_connection_interface(self, name):
+    def reset_connection_interface(self, name) -> None:
         self.connections = [c for c in self.connections if c.name != name]
 
-    def _sync_sensors(self):
+    def _sync_sensors(self) -> None:
         """
         Synchronize sensors
         """
@@ -1370,7 +1370,9 @@ class Object(DocumentBiSyncMixin, Document):
                 yield item
                 seen.add(item.output)
 
-    def set_internal_connection(self, input: str, output: str, data: dict[str, str] | None = None):
+    def set_internal_connection(
+        self, input: str, output: str, data: dict[str, str] | None = None
+    ) -> None:
         input = self.model.get_model_connection(input)
         if not input:
             msg = f"Not found connection: {input}"
@@ -1395,7 +1397,7 @@ class Object(DocumentBiSyncMixin, Document):
                 )
             )
 
-    def disconnect_internal(self, name: str, remote_name: str | None = None):
+    def disconnect_internal(self, name: str, remote_name: str | None = None) -> None:
         """
         Remove internal crossing
         """
@@ -1527,7 +1529,7 @@ class Object(DocumentBiSyncMixin, Document):
             return self.mode
         return self.model.get_default_mode()
 
-    def set_mode(self, mode: str, /, save=True) -> None:
+    def set_mode(self, mode: str, /, save: bool = True) -> None:
         """
         Set object mode.
 

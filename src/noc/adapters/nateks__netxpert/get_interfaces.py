@@ -71,7 +71,7 @@ class Script(BaseGetInterfaces[NateksNetXpertProfile]):
                     )
         return r
 
-    def get_iftable(self, oid, transform=True):
+    def get_iftable(self, oid, transform: bool = True):
         if "::" in oid:
             oid = mib[oid]
         for oid, v in self.snmp.getnext(  # noqa: B020 - Loop variable intentionally shadows the start OID
@@ -79,7 +79,7 @@ class Script(BaseGetInterfaces[NateksNetXpertProfile]):
         ):
             yield int(oid.rsplit(".", 1)[-1]) if transform else oid, v
 
-    def apply_table(self, r, mib, name, f=None):
+    def apply_table(self, r, mib, name, f=None) -> None:
         if not f:
 
             def f(x):

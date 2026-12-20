@@ -38,7 +38,7 @@ class L2DomainTopology(TopologyBase):
     def gen_id(self) -> str | None:
         return str(self.l2domain.id)
 
-    def load(self):
+    def load(self) -> None:
         """
         Load all managed objects from Object Group
         """

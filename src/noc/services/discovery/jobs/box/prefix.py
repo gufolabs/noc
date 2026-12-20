@@ -48,7 +48,7 @@ LOCAL_SRC = {SRC_INTERFACE}
 class PrefixCheck(DiscoveryCheck):
     name = "prefix"
 
-    def handler(self):
+    def handler(self) -> None:
         self.propagated_prefixes = set()
         prefixes = self.get_prefixes()
         self.sync_prefixes(prefixes)
@@ -66,7 +66,7 @@ class PrefixCheck(DiscoveryCheck):
             prefixes = self.apply_prefixes(prefixes, self.get_interface_prefixes())
         return prefixes
 
-    def sync_prefixes(self, prefixes: dict[tuple[str, str], DiscoveredPrefix]):
+    def sync_prefixes(self, prefixes: dict[tuple[str, str], DiscoveredPrefix]) -> None:
         """
         Apply prefixes to database
         """
@@ -188,7 +188,7 @@ class PrefixCheck(DiscoveryCheck):
         """
         return PREF_VALUE[old_method] <= PREF_VALUE[new_method]
 
-    def create_prefix(self, prefix: DiscoveredPrefix):
+    def create_prefix(self, prefix: DiscoveredPrefix) -> None:
         """
         Create new prefix
         Args:
@@ -229,7 +229,7 @@ class PrefixCheck(DiscoveryCheck):
         self.fire_seen(p)
         metrics["prefix_created"] += 1
 
-    def apply_prefix_changes(self, prefix: Prefix, discovered_prefix: DiscoveredPrefix):
+    def apply_prefix_changes(self, prefix: Prefix, discovered_prefix: DiscoveredPrefix) -> None:
         """
         Apply prefix changes and send signals
         Args:
@@ -313,7 +313,7 @@ class PrefixCheck(DiscoveryCheck):
     def is_enabled_for_object(object):
         return object.object_profile.enable_box_discovery_prefix_interface
 
-    def ensure_afi(self, vrf, prefix):
+    def ensure_afi(self, vrf, prefix) -> None:
         """
         Ensure VRF has appropriate AFI enabled
         Args:
@@ -345,7 +345,7 @@ class PrefixCheck(DiscoveryCheck):
             or prefix.prefix.startswith("fe80:")
         )
 
-    def fire_seen(self, prefix):
+    def fire_seen(self, prefix) -> None:
         """
         Fire `seen` event and process `seen_propagation_policy`
         """

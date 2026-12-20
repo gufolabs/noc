@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Update segment redundancy
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from collections import defaultdict
 from noc.sa.models.managedobject import ManagedObject
 
 
-def fix():
+def fix() -> None:
     seg_status = defaultdict(lambda: False)
     for mo in ManagedObject.objects.all():
         u = mo.uplinks or []

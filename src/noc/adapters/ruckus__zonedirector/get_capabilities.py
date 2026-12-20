@@ -15,7 +15,7 @@ class Script(BaseGetCapabilities[RuckusZoneDirectorProfile]):
     name = "Ruckus.ZoneDirector.get_capabilities"
     cache = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         if self.is_platform_zd:
             caps["CPE | Controller"] = True
         if self.has_snmp():

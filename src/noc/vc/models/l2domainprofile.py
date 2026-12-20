@@ -124,7 +124,7 @@ class L2DomainProfile(DocumentBiSyncMixin, Document):
             l2p.save()
         return cast("Self", l2p)
 
-    def clean(self):
+    def clean(self) -> None:
         if self.vlan_template and self.vlan_template.type != "l2domain":
             msg = "Only l2domain VLAN Template type may be assign"
             raise ValidationError(msg)

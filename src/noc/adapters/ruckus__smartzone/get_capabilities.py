@@ -15,10 +15,10 @@ class Script(BaseGetCapabilities[RuckusSmartZoneProfile]):
     name = "Ruckus.SmartZone.get_capabilities"
     cache = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         if self.is_platform_smartzone:
             caps["CPE | Controller"] = True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.is_platform_smartzone:
             caps["CPE | Controller"] = True

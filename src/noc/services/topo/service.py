@@ -2,7 +2,7 @@
 # ---------------------------------------------------------------------
 # Topo service
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -42,7 +42,7 @@ class TopoService(BaseService):
         self.logger.info("Starting to track topology")
         self.start_background_task(self.get_object_mappings())
 
-    async def get_object_mappings(self):
+    async def get_object_mappings(self) -> None:
         """
         Coroutine to request object mappings
         """

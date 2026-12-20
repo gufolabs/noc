@@ -14,7 +14,7 @@ from .profile import HuaweiMA5600TProfile
 class Script(BaseGetConfig[HuaweiMA5600TProfile]):
     name = "Huawei.MA5600T.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         try:
             if policy == "s":

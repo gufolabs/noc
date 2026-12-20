@@ -200,7 +200,7 @@ class Command(BaseCommand):
             return None
         return data
 
-    def dns_zone(self, zone, zone_profile, dry_run=False, clean=False):
+    def dns_zone(self, zone, zone_profile, dry_run: bool = False, clean: bool = False):
         z = DNSZone.get_by_name(zone)
         if z:
             self.print(f"Using existing zone '{zone}'")
@@ -228,15 +228,15 @@ class Command(BaseCommand):
     def import_zone(
         self,
         path=None,
-        axfr=False,
+        axfr: bool = False,
         zone_profile=None,
         address_profile=None,
         transfer_zone: str | None = None,
         nameserver: str | None = None,
-        dry_run=False,
-        force=False,
-        clean=False,
-    ):
+        dry_run: bool = False,
+        force: bool = False,
+        clean: bool = False,
+    ) -> None:
         if path:
             self.print(f"Loading zone file '{path}'")
             self.print("Parsing zone file using BIND parser")
@@ -362,7 +362,9 @@ class Command(BaseCommand):
                     force=force,
                 )
 
-    def create_address(self, zone, vrf, address, fqdn, address_profile, dry_run=False, force=False):
+    def create_address(
+        self, zone, vrf, address, fqdn, address_profile, dry_run: bool = False, force: bool = False
+    ) -> None:
         """
         Create IPAM record
         """

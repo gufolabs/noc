@@ -19,7 +19,7 @@ class ContactsPlugin(InvPlugin):
     name = "contacts"
     js = "NOC.inv.inv.plugins.contacts.ContactsPanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_set_contacts",
@@ -41,7 +41,9 @@ class ContactsPlugin(InvPlugin):
             "contacts_technical": o.get_data("contacts", "technical") or "",
         }
 
-    def api_set_contacts(self, request: HttpRequest, id, administrative, billing, technical):
+    def api_set_contacts(
+        self, request: HttpRequest, id, administrative, billing, technical
+    ) -> bool:
         o = self.app.get_object_or_404(Object, id=id)
         administrative = (administrative or "").strip()
         billing = (billing or "").strip()

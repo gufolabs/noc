@@ -29,7 +29,7 @@ class IPPrefixLoader(BaseLoader):
     workflow_state_sync = True
     unique_index = ("vrf", "afi", "prefix")
 
-    def purge(self):
+    def purge(self) -> None:
         """
         Perform pending deletes
         """

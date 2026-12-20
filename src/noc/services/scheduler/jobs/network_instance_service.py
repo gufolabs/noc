@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ETL Sync Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -44,7 +44,7 @@ CHUNK = 2000
 
 
 class NetworkInstanceDiscoveryJob(PeriodicJob):
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         """
         Bind MAC address values
         * Request MAC -> Interface from MACDB
@@ -116,7 +116,7 @@ class NetworkInstanceDiscoveryJob(PeriodicJob):
     def can_run(self):
         return bool(ServiceProfile.objects.filter(instance_policy__ne="D").first())
 
-    def get_interval(self):
+    def get_interval(self) -> int:
         """
         Returns next repeat interval
         """

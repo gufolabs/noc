@@ -63,18 +63,18 @@ class temporary_file:
              subprocess.Popen(["wc","-l",p])
     """
 
-    def __init__(self, text="") -> None:
+    def __init__(self, text: str = "") -> None:
         self.text = text
 
     def __enter__(self):
         self.p = write_tempfile(self.text)
         return self.p
 
-    def __exit__(self, type, value, tb):
+    def __exit__(self, type, value, tb) -> None:
         Path(self.p).unlink()
 
 
-def urlopen(url, auto_deflate=False):
+def urlopen(url, auto_deflate: bool = False):
     """
     urlopen wrapper
     """

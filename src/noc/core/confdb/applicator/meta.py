@@ -18,7 +18,7 @@ from .base import BaseApplicator
 
 
 class MetaApplicator(BaseApplicator):
-    def apply(self):
+    def apply(self) -> None:
         self.confdb.insert_bulk(self.iter_object_meta())
         self.confdb.insert_bulk(self.iter_interfaces_meta())
         self.confdb.insert_bulk(self.chassis_mac_meta())

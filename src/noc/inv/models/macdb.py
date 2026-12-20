@@ -53,7 +53,7 @@ class MACDB(Document):
             raise ValueError(msg) from e
 
     @classmethod
-    def submit(cls, mac, vc_domain, vlan, interface, timestamp=None):
+    def submit(cls, mac, vc_domain, vlan, interface, timestamp=None) -> bool:
         """
         Submit mac to database
         Returns True if database been changed

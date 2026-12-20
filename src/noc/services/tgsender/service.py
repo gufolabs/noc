@@ -136,7 +136,7 @@ class TgSenderService(BaseService):
         message_id: int,
         address: str,
         data: dict[str, Any],
-    ):
+    ) -> None:
         """Send Telegram Bot message"""
         if not self.url:
             # Parse URL
@@ -201,7 +201,7 @@ class TgSenderService(BaseService):
         message_param_name: str | None = None,
         content_type: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """Send WebHook"""
         client = HttpClient(
             max_redirects=None,

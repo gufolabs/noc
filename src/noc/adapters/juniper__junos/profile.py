@@ -144,7 +144,7 @@ class JuniperJUNOSProfile(BaseProfile):
         r"^(lc-|cbp|demux|dsc|gre|ipip|lsi|mtun|pimd|pime|pp|tap|pip|sp-)"
     )
 
-    def valid_interface_name(self, script, name):
+    def valid_interface_name(self, script, name) -> bool:
         if script.is_olive:
             internal = self.internal_interfaces_olive
         elif script.is_work_em:
@@ -207,7 +207,7 @@ class JuniperJUNOSProfile(BaseProfile):
         return res
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.startswith("lo"):
             return "loopback"
         if name.startswith(("fxp", "me")):

@@ -25,7 +25,7 @@ from noc.models import get_model, get_model_id, is_document
 logger = logging.getLogger(__name__)
 
 
-def fire_event(self, event, bulk=None):
+def fire_event(self, event, bulk=None) -> None:
     """
     Perform transition using event name
     Args:
@@ -41,7 +41,7 @@ def fire_event(self, event, bulk=None):
     self.state.fire_event(event, self, bulk=bulk)
 
 
-def fire_transition(self, transition):
+def fire_transition(self, transition) -> None:
     """
     Perform transition
     Args:
@@ -53,8 +53,8 @@ def fire_transition(self, transition):
 
 
 def document_set_state(
-    self, state, state_changed: dt.datetime | None = None, bulk=None, create=False
-):
+    self, state, state_changed: dt.datetime | None = None, bulk=None, create: bool = False
+) -> None:
     """
     Set state
 
@@ -152,7 +152,9 @@ def document_set_state(
         )
 
 
-def document_touch(self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | None = None):
+def document_touch(
+    self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | None = None
+) -> None:
     if not self.state:
         logger.info("[%s] No default state. Skipping", self)
         return
@@ -179,7 +181,9 @@ def document_touch(self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | 
         self._get_collection().update_one({"_id": self.pk}, op)
 
 
-def model_set_state(self, state, state_changed: dt.datetime | None = None, bulk=None, create=False):
+def model_set_state(
+    self, state, state_changed: dt.datetime | None = None, bulk=None, create: bool = False
+) -> None:
     """
     Set state
 
@@ -295,7 +299,7 @@ def model_set_state(self, state, state_changed: dt.datetime | None = None, bulk=
         )
 
 
-def model_touch(self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | None = None):
+def model_touch(self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | None = None) -> None:
     if not self.state:
         logger.info("[%s] No default state. Skipping", self)
         return
@@ -324,7 +328,7 @@ def model_touch(self, bulk: list[UpdateOne] | None = None, ts: dt.datetime | Non
         self.__class__.objects.filter(id=self.pk).update(**opset)
 
 
-def _on_document_post_save(sender, document, *args, **kwargs):
+def _on_document_post_save(sender, document, *args, **kwargs) -> None:
     if document.state is None:
         # No state, set default one
         # Get workflow
@@ -344,7 +348,7 @@ def _on_document_post_save(sender, document, *args, **kwargs):
         document.set_state(new_state, create=True)
 
 
-def _on_model_post_save(sender, instance, *args, **kwargs):
+def _on_model_post_save(sender, instance, *args, **kwargs) -> None:
     if instance.state is None:
         # No state, set default one
         # Get workflow
@@ -433,7 +437,7 @@ def workflow(cls):
     return cls
 
 
-def wipe(model_id: str, oid):
+def wipe(model_id: str, oid) -> None:
     """Wiping object for delay"""
     model = get_model(model_id)
     o = model.objects.filter(id=oid).first()
@@ -458,7 +462,7 @@ def wipe(model_id: str, oid):
         Job.retry_after(o.state.ttl or 600)
 
 
-def wipe_alarm(model_id: str, oid):
+def wipe_alarm(model_id: str, oid) -> None:
     """Wiping Active Alarm"""
     # Clear alarms
     # NOC modules

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OIDRule base class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ class OIDRule:
 
     _scale_locals = {}
 
-    def __init__(self, oid, type=None, scale=1, units=None, labels=None) -> None:
+    def __init__(self, oid, type=None, scale: int = 1, units=None, labels=None) -> None:
         self.oid = oid
         self.is_complex = not isinstance(oid, str)
         self.type = type or self.default_type
@@ -86,7 +86,7 @@ class OIDRule:
         return mib[self.expand(self.oid, kwargs)]
 
     @classmethod
-    def _build_scale_locals(cls):
+    def _build_scale_locals(cls) -> None:
         """Build locals for scale evaluation"""
         import noc.core.script.metrics  # noqa: I001, F401
 

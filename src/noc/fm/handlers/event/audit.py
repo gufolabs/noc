@@ -45,7 +45,7 @@ TTL_REBOOT = config.audit.reboot_ttl
 TTL_CONFIG = config.audit.config_changed_ttl
 
 
-def log_cmd(event, managed_object):
+def log_cmd(event, managed_object) -> None:
     """
     Log CLI command
     """
@@ -59,7 +59,7 @@ def log_cmd(event, managed_object):
     ).save()
 
 
-def log_login(event, managed_object):
+def log_login(event, managed_object) -> None:
     """
     Log login event
     """
@@ -73,7 +73,7 @@ def log_login(event, managed_object):
     ).save()
 
 
-def log_logout(event, managed_object):
+def log_logout(event, managed_object) -> None:
     """
     Log logout event
     """
@@ -87,7 +87,7 @@ def log_logout(event, managed_object):
     ).save()
 
 
-def log_reboot(event, managed_object):
+def log_reboot(event, managed_object) -> None:
     """
     Log reboot event
     """
@@ -101,7 +101,7 @@ def log_reboot(event, managed_object):
     ).save()
 
 
-def log_started(event, managed_object):
+def log_started(event, managed_object) -> None:
     """
     Log system started event
     """
@@ -115,7 +115,7 @@ def log_started(event, managed_object):
     ).save()
 
 
-def log_halted(event, managed_object):
+def log_halted(event, managed_object) -> None:
     """
     Log system halted event
     """
@@ -129,7 +129,7 @@ def log_halted(event, managed_object):
     ).save()
 
 
-def log_config_changed(event, managed_object):
+def log_config_changed(event, managed_object) -> None:
     """
     Log config changed event
     """

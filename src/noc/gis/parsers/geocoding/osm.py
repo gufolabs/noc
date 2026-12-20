@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Parse OSM XML and return address to coodinates bindings
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class OSMXMLParser(GeocodingParser):
         self.nodes = {}  # id -> (lon, lat, tags)
         self.buildings = []  # {points: ...}
 
-    def xml_start_element(self, name, attrs):
+    def xml_start_element(self, name, attrs) -> None:
         if name in ("node", "way"):
             self.current = {"name": name, "attrs": attrs, "tags": {}, "nodes": []}
         elif name == "tag":
@@ -31,7 +31,7 @@ class OSMXMLParser(GeocodingParser):
         elif name == "nd":
             self.current["nodes"].append(attrs["ref"])
 
-    def xml_stop_element(self, name):
+    def xml_stop_element(self, name) -> None:
         if name == "node":
             a = self.current["attrs"]
             self.nodes[a["id"]] = (a["lon"], a["lat"], self.current["tags"])
@@ -53,5 +53,5 @@ class OSMXMLParser(GeocodingParser):
                 ]
                 self.feed_building(self.current["attrs"]["id"], addr, self.get_centroid(points))
 
-    def parse(self, f):
+    def parse(self, f) -> None:
         self.xml_parser.ParseFile(f)

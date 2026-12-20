@@ -47,14 +47,14 @@ class WhoisCacheLoader:
         use_ripe=config.peer.enable_ripe,
         use_arin=config.peer.enable_arin,
         use_radb=config.peer.enable_radb,
-    ):
+    ) -> None:
         self._url_cache = {}  # URL -> data
         self.use_ripe = use_ripe
         self.use_arin = use_arin
         self.use_radb = use_radb
         self._connected = False
 
-    def require_db_connect(self):
+    def require_db_connect(self) -> None:
         if self._connected:
             return
         connect()
@@ -136,12 +136,12 @@ class WhoisCacheLoader:
         """
         if forward:
 
-            def u(k, v):
+            def u(k, v) -> None:
                 r[k].append(v)
 
         else:
 
-            def u(k, v):
+            def u(k, v) -> None:
                 r[v].append(k)
 
         n = 0
@@ -165,7 +165,7 @@ class WhoisCacheLoader:
                     n += 1
         return n
 
-    def process_as_set_members(self):
+    def process_as_set_members(self) -> None:
         """
         Update as-set -> members
         Returns:
@@ -262,11 +262,11 @@ class WhoisCacheLoader:
                 )
                 delay += self.PER_AS_DELAY
 
-    def update(self):
+    def update(self) -> None:
         self.process_as_set_members()
         self.process_origin_route()
 
 
-def update_whois_cache():
+def update_whois_cache() -> None:
     loader = WhoisCacheLoader()
     loader.update()

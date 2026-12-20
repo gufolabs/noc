@@ -67,7 +67,7 @@ class Script(GetMetricsScript):
         # total_attempts: 41
     }
 
-    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect metrics on client side(ONT).
         band: "na"

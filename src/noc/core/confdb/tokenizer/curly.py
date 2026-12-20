@@ -23,7 +23,7 @@ class CurlyTokenizer(LineTokenizer):
         start_of_group: str | None = None,
         end_of_group: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         self.start_of_context = start_of_context
         self.end_of_context = end_of_context
         self.explicit_eol = explicit_eol

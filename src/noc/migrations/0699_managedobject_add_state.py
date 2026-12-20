@@ -30,7 +30,7 @@ class Migration(BaseMigration):
     WF_REMOVED = "641b371eb846e3cc661ea8b3"
 
     @staticmethod
-    def get_diagnostic(state="blocked"):
+    def get_diagnostic(state: str = "blocked"):
         now = dt.datetime.now()
         return orjson.dumps(
             {

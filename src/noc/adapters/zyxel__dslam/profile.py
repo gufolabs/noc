@@ -28,6 +28,6 @@ class ZyxelDSLAMProfile(BaseProfile):
             return "Enet" + interface[4:]
         return interface
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Useful only on IES-1000
         script.cli("home", ignore_errors=True)

@@ -441,7 +441,7 @@ class InvApplication(ExtApplication):
             "position": StringParameter(),
         },
     )
-    def api_insert(self, request: HttpRequest, container, objects, position):
+    def api_insert(self, request: HttpRequest, container, objects, position) -> bool:
         """
         Args:
             container: ObjectID after/in that insert

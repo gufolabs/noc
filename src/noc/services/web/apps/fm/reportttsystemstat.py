@@ -63,8 +63,8 @@ class ReportTTSystemStatApplication(SimpleReport):
     def get_data(
         self,
         request: HttpRequest,
-        interval=1,
-        repo_format=0,
+        interval: int = 1,
+        repo_format: int = 0,
         from_date=None,
         to_date=None,
         **kwargs,

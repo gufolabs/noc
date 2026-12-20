@@ -131,11 +131,11 @@ class DNSZone(NOCModel):
         if config.datastream.enable_dnszone:
             yield "dnszone", self.id
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         self.type = self.get_type_for_zone(self.name or "")
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         self.clean()
         super().save(*args, **kwargs)
 
@@ -267,7 +267,7 @@ class DNSZone(NOCModel):
             return base * 100  # New day
         return self.serial + 1  # May cause future lap
 
-    def set_next_serial(self):
+    def set_next_serial(self) -> None:
         old_serial = self.serial
         self.serial = self.get_next_serial()
         logger.info("Zone %s serial change: %s -> %s", self.name, old_serial, self.serial)

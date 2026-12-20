@@ -37,13 +37,13 @@ class CIDRField(models.Field):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "CIDR"
 
     def to_python(self, value):
         return str(value)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         # Convert value to pure network address to prevent
         # PostgreSQL exception
         return IP.prefix(value).first.prefix
@@ -54,10 +54,10 @@ class INETField(models.Field):
     INETField maps to PostgreSQL INET Field
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "INET"
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         if not value:
             return None
         return value
@@ -68,7 +68,7 @@ class MACField(models.Field):
     MACField maps to the PostgreSQL MACADDR field
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "MACADDR"
 
     def from_db_value(self, value, expression, connection):
@@ -76,7 +76,7 @@ class MACField(models.Field):
             return None
         return value.upper()
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         if not value:
             return None
         return MACAddressParameter().clean(value)
@@ -87,7 +87,7 @@ class BinaryField(models.Field):
     Binary Field maps to PostgreSQL BYTEA
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "BYTEA"
 
 
@@ -96,7 +96,7 @@ class InetArrayField(models.Field):
     INETArrayField maps to PostgreSQL INET[] type
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "INET[]"
 
     def from_db_value(self, value, expression, connection):
@@ -108,7 +108,7 @@ class InetArrayField(models.Field):
             return None
         return value[1:-1].split(",")
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         if value is None:
             return None
         return "{ " + ", ".join(value) + " }"
@@ -119,7 +119,7 @@ class PickledField(models.Field):
     Pickled object
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "BYTEA"
 
     def from_db_value(self, value, expression, connection):
@@ -130,7 +130,7 @@ class PickledField(models.Field):
         except Exception:
             return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         return psycopg2.Binary(dumps(value, HIGHEST_PROTOCOL))
 
 
@@ -139,12 +139,12 @@ class AutoCompleteTagsField(models.Field):
     Autocomplete tags fields
     """
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "TEXT"
 
 
 class TagsField(models.Field):
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "TEXT[]"
 
     def from_db_value(self, value, expression, connection):
@@ -163,7 +163,7 @@ class TagsField(models.Field):
             return [x for x in value if x]
         return [to_unicode(x) for x in value]
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         return value
 
 
@@ -199,7 +199,7 @@ class DocumentReferenceDescriptor:
     def dereference_uncached(self, value):
         return self.document.objects.get(pk=value)
 
-    def set_dereference(self):
+    def set_dereference(self) -> None:
         if isinstance(self.document, str):
             self.document = get_model(self.document)
             self.field.document = self.document
@@ -232,11 +232,11 @@ class DocumentReferenceDescriptor:
             setattr(instance, self.cache_name, rel_obj)
             return rel_obj
 
-    def _reset_cache(self, instance):
+    def _reset_cache(self, instance) -> None:
         if self.is_cached(instance):
             del instance.__dict__[self.cache_name]
 
-    def __set__(self, instance, value):
+    def __set__(self, instance, value) -> None:
         if instance is None:
             msg = f"{self.field.name} must be accessed via instance"
             raise AttributeError(msg)
@@ -269,11 +269,11 @@ class DocumentReferenceField(models.Field):
         self.document = document
         super().__init__(*args, **kwargs)
 
-    def contribute_to_class(self, cls, name, *args, **kwargs):
+    def contribute_to_class(self, cls, name, *args, **kwargs) -> None:
         super().contribute_to_class(cls, name, *args, **kwargs)
         setattr(cls, self.name, DocumentReferenceDescriptor(self))
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "CHAR(24)"
 
     def get_prep_value(self, value):
@@ -307,7 +307,7 @@ class CachedForeignKey(models.ForeignKey):
 
 
 class CharField24(CharField):
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "CHAR(24)"
 
 
@@ -319,10 +319,10 @@ class ObjectIDArrayField(ArrayField):
     def __init__(self, size=None, **kwargs) -> None:
         super().__init__(CharField24(max_length=24), size=size, **kwargs)
 
-    def db_type(self, connection):
+    def db_type(self, connection) -> str:
         return "CHAR(24)[]"
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         if value is None:
             return None
         if isinstance(value, (str, ObjectId)):
@@ -331,7 +331,7 @@ class ObjectIDArrayField(ArrayField):
             ", ".join(str(x) for x in sorted(set(value), key=value.index) if is_objectid(str(x)))
         )
 
-    def validate(self, value, model_instance):
+    def validate(self, value, model_instance) -> None:
         # Only form.full_clean execute
         super().validate(value, model_instance)
         if isinstance(value, (str, ObjectId)):
@@ -345,11 +345,11 @@ class ObjectIDArrayField(ArrayField):
 class PydanticField(models.JSONField):
     def __init__(
         self, verbose_name=None, name=None, encoder=None, decoder=None, schema=None, **kwargs
-    ):
+    ) -> None:
         self.schema: RootModel = schema
         super().__init__(verbose_name, name, encoder, decoder, **kwargs)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def get_db_prep_value(self, value, connection, prepared: bool = False):
         if not prepared:
             try:
                 self.schema.model_validate(value)
@@ -357,7 +357,7 @@ class PydanticField(models.JSONField):
                 raise ValueError(e) from e
         return super().get_db_prep_value(value, connection, prepared=prepared)
 
-    def validate(self, value, model_instance):
+    def validate(self, value, model_instance) -> None:
         # Only form.full_clean execute
         super().validate(value, model_instance)
         try:

@@ -26,7 +26,7 @@ class Tag(Document):
         return self.tag
 
     @classmethod
-    def register_tag(cls, tag, model):
+    def register_tag(cls, tag, model) -> None:
         """
         Register new tag occurence
         Args:
@@ -38,7 +38,7 @@ class Tag(Document):
         )
 
     @classmethod
-    def unregister_tag(cls, tag, model):
+    def unregister_tag(cls, tag, model) -> None:
         """
         Unregister tag occurence
         Args:

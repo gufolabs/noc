@@ -85,7 +85,7 @@ class Division(Document):
         return Division.objects.filter(parent=self.id)
 
     @classmethod
-    def get_top(cls, type="A"):
+    def get_top(cls, type: str = "A"):
         return Division.objects.filter(parent__exists=False, type=type)
 
     def get_buildings(self):
@@ -94,12 +94,12 @@ class Division(Document):
         return Building.objects.filter(adm_division=self.id).order_by("sort_order")
 
     @classmethod
-    def update_levels(cls):
+    def update_levels(cls) -> None:
         """
         Update divisions levels
         """
 
-        def _update(root, level):
+        def _update(root, level) -> None:
             if root.level != level:
                 root.level = level
                 root.save()

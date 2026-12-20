@@ -106,7 +106,7 @@ class Script(BaseGetCapabilities[CiscoIOSProfile]):
         return self.cli("show bfd summary")
 
     @false_on_cli_error
-    def has_ipv6_cli(self):
+    def has_ipv6_cli(self) -> bool:
         """
         Check box has IPv6 ND enabled
         """
@@ -157,7 +157,7 @@ class Script(BaseGetCapabilities[CiscoIOSProfile]):
         return bool(r)
 
     @false_on_cli_error
-    def has_ldp_cli(self):
+    def has_ldp_cli(self) -> bool:
         """
         Check box has LDP enabled
         """
@@ -192,7 +192,7 @@ class Script(BaseGetCapabilities[CiscoIOSProfile]):
     def has_ip_sla_probes(self):
         return self.snmp.get(mib["CISCO-RTTMON-MIB::rttMonApplProbeCapacity", 0])
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         # Check IP SLA status
         sla_v = self.get_syntax_variant(self.SYNTAX_IP_SLA_APPLICATION)
         if sla_v is not None:
@@ -207,7 +207,7 @@ class Script(BaseGetCapabilities[CiscoIOSProfile]):
             if np:
                 caps["Cisco | IP | SLA | Probes"] = np
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         sla_v = self.has_ip_sla_probes()
         if sla_v:
             # IP SLA responder

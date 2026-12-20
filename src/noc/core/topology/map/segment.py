@@ -166,7 +166,7 @@ class SegmentTopology(TopologyBase):
         )
         return [s[1]]
 
-    def load(self):
+    def load(self) -> None:
         """
         Load all managed objects from segment
         """

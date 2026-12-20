@@ -71,7 +71,9 @@ class TreeLayout(LayoutBase):
         return w
 
     @classmethod
-    def get_tree_pos(cls, G, node, x0=0, total_w=0, level=0, offset=0.0):
+    def get_tree_pos(
+        cls, G, node, x0: int = 0, total_w: int = 0, level: int = 0, offset: float = 0.0
+    ):
         """
         Calculate tree nodes positions.
         Tree must be precalculated with get_tree_width function

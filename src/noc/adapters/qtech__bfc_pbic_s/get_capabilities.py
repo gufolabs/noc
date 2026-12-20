@@ -14,5 +14,5 @@ from .profile import QtechBFCPBICSProfile
 class Script(BaseGetCapabilities[QtechBFCPBICSProfile]):
     name = "Qtech.BFC_PBIC_S.get_capabilities"
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Sensor | Controller"] = True

@@ -68,7 +68,7 @@ class ServiceDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_state(svc, r):
+    def _apply_state(svc, r) -> None:
         r["state"] = {
             "id": str(svc.state.id),
             "name": qs(svc.state.name),
@@ -81,7 +81,7 @@ class ServiceDataStream(DataStream):
         #     r["state"]["allocated_till"] = address.allocated_till.isoformat()
 
     @staticmethod
-    def _apply_caps(svc: Service, r):
+    def _apply_caps(svc: Service, r) -> None:
         # Get caps
         cdata = svc.get_caps()
         if not cdata:
@@ -90,7 +90,7 @@ class ServiceDataStream(DataStream):
         r["capabilities"] = caps
 
     @staticmethod
-    def _apply_profile(svc, r):
+    def _apply_profile(svc, r) -> None:
         r["profile"] = {
             "id": str(svc.profile.id),
             "name": qs(svc.profile.name),
@@ -98,7 +98,7 @@ class ServiceDataStream(DataStream):
         }
 
     @staticmethod
-    def _apply_remote_system(svc, r):
+    def _apply_remote_system(svc, r) -> None:
         if svc.remote_system:
             r["remote_system"] = {
                 "id": str(svc.remote_system.id),
@@ -107,7 +107,7 @@ class ServiceDataStream(DataStream):
             r["remote_id"] = svc.remote_id
 
     @staticmethod
-    def _apply_resource_groups(svc: Service, r):
+    def _apply_resource_groups(svc: Service, r) -> None:
         if svc.effective_service_groups:
             r["service_groups"] = ServiceDataStream._get_resource_groups(
                 svc.effective_service_groups, svc.static_service_groups
@@ -118,7 +118,7 @@ class ServiceDataStream(DataStream):
             )
 
     @staticmethod
-    def _apply_remote_mappings(svc: Service, r):
+    def _apply_remote_mappings(svc: Service, r) -> None:
         x = {}
         if "remote_system" in r:
             mappings = [r["remote_system"]]
@@ -141,7 +141,7 @@ class ServiceDataStream(DataStream):
             r["effective_remote_map"] = x
 
     @classmethod
-    def _apply_instances(cls, svc: Service, r):
+    def _apply_instances(cls, svc: Service, r) -> None:
         # NOC modules
         from noc.sa.models.serviceinstance import ServiceInstance
 
@@ -177,7 +177,7 @@ class ServiceDataStream(DataStream):
             r["instances"] = instances
 
     @classmethod
-    def _apply_dependencies(cls, svc: Service, r):
+    def _apply_dependencies(cls, svc: Service, r) -> None:
         dependencies = []
         for svc, d_type in svc.iter_dependent_services():  # noqa: B020 - Intentional shadowing
             if d_type in ["U", "D"]:

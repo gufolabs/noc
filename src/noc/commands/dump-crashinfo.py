@@ -26,7 +26,7 @@ class Command(BaseCommand):
             with Path(path).open() as f:
                 self.dump_crashinfo(path, load(f))
 
-    def dump_crashinfo(self, path, data):
+    def dump_crashinfo(self, path, data) -> None:
         ts = time.localtime(data.get("ts", 0))
         self.print("=" * 72)
         self.print("PATH      :", path)

@@ -64,7 +64,7 @@ class PendingLinksDS(BaseDataSource):
     ]
 
     @staticmethod
-    def pending_links(mo_ids, ignore_profiles=None, filter_exists_link=False):
+    def pending_links(mo_ids, ignore_profiles=None, filter_exists_link: bool = False):
         result = defaultdict(dict)  # mo_id -> {iface_name: problem}
         mo_jobs = [f"{DISCOVERY_JOB_PREFIX}{mo_id}" for mo_id in mo_ids]
         # Find list of managed objects that having some MAC-address equal to some MAC-address
@@ -185,7 +185,7 @@ class PendingLinksDS(BaseDataSource):
         fields: Iterable[str] | None = None,
         pool: Pool | None = None,
         mo_profile: ManagedObjectProfile | None = None,
-        show_already_linked=False,
+        show_already_linked: bool = False,
         admin_domain_ads: list[int] | None = None,
         *args,
         **kwargs,

@@ -35,7 +35,7 @@ class Migration(BaseMigration):
             "sa_managedobject", "config_validation_handler", allow_config_validation=True
         )
 
-    def migrate_handler_ids(self):
+    def migrate_handler_ids(self) -> None:
         h_coll = self.mongo_db["handlers"]
         bulk = []
         for doc in h_coll.find({}):
@@ -53,7 +53,7 @@ class Migration(BaseMigration):
         if bulk:
             h_coll.bulk_write(bulk, ordered=True)
 
-    def migrate_handler(self, table, field, **kwargs):
+    def migrate_handler(self, table, field, **kwargs) -> None:
         h_coll = self.mongo_db["handlers"]
         for mop_id, handler in self.db.execute(
             f"""

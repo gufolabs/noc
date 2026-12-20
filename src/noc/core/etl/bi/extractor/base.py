@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # BI Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ class BaseExtractor:
     def is_enabled(cls):
         return getattr(config.bi, f"enable_{cls.name}", False)
 
-    def extract(self, *args, **options):
+    def extract(self, *args, **options) -> None:
         pass
 
     def clean(self, force=False):

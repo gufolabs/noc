@@ -330,7 +330,7 @@ class Component:
             return n
         return ""
 
-    def add_cross(self, p: PolusParam):
+    def add_cross(self, p: PolusParam) -> None:
         if not p.value or p.value in ["Заблокирован", "Blocked"]:
             return
         # xc_index, xc_type = p.name.rsplit("_", 1)

@@ -25,7 +25,7 @@ class Script(BaseGetInterfaceStatusEx[IskratelMSANProfile]):
             r[ifindex] = v
         return r
 
-    def apply_table(self, r, mib, name, f=None):
+    def apply_table(self, r, mib, name, f=None) -> None:
         f = f or (lambda x: x)
         d = self.get_iftable(mib)
         for ifindex in d:

@@ -39,7 +39,7 @@ class IPAMApplication(ExtApplication):
     ADDRESS_SPOT_DIST = 8  # Area around used address to show in free spot
     MAX_IPv4_NET_SIZE = 256  # Cover whole IPv4 prefix with spot if size below
 
-    def get_prefix_spot(self, prefix, sep=True, extra=None):
+    def get_prefix_spot(self, prefix, sep: bool = True, extra=None):
         """
         Return addresses around existing ones
         """

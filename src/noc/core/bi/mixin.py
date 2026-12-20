@@ -134,7 +134,7 @@ def _make_get_by_bi_id(cache: cachetools.TTLCache, lock: Lock):
             Model instance with the given bi_id, or None if not found.
         """
         # Manager is provided by the concrete model class
-        return cls.objects.filter(bi_id=bi_id).first()  # type: ignore  # noqa: PGH003
+        return cls.objects.filter(bi_id=bi_id).first()  # noqa: PGH003
 
     return classmethod(get_by_bi_id)
 

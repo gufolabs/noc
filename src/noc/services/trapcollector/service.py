@@ -87,7 +87,7 @@ class TrapCollectorService(BaseService):
         self.storm_protection.raise_alarm_handler = self.on_storm_raise_alarm
         self.storm_protection.close_alarm_handler = self.on_storm_close_alarm
 
-    def on_storm_raise_alarm(self, ip_address):
+    def on_storm_raise_alarm(self, ip_address) -> None:
         cfg = self.address_configs[ip_address]
         msg = {
             "$op": "raise",
@@ -97,12 +97,12 @@ class TrapCollectorService(BaseService):
         }
         self._publish_message(cfg, msg)
 
-    def on_storm_close_alarm(self, ip_address):
+    def on_storm_close_alarm(self, ip_address) -> None:
         cfg = self.address_configs[ip_address]
         msg = {"$op": "clear"}
         self._publish_message(cfg, msg)
 
-    def _publish_message(self, cfg, msg: dict[str, Any]):
+    def _publish_message(self, cfg, msg: dict[str, Any]) -> None:
         msg["timestamp"] = dt.datetime.now().isoformat()
         msg["reference"] = f"{TRAPCOLLECTOR_STORM_ALARM_CLASS}{cfg.id}"
         self.publish(orjson.dumps(msg), stream=f"dispose.{config.pool}", partition=cfg.partition)
@@ -135,7 +135,7 @@ class TrapCollectorService(BaseService):
         body: dict[str, Any],
         address: str | None = None,
         message_id: str | None = None,
-    ):
+    ) -> None:
         """
         Spool message to be sent
         """
@@ -179,7 +179,7 @@ class TrapCollectorService(BaseService):
         message_id: str | None = None,
         raw_pdu: bytes | None = None,
         raw_varbinds: list[tuple[str, Any, bytes]] | None = None,
-    ):
+    ) -> None:
         metrics["events_mx_message"] += 1
         if not cfg.managed_object:
             self.logger.warning(
@@ -219,7 +219,7 @@ class TrapCollectorService(BaseService):
             },
         )
 
-    async def get_object_mappings(self):
+    async def get_object_mappings(self) -> None:
         """
         Coroutine to request object mappings
         """
@@ -238,7 +238,7 @@ class TrapCollectorService(BaseService):
                 self.logger.info("Failed to get object mappings: %s", e)
                 await asyncio.sleep(1)
 
-    async def report_invalid_sources(self):
+    async def report_invalid_sources(self) -> None:
         """
         Report invalid event sources
         """
@@ -263,7 +263,7 @@ class TrapCollectorService(BaseService):
             if checks:
                 register_checks(checks, managed_object=cfg.bi_id)
 
-    async def update_source(self, data):
+    async def update_source(self, data) -> None:
         # Get old config
         old_cfg = self.source_configs.get(data["id"])
         if old_cfg:
@@ -306,7 +306,7 @@ class TrapCollectorService(BaseService):
         # Update metrics
         metrics["sources_changed"] += 1
 
-    async def delete_source(self, id):
+    async def delete_source(self, id) -> None:
         cfg = self.source_configs.get(id)
         if not cfg:
             return

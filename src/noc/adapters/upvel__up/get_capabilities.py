@@ -16,7 +16,7 @@ class Script(BaseGetCapabilities[UpvelUPProfile]):
     name = "Upvel.UP.get_capabilities"
 
     @false_on_cli_error
-    def has_lldp_cli(self):
+    def has_lldp_cli(self) -> bool:
         """
         Check box has LLDP enabled
         """

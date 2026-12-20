@@ -35,7 +35,7 @@ class Node:
             for p in prefixes:
                 self.append_prefix(p)
 
-    def append_binary_prefix(self, prefix):
+    def append_binary_prefix(self, prefix) -> None:
         """
         Append binary prefix to a tree.
         Binary prefix is a list of integers
@@ -80,7 +80,7 @@ class Node:
             self.children[d] = Node(self, [*self.prefix, d])
         self.children[d].append_binary_prefix(prefix)
 
-    def append_prefix(self, prefix):
+    def append_prefix(self, prefix) -> None:
         self.append_binary_prefix(list(IP.prefix(prefix).iter_bits()))
 
     def get_prefixes(self):
@@ -107,14 +107,14 @@ class Node:
                 r += c.get_prefixes_maxlen()
         return r
 
-    def release(self):
+    def release(self) -> None:
         """
         Drop current node from tree
         """
         self.parent = None
         self.release_children()
 
-    def release_children(self):
+    def release_children(self) -> None:
         """
         Drop all children and mark node as final
         """

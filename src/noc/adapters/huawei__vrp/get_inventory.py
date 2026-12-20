@@ -162,7 +162,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
 
     sfp_number = re.compile(r"^(?:Port_|port_|)(?P<type>\w+)\d+\/\d+\/(?P<num>\d+)")
 
-    def get_type(self, slot, sub=None, name=None, part_no=None, descr="", slot_hints=None):
+    def get_type(self, slot, sub=None, name=None, part_no=None, descr: str = "", slot_hints=None):
         """
         Resolve inventory type
         Returns:

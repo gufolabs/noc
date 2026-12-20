@@ -14,7 +14,7 @@ from .profile import IntracomUltraLinkProfile
 class Script(BaseGetConfig[IntracomUltraLinkProfile]):
     name = "Intracom.UltraLink.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         config = self.cli("config show current")
         config = self.strip_first_lines(config, 1)
         return self.cleaned_config(config)

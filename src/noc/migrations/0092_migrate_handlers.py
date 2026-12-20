@@ -32,7 +32,7 @@ class Migration(BaseMigration):
         # Change handlers
         self.migrate_change_handlers()
 
-    def migrate_create_handlers(self):
+    def migrate_create_handlers(self) -> None:
         h_coll = self.mongo_db["handlers"]
         thp_handlers = {}
         thps = self.mongo_db["thresholdprofiles"]
@@ -62,7 +62,7 @@ class Migration(BaseMigration):
                 }
                 h_coll.insert_one(h_data)
 
-    def migrate_change_handlers(self):
+    def migrate_change_handlers(self) -> None:
         h_coll = self.mongo_db["handlers"]
         thps = self.mongo_db["thresholdprofiles"]
         for thph in thps.find({}, {"_id": 1, "umbrella_filter_handler": 1, "value_handler": 1}):

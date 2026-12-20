@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CapabilityListRule
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,14 +21,14 @@ class CapabilityListRule(OIDRule):
         self,
         oid,
         type=None,
-        scale=1,
-        units="1",
+        scale: int = 1,
+        units: str = "1",
         capability=None,
-        separator=",",
-        strip=True,
+        separator: str = ",",
+        strip: bool = True,
         default=None,
         labels=None,
-    ):
+    ) -> None:
         super().__init__(oid, type=type, scale=scale, units=units)
         self.capability = capability
         self.separator = separator

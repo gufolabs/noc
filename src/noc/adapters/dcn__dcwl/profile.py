@@ -31,13 +31,13 @@ class DCNDCWLProfile(BaseProfile):
             self.script = script
             self.on_session = False
 
-        def __enter__(self):
+        def __enter__(self) -> None:
             """Enter switch context"""
             with suppress(self.script.CLISyntaxError):
                 self.script.cli("shell")
                 self.on_session = True
 
-        def __exit__(self, exc_type, exc_val, exc_tb):
+        def __exit__(self, exc_type, exc_val, exc_tb) -> None:
             """Leave switch context"""
             if exc_type is None and self.on_session:
                 self.script.cli("exit\r")

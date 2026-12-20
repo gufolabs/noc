@@ -65,7 +65,7 @@ class Script(BaseGetCapabilities[PlanetWGSDProfile]):
         r = self.cli("show version", cached=True)
         return [e[0] for e in parse_table(r)]
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_stack()
         if s:
             caps["Stack | Members"] = len(s) if len(s) != 1 else 0

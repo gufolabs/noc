@@ -14,6 +14,6 @@ from .profile import OneAccessTDREProfile
 class Script(BaseGetCapabilities[OneAccessTDREProfile]):
     name = "OneAccess.TDRE.get_capabilities"
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         np = len(self.scripts.get_sla_probes())
         caps["OneAccess | IP | SLA | Probes"] = np

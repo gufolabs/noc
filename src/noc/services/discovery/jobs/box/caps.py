@@ -36,7 +36,7 @@ class CapsCheck(PolicyDiscoveryCheck):
         "Patch Version": "Software | Patch Version",
     }
 
-    def handler(self):
+    def handler(self) -> None:
         self.sections = self.object.object_profile.caps_profile.get_sections(
             self.object.object_profile, self.object.segment.profile
         )

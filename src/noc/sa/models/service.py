@@ -523,7 +523,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         return None
 
     @property
-    def in_maintenance(self):
+    def in_maintenance(self) -> bool:
         """Check service in maintenance"""
         # NOC modules
         from noc.maintenance.models.maintenance import Maintenance
@@ -567,7 +567,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
             if mo:
                 return mo
 
-    def on_save(self):
+    def on_save(self) -> None:
         # if not hasattr(self, "_changed_fields") or "nri_port" in self._changed_fields:
         #    self.unbind_interface()
         if not hasattr(self, "_changed_fields") or "parent" in self._changed_fields:
@@ -595,7 +595,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
                 svc_ids=[self.id],
             )
 
-    def _refresh_managed_object(self):
+    def _refresh_managed_object(self) -> None:
         # NOC modules
         from noc.sa.models.servicesummary import ServiceSummary
 
@@ -703,7 +703,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         status: Status,
         timestamp: dt.datetime | None = None,
         affected: list[AffectedItem] | None = None,
-    ):
+    ) -> None:
         """
         Set Operational Status for Service
         Args:
@@ -805,7 +805,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         affected: list[AffectedItem] | None = None,
     ) -> dict[str, Any]:
         """Service Message Ctx"""
-        r = {
+        r: dict[str, Any] = {
             "id": str(self.id),
             "label": self.label,
             "description": self.description,
@@ -934,7 +934,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
             return msg
         return None
 
-    def register_alarm(self, old_status: Status):
+    def register_alarm(self, old_status: Status) -> None:
         """
         Register Group alarm when changed Oper Status
         old_status: Previous status
@@ -1022,7 +1022,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         ).scalar("service"):
             yield svc
 
-    def refresh_status(self, update_direct: bool = True, update_affected: bool = True):
+    def refresh_status(self, update_direct: bool = True, update_affected: bool = True) -> None:
         """Calculate Operative Status, maximum over Directed and Affected Status"""
         affected = []
         if self.is_productive:
@@ -1262,7 +1262,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
                 services |= set(path)
         return list(services)
 
-    def unbind_interface(self):
+    def unbind_interface(self) -> None:
         # from noc.inv.models.interface import Interface
         # Interface._get_collection().update_many({"service": self.id}, {"$unset": {"service": ""}})
         self._refresh_managed_object()
@@ -1309,7 +1309,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
                 break
         yield CheckResult(check=CAPS_PROFILE_CHECK, status=status, args={})
 
-    def on_save_caps(self, changed_fields=None, dry_run: bool = False, **kwargs):
+    def on_save_caps(self, changed_fields=None, dry_run: bool = False, **kwargs) -> None:
         """"""
         self.sync_instances()
         self.diagnostic.refresh_diagnostics()
@@ -1321,7 +1321,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
                 svc_ids=[str(self.id)],
             )
 
-    def sync_instances(self):
+    def sync_instances(self) -> None:
         """Synchronize Config-base instance"""
         if self.profile.instance_policy != "C":
             return
@@ -1352,7 +1352,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         source: str | InputSource,
         instances: list[ServiceInstanceConfig],
         last_update: dt.datetime | None = None,
-    ):
+    ) -> None:
         """Synchronize instances for source"""
         if isinstance(source, str):
             source = InputSource(source)
@@ -1475,7 +1475,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         affected_topology: bool = False,
         remote_system: RemoteSystem | None = None,
         remote_ids: list[str] | None = None,
-    ):
+    ) -> None:
         """Update Maintenance"""
         svcs = [s.id for s in services]
         if remote_system and remote_ids:
@@ -1485,12 +1485,12 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
             svc.add_watch(ObjectEffect.MAINTENANCE, key=str(maintenance_id), once=False)
 
     @classmethod
-    def reset_maintenance(cls, maintenance_id: ObjectId):
+    def reset_maintenance(cls, maintenance_id: ObjectId) -> None:
         """Reset Maintenance"""
         for svc in Service.objects.filter(watchers__key=str(maintenance_id)):
             svc.stop_watch(ObjectEffect.MAINTENANCE, str(maintenance_id))
 
-    def get_check_ctx(self, include_credentials=False, **kwargs) -> dict[str, Any]:
+    def get_check_ctx(self, include_credentials: bool = False, **kwargs) -> dict[str, Any]:
         """"""
         return {
             "name": self.label,
@@ -1518,7 +1518,7 @@ class Service(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         }
 
 
-def refresh_service_status(svc_ids: list[str]):
+def refresh_service_status(svc_ids: list[str]) -> None:
     logger.info("Refresh service status: %s", svc_ids)
     affected_paths = set()
     for svc in Service.objects.filter(id__in=svc_ids).order_by("-parent"):
@@ -1535,7 +1535,7 @@ def refresh_service_status(svc_ids: list[str]):
         svc.refresh_status()
 
 
-def refresh_connected_services(svc_ids: list[str]):
+def refresh_connected_services(svc_ids: list[str]) -> None:
     logger.info("Refresh connected services: %s", svc_ids)
     # NOC modules
     from noc.sa.models.serviceinstance import ServiceInstance
@@ -1563,7 +1563,7 @@ def refresh_exposed_caps(
     svc_profile_ids: list[str] | None = None,
     svc_ids: list[str] | None = None,
     user: str | None = None,
-):
+) -> None:
     """Syncronize exposed caps"""
     # NOC modules
     from noc.sa.models.managedobject import ManagedObject

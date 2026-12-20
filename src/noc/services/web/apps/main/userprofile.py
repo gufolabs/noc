@@ -96,7 +96,7 @@ class UserProfileApplication(ExtApplication):
             ),
         },
     )
-    def api_save(self, request: HttpRequest, contacts):
+    def api_save(self, request: HttpRequest, contacts) -> bool:
         user = request.user
         # Setup contacts
         UserContact.objects.filter(user=user).delete()

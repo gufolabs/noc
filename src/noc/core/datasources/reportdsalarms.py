@@ -181,7 +181,7 @@ class ReportDsAlarms(BaseDataSource):
         return ", ".join(loc.location(oid))
 
     @classmethod
-    def _clear_caches(cls):
+    def _clear_caches(cls) -> None:
         cls._object_location_cache.clear()
         Object._id_cache.clear()
         Platform._id_cache.clear()

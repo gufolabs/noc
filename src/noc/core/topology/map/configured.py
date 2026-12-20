@@ -89,7 +89,7 @@ class ConfiguredTopology(TopologyBase):
         cfg = ConfiguredMap.get_by_id(gen_id)
         yield PathItem(title=str(cfg.name), id=str(cfg.id), level=1)
 
-    def add_objects_links(self, object_ids: list[int]):
+    def add_objects_links(self, object_ids: list[int]) -> None:
         """
         Add ManagedObject Links to topology
         Returns:
@@ -135,7 +135,7 @@ class ConfiguredTopology(TopologyBase):
                 continue
             self.add_link(link)
 
-    def load(self):
+    def load(self) -> None:
         parent_links = []
         object_mos = set()
         object_cpes = set()

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # AlarmWatch model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -79,7 +79,7 @@ class WatchItem(EmbeddedDocument):
         is_clear: bool = False,
         is_update: bool = False,
         dry_run: bool = False,
-    ):
+    ) -> None:
         # NOC modules
         from noc.services.correlator.alarmjob import AlarmJob
 

@@ -16,11 +16,13 @@ class Script(BaseGetCapabilities[ElectronRKO01MProfile]):
 
     oid = "1.3.6.1.2.1.1.1"
 
-    def check_snmp_getnext(self, oid, bulk=False, only_first=True, version=None):
+    def check_snmp_getnext(
+        self, oid, bulk: bool = False, only_first: bool = True, version=None
+    ) -> bool:
         """
         Check SNMP response to GETNEXT/BULK
         """
         return False
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Sensor | Controller"] = True

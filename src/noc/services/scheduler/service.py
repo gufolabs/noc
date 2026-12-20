@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # Scheduler
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,7 +42,7 @@ class SchedulerService(BaseService):
         self.ensure_watchers_job()
 
     @classmethod
-    def ensure_topology_job(cls):
+    def ensure_topology_job(cls) -> None:
         """Create or remove Topology Scheduler job"""
         scheduler = Scheduler(cls.name)
         if config.topo.enable_scheduler_task:
@@ -51,7 +51,7 @@ class SchedulerService(BaseService):
         scheduler.remove_job(jcls=cls.TOPOLOGY_JOB)
 
     @classmethod
-    def ensure_purgatorium_job(cls):
+    def ensure_purgatorium_job(cls) -> None:
         """Create or remove Purgatorium Scheduler job"""
         scheduler = Scheduler(cls.name)
         scheduler.submit(
@@ -60,7 +60,7 @@ class SchedulerService(BaseService):
         )
 
     @classmethod
-    def ensure_network_instance_discovery_job(cls):
+    def ensure_network_instance_discovery_job(cls) -> None:
         """Create find Service Instance Job"""
         scheduler = Scheduler(cls.name)
         scheduler.submit(
@@ -69,7 +69,7 @@ class SchedulerService(BaseService):
         )
 
     @classmethod
-    def ensure_watchers_job(cls):
+    def ensure_watchers_job(cls) -> None:
         """Create watchers job"""
         # NOC modules
         from noc.core.watchers.decorator import WATCHER_JCLS
@@ -80,7 +80,7 @@ class SchedulerService(BaseService):
         scheduler.submit(jcls=WATCHER_JCLS, key="inv.Sensor", keep_ts=True)
 
     @classmethod
-    def ensure_checks_job(cls):
+    def ensure_checks_job(cls) -> None:
         """Create diagnostic checks job"""
         scheduler = Scheduler(cls.name)
         scheduler.submit(

@@ -41,7 +41,7 @@ class SegmentationCheck(DiscoveryCheck):
                 s_objects[iface] = seen_objects[iface]
         return self.segmentation(s_objects)
 
-    def segmentation(self, if_map):
+    def segmentation(self, if_map) -> None:
         """
         Perform segmentation of seen objects
         """

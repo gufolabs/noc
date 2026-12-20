@@ -134,7 +134,7 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
             raise ValueError(msg)
         self.add_cleaner(name, inner)
 
-    def setup_cleaners(self):
+    def setup_cleaners(self) -> None:
         def ensure_remote(remote: SupportsGetById | str) -> SupportsGetById:
             if isinstance(remote, str):
                 return get_model(remote)

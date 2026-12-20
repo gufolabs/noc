@@ -45,7 +45,7 @@ class LabelApplication(ExtDocApplication):
     not_matched_re = re.compile(r"[^=<>&]$")
     matched_re = re.compile(r"[=<>&]$")
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields=fields, nocustom=nocustom)
         if not isinstance(o, Label):
             return r

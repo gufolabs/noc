@@ -42,5 +42,5 @@ class Migration(BaseMigration):
                 ["0.0.0.0/0", "Root", vrf_id, asn_id, user_id, "now"],
             )
 
-    def backwards(self):
+    def backwards(self) -> None:
         pass

@@ -158,7 +158,7 @@ class Script(GetMetricsScript):
         ),
     }
 
-    def get_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
+    def get_cpe_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         ont_ifaces = defaultdict(list)
         ts = self.get_ts()
         # Group metric by port

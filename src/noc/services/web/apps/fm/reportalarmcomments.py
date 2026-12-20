@@ -78,9 +78,9 @@ class ReportAlarmCommentsApplication(ExtApplication):
         o_format,
         administrative_domain=None,
         columns=None,
-        source="both",
+        source: str = "both",
         alarm_class=None,
-        enable_autowidth=False,
+        enable_autowidth: bool = False,
     ):
         def row(row):
             def qe(v):

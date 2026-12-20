@@ -296,7 +296,7 @@ class Crossing(EmbeddedDocument):
             r += f" ({', '.join(m for m in self.modes)})"
         return "".join(r)
 
-    def update_params(self, input_discriminator: str, output_discriminator: str, gain_db):
+    def update_params(self, input_discriminator: str, output_discriminator: str, gain_db) -> None:
         if self.input_discriminator != input_discriminator:
             self.input_discriminator = input_discriminator
         if self.output_discriminator != output_discriminator:
@@ -405,7 +405,7 @@ class ObjectModelConnection(EmbeddedDocument):
             r["data"] = [d.json_data for d in self.data]
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if self.type.name in {"Composed", "Combined"} and (
             self.direction != "s" or self.gender != "s"
         ):
@@ -595,7 +595,7 @@ class ObjectModel(Document):
                 return item.value
         return None
 
-    def on_save(self):
+    def on_save(self) -> None:
         # Fix connections
         if hasattr(self, "_changed_fields") and "connections" in self._changed_fields:
             self._ensure_connection_names()
@@ -793,7 +793,7 @@ class ObjectModel(Document):
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
 
-    def clear_unknown_models(self):
+    def clear_unknown_models(self) -> None:
         """
         Exclude model's part numbers from unknown models
         """
@@ -869,7 +869,7 @@ class ObjectModel(Document):
             return pt.glyph_css_class()
         return None
 
-    def _ensure_connection_names(self):
+    def _ensure_connection_names(self) -> None:
         """
         Ensure objects with this models have no hanging connections.
         """
@@ -992,7 +992,7 @@ class ModelConnectionsCache(Document):
     name = StringField()
 
     @classmethod
-    def rebuild(cls):
+    def rebuild(cls) -> None:
         """
         Rebuild cache
         """
@@ -1008,7 +1008,7 @@ class ModelConnectionsCache(Document):
             collection.insert(nc)
 
     @classmethod
-    def update_for_model(cls, model: ObjectModel):
+    def update_for_model(cls, model: ObjectModel) -> None:
         """
         Update connection cache for object model
         Args:

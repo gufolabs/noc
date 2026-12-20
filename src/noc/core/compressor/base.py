@@ -29,7 +29,7 @@ class BaseCompressor:
         self.f = self.open()
         return self.f
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         if self.f:
             self.close()
             self.f = None

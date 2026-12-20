@@ -31,7 +31,7 @@ class IfDescCheck(TopologyDiscoveryCheck):
         super().__init__(*args, **kwargs)
         self.if_cache: dict[int, dict[str, Interface]] = {}
 
-    def handler(self):
+    def handler(self) -> None:
         candidates: list[tuple[Interface, Interface]] = []
         ifaces = self.get_object_interfaces(self.object)
         for iface in ifaces.values():

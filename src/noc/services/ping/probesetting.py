@@ -58,20 +58,20 @@ class ProbeSetting:
         interval,
         status: bool | None = None,
         policy: str = "f",
-        size=64,
-        count=3,
-        timeout=1_000,
+        size: int = 64,
+        count: int = 3,
+        timeout: int = 1_000,
         report_rtt: bool = False,
         report_attempts: bool = False,
         time_expr=None,
-        expr_policy="D",
+        expr_policy: str = "D",
         bi_id: int | None = None,
         fm_pool: str | None = None,
         is_fatal: bool = False,
         interface: str | None = None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         self.id = id
         self.address = address
         self.name = name
@@ -120,16 +120,16 @@ class ProbeSetting:
         interval,
         report_rtt: bool,
         report_attempts: bool = False,
-        policy="f",
-        size=64,
-        count=3,
-        timeout=1000,
+        policy: str = "f",
+        size: int = 64,
+        count: int = 3,
+        timeout: int = 1000,
         time_expr=None,
-        expr_policy="D",
+        expr_policy: str = "D",
         fm_pool=None,
         *args,
         **kwargs,
-    ):
+    ) -> None:
         self.interval = interval
         self.policy = self._clean_policy(policy)
         self.size = max(size, 64)

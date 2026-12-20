@@ -29,7 +29,7 @@ class Migration(BaseMigration):
 
     aliases = ["main.0076_notification_group_add_subscription"]
 
-    def create_subscription(self):
+    def create_subscription(self) -> None:
         # Mock Models
         NotificationGroup = self.db.mock_model(
             model_name="NotificationGroup", db_table="main_notificationgroup"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Service card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -90,13 +90,13 @@ class ServiceCard(BaseCard):
         }
 
     def get_services(self):
-        def get_children(ca):
+        def get_children(ca) -> None:
             ca._children = []
             for a in Service.objects.filter(parent=ca):
                 ca._children.append(a)
                 get_children(a)
 
-        def flatten(ca, r, level):
+        def flatten(ca, r, level) -> None:
             ca._level = level
             r.append(ca)
             if hasattr(ca, "_children"):

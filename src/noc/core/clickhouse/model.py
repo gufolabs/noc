@@ -66,13 +66,13 @@ class ModelMeta:
         engine=None,
         db_table=None,
         description=None,
-        sample=False,
+        sample: bool = False,
         tags=None,
         # Run migrate for model
-        run_migrate=True,
-        is_local=False,  # Local table, do not create distributed
+        run_migrate: bool = True,
+        is_local: bool = False,  # Local table, do not create distributed
         view_table_source=None,
-    ):
+    ) -> None:
         self.engine = engine
         self.db_table = db_table
         self.description = description
@@ -84,14 +84,14 @@ class ModelMeta:
         self.fields = {}  # name -> Field
         self.ordered_fields = []  # fields in order
 
-    def register_field(self, name, field):
+    def register_field(self, name, field) -> None:
         self.fields[name] = field
         field.set_name(name)
 
     def get_field(self, name):
         return self.fields[name]
 
-    def order_fields(self):
+    def order_fields(self) -> None:
         """
         Fill `ordered_fields`
         Returns:
@@ -416,7 +416,7 @@ class Model(metaclass=ModelBase):
         return query
 
     @classmethod
-    def query(cls, query, user=None, dry_run=False):
+    def query(cls, query, user=None, dry_run: bool = False):
         """
         Execute query and return result
         Args:
@@ -522,7 +522,7 @@ class Model(metaclass=ModelBase):
         return cls._meta.ordered_fields[0].name
 
     @classmethod
-    def fix_column_type(cls, connect: ClickhouseClient, name: str):
+    def fix_column_type(cls, connect: ClickhouseClient, name: str) -> None:
         """Run if column type failed migration"""
 
 
@@ -582,16 +582,16 @@ class DictionaryMeta:
         engine=None,
         source_model=None,
         primary_key=("bi_id",),
-        incremental_update=False,
+        incremental_update: bool = False,
         db_table=None,
         description=None,
-        run_migrate=True,
-        is_local=False,  # Local table, do not create distributed
+        run_migrate: bool = True,
+        is_local: bool = False,  # Local table, do not create distributed
         view_table_source=None,
         layout=None,
-        lifetime_min=360,
-        lifetime_max=360,
-    ):
+        lifetime_min: int = 360,
+        lifetime_max: int = 360,
+    ) -> None:
         self.name = name  # Dictionary name
         self.engine = engine
         self.source_model = source_model
@@ -608,14 +608,14 @@ class DictionaryMeta:
         self.fields = {}  # name -> Field
         self.ordered_fields = []  # fields in order
 
-    def register_field(self, name, field):
+    def register_field(self, name, field) -> None:
         self.fields[name] = field
         field.set_name(name)
 
     def get_field(self, name):
         return self.fields[name]
 
-    def order_fields(self):
+    def order_fields(self) -> None:
         """
         Fill `ordered_fields`
         Returns:
@@ -735,7 +735,7 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
         return f"CREATE OR REPLACE VIEW {view} AS SELECT {r} FROM {src} GROUP BY {', '.join(cls._meta.primary_key)}"
 
     @classmethod
-    def iter_create_sql(cls, is_dictionary=False):
+    def iter_create_sql(cls, is_dictionary: bool = False):
         """
         Yields (field name, db  type) for all model's fields
         Returns:
@@ -776,13 +776,13 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
         )
 
     @classmethod
-    def detach_dictionary(cls, connect=None):
+    def detach_dictionary(cls, connect=None) -> bool:
         ch = connect or connection()
         ch.execute(post=f" DETACH DICTIONARY IF EXISTS {cls._getdictionary_table()}")
         return True
 
     @classmethod
-    def drop_dictionary(cls, connect=None):
+    def drop_dictionary(cls, connect=None) -> bool:
         ch = connect or connection()
         ch.execute(post=f" DROP DICTIONARY IF EXISTS {cls._getdictionary_table()}")
         return True
@@ -799,12 +799,12 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
         return bool(ch.execute(post=cls.get_create_dictionary_sql()))
 
     @classmethod
-    def dump(cls, out):
+    def dump(cls, out) -> None:
         # @todo: !!!
         raise NotImplementedError
 
     @classmethod
-    def extract(cls, item):
+    def extract(cls, item) -> dict[str, Any]:
         raise NotImplementedError
 
 
@@ -892,19 +892,19 @@ class ViewModel(Model, metaclass=ModelBase):
         return "\n".join(r)
 
     @classmethod
-    def detach_view(cls, connect=None):
+    def detach_view(cls, connect=None) -> bool:
         ch = connect or connection()
         ch.execute(post=f" DETACH VIEW IF EXISTS {cls._get_raw_db_table()}")
         return True
 
     @classmethod
-    def drop_view(cls, connect=None):
+    def drop_view(cls, connect=None) -> bool:
         ch = connect or connection()
         ch.execute(post=f" DROP VIEW IF EXISTS {cls._get_raw_db_table()}")
         return True
 
     @classmethod
-    def ensure_mv_trigger_view(cls, connect=None):
+    def ensure_mv_trigger_view(cls, connect=None) -> bool:
         mv_name = f"mv_{cls._get_raw_db_table()}"
         connect.execute(post=f" DROP VIEW IF EXISTS {mv_name}")
         connect.execute(

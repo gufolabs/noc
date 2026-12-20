@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Metrics Histograms
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ class Histogram:
         self.total_sum = AtomicLong(0)
         self.total_count = AtomicLong(0)
 
-    def register(self, value):
+    def register(self, value) -> None:
         i = bisect.bisect_left(self.thresholds, value)
         for x in self.metrics[i:]:
             x += 1

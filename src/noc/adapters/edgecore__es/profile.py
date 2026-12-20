@@ -86,12 +86,12 @@ class EdgeCoreESProfile(BaseProfile):
         s = s.replace("  ", " ")
         return s.replace("/ ", "/")
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         with suppress(script.CLISyntaxError):
             script.cli("terminal length 0")
 
     @staticmethod
-    def parse_ifaces(e=""):
+    def parse_ifaces(e: str = ""):
         # Parse display interfaces output command for Huawei
         r = defaultdict(dict)
         current_iface = ""

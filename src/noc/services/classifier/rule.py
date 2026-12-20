@@ -36,7 +36,7 @@ class VarTransformRule:
     enums: dict[str, str] | None = None
     args: list[Any] | None = None
 
-    def transform(self, v: dict[str, Any], var_ctx: dict[str, Any]):
+    def transform(self, v: dict[str, Any], var_ctx: dict[str, Any]) -> None:
         if self.f_type == "ifindex":
             # Magic vars name
             v["ifindex"] = v[self.var]
@@ -304,7 +304,7 @@ class Rule:
                 print(f"Unknown fixup: {fixup}")
         return r
 
-    def resolve_vars(self, e_vars):
+    def resolve_vars(self, e_vars) -> None:
         # Fixup
         # vars transform
         for k in self.vars_transform:

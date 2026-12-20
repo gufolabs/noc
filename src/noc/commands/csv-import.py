@@ -30,7 +30,7 @@ class Command(BaseCommand):
         (parser.add_argument("-d", "--delimiter", dest="delimiter", action="store", default=","),)
         parser.add_argument("args", nargs=argparse.REMAINDER, help="List of extractor names")
 
-    def _usage(self):
+    def _usage(self) -> None:
         self.print("Usage:")
         self.print(
             f"{sys.argv[0]} csv-import [--resolve=action] [--delimiter=<char>] <model> <file1> .. <fileN>"

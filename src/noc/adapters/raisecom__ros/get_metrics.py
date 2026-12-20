@@ -18,13 +18,13 @@ class Script(GetMetricsScript):
     mac_count_kv_map = {"total         mac address count": "mac_count"}
 
     @metrics(["Object | MAC | TotalUsed"], access="S", matcher="is_not_iscom2608g")  # SNMP version
-    def get_count_mac_snmp(self, metrics):
+    def get_count_mac_snmp(self, metrics) -> None:
         mac_num = self.snmp.get("1.3.6.1.2.1.17.7.1.2.1.1.2")
         if mac_num is not None:
             self.set_metric(id=("Object | MAC | TotalUsed", None), value=int(mac_num))
 
     @metrics(["Object | MAC | TotalUsed"], access="C", matcher="is_iscom2624g")  # CLI version
-    def get_count_mac_cli(self, metrics):
+    def get_count_mac_cli(self, metrics) -> None:
         try:
             c = self.cli("show mac-address count ")
             mac_count = parse_kv(self.mac_count_kv_map, c)
@@ -42,7 +42,7 @@ class Script(GetMetricsScript):
         matcher="is_iscom2924g",
         volatile=False,
     )
-    def get_count_mac(self, metrics):
+    def get_count_mac(self, metrics) -> None:
         mac_count = 0
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.2.1.1.2"):
             mac_count = mac_count + v

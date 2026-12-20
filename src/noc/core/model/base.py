@@ -52,7 +52,7 @@ class NOCModelBase(ModelBase):
         return m
 
     @classmethod
-    def make_smoothie(mcs):
+    def make_smoothie(mcs) -> None:
         # Fake up registry ready flag
         apps.apps_ready = True
         apps.models_ready = True

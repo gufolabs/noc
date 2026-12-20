@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Call Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2012 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ class CallJob(Job):
 
     name = "call"
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         self.object(**kwargs)
 
     def dereference(self):

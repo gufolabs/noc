@@ -191,7 +191,7 @@ class FieldData(EmbeddedDocument):
             r = f"{r} (set: {self.set_context})"
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if not self.field and not self.capability:
             msg = "Field or Caps Must Be set"
@@ -228,7 +228,7 @@ class Match(EmbeddedDocument):
     remote_system: RemoteSystem | None = ReferenceField(RemoteSystem, required=False)
     wf_states: list[State] = ListField(ReferenceField(State, required=True))
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if not self.groups and not self.labels and not self.remote_system and not self.wf_states:
             msg = "One of condition must be set"
@@ -389,7 +389,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
                 # check Stop processing
 
     @classmethod
-    def register_change(cls, item: ChangeItem, dry_run: bool = False):
+    def register_change(cls, item: ChangeItem, dry_run: bool = False) -> None:
         """Register Item change"""
         o = item.instance
         if not o:
@@ -404,7 +404,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
             rule.run(o, domains=item.domains, dry_run=dry_run)
 
     @classmethod
-    def register_event(cls, event: Any, dry_run: bool = False):
+    def register_event(cls, event: Any, dry_run: bool = False) -> None:
         """Register Event for reaction"""
 
     @cachetools.cachedmethod(
@@ -471,7 +471,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
             if cfg:
                 yield a.action, cfg, a.action.get_job(o, **cfg)
 
-    def get_config(self):
+    def get_config(self) -> None:
         """Getting config for router"""
 
     def iter_affected_rules(
@@ -502,7 +502,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
         dry_run: bool = False,
         logger: logging.Logger | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """"""
         logger = logger or react_logger
         jobs = []
@@ -540,7 +540,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
         user: Any | None = None,
         dry_run: bool = False,
         logger: logging.Logger | None = None,
-    ):
+    ) -> None:
         """Run Rule for instance"""
         # logger = logger or react_logger
         processed_rule = set()
@@ -570,7 +570,7 @@ class ReactionRule(DocumentBiSyncMixin, Document):
         # if self.notification_policy == "G" and self.notification_group:
         #    self.notification_group.render_message()
 
-    def processed_result(self, o, result):
+    def processed_result(self, o, result) -> None:
         """Result operation"""
         # Success
         # Failed

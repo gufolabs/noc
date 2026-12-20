@@ -84,7 +84,7 @@ class VPNProfile(DocumentBiSyncMixin, Document):
     def get_by_id(cls, oid: str | ObjectId) -> VPNProfile | None:
         return VPNProfile.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         if self.type == "vrf" and not self.default_prefix_profile:
             msg = "default_prefix_profile must be set for vrf type"
             raise ValidationError(msg)

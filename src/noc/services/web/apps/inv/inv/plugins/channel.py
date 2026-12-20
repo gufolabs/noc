@@ -46,7 +46,7 @@ class ChannelPlugin(InvPlugin):
     js = "NOC.inv.inv.plugins.channel.ChannelPanel"
     required_feature = Feature.CHANNEL
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_get_adhoc_list",

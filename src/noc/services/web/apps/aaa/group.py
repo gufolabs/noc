@@ -64,7 +64,7 @@ class GroupsApplication(ExtModelApplication):
         ]
         return r
 
-    def update_m2m(self, o, name, values):
+    def update_m2m(self, o, name, values) -> None:
         if values is None:
             return  # Do not touch
         if name == "permissions":

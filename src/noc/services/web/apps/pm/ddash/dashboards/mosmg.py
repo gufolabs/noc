@@ -54,7 +54,7 @@ class MOSMGDashboard(MODashboard):
     ]
 
     def resolve_object_data(self, object):
-        def interface_profile_has_metrics(profile):
+        def interface_profile_has_metrics(profile) -> bool:
             """
             Check interface profile has metrics
             """

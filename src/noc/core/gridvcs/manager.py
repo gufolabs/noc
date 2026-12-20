@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Django's model manager for GridVCS
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -39,7 +39,7 @@ class GridVCSField:
         self.repo = repo
         self.model = None
 
-    def contribute_to_class(self, model, name):
+    def contribute_to_class(self, model, name) -> None:
         """
         Initialize Django's model
         """
@@ -107,7 +107,7 @@ class GridVCSObjectProxy:
         g = self.get_gridvcs()
         return bool(g.find_revision(self.id, r))
 
-    def get_revisions(self, reverse=False):
+    def get_revisions(self, reverse: bool = False):
         return list(self.get_gridvcs().iter_revisions(self.id, reverse=reverse))
 
     def diff(self, r1, r2):

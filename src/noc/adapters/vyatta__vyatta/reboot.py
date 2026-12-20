@@ -14,5 +14,5 @@ class Script(BaseScript):
     name = "Vyatta.Vyatta.reboot"
     interface = IReboot
 
-    def execute(self):
+    def execute(self) -> None:
         self.cli("reboot")

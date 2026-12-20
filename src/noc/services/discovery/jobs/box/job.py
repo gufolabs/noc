@@ -78,7 +78,7 @@ class BoxDiscoveryJob(MODiscoveryJob):
 
     default_contexts = ("counters", "metric_windows", "active_thresholds")
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         with Span(sample=self.object.box_telemetry_sample), change_tracker.bulk_changes():
             has_cli = "C" in self.object.get_access_preference()
             ResolverCheck(self).run()
@@ -91,7 +91,7 @@ class BoxDiscoveryJob(MODiscoveryJob):
             else:
                 self.run_checks()
 
-    def run_checks(self):
+    def run_checks(self) -> None:
         if self.object.object_profile.enable_box_discovery_version:
             VersionCheck(self).run()
         if self.object.object_profile.enable_box_discovery_config:

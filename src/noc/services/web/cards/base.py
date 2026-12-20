@@ -61,7 +61,7 @@ class BaseCard:
         return self.model.objects.get(pk=id)
 
     @classmethod
-    def redirect(cls, url):
+    def redirect(cls, url) -> None:
         """
         Redirect to another card.
         Can only be called within dereference method
@@ -91,7 +91,7 @@ class BaseCard:
         """
         return {}
 
-    def get_ajax_data(self, **kwargs):
+    def get_ajax_data(self, **kwargs) -> None:
         """
         Returns dynamic ajax variables
         """
@@ -176,7 +176,7 @@ class BaseCard:
         }.get(s, "Unknown")
 
     @classmethod
-    def f_glyph_summary(cls, s, collapse=False):
+    def f_glyph_summary(cls, s, collapse: bool = False):
         def get_summary(d, profile):
             v = []
             if hasattr(profile, "show_in_summary"):
@@ -186,7 +186,7 @@ class BaseCard:
 
             else:
 
-                def show_in_summary(p):
+                def show_in_summary(p) -> bool:
                     return True
 
             for p, c in sorted(d.items(), key=lambda x: -x[1]):
@@ -263,7 +263,7 @@ class BaseCard:
         return f"<a href='{s}://{object.address}/'><i class='fa fa-terminal'></i> {s.upper()}</a>"
 
     @staticmethod
-    def update_dict(s, d):
+    def update_dict(s, d) -> None:
         for k in d:
             if k in s:
                 s[k] += d[k]

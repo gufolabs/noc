@@ -148,9 +148,9 @@ class ManagedObjectAvailabilityDS(BaseDataSource):
         fields: Iterable[str] | None = None,
         start: dt.datetime | None = None,
         end: dt.datetime | None = None,
-        skip_full_avail=False,
-        skip_zero_avail=False,
-        skip_zero_access=False,
+        skip_full_avail: bool = False,
+        skip_zero_avail: bool = False,
+        skip_zero_access: bool = False,
         *args,
         **kwargs,
     ) -> AsyncIterable[tuple[int, str, str | int]]:

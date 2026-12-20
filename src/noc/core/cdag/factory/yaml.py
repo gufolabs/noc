@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # YAMLCDAGFactory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,6 +21,6 @@ class YAMLCDAGFactory(ConfigCDAGFactory):
         config: str,
         ctx: FactoryCtx | None = None,
         namespace: str | None = None,
-    ):
+    ) -> None:
         cfg = GraphConfig(**yaml.safe_load(config))
         super().__init__(graph, cfg, ctx, namespace)

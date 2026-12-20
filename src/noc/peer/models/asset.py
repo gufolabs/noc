@@ -79,14 +79,14 @@ class ASSet(NOCModel):
             s += self.rpsl_footer.split("\n")
         return rpsl_format("\n".join(s))
 
-    def touch_rpsl(self):
+    def touch_rpsl(self) -> None:
         c_rpsl = self.rpsl.read()
         n_rpsl = self.get_rpsl()
         if c_rpsl == n_rpsl:
             return  # Not changed
         self.rpsl.write(n_rpsl)
 
-    def on_save(self):
+    def on_save(self) -> None:
         self.touch_rpsl()
 
     @classmethod

@@ -25,7 +25,7 @@ class Script(BaseGetCapabilities[MikroTikRouterOSProfile]):
     rx_lldp = re.compile(r"(?:lldp\s*\n|protocol: .*lldp)", re.MULTILINE)
     rx_cdp = re.compile(r"(?:cdp\s*\n|protocol: cdp)", re.MULTILINE)
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         c = self.scripts.get_license()
         caps["MikroTik | RouterOS | License | SoftwareID"] = c["software-id"]
         caps["MikroTik | RouterOS | License | Level"] = c["nlevel"]

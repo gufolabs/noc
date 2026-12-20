@@ -28,7 +28,7 @@ class Script(GetMetricsScript):
         "%": "%",
     }
 
-    def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_sensor_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect sensor metrics method. Configured by profile
         """

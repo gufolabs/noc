@@ -23,7 +23,7 @@ class Script(GetMetricsScript):
         return sensors
 
     @metrics(["Environment | Sensor Status"], volatile=False, access="S")  # CLI version
-    def get_sensor_status_metrics(self, metrics):
+    def get_sensor_status_metrics(self, metrics) -> None:
         sensors = self.get_sensor_name()
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.99.1.1.1.5"):
             sindex = oid[len("1.3.6.1.2.1.99.1.1.1.5") + 1 :]
@@ -38,7 +38,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["Environment | Temperature"], volatile=False, access="S")  # CLI version
-    def get_sensor_temperature_metrics(self, metrics):
+    def get_sensor_temperature_metrics(self, metrics) -> None:
         sensors = self.get_sensor_name()
         for oid, s_type in self.snmp.getnext("1.3.6.1.2.1.99.1.1.1.1"):
             # celsius(8): temperature

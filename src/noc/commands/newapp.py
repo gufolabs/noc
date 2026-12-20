@@ -122,7 +122,7 @@ class Command(BaseCommand):
             msg = "Failed to write file"
             raise CommandError(msg) from e
 
-    def to_js(self, data, indent=0):
+    def to_js(self, data, indent: int = 0):
         """
         Convert list of lists to JS list of dict
         """

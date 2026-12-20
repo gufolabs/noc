@@ -290,7 +290,7 @@ class BaseChecker:
         logger: logging.Logger | None = None,
         address: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         self.logger = PrefixLoggerAdapter(logger or logging.getLogger(self.name), self.name)
         self.address = address
 
@@ -318,7 +318,7 @@ def register_checks(
     source: str | InputSource = InputSource.UNKNOWN,
     managed_object: int | None = None,
     service: int | None = None,
-):
+) -> None:
     """Push check result to history"""
     # NOC modules
     from noc.main.models.remotesystem import RemoteSystem

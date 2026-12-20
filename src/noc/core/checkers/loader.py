@@ -27,7 +27,7 @@ class CheckersLoader(BaseLoader):
         self.script_checkers = {}
         self.load_checkers()
 
-    def load_checkers(self):
+    def load_checkers(self) -> None:
         for checker in self:
             checker = self.get_class(checker)
             if not checker:

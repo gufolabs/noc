@@ -154,7 +154,7 @@ def iter_document_mappings(self) -> Iterable[RemoteMappingValue]:
         )
 
 
-def save_document_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False):
+def save_document_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False) -> None:
     """"""
     # NOC modules
     from noc.main.models.remotemappingsitem import RemoteMappingItem
@@ -172,7 +172,7 @@ def save_document_mappings(self, mappings: list[RemoteMappingValue], dry_run: bo
     self.update(mappings=self.mappings)
 
 
-def save_model_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False):
+def save_model_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False) -> None:
     """"""
     self.mappings = [
         {
@@ -189,7 +189,7 @@ def save_model_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool 
     self._reset_caches(self.id, credential=True)
 
 
-def set_mapping(self, remote_system: Any, remote_id: str, source: str | None = None):
+def set_mapping(self, remote_system: Any, remote_id: str, source: str | None = None) -> None:
     """
     Set Object mapping
     Args:

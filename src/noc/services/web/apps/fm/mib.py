@@ -33,7 +33,7 @@ class MIBApplication(ExtDocApplication):
 
     @api.get("^(?P<id>[0-9a-f]{24})/data/$", access="launch")
     def api_data(self, request: HttpRequest, id):
-        def insert_tree(data, ds):
+        def insert_tree(data, ds) -> None:
             if len(data["path"]) + 1 == len(ds["path"]) and data["path"] == ds["path"][:-1]:
                 # Direct child
                 data["children"] = [*data.get("children", []), ds]
@@ -50,7 +50,7 @@ class MIBApplication(ExtDocApplication):
                 data["children"].append(c)
                 insert_tree(c, ds)
 
-        def fix_tree(data):
+        def fix_tree(data) -> None:
             if "path" in data:
                 del data["path"]
             if "children" in data:

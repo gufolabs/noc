@@ -176,7 +176,7 @@ class BaseLoader:
         """
         return hasattr(self.model, "_fields")
 
-    def load_mappings(self):
+    def load_mappings(self) -> None:
         """
         Load mappings file
         """
@@ -194,7 +194,7 @@ class BaseLoader:
                 self.mappings[self.clean_str(k)] = v
         self.logger.info("%d mappings restored", len(self.mappings))
 
-    def load_wf_state_mappings(self):
+    def load_wf_state_mappings(self) -> None:
         # NOC modules
         from noc.wf.models.state import State
 
@@ -337,7 +337,7 @@ class BaseLoader:
                 yield o, None
                 o = next(old, None)
 
-    def load(self, return_wo_changes: bool = False):
+    def load(self, return_wo_changes: bool = False) -> None:
         """
         Import new data
         """
@@ -618,7 +618,7 @@ class BaseLoader:
             self.post_save(o, psf)
         self.set_mappings(item.id, o.id)
 
-    def on_change(self, o: BaseModel, n: BaseModel):
+    def on_change(self, o: BaseModel, n: BaseModel) -> None:
         """
         Create change record
         """
@@ -664,13 +664,13 @@ class BaseLoader:
         if o and psf:
             self.post_save(o, psf)
 
-    def on_delete(self, item: BaseModel):
+    def on_delete(self, item: BaseModel) -> None:
         """
         Delete record
         """
         self.pending_deletes.append((item.id, item))
 
-    def change_workflow(self, o, state: str, changed_date: dt.datetime | None = None):
+    def change_workflow(self, o, state: str, changed_date: dt.datetime | None = None) -> None:
         self.logger.debug("Change Workflow state: %s -> %s", o.state, state)
         if not o:
             return
@@ -696,7 +696,7 @@ class BaseLoader:
                 r.append(ll)
         return r
 
-    def purge(self):
+    def purge(self) -> None:
         """
         Perform pending deletes
         """
@@ -721,7 +721,7 @@ class BaseLoader:
                 pass  # Already deleted
         self.pending_deletes = []
 
-    def save_state(self):
+    def save_state(self) -> None:
         """
         Save current state
         """
@@ -754,7 +754,7 @@ class BaseLoader:
         mdata = "\n".join(f"{k},{self.mappings[k]}" for k in sorted(self.mappings))
         safe_rewrite(self.mappings_path, mdata)
 
-    def post_save(self, o, fields: dict[str, Any]):
+    def post_save(self, o, fields: dict[str, Any]) -> None:
         """
         Method fields updated separate method (example - capabilities)
         Returns:
@@ -899,11 +899,11 @@ class BaseLoader:
             msg = f"Unknown Workflow state value {workflow}:{state}"
             raise ValueError(msg, workflow, state) from e
 
-    def set_mappings(self, rv, lv):
+    def set_mappings(self, rv, lv) -> None:
         self.logger.debug("Set mapping remote: %s, local: %s", rv, lv)
         self.mappings[str(rv)] = str(lv)
 
-    def update_document_clean_map(self):
+    def update_document_clean_map(self) -> None:
         # Third-party modules
         from mongoengine.fields import BooleanField, EmbeddedDocumentListField, ReferenceField
 
@@ -945,7 +945,7 @@ class BaseLoader:
                         self.mapped_fields[fn],
                     )
 
-    def update_model_clean_map(self):
+    def update_model_clean_map(self) -> None:
         # Third-party modules
         from django.db.models import BooleanField, ForeignKey
 
@@ -1109,8 +1109,8 @@ class BaseLoader:
             self.logger.info("No errors found")
         return n_errors
 
-    def check_diff(self):
-        def dump(cmd, row):
+    def check_diff(self) -> None:
+        def dump(cmd, row) -> None:
             print(f"{cmd} {row.json()}")
 
         print(f"--- {self.chain.system.name}.{self.name}")

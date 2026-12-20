@@ -91,7 +91,7 @@ class Script(GetMetricsScript):
         access="S",  # SNMP version
         volatile=False,
     )
-    def get_memory_usage(self, metrics):
+    def get_memory_usage(self, metrics) -> None:
         mem_total = 7.72 * 1024 * 1024 * 1024
         mem_free = self.snmp.get("1.3.6.1.4.1.35265.1.209.1.2.2.0")
         if mem_free:
@@ -110,7 +110,7 @@ class Script(GetMetricsScript):
         access="S",  # SNMP version
         volatile=False,
     )
-    def get_temperature(self, metrics):
+    def get_temperature(self, metrics) -> None:
         t = self.snmp.get("1.3.6.1.4.1.35265.1.209.1.2.19.0")
         if t:
             self.set_metric(
@@ -129,7 +129,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_state(self, metrics):
+    def get_interface_state(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -167,7 +167,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_speed(self, metrics):
+    def get_interface_speed(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -194,7 +194,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_packets(self, metrics):
+    def get_interface_packets(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -258,7 +258,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_errors(self, metrics):
+    def get_interface_errors(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -353,7 +353,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_load(self, metrics):
+    def get_interface_load(self, metrics) -> None:
         N = self.get_number_pon_ports()
 
         for iface in metrics:
@@ -395,7 +395,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_broadcast_multicast(self, metrics):
+    def get_interface_broadcast_multicast(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -462,7 +462,7 @@ class Script(GetMetricsScript):
         access="S",  # CLI version
         volatile=False,
     )
-    def get_interface_dom(self, metrics):
+    def get_interface_dom(self, metrics) -> None:
         N = self.get_number_pon_ports()
         for iface in metrics:
             ifindex = iface.ifindex
@@ -527,7 +527,7 @@ class Script(GetMetricsScript):
                 multi=True,
             )
 
-    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect metrics on client side(ONT).
         """

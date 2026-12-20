@@ -38,7 +38,7 @@ class MikroTikRouterOSProfile(BaseProfile):
 
     # telnet_naws = "\x00\xfa\x00\xfa"
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         """
         Starting from v3.14 we can specify console options
         during login process
@@ -49,7 +49,7 @@ class MikroTikRouterOSProfile(BaseProfile):
                 script.credentials["user"] = user + "+ct255w255h"
         self.add_script_method(script, "cli_detail", self.cli_detail)
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Remove duplicates prompt. Do not remove this.
         script.cli("")
 
@@ -100,7 +100,7 @@ class MikroTikRouterOSProfile(BaseProfile):
         """
         return cls.INTERFACE_TYPES.get(name[:4], "other")
 
-    def cli_detail(self, script, cmd, cached=False):
+    def cli_detail(self, script, cmd, cached: bool = False):
         """
         Parse RouterOS .... print detail output
         """

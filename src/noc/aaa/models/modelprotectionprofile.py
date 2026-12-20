@@ -37,7 +37,7 @@ FIELD_PERMISSIONS = {
 }
 
 
-def check_model(model_name):
+def check_model(model_name) -> None:
     try:
         get_model(model_name)
     except AssertionError as e:

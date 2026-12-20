@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # MediaWiki Parser (http://www.mediawiki.org)
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2009 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -49,5 +49,5 @@ class MediaWikiParser(BaseParser):
         return ET.tostring(xhtml.xmlbody)
 
     @classmethod
-    def is_enabled(cls):
+    def is_enabled(cls) -> bool:
         return True

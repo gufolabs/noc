@@ -27,7 +27,7 @@ class SequenceJob(Job):
         super().__init__(job, attrs)
         self.error: str | None = None
 
-    def schedule_next(self, status):
+    def schedule_next(self, status) -> None:
         # Get next run
         if status == self.E_EXCEPTION:
             ts = dt.datetime.now() + dt.timedelta(seconds=60)
@@ -46,7 +46,7 @@ class SequenceJob(Job):
             self.attrs[self.ATTR_ID], status=status, ts=ts, duration=self.duration
         )
 
-    def set_temp_error(self, msg: str):
+    def set_temp_error(self, msg: str) -> None:
         """
         Set temporary error on execute
 

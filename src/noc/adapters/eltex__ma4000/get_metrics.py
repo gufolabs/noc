@@ -69,7 +69,7 @@ class Script(GetMetricsScript):
         ),
     }
 
-    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_cpe_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Collect metrics on client side(ONT).
         """

@@ -48,6 +48,6 @@ class L3Link(Document):
         si = ", ".join(str(i) for i in self.subinterfaces)
         return f"({si})"
 
-    def clean(self):
+    def clean(self) -> None:
         self.linked_objects = sorted({i.managed_object.id for i in self.subinterfaces})
         super().clean()

@@ -97,7 +97,7 @@ def scale(n, float_round=None):
     return inner
 
 
-def fix_range(l_left, l_right, over_value=0):
+def fix_range(l_left, l_right, over_value: int = 0):
     """Check value in interval (l_left, l_right), if over - return over_value
 
     Args:

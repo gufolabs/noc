@@ -49,7 +49,12 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
         return ReportForm
 
     def get_data(
-        self, request: HttpRequest, pool=None, obj_profile=None, available_only=False, **kwargs
+        self,
+        request: HttpRequest,
+        pool=None,
+        obj_profile=None,
+        available_only: bool = False,
+        **kwargs,
     ):
         problems = {}  # id -> problem
 

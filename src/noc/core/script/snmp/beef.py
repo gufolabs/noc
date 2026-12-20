@@ -38,7 +38,7 @@ class BeefSNMPSocket:
             msg = "Beef not found"
             raise ScriptError(msg)
 
-    def close(self):
+    def close(self) -> None:
         self.script = None
         self.logger = None
 

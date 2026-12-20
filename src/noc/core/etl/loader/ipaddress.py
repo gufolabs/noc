@@ -29,7 +29,7 @@ class IPAddressLoader(BaseLoader):
     workflow_delete_event = "remove"
     workflow_state_sync = True
 
-    def purge(self):
+    def purge(self) -> None:
         """
         Perform pending deletes
         """

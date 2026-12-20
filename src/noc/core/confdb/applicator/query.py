@@ -23,7 +23,7 @@ class QueryApplicator(BaseApplicator):
         for k in self.CONFIG:
             self.config[k] = kwargs.get(k, self.CONFIG[k])
 
-    def apply(self):
+    def apply(self) -> None:
         if not self.QUERY:
             return
         cfg = {"object": self.object, "profile": self.object.profile.get_profile()}

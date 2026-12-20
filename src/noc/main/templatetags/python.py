@@ -56,7 +56,7 @@ class VarNode(template.Node):
         self.name = name
         self.vartype = vartype
 
-    def render(self, context):
+    def render(self, context) -> str:
         return ""
 
 
@@ -65,10 +65,10 @@ class PythonNode(template.Node):
         py_code = nodelist.render({}).replace("\r", "")
         self.code = compile(py_code, "string", "exec")
 
-    def t_render(self, s):
+    def t_render(self, s) -> None:
         self.output.append(s)
 
-    def t_rendernl(self, s):
+    def t_rendernl(self, s) -> None:
         self.output += [s, "\n"]
 
     def render(self, context):

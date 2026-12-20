@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # <describe module here>
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -38,5 +38,5 @@ class PrefixCheck(BasePrefixCheck):
             for prefix, description in prefixes
         ]
 
-    def is_enabled(self):
+    def is_enabled(self) -> bool:
         return True

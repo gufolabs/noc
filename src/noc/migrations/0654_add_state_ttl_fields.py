@@ -21,7 +21,7 @@ class Migration(BaseMigration):
 
     aliases = ["ip.0048_add_state_ttl_fields"]
 
-    def add_column(self, table: str, column: str, column_title: str):
+    def add_column(self, table: str, column: str, column_title: str) -> None:
         self.db.add_column(
             table,
             column,

@@ -123,7 +123,7 @@ class SLAProbe(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"sla.SLAProbe::{self.bi_id}"
 
-    def clean(self):
+    def clean(self) -> None:
         if self.extra_labels:
             self.labels += [
                 ll

@@ -27,7 +27,7 @@ class LayerUserSettings(Document):
         return True
 
     @classmethod
-    def set_layer_visibility(cls, user, layer, status):
+    def set_layer_visibility(cls, user, layer, status) -> None:
         s = LayerUserSettings.objects.filter(user=user.id, layer=layer.id).first()
         if not s:
             s = LayerUserSettings(user=user.id, layer=layer.id)

@@ -123,7 +123,7 @@ class Script(GetMetricsScript):
     #
 
     @metrics(["Object | MAC | TotalUsed"], access="S")  # SNMP version
-    def get_count_mac_snmp(self, metrics):
+    def get_count_mac_snmp(self, metrics) -> None:
         mac_total_used = 0
         for _, mac_num in self.snmp.getnext("1.3.6.1.2.1.17.7.1.2.1.1.2"):
             if mac_num:
@@ -131,7 +131,7 @@ class Script(GetMetricsScript):
         if mac_total_used:
             self.set_metric(id=("Object | MAC | TotalUsed", None), value=int(mac_total_used))
 
-    def get_trans_metrics_4626(self, iname, ilabel):
+    def get_trans_metrics_4626(self, iname, ilabel) -> None:
         try:
             v = self.cli(f"show transceiver interface {iname}")
             res = parse_table(v)
@@ -162,7 +162,7 @@ class Script(GetMetricsScript):
         access="C",
         volatile=False,
     )  # CLI version
-    def get_optical_transciever_metrics_cli(self, metrics):
+    def get_optical_transciever_metrics_cli(self, metrics) -> None:
         for iface in metrics:
             ilabels = iface.labels
             iname = ilabels[0].split("::")[-1]
@@ -201,7 +201,7 @@ class Script(GetMetricsScript):
         volatile=False,
         matcher="is_platform_ecs3510",
     )  # SNMP version
-    def get_optical_transciever_metrics_snmp(self, metrics):
+    def get_optical_transciever_metrics_snmp(self, metrics) -> None:
         for iface in metrics:
             ilabels = iface.labels
             ifindex = iface.ifindex

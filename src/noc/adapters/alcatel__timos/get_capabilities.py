@@ -51,7 +51,7 @@ class Script(BaseGetCapabilities[AlcatelTIMOSProfile]):
         return is_int(r) and r >= 1
 
     @false_on_cli_error
-    def has_oam_cli(self):
+    def has_oam_cli(self) -> bool:
         """
         Check box has oam enabled
         """
@@ -78,7 +78,7 @@ class Script(BaseGetCapabilities[AlcatelTIMOSProfile]):
         return self.cli("show lag statistics")
 
     @false_on_snmp_error
-    def has_lacp_snmp(self):
+    def has_lacp_snmp(self) -> bool:
         """
         Check box has lacp enabled on Eltex
         """

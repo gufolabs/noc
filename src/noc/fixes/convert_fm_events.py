@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Convert FM Events to Clickhouse
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ CHUNK = 300
 SNMP_TRPAP_OID = "1__3__6__1__6__3__1__1__4__1__0"
 
 
-def fix():
+def fix() -> None:
     coll = ActiveEvent._get_collection()
     mo_map = {}
     for (

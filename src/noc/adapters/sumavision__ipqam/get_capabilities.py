@@ -14,5 +14,5 @@ from .profile import SumavisionIPQAMProfile
 class Script(BaseGetCapabilities[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_capabilities"
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Network | DVBC"] = True

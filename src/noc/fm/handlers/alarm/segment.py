@@ -15,7 +15,7 @@ from noc.sa.models.managedobject import ManagedObject
 logger = logging.getLogger(__name__)
 
 
-def set_segment_redundancy(alarm):
+def set_segment_redundancy(alarm) -> None:
     """
     Set lost_redundancy to segment when redundant object is down
     """
@@ -30,7 +30,7 @@ def set_segment_redundancy(alarm):
             seg.set_lost_redundancy(True)
 
 
-def check_segment_redundancy(alarm):
+def check_segment_redundancy(alarm) -> None:
     """
     Reset lost_redundancy from segment when all redundant objects
     are up

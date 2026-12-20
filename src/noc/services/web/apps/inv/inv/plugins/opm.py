@@ -159,7 +159,7 @@ class OPMPlugin(InvPlugin):
     name = "opm"
     js = "NOC.inv.inv.plugins.opm.OPMPanel"
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         super().init_plugin()
         self.add_view(
             f"api_plugin_{self.name}_get_data",

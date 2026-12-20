@@ -31,7 +31,7 @@ class PyRule(Document):
     def full_name(self):
         return f"noc.pyrules.{self.name}"
 
-    def clean(self):
+    def clean(self) -> None:
         # Check source code
         try:
             compile(str(self.source), "<string>", "exec")

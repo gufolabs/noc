@@ -58,7 +58,7 @@ class BaseDiscriminatorSource(ABC):
         """
         ...
 
-    def get_discriminator_instance(self, code: str):  # noqa: B027 - Intentional default implementation
+    def get_discriminator_instance(self, code: str) -> None:  # noqa: B027 - Intentional default implementation
         """
         Getting Discriminator Instance by Code
         Returns:

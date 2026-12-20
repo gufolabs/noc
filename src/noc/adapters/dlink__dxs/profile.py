@@ -149,7 +149,7 @@ class DLinkDxSProfile(BaseProfile):
         return r
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str:
         if name.isdigit() or name.startswith("1/") or name.startswith("1:"):
             return "physical"
         if name.startswith("po"):
@@ -216,7 +216,7 @@ class DLinkDxSProfile(BaseProfile):
     dlink_pager = False
     rx_pager = re.compile(r"^(Clipaging|CLI Paging)\s+:\s*Disabled\s*$", re.MULTILINE)
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Remove duplicates prompt in DLink DGS-3120-24SC ver. 4.04.R004
         script.cli("")
         # Cache "show switch" command and fetch CLI Paging from it
@@ -243,7 +243,7 @@ class DLinkDxSProfile(BaseProfile):
             script.logger.debug("Switching to SIM member %s", script.cluster_member)
             script.cli(f"reconfig member_id {script.cluster_member}")
 
-    def shutdown_session(self, script):
+    def shutdown_session(self, script) -> None:
         if self.cluster_member:
             script.cli("reconfig exit")
         if self.dlink_pager:

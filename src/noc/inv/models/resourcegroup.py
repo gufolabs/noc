@@ -46,7 +46,7 @@ rx_labels_lock = threading.Lock()
 _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
 
-def check_rg_parent(parent: ResourceGroup):
+def check_rg_parent(parent: ResourceGroup) -> None:
     if not parent.technology.allow_children:
         msg = f"[{parent}] Parent technology is not allowed children"
         raise ValidationError(msg)
@@ -156,7 +156,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
         return ResourceGroup.objects.filter(id=oid).first()
 
     @classmethod
-    def _reset_caches(cls, id):
+    def _reset_caches(cls, id) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, str(id)]  # Key is (cls, id)
 
@@ -179,7 +179,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
 
     @classmethod
     @cachetools.cached(_nested_cache, lock=id_lock)
-    def get_nested_ids(cls, resource_group, convert_oid=False):
+    def get_nested_ids(cls, resource_group, convert_oid: bool = False):
         """
         Return id of this and all nested segments
         Args:
@@ -210,7 +210,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
     def can_set_label(cls, label):
         return Label.get_effective_setting(label, setting="enable_resourcegroup")
 
-    def on_save(self):
+    def on_save(self) -> None:
         self._reset_caches(self.id)
         if (
             hasattr(self, "_changed_fields")
@@ -263,7 +263,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
         model_id: str,
         group_id: str | bson.ObjectId,
         is_client: bool = False,
-    ):
+    ) -> None:
         """
         Args:
             model_id: System model_id
@@ -299,7 +299,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
         group_id: str | bson.ObjectId,
         labels: list[str],
         is_client: bool = False,
-    ):
+    ) -> None:
         """
         Args:
             model_id: System model_id
@@ -331,7 +331,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
             with pg_connection.cursor() as cursor:
                 cursor.execute(sql, [labels])
 
-    def unset_service_group(self, model_id: str, changed_ids: list[str] | None = None):
+    def unset_service_group(self, model_id: str, changed_ids: list[str] | None = None) -> None:
         """
         Remove ServiceGroup from model
         """
@@ -339,19 +339,19 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
             changed_ids += self.get_model_instance_ids(model_id, self.id)
         self._remove_group(model_id, self.id)
 
-    def unset_client_group(self, model_id: str, changed_ids: list[str] | None = None):
+    def unset_client_group(self, model_id: str, changed_ids: list[str] | None = None) -> None:
         if changed_ids is not None:
             changed_ids += self.get_model_instance_ids(model_id, self.id, is_client=True)
         self._remove_group(model_id, self.id, is_client=True)
 
-    def add_service_group(self, model_id: str, changed_ids: list[str] | None = None):
+    def add_service_group(self, model_id: str, changed_ids: list[str] | None = None) -> None:
         # @todo optimize for one operation
         for ml in self.dynamic_service_labels:
             self._add_group(model_id, self.id, ml.labels)
         if changed_ids is not None:
             changed_ids += self.get_model_instance_ids(model_id, self.id)
 
-    def add_client_group(self, model_id: str, changed_ids: list[str] | None = None):
+    def add_client_group(self, model_id: str, changed_ids: list[str] | None = None) -> None:
         for ml in self.dynamic_service_labels:
             self._add_group(model_id, self.id, ml.labels, is_client=True)
         if changed_ids is not None:
@@ -634,7 +634,9 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
             yield from cursor
 
     @classmethod
-    def sync_model_groups(cls, model_id: str, table_filter: list[tuple[str, str]] | None = None):
+    def sync_model_groups(
+        cls, model_id: str, table_filter: list[tuple[str, str]] | None = None
+    ) -> None:
         """
         Sync Groups on records by filter
         """
@@ -698,7 +700,7 @@ class ResourceGroup(DocumentBiSyncMixin, Document):
         return len(self.get_model_instance_ids(self.technology.service_model, self.id))
 
 
-def invalidate_instance_cache(model_id: str, ids: list[int]):
+def invalidate_instance_cache(model_id: str, ids: list[int]) -> None:
     """
     Defer task for invalidate instance with __reset_caches
     """

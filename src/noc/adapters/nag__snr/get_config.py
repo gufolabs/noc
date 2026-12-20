@@ -14,7 +14,7 @@ from .profile import NAGSNRProfile
 class Script(BaseGetConfig[NAGSNRProfile]):
     name = "NAG.SNR.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         if policy == "s":
             config = self.cli("show startup-config")

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Segment Layout engine
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class Layout:
         self.width = None
         self.height = None
 
-    def add_link(self, n1, n2, lid):
+    def add_link(self, n1, n2, lid) -> None:
         if n1 == n2:
             return
         lp = (min(n1, n2), max(n1, n2))
@@ -36,14 +36,14 @@ class Layout:
             return
         self.G.add_edge(lp[0], lp[1])
 
-    def set_node_size(self, n, w, h):
+    def set_node_size(self, n, w, h) -> None:
         self.G.add_node(n)
         self.node_size[n] = (w, h)
 
-    def set_node_position(self, n, x, y):
+    def set_node_position(self, n, x, y) -> None:
         self.fixed_positions[n] = (x, y)
 
-    def set_page_size(self, w, h):
+    def set_page_size(self, w, h) -> None:
         self.width = w
         self.height = h
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Calculate topology uplinks
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ from noc.sa.models.managedobject import ManagedObject, ObjectUplinks
 logger = logging.getLogger(__name__)
 
 
-def update_uplinks(**kwargs):
+def update_uplinks(**kwargs) -> None:
     # NOC modules
     from noc.services.topo.topo import Topo
     from noc.services.topo.types import ObjectSnapshot

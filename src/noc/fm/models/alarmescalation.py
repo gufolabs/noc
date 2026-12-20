@@ -124,7 +124,7 @@ class AlarmEscalation(Document):
         timestamp_policy: str = "a",
         defer: bool = True,
         prev_escalation: str | None = None,
-    ):
+    ) -> None:
         if alarm.alarm_class.is_ephemeral:
             # Ephemeral alarm has not escalated
             return
@@ -199,7 +199,7 @@ class AlarmEscalation(Document):
         force: bool = False,
         defer: bool = True,
         **kwargs,
-    ):
+    ) -> None:
         if not is_clear:
             # Update not implementer
             return

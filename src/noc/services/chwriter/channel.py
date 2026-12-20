@@ -30,7 +30,7 @@ class Channel:
         self.feed_ready.set()
         self.ttl = float(config.chwriter.batch_delay_ms) / 1_000.0
 
-    async def feed(self, msg: Message):
+    async def feed(self, msg: Message) -> None:
         """
         Feed the message. Returns optional offset of last saved message.
         """
@@ -61,14 +61,14 @@ class Channel:
             return False
         return self.records >= config.chwriter.batch_size
 
-    async def schedule_flush(self):
+    async def schedule_flush(self) -> None:
         if not self.feed_ready.is_set():
             return  # Already scheduled
         self.expired = None
         self.feed_ready.clear()
         await self.service.flush_queue.put(self)
 
-    def flush_complete(self):
+    def flush_complete(self) -> None:
         """
         Called when data are safely flushed
         """

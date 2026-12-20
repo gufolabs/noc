@@ -997,7 +997,7 @@ class PrefixDB:
             return node.key
         raise KeyError
 
-    def __setitem__(self, prefix: IPv4 | IPv6, key):
+    def __setitem__(self, prefix: IPv4 | IPv6, key) -> None:
         """Store a *key* at the location identified by *prefix*.
 
         Creates intermediate nodes automatically.

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Tornado IOLoop UDP socket
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ class UDPSocket:
     def __del__(self) -> None:
         self.close()
 
-    def close(self):
+    def close(self) -> None:
         if self.socket:
             self.socket.close()
             self.socket = None
@@ -80,7 +80,7 @@ class UDPSocketContext:
     def __enter__(self):
         return self.sock
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         if self.to_close:
             self.sock.close()
             self.sock = None

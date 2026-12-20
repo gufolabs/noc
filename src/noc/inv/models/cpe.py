@@ -57,7 +57,7 @@ CPE_TYPES = IGetCPE.get_choices("type")
 logger = logging.getLogger(__name__)
 
 
-def check_address(value):
+def check_address(value) -> None:
     if not is_ipv4(value):
         msg = f"Bad IPv4 Address: {value}"
         raise ValidationError(msg)
@@ -158,7 +158,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"inv.CPE::{self.bi_id}"
 
-    def clean(self):
+    def clean(self) -> None:
         if self.extra_labels:
             self.labels += [
                 ll for ll in Label.merge_labels(self.extra_labels.values()) if CPE.can_set_label(ll)
@@ -182,7 +182,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         return Label.get_effective_setting(label, "enable_managedobject")
 
     @classmethod
-    def _reset_caches(cls, cpe_id: int):
+    def _reset_caches(cls, cpe_id: int) -> None:
         with suppress(KeyError):
             del cls._id_cache[cls, str(cpe_id)]  # Key is (cls, id)
 
@@ -192,7 +192,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         local_id: str | None = None,
         interface: str | None = None,
         status: bool = True,
-    ):
+    ) -> None:
         """
         Seen sensor
         """
@@ -244,7 +244,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         self.fire_event("seen")
         self.touch()  # Worflow expired
 
-    def unseen(self, controller: str | None = None):
+    def unseen(self, controller: str | None = None) -> None:
         """
         Unseen sensor
         """
@@ -380,7 +380,7 @@ class CPE(DocumentBiSyncMixin, DocumentCapsMixin, Document):
         status: bool,
         change_ts: dt.datetime | None = None,
         bulk: list[Any] | None = None,
-    ):
+    ) -> None:
         """
         Set oper CPE status
         Args:

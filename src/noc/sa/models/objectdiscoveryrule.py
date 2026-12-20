@@ -381,7 +381,7 @@ class ObjectDiscoveryRule(Document):
             if rule.is_match(address, pool, checks, r_labels, r_data, r_groups):
                 return rule
 
-    def on_save(self):
+    def on_save(self) -> None:
         """
         Refresh records after update rule
         """

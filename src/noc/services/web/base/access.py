@@ -41,7 +41,7 @@ class Permission:
         """
         raise NotImplementedError
 
-    def display(self, user):
+    def display(self, user) -> str:
         """
         Return human-readable representation of permission set
         Applicable only for granular permissions
@@ -104,7 +104,7 @@ class Permit(Permission):
 
     permit = True
 
-    def check(self, app, user, obj=None):
+    def check(self, app, user, obj=None) -> bool:
         return True
 
 
@@ -113,7 +113,7 @@ class Deny(Permission):
     Always deny
     """
 
-    def check(self, app, user, obj=None):
+    def check(self, app, user, obj=None) -> bool:
         return False
 
 

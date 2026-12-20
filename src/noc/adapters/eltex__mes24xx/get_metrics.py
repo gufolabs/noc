@@ -29,7 +29,7 @@ class Script(GetMetricsScript):
         access="S",  # SNMP version
         volatile=False,
     )
-    def get_ifspeed(self, metrics):
+    def get_ifspeed(self, metrics) -> None:
         for iface in metrics:
             ifindex = iface.ifindex
             ilabels = iface.labels

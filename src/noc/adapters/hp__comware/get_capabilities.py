@@ -67,6 +67,6 @@ class Script(BaseGetCapabilities[HPComwareProfile]):
         r = self.cli("display ndp")
         return "enabled" in r
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.has_ndp():
             caps["Huawei | NDP"] = True

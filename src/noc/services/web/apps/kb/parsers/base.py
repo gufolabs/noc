@@ -27,16 +27,16 @@ class BaseParser:
     css = []
 
     @classmethod
-    def is_enabled(cls):
+    def is_enabled(cls) -> bool:
         return True
 
     @classmethod
-    def to_html(cls, kb_entry):
+    def to_html(cls, kb_entry) -> None:
         """Convert wiki syntax to HTML"""
         raise NotImplementedError
 
     @classmethod
-    def check(cls, text):
+    def check(cls, text) -> None:
         """Check syntax"""
         cls.to_html(text)
 

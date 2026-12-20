@@ -84,7 +84,7 @@ class AlarmDiagnosticConfig(Document):
         )
 
     @classmethod
-    def on_raise(cls, alarm):
+    def on_raise(cls, alarm) -> None:
         """
         Submit raise and periodic jobs
         """
@@ -151,7 +151,7 @@ class AlarmDiagnosticConfig(Document):
         # @todo: Submit periodic job
 
     @classmethod
-    def on_clear(cls, alarm):
+    def on_clear(cls, alarm) -> None:
         """
         Submit clear jobs
         """
@@ -191,7 +191,7 @@ class AlarmDiagnosticConfig(Document):
         AlarmDiagnostic.clear_diagnostics(alarm)
 
     @staticmethod
-    def get_diag(alarm, cfg, state):
+    def get_diag(alarm, cfg, state) -> None:
         mo = alarm.managed_object
         if not mo:
             return
@@ -241,7 +241,7 @@ class AlarmDiagnosticConfig(Document):
             AlarmDiagnostic.save_diagnostics(alarm, result, state)
 
 
-def on_raise(alarm, cfg, *args, **kwargs):
+def on_raise(alarm, cfg, *args, **kwargs) -> None:
     a = get_alarm(alarm)
     if not a:
         logger.info("[%s] Alarm is not found, skipping", alarm)
@@ -252,7 +252,7 @@ def on_raise(alarm, cfg, *args, **kwargs):
     AlarmDiagnosticConfig.get_diag(a, cfg, "R")
 
 
-def periodic(alarm, cfg, *args, **kwargs):
+def periodic(alarm, cfg, *args, **kwargs) -> None:
     a = get_alarm(alarm)
     if not a:
         logger.info("[%s] Alarm is not found, skipping", alarm)
@@ -265,7 +265,7 @@ def periodic(alarm, cfg, *args, **kwargs):
         Job.retry_after(delay=cfg["delay"])
 
 
-def on_clear(alarm, cfg, *args, **kwargs):
+def on_clear(alarm, cfg, *args, **kwargs) -> None:
     a = get_alarm(alarm)
     if not a:
         logger.info("[%s] Alarm is not found, skipping", alarm)

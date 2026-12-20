@@ -518,7 +518,7 @@ class NotificationGroup(NOCModel):
         subject: str,
         body: str | None = None,
         attachments: list[dict[str, Any]] | None = None,
-    ):
+    ) -> None:
         """
         Send notification message to MX service for processing
         Args:
@@ -558,7 +558,7 @@ class NotificationGroup(NOCModel):
         subject: str | None = None,
         body: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """"""
 
     def update_user_settings(
@@ -603,7 +603,7 @@ class NotificationGroup(NOCModel):
         uss.save()
         return uss
 
-    def get_effective_subscription(self, o: Any):
+    def get_effective_subscription(self, o: Any) -> None:
         """Getting subscription settings for Object"""
         # Group
         # Subscription
@@ -733,7 +733,7 @@ class NotificationGroup(NOCModel):
         meta: dict[str, Any],
         template: Template | None = None,
         attachments=None,
-    ):
+    ) -> None:
         """
         Register message on Group
         Attrs:
@@ -744,7 +744,7 @@ class NotificationGroup(NOCModel):
             attachments: Include attachments
         """
 
-    def notify(self, subject, body, link=None, attachments=None, **kwargs):
+    def notify(self, subject, body, link=None, attachments=None, **kwargs) -> None:
         """
         Send message to active members
         Attrs:
@@ -769,7 +769,7 @@ class NotificationGroup(NOCModel):
             )
 
     @classmethod
-    def group_notify(cls, groups, subject, body, link=None, delay=None, tag=None):
+    def group_notify(cls, groups, subject, body, link=None, delay=None, tag=None) -> None:
         """
         Send notification to a list of groups
         Prevent duplicated messages

@@ -22,13 +22,13 @@ class Script(BaseGetCapabilities[EltexLTP16NProfile]):
     def get_cpe_num(self):
         return len(self.scripts.get_cpe())
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         cpe_num = self.get_cpe_num()
         if cpe_num:
             caps["DB | CPEs"] = cpe_num
             caps["Network | PON | OLT"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         cpe_num = self.get_cpe_num()
         if cpe_num:
             caps["DB | CPEs"] = cpe_num

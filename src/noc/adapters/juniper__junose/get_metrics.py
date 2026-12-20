@@ -25,7 +25,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",  # CLI version
     )
-    def get_subscribers_metrics_slot_cli(self, metrics):
+    def get_subscribers_metrics_slot_cli(self, metrics) -> None:
         """
         Returns collected subscribers metric in form
         slot id -> {
@@ -51,7 +51,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_subscribers_metrics_port_snmp(self, metrics):
+    def get_subscribers_metrics_port_snmp(self, metrics) -> None:
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.4874.2.2.20.1.8.8.1.2", bulk=False):
             oid2 = oid.split("1.3.6.1.4.1.4874.2.2.20.1.8.8.1.2.")
             port = oid2[1][2:].replace(".", "/")
@@ -75,7 +75,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",
     )
-    def get_subscribers_metrics_port_cli(self, metrics):
+    def get_subscribers_metrics_port_cli(self, metrics) -> None:
         v = self.cli("show subscribers summary port")
         v = v.splitlines()[:-2]
         v = "\n".join(v)

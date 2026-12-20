@@ -95,7 +95,7 @@ class LoginService(BaseService):
         async with self.revoked_cond:
             self.revoked_cond.notify_all()
 
-    async def subscribe_streams(self):
+    async def subscribe_streams(self) -> None:
         # revokedtokens is optional, so mark liftbridge as non-critical service.
         match config.msgstream.client_class:
             case "noc.core.msgstream.liftbridge.LiftBridgeClient":

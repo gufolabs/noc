@@ -29,8 +29,8 @@ class Script(BaseGetCapabilities[BDCOMxPONProfile]):
             "No spanning tree instance exists." in r or "No spanning tree instances exists." in r
         )
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         caps["Network | PON | OLT"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         caps["Network | PON | OLT"] = True

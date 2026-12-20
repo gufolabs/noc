@@ -357,7 +357,7 @@ class BIAPI(JSONRPCAPI):
 
     @executor("query")
     @api
-    def remove_dashboard(self, id):
+    def remove_dashboard(self, id) -> bool:
         """
         Remove user dashboard
         """
@@ -389,7 +389,7 @@ class BIAPI(JSONRPCAPI):
             else:
                 return None
 
-        def sort_children(node):
+        def sort_children(node) -> None:
             if "children" not in set(node):
                 return
             node["children"] = sorted(node["children"], key=lambda x: x["text"])
@@ -513,7 +513,7 @@ class BIAPI(JSONRPCAPI):
             return DAL_ADMIN
         return d.get_user_access(self.current_user)
 
-    def _set_dashboard_access(self, id, items, acc_limit=""):
+    def _set_dashboard_access(self, id, items, acc_limit: str = "") -> bool:
         """
         Args:
             id: Dashboard ID

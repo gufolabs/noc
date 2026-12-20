@@ -103,7 +103,7 @@ class Migration(BaseMigration):
         # Add labels
         self.sync_labels(labels)
 
-    def sync_labels(self, labels):
+    def sync_labels(self, labels) -> None:
         # Create labels
         bulk = []
         l_coll = self.mongo_db["labels"]
@@ -150,7 +150,7 @@ class Migration(BaseMigration):
         if bulk:
             l_coll.bulk_write(bulk, ordered=True)
 
-    def sync_om_labels(self):
+    def sync_om_labels(self) -> None:
         # Sync ObjectModels Label
         # noc::inv::xcvr
         l_coll = self.mongo_db["labels"]

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MetricScopeCDAGFactory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ class MetricScopeCDAGFactory(BaseCDAGFactory):
         spool_message: bool = False,
         sticky: bool = False,
         lazy_init: bool = False,
-    ):
+    ) -> None:
         super().__init__(graph, ctx, namespace)
         self.scope = scope
         self.spool = spool

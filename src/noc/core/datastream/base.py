@@ -102,7 +102,7 @@ class DataStream:
         return cls._collections_async[c_name]
 
     @classmethod
-    def ensure_collection(cls):
+    def ensure_collection(cls) -> None:
         """Ensure collection is created and properly indexed"""
         coll = cls.get_collection()
         coll.create_index(cls.F_CHANGEID, unique=True)
@@ -321,7 +321,7 @@ class DataStream:
 
     @classmethod
     def _get_current_data(
-        cls, obj_id, delete=False
+        cls, obj_id, delete: bool = False
     ) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any] | None]:
         if delete:
             return cls.get_deleted_object(obj_id), None, None
@@ -337,7 +337,7 @@ class DataStream:
             return cls.get_deleted_object(obj_id), None, None
 
     @classmethod
-    def update_object(cls, id, delete=False) -> bool:
+    def update_object(cls, id, delete: bool = False) -> bool:
         """Generate and update object in stream
 
         Args:
@@ -355,7 +355,7 @@ class DataStream:
         return r
 
     @classmethod
-    def delete_object(cls, id):
+    def delete_object(cls, id) -> None:
         """Mark object as deleted
 
         Args:
@@ -551,7 +551,7 @@ class DataStream:
             yield doc[cls.F_ID], doc[cls.F_CHANGEID], data
 
     @classmethod
-    def on_change(cls, data):
+    def on_change(cls, data) -> bool:
         """Called when datastream changed. May alter data
 
         Args:
@@ -591,7 +591,7 @@ class DataStream:
         return bson.ObjectId(id)
 
     @classmethod
-    def wait(cls):
+    def wait(cls) -> None:
         """Block until datastream receives changes"""
         coll = cls.get_collection()
         with coll.watch() as stream:
@@ -766,7 +766,9 @@ class DataStream:
         return data
 
     @classmethod
-    def update_diagnostic_state(cls, obj_id, is_blocked: bool = False, reason: str | None = None):
+    def update_diagnostic_state(
+        cls, obj_id, is_blocked: bool = False, reason: str | None = None
+    ) -> None:
         if not cls.DIAGNOSTIC:
             return
         # NOC modules

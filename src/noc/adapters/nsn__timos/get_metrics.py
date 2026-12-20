@@ -21,7 +21,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_subscribers_metrics_snmp(self, metrics):
+    def get_subscribers_metrics_snmp(self, metrics) -> None:
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.6527.3.1.2.33.1.106.1.2.1", bulk=False):
             oid2 = oid.split("1.3.6.1.4.1.6527.3.1.2.33.1.106.1.2.1.")
             slot = "slot "
@@ -64,7 +64,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_qos_queue_metrics_snmp(self, metrics):
+    def get_qos_queue_metrics_snmp(self, metrics) -> None:
         # QoS dynamic queue limit
         qos_queue_limit = {}
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.6527.3.1.2.2.3.46.1.25"):
@@ -112,7 +112,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_temperature_metrics_snmp(self, metrics):
+    def get_temperature_metrics_snmp(self, metrics) -> None:
         temperature = {}
         # Name	 tmnxHwTemperature
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.6527.3.1.2.2.1.8.1.18.1", cached=True):
@@ -140,7 +140,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_dhcp_used_metrics_snmp(self, metrics):
+    def get_dhcp_used_metrics_snmp(self, metrics) -> None:
         """
         tmnxDhcpSvrSubnetStatsUsed 1.3.6.1.4.1.6527.3.1.2.47.1.17.1.21 - IPV4
         tmnxDhcpSvrSubnetStats6Stable 1.3.6.1.4.1.6527.3.1.2.47.1.24.1.2 - IPV6
@@ -169,7 +169,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_dhcp_free_metrics_snmp(self, metrics):
+    def get_dhcp_free_metrics_snmp(self, metrics) -> None:
         """
         tmnxDhcpSvrSubnetStatsFree 1.3.6.1.4.1.6527.3.1.2.47.1.17.1.1  - IPV4
         tmnxDhcpSvrSubnetStats6FreeBlk 1.3.6.1.4.1.6527.3.1.2.47.1.24.1.14  - IPV6
@@ -197,7 +197,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_dhcp_active_percent_metrics_snmp(self, metrics):
+    def get_dhcp_active_percent_metrics_snmp(self, metrics) -> None:
         """
         tmnxDhcpSvrSubnetStatsUsedPct 1.3.6.1.4.1.6527.3.1.2.47.1.17.1.31  - IPV4
         tmnxDhcpSvrSubnetStats6UsedPct 1.3.6.1.4.1.6527.3.1.2.47.1.24.1.17  - IPV6
@@ -225,7 +225,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_sensor_status(self, metrics):
+    def get_sensor_status(self, metrics) -> None:
         v = self.snmp.get("1.3.6.1.4.1.6527.3.1.2.2.1.24.1.1.2.3.1.1", cached=True)
         if v:
             if v == 3:
@@ -260,7 +260,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_radius_metrics_snmp(self, metrics):
+    def get_radius_metrics_snmp(self, metrics) -> None:
         # tmnxRadSrvPlcyStatsTxRequests
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.6527.3.1.2.79.1.2.3.1.1"):
             _, key = oid.split(".79.1.2.3.1.1.")

@@ -51,7 +51,7 @@ class StubTTSystem(BaseTTSystem):
                 return ctx.login
             return str(uuid.uuid4())
 
-    def add_comment(self, tt_id, subject=None, body=None, login=None, queue=None):
+    def add_comment(self, tt_id, subject=None, body=None, login=None, queue=None) -> bool:
         self.logger.info(
             "add_comment(tt_id=%s, subject=%s, body=%s, login=%s)", tt_id, subject, body, login
         )

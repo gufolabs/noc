@@ -16,7 +16,7 @@ class Script(GetMetricsScript):
     interface = IGetMetrics
 
     @metrics(["Beward | Doorphone | PhoneVolume"], volatile=False, access="S")  # SNMP version
-    def get_phone_volume(self, metrics):
+    def get_phone_volume(self, metrics) -> None:
         phone_volume = self.snmp.get("1.3.6.1.4.1.44490.1.5.3.0")
 
         if phone_volume:
@@ -39,7 +39,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_interface_metrics(self, metrics):
+    def get_interface_metrics(self, metrics) -> None:
         iface_name = self.snmp.get("1.3.6.1.2.1.31.1.1.1.1.2")
         speed = self.snmp.get("1.3.6.1.2.1.2.2.1.5.2")
         packets_in = self.snmp.get("1.0.8802.1.1.2.1.2.6.1.2.2")
@@ -93,7 +93,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["SIP | Status"], volatile=False, access="S")  # SNMP version
-    def get_sip_status(self, metrics):
+    def get_sip_status(self, metrics) -> None:
         """
         Get SIP Status on device:
         result:

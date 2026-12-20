@@ -52,11 +52,11 @@ class HTTP:
         self,
         path: str,
         headers=None,
-        cached=False,
-        json=False,
+        cached: bool = False,
+        json: bool = False,
         eof_mark: bytes | None = None,
-        use_basic=False,
-        raw_result=False,
+        use_basic: bool = False,
+        raw_result: bool = False,
     ):
         """Perform HTTP GET request
 
@@ -120,11 +120,11 @@ class HTTP:
         path,
         data,
         headers=None,
-        cached=False,
-        json=False,
+        cached: bool = False,
+        json: bool = False,
         eof_mark=None,
-        use_basic=False,
-        raw_result=False,
+        use_basic: bool = False,
+        raw_result: bool = False,
     ):
         """Perform HTTP GET request
 
@@ -181,11 +181,13 @@ class HTTP:
                 self.script.root.http_cache[cache_key] = result
             return result
 
-    def close(self):
+    def close(self) -> None:
         if self.session_started:
             self.shutdown_session()
 
-    def _process_cookies(self, headers: dict[str, bytes], allow_multiple_header: bool = False):
+    def _process_cookies(
+        self, headers: dict[str, bytes], allow_multiple_header: bool = False
+    ) -> None:
         """Process and store cookies from response headers
 
         Args:
@@ -243,7 +245,7 @@ class HTTP:
             )
         return headers
 
-    def set_header(self, name: str, value: str):
+    def set_header(self, name: str, value: str) -> None:
         """Set HTTP header to be set with all following requests
 
         Args:
@@ -253,7 +255,7 @@ class HTTP:
         self.logger.debug("Set header: %s = %s", name, value)
         self.headers[name] = str(value).encode()
 
-    def set_session_id(self, session_id):
+    def set_session_id(self, session_id) -> None:
         """Set session_id to be reused by middleware
 
         Args:
@@ -267,22 +269,22 @@ class HTTP:
         else:
             self.session_id = None
 
-    def ensure_session(self):
+    def ensure_session(self) -> None:
         if not self.session_started:
             self.session_started = True
             self.setup_session()
 
-    def setup_session(self):
+    def setup_session(self) -> None:
         if self.script.profile.setup_http_session:
             self.logger.debug("Setup http session")
             self.script.profile.setup_http_session(self.script)
 
-    def shutdown_session(self):
+    def shutdown_session(self) -> None:
         if self.script.profile.shutdown_http_session:
             self.logger.debug("Shutdown http session")
             self.script.profile.shutdown_http_session(self.script)
 
-    def setup_middleware(self):
+    def setup_middleware(self) -> None:
         mw_list = self.script.profile.get_http_request_middleware(self.script)
         if not mw_list:
             return

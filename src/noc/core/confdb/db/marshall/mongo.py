@@ -28,7 +28,8 @@ class MongoMarshaller(BaseMarshaller):
         return {"config": [{"t": x} for x in iter_line(node, [])]}
 
     @classmethod
-    def unmarshall(cls, data):
+    def unmarshall(cls, data) -> Node:
         node = Node(None)
         for tokens in data["config"]:
             node.insert(tokens)
+        return node

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ctl endpoints
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ logger = logging.getLogger("ctl")
     tags=["internal"],
     include_in_schema=False,
 )
-async def start_prof():
+async def start_prof() -> str:
     """
     Start code profiling
     Returns:
@@ -50,7 +50,7 @@ async def start_prof():
     tags=["internal"],
     include_in_schema=False,
 )
-async def stop_prof():
+async def stop_prof() -> str:
     """
     Stop code profiling
     Returns:
@@ -170,7 +170,7 @@ async def dec_loglevel():
     tags=["internal"],
     include_in_schema=False,
 )
-async def forensic_start():
+async def forensic_start() -> str:
     """
     Start forensic logging
     Returns:
@@ -189,7 +189,7 @@ async def forensic_start():
     tags=["internal"],
     include_in_schema=False,
 )
-async def forensic_stop():
+async def forensic_stop() -> str:
     """
     Stop forensic logging
     Returns:
@@ -208,7 +208,7 @@ async def forensic_stop():
     tags=["internal"],
     include_in_schema=False,
 )
-async def start_memtrace():
+async def start_memtrace() -> str:
     """
     Start code profiling
     Returns:
@@ -228,7 +228,7 @@ async def start_memtrace():
     tags=["internal"],
     include_in_schema=False,
 )
-async def stop_memtrace():
+async def stop_memtrace() -> str:
     """
     Start code profiling
     Returns:
@@ -239,7 +239,7 @@ async def stop_memtrace():
     return "Trace Memory Stopped"
 
 
-async def trace_leak(svc, delay=60, top=20, trace=1):
+async def trace_leak(svc, delay: int = 60, top: int = 20, trace: int = 1) -> None:
     """
     Returns:
         Returned value.

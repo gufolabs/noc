@@ -46,7 +46,7 @@ from noc.wf.models.state import State
 id_lock = threading.Lock()
 
 
-def check_model(model_name: str):
+def check_model(model_name: str) -> None:
     try:
         get_model(model_name)
     except AssertionError as e:
@@ -116,7 +116,7 @@ class ResourceItem(BaseModel):
     # Send workflow event
     event: str | None = None
 
-    def merge_data(self, ri: ResourceItem, systems_priority: list[str] | None = None):
+    def merge_data(self, ri: ResourceItem, systems_priority: list[str] | None = None) -> None:
         """Merge data over Multiple Resource Item"""
         if not self.mappings:
             self.mappings = {}
@@ -155,7 +155,7 @@ class ResourceItem(BaseModel):
         """Check remote system data"""
         return any(d.remote_system for d in self.data)
 
-    def merge_caps(self, caps: list[CapsItem]):
+    def merge_caps(self, caps: list[CapsItem]) -> None:
         """Merge Capabilities"""
         rs_ids = {c.remote_system for c in self.caps if c.remote_system}
         for c in caps:
@@ -503,7 +503,7 @@ class ModelTemplate(Document):
             return model.objects.filter(id=value).first()
         return value
 
-    def get_schema(self):
+    def get_schema(self) -> None:
         """Return schema for Web UI"""
 
     @classmethod

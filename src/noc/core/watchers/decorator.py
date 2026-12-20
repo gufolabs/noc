@@ -35,7 +35,7 @@ def update_watchers(
     to_remove: list[tuple[ObjectEffect, str, str | None]] | None = None,
     dry_run: bool = False,
     bulk=None,
-):
+) -> None:
     """Update watchers to disk"""
     self.update_object_watchers(to_watchers, to_remove, dry_run=dry_run, bulk=bulk)
 
@@ -46,7 +46,7 @@ def save_watchers(
     dry_run: bool = False,
     bulk=None,
     # changed_fields: Optional[List[ChangeField]] = None,
-):
+) -> None:
     """Save watchers to object"""
     # Add - insert_one
     # Stop - remove
@@ -86,7 +86,7 @@ def add_watch(
     dry_run: bool = False,
     # action: Optional[ActionType] = None, # Reaction ?
     **kwargs,
-):
+) -> None:
     """
     Adding new watch to object
     Args:
@@ -135,7 +135,7 @@ def stop_watch(
     remote_system: str | None = None,
     stop_effect: bool = False,
     dry_run: bool = False,
-):
+) -> None:
     """Stop waiting callback"""
     to_remove = []
     for w in self.iter_watchers():
@@ -202,7 +202,7 @@ def update_document_watchers(
     to_remove: list[tuple[ObjectEffect, str, str | None]] | None = None,
     dry_run: bool = False,
     bulk=None,
-):
+) -> None:
     """"""
     # NOC modules
     from noc.core.scheduler.scheduler import Scheduler

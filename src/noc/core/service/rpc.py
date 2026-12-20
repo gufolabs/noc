@@ -47,7 +47,7 @@ class RPCProxy:
 
     RPCError = RPCError
 
-    def __init__(self, service, service_name, sync=False, hints=None) -> None:
+    def __init__(self, service, service_name, sync: bool = False, hints=None) -> None:
         self._logger = PrefixLoggerAdapter(logger, service_name)
         self._service = service
         self._service_name = service_name
@@ -68,7 +68,7 @@ class RPCProxy:
 
     def __getattr__(self, item):
         async def _call(method, *args, **kwargs):
-            async def make_call(url, body, limit=3) -> bytes | None:
+            async def make_call(url, body, limit: int = 3) -> bytes | None:
                 req_headers = {}
                 sample = 1 if span_ctx and span_id else 0
                 with Span(

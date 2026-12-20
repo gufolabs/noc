@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # PostgreSQL connection monitoring
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from noc.core.span import Span
 
 
 class SpanCursor(psycopg2.extensions.cursor):
-    def execute(self, query, vars=None):
+    def execute(self, query, vars=None) -> None:
         label = query.split(None, 1)[0].lower()[:10]
         with Span(
             service="postgres",

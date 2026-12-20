@@ -10,12 +10,12 @@ from noc.core.gridvcs.base import GridVCS
 from noc.core.gridvcs.utils import REPOS
 
 
-def fix():
+def fix() -> None:
     for repo in REPOS:
         fix_repo(repo)
 
 
-def fix_repo(repo):
+def fix_repo(repo) -> None:
     vcs = GridVCS(repo)
     # Get files without chunk 0
     revs = {d["_id"] for d in vcs.files.find({}, {"_id": 1})}
@@ -32,7 +32,7 @@ def fix_repo(repo):
         fix_object(vcs, obj, corrupt_files)
 
 
-def fix_object(vcs, object, corrupt):
+def fix_object(vcs, object, corrupt) -> None:
     print(f"@@@ {object}")
     revs = list(vcs.iter_revisions(object))
     show_revs(revs, corrupt)
@@ -59,7 +59,7 @@ def find_corrupt(vcs, revs, corrupt):
     return None
 
 
-def cut_corrupt(vcs, revs, cidx):
+def cut_corrupt(vcs, revs, cidx) -> None:
     """
     Cut corrupted part of the history
     """
@@ -77,6 +77,6 @@ def cut_corrupt(vcs, revs, cidx):
     del revs[s:e]
 
 
-def show_revs(revs, corrupt):
+def show_revs(revs, corrupt) -> None:
     for r in revs:
         print(f"    {r.ts} {r.ft} {'*' if r.id in corrupt else ' '}")

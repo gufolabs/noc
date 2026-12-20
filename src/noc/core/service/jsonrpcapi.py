@@ -182,7 +182,7 @@ class JSONRPCAPI:
     def redirect(self, location, method, params):
         return Redirect(location=location, method=method, params=params)
 
-    def setup_routes(self):
+    def setup_routes(self) -> None:
         """
         Setup FastAPI router by adding routes
         """

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Peer Status check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class PeerStatusCheck(DiscoveryCheck):
     name = "peerstatus"
     required_script = "get_bgp_peer_status"
 
-    def handler(self):
+    def handler(self) -> None:
         has_bgp_peers = self.has_capability("DB | BGP Peers")
         if not has_bgp_peers:
             self.logger.info("No BGP Peer discovered. Skipping BGP peer status check")

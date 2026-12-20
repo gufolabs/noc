@@ -90,7 +90,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
             return r is not None
         return False
 
-    def check_snmp_getnext(self, oid, bulk=False, only_first=True, version=None):
+    def check_snmp_getnext(self, oid, bulk: bool = False, only_first: bool = True, version=None):
         """
         Check SNMP response to GETNEXT/BULK
         """
@@ -129,7 +129,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
             mib["IF-MIB::ifHCInOctets"], only_first=True, version=version
         )
 
-    def return_false(self, **kwargs):
+    def return_false(self, **kwargs) -> bool:
         return False
 
     def has_lldp(self):
@@ -365,21 +365,21 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
             r.append(str(idx))
         return r
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         """
         Method to be overriden in subclasses. Execute if C preffered
         Args:
             caps: Dict of capabilities, can be modified
         """
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         """
         Method to be overriden in subclasses. Execute if S prefferd
         Args:
             caps: Dict of capabilities, can be modified
         """
 
-    def execute_platform(self, caps):
+    def execute_platform(self, caps) -> None:
         """
         Method to be overriden in subclasses.
         Args:
@@ -530,7 +530,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
                 return i
         return None
 
-    def apply_capability(self, name, value):
+    def apply_capability(self, name, value) -> None:
         """
         Apply capability to capabilities immediately
         """

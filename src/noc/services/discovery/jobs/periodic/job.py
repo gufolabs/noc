@@ -34,7 +34,7 @@ class PeriodicDiscoveryJob(MODiscoveryJob):
 
     is_periodic = True
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         with Span(sample=self.object.periodic_telemetry_sample), change_tracker.bulk_changes():
             if self.object.auth_profile and self.object.auth_profile.type == "S":
                 self.logger.info("Invalid credentials. Stopping")
@@ -68,7 +68,7 @@ class PeriodicDiscoveryJob(MODiscoveryJob):
                 return False
         return True
 
-    def run_checks(self):
+    def run_checks(self) -> None:
         runs = self.get_runs()
         if self.object.object_profile.enable_periodic_discovery_uptime and self.is_run_interval(
             self.get_discovery_interval("uptime"),

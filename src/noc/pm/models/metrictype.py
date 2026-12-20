@@ -198,7 +198,7 @@ class MetricType(DocumentBiSyncMixin, Document):
             r["is_delta"] = self.is_delta
         return r
 
-    def clean(self):
+    def clean(self) -> None:
         if self.compose_inputs and self in self.compose_inputs:
             raise ValidationError({"compose_inputs": "Not allowed same in Compose Metrics"})
         if self.compose_expression:
@@ -276,7 +276,7 @@ class MetricType(DocumentBiSyncMixin, Document):
             is_delta=self.is_delta,
         )
 
-    def on_save(self):
+    def on_save(self) -> None:
         call_later(
             "noc.core.clickhouse.ensure.ensure_all_pm_scopes", scheduler="scheduler", delay=30
         )

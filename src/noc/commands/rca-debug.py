@@ -149,7 +149,7 @@ class Command(BaseCommand):
                 if ina.uplinks and imo in ina.uplinks:
                     yield ina
 
-        def correlate(a1):
+        def correlate(a1) -> None:
             """
             Correlate with uplink alarms if all uplinks are faulty.
             """

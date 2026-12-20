@@ -16,7 +16,7 @@ class ContextTokenizer(LineTokenizer):
         self.end_of_context = end_of_context
         self.contexts = contexts or []
 
-    def is_matched(self, tokens):
+    def is_matched(self, tokens) -> bool:
         """Check tokens exactly matched context
 
         Args:

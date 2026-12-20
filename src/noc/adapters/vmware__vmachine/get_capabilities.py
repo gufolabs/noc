@@ -17,7 +17,7 @@ class Script(BaseGetCapabilities[VMWarevMachineProfile], VIMScript):
 
     GB = 1024**3
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         self.logger.info("Execute Platform")
         vm = self.vim.get_vm_by_id(self.controller.global_id)
         caps |= {

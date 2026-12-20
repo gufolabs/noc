@@ -69,7 +69,7 @@ class HuaweiMA5300Profile(BaseProfile):
     def get_interface_type(cls, name):
         return cls._IF_TYPES.get(name[:3].lower(), "unknown")
 
-    def get_interface_snmp_index(self, name):
+    def get_interface_snmp_index(self, name) -> None:
         return None
 
     # def setup_session(self, script):

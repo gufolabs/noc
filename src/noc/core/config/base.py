@@ -302,7 +302,7 @@ class BaseConfig(metaclass=ConfigBase):
         # ${VAR}, ${VAR:-default}
         return cls._rx_env_sh.sub(env_repl, value)
 
-    def set_parameter(self, path, value):
+    def set_parameter(self, path, value) -> None:
         """Set configuration parameter value.
 
         The value is expanded, rewritten and validated before being assigned.

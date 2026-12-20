@@ -56,7 +56,7 @@ class ZyxelZyNOSProfile(BaseProfile):
         """Returns configuration context"""
         return ZyNOSContextManager(script)
 
-    def setup_script(self, script):
+    def setup_script(self, script) -> None:
         self.add_script_method(script, "zynos_mode", self.zynos_mode)
 
 
@@ -67,13 +67,13 @@ class ZyNOSContextManager:
         self.script = script
         self.profile = script.profile
 
-    def __enter__(self):
+    def __enter__(self) -> None:
         """Entering zynos mode context"""
         self.script.enter_config()
         self.script.push_prompt_pattern(self.script.profile.pattern_zynos)
         self.script.cli(self.profile.command_enter_zynos)
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         """Leaving zynos mode context"""
         if exc_type is None:
             self.script.pop_prompt_pattern()

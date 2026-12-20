@@ -242,13 +242,13 @@ class Route:
         for a in self.actions:
             yield from a.iter_action(msg, message_type)
 
-    def set_type(self, r_type: str | frozenset[bytes]):
+    def set_type(self, r_type: str | frozenset[bytes]) -> None:
         if isinstance(r_type, str):
             self.type = frozenset([r_type.encode()])
         else:
             self.type = frozenset(x for x in r_type)
 
-    def set_order(self, order: int):
+    def set_order(self, order: int) -> None:
         self.order = order
 
     def is_differ(self, data) -> bool:
@@ -269,7 +269,7 @@ class Route:
             return build_matcher(expr[0])
         return build_matcher({"$or": expr})
 
-    def update(self, data):
+    def update(self, data) -> None:
         # NOC modules
         from noc.main.models.handler import Handler
         from noc.main.models.template import Template

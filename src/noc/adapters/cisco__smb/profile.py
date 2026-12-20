@@ -54,10 +54,10 @@ class CiscoSMBProfile(BaseProfile):
     def get_interface_type(cls, name):
         return cls.INTERFACE_TYPES.get(name[:2], "unknown")
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         script.cli("terminal no prompt")
 
-    def shutdown_session(self, script):
+    def shutdown_session(self, script) -> None:
         script.cli("terminal no datadump")
         script.cli("terminal prompt")
 

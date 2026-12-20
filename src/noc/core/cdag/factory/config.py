@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ConfigCDAGFactory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -52,7 +52,7 @@ class ConfigCDAGFactory(BaseCDAGFactory):
         namespace: str | None = None,
         nodes_config: dict[str, dict[str, Any]] | None = None,
         node_config_prefix: str | None = None,
-    ):
+    ) -> None:
         super().__init__(graph, ctx, namespace)
         self.config = config
         self.nodes_config = nodes_config or {}

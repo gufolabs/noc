@@ -173,7 +173,7 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         description: str | None = None,
         config: dict[str, Any] | None = None,
         sticky: bool = False,
-    ):
+    ) -> None:
         self._node_id = sys.intern(node_id)
         self._prefix = sys.intern(prefix) if prefix else None
         self.description = description

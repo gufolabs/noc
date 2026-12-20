@@ -36,7 +36,7 @@ class BaseBioSegPolicy:
         logger: logging.Logger | None = None,
         calcified_profile: NetworkSegmentProfile | None = None,
         segment_power_function: str | None = None,
-    ):
+    ) -> None:
         self.attacker = attacker
         self.target = target
         self.logger = logger or logging.getLogger(__name__)
@@ -123,7 +123,7 @@ class BaseBioSegPolicy:
             return cls.PERSISTENT_POLICY[attacker_policy_name]
         return cls.FLOATING_POLICY[attacker_policy_name]
 
-    def refresh_topology(self, seg: NetworkSegment):
+    def refresh_topology(self, seg: NetworkSegment) -> None:
         """
         Rebuild topology and recalculate uplinks
         Returns:
@@ -131,7 +131,7 @@ class BaseBioSegPolicy:
         """
         update_uplinks(seg.id)
 
-    def destroy_segment(self, seg: NetworkSegment):
+    def destroy_segment(self, seg: NetworkSegment) -> None:
         """
         Try to destroy empty network segment
 

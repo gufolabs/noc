@@ -42,7 +42,7 @@ class Trigger:
             )
         )
 
-    def call(self, alarm):
+    def call(self, alarm) -> None:
         if not self.match(alarm):
             return
         print(self.resource_group)

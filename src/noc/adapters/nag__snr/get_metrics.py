@@ -46,7 +46,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_transceiver_metrics(self, metrics):
+    def get_transceiver_metrics(self, metrics) -> None:
         for metric in metrics:
             dom_oid = {
                 name: f"{self.BASE_DOM_OID}.{metric_index}"
@@ -109,13 +109,13 @@ class Script(GetMetricsScript):
                         )
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
-    def get_mac_totalused(self, metrics):
+    def get_mac_totalused(self, metrics) -> None:
         macs = sum(1 for mac in self.snmp.getnext(mib["BRIDGE-MIB::dot1dTpFdbAddress"]) if mac)
         if macs:
             self.set_metric(id=("Object | MAC | TotalUsed", None), value=macs)
 
     @metrics(["Environment | Temperature"], volatile=False, access="S")  # SNMP version
-    def get_temperature(self, metrics):
+    def get_temperature(self, metrics) -> None:
         value = self.snmp.get(mib["NAG-MIB::switchTemperature", 0])
         if value:
             self.set_metric(
@@ -126,13 +126,13 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["CPU | Usage"], volatile=False, access="S")
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         cpu = self.snmp.get(mib["NAG-MIB::switchCpuUsage", 0])
         if cpu is not None:
             self.set_metric(id=("CPU | Usage", None), value=round(float(cpu)), units="%")
 
     @metrics(["Memory | Total", "Memory | Usage"], volatile=False, access="S")  # SNMP version
-    def get_memory_metrics(self, metrics):
+    def get_memory_metrics(self, metrics) -> None:
         value_total = self.snmp.get(mib["NAG-MIB::switchMemorySize", 0])  # bytes
         value_usage = self.snmp.get(mib["NAG-MIB::switchMemoryBusy", 0])  # bytes
         for metric in metrics:
@@ -154,7 +154,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_poe_metrics(self, metrics):
+    def get_poe_metrics(self, metrics) -> None:
         for metric in metrics:
             poe_oid = {
                 name: f"{self.BASE_POE_OID}.{metric_index}"

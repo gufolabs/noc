@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Zabbix Extractors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -369,7 +369,7 @@ class ZabbixFMEventExtractor(ZabbixExtractor):
         self.media_types: dict[int, ZabbixMedia] = {}
         self.load_media()
 
-    def load_media(self):
+    def load_media(self) -> None:
         for r in self.api.mediatype.get(output=["mediatypeid", "type", "parameters"]):
             m = ZabbixMedia.model_validate(
                 {"media_id": int(r["mediatypeid"]), "type": MediaType(int(r["type"]))}
@@ -484,7 +484,7 @@ class ZabbixFMEventExtractor(ZabbixExtractor):
                     row["tags"] += self.get_alerts_tags(row["alerts"])
                 yield ZabbixEvent.model_validate(row)
 
-    def update_event_items(self, ids: Iterable[int]):
+    def update_event_items(self, ids: Iterable[int]) -> None:
         new_ids = set(ids) - self.items.keys()
         if not new_ids:
             return
@@ -497,7 +497,7 @@ class ZabbixFMEventExtractor(ZabbixExtractor):
             for tt in ii.triggers:
                 self.items[int(tt["triggerid"])] = ii
 
-    def update_targets(self, ids: Iterable[int]):
+    def update_targets(self, ids: Iterable[int]) -> None:
         """Update Event Host info to Remote Object"""
         new_ids = set(ids) - self.targets.keys()
         if not new_ids:

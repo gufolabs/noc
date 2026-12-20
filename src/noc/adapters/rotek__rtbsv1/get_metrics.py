@@ -20,7 +20,7 @@ class Script(GetMetricsScript):
     interface = IGetMetrics
 
     @metrics(["Check | Result", "Check | RTT"], volatile=False, access="C")  # CLI version
-    def get_avail_metrics(self, metrics):
+    def get_avail_metrics(self, metrics) -> None:
         if not self.credentials["path"]:
             return
         for ip in self.credentials["path"].split(","):
@@ -54,7 +54,7 @@ class Script(GetMetricsScript):
                     )
 
     @metrics(["Memory | Total", "Memory | Usage"], volatile=False, access="S")  # SNMP version
-    def get_memory_metrics(self, metrics):
+    def get_memory_metrics(self, metrics) -> None:
         memory_total, memory_usage, *_ = (
             data for _, data in self.snmp.getnext("1.3.6.1.4.1.10002.1.1.1.1")
         )
@@ -84,7 +84,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_cpu_metrics(self, metrics):
+    def get_cpu_metrics(self, metrics) -> None:
         index_map = {1: "1", 2: "5"}
         for index in index_map.keys():
             value = self.snmp.get(f"1.3.6.1.4.1.10002.1.1.1.4.2.1.3.{index}")
@@ -96,7 +96,7 @@ class Script(GetMetricsScript):
             )
 
     @metrics(["Object | MAC | TotalUsed"], volatile=False, access="S")  # SNMP version
-    def get_mac_count(self, metrics):
+    def get_mac_count(self, metrics) -> None:
         ent_oid = self.profile.get_ent_oid(self)
         mac_count = len([mac for _, mac in self.snmp.getnext(f"{ent_oid}.3.10.1.3.2.1.1")])
         if mac_count:
@@ -111,7 +111,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )  # SNMP version
-    def get_radio_metrics(self, metrics):
+    def get_radio_metrics(self, metrics) -> None:
         oid_index_map = {
             "Radio | Frequency": 6,
             "Radio | Bandwidth": 8,

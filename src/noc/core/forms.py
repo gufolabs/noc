@@ -47,7 +47,7 @@ class NOCForm(Form):
         super().__init__(*args, **kwargs)
         self.disabled_fields = set()
 
-    def disable_field(self, name):
+    def disable_field(self, name) -> None:
         self.disabled_fields.add(name)
 
     def __iter__(self):

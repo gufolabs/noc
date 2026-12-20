@@ -77,7 +77,7 @@ class Script(BaseGetCapabilities[QtechQSW2800Profile]):
         return any(x[1] for x in r)
 
     @false_on_cli_error
-    def has_oam_cli(self):
+    def has_oam_cli(self) -> bool:
         """
         Check box has OAM enabled
         """
@@ -108,7 +108,7 @@ class Script(BaseGetCapabilities[QtechQSW2800Profile]):
         r = self.cli("show port-group brief")
         return "active" in r
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         s = self.has_stack()
         if s:
             caps["Stack | Members"] = len(s) if len(s) != 1 else 0
@@ -121,7 +121,7 @@ class Script(BaseGetCapabilities[QtechQSW2800Profile]):
                 if m:
                     caps["Qtech | OID | Memory Usage 11"] = True
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         f = self.has_snmp_enterprises()
         if f:
             caps["SNMP | OID | EnterpriseID"] = f

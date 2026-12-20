@@ -115,7 +115,7 @@ class EltexMESProfile(BaseProfile):
         "239": "MES-3324",  # rev.C
     }
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         with suppress(script.CLISyntaxError):
             script.cli("terminal datadump")
             script.cli("")  # "command authorization failed" - not syntax error

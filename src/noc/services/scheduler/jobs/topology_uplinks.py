@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Cron Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ from noc.core.topology.uplink import update_uplinks
 
 
 class TopologyUplinksJob(PeriodicJob):
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         self.logger.info("Run update Objects Uplinks")
         with change_tracker.bulk_changes():
             update_uplinks()

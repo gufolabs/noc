@@ -25,7 +25,7 @@ BI_COLLECTIONS = [
 ]
 
 
-def fix():
+def fix() -> None:
     db = get_db()
     for coll_name in BI_COLLECTIONS:
         print(f"[{coll_name}]")

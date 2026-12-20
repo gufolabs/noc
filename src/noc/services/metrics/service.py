@@ -60,7 +60,7 @@ class ErrorState:
     last_update: int
     repeat: int = 1
 
-    def touch(self, ts: int):
+    def touch(self, ts: int) -> None:
         self.repeat += 1
         self.last_update = ts
 
@@ -523,7 +523,7 @@ class MetricsService(BaseService):
                 # Labels
         return tx.get_changed_state()
 
-    def update_sensors(self, target: ObjectTarget, sensors: list[dict[str, Any]]):
+    def update_sensors(self, target: ObjectTarget, sensors: list[dict[str, Any]]) -> None:
         """Update sensors info"""
         if target.type != "managed_object":
             return
@@ -610,7 +610,7 @@ class MetricsService(BaseService):
             self.logger.info("[%s] Found Card", mk)
             yield self.cards[mk]
 
-    def invalidate_card_config(self, target: MetricTarget):
+    def invalidate_card_config(self, target: MetricTarget) -> None:
         """Invalidate Cards on config"""
         num = 0
         for card in self.iter_cards(target):
@@ -624,7 +624,7 @@ class MetricsService(BaseService):
 
     async def invalidate_card_rules(
         self, rules: Iterable[str], is_delete: bool = False, is_new: bool = False
-    ):
+    ) -> None:
         """
         Invalidate Cards on rules by identifiers
         Args:

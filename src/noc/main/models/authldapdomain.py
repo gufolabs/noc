@@ -144,7 +144,7 @@ class AuthLDAPDomain(Document):
     def get_default_domain(cls) -> AuthLDAPDomain | None:
         return AuthLDAPDomain.objects.filter(is_default=True).first()
 
-    def on_save(self):
+    def on_save(self) -> None:
         if self.is_default and (
             not hasattr(self, "_changed_fields") or "is_default" in self._changed_fields
         ):

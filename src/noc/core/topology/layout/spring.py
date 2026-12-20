@@ -44,7 +44,7 @@ class SpringLayout(LayoutBase):
         )
 
     @classmethod
-    def get_weight(cls, l1, l2):
+    def get_weight(cls, l1, l2) -> int:
         return 1
         # return 2 * cls.DEFAULT_LEVEL * (l1 + l2) / cls.L
 
@@ -55,14 +55,14 @@ def fruchterman_reingold_layout(
     k=None,
     pos=None,
     fixed=None,
-    iterations=50,
-    threshold=1e-4,
-    weight="weight",
-    scale=1,
+    iterations: int = 50,
+    threshold: float = 1e-4,
+    weight: str = "weight",
+    scale: int = 1,
     center=None,
-    dim=2,
+    dim: int = 2,
     seed=None,
-    min_dist=0.01,
+    min_dist: float = 0.01,
 ):
     """Position nodes using Fruchterman-Reingold force-directed algorithm.
     Parameters
@@ -155,11 +155,11 @@ def _fruchterman_reingold(
     k=None,
     pos=None,
     fixed=None,
-    iterations=50,
-    threshold=1e-4,
-    dim=2,
+    iterations: int = 50,
+    threshold: float = 1e-4,
+    dim: int = 2,
     seed=None,
-    min_dist=0.01,
+    min_dist: float = 0.01,
     cycles=None,
 ):
     """

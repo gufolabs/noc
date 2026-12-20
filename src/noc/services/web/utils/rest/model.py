@@ -135,7 +135,7 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
             raise ValueError(msg)
         self.add_cleaner(name, inner)
 
-    def setup_cleaners(self):
+    def setup_cleaners(self) -> None:
         for field in self.model._meta.local_fields:
             match field:
                 case ForeignKey():

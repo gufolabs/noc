@@ -69,7 +69,7 @@ class ReportAvailabilityApplication(SimpleReport):
         return {o: (td - outages[o]) * 100.0 / td for o in outages}
 
     @staticmethod
-    def get_availability(start_date, stop_date, skip_zero_avail=False):
+    def get_availability(start_date, stop_date, skip_zero_avail: bool = False):
         # now = datetime.datetime.now()
         b = start_date
         d = stop_date
@@ -110,13 +110,13 @@ class ReportAvailabilityApplication(SimpleReport):
     def get_data(
         self,
         request,
-        interval=1,
+        interval: int = 1,
         from_date=None,
         to_date=None,
         adm_domain=None,
-        skip_avail=False,
-        skip_zero_avail=False,
-        filter_zero_access=False,
+        skip_avail: bool = False,
+        skip_zero_avail: bool = False,
+        filter_zero_access: bool = False,
         **kwargs,
     ):
         """

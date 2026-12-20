@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Escalation Job
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -64,7 +64,7 @@ class EscalationJob(SequenceJob):
         # return self.object.managed_object.can_escalate()
         return True
 
-    def end_sequence(self):
+    def end_sequence(self) -> None:
         """
         Stop sequence
         """
@@ -84,7 +84,7 @@ class EscalationJob(SequenceJob):
             return
         self.remove_job()
 
-    def end_escalation(self, timestamp: dt.datetime | None = None):
+    def end_escalation(self, timestamp: dt.datetime | None = None) -> None:
         """
         Processed end escalation handlers
         """
@@ -95,7 +95,7 @@ class EscalationJob(SequenceJob):
         if not self.error:
             self.remove_job()
 
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         self.logger.info("Performing escalations")
         changes = self.object.is_dirty
         if self.object.is_dirty:
@@ -240,7 +240,7 @@ class EscalationJob(SequenceJob):
         else:
             self.end_sequence()
 
-    def check_escalation_waited(self, e_ctx, changed: bool = False):
+    def check_escalation_waited(self, e_ctx, changed: bool = False) -> None:
         """
         Retry escalation waited and temp error
         Args:
@@ -286,7 +286,7 @@ class EscalationJob(SequenceJob):
                     self.logger.info("Nothing waited")
                     return
 
-    def check_closed(self, reason: str | None = None):
+    def check_closed(self, reason: str | None = None) -> None:
         """
         Close escalations
         """
@@ -413,7 +413,7 @@ class EscalationJob(SequenceJob):
             # services=self.get_affected_services_items() or None,
         )
 
-    def check_escalated(self):
+    def check_escalated(self) -> None:
         """
         Process escalation doc and fill already escalated alarms.
         Note: Must be called under the lock
@@ -622,7 +622,7 @@ class EscalationJob(SequenceJob):
             tt_id: Number of document on TT System
         """
 
-    def alarm_ack(self, tt_system: TTSystem | None):
+    def alarm_ack(self, tt_system: TTSystem | None) -> None:
         """
         Acknowledge alarm by tt_system or settings
 

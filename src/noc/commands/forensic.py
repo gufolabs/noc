@@ -49,7 +49,7 @@ class Command(BaseCommand):
         getattr(self, f"handle_{cmd}")(*args, **options)
 
     def handle_incomplete(self, watch: bool = False, *args, **kwargs) -> None:
-        def show():
+        def show() -> None:
             self.print(f"\x1b[2J\x1b[1;1H{time.strftime('%H:%M:%S')} Spans: {n_closed}/{n_open}")
             self.print(self.show_mask % ("Timestamp", "ID", "Server", "Service", "Label"))
             for s in sorted(spans.values(), key=operator.attrgetter("ts")):
@@ -57,7 +57,7 @@ class Command(BaseCommand):
             if not spans:
                 self.print("  No spans")
 
-        def show_watch():
+        def show_watch() -> None:
             now = time.time()
             self.print(f"\x1b[2J\x1b[1;1H{time.strftime('%H:%M:%S')} Spans: {n_closed}/{n_open}")
             self.print(

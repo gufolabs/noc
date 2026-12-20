@@ -32,7 +32,7 @@ class MongoCache(BaseCache):
         return cls._collection
 
     @classmethod
-    def ensure_indexes(cls):
+    def ensure_indexes(cls) -> None:
         """
         Create all necessary indexes. Called by ensure-index
         Returns:
@@ -49,7 +49,7 @@ class MongoCache(BaseCache):
             return loads(d[self.VALUE_FIELD])
         return default
 
-    def set(self, key, value, ttl=None, version=None):
+    def set(self, key, value, ttl=None, version=None) -> None:
         """
         Set key
         Returns:
@@ -69,6 +69,6 @@ class MongoCache(BaseCache):
             upsert=True,
         )
 
-    def delete(self, key, version=None):
+    def delete(self, key, version=None) -> None:
         k = self.make_key(key, version)
         self.get_collection().delete_one({self.KEY_FIELD: k})

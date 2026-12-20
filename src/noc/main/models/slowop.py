@@ -48,7 +48,7 @@ class SlowOp(Document):
 
     @classmethod
     def submit(cls, fn, app_id=None, user=None, *args, **kwargs):
-        def on_complete(f):
+        def on_complete(f) -> None:
             logger.debug("Completion slow operation %s", so.id)
             if f.exception():
                 so.status = cls.STATUS_FAILED

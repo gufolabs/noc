@@ -132,13 +132,13 @@ class Application(metaclass=ApplicationBase):
         self.j2_env = None
 
     @classmethod
-    def add_to_class(cls, name, value):
+    def add_to_class(cls, name, value) -> None:
         if hasattr(value, "contribute_to_class"):
             value.contribute_to_class(cls, name)
         else:
             setattr(cls, name, value)
 
-    def set_app(self, app):
+    def set_app(self, app) -> None:
         pass
 
     @classmethod
@@ -152,8 +152,8 @@ class Application(metaclass=ApplicationBase):
         menu=None,
         method=None,
         validate=None,
-        api=False,  # noqa: F811 @todo: Remove
-    ):
+        api: bool = False,  # noqa: F811 @todo: Remove
+    ) -> None:
         # wrap view
         f = BoundView(func)
         # Add to class
@@ -311,7 +311,7 @@ class Application(metaclass=ApplicationBase):
         return HttpResponse(data, content_type=content_type)
 
     @staticmethod
-    def render_plain_text(text, content_type="text/plain"):
+    def render_plain_text(text, content_type: str = "text/plain"):
         """
         Render plain/text response
         """
@@ -439,7 +439,7 @@ class Application(metaclass=ApplicationBase):
             p.add(HasPerm(e).get_permission(self))
         return p
 
-    def customize_form(self, form, table, search=False):
+    def customize_form(self, form, table, search: bool = False):
         """
         Add custom fields to django form class
         """

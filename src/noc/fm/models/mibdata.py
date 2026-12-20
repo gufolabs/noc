@@ -38,7 +38,7 @@ class MIBData(Document):
         return self.name
 
     @classmethod
-    def preload(cls):
+    def preload(cls) -> None:
         """
         Preload data and heat up cache
         """

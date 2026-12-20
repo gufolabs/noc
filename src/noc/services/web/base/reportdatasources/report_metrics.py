@@ -40,7 +40,7 @@ class ReportMetrics(BaseReportColumn):
         self.unknown_value = ([[""] * (len(self.SELECT_QUERY_MAP) + len(self.KEY_FIELDS))],)
 
     @staticmethod
-    def get_mo_filter(ids, use_dictionary=False):
+    def get_mo_filter(ids, use_dictionary: bool = False):
         return f"managed_object IN ({', '.join(str(c) for c in ids)})"
 
     def get_custom_conditions(self):

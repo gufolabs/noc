@@ -34,28 +34,28 @@ class DataStreamClient:
             resolver=self.resolve,
         )
 
-    async def on_change(self, data):
+    async def on_change(self, data) -> None:
         """Called on each item received through datastream
 
         Args:
             data
         """
 
-    async def on_move(self, data):
+    async def on_move(self, data) -> None:
         """Called on each moved item received through datastream
 
         Args:
             data
         """
 
-    async def on_delete(self, data):
+    async def on_delete(self, data) -> None:
         """Called on each deleted item received through datastream
 
         Args:
             data
         """
 
-    async def on_ready(self):
+    async def on_ready(self) -> None:
         """Called when initial data is ready and processed."""
 
     async def query(
@@ -66,7 +66,7 @@ class DataStreamClient:
         limit: int | None = None,
         ds_format: str | None = None,
         filter_policy: str | None = None,
-    ):
+    ) -> None:
         """Query datastream
 
         Args:

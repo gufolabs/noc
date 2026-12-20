@@ -66,7 +66,7 @@ class AuditTrail(Document):
     _model_ttls = {}
 
     @classmethod
-    def log(cls, sender, instance, op, changes):
+    def log(cls, sender, instance, op, changes) -> None:
         """
         Log into audit trail
         """
@@ -97,7 +97,7 @@ class AuditTrail(Document):
         return field.value_to_string(instance)
 
     @classmethod
-    def on_update_model(cls, sender, instance, **kwargs):
+    def on_update_model(cls, sender, instance, **kwargs) -> None:
         """
         Audit trail for INSERT and UPDATE operations
         """
@@ -124,7 +124,7 @@ class AuditTrail(Document):
         cls.log(sender, instance, op, changes)
 
     @classmethod
-    def on_delete_model(cls, sender, instance, **kwargs):
+    def on_delete_model(cls, sender, instance, **kwargs) -> None:
         """
         Audit trail for DELETE operation
         """
@@ -136,7 +136,7 @@ class AuditTrail(Document):
         cls.log(sender, instance, "D", changes)
 
     @classmethod
-    def on_init_model(cls, sender, instance, **kwargs):
+    def on_init_model(cls, sender, instance, **kwargs) -> None:
         """
         Preserve original values
         """
@@ -147,7 +147,7 @@ class AuditTrail(Document):
         return dt.timedelta(seconds=cls.DEFAULT_TTL)
 
     @classmethod
-    def on_new_model(cls, sender, **kwargs):
+    def on_new_model(cls, sender, **kwargs) -> None:
         if str(sender._meta) in cls.EXCLUDE:
             return  # Ignore model
         model_id = get_model_id(sender)
@@ -160,7 +160,7 @@ class AuditTrail(Document):
         django_signals.post_init.connect(cls.on_init_model, sender=sender)
 
     @classmethod
-    def install(cls):
+    def install(cls) -> None:
         """
         Install signal handlers
         """

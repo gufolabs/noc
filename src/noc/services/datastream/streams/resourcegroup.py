@@ -39,7 +39,7 @@ class ResourceGroupDataStream(DataStream):
         return r
 
     @staticmethod
-    def _apply_remote_system(mo, r):
+    def _apply_remote_system(mo, r) -> None:
         if mo.remote_system:
             r["remote_system"] = {"id": str(mo.remote_system.id), "name": qs(mo.remote_system.name)}
             r["remote_id"] = mo.remote_id

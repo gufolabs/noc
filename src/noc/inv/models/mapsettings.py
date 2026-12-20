@@ -161,7 +161,7 @@ class MapSettings(Document):
         user: str | None = None,
         width: float | None = None,
         height: float | None = None,
-    ):
+    ) -> None:
         """
         Update settings.
 

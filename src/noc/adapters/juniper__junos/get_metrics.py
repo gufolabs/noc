@@ -108,7 +108,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # not CLI version
     )
-    def get_subscribers_metrics(self, metrics):
+    def get_subscribers_metrics(self, metrics) -> None:
         if self.is_gte_16:
             for oid, v in self.snmp.getnext("1.3.6.1.4.1.2636.3.64.1.1.1.5.1.3", bulk=False):
                 oid2 = oid.split("1.3.6.1.4.1.2636.3.64.1.1.1.5.1.3.")
@@ -148,7 +148,7 @@ class Script(GetMetricsScript):
         has_capability="Juniper | OID | jnxCosIfqStatsTable",
         access="S",  # CLI version
     )
-    def get_interface_cbqos_metrics_snmp(self, metrics: list[MetricConfig]):
+    def get_interface_cbqos_metrics_snmp(self, metrics: list[MetricConfig]) -> None:
         ifaces = {str(m.ifindex): m for m in metrics if m.ifindex}
         for (
             ifindex,
@@ -201,7 +201,7 @@ class Script(GetMetricsScript):
                         service=mc.service,
                     )
 
-    def collect_sla_metrics(self, metrics):
+    def collect_sla_metrics(self, metrics) -> None:
         # SLA Metrics
         if self.has_capability("Juniper | RPM | Probes"):
             self.get_ip_sla_udp_jitter_metrics_snmp(metrics)
@@ -212,7 +212,7 @@ class Script(GetMetricsScript):
     #     volatile=True,
     #     access="S",  # CLI version
     # )
-    def get_ip_sla_udp_jitter_metrics_snmp(self, metrics: list[MetricCollectorConfig]):
+    def get_ip_sla_udp_jitter_metrics_snmp(self, metrics: list[MetricCollectorConfig]) -> None:
         """
         Returns collected ip sla metrics in form
         probe id -> {
@@ -336,7 +336,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # not CLI version
     )
-    def get_lease_metrics(self, metrics):
+    def get_lease_metrics(self, metrics) -> None:
         dhcp_pool_param = self.get_dict_dhcp_pool_name_IP()
         #  jnxUserAAAAccessPoolAddressesInUse 1.3.6.1.4.1.2636.3.51.1.1.4.1.1.1.11
         for pool, pool_ip, v in self.get_metric_value(
@@ -386,7 +386,7 @@ class Script(GetMetricsScript):
                 )
 
     @metrics(["Object | MAC | TotalUsed"], access="S")  # SNMP version
-    def get_count_mac_snmp(self, metrics):
+    def get_count_mac_snmp(self, metrics) -> None:
         mac_total_used = 0
         for _, mac_num in self.snmp.getnext(mib["Q-BRIDGE-MIB::dot1qFdbDynamicCount"]):
             if mac_num:

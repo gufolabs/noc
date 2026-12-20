@@ -38,7 +38,11 @@ class AdjItem:
 
 
 def find_path(
-    obj: Object, connection: str, target_protocols: Iterable[str], max_depth=100, trace_wire=False
+    obj: Object,
+    connection: str,
+    target_protocols: Iterable[str],
+    max_depth: int = 100,
+    trace_wire: bool = False,
 ) -> list[PathItem] | None:
     """
     Build shortest path from object's connection until a connection with any of the

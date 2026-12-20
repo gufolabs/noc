@@ -34,7 +34,7 @@ class Script(BaseGetInterfaces[OSFreeBSDProfile]):
     rx_if_bridge_s = re.compile(r"cost \d+ proto r?stp$")
     rx_if_bridge_i = re.compile(r"\t\s+ifmaxaddr \d+ port (?P<ifindex>\d+) priority \d+")
 
-    def add_iface(self):
+    def add_iface(self) -> None:
         if "type" in self.iface:
             if not self.parent:
                 self.iface["subinterfaces"] = []

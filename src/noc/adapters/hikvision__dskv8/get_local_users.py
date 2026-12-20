@@ -18,7 +18,7 @@ from .profile import HikvisionDSKV8Profile
 class Script(BaseGetLocalUsers[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_local_users"
 
-    def xml_2_dict(self, r, root=True):
+    def xml_2_dict(self, r, root: bool = True):
         if root:
             t = r.tag.split("}")[1][0:]
             return {t: self.xml_2_dict(r, False)}

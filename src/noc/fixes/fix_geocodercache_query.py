@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Convert legacy PoP links
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from noc.gis.models.geocodercache import GeocoderCache
 logger = logging.getLogger("fix")
 
 
-def fix():
+def fix() -> None:
     for o in GeocoderCache.objects.all():
         nq = GeocoderCache.clean_query(o.query)
         if nq != o.query:

@@ -184,7 +184,7 @@ class HuaweiMA5600TProfile(BaseProfile):
         return cls.INTERFACE_TYPES.get(name[:4].lower())
 
     @staticmethod
-    def update_dict(s, d):
+    def update_dict(s, d) -> None:
         for k in d:
             if k in s:
                 s[k] += d[k]
@@ -266,12 +266,12 @@ class HuaweiMA5600TProfile(BaseProfile):
         def __init__(self, script) -> None:
             self.script = script
 
-        def __enter__(self):
+        def __enter__(self) -> None:
             """Enter diagnose context"""
             self.script.logger.debug("Enter to diagnose mode")
             self.script.cli("diagnose")
 
-        def __exit__(self, exc_type, exc_val, exc_tb):
+        def __exit__(self, exc_type, exc_val, exc_tb) -> None:
             """Leave diagnose context"""
             self.script.logger.debug("Quit diagnose mode")
             self.script.cli("quit")

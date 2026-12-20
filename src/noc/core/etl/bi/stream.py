@@ -38,7 +38,7 @@ class Stream:
         if self.out:
             self.out_path.unlink()
 
-    def push(self, date=None, **kwargs):
+    def push(self, date=None, **kwargs) -> None:
         if not date:
             if self.ts_field:
                 ts = kwargs[self.ts_field]
@@ -57,7 +57,7 @@ class Stream:
             make_persistent(self.out_path)
             self.out = None
 
-    def finish(self):
+    def finish(self) -> None:
         if self.out:
             self.out.close()
             make_persistent(self.out_path)

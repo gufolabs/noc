@@ -15,7 +15,7 @@ from noc.core.perf import metrics
 from .base import cache as x_cache
 
 
-def cachedmethod(cache=None, key="cache-%s", lock=None, ttl=None, version=0):
+def cachedmethod(cache=None, key: str = "cache-%s", lock=None, ttl=None, version: int = 0):
     """
     Decorator to wrap class instance or method
     with memorizing callable

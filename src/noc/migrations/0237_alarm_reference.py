@@ -19,7 +19,7 @@ class Migration(BaseMigration):
     aliases = ["fm.0038_alarm_reference"]
 
     def migrate(self) -> None:
-        def process_event(event_id, alarm_id):
+        def process_event(event_id, alarm_id) -> None:
             e = None
             for c in (active_events, archived_events):
                 e = c.find_one(event_id)
@@ -34,7 +34,7 @@ class Migration(BaseMigration):
                 e["alarms"] = alarms
                 c.save(e)
 
-        def process_alarm(collection, doc):
+        def process_alarm(collection, doc) -> None:
             if "events" not in doc:
                 return
             a_id = doc["_id"]

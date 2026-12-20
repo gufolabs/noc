@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # DLink.DxS config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ def iter_ports(port_list):
                 yield f"{port_num}"
 
 
-def get_medium_type(tokens):
+def get_medium_type(tokens) -> str:
     for i, t in enumerate(tokens):
         if t == "auto_speed_downgrade":
             return "c"

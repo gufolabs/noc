@@ -35,7 +35,7 @@ class MACDiscoveryCheck(TopologyDiscoveryCheck):
     def __init__(self, job) -> None:
         super().__init__(job)
 
-    def handler(self):
+    def handler(self) -> None:
         self.logger.info("Checking %s topology", self.name)
         # Get segment hierarchy
         segments = set(self.object.get_nested_ids())

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Topo DataStream client
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ from .types import ObjectSnapshot
 
 
 class TopoDataStreamClient(DataStreamClient):
-    async def on_change(self, data: dict[str, Any]):
+    async def on_change(self, data: dict[str, Any]) -> None:
         links: list[int] = []
         uplinks: list[int] = []
         for iface in data.get("interfaces", []):
@@ -31,8 +31,8 @@ class TopoDataStreamClient(DataStreamClient):
         )
         await self.service.on_change(snapshot)
 
-    async def on_delete(self, data):
+    async def on_delete(self, data) -> None:
         await self.service.on_delete(int(data["id"]))
 
-    async def on_ready(self):
+    async def on_ready(self) -> None:
         await self.service.set_ready()

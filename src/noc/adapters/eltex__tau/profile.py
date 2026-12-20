@@ -38,7 +38,7 @@ class EltexTAUProfile(BaseProfile):
 
     already_in_shell = False
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         try:
             script.cli("show hwaddr", cached=True)
             script.cli("shell", ignore_errors=True)
@@ -46,7 +46,7 @@ class EltexTAUProfile(BaseProfile):
         except script.CLISyntaxError:
             self.already_in_shell = True
 
-    def shutdown_session(self, script):
+    def shutdown_session(self, script) -> None:
         if not self.already_in_shell:
             script.cli("exit\r", ignore_errors=True)
 

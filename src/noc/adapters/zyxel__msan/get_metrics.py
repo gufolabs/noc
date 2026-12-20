@@ -19,7 +19,7 @@ class Script(GetMetricsScript):
     OID_RULES = [SlotRule]
 
     @metrics(["Object | MAC | TotalUsed"], access="S")  # SNMP version
-    def get_count_mac_snmp(self, metrics):
+    def get_count_mac_snmp(self, metrics) -> None:
         mac_num = self.snmp.get("1.3.6.1.2.1.17.7.1.2.1.1.2.0")
         if mac_num is not None:
             self.set_metric(id=("Object | MAC | TotalUsed", None), value=int(mac_num))
@@ -30,7 +30,7 @@ class Script(GetMetricsScript):
         ],
         access="S",  # SNMP version
     )
-    def get_temp_sensor_metrics(self, metrics):
+    def get_temp_sensor_metrics(self, metrics) -> None:
         if "Stack | Member Ids" in self.capabilities:
             hwSlotIndex = self.capabilities["Stack | Member Ids"].split(" | ")
             for si in hwSlotIndex:

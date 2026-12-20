@@ -216,7 +216,7 @@ class Maintenance(Document):
             m_stop = dt.datetime.fromisoformat(m_stop)
         return m_start, m_stop
 
-    def event(self, stage: str, data: dict[str, Any] | None = None):
+    def event(self, stage: str, data: dict[str, Any] | None = None) -> None:
         """
         Process object-related event
         Args:
@@ -253,7 +253,7 @@ class Maintenance(Document):
         # Affected ?
         return r
 
-    def update_remote_objects(self, objects: list[dict[str, Any]]):
+    def update_remote_objects(self, objects: list[dict[str, Any]]) -> None:
         """Update remote Object"""
         r = [
             RemoteObject(model_id=o["model_id"], remote_id=o["remote_id"], name=o.get("name"))
@@ -262,7 +262,7 @@ class Maintenance(Document):
         self.remote_objects = r
         self.save()
 
-    def sync_affected(self):
+    def sync_affected(self) -> None:
         """Add Maintenance to Affected Objects"""
         m_start, m_stop = self.active_interval
         # Affected Maintenances
@@ -300,7 +300,7 @@ class Maintenance(Document):
         elif self.direct_objects or self.remote_objects:
             ManagedObject.reset_maintenance(self.id)
 
-    def ensure_jobs(self):
+    def ensure_jobs(self) -> None:
         """Ensure maintenance Job"""
         now = dt.datetime.now()
         _m_start, m_stop = self.active_interval
@@ -309,7 +309,7 @@ class Maintenance(Document):
             delay = (m_stop - now).total_seconds()
             call_later(self.MAINTENANCE_STOP_HANDLER, delay, maintenance_id=self.id)
 
-    def ensure_escalated_jobs(self):
+    def ensure_escalated_jobs(self) -> None:
         """Check maintenances jobs"""
         if not self.escalate_managed_object:
             return
@@ -344,7 +344,7 @@ class Maintenance(Document):
                 maintenance_id=self.id,
             )
 
-    def clean(self):
+    def clean(self) -> None:
         """Validate dereference"""
         if self.direct_objects:
             if any(o_elem.object is None for o_elem in self.direct_objects):
@@ -358,7 +358,7 @@ class Maintenance(Document):
                     msg = "Segment line is Empty"
                     raise ValidationError(msg) from e
 
-    def on_save(self):
+    def on_save(self) -> None:
         changed_fields = set()
         if hasattr(self, "_changed_fields"):
             changed_fields = set(self._changed_fields)
@@ -382,10 +382,10 @@ class Maintenance(Document):
         self.ensure_escalated_jobs()
         self.ensure_jobs()
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         self.remove_maintenance()
 
-    def remove_maintenance(self):
+    def remove_maintenance(self) -> None:
         Service.reset_maintenance(self.id)
         ManagedObject.reset_maintenance(self.id)
 
@@ -416,7 +416,9 @@ class Maintenance(Document):
         return affected
 
 
-def update_affected_objects(maintenance_id, start: dt.datetime, stop: dt.datetime | None = None):
+def update_affected_objects(
+    maintenance_id, start: dt.datetime, stop: dt.datetime | None = None
+) -> None:
     """
     Calculate and fill affected objects
     """
@@ -541,7 +543,7 @@ def update_affected_objects(maintenance_id, start: dt.datetime, stop: dt.datetim
     #             cursor.execute(SQL_REMOVE)
 
 
-def stop(maintenance_id):
+def stop(maintenance_id) -> None:
     rx_mail = re.compile(r"(?P<mail>[A-Za-z0-9\.\_\-]+\@[A-Za-z0-9\@\.\_\-]+)", re.MULTILINE)
     # Find Active Maintenance
     mai = Maintenance.get_by_id(maintenance_id)

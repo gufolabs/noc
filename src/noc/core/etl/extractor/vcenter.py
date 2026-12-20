@@ -89,14 +89,14 @@ class VCenterLinkExtractor(BaseExtractor):
         system: VCenterRemoteSystem,
         config=None,
         links: list[Link] | None = None,
-    ):
+    ) -> None:
         super().__init__(system)
         self.links = links or []
 
     def extract(self, incremental: bool = False, **kwargs) -> None:
         return
 
-    def extract_data(self, incremental=False):
+    def extract_data(self, incremental: bool = False) -> None:
         super().extract(incremental=incremental)
 
     def iter_data(self, *, checkpoint: str | None = None, **kwargs) -> Iterable[Link]:

@@ -220,7 +220,7 @@ class LLDPCheck(TopologyDiscoveryCheck):
         # Use algorithms from get_remote_port_by_local as last resort.
         return self.get_interface_by_local(port, object)
 
-    def register_object_unknown_neighbors(self, address, remote_object):
+    def register_object_unknown_neighbors(self, address, remote_object) -> None:
         if address == "0.0.0.0" or not remote_object.get("remote_system_name"):
             return
         self.logger.debug("Register Unknown Neighbor: %s", address)

@@ -21,8 +21,8 @@ def publish(
     partition: int | None = None,
     key: bytes | None = None,
     headers: dict[str, bytes] | None = None,
-):
-    async def wrap():
+) -> None:
+    async def wrap() -> None:
         async with MessageStreamClient() as client:
             await client.publish(
                 value=value, stream=stream, partition=partition, key=key, headers=headers

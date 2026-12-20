@@ -24,7 +24,7 @@ class LocalBackend(BaseAuthBackend):
             raise self.LoginError(t("msg-user-account-is-blocked"))
         return user.username
 
-    def change_credentials(self, user=None, old_password=None, new_password=None, **kwargs):
+    def change_credentials(self, user=None, old_password=None, new_password=None, **kwargs) -> None:
         try:
             user = User.objects.get(username=user)
         except User.DoesNotExist as e:

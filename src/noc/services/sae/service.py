@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # SAE service
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ class SAEService(BaseService):
         self.pg_pool = None
         self.pg_pool_ready = threading.Event()
 
-    def load_pools(self):
+    def load_pools(self) -> None:
         self.logger.info("Loading pools")
         for p in Pool.objects.all():
             self.pool_cache[str(p.id)] = p.name

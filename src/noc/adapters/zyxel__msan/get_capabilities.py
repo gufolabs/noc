@@ -42,7 +42,7 @@ class Script(BaseGetCapabilities[ZyxelMSANProfile]):
                 r.append(str(stack_num))
         return r
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         s = self.has_stack_snmp()
         if s:
             caps["Stack | Members"] = len(s) if len(s) >= 1 else 0

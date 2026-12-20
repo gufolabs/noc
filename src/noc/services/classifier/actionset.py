@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 #  ActionSet
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ class ActionSet:
             if a.stop_processing:
                 break
 
-    def update_rule(self, rid: str, data):
+    def update_rule(self, rid: str, data) -> None:
         """Update rule from lookup"""
         actions = []
         for d in data:
@@ -102,7 +102,7 @@ class ActionSet:
             self.logger.info("[%s] Update event actions: %s", rid, actions)
         self.actions[rid] = actions
 
-    def delete_rule(self, rid: str):
+    def delete_rule(self, rid: str) -> None:
         """Remove rule from lookup"""
         if rid in self.actions:
             del self.actions[rid]
@@ -155,7 +155,7 @@ class ActionSet:
             )
         ]
 
-    def load(self, skip_load_rules: bool = False):
+    def load(self, skip_load_rules: bool = False) -> None:
         """
         Clear rules; classifier actions are loaded from the EventClass datastream.
         """
@@ -248,7 +248,7 @@ class ActionSet:
         event: Event,
         managed_object: ManagedObject,
         handler: Callable,
-    ):
+    ) -> None:
         """Run Event Handlers"""
         try:
             handler(event, managed_object)
@@ -261,7 +261,7 @@ class ActionSet:
         resource: Any,
         handler: Callable,
         **kwargs,
-    ):
+    ) -> None:
         """Run Event Handlers"""
         try:
             handler(resource, event=event)
@@ -274,7 +274,7 @@ class ActionSet:
         event: Event,
         notification_group: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """Send Event Notification"""
         action_logger.debug("Sending status change notification")
         headers = managed_object.get_mx_message_headers(event.labels)

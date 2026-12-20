@@ -164,7 +164,7 @@ class Interface(DocumentCapsMixin, Document):
     ) -> Interface | None:
         return Interface.objects.filter(managed_object=managed_object_id, ifindex=ifindex).first()
 
-    def clean(self):
+    def clean(self) -> None:
         if self.extra_labels:
             self.labels += [
                 ll
@@ -236,7 +236,7 @@ class Interface(DocumentCapsMixin, Document):
             msg = f"{e.__doc__}: {e!s}"
             raise ValueError(msg) from e
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         # NOC modules
         from noc.fm.models.activealarm import ActiveAlarm
         from noc.sa.models.serviceinstance import ServiceInstance
@@ -314,7 +314,7 @@ class Interface(DocumentCapsMixin, Document):
             .find_one({"interfaces": self.id})
         )
 
-    def unlink(self):
+    def unlink(self) -> None:
         """
         Remove existing link.
         Raise ValueError if interface is not linked
@@ -468,7 +468,7 @@ class Interface(DocumentCapsMixin, Document):
             s += ["-", "-"]
         return "/".join(s)
 
-    def set_oper_status(self, status: bool, timestamp: dt.datetime | None = None):
+    def set_oper_status(self, status: bool, timestamp: dt.datetime | None = None) -> None:
         """
         Set current oper status
         """

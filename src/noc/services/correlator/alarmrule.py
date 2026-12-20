@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Alarm Rule
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -203,7 +203,7 @@ class AlarmRule:
             ctx=alarm.escalation_ctx,
         )
 
-    def apply_actions(self, alarm: ActiveAlarm):
+    def apply_actions(self, alarm: ActiveAlarm) -> None:
         for a in self.actions:
             if a.action == AlarmAction.HANDLER:
                 alarm.add_watch(Effect.HANDLER, key=a.key, once=True)
@@ -224,7 +224,7 @@ class AlarmRuleSet:
         self.common_rules = []
         self.alarm_class_rules: dict[str, list[AlarmRule]] = {}
 
-    def add(self, rule: CfgAlarmRule):
+    def add(self, rule: CfgAlarmRule) -> None:
         """
         Add rule to set
         """

@@ -55,7 +55,7 @@ class SNMPCredential:
         return Protocol(7)
 
     @property
-    def security_level(self):
+    def security_level(self) -> str:
         return "Community"
 
 
@@ -74,7 +74,7 @@ class SNMPv3Credential:
         return Protocol(8)
 
     @property
-    def security_level(self):
+    def security_level(self) -> str:
         if self.auth_key and self.private_key:
             return "authPriv"
         if self.auth_key:

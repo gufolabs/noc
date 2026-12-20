@@ -1,11 +1,12 @@
 # ----------------------------------------------------------------------
 # NBI API Base Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
+from typing import Any
 
 # Third-party modules
 from fastapi import APIRouter
@@ -47,13 +48,13 @@ class NBIAPI:
         a_set = set(access_header.split(","))
         return bool(cls.access_tokens_set() & a_set)
 
-    def get_routes(self):
+    def get_routes(self) -> list[dict[str, Any]]:
         """
         Returns a list of available API methods
         """
         raise NotImplementedError
 
-    def setup_routes(self):
+    def setup_routes(self) -> None:
         """
         Setup FastAPI router by adding routes
         """

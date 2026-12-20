@@ -41,7 +41,7 @@ class ZyxelMSANProfile(BaseProfile):
             return interface[4:]
         return interface
 
-    def setup_session(self, script):
+    def setup_session(self, script) -> None:
         # Useful only on IES-1000
         script.cli("home", ignore_errors=True)
 
@@ -60,7 +60,7 @@ class ZyxelMSANProfile(BaseProfile):
         except script.CLISyntaxError:
             return 1
 
-    def get_platform(self, script, slot_no, hw):
+    def get_platform(self, script, slot_no, hw) -> str:
         if slot_no == 5:
             if hw == "MSC1000G":
                 return "IES-5005"

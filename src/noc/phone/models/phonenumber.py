@@ -93,7 +93,7 @@ class PhoneNumber(Document):
     def get_by_id(cls, oid: str | ObjectId) -> PhoneNumber | None:
         return PhoneNumber.objects.filter(id=oid).first()
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         # Check number is valid integer
         self.number = clean_number(self.number or "")

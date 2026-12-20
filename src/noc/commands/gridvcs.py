@@ -91,7 +91,7 @@ class Command(BaseCommand):
         forget_parser.add_argument("--exclude-labels", help="Labels for exclude additional filter")
         forget_parser.add_argument("objects", nargs=argparse.REMAINDER, help="ManagedObject ids")
 
-    def out(self, msg):
+    def out(self, msg) -> None:
         if not self.verbose_level:
             return
         self.print(msg)
@@ -126,7 +126,7 @@ class Command(BaseCommand):
         for obj in self.progress(to_compress):
             self.compress_obj(obj)
 
-    def compress_obj(self, obj):
+    def compress_obj(self, obj) -> None:
         revs = list(self.vcs.iter_revisions(obj))
         data = [(self.vcs.get(obj, r), r) for r in revs]
         self.vcs.delete(obj)
@@ -134,7 +134,7 @@ class Command(BaseCommand):
             if cfg:
                 self.vcs.put(obj, cfg, rev.ts)
 
-    def handle_stats(self, *args, top=25, **options) -> None:
+    def handle_stats(self, *args, top: int = 25, **options) -> None:
         files = self.vcs.files
         chunks = self.vcs.chunks
         db = files.database
@@ -170,7 +170,7 @@ class Command(BaseCommand):
                 self.print(f"Object '{o}' : {int(t['size'] / 1024)} kbytes)")
 
     def handle_bucket(
-        self, min_size: int = 128000, buckets=5, detail: bool = False, *args, **options
+        self, min_size: int = 128000, buckets: int = 5, detail: bool = False, *args, **options
     ) -> None:
         r = self.get_bucket(buckets=buckets, min_size=min_size)
         for num, bucket in enumerate(r):
@@ -190,7 +190,7 @@ class Command(BaseCommand):
             else:
                 self.print("Ids: ", ",".join(str(x) for x in bucket["objects"]))
 
-    def get_bucket(self, min_size=None, buckets=5):
+    def get_bucket(self, min_size=None, buckets: int = 5):
         return self.vcs.files.aggregate(
             [
                 {"$group": {"_id": "$object", "size": {"$sum": "$length"}}},
@@ -231,8 +231,8 @@ class Command(BaseCommand):
                         self.print(f"    !!! mirror path violation for {address}")
         self.print("Done")
 
-    def _forget(self, mo, revision: str, dry_run=False):
-        def forget(f_rev):
+    def _forget(self, mo, revision: str, dry_run: bool = False) -> None:
+        def forget(f_rev) -> None:
             if dry_run:
                 # self.print(f"[{mo.name}] Forgetting revision {f_rev.id} ({f_rev.ts.isoformat()})")
                 return

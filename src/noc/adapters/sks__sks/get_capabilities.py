@@ -46,7 +46,7 @@ class Script(BaseGetCapabilities[SKSSKSProfile]):
             cmd = self.cli("show spanning-tree")
             return "No spanning tree instance exists" not in cmd
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         with suppress(self.CLISyntaxError):
             cmd = self.cli("show version", cached=True)
             s = [match.group("box_id") for match in self.rx_stack.finditer(cmd)]

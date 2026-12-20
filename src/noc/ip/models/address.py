@@ -218,7 +218,7 @@ class Address(DjangoBiSyncMixin, NOCModel):
             return a.vrf
         return None
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Override default save() method to set AFI,
         parent prefix, and check VRF group restrictions
@@ -226,7 +226,7 @@ class Address(DjangoBiSyncMixin, NOCModel):
         self.clean()
         super().save(*args, **kwargs)
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Field validation
         """
@@ -313,7 +313,7 @@ class Address(DjangoBiSyncMixin, NOCModel):
         user: Any | None = None,
         confirm: bool = True,
         reservation_id: str | None = None,
-    ):
+    ) -> None:
         """
         Set record As reserve
         Args:

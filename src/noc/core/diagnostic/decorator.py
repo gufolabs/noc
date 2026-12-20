@@ -53,7 +53,7 @@ def save_document_diagnostics(
     diagnostics: list[DiagnosticValue],
     resets: list[str] | None = None,
     dry_run: bool = False,
-):
+) -> None:
     """"""
     # Expired/Add watchers
     self.diagnostics = [DiagnosticItemDoc.from_value(d) for d in diagnostics]
@@ -70,7 +70,7 @@ def save_document_diagnostics(
     # self._reset_caches(self.id, credential=True)
 
 
-def save_model_diagnostics(self, diagnostics: list[DiagnosticItem], dry_run: bool = False):
+def save_model_diagnostics(self, diagnostics: list[DiagnosticItem], dry_run: bool = False) -> None:
     """Update Model Instance diagnostics"""
     self.diagnostics = {d.diagnostic: d.get_value().model_dump() for d in diagnostics}
     expired: list[dt.datetime] = []
@@ -123,7 +123,7 @@ def diagnostic(cls):
     return cls
 
 
-def change_state(diagnostic: str, state: str, oid: str, model_id: str = "sa.ManagedObject"):
+def change_state(diagnostic: str, state: str, oid: str, model_id: str = "sa.ManagedObject") -> None:
     """
     Defer change state
     Attrs:

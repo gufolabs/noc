@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Sync Purgatorium Job Class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,13 +12,13 @@ from noc.sa.models.objectdiscoveryrule import ObjectDiscoveryRule
 
 
 class SyncPurgatoriumJob(PeriodicJob):
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         sync_purgatorium()
 
     def can_run(self):
         return bool(ObjectDiscoveryRule.objects.filter(is_active=True).first())
 
-    def get_interval(self):
+    def get_interval(self) -> int:
         """
         Returns next repeat interval
         """

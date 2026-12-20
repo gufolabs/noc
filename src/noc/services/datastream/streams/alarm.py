@@ -61,7 +61,7 @@ class AlarmDataStream(DataStream):
         return r
 
     @classmethod
-    def _apply_managed_object(cls, alarm, r):
+    def _apply_managed_object(cls, alarm, r) -> None:
         mo = alarm.managed_object
         r["managed_object"] = {
             "id": str(mo.id),
@@ -79,17 +79,17 @@ class AlarmDataStream(DataStream):
             r["managed_object"]["remote_id"] = mo.remote_id
 
     @classmethod
-    def _apply_alarm_class(cls, alarm, r):
+    def _apply_alarm_class(cls, alarm, r) -> None:
         r["alarm_class"] = {"id": str(alarm.alarm_class.id), "name": cls.qs(alarm.alarm_class.name)}
 
     @classmethod
-    def _apply_vars(cls, alarm, r):
+    def _apply_vars(cls, alarm, r) -> None:
         r["vars"] = {}
         for k in alarm.vars:
             r["vars"][k] = alarm.vars[k]
 
     @classmethod
-    def _apply_escalation(cls, alarm, r):
+    def _apply_escalation(cls, alarm, r) -> None:
         if not alarm.escalation_tt:
             return
         mo = alarm.managed_object
@@ -106,14 +106,14 @@ class AlarmDataStream(DataStream):
             r["escalation"]["close_error"] = cls.qs(alarm.escalation_close_error)
 
     @classmethod
-    def _apply_services(cls, alarm, r):
+    def _apply_services(cls, alarm, r) -> None:
         cls._apply_direct_services(alarm, r)
         cls._apply_total_services(alarm, r)
         cls._apply_direct_subscribers(alarm, r)
         cls._apply_total_subscribers(alarm, r)
 
     @classmethod
-    def _apply_direct_services(cls, alarm, r):
+    def _apply_direct_services(cls, alarm, r) -> None:
         r["direct_services"] = []
         for si in alarm.direct_services:
             p = ServiceProfile.get_by_id(si.profile)
@@ -123,7 +123,7 @@ class AlarmDataStream(DataStream):
                 )
 
     @classmethod
-    def _apply_total_services(cls, alarm, r):
+    def _apply_total_services(cls, alarm, r) -> None:
         r["total_services"] = []
         for si in alarm.total_services:
             p = ServiceProfile.get_by_id(si.profile)
@@ -133,7 +133,7 @@ class AlarmDataStream(DataStream):
                 )
 
     @classmethod
-    def _apply_direct_subscribers(cls, alarm, r):
+    def _apply_direct_subscribers(cls, alarm, r) -> None:
         r["direct_subscribers"] = []
         for si in alarm.direct_subscribers:
             p = SubscriberProfile.get_by_id(si.profile)
@@ -143,7 +143,7 @@ class AlarmDataStream(DataStream):
                 )
 
     @classmethod
-    def _apply_total_subscribers(cls, alarm, r):
+    def _apply_total_subscribers(cls, alarm, r) -> None:
         r["total_subscribers"] = []
         for si in alarm.total_subscribers:
             p = SubscriberProfile.get_by_id(si.profile)

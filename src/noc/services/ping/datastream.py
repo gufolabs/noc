@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Ping DataStream client
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,11 +10,11 @@ from noc.core.datastream.client import DataStreamClient
 
 
 class PingDataStreamClient(DataStreamClient):
-    async def on_change(self, data):
+    async def on_change(self, data) -> None:
         await self.service.update_probe(data)
 
-    async def on_delete(self, data):
+    async def on_delete(self, data) -> None:
         await self.service.delete_probe(data["id"])
 
-    async def on_ready(self):
+    async def on_ready(self) -> None:
         self.service.logger.info("Initial object mappings are ready")

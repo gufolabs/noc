@@ -30,15 +30,15 @@ class InvPlugin:
         self.logger = logging.getLogger(f"{__name__.rsplit('.', 1)[0]}.{self.name}")
         self.init_plugin()
 
-    def set_app(self, app: InvApplication):
+    def set_app(self, app: InvApplication) -> None:
         pass
 
-    def add_view(self, name, func, url, method=None, access="read", validate=None):
+    def add_view(self, name, func, url, method=None, access: str = "read", validate=None) -> None:
         if method is None:
             method = ["GET"]
         self.app.add_view(name, func, url=url, method=method, access=access, validate=validate)
 
-    def init_plugin(self):
+    def init_plugin(self) -> None:
         self.add_view(
             f"api_plugin_{self.name}_data",
             self.api_get_data,

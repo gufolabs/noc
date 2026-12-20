@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Telnet CLI
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -110,7 +110,7 @@ class TelnetStream(BaseStream):
         self.iac_seq: bytes = b""
         self.out_iac_seq: list[bytes] = []
 
-    async def startup(self):
+    async def startup(self) -> None:
         if self.send_on_connect:
             self.logger.debug("Sending %r on connect", self.send_on_connect)
             await self.write(self.send_on_connect)
@@ -125,7 +125,7 @@ class TelnetStream(BaseStream):
             if data:
                 return data
 
-    async def write(self, data: bytes, raw: bool = False):
+    async def write(self, data: bytes, raw: bool = False) -> None:
         if not raw:
             data = self.escape(data)
         metrics["telnet_writes"] += 1

@@ -53,7 +53,7 @@ class ExtremeXOSProfile(BaseProfile):
         return names
 
     @staticmethod
-    def update_dict(s, d):
+    def update_dict(s, d) -> None:
         for k in d:
             if k in s:
                 s[k] += d[k]
@@ -92,7 +92,12 @@ class ExtremeXOSProfile(BaseProfile):
         return header
 
     def parse_table_struct(
-        self, v, header_start="", header_end="", table_start="=======", table_end="======="
+        self,
+        v,
+        header_start: str = "",
+        header_end: str = "",
+        table_start: str = "=======",
+        table_end: str = "=======",
     ):
         """
         Parse table with structured table format:

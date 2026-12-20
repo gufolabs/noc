@@ -67,15 +67,15 @@ class TextIndex(Document):
         return get_object(self.model, self.object)
 
     @classmethod
-    def on_update_model(cls, sender, instance, **kwargs):
+    def on_update_model(cls, sender, instance, **kwargs) -> None:
         cls.update_index(sender, instance)
 
     @classmethod
-    def on_delete_model(cls, sender, instance, **kwargs):
+    def on_delete_model(cls, sender, instance, **kwargs) -> None:
         cls.delete_index(sender, instance)
 
     @classmethod
-    def update_index(cls, sender, instance):
+    def update_index(cls, sender, instance) -> None:
         data = instance.get_index()
         if not data:
             return
@@ -98,14 +98,14 @@ class TextIndex(Document):
         )
 
     @classmethod
-    def delete_index(cls, sender, instance):
+    def delete_index(cls, sender, instance) -> None:
         model_id = get_model_id(sender)
         object_id = str(instance.id)
         logger.info("Remove FTS index for %s:%s", model_id, object_id)
         TextIndex._get_collection().delete_one({"model": model_id, "object": object_id})
 
     @classmethod
-    def search(cls, query, limit=1000):
+    def search(cls, query, limit: int = 1000):
         # Convert IP, prefixes and MAC addresses to phrases search
         query = cls.rx_phrases.sub('"\\1"', query)
         r = TextIndex._get_collection().aggregate(

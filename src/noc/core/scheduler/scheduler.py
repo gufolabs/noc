@@ -49,16 +49,16 @@ class Scheduler:
         self,
         name,
         pool=None,
-        reset_running=False,
-        max_threads=5,
-        check_time=1000,
+        reset_running: bool = False,
+        max_threads: int = 5,
+        check_time: int = 1000,
         submit_threshold=None,
         max_chunk=None,
         filter=None,
         service=None,
-        sample=0,
+        sample: int = 0,
         ignore_import_errors: bool = False,
-    ):
+    ) -> None:
         """
         Create scheduler.
 
@@ -130,7 +130,7 @@ class Scheduler:
                 self.cache = cache
             return self.cache
 
-    def run(self):
+    def run(self) -> None:
         """
         Run scheduler. Common usage
 
@@ -188,7 +188,7 @@ class Scheduler:
         else:
             self.logger.info("Failed to reset jobs")
 
-    def suspend_keys(self, keys: list[int], suspend: bool = True):
+    def suspend_keys(self, keys: list[int], suspend: bool = True) -> None:
         self.logger.debug("Suspend jobs")
         r = self.get_collection().update_many(
             self.get_query({Job.ATTR_KEY: {"$in": keys}}),
@@ -202,7 +202,7 @@ class Scheduler:
         else:
             self.logger.info("Failed to suspend jobs")
 
-    def ensure_indexes(self):
+    def ensure_indexes(self) -> None:
         """
         Create all necessary indexes
         """
@@ -276,11 +276,11 @@ class Scheduler:
         self.apply_ops()
         return n
 
-    def apply_ops(self):
+    def apply_ops(self) -> None:
         self.apply_bulk_ops()
         self.apply_cache_ops()
 
-    async def scheduler_loop(self):
+    async def scheduler_loop(self) -> None:
         """
         Primary scheduler loop
         """
@@ -458,7 +458,7 @@ class Scheduler:
                     time.sleep(to_sleep)
         return n
 
-    def apply_bulk_ops(self):
+    def apply_bulk_ops(self) -> None:
         ops = self.pending.drain()
         if not ops:
             return  # Nothing to apply
@@ -483,14 +483,14 @@ class Scheduler:
             metrics[f"{self.name}_bulk_failed"] += 1
             return
 
-    def remove_job(self, jcls, key=None):
+    def remove_job(self, jcls, key=None) -> None:
         """
         Remove job from schedule
         """
         self.logger.info("Remove job %s(%s)", jcls, key)
         self.get_collection().delete_many({Job.ATTR_CLASS: jcls, Job.ATTR_KEY: key})
 
-    def remove_job_by_id(self, jid):
+    def remove_job_by_id(self, jid) -> None:
         """
         Remove job from schedule
         """
@@ -511,10 +511,10 @@ class Scheduler:
         data=None,
         ts=None,
         delta=None,
-        keep_ts=False,
+        keep_ts: bool = False,
         max_runs=None,
         shard=None,
-    ):
+    ) -> None:
         """
         Submit new job or adjust existing one
         Args:
@@ -575,7 +575,7 @@ class Scheduler:
         context=None,
         context_version=None,
         context_key=None,
-    ):
+    ) -> None:
         """
         Reschedule job and set next run time
         Args:
@@ -600,7 +600,7 @@ class Scheduler:
         )
         self.pending.reschedule(jid, status=status, ts=ts, delta=delta, duration=duration)
 
-    def apply_cache_ops(self):
+    def apply_cache_ops(self) -> None:
         with self.cache_lock:
             cache_set_ops = self.cache_set_ops
             self.cache_set_ops = {}
@@ -615,13 +615,13 @@ class Scheduler:
                 self.logger.error("Error writing cache: %s", e)
                 metrics[f"{self.name}_cache_set_errors"] += 1
 
-    def cache_set(self, key, value, version):
+    def cache_set(self, key, value, version) -> None:
         with self.cache_lock:
             if version not in self.cache_set_ops:
                 self.cache_set_ops[version] = {}
             self.cache_set_ops[version][key] = value
 
-    def apply_metrics(self, d):
+    def apply_metrics(self, d) -> None:
         """
         Append scheduler metrics to dictionary d
         Returns:
@@ -631,7 +631,7 @@ class Scheduler:
             self.executor.apply_metrics(d)
         d.update({f"{self.name}_jobs_burst": len(self.jobs_burst)})
 
-    def shutdown(self, sync=False):
+    def shutdown(self, sync: bool = False):
         self.to_shutdown = True
         if self.executor:
             f = self.executor.shutdown(sync)

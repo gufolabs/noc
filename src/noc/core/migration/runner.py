@@ -63,7 +63,7 @@ class MigrationRunner:
                             "Repository migration %s should use sub-9000 numbering", f.name
                         )
 
-    def migrate(self):
+    def migrate(self) -> None:
         self.logger.info("Migrating")
         self.check_numbering()
         applied = self.get_history()
@@ -89,7 +89,7 @@ class MigrationRunner:
         self.convert_south_history()
         return {d["name"] for d in self.hist_coll.find({}, {"name": 1})}
 
-    def convert_south_history(self):
+    def convert_south_history(self) -> None:
         """
         Convert south_migrationhistory
         Returns:

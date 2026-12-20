@@ -404,7 +404,7 @@ class Action(Document):
             **kwargs,
         )
 
-    def execute_handler(self, obj, **kwargs):
+    def execute_handler(self, obj, **kwargs) -> None:
         """Execute handler"""
         if not self.handler:
             raise ValueError
@@ -455,7 +455,7 @@ class Action(Document):
         self,
         commands,
         username: str | None = None,
-    ):
+    ) -> None:
         """Register run command on Audit"""
 
     def execute_topology(self, topology: TopologyBase, **kwargs):
@@ -552,7 +552,7 @@ class Action(Document):
         dry_run: bool = False,
         username: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """
         Execute Action with context
 
@@ -586,7 +586,7 @@ class Action(Document):
         else:
             self.execute_actions(r, dry_run=dry_run)
 
-    def rollback(self, **kwargs):
+    def rollback(self, **kwargs) -> None:
         """Run rollback option"""
 
     def get_job_by_actions(
@@ -618,7 +618,7 @@ class Action(Document):
         actions: dict[Any, list[tuple[Action, dict[str, Any]]]],
         dry_run: bool = False,
         as_job: bool = False,
-    ):
+    ) -> None:
         """Execute actions over contexts"""
         # Execute Commands
         for mo, aas in actions.items():
@@ -645,7 +645,7 @@ class Action(Document):
         dry_run: bool = False,
         username: str | None = None,
         **kwargs,
-    ):
+    ) -> None:
         """Run actions to execute"""
         # self.execute_handler(obj, **kwargs)
         # Process
@@ -713,7 +713,7 @@ class Action(Document):
             r[str(p.name)] = v
         return r
 
-    def test(self):
+    def test(self) -> None:
         """"""
         from .actioncommands import ActionCommands
 

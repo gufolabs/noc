@@ -279,7 +279,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
             self.is_ipv6 and self.prefix == "::/0"
         )
 
-    def clean(self):
+    def clean(self) -> None:
         """
         Field validation
         """
@@ -306,7 +306,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
         if config.datastream.enable_prefix:
             yield "prefix", self.id
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         """
         Save prefix
         """
@@ -339,7 +339,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
             [self.id, self.parent.id if self.parent else None, self.prefix],
         )
 
-    def delete(self, *args, **kwargs):
+    def delete(self, *args, **kwargs) -> None:
         """
         Delete prefix
         """
@@ -357,7 +357,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
         # Finally delete
         super().delete(*args, **kwargs)
 
-    def delete_recursive(self):
+    def delete_recursive(self) -> None:
         """
         Delete prefix and all descendancies
         """
@@ -675,7 +675,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
         return f"{u:.2f}%"
 
     @staticmethod
-    def update_prefixes_usage(prefixes):
+    def update_prefixes_usage(prefixes) -> None:
         """
         Bulk calculate and update prefixes usages
         Args:
@@ -756,7 +756,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
             return False
         return not Address.objects.filter(prefix=self).count() > 0
 
-    def disable_delete_protection(self):
+    def disable_delete_protection(self) -> None:
         """
         Disable root delete protection
         """
@@ -799,7 +799,7 @@ class Prefix(DjangoBiSyncMixin, NOCModel):
         cls,
         pools: list[ResourcePool],
         domains: list[Prefix] | None = None,
-    ):
+    ) -> float:
         """"""
         return 0.0
 

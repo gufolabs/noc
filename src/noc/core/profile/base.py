@@ -813,7 +813,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
             return r
         return [self.port_splitter.join(p) for p in product(protocol_prefixes, r, repeat=1)]
 
-    def generate_prefix_list(self, name, pl):
+    def generate_prefix_list(self, name, pl) -> None:
         """
         Generate prefix list:
 
@@ -910,7 +910,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         return None
 
     @staticmethod
-    def add_script_method(script, name, method):
+    def add_script_method(script, name, method) -> None:
         f = functools.partial(method, script)
         if not hasattr(f, "__name__"):
             f.__name__ = name
@@ -947,7 +947,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         return
 
     @classmethod
-    def initialize(cls):
+    def initialize(cls) -> None:
         """
         Called once by profile loader
         """
@@ -979,7 +979,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         return cls.enable_cli_session
 
     @classmethod
-    async def send_backspaces(cls, cli, command, error_text):
+    async def send_backspaces(cls, cli, command, error_text) -> None:
         # Send backspaces to clean up previous command
         await cli.stream.write(b"\x08" * len(command))
         # Send command_submit to force prompt
@@ -987,7 +987,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         # Wait until prompt
         await cli.read_until_prompt()
 
-    def get_mml_login(self, script):
+    def get_mml_login(self, script) -> None:
         """
         Generate MML login command. .get_mml_command may be used for formatting
         Args:
@@ -1024,7 +1024,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         r += [";", "\r\n"]
         return "".join(r)
 
-    def parse_mml_header(self, header):
+    def parse_mml_header(self, header) -> None:
         """
         Parse MML response header
         Args:

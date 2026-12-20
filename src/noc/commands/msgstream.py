@@ -137,7 +137,7 @@ class Command(BaseCommand):
         *args,
         **kwargs,
     ) -> None:
-        async def create():
+        async def create() -> None:
             async with MessageStreamClient() as client:
                 await client.create_stream(
                     name=name,
@@ -148,7 +148,7 @@ class Command(BaseCommand):
         asyncio.run(create())
 
     def handle_delete_stream(self, name: str, *args, **kwargs) -> None:
-        async def delete():
+        async def delete() -> None:
             async with MessageStreamClient() as client:
                 await client.delete_stream(name)
 
@@ -162,7 +162,7 @@ class Command(BaseCommand):
         *args,
         **kwargs,
     ) -> None:
-        async def alter():
+        async def alter() -> None:
             async with MessageStreamClient() as client:
                 meta = await client.fetch_metadata(name)
                 stream_meta = meta.metadata.get(name, None)
@@ -185,7 +185,7 @@ class Command(BaseCommand):
         *args,
         **kwargs,
     ) -> None:
-        async def subscribe():
+        async def subscribe() -> None:
             async with MessageStreamClient() as client:
                 async for msg in client.subscribe(
                     stream=name,
@@ -212,7 +212,7 @@ class Command(BaseCommand):
     def handle_set_cursor(
         self, name: str, stream: str, partition: int = 0, offset: int = 0, *args, **kwargs
     ) -> None:
-        async def set_cursor():
+        async def set_cursor() -> None:
             async with MessageStreamClient() as client:
                 await client.set_cursor(
                     stream=stream, partition=partition, cursor_id=name, offset=offset
@@ -223,7 +223,7 @@ class Command(BaseCommand):
     def handle_fetch_cursor(
         self, name: str, stream: str, partition: int = 0, *args, **kwargs
     ) -> None:
-        async def fetch_cursor():
+        async def fetch_cursor() -> None:
             async with MessageStreamClient() as client:
                 cursor = await client.fetch_cursor(
                     stream=stream, partition=partition, cursor_id=name

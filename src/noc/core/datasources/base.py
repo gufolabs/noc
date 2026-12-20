@@ -463,7 +463,7 @@ class BaseDataSource:
         report_uuid: uuid.UUID | None = None,
         job_uuid: uuid.UUID | None = None,
         ts: dt.datetime | None = None,
-    ):
+    ) -> None:
         """Send DataFrame to clickhouse"""
         ts = (ts or dt.datetime.now()).replace(microsecond=0)
         ch_row = {

@@ -156,7 +156,7 @@ class AlarmJob:
         logger: logging.Logger | None = None,
         dry_run: bool = False,
         static_delay: int | None = None,
-    ):
+    ) -> None:
         self.id = job_id
         self.name = name
         self.profile = profile
@@ -321,7 +321,7 @@ class AlarmJob:
         )
         return job
 
-    def check_escalated(self):
+    def check_escalated(self) -> None:
         """Check Alarm already processed on other job"""
         if not self.is_group:
             # Non-group alarms
@@ -341,7 +341,7 @@ class AlarmJob:
                 ii.alarm = aa
                 ii.status = ItemStatus.from_alarm(aa)
 
-    def sync_items_status(self):
+    def sync_items_status(self) -> None:
         """Sync items status after Processed, Reset New Elements"""
         new_groups, groups = [], []
         for ii in self.items[1:]:
@@ -387,7 +387,7 @@ class AlarmJob:
         save_state: bool = True,
         force_end: bool = False,
         is_update: bool = False,
-    ):
+    ) -> None:
         """Main run action for job"""
         now = ts or dt.datetime.now().replace(microsecond=0)
         if not self.items:
@@ -493,7 +493,7 @@ class AlarmJob:
             # Only if save-state
             self.save_state(is_completed=is_end)
 
-    def add_action(self, action: ActionLog):
+    def add_action(self, action: ActionLog) -> None:
         """Add action to log"""
         for a in self.actions:
             if a.action == action.action and a.key == action.key:
@@ -514,7 +514,7 @@ class AlarmJob:
             return alarm, alarm.groups
         return alarm, []
 
-    def refresh_items(self, include_groups: bool = False):
+    def refresh_items(self, include_groups: bool = False) -> None:
         """Refresh Items"""
         if self.items:
             leader, items = self.alarm, [self.items[0]]
@@ -558,7 +558,7 @@ class AlarmJob:
             self.groups = groups
         self.logger.info("Refresh job items: %s, %s", items, services)
 
-    def update_item(self, alarm: ActiveAlarm, is_clear: bool = False):
+    def update_item(self, alarm: ActiveAlarm, is_clear: bool = False) -> None:
         """Update job item"""
         for i in self.items:
             if i.alarm.id == alarm.id:
@@ -830,7 +830,7 @@ class AlarmJob:
             job.refresh_items(include_groups=True)
         return job
 
-    def is_allowed_action(self, action: AlarmAction, user: User):
+    def is_allowed_action(self, action: AlarmAction, user: User) -> bool:
         """"""
         return True
 
@@ -840,7 +840,7 @@ class AlarmJob:
         user: User | None = None,
         tt_system: TTSystem | None = None,
         timestamp: dt.datetime | None = None,
-    ):
+    ) -> None:
         """Run action on Job"""
         # NOC modules
         from noc.fm.models.alarmjob import AlarmJob as AlarmJobState
@@ -882,7 +882,7 @@ class AlarmJob:
 
 
 class AlarmWatchersJob(PeriodicJob):
-    def handler(self, **kwargs):
+    def handler(self, **kwargs) -> None:
         now = dt.datetime.now().replace(microsecond=0)
         for aa in ActiveAlarm.objects.filter(wait_ts__lte=now):
             aa.touch_watch()
@@ -891,10 +891,10 @@ class AlarmWatchersJob(PeriodicJob):
             # Clean After
             # Bulk ?
 
-    def can_run(self):
+    def can_run(self) -> bool:
         return True
 
-    def get_next_timestamp(self, interval, offset=0.0, ts=None):
+    def get_next_timestamp(self, interval, offset: float = 0.0, ts=None):
         """
         Returns next repeat interval
         """
@@ -908,7 +908,9 @@ class AlarmWatchersJob(PeriodicJob):
         return next_ts
 
 
-def run_alarm_job(job_id: str, is_update: bool = False, is_clear: bool = False, *args, **kwargs):
+def run_alarm_job(
+    job_id: str, is_update: bool = False, is_clear: bool = False, *args, **kwargs
+) -> None:
     job = AlarmJob.get_by_id(job_id, is_dirty=is_update | is_clear)
     print("REQ", args, kwargs)
     if not job:
@@ -920,7 +922,7 @@ def run_alarm_job(job_id: str, is_update: bool = False, is_clear: bool = False, 
         Job.retry_after(delay=(wait_ts - dt.datetime.now()).total_seconds())
 
 
-def touch_alarm(alarm, *args, **kwargs):
+def touch_alarm(alarm, *args, **kwargs) -> None:
     a = ActiveAlarm.objects.filter(id=alarm).first()
     if not a:
         print(f"[{alarm}] Alarm is not found, skipping")

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # JSONCDAGFactory
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -21,6 +21,6 @@ class JSONCDAGFactory(ConfigCDAGFactory):
         config: str,
         cfx: FactoryCtx | None = None,
         namespace: str | None = None,
-    ):
+    ) -> None:
         cfg = GraphConfig(**orjson.loads(config))
         super().__init__(graph, cfg, cfx, namespace)

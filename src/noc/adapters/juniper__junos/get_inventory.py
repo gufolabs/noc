@@ -467,7 +467,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
             if key in name:
                 return self.TYPE_MAP.get(key), number
 
-    def add_sensor_to_chassis(self, obj_dict, sensors_dict):
+    def add_sensor_to_chassis(self, obj_dict, sensors_dict) -> None:
         if obj_dict["type"] == "CHASSIS":
             chassis_id = obj_dict.get("number")
             if sensor := sensors_dict.get(chassis_id):

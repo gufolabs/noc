@@ -27,7 +27,7 @@ class Script(GetMetricsScript):
 
     BASE_OID = "1.3.6.1.4.1.35265.1.23.1.8.1.2.1.1.1."
 
-    def get_interface_qos(self, metrics: list[MetricConfig]):
+    def get_interface_qos(self, metrics: list[MetricConfig]) -> None:
         oids = {}
         for mc in metrics:
             if not mc.ifindex:
@@ -65,7 +65,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_interface_qos_discards(self, metrics: list[MetricConfig]):
+    def get_interface_qos_discards(self, metrics: list[MetricConfig]) -> None:
         self.get_interface_qos(metrics)
 
     @metrics(
@@ -74,7 +74,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_interface_qos_octets(self, metrics: list[MetricConfig]):
+    def get_interface_qos_octets(self, metrics: list[MetricConfig]) -> None:
         self.get_interface_qos(metrics)
 
     @metrics(
@@ -83,5 +83,5 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_interface_qos_packets(self, metrics: list[MetricConfig]):
+    def get_interface_qos_packets(self, metrics: list[MetricConfig]) -> None:
         self.get_interface_qos(metrics)

@@ -204,7 +204,7 @@ class TTSystemCtx:
         assigned=None,
         suppress_tt_trace: bool = True,
         is_unavailable: bool = False,
-    ):
+    ) -> None:
         self.tt_system: BaseTTSystem = tt_system
         self.id: str | None = id
         self.timestamp: datetime | None = timestamp
@@ -239,10 +239,10 @@ class TTSystemCtx:
     def services(self):
         return [i for i in self.items if i.item == "service"]
 
-    def add_items(self, items: list[EscalationItem]):
+    def add_items(self, items: list[EscalationItem]) -> None:
         self.items += items
 
-    def get_config(self):
+    def get_config(self) -> None:
         """
 
         Returns:
@@ -281,7 +281,7 @@ class TTSystemCtx:
         )
         return self.id
 
-    def comment_tt(self, message: str):
+    def comment_tt(self, message: str) -> None:
         """
         Add document commentaries
         Returns:
@@ -298,7 +298,7 @@ class TTSystemCtx:
             )
         )
 
-    def close(self, subject: str | None = None, body: str | None = None):
+    def close(self, subject: str | None = None, body: str | None = None) -> None:
         """
         Close document in TT System
         Returns:
@@ -334,7 +334,7 @@ class TTSystemCtx:
             return None
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> bool:
         if exc_type is TemporaryTTError:
             # "temp"
             self.set_error("temp", str(exc_val))

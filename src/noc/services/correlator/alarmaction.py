@@ -55,7 +55,7 @@ class AlarmActionRunner:
         services: list[str] | None = None,
         groups: list[int] | None = None,
         dry_run: bool = False,
-    ):
+    ) -> None:
         self.items = items
         self.alarm: ActiveAlarm = items[0].alarm
         self.services: list[str] = services or []

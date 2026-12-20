@@ -133,7 +133,7 @@ class Command(BaseCommand):
     ) -> None:
         """Processed settings"""
 
-        async def runner():
+        async def runner() -> None:
             nonlocal lock
             lock = asyncio.Lock()
             async with asyncio.TaskGroup() as task_group:
@@ -181,7 +181,7 @@ class Command(BaseCommand):
         bar: progressbar.ProgressBar,
         print_out: bool = False,
         name: str = "check",
-    ):
+    ) -> None:
         """
         Scan worker
         """
@@ -465,7 +465,7 @@ class Command(BaseCommand):
             params["chassis_id"] = r[CHASSIS_OID]
         return r
 
-    def print_out(self, address: str, rtt: float, checks: list[ProtocolCheckResult]):
+    def print_out(self, address: str, rtt: float, checks: list[ProtocolCheckResult]) -> None:
         """
         Format out result
         """

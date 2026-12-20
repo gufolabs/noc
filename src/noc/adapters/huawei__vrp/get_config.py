@@ -14,7 +14,7 @@ from .profile import HuaweiVRPProfile
 class Script(BaseGetConfig[HuaweiVRPProfile]):
     name = "Huawei.VRP.get_config"
 
-    def execute_cli(self, policy="r", **kwargs) -> list[GetConfigItem] | str:
+    def execute_cli(self, policy: str = "r", **kwargs) -> list[GetConfigItem] | str:
         self.cli("undo terminal monitor", ignore_errors=True)
         assert policy in ("r", "s")
         if policy == "s":

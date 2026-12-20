@@ -111,7 +111,7 @@ class UserApplication(ExtModelApplication):
                 del x["password"]
         return r
 
-    def update_m2m(self, o, name, values):
+    def update_m2m(self, o, name, values) -> None:
         if values is None:
             return  # Do not touch
         if name == "permissions":
@@ -160,6 +160,6 @@ class UserApplication(ExtModelApplication):
             return self.response({"result": str(e.args[0]), "status": False}, self.BAD_REQUEST)
         return self.response({"result": "Password changed", "status": True}, self.OK)
 
-    def can_delete(self, user, obj=None):
+    def can_delete(self, user, obj=None) -> bool:
         """Disable 'Delete' button"""
         return False

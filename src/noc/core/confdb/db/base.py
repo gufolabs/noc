@@ -15,7 +15,7 @@ class ConfDB:
     def __init__(self) -> None:
         self.db = Node(None)
 
-    def insert(self, tokens):
+    def insert(self, tokens) -> None:
         """Put tokens to database
 
         Args:
@@ -23,7 +23,7 @@ class ConfDB:
         """
         self.db.insert(tokens)
 
-    def insert_bulk(self, iter):
+    def insert_bulk(self, iter) -> None:
         """Put tokens from iterator
 
         Args:
@@ -32,10 +32,10 @@ class ConfDB:
         for tokens in iter:
             self.insert(tokens)
 
-    def marshall(self, marshaller="tree"):
+    def marshall(self, marshaller: str = "tree"):
         mcls = marshaller_loader.get(marshaller)
         return mcls.marshall(self.db)
 
-    def unmarshall(self, data, marshaller):
+    def unmarshall(self, data, marshaller) -> None:
         mcls = marshaller_loader.get(marshaller)
         self.db = mcls.unmarshall(data)

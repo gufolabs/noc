@@ -43,7 +43,7 @@ class Command(BaseCommand):
         body: str | None = None,
         body_file: str | None = None,
         var: list[str] | None = None,
-        debug=False,
+        debug: bool = False,
         dry_run: bool = False,
         *args,
         **kwargs,

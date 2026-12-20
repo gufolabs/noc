@@ -64,7 +64,7 @@ class BioSegTrial(Document):
         target: NetworkSegment,
         attacker_object: ManagedObject | None = None,
         target_object: ManagedObject | None = None,
-        reason="manual",
+        reason: str = "manual",
     ) -> BioSegTrial | None:
         if target.id == attacker.id:
             # Not trial same

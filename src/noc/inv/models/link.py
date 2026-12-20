@@ -98,7 +98,7 @@ class Link(Document):
             for mo_id in self.linked_objects:
                 yield "managedobject", mo_id
 
-    def clean(self):
+    def clean(self) -> None:
         self.linked_objects = sorted({i.managed_object.id for i in self.interfaces})
         self.linked_segments = sorted({i.managed_object.segment.id for i in self.interfaces})
         self.type = self.get_type()
@@ -164,7 +164,7 @@ class Link(Document):
         """
         return self.other(interface)[0]
 
-    def touch(self, method=None):
+    def touch(self, method=None) -> None:
         """
         Touch last_seen
         """
@@ -186,7 +186,7 @@ class Link(Document):
     def object_links_count(cls, object):
         return Link.objects.filter(linked_objects=object.id).count()
 
-    def on_save(self):
+    def on_save(self) -> None:
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject
 
@@ -199,7 +199,7 @@ class Link(Document):
             )
             ManagedObject.update_links(self.linked_objects)
 
-    def on_delete(self):
+    def on_delete(self) -> None:
         # NOC modules
         from noc.sa.models.managedobject import ManagedObject
 
@@ -232,11 +232,11 @@ class Link(Document):
 
         return list(NetworkSegment.objects.filter(id__in=self.linked_segments))
 
-    def update_topology(self):
+    def update_topology(self) -> None:
         for mo in self.managed_objects:
             mo.update_topology()
 
-    def get_type(self):
+    def get_type(self) -> str:
         """
         Detect link type
         Returns:
@@ -259,7 +259,7 @@ class Link(Document):
             return "M"
         return "u"
 
-    def reset_label(self):
+    def reset_label(self) -> None:
         coll = Link._get_collection()
         # Check ManagedObject Link Count
         r = [

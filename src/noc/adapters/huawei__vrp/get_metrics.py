@@ -195,7 +195,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",
     )
-    def get_duplex_interface_metrics(self, metrics):
+    def get_duplex_interface_metrics(self, metrics) -> None:
         if_map = {
             m.ifindex: m.labels
             for m in metrics
@@ -213,7 +213,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # not CLI version
     )
-    def get_subscribers_metrics(self, metrics):
+    def get_subscribers_metrics(self, metrics) -> None:
         v = self.snmp.get(mib["HUAWEI-AAA-MIB::hwTotalPPPoeOnlineNum", 0])
         if v:
             self.set_metric(
@@ -249,7 +249,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # CLI version
     )
-    def get_interface_cbqos_metrics_snmp(self, metrics):
+    def get_interface_cbqos_metrics_snmp(self, metrics) -> None:
         """
         Use available SNMP Table for collecting value
         """
@@ -258,7 +258,7 @@ class Script(GetMetricsScript):
         elif self.has_capability("Huawei | OID | hwCBQoSClassifierStatisticsTable"):
             self.get_interface_cbqos_metrics_classifier_snmp(metrics)
 
-    def get_interface_cbqos_metrics_classifier_snmp(self, metrics: list[MetricConfig]):
+    def get_interface_cbqos_metrics_classifier_snmp(self, metrics: list[MetricConfig]) -> None:
         self.logger.debug("Use hwCBQoSClassifierStatisticsTable for collected metrics")
         ifaces = {m.ifindex: m for m in metrics if m.ifindex}
         direction_map = {1: "In", 2: "Out"}
@@ -298,7 +298,7 @@ class Script(GetMetricsScript):
                     service=sc.service,
                 )
 
-    def get_interface_cbqos_metrics_policy_snmp(self, metrics: list[MetricConfig]):
+    def get_interface_cbqos_metrics_policy_snmp(self, metrics: list[MetricConfig]) -> None:
         self.logger.debug("Use hwCBQoSPolicyStatisticsClassifierTable for collected metrics")
         ifaces = {m.ifindex: m for m in metrics if m.ifindex}
         direction_map = {"1": "In", "2": "Out"}
@@ -350,7 +350,7 @@ class Script(GetMetricsScript):
                     service=sc.service,
                 )
 
-    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]):
+    def collect_sla_metrics(self, metrics: list[MetricCollectorConfig]) -> None:
         # SLA Metrics
         if not self.has_capability("Huawei | NQA | Probes"):
             return
@@ -377,8 +377,8 @@ class Script(GetMetricsScript):
         self,
         metrics: list[MetricCollectorConfig],
         metric_map,
-        status_oid="NQA-MIB::nqaResultsCompletions",
-    ):
+        status_oid: str = "NQA-MIB::nqaResultsCompletions",
+    ) -> None:
         """
         Returns collected ip sla metrics in form
         probe id -> {
@@ -589,7 +589,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="S",  # not CLI version
     )
-    def get_lease_metrics(self, metrics):
+    def get_lease_metrics(self, metrics) -> None:
         # IPv4
         dhcp_pool_param = self.get_dict_dhcp_pool_name_IP_v4()
         # IPv4 Active hwIPPoolIPUsedNum  1.3.6.1.4.1.2011.6.8.1.1.1.16
@@ -740,7 +740,7 @@ class Script(GetMetricsScript):
         has_capability="Huawei | OID | hwOpticalModuleInfoTable",
         volatile=False,
     )  # SNMP version
-    def get_optical_transceiver_metrics(self, metrics: list[MetricConfig]):
+    def get_optical_transceiver_metrics(self, metrics: list[MetricConfig]) -> None:
         """
         Huawei used physical index for DOM Oids.
         For convert it to ifindex used mappings from ENTITY-MIB::entAliasMappingIdentifier table

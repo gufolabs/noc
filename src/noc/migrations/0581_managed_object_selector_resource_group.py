@@ -85,7 +85,7 @@ class ManagedObjectSelectorLabels:
         return cls._cursor
 
     @staticmethod
-    def get_match_label(category, name, op="=", matched_scope=""):
+    def get_match_label(category, name, op: str = "=", matched_scope: str = ""):
         if matched_scope:
             matched_scope += "::"
         return f"noc::{category}::{name}::{matched_scope}{op}"
@@ -289,7 +289,7 @@ class Migration(BaseMigration):
         # Sync Labels
         self.sync_labels(match_labels)
 
-    def sync_resource_group(self):
+    def sync_resource_group(self) -> None:
         rcid = bson.ObjectId()
         bulk = [
             InsertOne(
@@ -331,7 +331,7 @@ class Migration(BaseMigration):
         if bulk:
             l_coll.bulk_write(bulk)
 
-    def sync_managedobject(self):
+    def sync_managedobject(self) -> None:
         updating_object = defaultdict(set)
         for cache in self.mongo_db["noc.cache.selector"].find():
             o_id, s_id = cache["object"], cache["selector"]
@@ -352,7 +352,7 @@ class Migration(BaseMigration):
                     [rg, chunk],
                 )
 
-    def sync_labels(self, labels):
+    def sync_labels(self, labels) -> None:
         # Create labels
         bulk = []
         l_coll = self.mongo_db["labels"]

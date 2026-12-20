@@ -32,10 +32,10 @@ class Script(BaseGetCapabilities[CiscoWLCProfile]):
         r = self.cli("show cdp neighbors")
         return "% CDP is not enabled" not in r
 
-    def execute_platform_snmp(self, caps):
+    def execute_platform_snmp(self, caps) -> None:
         if self.is_air_ct:
             caps["CPE | Controller"] = True
 
-    def execute_platform_cli(self, caps):
+    def execute_platform_cli(self, caps) -> None:
         if self.is_air_ct5:
             caps["CPE | Controller"] = True

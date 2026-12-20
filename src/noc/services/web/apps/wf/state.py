@@ -36,7 +36,7 @@ class StateApplication(ExtDocApplication):
             q.pop("allowed_models")
         return super().cleaned_query(q)
 
-    def instance_to_dict(self, o, fields=None, nocustom=False):
+    def instance_to_dict(self, o, fields=None, nocustom: bool = False):
         r = super().instance_to_dict(o, fields)
         if "interaction_settings" in r:
             r["interaction_settings"] = [
