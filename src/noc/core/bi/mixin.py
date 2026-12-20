@@ -154,12 +154,18 @@ class DocumentBiSyncMixin(BiSyncMixin):
     bi_id: int = LongField(unique=True, required=True, default=new_bi_id)
 
 
-class DjangoBiSyncMixin(BiSyncMixin):
+class DjangoBiSyncMixin(BiSyncMixin, models.Model):
     """
     bi_id field support for Django models.
+
+    The mixin is an abstract model, so the field is registered in the
+    concrete model _meta.
 
     Attributes:
         bi_id: Unique, non-null BI identifier with auto-generated default
     """
 
     bi_id: int = models.BigIntegerField(unique=True, null=False, default=new_bi_id)
+
+    class Meta:
+        abstract = True
