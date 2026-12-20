@@ -233,7 +233,7 @@ class Permission(EmbeddedDocument):
     launch = BooleanField(default=False)  # Run to
 
 
-class Report(DocumentByCodeMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class Report(DocumentByNameMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "reports",
         "strict": False,
