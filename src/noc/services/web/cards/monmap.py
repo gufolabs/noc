@@ -214,8 +214,8 @@ class MonMapCard(BaseCard):
         Getting all containers from root object
         # @todo containers only with coordinates (Filter by models)
         # @todo containers only
-        # from noc.sa.models.managedobject import ManagedObject
-        # from noc.inv.models.object import Object
+        # from noc.models.managedobject import ManagedObject
+        # from noc.models.object import Object
         # If None - all objects
         """
         root = Object.get_by_id(root_id)

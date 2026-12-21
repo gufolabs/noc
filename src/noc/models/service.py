@@ -1257,7 +1257,7 @@ class Service(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCaps
         return list(services)
 
     def unbind_interface(self) -> None:
-        # from noc.inv.models.interface import Interface
+        # from noc.models.interface import Interface
         # Interface._get_collection().update_many({"service": self.id}, {"$unset": {"service": ""}})
         self._refresh_managed_object()
 

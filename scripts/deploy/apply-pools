@@ -10,7 +10,7 @@
 import yaml
 
 # NOC modules
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 from noc.core.mongo.connection import connect
 
 
