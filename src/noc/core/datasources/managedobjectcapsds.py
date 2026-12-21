@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Capabilities Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,10 +11,10 @@ from collections.abc import AsyncIterable, Iterable
 from typing import Any
 
 # NOC modules
-from noc.core.models.valuetype import ValueType
 from noc.core.validators import is_objectid
-from noc.inv.models.capability import Capability
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.capability import Capability
+from noc.models.managedobject import ManagedObject
+from noc.models.valuetype import ValueType
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

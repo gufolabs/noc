@@ -17,11 +17,11 @@ from gufo.blob.sync import open_blob
 # NOC modules
 from noc.config import config
 from noc.core.fm.event import Event
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.fm.models.mib import MIB
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.eventclass import EventClass
+from noc.models.eventclassificationrule import EventClassificationRule
+from noc.models.managedobject import ManagedObject
+from noc.models.mib import MIB
+from noc.models.profile import Profile
 from noc.services.classifier.eventconfig import EventConfig
 from noc.services.classifier.ruleset import RuleSet
 from tests.database import DatabaseInfo

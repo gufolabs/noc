@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # TTSystemStat Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,9 +13,9 @@ from collections.abc import AsyncIterable, Iterable
 
 # NOC modules
 from noc.core.clickhouse.connect import connection
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.ttsystem import TTSystem
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.ttsystem import TTSystem
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

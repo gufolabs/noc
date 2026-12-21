@@ -9,7 +9,7 @@
 import logging
 
 # NOC modules
-from noc.gis.models.geocodercache import GeocoderCache
+from noc.models.geocodercache import GeocoderCache
 
 logger = logging.getLogger("fix")
 

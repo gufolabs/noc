@@ -57,7 +57,7 @@ Here is an example of a simple card for the `Firmware` model, where an instance 
 Card File:
 
 ```python
-from noc.inv.models.firmware import Firmware
+from noc.models.firmware import Firmware
 from noc.services.web.cards.base import BaseCard
 
 

@@ -9,7 +9,7 @@
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
 from noc.core.text import ch_escape
-from noc.sa.models.cpestatus import CPEStatus
+from noc.models.cpestatus import CPEStatus
 
 
 class CPEAttributes(DictionaryModel):

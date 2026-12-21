@@ -23,8 +23,8 @@ from noc.core.mib import mib
 from noc.core.service.client import open_sync_rpc
 from noc.core.service.error import RPCError
 from noc.core.snmp.version import SNMP_v1, SNMP_v2c
-from noc.sa.models.profile import Profile
-from noc.sa.models.profilecheckrule import ProfileCheckRule
+from noc.models.profile import Profile
+from noc.models.profilecheckrule import ProfileCheckRule
 
 rules_lock = Lock()
 

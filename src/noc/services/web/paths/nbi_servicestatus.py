@@ -13,8 +13,8 @@ from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel
 
 # NOC modules
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.service import Service
+from noc.models.remotesystem import RemoteSystem
+from noc.models.service import Service
 
 from .nbi_base import API_ACCESS_HEADER, FORBIDDEN_MESSAGE, NBIAPI
 

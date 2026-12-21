@@ -31,7 +31,7 @@ class SearchMacro(BaseMacro):
     @classmethod
     def handle(cls, args, text):
         # NOC modules
-        from noc.kb.models.kbentry import KBEntry
+        from noc.models.kbentry import KBEntry
 
         # Build search criteria
         q = Q()

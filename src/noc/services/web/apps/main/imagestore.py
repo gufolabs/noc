@@ -11,7 +11,7 @@ from django.http import HttpRequest, HttpResponse
 # NOC modules
 from noc.core.i18n import t
 from noc.core.mime import _R_CONTENT_TYPE
-from noc.main.models.imagestore import ImageStore
+from noc.models.imagestore import ImageStore
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

@@ -15,8 +15,8 @@ from typing import Any, cast
 
 # NOC modules
 from noc.config import config
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.useraccess import UserAccess
 
 from .connect import ClickhouseClient, connection
 from .engines import AggregatingMergeTree, ReplacingMergeTree

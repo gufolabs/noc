@@ -1,0 +1,393 @@
+# ---------------------------------------------------------------------
+# DNSZone
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+import logging
+import re
+import time
+from contextlib import suppress
+
+# Third-party modules
+from django.contrib.postgres.fields import ArrayField
+from django.db import models
+
+# NOC modules
+from noc.config import config
+from noc.core.change.decorator import change
+from noc.core.gridvcs.manager import GridVCSField
+from noc.core.ip import IPv6
+from noc.core.model.base import NOCModel
+from noc.core.model.decorator import on_delete_check, on_init
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.rpsl import rpsl_format
+from noc.core.validators import is_ipv4, is_ipv6
+
+from .dnszoneprofile import DNSZoneProfile
+from .label import Label
+from .notificationgroup import NotificationGroup
+from .project import Project
+from .systemnotification import SystemNotification
+
+logger = logging.getLogger(__name__)
+
+# Constants
+ZONE_FORWARD = "F"
+ZONE_REVERSE_IPV4 = "4"
+ZONE_REVERSE_IPV6 = "6"
+
+
+@Label.model
+@on_init
+@change
+@on_delete_check(check=[("dns.DNSZoneRecord", "zone")])
+class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
+    """
+    DNS Zone
+
+    Attributes:
+        notification_group: Notification group to use when zone changed
+        name: Domain
+        type: Type
+        description: Description
+        is_auto_generated: Auto generated?
+        serial: Serial
+        paid_till: Paid Till
+        project: Project
+        profile: Profile
+    """
+
+    class Meta:
+        ordering = ["name"]
+        db_table = "dns_dnszone"
+        app_label = "dns"
+
+    _model_id = "dns.DNSZone"
+
+    name = models.CharField(max_length=256, unique=True)
+    type = models.CharField(
+        max_length=1,
+        null=False,
+        blank=False,
+        default=ZONE_FORWARD,
+        choices=[
+            (ZONE_FORWARD, "Forward"),
+            (ZONE_REVERSE_IPV4, "Reverse IPv4"),
+            (ZONE_REVERSE_IPV6, "Reverse IPv6"),
+        ],
+    )
+    description = models.CharField(null=True, blank=True, max_length=64)
+    project = models.ForeignKey(
+        Project,
+        null=True,
+        blank=True,
+        related_name="dnszone_set",
+        on_delete=models.CASCADE,
+    )
+    # @todo: Rename to is_provisioned
+    is_auto_generated = models.BooleanField(default=False)
+    serial = models.IntegerField(default=0)
+    profile = models.ForeignKey(DNSZoneProfile, on_delete=models.CASCADE)
+    notification_group = models.ForeignKey(
+        NotificationGroup,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+    )
+    paid_till = models.DateField(null=True, blank=True)
+    labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
+    effective_labels = ArrayField(
+        models.CharField(max_length=250), blank=True, null=True, default=list
+    )
+
+    # Managers
+    objects = models.Manager()
+    zone = GridVCSField("dnszone")
+
+    def __str__(self):
+        return self.name
+
+    def iter_changed_datastream(self, changed_fields=None):
+        if config.datastream.enable_dnszone:
+            yield "dnszone", self.id
+
+    def clean(self) -> None:
+        super().clean()
+        self.type = self.get_type_for_zone(self.name or "")
+
+    def save(self, *args, **kwargs) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def get_type_for_zone(name):
+        """
+        Zone type. One of:
+
+        * R4 - IPv4 reverse
+        * R6 - IPv6 reverse
+        * F - forward zone
+        Returns:
+            Zone type
+        """
+        nl = name.lower()
+        if nl.endswith(".in-addr.arpa"):
+            return ZONE_REVERSE_IPV4  # IPv4 reverse
+        if nl.endswith(".ip6.int") or nl.endswith(".ip6.arpa"):
+            return ZONE_REVERSE_IPV6  # IPv6 reverse
+        return ZONE_FORWARD  # Forward
+
+    rx_rzone = re.compile(r"^(\d+)\.(\d+)\.(\d+)\.in-addr.arpa$")
+
+    @property
+    def reverse_prefix(self):
+        """
+        Appropriative prefix for reverse zone
+        Returns:
+            IPv4 or IPv6 prefix
+        """
+        if self.type == ZONE_REVERSE_IPV4:
+            # Get IPv4 prefix covering reverse zone
+            n = self.name.lower()
+            if n.endswith(".in-addr.arpa"):
+                r = n[:-13].split(".")
+                r.reverse()
+                length = 4 - len(r)
+                r += ["0"] * length
+                ml = 32 - 8 * length
+                return ".".join(r) + f"/{int(ml)}"
+        elif self.type == ZONE_REVERSE_IPV6:
+            # Get IPv6 prefix covering reverse zone
+            n = self.name.lower()
+            if n.endswith(".ip6.int"):
+                n = n[:-8]
+            elif n.endswith(".ip6.arpa"):
+                n = n[:-9]
+            else:
+                msg = "Invalid IPv6 zone suffix"
+                raise Exception(msg)
+            p = n.split(".")
+            p.reverse()
+            length = len(p)
+            if length % 4:
+                p += ["0"] * (4 - length % 4)
+            r = ""
+            for i, c in enumerate(p):
+                if i and i % 4 == 0:
+                    r += ":"
+                r += c
+            if len(p) != 32:
+                r += "::"
+            prefix = r + f"/{int(length * 4)}"
+            return IPv6(prefix).normalized.prefix
+
+    @classmethod
+    def get_reverse_for_address(cls, address):
+        """
+        Return reverse zone holding address
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
+        """
+        if ":" in address:
+            return cls._get_reverse_for_ipv6_address(address)
+        return cls._get_reverse_for_ipv4_address(address)
+
+    @classmethod
+    def _get_reverse_for_ipv4_address(cls, address):
+        """
+        Get reverze zone holding IPv4 address
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
+        """
+        parts = list(reversed(address.split(".")))[1:]
+        while parts:
+            name = f"{'.'.join(parts)}.in-addr.arpa"
+            zone = DNSZone.get_by_name(name)
+            if zone:
+                return zone
+            parts.pop(0)
+        return None
+
+    @classmethod
+    def _get_reverse_for_ipv6_address(cls, address):
+        """
+        Get reverze zone holding IPv6 address
+        Args:
+            address: Address (as a string)
+        Returns:
+            DNSZone instance or None
+        """
+        # @todo: Impelement properly
+        parts = [str(x) for x in reversed(IPv6(address).iter_bits())][1:]
+        while parts:
+            for suffix in (".ip6.int", ".ip6.arpa"):
+                name = f"{'.'.join(parts)}.{suffix}"
+                zone = DNSZone.get_by_name(name)
+                if zone:
+                    return zone
+            parts.pop(0)  # Remove first par
+        return None
+
+    def get_next_serial(self):
+        """
+        Next zone serial number. Next serial is greater
+        than current one. Serial is built using current data
+        to follow common practive.
+        Returns:
+            Zone serial number
+        """
+        T = time.gmtime()
+        base = T[0] * 10000 + T[1] * 100 + T[2]
+        s_base = self.serial // 100
+        if s_base < base:
+            return base * 100  # New day
+        return self.serial + 1  # May cause future lap
+
+    def set_next_serial(self) -> None:
+        old_serial = self.serial
+        self.serial = self.get_next_serial()
+        logger.info("Zone %s serial change: %s -> %s", self.name, old_serial, self.serial)
+        # Hack to not send post_save signal
+        DNSZone.objects.filter(id=self.id).update(serial=self.serial)
+
+    @property
+    def children(self):
+        """List of next-level nested zones"""
+        length = len(self.name)
+        s = f".{self.name}"
+        return [
+            z for z in DNSZone.objects.filter(name__iendswith=s) if "." not in z.name[: -length - 1]
+        ]
+
+    @classmethod
+    def get_ns_name(cls, ns):
+        """Add missed '.' to the end of NS name, if given as FQDN"""
+        name = ns.name.strip()
+        if not is_ipv4(name) and not name.endswith("."):
+            return name + "."
+        return name
+
+    @property
+    def ns_list(self):
+        """
+        Sorted list of zone NSes. NSes are properly formatted and have '.'
+        at the end.
+        Returns:
+            List of zone NSes
+        """
+        return sorted(self.get_ns_name(ns) for ns in self.profile.authoritative_servers)
+
+    @property
+    def masters(self):
+        """
+        Sorted list of zone master NSes. NSes are properly formatted and have '.'
+        at the end.
+        Returns:
+            List of zone master NSes
+        """
+        return sorted(self.get_ns_name(ns) for ns in self.profile.masters.all())
+
+    @property
+    def slaves(self):
+        """
+        Sorted list of zone slave NSes. NSes are properly formatted and have '.'
+        at the end.
+        Returns:
+            List of zone slave NSes
+        """
+        return sorted(self.get_ns_name(ns) for ns in self.profile.slaves.all())
+
+    @property
+    def rpsl(self):
+        """
+        RPSL for reverse zone. RPSL contains domain: and nserver:
+        attributes
+        Returns:
+            RPSL
+        """
+        if self.type == ZONE_FORWARD:
+            return ""
+        # Do not generate RPSL for private reverse zones
+        if self.name.lower().endswith(".10.in-addr.arpa"):
+            return ""
+        _n1, _n2, n = self.name.lower().split(".", 2)
+        if "16.172.in-addr.arpa" <= n <= "31.172.in-addr.arpa":
+            return ""
+        _n1, n = self.name.lower().split(".", 1)
+        if n == "168.192.in-addr.arpa":
+            return ""
+        s = [f"domain: {self.name}"] + [f"nserver: {ns}" for ns in self.ns_list]
+        return rpsl_format("\n".join(s))
+
+    @classmethod
+    def get_zone(cls, name):
+        """
+        Resolve name to zone object
+        """
+
+        def get_closest(n):
+            """
+            Return closest matching zone
+            """
+            while n:
+                with suppress(DNSZone.DoesNotExist):
+                    return DNSZone.objects.get(name=n)
+                n = ".".join(n.split(".")[1:])
+            return None
+
+        if not name:
+            return None
+        if is_ipv4(name):
+            # IPv4 zone
+            n = name.split(".")
+            n.reverse()
+            return get_closest(f"{'.'.join(n[1:])}.in-addr.arpa")
+        if is_ipv6(name):
+            # IPv6 zone
+            d = IPv6(name).digits
+            d.reverse()
+            c = ".".join(d)
+            return get_closest(f"{c}.ip6.arpa") or get_closest(f"{c}.ip6.int")
+        return get_closest(name)
+
+    def get_notification_groups(self):
+        """
+        Get a list of notification groups to notify
+        about zone changes
+        """
+        if self.notification_group:
+            return [self.notification_group]
+        if self.profile.notification_group:
+            return [self.profile.notification_group]
+        ng = SystemNotification.get_notification_group("dns.change")
+        if ng:
+            return [ng]
+        return []
+
+    @property
+    def is_forward(self):
+        return self.type == ZONE_FORWARD
+
+    @property
+    def is_reverse_ipv4(self):
+        return self.type == ZONE_REVERSE_IPV4
+
+    @property
+    def is_reverse_ipv6(self):
+        return self.type == ZONE_REVERSE_IPV6
+
+    @classmethod
+    def can_set_label(cls, label):
+        return Label.get_effective_setting(label, setting="enable_dnszone")

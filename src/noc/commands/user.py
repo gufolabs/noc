@@ -10,9 +10,9 @@ import argparse
 import random
 
 # NOC modules
-from noc.aaa.models.permission import Permission
-from noc.aaa.models.user import User
 from noc.core.management.base import BaseCommand, CommandError
+from noc.models.permission import Permission
+from noc.models.user import User
 
 
 class Command(BaseCommand):

@@ -19,7 +19,7 @@ from fastapi.responses import RedirectResponse
 # NOC modules
 from noc.config import config
 from noc.core.service.base import BaseService
-from noc.main.models.customfield import CustomField
+from noc.models.customfield import CustomField
 from noc.services.web.base.site import site
 from noc.services.web.urls import set_url_patterns
 
@@ -43,7 +43,7 @@ class WebService(BaseService):
     async def on_activate(self) -> None:
         # Initialize audit trail
         # NOC modules
-        from noc.main.models.audittrail import AuditTrail
+        from noc.models.audittrail import AuditTrail
 
         AuditTrail.install()
         # Initialize site

@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # UpwardsConstraint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .base import BaseConstraint
 

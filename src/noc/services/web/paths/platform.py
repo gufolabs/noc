@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Platform REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.inv.models.platform import Platform
-from noc.main.models.label import Label
+from noc.models.label import Label
+from noc.models.platform import Platform
 
 from ..models.platform import (
     DefaultPlatformItem,

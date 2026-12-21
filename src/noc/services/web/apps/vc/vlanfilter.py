@@ -11,9 +11,9 @@ from collections import defaultdict
 # NOC modules
 from noc.core.adapters.base import IntParameter
 from noc.core.i18n import t
-from noc.main.models.label import Label
+from noc.models.label import Label
+from noc.models.vlanfilter import VLANFilter
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.vc.models.vlanfilter import VLANFilter
 
 
 class VLANFilterApplication(ExtDocApplication):

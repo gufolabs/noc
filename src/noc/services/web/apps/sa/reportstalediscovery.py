@@ -12,8 +12,8 @@ import datetime as dt
 from noc.core.dateutils import humanize_distance
 from noc.core.i18n import t
 from noc.core.scheduler.scheduler import Scheduler
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
 from noc.services.web.base.simplereport import SimpleReport
 
 

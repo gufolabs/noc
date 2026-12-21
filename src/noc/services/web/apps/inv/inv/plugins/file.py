@@ -12,9 +12,9 @@ import datetime as dt
 from django.http import HttpRequest
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectfile import ObjectFile
-from noc.main.models.mimetype import MIMEType
+from noc.models.mimetype import MIMEType
+from noc.models.object import Object
+from noc.models.objectfile import ObjectFile
 
 from .base import InvPlugin
 

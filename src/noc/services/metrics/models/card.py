@@ -28,7 +28,7 @@ from noc.core.cdag.node.metrics import MetricsNode
 from noc.core.cdag.node.probe import ProbeNode, ProbeNodeConfig
 from noc.core.cdag.node.threshold import ThresholdNode
 from noc.core.perf import metrics
-from noc.pm.models.metrictype import MetricType
+from noc.models.metrictype import MetricType
 
 from .rule import Rule
 from .target import (

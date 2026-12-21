@@ -10,8 +10,8 @@ from typing import Any
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.fm.models.ignorepattern import DATASTREAM_RULE_PREFIX, IgnorePattern
+from noc.models.eventclassificationrule import EventClassificationRule
+from noc.models.ignorepattern import DATASTREAM_RULE_PREFIX, IgnorePattern
 
 
 class CfgEventRulesDataStream(DataStream):

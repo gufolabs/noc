@@ -10,8 +10,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.mib import MIB
-from noc.fm.models.mibdata import MIBData
+from noc.models.mib import MIB
+from noc.models.mibdata import MIBData
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

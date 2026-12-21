@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.objectnotification import ObjectNotification
+from noc.models.objectnotification import ObjectNotification
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

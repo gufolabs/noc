@@ -10,8 +10,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.feature import Feature
-from noc.inv.models.object import Object
-from noc.sa.models.job import Job
+from noc.models.job import Job
+from noc.models.object import Object
 
 from .base import InvPlugin
 

@@ -21,7 +21,7 @@ from noc.core.caps.types import CapsConfig, CapsValue
 from noc.core.change.decorator import get_applied_rules, get_datastreams, get_domains
 from noc.core.change.model import ChangeField
 from noc.core.change.policy import change_tracker
-from noc.core.models.inputsources import InputSource
+from noc.models.inputsources import InputSource
 
 from .base import CapsHost, CapsMixin
 
@@ -78,7 +78,7 @@ class ModelCapsMixin(CapsMixin):
     ) -> Iterable[CapsValue]:
         """Iterate over model capabilities"""
         # NOC modules
-        from noc.inv.models.capability import Capability
+        from noc.models.capability import Capability
 
         configs = self.get_caps_config()
 

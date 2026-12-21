@@ -23,13 +23,13 @@ from noc.config import config
 from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.platform import Platform
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 from noc.services.web.base.reportdatasources.report_container import ReportContainerData
 from noc.services.web.base.reportdatasources.report_metrics import ReportInterfaceMetrics

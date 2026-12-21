@@ -10,7 +10,7 @@ import jinja2
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.actioncommands import ActionCommands
+from noc.models.actioncommands import ActionCommands
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

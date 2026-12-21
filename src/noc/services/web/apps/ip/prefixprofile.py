@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.prefixprofile import PrefixProfile
+from noc.models.prefixprofile import PrefixProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

@@ -9,7 +9,7 @@
 from pymongo.collection import Collection
 
 # NOC modules
-from noc.inv.models.discoveryid import DiscoveryID
+from noc.models.discoveryid import DiscoveryID
 
 
 def fix() -> None:

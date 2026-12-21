@@ -11,8 +11,8 @@ from dataclasses import dataclass
 
 # NOC modules
 from noc.core.svg import SVG
-from noc.inv.models.connectiontype import ConnectionType
-from noc.inv.models.objectmodel import ObjectModel, ObjectModelConnection
+from noc.models.connectiontype import ConnectionType
+from noc.models.objectmodel import ObjectModel, ObjectModelConnection
 
 from .utils import name_to_id, name_to_title, slot_to_id
 

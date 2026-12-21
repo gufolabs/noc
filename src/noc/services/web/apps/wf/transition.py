@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.transition import Transition
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.wf.models.transition import Transition
 
 
 class TransitionApplication(ExtDocApplication):

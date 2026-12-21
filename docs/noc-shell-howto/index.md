@@ -70,7 +70,7 @@ Models are located in `models` subfolders of the system components.
 To *import a model*, specify its path and name:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
+In [2]: from noc.models.managedobject import ManagedObject
 ```
 
 !!! note
@@ -84,7 +84,7 @@ A list of all system models can be found in `models.py` at the root of the syste
 To determine which framework a model uses, you can use the `is_document` function:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
+In [2]: from noc.models.managedobject import ManagedObject
 In [3]: from noc.models import is_document
 
 In [4]: is_document(ManagedObject)
@@ -98,8 +98,8 @@ Basic record operations include:
   More filter expressions are documented in the relevant `Framework` documentation:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
-In [8]: from noc.main.models.pool import Pool
+In [2]: from noc.models.managedobject import ManagedObject
+In [8]: from noc.models.pool import Pool
 
 In [11]: ManagedObject.objects.filter(name="21-166506")
 Out[11]: <QuerySet [<ManagedObject: 21-166506>]>
@@ -119,7 +119,7 @@ Out[15]: <QuerySet [<ManagedObject: 20-049475>, <ManagedObject: 21-043981>, <Man
   If the record is referenced elsewhere, a `Referred from model` error will occur:
 
 ```python
-In [8]: from noc.main.models.pool import Pool
+In [8]: from noc.models.pool import Pool
 
 In [10]: p = Pool.objects.get(name="default")
 In [14]: p.delete()
@@ -151,8 +151,8 @@ Let's start with *ManagedObject Profile*:
 ```python
 # For each profile with metrics enabled, list configured metric names by resolving metric_type IDs
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-In [12]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile
+In [12]: from noc.models.metrictype import MetricType
 In [32]: connect()
 
 In [29]: for mop in ManagedObjectProfile.objects.filter(enable_periodic_discovery_metrics=True, enable_periodic_discovery=True):
@@ -163,8 +163,8 @@ Check for missing metrics:
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [34]: metrics_check = ["CPU | Usage", "Memory | Usage"]
@@ -184,7 +184,7 @@ Now for *Interface Profile*, it’s simpler due to `EmbeddedDocument`:
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [33]: from noc.inv.models.interfaceprofile import InterfaceProfile
+In [33]: from noc.models.interfaceprofile import InterfaceProfile
 In [34]: connect()
 
 In [36]: for ip in InterfaceProfile.objects.filter(metrics__exists=True):
@@ -195,7 +195,7 @@ Check for missing metrics:
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [33]: from noc.inv.models.interfaceprofile import InterfaceProfile
+In [33]: from noc.models.interfaceprofile import InterfaceProfile
 In [34]: connect()
 
 In [35]: metrics_check = ["CPU | Usage", "Memory | Usage"]
@@ -217,8 +217,8 @@ Add a metric to *ManagedObject Profile*:
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile, ModelMetricConfigItem
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile, ModelMetricConfigItem
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [36]: mop = ManagedObjectProfile.objects.get(name="default")
@@ -231,8 +231,8 @@ Add a metric to *Interface Profile*:
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.inv.models.interfaceprofile import InterfaceProfile, InterfaceProfileMetrics
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.interfaceprofile import InterfaceProfile, InterfaceProfileMetrics
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [36]: ip = InterfaceProfile.objects.get(name="default")

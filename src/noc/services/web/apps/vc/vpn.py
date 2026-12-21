@@ -7,9 +7,9 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.vpn import VPN
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.state import StateMixin
-from noc.vc.models.vpn import VPN
 
 
 class VPNApplication(StateMixin, ExtDocApplication):

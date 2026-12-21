@@ -54,7 +54,7 @@ class BaseAuthBackend:
         **kwargs,
     ):
         # NOC modules
-        from noc.aaa.models.user import User
+        from noc.models.user import User
 
         changed = False
         try:

@@ -6,23 +6,23 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.crm.models.subscriber import Subscriber
-from noc.crm.models.supplier import Supplier
-from noc.dns.models.dnszone import DNSZone
-from noc.inv.models.interface import Interface
-from noc.inv.models.subinterface import SubInterface
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
-from noc.models_spike.project import Project
-from noc.peer.models.asn import AS
-from noc.peer.models.asset import ASSet
-from noc.peer.models.peer import Peer
-from noc.phone.models.phonenumber import PhoneNumber
-from noc.phone.models.phonerange import PhoneRange
-from noc.sa.models.managedobject import ManagedObject
-from noc.vc.models.vlan import VLAN
-from noc.vc.models.vpn import VPN
+from noc.models.asn import AS
+from noc.models.asset import ASSet
+from noc.models.dnszone import DNSZone
+from noc.models.interface import Interface
+from noc.models.ipaddress import IPAddress
+from noc.models.managedobject import ManagedObject
+from noc.models.peer import Peer
+from noc.models.phonenumber import PhoneNumber
+from noc.models.phonerange import PhoneRange
+from noc.models.prefix import Prefix
+from noc.models.project import Project
+from noc.models.subinterface import SubInterface
+from noc.models.subscriber import Subscriber
+from noc.models.supplier import Supplier
+from noc.models.vlan import VLAN
+from noc.models.vpn import VPN
+from noc.models.vrf import VRF
 
 from .base import BaseCard
 

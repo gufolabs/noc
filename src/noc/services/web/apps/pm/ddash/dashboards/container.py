@@ -13,9 +13,9 @@ from collections import defaultdict
 from mongoengine.errors import DoesNotExist
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.sensor import Sensor
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.sensor import Sensor
 
 from .jinja import JinjaDashboard
 

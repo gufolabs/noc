@@ -7,10 +7,10 @@
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.main.models.pool import Pool
-from noc.main.models.timepattern import TimePattern
-from noc.sa.models.managedobject import ManagedObject
-from noc.wf.models.state import State
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.state import State
+from noc.models.timepattern import TimePattern
 
 
 class CfgPingDataStream(DataStream):

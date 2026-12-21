@@ -9,9 +9,9 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.inv.models.networksegment import NetworkSegment as NetworkSegmentModel
-from noc.inv.models.networksegmentprofile import NetworkSegmentProfile
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment as NetworkSegmentModel
+from noc.models.networksegmentprofile import NetworkSegmentProfile
 
 from ..models.networksegment import NetworkSegment
 from .base import BaseLoader

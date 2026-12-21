@@ -13,14 +13,14 @@ from typing import Any, NamedTuple
 from noc.core.datastream.base import DataStream
 from noc.core.diagnostic.hub import SNMPTRAP_DIAG
 from noc.core.ip import IP
-from noc.main.models.label import Label
-from noc.main.models.pool import Pool
-from noc.main.models.remotesystem import RemoteSystem
-from noc.main.models.timepattern import TimePattern
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
-from noc.sa.models.service import Service
-from noc.wf.models.state import State
+from noc.models.label import Label
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.profile import Profile
+from noc.models.remotesystem import RemoteSystem
+from noc.models.service import Service
+from noc.models.state import State
+from noc.models.timepattern import TimePattern
 
 
 class Target(NamedTuple):
@@ -373,8 +373,8 @@ class CfgTrapDataStream(DataStream):
         Iterate over ManagedObject available addresses
         """
         # NOC modules
-        from noc.inv.models.interface import Interface
-        from noc.inv.models.subinterface import SubInterface
+        from noc.models.interface import Interface
+        from noc.models.subinterface import SubInterface
 
         # Get all interfaces
         if_ids = {}

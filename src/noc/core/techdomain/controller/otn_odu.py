@@ -13,10 +13,10 @@ from typing import Any
 from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.constraint.protocol import ProtocolConstraint
 from noc.core.runner.models.jobreq import JobRequest
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.endpoint import UsageItem
-from noc.inv.models.object import Object
+from noc.models.channel import Channel
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.endpoint import UsageItem
+from noc.models.object import Object
 
 from ..profile.channel import ProfileChannelController
 from .base import (

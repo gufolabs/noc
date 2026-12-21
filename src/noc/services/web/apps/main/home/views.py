@@ -15,18 +15,18 @@ from django.http import HttpRequest
 from jinja2 import Template
 
 # NOC modules
-from noc.aaa.models.permission import Permission
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.i18n import t
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.channel import Channel
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
-from noc.inv.models.techdomain import TechDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.activealarm import ActiveAlarm
+from noc.models.channel import Channel
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
+from noc.models.permission import Permission
+from noc.models.profile import Profile
+from noc.models.techdomain import TechDomain
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

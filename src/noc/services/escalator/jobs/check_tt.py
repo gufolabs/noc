@@ -14,7 +14,6 @@ import threading
 from collections import defaultdict
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
@@ -22,8 +21,9 @@ from noc.core.lock.process import ProcessLock
 from noc.core.scheduler.job import Job
 from noc.core.text import alnum_key
 from noc.core.tt.types import TTAction, TTChange
-from noc.fm.models.alarmjob import AlarmJob as AlarmJobState
-from noc.fm.models.ttsystem import TTSystem
+from noc.models.alarmjob import AlarmJob as AlarmJobState
+from noc.models.ttsystem import TTSystem
+from noc.models.user import User
 from noc.services.correlator.alarmjob import AlarmJob
 
 RETRY_TIMEOUT = config.escalator.retry_timeout

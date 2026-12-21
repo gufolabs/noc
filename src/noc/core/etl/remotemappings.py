@@ -15,8 +15,8 @@ from typing import Any
 from jinja2 import Template
 
 # NOC modules
-from noc.core.models.inputsources import InputSource
 from noc.models import is_document
+from noc.models.inputsources import InputSource
 
 logger = logging.getLogger(__name__)
 DEFAULT_SOURCE = InputSource.UNKNOWN.value
@@ -96,7 +96,7 @@ class RemoteMappingValue:
 def iter_model_mappings(self) -> Iterable[RemoteMappingValue]:
     """Iterate mapping over Django Model"""
     # NOC modules
-    from noc.main.models.remotesystem import RemoteSystem
+    from noc.models.remotesystem import RemoteSystem
 
     remote_system = getattr(self, "remote_system", None)
     for m in self.mappings or []:
@@ -157,7 +157,7 @@ def iter_document_mappings(self) -> Iterable[RemoteMappingValue]:
 def save_document_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False) -> None:
     """"""
     # NOC modules
-    from noc.main.models.remotemappingsitem import RemoteMappingItem
+    from noc.models.remotemappingsitem import RemoteMappingItem
 
     self.mappings = [
         RemoteMappingItem(

@@ -9,8 +9,8 @@
 from typing import Any
 
 # NOC modules
-from noc.inv.models.object import Object as ObjectM
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object as ObjectM
+from noc.models.objectmodel import ObjectModel
 
 from ..models.object import Object
 from .base import BaseLoader

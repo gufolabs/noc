@@ -13,10 +13,10 @@ import logging
 from bson import ObjectId
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.ttsystem import TTSystem
-from noc.main.models.notificationgroup import NotificationGroup
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmclass import AlarmClass
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.ttsystem import TTSystem
 
 logger = logging.getLogger(__name__)
 

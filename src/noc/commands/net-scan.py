@@ -281,7 +281,7 @@ class Command(BaseCommand):
             return int(pool)
 
         # NOC modules
-        from noc.main.models.pool import Pool
+        from noc.models.pool import Pool
 
         connect()
 
@@ -344,7 +344,7 @@ class Command(BaseCommand):
     def iter_address_rule(self, rule: str) -> Iterable[IP]:
         """Iterate over addresses set on rules"""
         # NOC modules
-        from noc.sa.models.objectdiscoveryrule import ObjectDiscoveryRule
+        from noc.models.objectdiscoveryrule import ObjectDiscoveryRule
 
         connect()
         rule = ObjectDiscoveryRule.objects.get(name=rule)
@@ -362,7 +362,7 @@ class Command(BaseCommand):
     def iter_address_scan(cls) -> Iterable[IP]:
         """Iterate over addresses set by IP Scan IPAM flag"""
         # NOC modules
-        from noc.ip.models.prefix import Prefix, PrefixProfile
+        from noc.models.prefix import Prefix, PrefixProfile
 
         connect()
         profiles = PrefixProfile.objects.filter(enable_ip_ping_discovery=True)

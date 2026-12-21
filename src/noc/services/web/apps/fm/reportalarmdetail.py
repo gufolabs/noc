@@ -20,8 +20,8 @@ from noc.core.adapters.base import IntParameter, ObjectIdParameter, StringParame
 from noc.core.comp import smart_bytes
 from noc.core.datasources.base import BaseDataSource, data_source_loader
 from noc.core.i18n import t
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

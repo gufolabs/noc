@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.adapters.base import ColorParameter
 from noc.core.i18n import t
-from noc.pm.models.measurementunits import MeasurementUnits
+from noc.models.measurementunits import MeasurementUnits
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

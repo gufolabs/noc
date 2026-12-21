@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.mib import MIBData
+from noc.models.mib import MIBData
 from noc.services.web.base.simplereport import SimpleReport
 
 

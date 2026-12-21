@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.organisation import Organisation
+from noc.models.organisation import Organisation
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

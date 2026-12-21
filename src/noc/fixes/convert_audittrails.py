@@ -16,9 +16,9 @@ import orjson
 # NOC modules
 from noc.config import config
 from noc.core.service.pub import publish
-from noc.main.models.audittrail import AuditTrail
 from noc.models import get_model
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.audittrail import AuditTrail
+from noc.models.managedobject import ManagedObject
 
 CHUNK = 70
 

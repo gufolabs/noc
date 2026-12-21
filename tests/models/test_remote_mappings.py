@@ -11,7 +11,7 @@ import pytest
 
 # NOC modules
 from noc.core.etl.remotemappings import mappings
-from noc.main.models.remotesystem import RemoteSystem
+from noc.models.remotesystem import RemoteSystem
 
 
 @mappings

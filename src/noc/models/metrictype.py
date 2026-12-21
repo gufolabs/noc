@@ -1,0 +1,404 @@
+# ---------------------------------------------------------------------
+# MetricType model
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+from collections.abc import Callable
+from pathlib import Path
+from threading import Lock
+from typing import Any, ClassVar
+
+# Third-party modules
+import cachetools
+from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.errors import ValidationError
+from mongoengine.fields import (
+    BooleanField,
+    EmbeddedDocumentListField,
+    ListField,
+    ReferenceField,
+    StringField,
+    UUIDField,
+)
+from mongoengine.queryset.base import NULLIFY
+
+# NOC modules
+# NOC Modules
+from noc.config import config
+from noc.core.cdag.node.composeprobe import ComposeProbeNodeConfig
+from noc.core.cdag.node.probe import ProbeNodeConfig
+from noc.core.change.decorator import change
+from noc.core.collection.config import CollectionConfig
+from noc.core.defer import call_later
+from noc.core.expr import get_vars
+from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.mongo.fields import PlainReferenceField
+from noc.core.path import safe_json_path
+from noc.core.prettyjson import to_json
+
+from .capability import Capability
+from .measurementunits import MeasurementUnits
+from .metricscope import MetricScope
+from .scale import Scale
+
+id_lock = Lock()
+
+
+class CollectorMappingItem(EmbeddedDocument):
+    meta = {"strict": False}
+
+    sender = StringField(choices=["zabbix", "noc_agent", "any"], default="any")
+    collector = StringField()
+    field = StringField()
+    aliases = ListField(StringField())
+    allow_partial_match = BooleanField(default=False)
+    in_labels = ListField(StringField())
+    unit = PlainReferenceField(MeasurementUnits)
+
+    def __str__(self):
+        return f"{self.collector}.{self.field}"
+
+    def json_data(self) -> dict[str, Any]:
+        r = {
+            "sender": self.sender,
+            "collector": self.collector,
+            "field": self.field,
+            "allow_partial_match": self.allow_partial_match,
+        }
+        if self.aliases:
+            r["aliases"] = list(self.aliases)
+        if self.in_labels:
+            r["in_labels"] = list(self.in_labels)
+        if self.unit:
+            r["unit__code"] = self.unit.code
+        return r
+
+    def get_config(self):
+        return {
+            "sender": self.sender,
+            "collector": self.collector,
+            "field": self.field,
+            "allow_partial_match": self.allow_partial_match,
+            "aliases": list(self.aliases or []),
+            "labels": list(self.in_labels or []),
+            "unit": self.unit.code if self.unit else None,
+        }
+
+
+@on_save
+@change
+@on_delete_check(
+    check=[
+        ("sa.ManagedObjectProfile", "metrics__metric_type"),
+        ("inv.InterfaceProfile", "metrics__metric_type"),
+        ("inv.SensorProfile", "metric_type"),
+        ("sla.SLAProfile", "metrics__metric_type"),
+        ("pm.MetricAction", "compose_inputs__metric_type"),
+        ("pm.MetricAction", "compose_metric_type"),
+    ]
+)
+class MetricType(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
+    _model_id = "pm.MetricType"
+    _name_cache_maxsize: ClassVar[int] = 200
+    _name_cache_ttl: ClassVar[int] = 300
+    _id_cache_maxsize: ClassVar[int] = 200
+    _id_cache_ttl: ClassVar[int] = 300
+    meta = {
+        "collection": "metrictypes",
+        "strict": False,
+        "auto_create_index": False,
+    }
+
+    _json_collection = CollectionConfig(
+        name="pm.metrictypes",
+        depends_on=["pm.metricscopes"],
+        unique_fields=["name"],
+    )
+
+    # Metric type name, i.e. Interface | Load | In
+    name = StringField(unique=True, required=True)
+    # Global ID
+    uuid = UUIDField(binary=True)
+    # Metric scope reference
+    scope: MetricScope = PlainReferenceField(MetricScope)
+    # Database field name
+    field_name = StringField()
+    # Database field type
+    field_type = StringField(
+        choices=[
+            ("UInt8", "UInt8"),
+            ("Int8", "Int8"),
+            ("UInt16", "UInt16"),
+            ("Int16", "Int16"),
+            ("UInt32", "UInt32"),
+            ("Int32", "Int32"),
+            ("UInt64", "UInt64"),
+            ("Int64", "Int64"),
+            ("Float32", "Float32"),
+            ("Float64", "Float64"),
+            ("String", "String"),
+        ]
+    )
+    # Text description
+    description = StringField(required=False)
+    # Measurement units
+    units = PlainReferenceField(
+        MeasurementUnits, default=MeasurementUnits.get_default_measurement_units
+    )
+    # Scale
+    scale: Scale = PlainReferenceField(Scale, default=Scale.get_default_scale)
+    # Metric is delta scale
+    is_delta = BooleanField(default=False)
+    # Measure name, like 'kbit/s'
+    # Compatible to Grafana
+    measure = StringField()
+    # Compose expression
+    compose_inputs = ListField(ReferenceField("self", reverse_delete_rule=NULLIFY))
+    compose_expression = StringField()
+    # Remote Mappings
+    collector_mappings = EmbeddedDocumentListField(CollectorMappingItem)
+    # Optional required capability
+    required_capability = PlainReferenceField(Capability)
+    _field_cache = cachetools.TTLCache(maxsize=200, ttl=300)
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def is_compose(self) -> bool:
+        return bool(self.compose_expression)
+
+    @property
+    def json_data(self) -> dict[str, Any]:
+        r = {
+            "name": self.name,
+            "$collection": self._json_collection.name,
+            "uuid": self.uuid,
+            "scope__name": self.scope.name,
+            "field_name": self.field_name,
+            "field_type": self.field_type,
+            "description": self.description,
+            "measure": self.measure,
+            "units__code": self.units.code,
+            "scale__code": self.scale.code,
+        }
+        if self.collector_mappings:
+            r["collector_mappings"] = [m.json_data() for m in self.collector_mappings]
+        if self.required_capability:
+            r["required_capability__name"] = self.required_capability.name
+        if self.compose_expression:
+            r["compose_expression"] = self.compose_expression
+            r["compose_inputs__name"] = [mt.name for mt in self.compose_inputs]
+        if self.is_delta:
+            r["is_delta"] = self.is_delta
+        return r
+
+    def clean(self) -> None:
+        if self.compose_inputs and self in self.compose_inputs:
+            raise ValidationError({"compose_inputs": "Not allowed same in Compose Metrics"})
+        if self.compose_expression:
+            try:
+                metric_fields = get_vars(self.compose_expression)
+            except (SyntaxError, AttributeError) as e:
+                raise ValidationError({"compose_expression": str(e)}) from e
+            for m_f in metric_fields:
+                mt = MetricType.get_by_field_name(m_f)
+                if m_f == "time_delta":
+                    continue
+                if not mt or mt not in self.compose_inputs:
+                    raise ValidationError(
+                        {"compose_expression": f"Unknown variable {m_f} on expression"}
+                    )
+
+    def to_json(self) -> str:
+        return to_json(
+            self.json_data,
+            order=[
+                "name",
+                "$collection",
+                "uuid",
+                "scope__name",
+                "field_name",
+                "field_type",
+                "description",
+                "measure",
+                "units__code",
+                "scale__code",
+                "agent_mappings",
+                "collector_mappings",
+                "required_capability__name",
+            ],
+        )
+
+    def get_json_path(self) -> Path:
+        return safe_json_path(self.name)
+
+    @classmethod
+    @cachetools.cached(_field_cache, lock=id_lock)
+    def get_by_field_name(cls, fname, scope: str | None = None) -> MetricType | None:
+        if scope:
+            scope = MetricScope.get_by_table_name(scope)
+            return MetricType.objects.filter(field_name=fname, scope=scope).first()
+        return MetricType.objects.filter(field_name=fname).first()
+
+    @property
+    def probe_config(self) -> ProbeNodeConfig:
+        if self.is_compose:
+            return ComposeProbeNodeConfig(
+                unit=(self.units.code or "1") if self.units else "1",
+                is_delta=self.is_delta,
+                expression=self.compose_expression,
+            )
+        if self.units:
+            return ProbeNodeConfig(
+                unit=self.units.code,
+                scale=self.scale.code if self.scale else "1",
+                is_delta=self.is_delta,
+            )
+        return ProbeNodeConfig(
+            unit="1",
+            scale=self.scale.code if self.scale else "1",
+            is_delta=self.is_delta,
+        )
+
+    def on_save(self) -> None:
+        call_later(
+            "noc.core.clickhouse.ensure.ensure_all_pm_scopes", scheduler="scheduler", delay=30
+        )
+
+    def clean_value(self, value):
+        return getattr(self, f"clean_{self.field_type}")(value)
+
+    def get_cleaner(self) -> Callable:
+        return getattr(self, f"clean_{self.field_type}", None)
+
+    @staticmethod
+    def clean_UInt8(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < 0 or v > 255:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_Int8(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < -127 or v > 127:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_UInt16(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < 0 or v > 65535:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_Int16(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < -32767 or v > 32767:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_UInt32(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < 0 or v > 4294967295:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_Int32(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < -2147483647 or v > 2147483647:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_UInt64(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < 0 or v > 18446744073709551615:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_Int64(value) -> int:
+        try:
+            v = int(value)
+        except ValueError:
+            raise
+        if v < -9223372036854775807 or v > 9223372036854775807:
+            msg = "Value out of range"
+            raise ValueError(msg)
+        return v
+
+    @staticmethod
+    def clean_Float32(value) -> float:
+        return float(value)
+
+    @staticmethod
+    def clean_Float64(value) -> float:
+        return float(value)
+
+    @staticmethod
+    def clean_String(value) -> str:
+        return str(value)
+
+    def iter_changed_datastream(self, changed_fields=None):
+        if config.datastream.enable_cfgmetrics:
+            yield "cfgmetrics", self.id
+
+    @classmethod
+    def get_config(cls, metric_type: MetricType):
+        """Create config for Services"""
+        rules = []
+        for num, cm in enumerate(metric_type.collector_mappings):
+            cfg = cm.get_config()
+            cfg["preference"] = num
+            rules.append(cfg)
+        return {
+            "id": str(metric_type.id),
+            "table": metric_type.scope.table_name,
+            "field": metric_type.field_name,
+            "rules": rules,
+        }

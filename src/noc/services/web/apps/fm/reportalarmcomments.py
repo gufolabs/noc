@@ -22,12 +22,12 @@ from django.http import HttpRequest, HttpResponse
 from noc.core.adapters.base import StringParameter
 from noc.core.comp import smart_text
 from noc.core.i18n import t
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.activealarm import ActiveAlarm
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.alarmclass import AlarmClass
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.useraccess import UserAccess
 
 # from pymongo import ReadPreference
 from noc.services.web.base.extapplication import ExtApplication, api

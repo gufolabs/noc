@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.scheduler.periodicjob import PeriodicJob
-from noc.main.models.crontab import CronTab
+from noc.models.crontab import CronTab
 
 
 class CronJob(PeriodicJob):

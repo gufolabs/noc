@@ -24,18 +24,18 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.text import str_dict
-from noc.inv.models.cpe import CPE
-from noc.inv.models.error import ConnectionError
-from noc.inv.models.modelinterface import ModelDataError, ModelInterface
-from noc.inv.models.modelmapping import ModelMapping
-from noc.inv.models.object import Object, ObjectAttr
-from noc.inv.models.objectmodel import ConnectionRule, ContainerType, Crossing, ObjectModel
-from noc.inv.models.sensor import Sensor
-from noc.inv.models.sensorprofile import SensorProfile
-from noc.inv.models.unknownmodel import UnknownModel
-from noc.inv.models.vendor import Vendor
-from noc.main.models.label import Label
-from noc.pm.models.measurementunits import DEFAULT_UNITS_NAME, MeasurementUnits
+from noc.inv.error import ConnectionError
+from noc.models.cpe import CPE
+from noc.models.label import Label
+from noc.models.measurementunits import DEFAULT_UNITS_NAME, MeasurementUnits
+from noc.models.modelinterface import ModelDataError, ModelInterface
+from noc.models.modelmapping import ModelMapping
+from noc.models.object import Object, ObjectAttr
+from noc.models.objectmodel import ConnectionRule, ContainerType, Crossing, ObjectModel
+from noc.models.sensor import Sensor
+from noc.models.sensorprofile import SensorProfile
+from noc.models.unknownmodel import UnknownModel
+from noc.models.vendor import Vendor
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 # Class-level cache locks shared across all AssetCheck instances

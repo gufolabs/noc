@@ -7,9 +7,9 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.state import InteractionSetting, State
+from noc.models.workflow import Workflow
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.wf.models.state import InteractionSetting, State
-from noc.wf.models.workflow import Workflow
 
 
 class StateApplication(ExtDocApplication):

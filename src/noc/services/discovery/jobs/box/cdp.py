@@ -13,7 +13,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.validators import is_ipv4, is_mac
-from noc.inv.models.interface import Interface
+from noc.models.interface import Interface
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 

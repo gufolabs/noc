@@ -1,18 +1,18 @@
 # ----------------------------------------------------------------------
 # MetaApplicator
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.core.matcher import match
 from noc.core.script.scheme import PROTOCOLS
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.administrativedomain import AdministrativeDomain
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseApplicator
 

@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.gis.models.division import Division
-from noc.gis.models.street import Street
+from noc.models.division import Division
+from noc.models.street import Street
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

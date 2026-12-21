@@ -24,13 +24,13 @@ from fastapi.exceptions import HTTPException
 from pydantic import TypeAdapter
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.clickhouse.connect import connection
 from noc.core.clickhouse.error import ClickhouseError
 from noc.core.service.deps.user import get_current_user
 from noc.core.service.loader import get_service
 from noc.models import get_model
-from noc.pm.models.metrictype import MetricType
+from noc.models.metrictype import MetricType
+from noc.models.user import User
 
 from .models.jsonds import (
     Annotation,

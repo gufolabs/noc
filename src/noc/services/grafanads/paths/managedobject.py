@@ -15,14 +15,14 @@ from fastapi import APIRouter
 from fastapi.exceptions import HTTPException
 
 # NOC modules
-from noc.aaa.models.user import User
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.inv.models.interface import Interface
 from noc.models import get_model
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmclass import AlarmClass
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
 
 from ..jsonds import JsonDSAPI
 from ..models.jsonds import AnnotationSection

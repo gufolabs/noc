@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # configrevisions API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel  # constr, validator
 
 # NOC modules
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .nbi_base import API_ACCESS_HEADER, FORBIDDEN_MESSAGE, NBIAPI
 

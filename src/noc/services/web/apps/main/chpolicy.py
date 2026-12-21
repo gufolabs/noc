@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
-from noc.main.models.chpolicy import CHPolicy
+from noc.models.chpolicy import CHPolicy
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

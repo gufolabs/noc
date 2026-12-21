@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Link loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.extnrilink import ExtNRILink
+from noc.models.extnrilink import ExtNRILink
 
 from ..models.link import Link
 from .base import BaseLoader

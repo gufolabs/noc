@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Discovery ID Cache Poison Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,11 +12,11 @@ from collections.abc import AsyncIterable, Iterable
 # NOC modules
 from noc.core.i18n import t
 from noc.core.mac import MAC
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.macblacklist import MACBlacklist
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.discoveryid import DiscoveryID
+from noc.models.macblacklist import MACBlacklist
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.profile import Profile
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

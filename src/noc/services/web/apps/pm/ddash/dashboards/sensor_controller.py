@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Sensor Controller's dynamic dashboard
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,8 +10,8 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.pm.models.metrictype import MetricType
+from noc.models.interface import Interface
+from noc.models.metrictype import MetricType
 
 from .mo import MODashboard
 

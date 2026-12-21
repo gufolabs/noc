@@ -17,9 +17,9 @@ from noc.core.adapters.base import DocumentParameter, ListOfParameter
 from noc.core.facade.template import get_facade_template, is_valid_model_for_template
 from noc.core.i18n import t
 from noc.core.prettyjson import to_json
-from noc.inv.models.modelinterface import ModelInterface
-from noc.inv.models.objectmodel import ContainerType, ObjectModel, ProtocolVariantItem
-from noc.inv.models.protocol import ProtocolVariant
+from noc.models.modelinterface import ModelInterface
+from noc.models.objectmodel import ContainerType, ObjectModel, ProtocolVariantItem
+from noc.models.protocol import ProtocolVariant
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 

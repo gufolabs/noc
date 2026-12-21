@@ -10,10 +10,9 @@ from django.db.models import signals as django_signals
 from mongoengine import signals as mongo_signals
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
-
 # NOC models
 from noc.models import is_document
+from noc.models.resourcegroup import ResourceGroup
 
 
 def _apply_dynamic_service_groups(obj):

@@ -13,8 +13,8 @@ from noc.core.feature import Feature
 from noc.core.i18n import t
 from noc.core.resource import resource_label
 from noc.core.techdomain.mapper.base import mapper_loader
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import ConstraintItem, Endpoint, UsageItem
+from noc.models.channel import Channel
+from noc.models.endpoint import ConstraintItem, Endpoint, UsageItem
 from noc.services.web.base.docinline import DocInline
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 

@@ -16,9 +16,9 @@ from pymongo.errors import BulkWriteError
 from noc.core.etl.portmapper.base import portmapper_loader
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.inv.models.extnrilink import ExtNRILink
-from noc.inv.models.interface import Interface
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.extnrilink import ExtNRILink
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
 
 
 class Command(BaseCommand):

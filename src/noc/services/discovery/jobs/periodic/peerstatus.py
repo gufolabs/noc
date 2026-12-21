@@ -10,8 +10,8 @@ import datetime as dt
 
 # NOC modules
 from noc.core.bgp import BGPState
-from noc.peer.models.peer import Peer
-from noc.peer.models.peerprofile import PeerProfile
+from noc.models.peer import Peer
+from noc.models.peerprofile import PeerProfile
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

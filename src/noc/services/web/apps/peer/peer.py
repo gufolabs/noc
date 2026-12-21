@@ -13,7 +13,7 @@ from noc.core.adapters.base import ListOfParameter, ModelParameter
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import is_prefix
-from noc.peer.models.peer import Peer
+from noc.models.peer import Peer
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.mixins.state import StateMixin
 from noc.services.web.base.repoinline import RepoInline

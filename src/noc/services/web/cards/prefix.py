@@ -6,8 +6,8 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
+from noc.models.ipaddress import IPAddress
+from noc.models.prefix import Prefix
 
 from .base import BaseCard
 

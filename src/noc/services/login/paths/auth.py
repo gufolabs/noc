@@ -17,9 +17,9 @@ from fastapi import APIRouter, Cookie, Depends, Header, Request
 from fastapi.responses import JSONResponse
 
 # NOC modules
-from noc.aaa.models.apikey import APIKey
 from noc.config import config
 from noc.core.service.deps.service import get_service
+from noc.models.apikey import APIKey
 from noc.services.login.service import LoginService
 
 from ..auth import (

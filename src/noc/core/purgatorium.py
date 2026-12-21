@@ -244,8 +244,8 @@ def iter_discovered_object(
     """Iter Discovered Data by query"""
     # NOC modules
     from noc.core.clickhouse.connect import connection
-    from noc.inv.models.resourcegroup import ResourceGroup
-    from noc.main.models.remotesystem import RemoteSystem
+    from noc.models.remotesystem import RemoteSystem
+    from noc.models.resourcegroup import ResourceGroup
 
     ch = connection()
     if not from_ts:

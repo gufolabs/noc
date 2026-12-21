@@ -10,7 +10,7 @@ from typing import Any
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.pm.models.metrictype import MetricType
+from noc.models.metrictype import MetricType
 
 
 class CfgMetricsCollectorDataStream(DataStream):

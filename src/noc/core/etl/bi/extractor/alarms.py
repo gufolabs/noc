@@ -9,16 +9,16 @@
 import datetime as dt
 
 # NOC modules
-from noc.bi.models.alarms import Alarms
 from noc.config import config
 from noc.core.dateutils import hits_in_range
 from noc.core.etl.bi.stream import Stream
-from noc.crm.models.subscriberprofile import SubscriberProfile
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.reboot import Reboot
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.serviceprofile import ServiceProfile
+from noc.models.alarmclass import AlarmClass
+from noc.models.alarms import Alarms
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.reboot import Reboot
+from noc.models.serviceprofile import ServiceProfile
+from noc.models.subscriberprofile import SubscriberProfile
 
 from .archive import ArchivingExtractor
 

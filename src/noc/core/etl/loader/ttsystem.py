@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # TTSystem loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.fm.models.ttsystem import TTSystem as TTSystemModel
+from noc.models.ttsystem import TTSystem as TTSystemModel
 
 from ..models.ttsystem import TTSystem
 from .base import BaseLoader

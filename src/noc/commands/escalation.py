@@ -14,13 +14,13 @@ import time
 from noc.core.defer import call_later
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.crm.models.subscriberprofile import SubscriberProfile
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmescalation import AlarmEscalation
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.utils import get_alarm
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.serviceprofile import ServiceProfile
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmescalation import AlarmEscalation
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.serviceprofile import ServiceProfile
+from noc.models.subscriberprofile import SubscriberProfile
+from noc.models.utils import get_alarm
 
 
 class Command(BaseCommand):

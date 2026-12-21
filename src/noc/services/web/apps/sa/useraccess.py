@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.useraccess import UserAccess
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

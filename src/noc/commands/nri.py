@@ -13,8 +13,8 @@ from noc.core.etl.portmapper.base import portmapper_loader
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.text import alnum_key, format_table
-from noc.inv.models.interface import Interface
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.interface import Interface
+from noc.models.resourcegroup import ResourceGroup
 
 
 class Command(BaseCommand):

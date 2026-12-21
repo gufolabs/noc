@@ -164,7 +164,7 @@ class Command(BaseCommand):
                 o = self.clean_id(t["_id"])
                 if self.repo == "config":
                     # NOC modules
-                    from noc.sa.models.managedobject import ManagedObject
+                    from noc.models.managedobject import ManagedObject
 
                     o = ManagedObject.objects.get(id=o)
                 self.print(f"Object '{o}' : {int(t['size'] / 1024)} kbytes)")
@@ -183,7 +183,7 @@ class Command(BaseCommand):
                 for o in bucket["objects"]:
                     if self.repo == "config":
                         # NOC modules
-                        from noc.sa.models.managedobject import ManagedObject
+                        from noc.models.managedobject import ManagedObject
 
                         o = ManagedObject.objects.get(id=o)
                     self.print(f"Object:  {o}")
@@ -209,8 +209,8 @@ class Command(BaseCommand):
         self, split: bool = False, path: str = "/tmp/cfg_mirror", *args, **options
     ) -> None:
         # NOC modules
-        from noc.main.models.pool import Pool
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
+        from noc.models.pool import Pool
 
         mirror = os.path.realpath(path)
         self.print(f"Mirroring to {path}")
@@ -277,7 +277,7 @@ class Command(BaseCommand):
         **options,
     ) -> None:
         # NOC modules
-        from noc.inv.models.resourcegroup import ResourceGroup
+        from noc.models.resourcegroup import ResourceGroup
 
         if not before_days and not before_revision:
             self.die("Revision or before days is not set")

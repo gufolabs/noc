@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.span import Span
-from noc.peer.models.asn import AS
+from noc.models.asn import AS
 
 from ..base import MODiscoveryJob
 from .prefix import PrefixCheck

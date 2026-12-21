@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.asn import AS
+from noc.models.asn import AS
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.repoinline import RepoInline
 

@@ -13,7 +13,7 @@ import time
 # NOC modules
 from noc.core.pm.utils import get_interface_metrics
 from noc.core.validators import is_float
-from noc.inv.models.interface import Interface
+from noc.models.interface import Interface
 
 logger = logging.getLogger(__name__)
 

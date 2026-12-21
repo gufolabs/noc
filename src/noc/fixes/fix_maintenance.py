@@ -10,7 +10,7 @@ import progressbar
 
 # NOC modules
 # NOC module
-from noc.maintenance.models.maintenance import Maintenance
+from noc.models.maintenance import Maintenance
 
 
 def fix() -> None:

@@ -13,11 +13,11 @@ from noc.config import config
 from noc.core.comp import smart_bytes
 from noc.core.datastream.base import DataStream
 from noc.core.mx import MX_ADMINISTRATIVE_DOMAIN_ID, MX_H_VALUE_SPLITTER, MX_LABELS, MX_PROFILE_ID
-from noc.crm.models.subscriberprofile import SubscriberProfile
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.utils import get_alarm
-from noc.main.models.label import Label
-from noc.sa.models.serviceprofile import ServiceProfile
+from noc.models.alarmclass import AlarmClass
+from noc.models.label import Label
+from noc.models.serviceprofile import ServiceProfile
+from noc.models.subscriberprofile import SubscriberProfile
+from noc.models.utils import get_alarm
 
 from ..models.alarm import AlarmDataStreamItem
 

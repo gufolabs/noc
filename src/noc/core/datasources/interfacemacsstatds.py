@@ -17,8 +17,8 @@ import orjson
 from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.mac import MAC
-from noc.inv.models.macvendor import MACVendor
-from noc.ip.models.ipaddress import IPAddress
+from noc.models.ipaddress import IPAddress
+from noc.models.macvendor import MACVendor
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

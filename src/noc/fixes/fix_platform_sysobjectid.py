@@ -8,8 +8,8 @@
 # NOC modules
 from noc.core.error import NOCError
 from noc.core.mib import mib
-from noc.inv.models.platform import Platform
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.platform import Platform
 
 
 def fix() -> None:

@@ -24,12 +24,12 @@ from noc.core.adapters.base import StringParameter
 from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.core.text import list_to_ranges
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 logger = logging.getLogger(__name__)

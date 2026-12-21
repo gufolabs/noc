@@ -144,7 +144,7 @@ class ReportByConfigApplication(Application):
         Return Report Config by Report Id
         """
         # NOC modules
-        from noc.main.models.report import Report
+        from noc.models.report import Report
 
         if not cls.report_config:
             cls.report_config = Report.get_by_id(cls.report_id)
@@ -196,7 +196,7 @@ class ReportPermit(Permission):
 
     def check(self, app: ReportByConfigApplication, user, obj=None) -> bool:
         # NOC modules
-        from noc.main.models.report import Report
+        from noc.models.report import Report
 
         reports = Report.get_effective_permissions(user)
         return app.report_id in reports

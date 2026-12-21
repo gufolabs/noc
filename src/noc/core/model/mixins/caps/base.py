@@ -26,7 +26,7 @@ from typing import Any, Protocol, runtime_checkable
 # NOC modules
 from noc.core.caps.types import CapsConfig, CapsValue
 from noc.core.change.model import ChangeField
-from noc.core.models.inputsources import InputSource
+from noc.models.inputsources import InputSource
 
 caps_logger = logging.getLogger(__name__)
 
@@ -132,7 +132,7 @@ class CapsMixin:
             scope: Capability value scope
         """
         # NOC modules
-        from noc.inv.models.capability import Capability
+        from noc.models.capability import Capability
 
         new_caps: list[CapsValue] = []
         caps = Capability.get_by_name(key)
@@ -232,7 +232,7 @@ class CapsMixin:
             bulk: Changes aggregator
         """
         # NOC modules
-        from noc.inv.models.capability import Capability
+        from noc.models.capability import Capability
 
         o_label = f"{scope or ''}|{self}|{source}"
         if isinstance(source, str):

@@ -15,10 +15,10 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.feature import Feature
-from noc.fm.models.activealarm import ActiveAlarm, PathCode
-from noc.fm.models.alarmseverity import AlarmSeverity
-from noc.inv.models.channel import Channel
-from noc.inv.models.object import Object
+from noc.models.activealarm import ActiveAlarm, PathCode
+from noc.models.alarmseverity import AlarmSeverity
+from noc.models.channel import Channel
+from noc.models.object import Object
 
 from .base import InvPlugin
 

@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.slaprofile import SLAProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.sla.models.slaprofile import SLAProfile
 
 
 class SLAProfileApplication(ExtDocApplication):

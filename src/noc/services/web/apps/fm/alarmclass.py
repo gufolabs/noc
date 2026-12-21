@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.alarmclass import AlarmClass
+from noc.models.alarmclass import AlarmClass
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication
 
 

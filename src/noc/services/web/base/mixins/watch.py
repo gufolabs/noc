@@ -9,11 +9,11 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.adapters.base import BooleanParameter, DictListParameter, StringParameter
 from noc.core.mx import get_subscriber_id
-from noc.crm.models.subscriber import Subscriber
-from noc.main.models.notificationgroup import NotificationGroup
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.subscriber import Subscriber
+from noc.models.user import User
 
 from ..api import api
 from .base import WebAppHost

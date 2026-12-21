@@ -23,10 +23,10 @@ import orjson
 # NOC Modules
 from noc.core.clickhouse.connect import connection as ch_connection
 from noc.core.clickhouse.error import ClickhouseError
-from noc.pm.models.measurementunits import MeasurementUnits
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
-from noc.pm.models.scale import Scale
+from noc.models.measurementunits import MeasurementUnits
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
+from noc.models.scale import Scale
 
 
 def is_nan(*v: str) -> bool:
@@ -561,8 +561,8 @@ class MetricProxy:
     def fill_all_scopes(self) -> None:
         """Request all scopes for object"""
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
-        from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+        from noc.models.managedobject import ManagedObject
+        from noc.models.managedobjectprofile import ManagedObjectProfile
 
         object_profiles = set(
             ManagedObject.objects.filter(bi_id=self._conditions["managed_object"])
@@ -608,8 +608,8 @@ def get_objects_metrics(
         Dictionary ManagedObject -> Path -> MetricName -> value
     """
     # NOC modules
-    from noc.sa.models.managedobject import ManagedObject
-    from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+    from noc.models.managedobject import ManagedObject
+    from noc.models.managedobjectprofile import ManagedObjectProfile
 
     if not isinstance(managed_objects, Iterable):
         managed_objects = [managed_objects]
@@ -714,8 +714,8 @@ def get_interface_metrics(
         Dictionary ManagedObject -> Path -> MetricName -> value
     """
     # NOC modules
-    from noc.sa.models.managedobject import ManagedObject
-    from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+    from noc.models.managedobject import ManagedObject
+    from noc.models.managedobjectprofile import ManagedObjectProfile
 
     # mo = self.object
     if metrics and "map" not in metrics:

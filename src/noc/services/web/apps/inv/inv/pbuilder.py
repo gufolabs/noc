@@ -11,8 +11,8 @@ from typing import Any
 
 # NOC modules
 from noc.core.inv.path import PathItem, find_path
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel, ObjectModelConnection
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel, ObjectModelConnection
 
 translation_map = str.maketrans("<>", "><")
 

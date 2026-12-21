@@ -6,8 +6,8 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
+from noc.models.user import User
 
 
 def fix() -> None:

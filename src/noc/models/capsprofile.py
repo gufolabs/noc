@@ -1,0 +1,313 @@
+# ----------------------------------------------------------------------
+# CapsProfile
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+import threading
+
+# Third-party modules
+import cachetools
+from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.fields import (
+    BooleanField,
+    DynamicField,
+    EmbeddedDocumentListField,
+    ReferenceField,
+    StringField,
+)
+
+# NOC modules
+from noc.core.caps.types import CapsConfig
+from noc.core.change.decorator import change
+from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+
+from .capability import Capability
+from .label import Label
+
+id_lock = threading.Lock()
+
+
+class CapsSettings(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    # Required
+    capability: Capability = ReferenceField(Capability, required=True)
+    default_value = DynamicField()
+    allow_manual = BooleanField(default=False)
+    # Add to Reference
+    ref_scope = StringField(required=False)
+    # Wildcard
+    set_label: Label | None = ReferenceField(Label, required=False)
+    # ref_remote_system
+    exposed = BooleanField(default=False)
+    required = BooleanField(default=False)
+
+    def __str__(self):
+        return f"{self.capability.name}: D:{self.default_value}; M: {self.allow_manual}"
+
+    def clean(self) -> None:
+        super().clean()
+        if self.default_value:
+            self.capability.clean_value(self.default_value)
+        if self.set_label:
+            if not self.set_label.is_wildcard and not self.capability.type.is_logical:
+                msg = "Only wildcard label may by set"
+                raise ValueError(msg)
+            if self.capability.type.is_logical and self.set_label.is_scoped:
+                msg = "On boolean type only not-scoped Set"
+                raise ValueError(msg)
+
+    def get_config(self, exposed_models: list[str] | None = None) -> CapsConfig:
+        """"""
+        return CapsConfig(
+            default_value=self.default_value or None,
+            allow_manual=self.allow_manual,
+            ref_scope=self.ref_scope,
+            set_label=self.set_label.name if self.set_label else None,
+            required=self.required,
+            expose_models=exposed_models if self.exposed else None,
+        )
+
+
+@change
+@on_save
+@on_delete_check(
+    check=[("sa.ManagedObjectProfile", "caps_profile"), ("sa.ServiceProfile", "caps_profile")]
+)
+class CapsProfile(ModelIdMixin, DocumentByIdMixin, Document):
+    meta = {"collection": "capsprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "sa.CapsProfile"
+
+    name = StringField(unique=True, required=True)
+    description = StringField()
+    # Enable snmp protocol discovery
+    enable_snmp = BooleanField(default=True)
+    enable_snmp_v1 = BooleanField(default=True)
+    enable_snmp_v2c = BooleanField(default=True)
+    # Enable L2 protocols caps discovery
+    enable_l2 = BooleanField(default=False)
+    bfd_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    cdp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    fdp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    huawei_ndp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    lacp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    lldp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    oam_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    rep_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    stp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    udld_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    # Enable L3 protocols caps discovery
+    enable_l3 = BooleanField(default=False)
+    hsrp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    vrrp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    vrrpv3_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    bgp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    ospf_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    ospfv3_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    isis_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    ldp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    rsvp_policy = StringField(
+        choices=[
+            ("D", "Disable"),  # Always disable
+            ("T", "Enable for Topology"),  # Enable if appropriate topology discovery is enabled
+            ("E", "Enable"),  # Always enable
+        ],
+        default="T",
+    )
+    # Capabilities
+    error_caps_policy = StringField(
+        choices=[("I", "Ignore"), ("C", "Check"), ("S", "Strict")], default="I"
+    )
+    caps = EmbeddedDocumentListField(CapsSettings)
+
+    L2_SECTIONS = ["bfd", "cdp", "fdp", "huawei_ndp", "lacp", "lldp", "oam", "rep", "stp", "udld"]
+    L3_SECTIONS = ["hsrp", "vrrp", "vrrpv3", "bgp", "ospf", "ospfv3", "isis", "ldp", "rsvp"]
+
+    _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
+
+    DEFAULT_PROFILE_NAME = "default"
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    @cachetools.cached(_default_cache, lock=id_lock)
+    def get_default_profile(cls):
+        return CapsProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
+
+    # ensure_profile
+
+    def get_sections(self, mop, nsp) -> list[str]:
+        """
+        Returns a list of enabled sections
+        Args:
+            mop: Managed Object Profile instance
+            nsp: Network Segment Profile instance
+        """
+
+        def l2_is_enabled(method):
+            cp = getattr(self, f"{method}_policy")
+            if cp == "E":
+                return True
+            if cp == "D":
+                return False
+            mopp = getattr(mop, f"enable_box_discovery_{method}")
+            if not mopp:
+                return False
+            tm = nsp.get_topology_methods()
+            return method in tm
+
+        def l3_is_enabled(method):
+            cp = getattr(self, f"{method}_policy")
+            # Treat `T` policy as `E` temporarily
+            return cp != "D"
+
+        r = []
+        if self.enable_snmp:
+            r.append("snmp")
+            if self.enable_snmp_v1:
+                r.append("snmp_v1")
+            if self.enable_snmp_v2c:
+                r.append("snmp_v2c")
+        if self.enable_l2:
+            r += [m for m in self.L2_SECTIONS if l2_is_enabled(m)]
+        if self.enable_l3:
+            r += [m for m in self.L3_SECTIONS if l3_is_enabled(m)]
+        return r
+
+    def on_save(self) -> None:
+        """"""

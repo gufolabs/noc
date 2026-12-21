@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.crm.models.supplier import Supplier
+from noc.models.supplier import Supplier
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.state import StateMixin
 

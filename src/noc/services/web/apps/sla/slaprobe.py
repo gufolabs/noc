@@ -7,9 +7,9 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.slaprobe import SLAProbe
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.state import StateMixin
-from noc.sla.models.slaprobe import SLAProbe
 
 
 class SLAProbeApplication(StateMixin, ExtDocApplication):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # service datastream model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 # NOC modules
-from noc.core.models.serviceinstanceconfig import InstanceType
+from noc.models.serviceinstanceconfig import InstanceType
 
 from .utils import ProjectItem, RemoteMapItem, RemoteSystemItem, StateItem
 

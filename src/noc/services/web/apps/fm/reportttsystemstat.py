@@ -17,9 +17,9 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.ttsystem import TTSystem
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.ttsystem import TTSystem
 from noc.services.web.base.simplereport import PredefinedReport, SectionRow, SimpleReport
 
 

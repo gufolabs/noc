@@ -9,7 +9,7 @@
 import asyncio
 
 # NOC modules
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .base import ActionError, BaseAction
 

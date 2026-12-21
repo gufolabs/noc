@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField, UInt8Field
 from noc.core.clickhouse.model import DictionaryModel
-from noc.inv.models.interfaceprofile import InterfaceProfile as InterfaceProfileModel
+from noc.models.interfaceprofile import InterfaceProfile as InterfaceProfileModel
 
 
 class InterfaceProfile(DictionaryModel):

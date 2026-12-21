@@ -12,8 +12,8 @@ from django import forms
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
+from noc.models.prefix import Prefix
+from noc.models.vrf import VRF
 
 # NOC Modules
 from noc.services.web.base.simplereport import SimpleReport

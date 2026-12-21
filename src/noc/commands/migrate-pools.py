@@ -12,7 +12,7 @@ from dataclasses import dataclass
 # NOC modules
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 
 
 @dataclass

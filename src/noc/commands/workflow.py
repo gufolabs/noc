@@ -13,7 +13,7 @@ import datetime as dt
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.models import get_model
-from noc.wf.models.wfmigration import WFMigration
+from noc.models.wfmigration import WFMigration
 
 
 class Command(BaseCommand):

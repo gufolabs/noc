@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Labels loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from typing import Any
 
 # NOC modules
-from noc.main.models.label import Label as LabelModel
+from noc.models.label import Label as LabelModel
 
 from ..models.label import Label
 from .base import BaseLoader

@@ -1,16 +1,16 @@
 # ----------------------------------------------------------------------
 # OTNODUMapper class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 
 # NOC modules
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.object import Object
+from noc.models.channel import Channel
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.object import Object
 
 from ..controller.base import Endpoint
 from ..controller.otn_odu import OTNODUController

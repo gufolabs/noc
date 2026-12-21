@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.pyrule import PyRule
+from noc.models.pyrule import PyRule
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

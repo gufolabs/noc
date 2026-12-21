@@ -18,10 +18,10 @@ from noc.core.ip import IP
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
 from noc.core.validators import is_rd
-from noc.inv.models.forwardinginstance import ForwardingInstance
-from noc.inv.models.subinterface import SubInterface
-from noc.ip.models.vrf import VRF
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.forwardinginstance import ForwardingInstance
+from noc.models.managedobject import ManagedObject
+from noc.models.subinterface import SubInterface
+from noc.models.vrf import VRF
 
 
 class Command(BaseCommand):

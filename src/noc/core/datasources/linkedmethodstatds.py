@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Linked Methods Stats Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@
 from collections.abc import AsyncIterable, Iterable
 
 # NOC modules
-from noc.inv.models.link import Link
+from noc.models.link import Link
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

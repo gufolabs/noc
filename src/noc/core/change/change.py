@@ -165,8 +165,8 @@ def apply_ch_dictionary(changes: list[dict[str, Any]]) -> None:
 def apply_sync_sensors(changes: list[dict[str, Any]]) -> None:
     """Apply sync sensor if ObjectModel changed"""
     # NOC modules
-    from noc.inv.models.object import Object
-    from noc.inv.models.sensor import sync_object
+    from noc.models.object import Object
+    from noc.models.sensor import sync_object
 
     affected_models = set()
     affected_ids = set()
@@ -198,7 +198,7 @@ def apply_sync_sensors(changes: list[dict[str, Any]]) -> None:
 def apply_reactions(changes: list[dict[str, Any]]) -> None:
     """Apply reactions"""
     # NOC modules
-    from noc.sa.models.reactionrule import ReactionRule
+    from noc.models.reactionrule import ReactionRule
 
     with change_tracker.bulk_changes(suppress_reaction=True):
         for item in changes:

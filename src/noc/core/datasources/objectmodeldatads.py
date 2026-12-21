@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Object Model Data Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,8 +10,8 @@
 from collections.abc import AsyncIterable, Iterable
 
 # NOC modules
-from noc.inv.models.modelinterface import ModelInterface
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.modelinterface import ModelInterface
+from noc.models.objectmodel import ObjectModel
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

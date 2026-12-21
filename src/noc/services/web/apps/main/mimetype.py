@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.mimetype import MIMEType
+from noc.models.mimetype import MIMEType
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

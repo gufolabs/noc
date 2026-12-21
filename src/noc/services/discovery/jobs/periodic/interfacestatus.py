@@ -15,9 +15,9 @@ from pymongo import ReadPreference
 from pymongo.errors import BulkWriteError
 
 # NOC modules
-from noc.fm.models.alarmclass import AlarmClass
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
+from noc.models.alarmclass import AlarmClass
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

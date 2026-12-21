@@ -25,7 +25,7 @@ from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.service.client import open_sync_rpc
 from noc.core.service.error import RPCError
-from noc.fm.models.mib import MIB, MIBData, OIDCollision
+from noc.models.mib import MIB, MIBData, OIDCollision
 from noc.services.mib.paths.mib import MIBAPI
 
 

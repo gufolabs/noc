@@ -13,8 +13,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.crashinfo import Crashinfo
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
-from noc.support.models.crashinfo import Crashinfo
 
 
 class CrashinfoApplication(ExtDocApplication):

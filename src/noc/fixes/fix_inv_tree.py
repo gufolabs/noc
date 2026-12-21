@@ -10,8 +10,8 @@ import logging
 
 # NOC modules
 from noc.core.comp import smart_text
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 logger = logging.getLogger("fix")
 

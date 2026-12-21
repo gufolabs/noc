@@ -11,13 +11,13 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.object import Object
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.inv.models.vendor import Vendor
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.firmware import Firmware
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.platform import Platform
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
+from noc.models.vendor import Vendor
 from noc.services.web.base.reportdatasources.report_objectattributes import ReportObjectAttributes
 from noc.services.web.base.simplereport import SimpleReport
 

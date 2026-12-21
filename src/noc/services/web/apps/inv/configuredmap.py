@@ -10,7 +10,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.configuredmap import ConfiguredMap, ObjectFilter
+from noc.models.configuredmap import ConfiguredMap, ObjectFilter
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

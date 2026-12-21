@@ -16,9 +16,9 @@ from noc.config import config
 from noc.core.fileutils import urlopen
 from noc.core.mongo.connection import connect
 from noc.core.scheduler.job import Job
-from noc.peer.models.asn import AS
-from noc.peer.models.whoisassetmembers import WhoisASSetMembers
-from noc.peer.models.whoisoriginroute import WhoisOriginRoute
+from noc.models.asn import AS
+from noc.models.whoisassetmembers import WhoisASSetMembers
+from noc.models.whoisoriginroute import WhoisOriginRoute
 
 logger = logging.getLogger(__name__)
 

@@ -10,8 +10,8 @@
 from bson import ObjectId
 
 # NOC modules
-from noc.vc.models.l2domain import L2Domain
-from noc.vc.models.l2domainprofile import L2DomainProfile
+from noc.models.l2domain import L2Domain
+from noc.models.l2domainprofile import L2DomainProfile
 
 
 def fix() -> None:

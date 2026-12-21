@@ -18,13 +18,13 @@ from pymongo import ReadPreference
 from noc.core.cache.base import cache
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.link import Link
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject, ManagedObjectProfile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject, ManagedObjectProfile
+from noc.models.pool import Pool
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SectionRow, SimpleReport
 
 rx_nf = re.compile(r"Remote object '(.*?)' is not found")

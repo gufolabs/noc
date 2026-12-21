@@ -15,8 +15,8 @@ from pymongo import UpdateOne
 # NOC modules
 from noc.core.change.decorator import get_datastreams
 from noc.core.change.policy import change_tracker
-from noc.inv.models.interface import Interface
-from noc.inv.models.sensor import Sensor
+from noc.models.interface import Interface
+from noc.models.sensor import Sensor
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

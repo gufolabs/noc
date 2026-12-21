@@ -8,7 +8,7 @@
 # NOC modules
 from noc.config import config
 from noc.core.mac import MAC
-from noc.inv.models.discoveryid import DiscoveryID, MACRange
+from noc.models.discoveryid import DiscoveryID, MACRange
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

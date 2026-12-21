@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.unknownmodel import UnknownModel
+from noc.models.unknownmodel import UnknownModel
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

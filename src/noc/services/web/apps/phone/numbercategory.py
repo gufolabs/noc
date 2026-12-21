@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.phone.models.numbercategory import NumberCategory
+from noc.models.numbercategory import NumberCategory
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

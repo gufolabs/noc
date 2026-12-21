@@ -6,10 +6,10 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.aaa.models.permission import Permission
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.service.loader import get_service
+from noc.models.permission import Permission
 
 
 class Command(BaseCommand):

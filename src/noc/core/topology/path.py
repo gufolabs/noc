@@ -16,9 +16,9 @@ from typing import NamedTuple
 from bson import ObjectId
 
 # NOC modules
-from noc.inv.models.link import Link
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
 
 from .constraint.base import BaseConstraint
 from .goal.base import BaseGoal

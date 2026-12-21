@@ -18,9 +18,9 @@ from noc.adapters.generic__host.get_metrics import (
 )
 from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.mib import mib
-from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.script.metrics import scale
 from noc.core.text import parse_kv
+from noc.models.cfgmetrics import MetricCollectorConfig
 
 from .oidrules.gpon_ports import GponPortsRule
 from .oidrules.hw_slots import HWSlots

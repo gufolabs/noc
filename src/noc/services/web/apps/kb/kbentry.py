@@ -15,9 +15,9 @@ from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.i18n import t
-from noc.kb.models.kbentry import KBEntry
-from noc.kb.models.kbentryattachment import KBEntryAttachment
-from noc.kb.models.kbentryhistory import KBEntryHistory
+from noc.models.kbentry import KBEntry
+from noc.models.kbentryattachment import KBEntryAttachment
+from noc.models.kbentryhistory import KBEntryHistory
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 
 

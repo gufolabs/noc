@@ -18,13 +18,13 @@ from noc.core.mac import MAC
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.text import alnum_key
-from noc.inv.models.biosegtrial import BioSegTrial
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.networksegmentprofile import NetworkSegmentProfile
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.biosegtrial import BioSegTrial
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.networksegmentprofile import NetworkSegmentProfile
 
 
 class Command(BaseCommand):

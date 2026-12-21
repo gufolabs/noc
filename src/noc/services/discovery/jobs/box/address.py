@@ -15,9 +15,9 @@ from noc.core.handler import get_handler
 from noc.core.ip import IP, PrefixDB
 from noc.core.perf import metrics
 from noc.core.validators import is_fqdn
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
+from noc.models.ipaddress import IPAddress
+from noc.models.prefix import Prefix
+from noc.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

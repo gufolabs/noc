@@ -12,7 +12,7 @@ from collections.abc import Iterable
 # NOC modules
 from noc.core.watchers.types import ObjectEffect
 from noc.models import is_document
-from noc.sa.models.diagnosticitem import DiagnosticItem as DiagnosticItemDoc
+from noc.models.diagnosticitem import DiagnosticItem as DiagnosticItemDoc
 
 from .hub import DiagnosticHub
 from .item import DiagnosticItem

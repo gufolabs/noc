@@ -23,7 +23,7 @@ from noc.core.fm.event import Event
 from noc.core.handler import get_handler
 from noc.core.matcher import build_matcher
 from noc.core.mx import MX_NOTIFICATION_GROUP_ID, MessageType, send_message
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 from noc.services.classifier.eventconfig import EventConfig
 from noc.services.datastream.models.cfgevent import Rule
 

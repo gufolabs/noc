@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import ReferenceField, StringField, UInt64Field
 from noc.core.clickhouse.model import DictionaryModel
-from noc.sa.models.administrativedomain import AdministrativeDomain as AdministrativeDomainModel
+from noc.models.administrativedomain import AdministrativeDomain as AdministrativeDomainModel
 
 
 class AdministrativeDomain(DictionaryModel):

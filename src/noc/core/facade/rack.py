@@ -14,7 +14,7 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.svg import SVG
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 from .box import get_svg_for_box
 from .interaction import Interaction, InteractionAction, InteractionEvent, InteractionItem

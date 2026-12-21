@@ -17,8 +17,8 @@ from noc.core.mx import (
     MX_PROFILE_ID,
     MX_RESOURCE_GROUPS,
 )
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.service import Service
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.service import Service
 
 from ..models.service import ServiceDataStreamItem
 
@@ -143,7 +143,7 @@ class ServiceDataStream(DataStream):
     @classmethod
     def _apply_instances(cls, svc: Service, r) -> None:
         # NOC modules
-        from noc.sa.models.serviceinstance import ServiceInstance
+        from noc.models.serviceinstance import ServiceInstance
 
         instances = []
         for si in ServiceInstance.objects.filter(service=svc.id):

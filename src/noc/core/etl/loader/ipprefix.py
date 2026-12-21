@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.ip.models.prefix import Prefix
+from noc.models.prefix import Prefix
 
 from ..models.ipprefix import IPPrefix
 from .base import BaseLoader

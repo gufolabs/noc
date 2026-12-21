@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.dns.models.dnszone import DNSZone
-from noc.dns.models.dnszonerecord import DNSZoneRecord
+from noc.models.dnszone import DNSZone
+from noc.models.dnszonerecord import DNSZoneRecord
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.modelinline import ModelInline
 from noc.services.web.base.repoinline import RepoInline

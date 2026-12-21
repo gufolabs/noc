@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Remove
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 from collections.abc import Iterable
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectconnection import ObjectConnection
+from noc.models.object import Object
+from noc.models.objectconnection import ObjectConnection
 
 
 def remote_all(root: Object) -> int:

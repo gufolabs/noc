@@ -34,7 +34,7 @@ def get_domains(instance, changed_fields=None) -> list[tuple[str, str]] | None:
 def get_applied_rules(instance, op: str, changed_fields=None) -> list[str] | None:
     """Build reaction rules"""
     # NOC modules
-    from noc.sa.models.reactionrule import ReactionRule
+    from noc.models.reactionrule import ReactionRule
 
     if hasattr(instance, "get_matcher_ctx"):
         ctx = instance.get_matcher_ctx()

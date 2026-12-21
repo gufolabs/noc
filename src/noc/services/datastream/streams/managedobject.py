@@ -25,17 +25,17 @@ from noc.core.mx import (
     MX_RESOURCE_GROUPS,
 )
 from noc.core.text import alnum_key
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.forwardinginstance import ForwardingInstance
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.link import Link
-from noc.inv.models.object import Object
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.inv.models.subinterface import SubInterface
-from noc.main.models.label import Label
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service
+from noc.models.discoveryid import DiscoveryID
+from noc.models.forwardinginstance import ForwardingInstance
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.label import Label
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.service import Service
+from noc.models.subinterface import SubInterface
 
 from ..models.managedobject import ManagedObjectDataStreamItem
 

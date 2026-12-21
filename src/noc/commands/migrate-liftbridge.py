@@ -18,8 +18,8 @@ from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.msgstream.client import MessageStreamClient
 from noc.core.msgstream.config import STREAMS
-from noc.main.models.pool import Pool
-from noc.pm.models.metricscope import MetricScope
+from noc.models.metricscope import MetricScope
+from noc.models.pool import Pool
 
 
 class Command(BaseCommand):

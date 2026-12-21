@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # IP AddressProfile loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.addressprofile import AddressProfile
-from noc.wf.models.workflow import Workflow
+from noc.models.addressprofile import AddressProfile
+from noc.models.workflow import Workflow
 
 from ..models.ipaddressprofile import IPAddressProfile
 from .base import BaseLoader

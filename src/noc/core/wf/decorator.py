@@ -466,7 +466,7 @@ def wipe_alarm(model_id: str, oid) -> None:
     """Wiping Active Alarm"""
     # Clear alarms
     # NOC modules
-    from noc.fm.models.activealarm import ActiveAlarm
+    from noc.models.activealarm import ActiveAlarm
 
     if model_id != "sa.ManagedObject":
         return

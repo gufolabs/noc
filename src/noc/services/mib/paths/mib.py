@@ -21,7 +21,7 @@ from noc.config import config
 from noc.core.error import ERR_MIB_MISSED, ERR_MIB_NOT_FOUND, ERR_MIB_TOOL_MISSED
 from noc.core.fileutils import safe_rewrite, temporary_file
 from noc.core.service.jsonrpcapi import JSONRPCAPI, api
-from noc.fm.models.mib import MIB
+from noc.models.mib import MIB
 
 router = APIRouter()
 

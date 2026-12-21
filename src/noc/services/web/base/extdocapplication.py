@@ -31,8 +31,6 @@ from mongoengine.fields import (
 from mongoengine.queryset import Q
 
 # NOC modules
-from noc.aaa.models.modelprotectionprofile import ModelProtectionProfile
-from noc.aaa.models.permission import Permission
 from noc.core.adapters.base import (
     BooleanParameter,
     DictParameter,
@@ -55,7 +53,9 @@ from noc.core.mongo.fields import (
 )
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int, is_uuid
-from noc.main.models.label import Label
+from noc.models.label import Label
+from noc.models.modelprotectionprofile import ModelProtectionProfile
+from noc.models.permission import Permission
 
 from .api import api, view
 from .extapplication import ExtApplication
@@ -275,7 +275,7 @@ class ExtDocApplication(ExtApplication):
 
     def get_custom_fields(self):
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         return list(CustomField.table_fields(self.model._get_collection_name()))
 

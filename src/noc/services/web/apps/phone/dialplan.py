@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.phone.models.dialplan import DialPlan
+from noc.models.dialplan import DialPlan
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

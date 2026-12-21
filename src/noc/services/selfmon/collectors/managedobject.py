@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ManagedObjectCollector
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.main.models.pool import Pool
-from noc.wf.models.state import State
+from noc.models.pool import Pool
+from noc.models.state import State
 
 from .base import BaseCollector
 

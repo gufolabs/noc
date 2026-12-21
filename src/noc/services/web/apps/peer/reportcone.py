@@ -11,8 +11,8 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.i18n import t
 from noc.core.ip import IP
-from noc.peer.models.peer import Peer
-from noc.peer.models.whoiscache import WhoisCache
+from noc.models.peer import Peer
+from noc.models.whoiscache import WhoisCache
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

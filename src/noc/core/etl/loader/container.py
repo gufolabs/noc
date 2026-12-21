@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Container loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 from ..models.container import Container
 from .base import BaseLoader

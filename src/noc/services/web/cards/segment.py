@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Segment card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,10 +9,10 @@
 import operator
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.servicesummary import ServiceSummary, SummaryItem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.servicesummary import ServiceSummary, SummaryItem
 
 from .base import BaseCard
 

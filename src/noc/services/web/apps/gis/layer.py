@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.adapters.base import ColorParameter
 from noc.core.i18n import t
-from noc.gis.models.layer import Layer
+from noc.models.layer import Layer
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

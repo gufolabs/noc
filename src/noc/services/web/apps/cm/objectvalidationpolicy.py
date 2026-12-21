@@ -6,8 +6,8 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.cm.models.objectvalidationpolicy import ObjectValidationPolicy
 from noc.core.i18n import t
+from noc.models.objectvalidationpolicy import ObjectValidationPolicy
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

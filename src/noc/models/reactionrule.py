@@ -1,0 +1,570 @@
+# ---------------------------------------------------------------------
+# Object Event Reaction Rule model
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+import logging
+import operator
+from collections.abc import Callable, Iterable
+from threading import Lock
+from typing import Any
+
+# Third-party modules
+# from pathlib import Path
+import cachetools
+from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.fields import (
+    BooleanField,
+    EmbeddedDocumentListField,
+    EnumField,
+    IntField,
+    ListField,
+    ReferenceField,
+    StringField,
+    UUIDField,
+)
+from mongoengine.queryset.visitor import Q as m_q
+
+# NOC modules
+from noc.core.change.decorator import change
+from noc.core.change.model import ChangeItem
+from noc.core.change.policy import REACTION_MODELS
+from noc.core.collection.config import CollectionConfig
+from noc.core.matcher import build_matcher
+from noc.core.model.decorator import on_delete_check, tree
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.runner.job import JobRequest
+from noc.models import get_model
+
+from .action import Action
+from .capability import Capability
+from .cfgactions import ActionType
+from .handler import Handler
+from .label import Label
+from .notificationgroup import NotificationGroup
+from .remotesystem import RemoteSystem
+from .resourcegroup import ResourceGroup
+from .state import State
+
+rule_lock = Lock()
+matcher_lock = Lock()
+
+react_logger = logging.getLogger(__name__)
+
+
+class ActionItem(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    action: ActionType = EnumField(ActionType, required=True)
+    commands: Action = PlainReferenceField(Action)
+    run: str = StringField(
+        choices=[
+            ("A", "Always"),
+            ("F", "Prev Failed"),
+            ("S", "Prev Success"),
+            # ("L", "All Success")
+            # ("P", "Partially") Move to Affected ?
+        ],
+        default="A",
+    )
+    handler: Handler = PlainReferenceField(Handler, required=False)
+    # End Commands Run
+    allow_fail: bool = BooleanField(default=True)
+    is_fatal: bool = BooleanField(default=False)
+    # repeat: bool = BooleanField(default=True)
+    # RollBack policy
+    # End, Wait, Rollback
+    cancel_command = BooleanField(default=False)
+    # Ctx
+    context = ListField(StringField())
+    # transmute Ctx
+    expand_domain_ctx = BooleanField(default=False)
+    # Apply over Topology
+    over_topology = BooleanField(default=False)
+
+    @property
+    def json_data(self) -> dict[str, Any]:
+        r = {
+            "action": self.action.value,
+            "run": self.run,
+            "allow_fail": self.allow_fail,
+            "cancel_command": self.cancel_command,
+        }
+        if self.context:
+            r["context"] = list(self.context)
+        if self.commands:
+            r["commands__name"] = self.commands.name
+        # if self.interaction_audit:
+        #    r["interaction_audit"] = self.interaction_audit.value
+        if self.handler:
+            r["handler__name"] = list(self.handler.name)
+        return r
+
+    def get_context(self) -> dict[str, str]:
+        """"""
+        r = {}
+        for c in self.context:
+            key, *value = c.split(":")
+            if value:
+                r[key] = value[0]
+        return r
+
+    def get_config(self, **kwargs) -> dict[str, Any]:
+        """Get Action config from Ctx"""
+        key, args = None, {}
+        match self.action:
+            case ActionType.ACTION_COMMAND:
+                key = self.commands.name
+            case ActionType.FIRE_WF_EVENT:
+                key = ""
+            case ActionType.HANDLER:
+                key = self.handler.handler
+            case ActionType.RUN_DISCOVERY:
+                key = ""
+                # if self.interaction_audit:
+                #    args = {"audit": self.interaction_audit}
+        if key is not None:
+            return {"action": self.action.value, "key": key, "cfg": args}
+        return {}
+
+
+class AffectedRule(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    model_id: str = StringField(required=False)
+    op: str = StringField(default="topology")
+    rule: ReactionRule | None = PlainReferenceField("sa.ReactionRule", required=False)
+    # RollBack Rule
+    # Affected DataStream
+    # datastream = StringField(required=False)
+    # Add Result to Ctx
+    extend_ctx: bool = BooleanField(default=False)
+    suppress_action: bool = BooleanField(default=False)
+    # Handler for manupulate ctx/Transmute ctx
+    #
+
+
+class FieldData(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    field = StringField(required=False)
+    capability: Capability | None = ReferenceField(Capability)
+    wildcard = ReferenceField(Label, required=False)
+    # operations: List[str] = ListField(StringField(
+    #     choices=["create", "update", "delete", "topology", "any"], default="any"),
+    # )
+    condition = StringField(
+        choices=[
+            "regex",
+            "contains",
+            "exists",
+            "eq",
+            "ne",
+            "gte",
+            "gt",
+            "lte",
+            "lt",
+            "any",
+            # Len (for), exists, not_one, add_ctx
+        ],
+        default="any",
+    )
+    value = StringField(required=False)
+    # Action Context
+    set_context = StringField(required=False)
+
+    def __str__(self):
+        field = self.field or self.capability
+        if self.condition and self.value:
+            r = f"{field} {self.condition} {self.value}"
+        else:
+            r = field
+        if self.set_context:
+            r = f"{r} (set: {self.set_context})"
+        return r
+
+    def clean(self) -> None:
+        super().clean()
+        if not self.field and not self.capability:
+            msg = "Field or Caps Must Be set"
+            raise ValueError(msg)
+
+    def get_match_expr(self) -> dict[str, Any]:
+        """"""
+        if self.capability:
+            return {"caps": {"$in": [self.capability.name]}}
+        # Field matcher
+        if self.condition and self.value:
+            return {self.field: {f"${self.condition}": self.value}}
+        return {}
+
+    @property
+    def json_data(self) -> dict[str, Any]:
+        r = {"field": self.field}
+        if self.capability:
+            r["capability__uuid"] = str(self.capability.uuid)
+        if self.condition and self.value:
+            r |= {"condition": self.condition, "value": self.value}
+        if self.set_context:
+            r["set_context"] = self.set_context
+        return r
+
+
+class Match(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    labels = ListField(StringField())
+    exclude_labels = ListField(StringField())
+    groups: list[ResourceGroup] = ListField(ReferenceField(ResourceGroup, required=True))
+    ex_groups: list[ResourceGroup] = ListField(ReferenceField(ResourceGroup, required=True))
+    remote_system: RemoteSystem | None = ReferenceField(RemoteSystem, required=False)
+    wf_states: list[State] = ListField(ReferenceField(State, required=True))
+
+    def clean(self) -> None:
+        super().clean()
+        if not self.groups and not self.labels and not self.remote_system and not self.wf_states:
+            msg = "One of condition must be set"
+            raise ValueError(msg)
+
+    def get_q(self):
+        """Return instance queryset"""
+        q = m_q()
+        if self.labels:
+            q &= m_q(effective_labels_all=self.labels)
+        if self.groups:
+            q &= m_q(effective_service_groups__all=self.groups)
+        return q
+
+    def get_match_expr(self) -> dict[str, Any]:
+        r = {}
+        if self.labels:
+            r["labels"] = {"$all": list(self.labels)}
+        if self.groups:
+            r["service_groups"] = {"$all": list(self.groups)}
+        if self.wf_states:
+            r["state"] = {"$in": [str(x.id) for x in self.wf_states]}
+        if self.remote_system:
+            r["remote_system"] = str(self.remote_system.name)
+        return r
+
+
+@tree(field="replace_rule")
+@on_delete_check(check=[("sa.ReactionRule", "replace_rule")])
+@change
+class ReactionRule(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
+    meta = {
+        "collection": "reactionrules",
+        "strict": False,
+        "auto_create_index": False,
+        "indexes": [("is_active", "object_model", "conditions")],
+    }
+    _model_id = "sa.ReactionRule"
+
+    _json_collection = CollectionConfig(
+        name="sa.eventreactionrules",
+        depends_on=["inv.capabilities", "fm.alarmclasses"],
+        unique_fields=["name"],
+    )
+
+    name = StringField(unique=True, required=True)
+    description = StringField()
+    uuid = UUIDField(binary=True)
+    is_active = BooleanField(default=True)
+    preference = IntField(required=True, default=1000)
+    # Replace Rule
+    replace_rule_policy = StringField(
+        required=True,
+        choices=[
+            ("D", "Disable"),
+            ("w", "Whole"),
+            ("c", "Extend Condition"),
+            ("a", "Action"),
+        ],
+        default="a",
+    )
+    replace_rule: ReactionRule | None = ReferenceField("self", required=False)
+    # Conditions
+    # Register from Model
+    object_model = StringField(
+        choices=list(REACTION_MODELS),
+        required=True,
+    )
+    conditions = EmbeddedDocumentListField(Match)
+    execute_policy = StringField(
+        choices=[
+            ("J", "As Job"),
+            ("A", "Job with Approve"),
+            ("R", "Immediate"),
+        ],
+        default="R",
+    )
+    stop_processing = BooleanField(default=False)
+    # Match Handler -> ChangedItem ->
+    operations: list[str] = ListField(
+        StringField(
+            choices=[
+                "create",
+                "update",
+                "delete",
+                "topology",
+                "config",
+                "config_changed",
+                "version_changed",
+                "version_set",
+                "any",
+            ],
+            default="any",
+        ),
+    )
+    # Context
+    field_data = EmbeddedDocumentListField(FieldData)
+    affected_rules = EmbeddedDocumentListField(AffectedRule)
+    # Controller, Scenario
+    # Action Commands Set
+    # action_command_set= EmbeddedDocumentListField(ActionCommands)
+    # Actions
+    actions = EmbeddedDocumentListField(ActionItem)
+    # Notification
+    notification_policy = StringField(
+        choices=[("D", "disable"), ("R", "register"), ("G", "To Group")],
+        default="D",
+    )
+    notification_group: NotificationGroup | None = ForeignKeyField(
+        NotificationGroup, required=False
+    )
+    subject_template = StringField()
+    # Validation
+    action_script: str | None = StringField(required=False)
+    # Diagnostic, State Needed
+
+    _rule_cache = cachetools.TTLCache(100, ttl=60)
+    _matcher_cache = cachetools.TTLCache(100, ttl=120)
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    @cachetools.cached(_rule_cache, lock=rule_lock)
+    def get_rules_matcher(cls, model_id: str, operation: str) -> tuple[tuple[str, Callable], ...]:
+        """Build matcher based on Profile Match Rules"""
+        r = {}
+        for rule in ReactionRule.objects.filter(
+            is_active=True,
+            object_model=model_id,
+            operations__in=[operation],
+        ):
+            r[(str(rule.id), rule.preference)] = rule.get_matcher()
+        return tuple((x[0], r[x]) for x in sorted(r, key=lambda i: i[1]))
+
+    # def get_json_path(self) -> Path:
+    #     return Path(*(quote_safe_path(n.strip()) for n in self.name.split("|"))).with_suffix(
+    #         ".json"
+    #     )
+
+    @classmethod
+    def iter_rules(cls, model_id: str, operation: str, m_ctx: dict[str, Any]) -> Iterable[str]:
+        """Iterate rule for object"""
+        for rule_id, match in cls.get_rules_matcher(model_id, operation):
+            if not match or match(m_ctx):
+                yield rule_id
+                # check Stop processing
+
+    @classmethod
+    def register_change(cls, item: ChangeItem, dry_run: bool = False) -> None:
+        """Register Item change"""
+        o = item.instance
+        if not o:
+            return
+        if hasattr(o, "get_matcher_ctx"):
+            ctx = o.get_matcher_ctx()
+        else:
+            ctx = {}
+        # Getting rule
+        for rule_id in ReactionRule.iter_rules(item.model_id, item.op, ctx):
+            rule = ReactionRule.get_by_id(rule_id)
+            rule.run(o, domains=item.domains, dry_run=dry_run)
+
+    @classmethod
+    def register_event(cls, event: Any, dry_run: bool = False) -> None:
+        """Register Event for reaction"""
+
+    @cachetools.cachedmethod(
+        operator.attrgetter("_matcher_cache"),
+        lock=lambda _: matcher_lock,
+        key=operator.attrgetter("id"),
+    )
+    def get_matcher(self) -> Callable | None:
+        """Build matcher structure"""
+        expr = [mr.get_match_expr() for mr in self.conditions or []]
+        # AND
+        for mf in self.field_data or []:
+            e = mf.get_match_expr()
+            if e:
+                expr.append(e)
+        if not expr:
+            return None
+        if len(expr) == 1:
+            return build_matcher(expr[0])
+        return build_matcher({"$or": expr})
+
+    def is_match(self, o) -> bool:
+        """Local Match rules"""
+        matcher = self.get_matcher()
+        if not matcher:
+            return True
+        ctx = o.get_matcher_ctx()
+        return matcher(ctx)
+
+    def get_effective_rule(self) -> ReactionRule | None:
+        """Effective rule for Replace Rule settings"""
+        return self
+
+    def get_action_ctx(self, o) -> dict[str, Any]:
+        """Create action context (to env)"""
+        # r = {"obj": o}
+        r = {}
+        if hasattr(o, "get_action_ctx"):
+            r |= o.get_action_ctx()
+        if hasattr(o, "get_caps"):
+            caps = o.get_caps()
+        else:
+            caps = {}
+        for i in self.field_data:
+            if i.field and hasattr(o, i.field):
+                name = i.set_context or i.field
+                r[name] = getattr(o, i.field, None)
+            if caps and i.capability and i.capability.name in caps:
+                name = i.set_context or i.capability.name
+                r[name] = caps[i.capability.name]
+        return r
+
+    def iter_actions(self, o) -> list[tuple[ActionType, dict[str, Any], JobRequest]]:
+        """
+        1. Handler
+        2. Script/Command Action
+        3. Object Action
+        4. Notify
+        """
+        for a in self.actions:
+            if not a.action.is_supported(o):
+                continue
+            cfg = a.get_config()
+            if cfg:
+                yield a.action, cfg, a.action.get_job(o, **cfg)
+
+    def get_config(self) -> None:
+        """Getting config for router"""
+
+    def iter_affected_rules(
+        self,
+        domains: list[Any],
+    ) -> Iterable[tuple[ReactionRule, Any, AffectedRule]]:
+        """Iterate over affected Rules"""
+        # self ?
+        for model_id, oid in domains or []:
+            m = get_model(model_id)
+            o = m.get_by_id(oid)
+            m_ctx = o.get_matcher_ctx()
+            # yield ctx
+            for a_rule in self.affected_rules:
+                if a_rule.model_id and a_rule.model_id != model_id:
+                    continue
+                if a_rule.rule:
+                    yield a_rule.rule, o, a_rule
+                    continue
+                for rule_id in ReactionRule.iter_rules(model_id, a_rule.op, m_ctx):
+                    rule = ReactionRule.get_by_id(rule_id)
+                    yield rule, o, a_rule
+
+    def run_actions(
+        self,
+        o: Any,
+        user: Any | None = None,
+        dry_run: bool = False,
+        logger: logging.Logger | None = None,
+        **kwargs,
+    ) -> None:
+        """"""
+        logger = logger or react_logger
+        jobs = []
+        ctx = self.get_action_ctx(o)
+        ctx |= kwargs
+        logger.info("[%s] Run Action for rule: '%s' in context: %s", self.name, o, ctx)
+        for num, ra in enumerate(self.actions):
+            if ra.run != "A":
+                continue
+            if not ra.action.is_supported(o):
+                logger.info("[%s] Not supported Action '%s' for: %s", self.name, ra.action, str(o))
+                continue
+            ctx = ra.get_context()
+            ctx |= kwargs
+            cfg = ra.get_config(**ctx)
+            if self.execute_policy == "R":
+                r = ra.action.run_action(
+                    o, key=cfg.pop("key"), cfg=cfg, user=user, dry_run=dry_run, **ctx
+                )
+                self.processed_result(o, r)
+            else:
+                req = ra.action.get_job_request(o, cfg=cfg, user=user, dry_run=dry_run, **ctx)
+                if self.execute_policy == "A":
+                    req.require_approval = True
+                jobs.append(req)
+        if jobs:
+            req = JobRequest(name=f"Reaction On {o} bu Rule {self.name}", jobs=jobs)
+            # Locks for ManagedObject
+            req.submit()
+
+    def run(
+        self,
+        o: Any,
+        domains: list[tuple[str, str]] | None = None,
+        user: Any | None = None,
+        dry_run: bool = False,
+        logger: logging.Logger | None = None,
+    ) -> None:
+        """Run Rule for instance"""
+        # logger = logger or react_logger
+        processed_rule = set()
+        domain_ctx = {}
+        acton_ctx = self.get_action_ctx(o)
+        # Reaction - Action API (Topology ?)
+        # Locks for ManagedObject
+        for rule, domain, cfg in self.iter_affected_rules(domains):
+            if rule.id in processed_rule:
+                continue
+            if cfg.extend_ctx:
+                domain_ctx |= rule.get_action_ctx(domain)
+                domain_ctx["domain"] = domain
+            processed_rule.add(rule.id)
+            if cfg.suppress_action:
+                continue
+            rule.run_actions(domain, user=user, dry_run=dry_run, logger=logger, **acton_ctx)
+        # Add Domain Ctx
+        # Action Command, Required ManagedObject ? Process Topology
+        # Result API
+        self.run_actions(o, user=user, dry_run=dry_run, logger=logger, **domain_ctx)
+        # Mege Action by Managed Object -. Actions
+        # Run: As Command, As Job
+        # iter_topology
+        # get_effective_path ? multiple path
+        # Send Result
+        # if self.notification_policy == "G" and self.notification_group:
+        #    self.notification_group.render_message()
+
+    def processed_result(self, o, result) -> None:
+        """Result operation"""
+        # Success
+        # Failed
+        # Register Result to Audit

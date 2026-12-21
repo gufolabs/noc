@@ -11,9 +11,9 @@ from mongoengine.document import Document
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models.alarmclass import AlarmClass
+from noc.models.eventclass import EventClass
+from noc.models.eventclassificationrule import EventClassificationRule
 from noc.services.web.base.extdocapplication import category_name, category_regex
 from noc.services.web.base.reportapplication import ReportApplication
 

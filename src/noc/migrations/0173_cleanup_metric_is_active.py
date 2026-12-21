@@ -10,7 +10,7 @@ from pymongo import UpdateOne
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
-from noc.sla.models.slaprofile import SLAProfile
+from noc.models.slaprofile import SLAProfile
 
 
 class Migration(BaseMigration):

@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.label import Label
-from noc.pm.models.metricrule import MetricRule
+from noc.models.label import Label
+from noc.models.metricrule import MetricRule
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

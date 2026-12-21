@@ -39,15 +39,15 @@ from noc.core.mx import MessageType
 from noc.core.perf import metrics
 from noc.core.service.base import BaseService
 from noc.core.version import version
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.ignorepattern import DATASTREAM_RULE_PREFIX
-from noc.fm.models.mib import MIB
-from noc.fm.models.mibdata import MIBData
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.main.models.pool import Pool
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import GENERIC_PROFILE
+from noc.models.eventclass import EventClass
+from noc.models.ignorepattern import DATASTREAM_RULE_PREFIX
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.mib import MIB
+from noc.models.mibdata import MIBData
+from noc.models.pool import Pool
+from noc.models.profile import GENERIC_PROFILE
+from noc.models.remotesystem import RemoteSystem
 from noc.services.classifier.abdetector import AbductDetector
 from noc.services.classifier.actionset import ActionSet, EventAction
 from noc.services.classifier.datastream import (
@@ -157,8 +157,8 @@ class ClassifierService(BaseService):
         Get interface instance
         """
         # NOC modules
-        from noc.inv.models.interface import Interface
-        from noc.inv.models.subinterface import SubInterface
+        from noc.models.interface import Interface
+        from noc.models.subinterface import SubInterface
 
         q = {"managed_object": managed_object_id}
         if name:

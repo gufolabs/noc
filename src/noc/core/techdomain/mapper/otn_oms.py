@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OpticalSMMapper class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from collections import defaultdict
 
 # NOC modules
 from noc.core.resource import from_resource
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
+from noc.models.endpoint import Endpoint as DBEndpoint
 
 from ..controller.base import Endpoint, PathItem
 from ..controller.otn_oms import OTNOMSCotroller

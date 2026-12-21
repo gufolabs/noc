@@ -18,8 +18,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.hash import hash_int
-from noc.inv.models.object import Object
-from noc.inv.models.objectconnection import ObjectConnection
+from noc.models.object import Object
+from noc.models.objectconnection import ObjectConnection
 
 from .base import InvPlugin
 

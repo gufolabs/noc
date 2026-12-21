@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # RemoteSystem REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.main.models.remotesystem import RemoteSystem
+from noc.models.remotesystem import RemoteSystem
 
 from ..models.remotesystem import DefaultRemoteSystemItem, EnvItem, FormRemoteSystemItem
 from ..utils.rest.document import DocumentResourceAPI

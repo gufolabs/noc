@@ -26,10 +26,10 @@ from noc.core.fm.enum import EventSource
 from noc.core.fm.event import Event
 from noc.core.perf import metrics
 from noc.core.profile.loader import loader as profile_loader
-from noc.fm.models.enumeration import Enumeration
-from noc.fm.models.eventclassificationrule import EventClassificationRule
 from noc.models import get_model
-from noc.sa.models.profile import GENERIC_PROFILE
+from noc.models.enumeration import Enumeration
+from noc.models.eventclassificationrule import EventClassificationRule
+from noc.models.profile import GENERIC_PROFILE
 
 from .eventconfig import EventConfig, VarItem
 from .exception import EventProcessingFailed, InvalidPatternException

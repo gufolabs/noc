@@ -16,7 +16,7 @@ DS Filters are applied during the calculation of data from the source (`source`)
 
 ```python
 import datetime
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 
 def ds_filter(data_record):

@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.l2domainprofile import L2DomainProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.vc.models.l2domainprofile import L2DomainProfile
 
 
 class L2DomainProfileApplication(ExtDocApplication):

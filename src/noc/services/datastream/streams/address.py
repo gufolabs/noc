@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.datastream.base import DataStream
-from noc.ip.models.ipaddress import IPAddress
+from noc.models.ipaddress import IPAddress
 
 from ..models.address import AddressDataStreamItem
 

@@ -9,7 +9,7 @@
 from mongoengine.queryset import Q
 
 # NOC modules
-from noc.inv.models.link import Link
+from noc.models.link import Link
 
 
 def fix() -> None:

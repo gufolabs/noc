@@ -180,7 +180,7 @@ class Application(metaclass=ApplicationBase):
         Return desktop launch information
         """
         # NOC modules
-        from noc.aaa.models.permission import Permission
+        from noc.models.permission import Permission
 
         user = request.user
         # Amount of characters to strip
@@ -444,7 +444,7 @@ class Application(metaclass=ApplicationBase):
         Add custom fields to django form class
         """
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         fields = []
         for f in CustomField.table_fields(table):
@@ -486,7 +486,7 @@ class Application(metaclass=ApplicationBase):
             table: table
         """
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         for f in CustomField.table_fields(table):
             n = str(f.name)
@@ -502,7 +502,7 @@ class Application(metaclass=ApplicationBase):
             table: table
         """
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         for f in CustomField.table_fields(table):
             n = str(f.name)

@@ -10,7 +10,7 @@ from typing import Any
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.pm.models.metricrule import MetricRule
+from noc.models.metricrule import MetricRule
 
 
 class CfgMetricRuleDataStream(DataStream):

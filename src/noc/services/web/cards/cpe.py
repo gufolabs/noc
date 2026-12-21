@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # CPE card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.cpe import CPE
+from noc.models.cpe import CPE
 
 from .base import BaseCard
 

@@ -22,13 +22,13 @@ from pymongo import ReadPreference
 from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.pool import Pool
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.platform import Platform
+from noc.models.pool import Pool
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 logger = logging.getLogger(__name__)

@@ -17,16 +17,16 @@ from mongoengine.document import Document
 
 # NOC modules
 from noc.core.purgatorium import CapsItem, register
-from noc.inv.models.capability import Capability
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.ip.models.vrf import VRF
-from noc.main.models.pool import Pool
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.authprofile import AuthProfile
-from noc.sa.models.managedobject import ManagedObject as ManagedObjectModel
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.profile import Profile
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.authprofile import AuthProfile
+from noc.models.capability import Capability
+from noc.models.managedobject import ManagedObject as ManagedObjectModel
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.networksegment import NetworkSegment
+from noc.models.pool import Pool
+from noc.models.profile import Profile
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.vrf import VRF
 
 from ..models.managedobject import ManagedObject
 from .base import BaseLoader

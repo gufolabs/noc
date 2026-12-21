@@ -9,7 +9,7 @@
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
 from noc.core.text import ch_escape
-from noc.inv.models.platform import Platform as PlatformModel
+from noc.models.platform import Platform as PlatformModel
 
 
 class Platform(DictionaryModel):

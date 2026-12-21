@@ -11,12 +11,12 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
-from noc.main.models.customfield import CustomField
-from noc.peer.models.asn import AS
+from noc.models.asn import AS
+from noc.models.customfield import CustomField
+from noc.models.prefix import Prefix
+from noc.models.vlan import VLAN
+from noc.models.vrf import VRF
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
-from noc.vc.models.vlan import VLAN
 
 
 class ReportFilterApplication(SimpleReport):

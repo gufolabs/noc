@@ -32,16 +32,16 @@ from noc.core.pm.utils import MetricProxy, get_interface_metrics
 from noc.core.text import alnum_key
 from noc.core.topology.base import loader
 from noc.core.validators import is_objectid
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.cpe import CPE
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.mapsettings import MapSettings
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.activealarm import ActiveAlarm
+from noc.models.cpe import CPE
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.mapsettings import MapSettings
+from noc.models.networksegment import NetworkSegment
+from noc.models.resourcegroup import ResourceGroup
 from noc.services.web.base.extapplication import ExtApplication, api
 
 tags_lock = threading.RLock()

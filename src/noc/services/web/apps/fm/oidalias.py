@@ -10,7 +10,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.oidalias import OIDAlias
+from noc.models.oidalias import OIDAlias
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

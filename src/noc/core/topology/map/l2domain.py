@@ -18,10 +18,10 @@ from noc.core.i18n import t
 from noc.core.log import PrefixLoggerAdapter
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.types import MapItem, PathItem
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.sa.models.managedobject import ManagedObject
-from noc.vc.models.l2domain import L2Domain
+from noc.models.interface import Interface
+from noc.models.l2domain import L2Domain
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
 
 logger = logging.getLogger(__name__)
 

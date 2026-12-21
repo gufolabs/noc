@@ -27,7 +27,7 @@ from noc.core.perf import metrics
 from noc.core.runner.job import Job
 from noc.core.runner.runner import Runner
 from noc.core.service.base import BaseService
-from noc.sa.models.job import JobStatus
+from noc.models.job import JobStatus
 from noc.services.runner.models.runnerreq import JobRequest, RunnerRequest
 
 ta_RunnerRequest = TypeAdapter(RunnerRequest)

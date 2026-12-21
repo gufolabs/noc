@@ -12,9 +12,9 @@ import threading
 from django.http import HttpRequest, HttpResponse
 
 # NOC modules
-from noc.aaa.models.group import Group
-from noc.aaa.models.permission import Permission
 from noc.core.i18n import t
+from noc.models.group import Group
+from noc.models.permission import Permission
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.site import site
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # cfgevent datastream model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 # NOC modules
 from noc.core.fm.enum import EventAction
-from noc.core.models.valuetype import ValueType
+from noc.models.valuetype import ValueType
 
 from .utils import DisposeAction
 

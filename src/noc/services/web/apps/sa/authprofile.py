@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.authprofile import AuthProfile
+from noc.models.authprofile import AuthProfile
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

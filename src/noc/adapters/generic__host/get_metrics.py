@@ -23,7 +23,6 @@ import orjson
 from noc.config import config
 from noc.core.adapters.get_metrics import GetMetrics, IGetMetrics
 from noc.core.mib import mib
-from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.perf import metrics as noc_metrics
 from noc.core.profile.names import mangle_profile_name
 from noc.core.script.base import BaseScript
@@ -38,6 +37,7 @@ from noc.core.script.oidrules.loader import load_rule, with_resolver
 from noc.core.script.oidrules.match import MatcherRule
 from noc.core.script.oidrules.oid import OIDRule
 from noc.core.script.oidrules.oids import OIDsRule
+from noc.models.cfgmetrics import MetricCollectorConfig
 
 NS = 1000_000_000.0
 SNMP_OVERLOAD_VALUE = 0xFFFFFFFFFFFFFFFF  # 18446744073709551615 for 64-bit counter

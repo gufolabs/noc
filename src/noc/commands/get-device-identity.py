@@ -13,7 +13,7 @@ from noc.core.error import NOCError
 from noc.core.management.base import BaseCommand
 from noc.core.mib import mib
 from noc.core.mongo.connection import connect
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.resourcegroup import ResourceGroup
 
 
 class Command(BaseCommand):

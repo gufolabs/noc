@@ -15,7 +15,7 @@ import pytest
 # NOC modules
 from noc.core.mib import mib
 from noc.core.validators import is_oid
-from noc.sa.models.profilecheckrule import ProfileCheckRule
+from noc.models.profilecheckrule import ProfileCheckRule
 
 from .utils import CollectionTestHelper
 

@@ -1,0 +1,157 @@
+# ---------------------------------------------------------------------
+# Capability model
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+from pathlib import Path
+from typing import Any, ClassVar
+
+# Third-party modules
+from mongoengine.document import Document
+from mongoengine.fields import (
+    BooleanField,
+    DictField,
+    EnumField,
+    StringField,
+    UUIDField,
+)
+
+# NOC modules
+from noc.core.collection.config import CollectionConfig
+from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.path import safe_json_path
+from noc.core.prettyjson import to_json
+
+from .valuetype import ARRAY_ANNEX, ValueType
+
+TCapsValue = bool | str | int | float | list[Any]
+
+
+@on_delete_check(
+    check=[
+        ("pm.MetricType", "required_capability"),
+        ("sa.Service", "caps__capability"),
+        ("sa.ManagedObject", "caps__capability"),
+        ("sa.CapsProfile", "caps__capability"),
+        ("main.ModelTemplate", "params__set_capability"),
+    ]
+)
+class Capability(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+    _model_id = "inv.Capability"
+    _name_cache_maxsize: ClassVar[int] = 1000
+    meta = {
+        "collection": "capabilities",
+        "strict": False,
+        "auto_create_index": False,
+    }
+
+    _json_collection = CollectionConfig(
+        name="inv.capabilities",
+        unique_fields=["name", "uuid"],
+    )
+
+    name = StringField(unique=True, required=True)
+    uuid = UUIDField(binary=True)
+    description = StringField(required=False)
+    type: ValueType = EnumField(ValueType, required=True)
+    allow_manual = BooleanField(default=False)
+    multi = BooleanField(default=False)
+    values = DictField(default=dict)
+    # Jinja2 template for managed object's card tags
+    card_template = StringField(required=False)
+    # Expose to agent, if set. Collector name
+    agent_collector = StringField()
+    # Collector param
+    agent_param = StringField()
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def json_data(self) -> dict[str, Any]:
+        r = {
+            "name": self.name,
+            "$collection": self._json_collection.name,
+            "uuid": self.uuid,
+            "description": self.description,
+            "type": self.type.value,
+            "card_template": self.card_template,
+            "allow_manual": self.allow_manual,
+            "multi": self.multi,
+        }
+        if self.agent_collector and self.agent_param:
+            r["agent_collector"] = self.agent_collector
+            r["agent_param"] = self.agent_param
+        if self.values:
+            r["values"] = dict(self.values)
+        return r
+
+    def to_json(self) -> str:
+        return to_json(
+            self.json_data,
+            order=[
+                "name",
+                "$collection",
+                "uuid",
+                "description",
+                "type",
+                "card_template",
+                "agent_collector",
+                "agent_param",
+            ],
+        )
+
+    def get_json_path(self) -> Path:
+        return safe_json_path(self.name)
+
+    def clean_value(self, v: TCapsValue) -> TCapsValue:
+        """
+        Clean caps value. Split to normalize for clean input value?
+        For convert array (multiple) string, used ANNEX
+        """
+        if isinstance(v, str) and v.startswith(ARRAY_ANNEX):
+            v = ValueType.convert_to_array(v[len(ARRAY_ANNEX) :])
+        if self.multi and isinstance(v, list):
+            return [self.type.clean_value(x) for x in v]
+        if self.multi:
+            return [self.type.clean_value(x) for x in ValueType.convert_to_array(str(v))]
+        # if self.multi and not isinstance(v, str):
+        #    raise ValueError("Value not convert to multiple")
+        if not self.type:
+            msg = f"Invalid type: {self.type}"
+            raise ValueError(msg)
+        return self.type.clean_value(v)
+
+    def get_references(self, v: TCapsValue, scope: str | None = None) -> list[str]:
+        if self.multi and isinstance(v, list):
+            return [
+                self.type.clean_reference(x, scope)
+                for x in v
+                if self.type.clean_reference(x, scope)
+            ]
+        if not self.type:
+            msg = f"Invalid type: {self.type}"
+            raise ValueError(msg)
+        r = self.type.clean_reference(v, scope)
+        if r:
+            return [r]
+        return []
+
+    def get_editor(self) -> dict[str, Any] | None:
+        if not self.allow_manual:
+            return None
+        r = {"type": self.type.value, "multiple": self.multi, "choices": []}
+        if self.values:
+            r["type"] = "choices"
+        for k in self.values:
+            r["choices"].append(k)
+        return r

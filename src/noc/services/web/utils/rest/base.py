@@ -19,9 +19,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, Security
 from pydantic import BaseModel
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.service.deps.user import get_user_scope
+from noc.models.user import User
 
 from ...models.status import StatusResponse
 from ...models.utils import LabelItem, SummaryItem

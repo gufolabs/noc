@@ -10,7 +10,7 @@ from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.facade import Facade
+from noc.models.facade import Facade
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 

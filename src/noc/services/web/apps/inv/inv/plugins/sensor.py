@@ -10,9 +10,9 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.adapters.base import ObjectIdParameter
-from noc.inv.models.sensor import Sensor
-from noc.inv.models.sensorprofile import SensorProfile
-from noc.pm.models.measurementunits import MeasurementUnits
+from noc.models.measurementunits import MeasurementUnits
+from noc.models.sensor import Sensor
+from noc.models.sensorprofile import SensorProfile
 
 from .base import InvPlugin
 

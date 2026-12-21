@@ -10,7 +10,7 @@ import itertools
 from typing import Any
 
 # NOC modules
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
+from noc.models.endpoint import Endpoint as DBEndpoint
 
 from ..controller.base import Endpoint, PathItem
 from ..controller.otn_otu import OTNOTUController

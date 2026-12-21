@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.migration.base import BaseMigration
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.managedobjectprofile import ManagedObjectProfile
 
 
 class Migration(BaseMigration):

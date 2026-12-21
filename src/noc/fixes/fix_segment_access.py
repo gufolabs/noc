@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.networksegment import NetworkSegment
+from noc.models.networksegment import NetworkSegment
 
 
 def fix() -> None:

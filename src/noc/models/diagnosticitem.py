@@ -1,0 +1,105 @@
+# ----------------------------------------------------------------------
+# DiagnosticItem
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Python modules
+import datetime as dt
+from typing import Self
+
+# Third-party modules
+from mongoengine.document import EmbeddedDocument
+from mongoengine.fields import (
+    BooleanField,
+    DateTimeField,
+    DictField,
+    EmbeddedDocumentListField,
+    EnumField,
+    StringField,
+)
+
+# NOC modules
+from noc.core.diagnostic.types import CheckStatus, DiagnosticState, DiagnosticValue
+
+from .inputsources import InputSource
+
+
+class CheckItem(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    name: str = StringField(required=True)
+    status: bool = BooleanField(required=True)
+    args: dict[str, str] = DictField(required=False)
+    skipped: bool = BooleanField(default=False)
+    expired: dt.datetime | None = DateTimeField(required=False)
+    source: InputSource = EnumField(InputSource, required=True, default=InputSource.UNKNOWN)
+    error: str | None = StringField(required=False)
+
+    def __str__(self):
+        if not self.args:
+            return f"{self.name} = {self.status}"
+        arg0 = ";".join(f"{k}={v}" for k, v in self.args.items())
+        return f"{self.name}({arg0}) = {self.status}"
+
+    def to_status(self) -> CheckStatus:
+        return CheckStatus(
+            name=self.name,
+            status=self.status,
+            skipped=self.skipped,
+            error=self.error or None,
+            expired=self.expired or None,
+            source=self.source,
+        )
+
+    @classmethod
+    def from_status(cls: type[Self], value: CheckStatus) -> Self:
+        """Create Item from diagnostic value"""
+        return cls(
+            name=value.name,
+            status=value.status,
+            skipped=value.skipped,
+            error=value.error or None,
+            expired=value.expired,
+            source=value.source,
+        )
+
+
+class DiagnosticItem(EmbeddedDocument):
+    meta = {"strict": False, "auto_create_index": False}
+
+    diagnostic = StringField(required=True)
+    state: DiagnosticState = EnumField(DiagnosticState, default=DiagnosticState("unknown"))
+    checks = EmbeddedDocumentListField(CheckItem)
+    reason: str | None = StringField(required=False)
+    changed: dt.datetime | None = DateTimeField(required=False)
+
+    def __str__(self):
+        return f"{self.diagnostic}: {','.join(c.name for c in self.checks)}; C: {self.changed}"
+
+    def get_value(self) -> DiagnosticValue:
+        """Convert to Value"""
+        return DiagnosticValue(
+            diagnostic=self.diagnostic,
+            state=self.state,
+            checks=[c.to_status() for c in self.checks or []],
+            reason=self.reason or None,
+            changed=self.changed,
+        )
+
+    @classmethod
+    def from_value(cls: type[Self], value: DiagnosticValue) -> Self:
+        """Create Item from diagnostic value"""
+        return cls(
+            diagnostic=value.diagnostic,
+            state=value.state,
+            checks=[CheckItem.from_status(c) for c in value.checks or []],
+            reason=value.reason or None,
+            changed=value.changed,
+        )
+
+    # def clean(self):
+    #     super().clean()
+    #     if self.default_value:
+    #         self.capability.clean_value(self.default_value)

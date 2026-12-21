@@ -6,8 +6,8 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.gis.models.building import Building
-from noc.gis.models.division import Division
+from noc.models.building import Building
+from noc.models.division import Division
 
 from ..models.building import Building as BuildingModel
 from .base import BaseLoader

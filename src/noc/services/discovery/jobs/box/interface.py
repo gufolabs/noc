@@ -18,12 +18,12 @@ from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.service.rpc import RPCError
 from noc.core.text import ranges_to_list
 from noc.core.vpn import get_vpn_id
-from noc.inv.models.forwardinginstance import ForwardingInstance
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.subinterface import SubInterface
-from noc.inv.models.technology import Technology
-from noc.main.models.label import Label
+from noc.models.forwardinginstance import ForwardingInstance
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.label import Label
+from noc.models.subinterface import SubInterface
+from noc.models.technology import Technology
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck
 
 

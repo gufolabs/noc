@@ -10,8 +10,8 @@ from django.db.models import Model
 from mongoengine.document import Document
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.label import Label
+from noc.models.label import Label
+from noc.models.resourcegroup import ResourceGroup
 
 from ..models.label import LabelItem
 from ..models.utils import Reference

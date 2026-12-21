@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.sa.models.profile import Profile as ProfileModel
+from noc.models.profile import Profile as ProfileModel
 
 
 class Profile(DictionaryModel):

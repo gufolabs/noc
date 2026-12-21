@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.peerprofile import PeerProfile
+from noc.models.peerprofile import PeerProfile
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

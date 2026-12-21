@@ -6,8 +6,8 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.sa.models.servicesummary import SummaryItem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.servicesummary import SummaryItem
 
 from .base import BaseCard
 

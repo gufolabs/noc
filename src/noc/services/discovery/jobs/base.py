@@ -38,20 +38,20 @@ from noc.core.error import (
     ERR_CLI_SSH_PROTOCOL_ERROR,
 )
 from noc.core.log import PrefixLoggerAdapter
-from noc.core.models.problem import ProblemItem
 from noc.core.mongo.connection import get_db
 from noc.core.perf import metrics
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.core.service.error import RPCError, RPCRemoteError
 from noc.core.span import Span
 from noc.core.wf.interaction import Interaction
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.link import Link
-from noc.inv.models.subinterface import SubInterface
-from noc.main.models.label import MATCH_OPS, Label
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.label import MATCH_OPS, Label
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.problem import ProblemItem
+from noc.models.subinterface import SubInterface
 
 
 class MODiscoveryJob(PeriodicJob):
@@ -268,7 +268,7 @@ class MODiscoveryJob(PeriodicJob):
             group_reference: Group Reference
         """
         # NOC modules
-        from noc.fm.models.alarmclass import AlarmClass
+        from noc.models.alarmclass import AlarmClass
 
         self.logger.info("Updating alarm statuses")
         group_cls = AlarmClass.get_by_name(group_cls or "Group")

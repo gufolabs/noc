@@ -14,10 +14,10 @@ from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.core.text import alnum_key
-from noc.inv.models.interface import Interface
-from noc.inv.models.object import Object
-from noc.inv.models.sensor import Sensor
-from noc.pm.models.metrictype import MetricType
+from noc.models.interface import Interface
+from noc.models.metrictype import MetricType
+from noc.models.object import Object
+from noc.models.sensor import Sensor
 
 from .mo import MODashboard
 

@@ -11,7 +11,7 @@ import logging
 # NOC modules
 from noc.config import config
 from noc.core.debug import ErrorReport
-from noc.sa.models.managedobject import ManagedObject, ObjectUplinks
+from noc.models.managedobject import ManagedObject, ObjectUplinks
 
 logger = logging.getLogger(__name__)
 

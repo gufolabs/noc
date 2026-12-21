@@ -9,8 +9,8 @@
 import pytest
 
 # NOC modules
-from noc.aaa.models.permission import Permission
 from noc.core.service.loader import get_service
+from noc.models.permission import Permission
 from noc.services.web.base.site import site
 from tests.database import DatabaseInfo
 

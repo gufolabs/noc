@@ -15,7 +15,7 @@ from noc.core.adapters.base import (
     StringListParameter,
     StringParameter,
 )
-from noc.inv.models.capability import Capability
+from noc.models.capability import Capability
 
 from ..api import api
 from .base import WebAppHost

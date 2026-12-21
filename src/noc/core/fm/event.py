@@ -174,7 +174,7 @@ class Event(BaseModel):
             Result of try resolva managedobject for old format event.
         """
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         mo = ManagedObject.get_by_bi_id(bi_id)
         if mo:

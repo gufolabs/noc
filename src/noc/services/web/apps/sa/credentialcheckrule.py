@@ -9,8 +9,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.label import MATCH_BADGES, MATCH_OPS
-from noc.sa.models.credentialcheckrule import CredentialCheckRule
+from noc.models.credentialcheckrule import CredentialCheckRule
+from noc.models.label import MATCH_BADGES, MATCH_OPS
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 
@@ -103,7 +103,7 @@ class CredentialCheckRuleApplication(ExtDocApplication):
 
     def cleaned_query(self, q):
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         mo = q.pop("managed_object", None)
         q = super().cleaned_query(q)

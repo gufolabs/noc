@@ -15,8 +15,8 @@ from pymongo import UpdateMany
 # NOC modules
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.main.models.label import Label
 from noc.models import get_model
+from noc.models.label import Label
 
 models = [
     ("fm.ActiveAlarm", "labels"),

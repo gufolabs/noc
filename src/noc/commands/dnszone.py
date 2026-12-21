@@ -20,12 +20,12 @@ from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
 from noc.core.text import split_alnum
 from noc.core.validators import is_int, is_ipv4, is_ipv6
-from noc.dns.models.dnszone import DNSZone
-from noc.dns.models.dnszoneprofile import DNSZoneProfile
-from noc.dns.models.dnszonerecord import DNSZoneRecord
-from noc.ip.models.addressprofile import AddressProfile
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.vrf import VRF
+from noc.models.addressprofile import AddressProfile
+from noc.models.dnszone import DNSZone
+from noc.models.dnszoneprofile import DNSZoneProfile
+from noc.models.dnszonerecord import DNSZoneRecord
+from noc.models.ipaddress import IPAddress
+from noc.models.vrf import VRF
 
 
 class Command(BaseCommand):

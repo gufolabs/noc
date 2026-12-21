@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from threading import Lock
 
 # NOC modules
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
 
 from ..graph import CDAG
 from ..node.metrics import MetricsNodeConfig

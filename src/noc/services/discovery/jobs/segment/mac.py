@@ -13,9 +13,9 @@ import logging
 # NOC modules
 from noc.core.clickhouse.connect import connection
 from noc.core.mac import MAC
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.discoveryid import DiscoveryID
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 

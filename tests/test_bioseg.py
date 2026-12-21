@@ -15,10 +15,10 @@ import pytest
 from noc.core.bioseg.policies.base import BaseBioSegPolicy, bioseg_policy_loader
 from noc.core.bioseg.policies.keep import KeepBioSegPolicy
 from noc.core.bioseg.policies.merge import MergeBioSegPolicy
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.networksegmentprofile import BioCollisionPolicy, NetworkSegmentProfile
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.networksegment import NetworkSegment
+from noc.models.networksegmentprofile import BioCollisionPolicy, NetworkSegmentProfile
 
 # ns_id1 < ns_id2
 ns_id1 = bson.ObjectId("5f2a62bce9d7278f02ed1230")

@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # SubscriberProfile loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.crm.models.subscriberprofile import SubscriberProfile as SubscriberProfileModel
-from noc.wf.models.workflow import Workflow
+from noc.models.subscriberprofile import SubscriberProfile as SubscriberProfileModel
+from noc.models.workflow import Workflow
 
 from ..models.subscriberprofile import SubscriberProfile
 from .base import BaseLoader

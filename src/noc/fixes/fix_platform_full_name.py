@@ -26,7 +26,7 @@ def fix() -> None:
 
 def fix_full_name() -> None:
     # NOC modules
-    from noc.inv.models.platform import Platform
+    from noc.models.platform import Platform
 
     for p in Platform.objects.all():
         p.save()

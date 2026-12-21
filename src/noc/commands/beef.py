@@ -22,7 +22,7 @@ from noc.core.comp import smart_bytes
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.script.beef import Beef
-from noc.main.models.extstorage import ExtStorage
+from noc.models.extstorage import ExtStorage
 
 
 class Command(BaseCommand):

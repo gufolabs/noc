@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.resourcepool import ResourcePool
+from noc.models.resourcepool import ResourcePool
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

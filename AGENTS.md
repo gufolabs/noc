@@ -4,7 +4,7 @@
 
 NOC is a telecom-grade Operation Support System (OSS) for service providers and enterprise NOCs. It manages network inventory, performance monitoring, fault management, device discovery, and provisioning at scale. All library versions are pinned in pyproject.toml — do not assume any specific version; always check pyproject.toml or devcontainer for dependencies.
 
-The codebase follows a modular architecture similar to Django apps — each "application" is its own directory with models, migrations, and domain-specific logic. `core/` contains framework services (I/O loops, protocols, data sources, middleware). `services/` provides microservices implementation.
+The codebase follows a modular architecture similar to Django apps — each "application" is its own directory with handlers, error classes, and domain-specific logic. All database models live in the single flat `src/noc/models/` package (see Architecture below). `core/` contains framework services (I/O loops, protocols, data sources, middleware). `services/` provides microservices implementation.
 
 ## Python Source Layout
 
@@ -16,7 +16,7 @@ The codebase follows a modular architecture similar to Django apps — each "app
 - **Ruff:** Code must pass `ruff check` and be formatted with `ruff format`.
 - **Copyright year:** When modifying a module, update the copyright year in its header (e.g., `# Copyright (C) 2007-2026 The NOC Project`) by running `./scripts/run-dev ./scripts/update-copyright-year.py` with the list of changed files. Without arguments it processes the git staging area.
 - **Ty:** Prefer type annotations, but avoid mass changes solely to satisfy `ty` unless explicitly requested.
-- **`__init__.py`:** Only `/noc/__init__.py` may contain code (module loader). All others must be empty or contain only `# type: ignore`.
+- **`__init__.py`:** Only `noc/__init__.py` (module loader) and `src/noc/models/__init__.py` (model registry and lazy loading) may contain code, each carrying the `# TESTS: ALLOW_NON_EMPTY_INIT` marker. All other `__init__.py` must be empty or contain only `# type: ignore`.
 - **Language:** English only in code, comments, docstrings, logs, CLI output, and configuration files.
 - **Python docstrings:** Use Google Style. Document attributes, arguments, and return values where applicable.
 - **FastAPI responses:** Use `JSONResponse(content=data)`, not deprecated `ORJSONResponse`.
@@ -44,20 +44,23 @@ All geographic coordinates on the server use WGS84 (EPSG:4326), represented as l
 
 ## Architecture
 
+### Models (`src/noc/models/`)
+All database models (Django models and mongoengine documents) live in the single flat package `src/noc/models/` — one module per model class, no per-app subdirectories. Django apps are no longer model containers; a model's app membership is declared by `Meta.app_label` (Django) and by the `_model_id` prefix (documents). The package `__init__.py` holds the model registry (`_MODELS`, `get_model()`, `get_object()`, ...) — it is the only non-empty `__init__.py` besides `noc/__init__.py`.
+
 ### Applications (Django-style)
 Each application is a top-level directory with the same structure:
 
-```<app>
-  migrations/   # migration set for this app
-  models/       # ORM models, each in own module
+```
+<app>
   handlers/     # handlers functions
+  error.py      # app error classes (when present)
 ```
 
 All applications below share this same structure. Thea are enumerated in `INSTALLED_APPS` constant in `settings.py`. They will eventually be collapsed into a single consolidated directory in future:
 
 - `aaa` `bi`, `cm`,  `crm`, `dev`, `dns`, `fm`, `gis`, `inv`, `ip`, `kb`, `main`, `maintenance`, `peer`, `phone`, `pm`, `project`, `sa`, `sla`, `support`, `vc`, `wf`
 
-Each application contains its own set of models and migrations. Some are business logic modules (e.g., `fm/` for fault management, `inv/` for inventory), some are utility apps with no models but supporting services (e.g., `main/` for system configuration). Do not assume a directory maps to a single model — each contains an app registry entry, and the models inside define the domain.
+Each application contains its own handlers and supporting services. Some are business logic modules (e.g., `fm/` for fault management, `inv/` for inventory), some are utility apps (e.g., `main/` for system configuration). Models of an application are found in the flat `src/noc/models/` package by their `app_label` / `_model_id` prefix.
 
 ### Core Framework (`src/noc/core/`)
 Shared infrastructure services — these are NOT Django apps. They provide framework-level functionality used across domains. Each module is a standalone component:
@@ -67,7 +70,6 @@ Shared infrastructure services — these are NOT Django apps. They provide frame
 - `http/` — HTTP client/facade
 - `loader/` — Plugin loading mechanism
 - `protocol/` — Model decorators
-- `models/` — Dataclass definitions
 - `mongo/` — MongoDB integration, custom field types
 - `confdb/` — Configuration database utilities
 - `protocols/` — Python Protocol type definitions

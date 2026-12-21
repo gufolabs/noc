@@ -26,11 +26,11 @@ from noc.core.script.loader import loader as script_loader
 from noc.core.topology.base import loader as topo_loader
 from noc.core.vlanroles import VLANRole
 from noc.core.window import wf_choices
-from noc.inv.models.objectmodel import ContainerType
-from noc.main.models.messageroute import MessageRoute
-from noc.main.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES
 from noc.main.reportsources.loader import loader as rds_loader
 from noc.models import iter_model_id
+from noc.models.messageroute import MessageRoute
+from noc.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES
+from noc.models.objectmodel import ContainerType
 from noc.services.web.apps.kb.parsers.base import kb_parser_loader
 from noc.services.web.base.extapplication import ExtApplication, api
 from noc.services.web.base.site import site

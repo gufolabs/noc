@@ -14,11 +14,11 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.firmwarepolicy import FirmwarePolicy
-from noc.inv.models.platform import Platform
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.firmware import Firmware
+from noc.models.firmwarepolicy import FirmwarePolicy
+from noc.models.platform import Platform
+from noc.models.profile import Profile
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
 
 report_types = [

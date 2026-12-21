@@ -17,8 +17,8 @@ from pydantic import BaseModel
 
 # NOC modules
 from noc.core.expr import get_fn
-from noc.pm.models.measurementunits import MeasurementUnits
-from noc.pm.models.scale import Scale
+from noc.models.measurementunits import MeasurementUnits
+from noc.models.scale import Scale
 
 from .base import BaseCDAGNode, Category, ValueType
 

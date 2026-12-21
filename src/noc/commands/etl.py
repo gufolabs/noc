@@ -19,7 +19,7 @@ import orjson
 from noc.core.etl.loader.chain import LoaderChain
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.main.models.remotesystem import RemoteSystem
+from noc.models.remotesystem import RemoteSystem
 
 CLEANUP_SAFE_FILES_COUNT = 3
 
@@ -178,7 +178,7 @@ class Command(BaseCommand):
 
     def handle_db_diff(self, *args, **options) -> None:
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         remote_system = RemoteSystem.get_by_name(options["system"])
         if not remote_system:

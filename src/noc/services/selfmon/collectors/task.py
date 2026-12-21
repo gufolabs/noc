@@ -13,7 +13,7 @@ from functools import cached_property
 # NOC modules
 from noc.core.mongo.connection import get_db
 from noc.core.scheduler.job import Job
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 
 from .base import BaseCollector
 

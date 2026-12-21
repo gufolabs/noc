@@ -26,9 +26,9 @@ from noc.core.lldp import (
 )
 from noc.core.purgatorium import NEIGHBOR_SOURCE, register
 from noc.core.validators import is_int, is_ipv4
-from noc.inv.models.interface import Interface
-from noc.inv.models.macblacklist import MACBlacklist
-from noc.inv.models.subinterface import SubInterface
+from noc.models.interface import Interface
+from noc.models.macblacklist import MACBlacklist
+from noc.models.subinterface import SubInterface
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 

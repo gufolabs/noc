@@ -98,8 +98,8 @@ class Command(BaseCommand):
         """
         # NOC modules
         from noc.core.mongo.connection import connect
-        from noc.sa.models.managedobject import ManagedObject
-        from noc.sla.models.slaprobe import SLAProbe
+        from noc.models.managedobject import ManagedObject
+        from noc.models.slaprobe import SLAProbe
 
         connect()
 
@@ -169,7 +169,7 @@ class Command(BaseCommand):
         """ """
         # NOC modules
         from noc.core.clickhouse.connect import connection
-        from noc.pm.models.metrictype import MetricType
+        from noc.models.metrictype import MetricType
 
         end = end or dt.datetime.now()
         start = start or end - dt.timedelta(hours=4)
@@ -359,7 +359,7 @@ class Command(BaseCommand):
         # NOC modules
         from noc.core.cdag.factory.config import ConfigCDAGFactory
         from noc.core.mongo.connection import connect
-        from noc.pm.models.metricaction import MetricAction
+        from noc.models.metricaction import MetricAction
 
         connect()
         ma: MetricAction = MetricAction.objects.filter(name=metric_action).first()
@@ -420,7 +420,7 @@ class Command(BaseCommand):
     def from_metric_scope(self, scope_name: str) -> CDAG:
         # NOC modules
         from noc.core.cdag.factory.scope import MetricScopeCDAGFactory
-        from noc.pm.models.metricscope import MetricScope
+        from noc.models.metricscope import MetricScope
 
         ms = MetricScope.objects.filter(name=scope_name).first()
         if not ms:

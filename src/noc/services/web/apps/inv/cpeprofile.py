@@ -8,8 +8,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.cpeprofile import CPEProfile
-from noc.main.models.label import MATCH_BADGES, MATCH_OPS
+from noc.models.cpeprofile import CPEProfile
+from noc.models.label import MATCH_BADGES, MATCH_OPS
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

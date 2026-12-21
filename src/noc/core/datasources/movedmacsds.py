@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Moved MACs DataSource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -19,10 +19,10 @@ from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.core.mac import MAC
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.macvendor import MACVendor
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.macvendor import MACVendor
+from noc.models.managedobject import ManagedObject
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

@@ -13,8 +13,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.modelinterface import ModelInterface
-from noc.inv.models.protocol import Protocol
+from noc.models.modelinterface import ModelInterface
+from noc.models.protocol import Protocol
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

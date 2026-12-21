@@ -8,8 +8,8 @@
 # Third-party modules
 
 # NOC modules
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
 
 from .base import BaseGoal
 

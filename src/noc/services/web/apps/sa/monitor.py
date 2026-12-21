@@ -19,9 +19,9 @@ from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.scheduler import Scheduler
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.profile import Profile
 from noc.services.web.apps.sa.objectlist import ObjectListApplication, api
 
 

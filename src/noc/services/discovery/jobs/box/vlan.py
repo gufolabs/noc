@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from noc.config import config
 from noc.core.adapters.get_vlans import IGetVlans
 from noc.core.text import list_to_ranges
-from noc.inv.models.resourcepool import ResourcePool
+from noc.models.l2domain import L2Domain
+from noc.models.resourcepool import ResourcePool
+from noc.models.vlan import VLAN
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck
-from noc.vc.models.l2domain import L2Domain
-from noc.vc.models.vlan import VLAN
 
 
 @dataclass

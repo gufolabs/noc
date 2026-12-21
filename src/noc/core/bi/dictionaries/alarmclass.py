@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.fm.models.alarmclass import AlarmClass as AlarmClassModel
+from noc.models.alarmclass import AlarmClass as AlarmClassModel
 
 
 class AlarmClass(DictionaryModel):

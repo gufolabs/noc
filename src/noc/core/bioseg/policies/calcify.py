@@ -10,8 +10,8 @@ from typing import Any
 
 # NOC modules
 from noc.core.text import alnum_key
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
+from noc.models.interface import Interface
+from noc.models.link import Link
 
 from .base import BaseBioSegPolicy
 

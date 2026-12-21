@@ -444,7 +444,7 @@ class Site:
         Auto Load Report
         """
         # NOC modules
-        from noc.main.models.report import Report
+        from noc.models.report import Report
 
         from .reportapplication import ReportByConfigApplication
 
@@ -587,7 +587,7 @@ class Site:
         Get AppPermission for all discovered apps.
         """
         # NOC modules
-        from noc.aaa.models.permission import Permission
+        from noc.models.permission import Permission
 
         self.autodiscover()
         r = []

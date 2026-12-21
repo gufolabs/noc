@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # get_current_user dependencies
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,8 +13,8 @@ from fastapi import Header, HTTPException
 from fastapi.security import SecurityScopes
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.service.loader import get_service
+from noc.models.user import User
 
 svc = get_service()
 

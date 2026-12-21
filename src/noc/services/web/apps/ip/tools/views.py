@@ -23,10 +23,10 @@ from noc.core.ip import IP, IPv4, IPv6
 from noc.core.validators import is_ipv4, is_ipv6
 
 # from noc.core.comp import smart_text
-from noc.ip.models.addressprofile import AddressProfile
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
+from noc.models.addressprofile import AddressProfile
+from noc.models.ipaddress import IPAddress
+from noc.models.prefix import Prefix
+from noc.models.vrf import VRF
 
 # NOC Modules
 from noc.services.web.base.application import Application, HasPerm, api

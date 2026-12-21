@@ -15,10 +15,10 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.activealarm import ActiveAlarm
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport
 
 

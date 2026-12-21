@@ -14,15 +14,15 @@ import orjson
 from django.http import HttpRequest
 
 # NOC modules
-from noc.aaa.models.permission import Permission
 from noc.core.colors import get_colors
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import is_ipv4, is_ipv4_prefix, is_ipv6, is_ipv6_prefix
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.prefixbookmark import PrefixBookmark
-from noc.ip.models.vrf import VRF
-from noc.main.models.customfield import CustomField
+from noc.models.customfield import CustomField
+from noc.models.permission import Permission
+from noc.models.prefix import Prefix
+from noc.models.prefixbookmark import PrefixBookmark
+from noc.models.vrf import VRF
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

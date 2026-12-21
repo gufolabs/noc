@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.models_spike.project import Project
+from noc.models.project import Project
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

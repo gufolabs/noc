@@ -28,13 +28,13 @@ from noc.core.mib import mib
 from noc.core.mongo.connection import connect
 from noc.core.snmp.version import SNMP_v1, SNMP_v2c
 from noc.core.validators import is_ipv4
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.main.models.notificationgroup import NotificationGroup
-from noc.main.models.pool import Pool
-from noc.sa.models.credentialcheckrule import CredentialCheckRule
-from noc.sa.models.managedobject import AdministrativeDomain, ManagedObject, ManagedObjectProfile
-from noc.sa.models.profile import Profile
+from noc.models.credentialcheckrule import CredentialCheckRule
+from noc.models.managedobject import AdministrativeDomain, ManagedObject, ManagedObjectProfile
+from noc.models.networksegment import NetworkSegment
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.platform import Platform
+from noc.models.pool import Pool
+from noc.models.profile import Profile
 from noc.services.mailsender.service import MailSenderService
 
 # example

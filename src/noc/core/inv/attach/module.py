@@ -11,9 +11,9 @@ from dataclasses import dataclass
 
 # NOC modules
 from noc.core.resource import from_resource
-from noc.inv.models.error import ConnectionError
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
+from noc.inv.error import ConnectionError
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 from ..result import Result
 

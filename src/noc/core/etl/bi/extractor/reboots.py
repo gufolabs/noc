@@ -6,11 +6,11 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.bi.models.reboots import Reboots
 from noc.config import config
 from noc.core.etl.bi.stream import Stream
-from noc.fm.models.reboot import Reboot
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.reboot import Reboot
+from noc.models.reboots import Reboots
 
 from .base import BaseExtractor
 

@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.vlanprofile import VLANProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.vc.models.vlanprofile import VLANProfile
 
 
 class VLANProfileApplication(ExtDocApplication):

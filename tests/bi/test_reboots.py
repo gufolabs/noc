@@ -12,8 +12,8 @@ from typing import Any, cast
 import pytest
 
 # NOC modules
-from noc.bi.models.reboots import Reboots
 from noc.core.clickhouse.fields import BaseField
+from noc.models.reboots import Reboots
 
 MODEL = Reboots
 

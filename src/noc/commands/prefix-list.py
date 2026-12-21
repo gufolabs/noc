@@ -12,8 +12,8 @@ from pathlib import Path
 # NOC modules
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
-from noc.peer.models.whoiscache import WhoisCache
-from noc.sa.models.profile import Profile
+from noc.models.profile import Profile
+from noc.models.whoiscache import WhoisCache
 
 
 class Command(BaseCommand):

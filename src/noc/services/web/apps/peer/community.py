@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.community import Community
+from noc.models.community import Community
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

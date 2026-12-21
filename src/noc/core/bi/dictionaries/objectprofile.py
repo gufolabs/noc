@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import BooleanField, StringField, UInt16Field
 from noc.core.clickhouse.model import DictionaryModel
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.managedobjectprofile import ManagedObjectProfile
 
 
 class ObjectProfile(DictionaryModel):

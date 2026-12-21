@@ -12,13 +12,13 @@ from django import forms
 # NOC modules
 from noc.core.i18n import t
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
-from noc.main.models.customfield import CustomField
+from noc.models.customfield import CustomField
+from noc.models.prefix import Prefix
+from noc.models.vlan import VLAN
+from noc.models.vrf import VRF
 
 # NOC Modules
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
-from noc.vc.models.vlan import VLAN
 
 
 class ReportForm(forms.Form):

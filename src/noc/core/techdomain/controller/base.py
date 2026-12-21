@@ -22,11 +22,11 @@ from noc.core.constraint.constraintset import ConstraintSet
 from noc.core.constraint.wave import LambdaConstraint
 from noc.core.log import PrefixLoggerAdapter
 from noc.core.resource import from_resource
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModelConnection
-from noc.inv.models.techdomain import TechDomain
+from noc.models.channel import Channel
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModelConnection
+from noc.models.techdomain import TechDomain
 
 
 @dataclass

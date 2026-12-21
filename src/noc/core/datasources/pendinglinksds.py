@@ -18,13 +18,13 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.mongo.connection import get_db
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.link import Link
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.pool import Pool
 
 from .base import BaseDataSource, FieldInfo, ParamInfo
 

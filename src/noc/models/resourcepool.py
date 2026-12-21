@@ -1,0 +1,271 @@
+# ----------------------------------------------------------------------
+# ResourcePool model
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+import datetime as dt
+import logging
+import random
+import string
+import threading
+from collections.abc import Callable
+from typing import Any
+
+# Third-party modules
+from mongoengine.document import Document
+from mongoengine.fields import BooleanField, IntField, StringField
+
+# NOC modules
+from noc.core.lock.base import get_locked_items
+
+# NOC Modules
+from noc.core.lock.distributed import DistributedLock
+from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.perf import metrics
+from noc.models import get_model
+
+id_lock = threading.Lock()
+
+DISTRIBUTEDLOCK = "resourcepool"
+DISTRIBUTEDLOCK_TTL = 600
+TYPE_RESOURCE_MAP = {"vlan": "vc.VLAN", "ip": "ip.Address"}
+logger = logging.getLogger(__name__)
+
+
+def get_api_code_default():
+    chars = string.ascii_uppercase + string.digits
+    return "".join(random.choice(chars) for _ in range(20))
+
+
+@on_delete_check(check=[("vc.L2Domain", "pools.pool"), ("vc.L2DomainProfile", "pools.pool")])
+class ResourcePool(ModelIdMixin, DocumentByIdMixin, Document):
+    """
+    ResourcePool
+
+    Abstraction to restrict Resources - IP, VLAN
+    """
+
+    meta = {
+        "collection": "resourcepools",
+        "strict": False,
+        "auto_create_index": False,
+        "indexes": [{"fields": ["type", "api_code"], "unique": True}],
+    }
+    _model_id = "inv.ResourcePool"
+
+    # Poole name
+    name = StringField(unique=True, required=True)
+    description = StringField()
+    # Resource type ?general
+    type = StringField(
+        choices=[
+            ("ip", "IP"),
+            ("vlan", "Vlan"),
+        ],
+        required=True,
+    )
+    # Only one resource copy in pool
+    is_unique = BooleanField(default=False)
+    # ?Number ResourceCopy ?
+    # How resource allocate
+    strategy = StringField(
+        choices=[
+            ("F", "First"),
+            ("L", "Last"),
+            ("R", "Random"),
+        ],
+        default="F",
+    )
+    api_code = StringField(required=True, default=get_api_code_default)
+    # API Role
+    api_role = StringField(default="nbi:allocate")
+    # notification_group - ?Notification event
+    # Filled warning Threshold
+    warn_threshold = IntField(min_value=0, max_value=100, default=0)
+
+    def __str__(self):
+        return f"{self.type}: {self.name}"
+
+    @property
+    def resource_model(self):
+        return get_model(TYPE_RESOURCE_MAP[self.type])
+
+    def get_resource_domains(self) -> list[Any]:
+        """Getting Resource Domains"""
+        if self.type == "vlan":
+            model = get_model("vc.L2Domain")
+        elif self.type == "ip":
+            model = get_model("ip.Prefix")
+        else:
+            msg = "IP Allocation is not Implemented yet"
+            raise NotImplementedError(msg)
+        return model.get_by_resource_pool(self)
+
+    @classmethod
+    def acquire(cls, pools: list[ResourcePool], owner: str | None = None):
+        """
+        # Set Lock
+        with ResourcePool.acquire([pool1, ..., poolN]):
+            for pool in pools:
+                allocator = pool.get_allocator()
+                for resource in allocator:
+                    resource.
+        return
+        """
+        owner = owner or get_api_code_default()
+        # generate owner - request_id, BuildFunction
+        lock = DistributedLock(DISTRIBUTEDLOCK, owner, ttl=DISTRIBUTEDLOCK_TTL)
+        return lock.acquire([p.get_lock_name() for p in pools])
+
+    def get_lock_name(self):
+        return f"rp:{self.id}"
+
+    def get_allocator(self, limit: int = 1, **hints) -> Callable:
+        """Return ResourceAllocator method"""
+        li = get_locked_items()
+        if self.get_lock_name() not in li:
+            msg = "Trying to allocate from non-locked pool"
+            raise RuntimeError(msg)
+        if self.type not in TYPE_RESOURCE_MAP:
+            msg = f"Allocator for type {self.type} is NotImplemented"
+            raise NotImplementedError(msg)
+        model = self.resource_model
+        if not hasattr(model, "get_resource_keys"):
+            msg = f"Allocator interface on model {model} NotImplementer"
+            raise NotImplementedError(msg)
+        return self.allocate
+
+    @classmethod
+    def get_metrics(cls, pools: list[ResourcePool]) -> None:
+        """
+        Getting metrics for pools: total, used (by count)
+        1. Group by type
+        2. Get metrics by resource
+        3. Return metrics
+        """
+
+    def check_threshold(self, used: int, total: int) -> bool:
+        """Check Pool Threshold"""
+
+        used = round(total / used * 100, 2)
+        return not used > self.warn_threshold
+
+    def allocate(
+        self,
+        limit: int = 1,
+        allocated_till: dt.datetime | None = None,
+        allow_free: bool = False,
+        reservation_id: str | None = None,
+        user: str | None = None,
+        confirm: bool = True,
+        is_dirty: bool = False,
+        # Hints
+        resource_keys: list[str] | None = None,
+        domain: Any | None = None,
+        **kwargs,
+    ):
+        """
+        Reserved free vlan for future used and create new
+        Args:
+            limit: Number of allocated
+            allocated_till: Allocated till timestamp
+            allow_free: Allow used free records
+            reservation_id: External reservation id
+            user: Allocated user
+            confirm: Send Approve signal after reserve
+            is_dirty: Not save created records and not send signal
+            resource_keys: Preferred keys
+            domain: Resource Domain
+
+            kwargs: Allocator Hints
+        """
+        if domain:
+            domains = [domain]
+            # check domain in pool ?
+        else:
+            domains = self.get_resource_domains()
+        if not domains:
+            return None
+        allocated: list[Any] = []
+        d = domains.pop()
+        # Replace to hints
+        pool_hints = d.get_pool_hints(self)
+        processed = set()
+        limit = len(resource_keys or []) or limit
+        # ToDo Pool.threshold limit (max allocation by user)
+        logger.info("[%s] Allocated records: %s", self.name, limit)
+        # Processed free
+        while len(allocated) < limit:
+            # Requested resource keys
+            logger.debug("[%s|%s] First allocated iteration", self.name, d.name)
+            requested_limit = limit - len(allocated)
+            keys = self.resource_model.get_resource_keys(
+                d,
+                limit=requested_limit,
+                strategy=self.strategy,
+                keys=resource_keys,
+                exclude_keys=processed,
+                **pool_hints,
+            )
+            if not keys and not domains:
+                logger.debug("[%s|%s] Nothing keys for allocated. Stop", self.name, d.name)
+                break
+            if not keys:
+                # additional domains if bad allocated
+                logger.info(
+                    "[%s|%s] Need more keys for allocated. Trying next: %s",
+                    self.name,
+                    d.name,
+                    domains[0],
+                )
+                d = domains.pop()
+                processed = set()
+                continue
+            if len(keys) > requested_limit:
+                keys = keys[:requested_limit]
+            # Set allocated state
+            logger.debug("[%s|%s] Set allocated keys: %s", self.name, d.name, keys)
+            for key, res, error in self.resource_model.iter_resources_by_key(
+                keys,
+                domain=d,
+                allow_create=not is_dirty,
+            ):
+                if error:
+                    logger.warning("[%s] Error when allocating resource: %s", res, error)
+                    continue
+                processed.add(key)
+                if not is_dirty:
+                    res.reserve(
+                        allocated_till,
+                        reservation_id=reservation_id,
+                        confirm=confirm,
+                        user=user,
+                    )
+                allocated.append(res)
+        metrics["allocated_count", ("resource_pool", self.name)] += len(allocated)
+        # errors_count
+        # Errors
+        return allocated
+
+    @property
+    def usage(self) -> float | None:
+        """Calculate pool resource usage"""
+        from .l2domain import L2Domain
+        from .prefix import Prefix
+
+        domains = self.get_resource_domains()
+        if not domains:
+            return None
+        if self.type == "ip":
+            return round(Prefix.get_resource_pool_usage([self]), 2)
+        if self.type == "vlan":
+            return round(L2Domain.get_resource_pool_usage([self]), 2)
+        return None

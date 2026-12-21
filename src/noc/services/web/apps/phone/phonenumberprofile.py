@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.phone.models.phonenumberprofile import PhoneNumberProfile
+from noc.models.phonenumberprofile import PhoneNumberProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

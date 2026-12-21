@@ -14,7 +14,7 @@ import cachetools
 import jinja2
 
 # NOC modules
-from noc.inv.models.networksegment import NetworkSegment
+from noc.models.networksegment import NetworkSegment
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 tpl_lock = threading.Lock()

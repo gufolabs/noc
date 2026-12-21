@@ -8,7 +8,7 @@
 # Python modules
 
 # NOC modules
-from noc.core.models.sensorprotos import SensorProtocol
+from noc.models.sensorprotos import SensorProtocol
 
 from .base import BaseModel, Reference
 from .managedobject import ManagedObject

@@ -19,7 +19,7 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.debug import error_report
-from noc.sa.models.job import JobStatus
+from noc.models.job import JobStatus
 
 from .actions.base import ActionError
 from .job import Job

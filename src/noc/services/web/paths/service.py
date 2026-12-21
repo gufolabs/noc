@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Service REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,9 +9,9 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.main.models.label import Label
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service, ServiceProfile
+from noc.models.label import Label
+from noc.models.managedobject import ManagedObject
+from noc.models.service import Service, ServiceProfile
 
 from ..models.service import (
     DefaultServiceItem,

@@ -34,8 +34,8 @@ from noc.core.mongo.connection_async import connect_async
 from noc.core.msgstream.message import Message
 from noc.core.perf import metrics
 from noc.core.service.base import BaseService
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
 from noc.services.datastream.models.cfgmetricrules import CfgMetricRule
 from noc.services.metrics.changelog import ChangeLog
 from noc.services.metrics.datastream import MetricRulesDataStreamClient, MetricsDataStreamClient

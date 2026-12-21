@@ -11,11 +11,11 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.interface import Interface
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.pool import Pool
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SimpleReport
 
 

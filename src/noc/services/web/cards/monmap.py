@@ -16,12 +16,12 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.gis.models.layer import Layer
-from noc.inv.models.object import Object
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.servicesummary import ServiceSummary
+from noc.models.activealarm import ActiveAlarm
+from noc.models.layer import Layer
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.servicesummary import ServiceSummary
 
 # import geojson
 # import random
@@ -303,12 +303,12 @@ class MonMapCard(BaseCard):
         r = []
         if "subscriber" in s:
             # NOC modules
-            from noc.crm.models.subscriberprofile import SubscriberProfile
+            from noc.models.subscriberprofile import SubscriberProfile
 
             r.append(get_summary(s["subscriber"], SubscriberProfile))
         if "service" in s:
             # NOC modules
-            from noc.sa.models.serviceprofile import ServiceProfile
+            from noc.models.serviceprofile import ServiceProfile
 
             r.append(get_summary(s["service"], ServiceProfile))
         if s.get("fresh_alarms"):

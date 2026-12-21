@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # inv.inv facade loading
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.svg import SVG
-from noc.inv.models.facade import Facade
+from noc.models.facade import Facade
 
 
 def get_svg_for_facade(facade: Facade, /, cache: dict[ObjectId, SVG] | None = None) -> SVG:

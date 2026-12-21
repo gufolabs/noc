@@ -8,9 +8,9 @@
 # NOC modules
 from noc.core.collection.base import Collection
 from noc.core.i18n import t
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models.alarmclass import AlarmClass
+from noc.models.eventclass import EventClass
+from noc.models.eventclassificationrule import EventClassificationRule
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

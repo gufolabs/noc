@@ -18,9 +18,9 @@ import orjson
 from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.datasources.base import data_source_loader
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

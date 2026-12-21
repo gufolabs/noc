@@ -1,14 +1,14 @@
 # ----------------------------------------------------------------------
 # Inventory Collector
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.subinterface import SubInterface
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.subinterface import SubInterface
 
 from .base import BaseCollector
 

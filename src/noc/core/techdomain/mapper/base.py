@@ -23,8 +23,8 @@ from noc.core.facade.interaction import (
     InteractionItem,
 )
 from noc.core.log import PrefixLoggerAdapter
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.channel import Channel
+from noc.models.activealarm import ActiveAlarm
+from noc.models.channel import Channel
 
 from ..controller.base import Endpoint
 

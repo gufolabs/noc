@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.wfmigration import WFMigration
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.wf.models.wfmigration import WFMigration
 
 
 class WFMigrationApplication(ExtDocApplication):

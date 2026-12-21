@@ -15,8 +15,8 @@ from typing import NamedTuple
 from noc.config import config
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
 
 
 class Record(NamedTuple):

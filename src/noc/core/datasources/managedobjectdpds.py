@@ -14,8 +14,8 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.mongo.connection import get_db
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

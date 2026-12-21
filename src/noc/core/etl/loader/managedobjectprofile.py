@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Managed Object Profile loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile as ManagedObjectProfileModel
+from noc.models.managedobjectprofile import ManagedObjectProfile as ManagedObjectProfileModel
 
 from ..models.managedobjectprofile import ManagedObjectProfile
 from .base import BaseLoader

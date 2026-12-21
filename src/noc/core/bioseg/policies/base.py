@@ -15,10 +15,10 @@ from gufo.loader import Loader
 # NOC modules
 from noc.config import config
 from noc.core.topology.uplink import update_uplinks
-from noc.inv.models.link import Link
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.networksegmentprofile import NetworkSegmentProfile
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.networksegmentprofile import NetworkSegmentProfile
 
 
 class BaseBioSegPolicy:

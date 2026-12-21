@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.pm.models.scale import Scale
+from noc.models.scale import Scale
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

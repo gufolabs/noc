@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import BooleanField, StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.wf.models.state import State as StateModel
+from noc.models.state import State as StateModel
 
 
 class State(DictionaryModel):

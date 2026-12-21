@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Classification Rules Report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ import re
 from noc.core.reporter.band import Band, DataSet
 from noc.core.reporter.reportsource import ReportSource
 from noc.core.reporter.types import BandFormat, ColumnFormat
-from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models.eventclassificationrule import EventClassificationRule
 
 
 class ReportClassificationRule(ReportSource):
@@ -42,7 +42,7 @@ class ReportClassificationRule(ReportSource):
         if isinstance(profile, str):
             # For test running
             # NOC modules
-            from noc.sa.models.profile import Profile
+            from noc.models.profile import Profile
 
             profile = Profile.get_by_name(profile)
         data = []

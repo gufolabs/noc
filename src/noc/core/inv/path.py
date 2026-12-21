@@ -13,9 +13,9 @@ from enum import Enum
 from itertools import permutations
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectconnection import ObjectConnection
-from noc.inv.models.protocol import ProtocolVariant
+from noc.models.object import Object
+from noc.models.objectconnection import ObjectConnection
+from noc.models.protocol import ProtocolVariant
 
 
 class ConnAction(int, Enum):

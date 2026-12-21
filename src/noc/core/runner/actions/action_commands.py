@@ -10,7 +10,7 @@ import asyncio
 
 # NOC modules
 from noc.core.service.error import RPCError
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .base import ActionError, BaseAction
 

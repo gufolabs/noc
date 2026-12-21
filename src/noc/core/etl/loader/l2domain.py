@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Auth Profile Loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.vc.models.l2domain import L2Domain as L2DomainModel
+from noc.models.l2domain import L2Domain as L2DomainModel
 
 from ..models.l2domain import L2Domain
 from .base import BaseLoader

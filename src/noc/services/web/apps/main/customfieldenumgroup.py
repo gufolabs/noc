@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.customfieldenumgroup import CustomFieldEnumGroup
-from noc.main.models.customfieldenumvalue import CustomFieldEnumValue
+from noc.models.customfieldenumgroup import CustomFieldEnumGroup
+from noc.models.customfieldenumvalue import CustomFieldEnumValue
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.modelinline import ModelInline
 

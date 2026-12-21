@@ -13,7 +13,7 @@ from threading import Condition
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.threadpool import ThreadPoolExecutor
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.resourcegroup import ResourceGroup
 
 
 class Command(BaseCommand):

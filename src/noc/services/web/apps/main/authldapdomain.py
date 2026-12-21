@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.authldapdomain import AuthLDAPDomain
+from noc.models.authldapdomain import AuthLDAPDomain
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 
