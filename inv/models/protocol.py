@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Protocol
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -246,10 +246,12 @@ class Protocol(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
-            del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
+        # cachetools methodkey is (arg,), lookup may use oid or str(oid)
+        for k in (id, str(id)):
+            try:
+                del cls._id_cache[(k,)]
+            except KeyError:
+                pass
 
     def get_data(self, interface: str, key: str, **kwargs) -> Any:
         for item in self.data:

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CPE
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -190,10 +190,12 @@ class CPE(Document):
 
     @classmethod
     def _reset_caches(cls, cpe_id: int):
-        try:
-            del cls._id_cache[str(cpe_id),]
-        except KeyError:
-            pass
+        # cachetools methodkey is (arg,), lookup may use oid or str(oid)
+        for k in (cpe_id, str(cpe_id)):
+            try:
+                del cls._id_cache[(k,)]
+            except KeyError:
+                pass
 
     def seen(
         self,
