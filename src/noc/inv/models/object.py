@@ -45,6 +45,7 @@ from noc.core.middleware.tls import get_user
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.gis.models.layer import DEFAULT_ZOOM, Layer
@@ -123,7 +124,7 @@ class ObjectQuerySet(QuerySet):
     ],
     delete=[("inv.Sensor", "object")],
 )
-class Object(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Inventory object
     """
@@ -142,6 +143,7 @@ class Object(DocumentByIdMixin, DocumentBiSyncMixin, Document):
         ],
         "queryset_class": ObjectQuerySet,
     }
+    _model_id = "inv.Object"
 
     name = StringField()
     model: ObjectModel = PlainReferenceField(ObjectModel)

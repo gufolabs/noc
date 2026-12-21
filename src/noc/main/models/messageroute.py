@@ -28,6 +28,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, PlainReferenceListField
 from noc.core.mx import MESSAGE_HEADERS, MessageMeta, MessageType
 from noc.inv.models.resourcegroup import ResourceGroup
@@ -107,8 +108,9 @@ class MRAHeader(EmbeddedDocument):
 
 
 @change
-class MessageRoute(DocumentByIdMixin, Document):
+class MessageRoute(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "messageroutes", "strict": False, "auto_create_index": False}
+    _model_id = "main.MessageRoute"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)

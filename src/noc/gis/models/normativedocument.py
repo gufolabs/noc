@@ -9,9 +9,13 @@
 from mongoengine.document import Document
 from mongoengine.fields import DateField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class NormativeDocument(Document):
+
+class NormativeDocument(ModelIdMixin, Document):
     meta = {"collection": "normative_documents", "strict": False, "auto_create_index": False}
+    _model_id = "gis.NormativeDocument"
     name = StringField()
     doc_date = DateField()
     number = StringField()

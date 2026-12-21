@@ -13,6 +13,7 @@ from mongoengine.fields import BinaryField, IntField, StringField
 # NOC modules
 from noc.config import config
 from noc.core.mime import ContentType
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 def validate_content_type(value: int) -> None:
@@ -27,8 +28,9 @@ def validate_content_type(value: int) -> None:
         raise ValidationError(msg)
 
 
-class Avatar(Document):
+class Avatar(ModelIdMixin, Document):
     meta = {"collection": "avatars", "strict": False, "auto_create_index": False}
+    _model_id = "main.Avatar"
 
     user_id = StringField(primary_key=True)
     content_type = IntField(validation=validate_content_type)

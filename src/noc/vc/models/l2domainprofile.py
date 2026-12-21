@@ -29,6 +29,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.resourcepool import ResourcePool
 from noc.main.models.label import Label
@@ -55,13 +56,14 @@ class PoolItem(EmbeddedDocument):
 @Label.model
 @change
 @on_delete_check(check=[("vc.L2Domain", "profile")])
-class L2DomainProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "l2domainprofiles",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["labels"],
     }
+    _model_id = "vc.L2DomainProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

@@ -13,9 +13,13 @@ from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import DateTimeField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class PyRule(Document):
+
+class PyRule(ModelIdMixin, Document):
     meta = {"collection": "pyrules", "strict": False, "auto_create_index": False}
+    _model_id = "main.PyRule"
     # Relative modules name
     # i.e. test.mod1 for noc.pyrules.test.mod1
     name = StringField(unique=True, regex=r"^([a-zA-Z_][a-zA-Z0-9_]*)(\.[a-zA-Z_][a-zA-Z0-9_]*)*$")

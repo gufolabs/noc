@@ -39,6 +39,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import (
     MX_TO,
     NOTIFICATION_METHODS,
@@ -187,7 +188,7 @@ MessageTypes = RootModel[list[MessageTypeItem]]
         ("main.NotificationGroupUserSettings", "notification_group"),
     ],
 )
-class NotificationGroup(ModelByNameMixin, ModelByIdMixin, NOCModel):
+class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     Notification Groups
 
@@ -204,6 +205,8 @@ class NotificationGroup(ModelByNameMixin, ModelByIdMixin, NOCModel):
         app_label = "main"
         db_table = "main_notificationgroup"
         ordering = ["name"]
+
+    _model_id = "main.NotificationGroup"
 
     _json_collection = CollectionConfig(
         name="main.notificationgroups",
@@ -839,7 +842,7 @@ class NotificationGroup(ModelByNameMixin, ModelByIdMixin, NOCModel):
         return safe_json_path(self.name)
 
 
-class NotificationGroupUserSettings(NOCModel):
+class NotificationGroupUserSettings(ModelIdMixin, NOCModel):
     """
     Attributes:
         method: Method
@@ -854,6 +857,8 @@ class NotificationGroupUserSettings(NOCModel):
         app_label = "main"
         db_table = "main_notificationgroupusersettings"
         unique_together = [("notification_group_id", "user_id")]
+
+    _model_id = "main.NotificationGroupUserSettings"
 
     notification_group: NotificationGroup = ForeignKey(NotificationGroup, on_delete=CASCADE)
     time_pattern: TimePattern | None = ForeignKey(
@@ -901,7 +906,7 @@ class NotificationGroupUserSettings(NOCModel):
         return contacts
 
 
-class NotificationGroupSubscription(NOCModel):
+class NotificationGroupSubscription(ModelIdMixin, NOCModel):
     """
     Attributes:
         notification_group: Notification Group
@@ -911,6 +916,8 @@ class NotificationGroupSubscription(NOCModel):
         app_label = "main"
         db_table = "main_notificationgroupsubscription"
         unique_together = [("notification_group_id", "model_id", "instance_id", "remote_system")]
+
+    _model_id = "main.NotificationGroupSubscription"
 
     notification_group: NotificationGroup = ForeignKey(NotificationGroup, on_delete=CASCADE)
     # On Group

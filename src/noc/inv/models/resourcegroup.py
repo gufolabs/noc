@@ -29,6 +29,7 @@ from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.main.models.label import Label
@@ -106,7 +107,7 @@ class MatchLabels(EmbeddedDocument):
     ],
     clean_lazy_labels="resourcegroup",
 )
-class ResourceGroup(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -124,6 +125,7 @@ class ResourceGroup(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             "effective_labels",
         ],
     }
+    _model_id = "inv.ResourceGroup"
 
     # Group | Name
     name = StringField()

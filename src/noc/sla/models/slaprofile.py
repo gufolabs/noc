@@ -34,6 +34,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.style import Style
@@ -65,10 +66,14 @@ class SLAProfileMetrics(EmbeddedDocument):
 @on_save
 @change
 @on_delete_check(check=[("sla.SLAProbe", "profile")])
-class SLAProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SLAProfile(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     SLA profile and settings
     """
+
+    _model_id = "sla.SLAProfile"
 
     _name_cache_maxsize: ClassVar[int] = 1000
 

@@ -21,6 +21,7 @@ from noc.core.ip import IP
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_ipv4, check_ipv6
 from noc.main.models.label import Label
 
@@ -30,7 +31,7 @@ from .vrf import VRF
 
 @Label.model
 @change
-class AddressRange(ModelByIdMixin, NOCModel):
+class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         is_locked: Check to deny address creation or editing within the range
@@ -52,6 +53,8 @@ class AddressRange(ModelByIdMixin, NOCModel):
         db_table = "ip_addressrange"
         app_label = "ip"
         unique_together = [("vrf", "afi", "from_address", "to_address")]
+
+    _model_id = "ip.AddressRange"
 
     name = models.CharField(max_length=64, unique=True)
     is_active = models.BooleanField(default=True)

@@ -41,6 +41,7 @@ from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -117,13 +118,16 @@ class DiagnosticCheck(EmbeddedDocument):
         return r
 
 
-class ObjectDiagnosticConfig(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ObjectDiagnosticConfig(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     meta = {
         "collection": "objectdiagnosticconfigs",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["match.labels", "match.exclude_labels"],
     }
+    _model_id = "sa.ObjectDiagnosticConfig"
 
     _json_collection = CollectionConfig(
         name="sa.objectdiagnosticconfigs",

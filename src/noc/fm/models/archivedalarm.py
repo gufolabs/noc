@@ -32,6 +32,7 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.fm.enum import RCA_NONE
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
 from noc.main.models.remotesystem import RemoteSystem
@@ -45,7 +46,7 @@ from .pathitem import HAS_FGALARMS, PathItem, _is_required_index
 
 
 @change(audit=False)
-class ArchivedAlarm(DocumentByIdMixin, Document):
+class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "alarms.archived",
         "strict": False,
@@ -65,6 +66,7 @@ class ArchivedAlarm(DocumentByIdMixin, Document):
             if _is_required_index(x)
         ],
     }
+    _model_id = "fm.ArchivedAlarm"
     status = "C"
 
     timestamp = DateTimeField(required=True)

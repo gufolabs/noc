@@ -21,6 +21,7 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceListField
 from noc.main.models.label import Label
 
@@ -28,7 +29,7 @@ from noc.main.models.label import Label
 @on_delete
 @on_save
 @change(audit=False)
-class Link(DocumentByIdMixin, Document):
+class Link(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Network links.
     Always contains a list of 2*N references.
@@ -43,6 +44,7 @@ class Link(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": ["interfaces", "linked_objects", "linked_segments"],
     }
+    _model_id = "inv.Link"
 
     # Optional link name
     name = StringField()

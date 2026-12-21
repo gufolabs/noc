@@ -22,17 +22,19 @@ from noc.config import config
 
 # NOC Modules
 from noc.core.http.sync import HttpClient
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 logger = logging.getLogger(__name__)
 id_lock = threading.Lock()
 
 
-class MACVendor(Document):
+class MACVendor(ModelIdMixin, Document):
     """
     IEEE OUI database
     """
 
     meta = {"collection": "macvendors", "strict": False, "auto_create_index": False}
+    _model_id = "inv.MACVendor"
 
     # 3 octets, hexadecimal, upper
     oui = StringField(primary_key=True)

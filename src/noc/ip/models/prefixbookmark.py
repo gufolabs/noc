@@ -15,11 +15,12 @@ from django.db.models import Q
 # NOC modules
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .prefix import Prefix
 
 
-class PrefixBookmark(NOCModel):
+class PrefixBookmark(ModelIdMixin, NOCModel):
     """
     User Bookmarks
 
@@ -32,6 +33,8 @@ class PrefixBookmark(NOCModel):
         db_table = "ip_prefixbookmark"
         app_label = "ip"
         unique_together = [("user", "prefix")]
+
+    _model_id = "ip.PrefixBookmark"
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     prefix = models.ForeignKey(Prefix, on_delete=models.CASCADE)

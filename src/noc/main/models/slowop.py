@@ -18,17 +18,19 @@ from mongoengine.fields import DateTimeField, FloatField, StringField
 
 # NOC modules
 from noc.core.debug import error_report
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 logger = logging.getLogger(__name__)
 
 
-class SlowOp(Document):
+class SlowOp(ModelIdMixin, Document):
     meta = {
         "collection": "slowops",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ["expire"], "expireAfterSeconds": 0}],
     }
+    _model_id = "main.SlowOp"
     STATUS_RUNNING = "R"
     STATUS_COMPLETE = "C"
     STATUS_FAILED = "F"

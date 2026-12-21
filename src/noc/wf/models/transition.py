@@ -32,6 +32,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -84,7 +85,7 @@ class TransitionVertex(EmbeddedDocument):
         return hash((self.x, self.y))
 
 
-class Transition(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "transitions",
         "indexes": [
@@ -95,6 +96,7 @@ class Transition(DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "wf.Transition"
 
     _json_collection = CollectionConfig(
         name="wf.transitions",

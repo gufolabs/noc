@@ -10,6 +10,7 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, IntField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 
 from .peeringpoint import PeeringPoint
@@ -26,13 +27,14 @@ class PrefixListCachePrefix(EmbeddedDocument):
         return self.prefix
 
 
-class PrefixListCache(Document):
+class PrefixListCache(ModelIdMixin, Document):
     """
     Prepared prefix-list cache. Can hold IPv4/IPv6 prefixes at same time.
     Prefixes are stored sorted
     """
 
     meta = {"collection": "prefix_list_cache", "strict": False, "auto_create_index": False}
+    _model_id = "peer.PrefixListCache"
 
     peering_point = ForeignKeyField(PeeringPoint)
     name = StringField()

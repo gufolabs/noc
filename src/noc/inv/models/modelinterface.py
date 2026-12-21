@@ -31,6 +31,7 @@ from noc.core.copy import deep_copy
 from noc.core.escape import json_escape as q
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.validators import is_objectid
 
@@ -109,10 +110,12 @@ class ModelInterfaceAttr(EmbeddedDocument):
         return value
 
 
-class ModelInterface(DocumentByNameMixin, DocumentByIdMixin, Document):
+class ModelInterface(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _model_id = "inv.ModelInterface"
 
     _name_cache_ttl: ClassVar[int] = 10
 

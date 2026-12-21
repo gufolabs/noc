@@ -14,6 +14,7 @@ from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField,
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -48,12 +49,13 @@ class DashboardCell(EmbeddedDocument):
         }
 
 
-class DashboardLayout(Document):
+class DashboardLayout(ModelIdMixin, Document):
     meta = {
         "collection": "dashboardlayouts",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "bi.DashboardLayout"
 
     _json_collection = CollectionConfig(
         name="bi.dashboardlayouts",

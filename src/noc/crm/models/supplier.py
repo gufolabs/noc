@@ -16,6 +16,7 @@ from mongoengine.fields import BooleanField, ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -35,13 +36,14 @@ from .supplierprofile import SupplierProfile
         ("sa.Service", "supplier"),
     ]
 )
-class Supplier(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "suppliers",
         "indexes": ["name", "labels", "effective_labels"],
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "crm.Supplier"
 
     name = StringField()
     description = StringField()

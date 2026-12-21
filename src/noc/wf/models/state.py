@@ -39,6 +39,7 @@ from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -92,13 +93,14 @@ class InteractionSetting(EmbeddedDocument):
     ]
 )
 @on_save
-class State(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "states",
         "indexes": [{"fields": ["workflow", "name"], "unique": True}, "labels"],
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "wf.State"
 
     _json_collection = CollectionConfig(
         name="wf.states",

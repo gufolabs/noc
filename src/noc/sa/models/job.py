@@ -25,6 +25,7 @@ from mongoengine.fields import (
 # NOC modules
 # NOC models
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 class JobStatus(Enum):
@@ -75,7 +76,7 @@ class InputMapping(EmbeddedDocument):
 
 
 @on_delete_check(check=[("sa.Job", "parent")])
-class Job(Document):
+class Job(ModelIdMixin, Document):
     """
     Pipeline job.
 
@@ -107,6 +108,7 @@ class Job(Document):
         "auto_create_index": False,
         "indexes": ["resource_path", "entity"],
     }
+    _model_id = "sa.Job"
     parent = ReferenceField("self", required=False)
     name = StringField(required=True)
     description = StringField()

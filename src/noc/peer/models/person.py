@@ -12,13 +12,14 @@ from django.db import models
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format, rpsl_multiple
 
 from .rir import RIR
 
 
 @on_save
-class Person(NOCModel):
+class Person(ModelIdMixin, NOCModel):
     """
     Attributes:
         nic_hdl: nic-hdl
@@ -35,6 +36,8 @@ class Person(NOCModel):
     class Meta:
         db_table = "peer_person"
         app_label = "peer"
+
+    _model_id = "peer.Person"
 
     nic_hdl = models.CharField(max_length=64, unique=True)
     person = models.CharField(max_length=128)

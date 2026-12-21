@@ -9,8 +9,11 @@
 from mongoengine.document import Document
 from mongoengine.fields import StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class UnknownModel(Document):
+
+class UnknownModel(ModelIdMixin, Document):
     """
     Equipment vendor
     """
@@ -21,6 +24,7 @@ class UnknownModel(Document):
         "auto_create_index": False,
         "indexes": [("vendor", "managed_object", "part_no")],
     }
+    _model_id = "inv.UnknownModel"
 
     vendor = StringField()  # Vendor.code
     managed_object = StringField()  # ManagedObject.name

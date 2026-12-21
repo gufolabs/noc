@@ -19,6 +19,7 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.timepattern import TimePattern as TP
 
 id_lock = Lock()
@@ -36,7 +37,7 @@ id_lock = Lock()
         ("sa.ManagedObject", "time_pattern"),
     ]
 )
-class TimePattern(ModelByIdMixin, NOCModel):
+class TimePattern(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Time Patterns
 
@@ -48,6 +49,8 @@ class TimePattern(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "main_timepattern"
         app_label = "main"
+
+    _model_id = "main.TimePattern"
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(null=True, blank=True)

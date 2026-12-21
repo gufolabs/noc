@@ -15,12 +15,13 @@ from django.db.models import Q
 # NOC modules
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .administrativedomain import AdministrativeDomain
 from .groupaccess import GroupAccess
 
 
-class UserAccess(NOCModel):
+class UserAccess(ModelIdMixin, NOCModel):
     """
     Attributes:
         user: User
@@ -30,6 +31,8 @@ class UserAccess(NOCModel):
         db_table = "sa_useraccess"
         app_label = "sa"
         ordering = ["user"]
+
+    _model_id = "sa.UserAccess"
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     administrative_domain = models.ForeignKey(

@@ -16,18 +16,20 @@ from mongoengine.fields import BooleanField, ListField, StringField
 
 # NOC modules
 from noc.aaa.models.user import User
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 
 logger = logging.getLogger(__name__)
 
 
-class Favorites(Document):
+class Favorites(ModelIdMixin, Document):
     meta = {
         "collection": "favorites",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("user", "app")],
     }
+    _model_id = "main.Favorites"
 
     user = ForeignKeyField(User)
     app = StringField()

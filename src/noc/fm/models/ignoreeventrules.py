@@ -10,9 +10,10 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
-class IgnoreEventRules(NOCModel):
+class IgnoreEventRules(ModelIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -26,6 +27,8 @@ class IgnoreEventRules(NOCModel):
         app_label = "fm"
         db_table = "fm_ignoreeventrules"
         unique_together = [("left_re", "right_re")]
+
+    _model_id = "fm.IgnoreEventRules"
 
     name = models.CharField(max_length=64, unique=True)
     left_re = models.CharField(max_length=256)

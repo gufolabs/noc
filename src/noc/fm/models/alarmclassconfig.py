@@ -10,17 +10,19 @@ from mongoengine.document import Document
 from mongoengine.fields import IntField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
 from .alarmclass import AlarmClass
 
 
-class AlarmClassConfig(Document):
+class AlarmClassConfig(ModelIdMixin, Document):
     """
     Alarm class
     """
 
     meta = {"collection": "alarmclassconfigs", "strict": False, "auto_create_index": False}
+    _model_id = "fm.AlarmClassConfig"
 
     alarm_class = PlainReferenceField(AlarmClass, unique=True)
     notification_delay = IntField(required=False)

@@ -35,6 +35,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.escape import fm_unescape
 from noc.core.fm.event import Event, EventSource, MessageType, Target
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -129,7 +130,7 @@ class EventClassificationTestCase(EmbeddedDocument):
 
 
 @change
-class EventClassificationRule(DocumentByIdMixin, Document):
+class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Classification rules
     """
@@ -139,6 +140,7 @@ class EventClassificationRule(DocumentByIdMixin, Document):
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "fm.EventClassificationRule"
 
     _json_collection = CollectionConfig(
         name="fm.eventclassificationrules",

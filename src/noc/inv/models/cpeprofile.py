@@ -40,6 +40,7 @@ from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.glyph import Glyph
 from noc.main.models.label import Label
@@ -119,7 +120,7 @@ class CPEProfileMetrics(EmbeddedDocument):
 @change
 @Label.model
 @on_delete_check(check=[("inv.CPE", "profile")])
-class CPEProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "cpeprofiles",
         "strict": False,
@@ -130,6 +131,7 @@ class CPEProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             ("dynamic_classification_policy", "match_rules.labels"),
         ],
     }
+    _model_id = "inv.CPEProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

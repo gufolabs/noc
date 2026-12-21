@@ -40,6 +40,7 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.inv.models.capsitem import CapsSettings
 from noc.main.models.handler import Handler
@@ -122,7 +123,9 @@ class InterfaceProfileMetrics(EmbeddedDocument):
         ("sa.ServiceProfile", "interface_profile"),
     ]
 )
-class InterfaceProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class InterfaceProfile(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     Interface SLA profile and settings
     """
@@ -138,6 +141,7 @@ class InterfaceProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMix
             ("dynamic_classification_policy", "match_rules.labels"),
         ],
     }
+    _model_id = "inv.InterfaceProfile"
     name = StringField(unique=True, required=True)
     description = StringField()
     style = ForeignKeyField(Style, required=False)

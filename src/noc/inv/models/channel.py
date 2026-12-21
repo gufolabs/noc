@@ -22,6 +22,7 @@ from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.crm.models.subscriber import Subscriber
 from noc.crm.models.supplier import Supplier
@@ -54,7 +55,7 @@ class ParamItem(EmbeddedDocument):
 
 @Label.model
 @on_delete_check(check=[("inv.Channel", "parent"), ("inv.Endpoint", "channel")])
-class Channel(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Channel.
     """
@@ -65,6 +66,7 @@ class Channel(DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "auto_create_index": False,
         "indexes": ["effective_labels"],
     }
+    _model_id = "inv.Channel"
 
     name = StringField(unique=True, required=True)
     parent = PlainReferenceField("self", allow_blank=True)

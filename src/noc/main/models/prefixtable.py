@@ -19,13 +19,14 @@ from noc.core.ip import IP
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CIDRField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(
     check=[("main.Label", "match_prefixfilter.prefix_table")],
     clean_lazy_labels="prefixfilter",
 )
-class PrefixTable(NOCModel):
+class PrefixTable(ModelIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -36,6 +37,8 @@ class PrefixTable(NOCModel):
         db_table = "main_prefixtable"
         app_label = "main"
         ordering = ["name"]
+
+    _model_id = "main.PrefixTable"
 
     name = models.CharField(max_length=128, unique=True)
     description = models.TextField(null=True, blank=True)
@@ -80,7 +83,7 @@ class PrefixTable(NOCModel):
             yield f"noc::prefixfilter::{pt.name}::{condition}"
 
 
-class PrefixTablePrefix(NOCModel):
+class PrefixTablePrefix(ModelIdMixin, NOCModel):
     """
     Attributes:
         afi: Address Family
@@ -93,6 +96,8 @@ class PrefixTablePrefix(NOCModel):
         db_table = "main_prefixtableprefix"
         unique_together = [("table", "afi", "prefix")]
         ordering = ["table", "afi", "prefix"]
+
+    _model_id = "main.PrefixTablePrefix"
 
     table = models.ForeignKey(PrefixTable, on_delete=models.CASCADE)
     afi = models.CharField(max_length=1, choices=[("4", t("choice-ipv4")), ("6", t("choice-ipv6"))])

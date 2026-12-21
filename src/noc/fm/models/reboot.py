@@ -14,18 +14,20 @@ from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, IntField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.sa.models.managedobject import ManagedObject
 
 logger = logging.getLogger(__name__)
 
 
-class Reboot(Document):
+class Reboot(ModelIdMixin, Document):
     meta = {
         "collection": "reboots",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["ts", "object", ("object", "ts")],
     }
+    _model_id = "fm.Reboot"
 
     object = IntField()
     ts = DateTimeField()  # Recovered time

@@ -16,6 +16,7 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.label import Label
 from noc.main.models.language import Language
 from noc.services.web.apps.kb.parsers.base import kb_parser_loader
@@ -31,7 +32,7 @@ from noc.services.web.apps.kb.parsers.base import kb_parser_loader
         ("kb.KBEntryAttachment", "kb_entry"),
     ]
 )
-class KBEntry(NOCModel):
+class KBEntry(ModelIdMixin, NOCModel):
     """
     KB Entry
 
@@ -46,6 +47,8 @@ class KBEntry(NOCModel):
         app_label = "kb"
         db_table = "kb_kbentry"
         ordering = ("id",)
+
+    _model_id = "kb.KBEntry"
 
     subject = models.CharField(max_length=256)
     body = models.TextField()

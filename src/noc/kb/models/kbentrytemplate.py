@@ -14,11 +14,12 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import AutoCompleteTagsField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.language import Language
 from noc.services.web.apps.kb.parsers.base import kb_parser_loader
 
 
-class KBEntryTemplate(NOCModel):
+class KBEntryTemplate(ModelIdMixin, NOCModel):
     """
     KB Entry Template
 
@@ -35,6 +36,8 @@ class KBEntryTemplate(NOCModel):
         app_label = "kb"
         db_table = "kb_kbentrytemplate"
         ordering = ("id",)
+
+    _model_id = "kb.KBEntryTemplate"
 
     name = models.CharField(max_length=128, unique=True)
     subject = models.CharField(max_length=256)

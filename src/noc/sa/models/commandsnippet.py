@@ -18,12 +18,13 @@ from django.template import Context, Template
 from noc.aaa.models.permission import Permission
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.label import Label
 
 
 @Label.model
-class CommandSnippet(NOCModel):
+class CommandSnippet(ModelIdMixin, NOCModel):
     """
     Command snippet
 
@@ -44,6 +45,8 @@ class CommandSnippet(NOCModel):
         db_table = "sa_commandsnippet"
         app_label = "sa"
         ordering = ["name"]
+
+    _model_id = "sa.CommandSnippet"
 
     name = models.CharField(max_length=128, unique=True)
     description = models.TextField()

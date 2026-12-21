@@ -35,6 +35,7 @@ from noc.core.change.decorator import change
 from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -73,7 +74,7 @@ NS = 1_000_000_000
 @change(audit=False)
 @watchers
 @workflow
-class Sensor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "sensors",
         "strict": False,
@@ -91,6 +92,7 @@ class Sensor(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             ("remote_system", "protocol", "profile"),
         ],
     }
+    _model_id = "inv.Sensor"
 
     profile: SensorProfile = PlainReferenceField(
         SensorProfile, default=SensorProfile.get_default_profile

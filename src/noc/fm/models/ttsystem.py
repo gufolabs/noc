@@ -28,6 +28,7 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.tt.base import BaseTTSystem
 from noc.core.tt.types import TTSystemConfig
@@ -45,8 +46,9 @@ CHECK_TT_JOB = "noc.services.escalator.jobs.check_tt.CheckTTJob"
     check=[("sa.ManagedObject", "tt_system")],
     clean_lazy_labels="ttsystem",
 )
-class TTSystem(DocumentByNameMixin, DocumentByIdMixin, Document):
+class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "ttsystem", "strict": False, "auto_create_index": False}
+    _model_id = "fm.TTSystem"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField(default=False)

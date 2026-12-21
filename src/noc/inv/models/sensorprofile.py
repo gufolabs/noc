@@ -38,6 +38,7 @@ from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -95,7 +96,7 @@ class MatchRule(EmbeddedDocument):
 @change
 @Label.model
 @on_delete_check(check=[("inv.Sensor", "profile")])
-class SensorProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "sensorprofiles",
         "strict": False,
@@ -106,6 +107,7 @@ class SensorProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             ("dynamic_classification_policy", "match_rules.labels"),
         ],
     }
+    _model_id = "inv.SensorProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

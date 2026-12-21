@@ -28,6 +28,7 @@ from noc.core.i18n import t
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import NotificationContact
 from noc.core.password.check import check_password_policy
 from noc.core.password.hasher import UNUSABLE_PASSWORD, check_password, make_password, must_change
@@ -54,7 +55,7 @@ logger = logging.getLogger(__name__)
         ("bi.Dashboard", "owner"),
     ]
 )
-class User(ModelByIdMixin, NOCModel):
+class User(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         username: Required. 30 characters or fewer. Letters, digits and @/./+/-/_ only.
@@ -75,6 +76,8 @@ class User(ModelByIdMixin, NOCModel):
         # Point to django"s auth_user table
         db_table = "auth_user"
         ordering = ["username"]
+
+    _model_id = "aaa.User"
 
     username = models.CharField(
         max_length=75,

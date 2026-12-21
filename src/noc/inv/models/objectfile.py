@@ -10,10 +10,13 @@ from mongoengine import signals
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, FileField, IntField, ObjectIdField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+
 from .object import Object
 
 
-class ObjectFile(Document):
+class ObjectFile(ModelIdMixin, Document):
     """
     Inventory object
     """
@@ -24,6 +27,7 @@ class ObjectFile(Document):
         "auto_create_index": False,
         "indexes": ["object"],
     }
+    _model_id = "inv.ObjectFile"
 
     object = ObjectIdField()
     name = StringField()

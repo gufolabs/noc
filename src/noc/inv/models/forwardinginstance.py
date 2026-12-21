@@ -17,13 +17,14 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.sa.models.managedobject import ManagedObject
 
 
 @change(audit=False)
 @on_delete_check(ignore=[("inv.SubInterface", "forwarding_instance")])
-class ForwardingInstance(DocumentByIdMixin, Document):
+class ForwardingInstance(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Non-default forwarding instances
     """
@@ -34,6 +35,7 @@ class ForwardingInstance(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": ["managed_object", "name"],
     }
+    _model_id = "inv.ForwardingInstance"
     managed_object = ForeignKeyField(ManagedObject)
     type = StringField(
         choices=[(x, x) for x in ("table", "bridge", "vrf", "vll", "vpls", "evpn", "vxlan")],

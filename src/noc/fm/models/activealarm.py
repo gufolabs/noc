@@ -55,6 +55,7 @@ from noc.core.defer import call_later, defer
 from noc.core.fm.enum import RCA_DOWNLINK_MERGE, RCA_NONE, RCA_OTHER, GroupType
 from noc.core.handler import get_handler
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
 from noc.inv.models.endpoint import Endpoint
@@ -86,7 +87,7 @@ if HAS_FGALARMS:
 
 
 @change(audit=False)
-class ActiveAlarm(DocumentByIdMixin, Document):
+class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "alarms.active",
         "strict": False,
@@ -122,6 +123,7 @@ class ActiveAlarm(DocumentByIdMixin, Document):
             if _is_required_index(x)
         ],
     }
+    _model_id = "fm.ActiveAlarm"
     status = "A"
 
     timestamp = DateTimeField(required=True)

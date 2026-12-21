@@ -16,6 +16,8 @@ from mongoengine.document import Document, EmbeddedDocument
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, ReferenceField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
 from noc.pm.models.metricscope import MetricScope
@@ -33,12 +35,13 @@ class StreamField(EmbeddedDocument):
     expose_condition = BooleanField(default=False)
 
 
-class MetricStream(Document):
+class MetricStream(ModelIdMixin, Document):
     meta = {
         "collection": "metricstream",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "main.MetricStream"
 
     scope = PlainReferenceField(MetricScope, unique=True)
     is_active = BooleanField(default=True)

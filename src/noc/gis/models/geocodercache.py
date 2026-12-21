@@ -22,15 +22,17 @@ from noc.config import config
 from noc.core.comp import smart_bytes, smart_text
 from noc.core.geocoder.base import GeoCoderResult, geocoder_loader
 from noc.core.geocoder.errors import GeoCoderError
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 logger = logging.getLogger(__name__)
 
 
-class GeocoderCache(Document):
+class GeocoderCache(ModelIdMixin, Document):
     meta = {
         "collection": "geocodercache",
         "indexes": [{"fields": ["expires"], "expireAfterSeconds": 0}],
     }
+    _model_id = "gis.GeocoderCache"
 
     # query hash
     hash = StringField(primary_key=True)

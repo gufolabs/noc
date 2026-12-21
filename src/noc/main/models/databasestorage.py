@@ -13,9 +13,10 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.databasestorage import DatabaseStorage as DBS
 from noc.core.model.fields import BinaryField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
-class DatabaseStorage(NOCModel):
+class DatabaseStorage(ModelIdMixin, NOCModel):
     """
     Database Storage
 
@@ -29,6 +30,8 @@ class DatabaseStorage(NOCModel):
     class Meta:
         app_label = "main"
         db_table = "main_databasestorage"
+
+    _model_id = "main.DatabaseStorage"
 
     name = models.CharField(max_length=256, unique=True)
     data = BinaryField()

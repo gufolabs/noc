@@ -17,6 +17,7 @@ from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -43,13 +44,14 @@ class RouteTargetItem(EmbeddedDocument):
 @Label.model
 @on_delete_check(check=[("vc.VPN", "parent")])
 @workflow
-class VPN(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vpns",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["labels", "effective_labels"],
     }
+    _model_id = "vc.VPN"
 
     name = StringField(unique=True, required=True)
     profile = PlainReferenceField(VPNProfile)

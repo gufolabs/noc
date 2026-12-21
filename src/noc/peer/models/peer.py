@@ -35,6 +35,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.fields import DocumentReferenceField, INETField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MX_PROFILE_ID, MessageType, send_message
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
@@ -52,7 +53,7 @@ logger = logging.getLogger(__name__)
 @workflow
 @change
 @on_save
-class Peer(ModelByIdMixin, NOCModel):
+class Peer(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     BGP Peering session
 
@@ -89,6 +90,8 @@ class Peer(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "peer_peer"
         app_label = "peer"
+
+    _model_id = "peer.Peer"
 
     profile: PeerProfile = ForeignKey(
         PeerProfile,

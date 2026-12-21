@@ -38,6 +38,7 @@ from noc.core.checkers.base import Check
 from noc.core.ip import IP
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.inputsources import InputSource
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
@@ -74,7 +75,7 @@ class AddressItem(EmbeddedDocument):
 
 @change(audit=False)
 @on_save
-class ServiceInstance(DocumentByIdMixin, Document):
+class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Service Instance.
 
@@ -109,6 +110,7 @@ class ServiceInstance(DocumentByIdMixin, Document):
             {"fields": ["expires"], "expireAfterSeconds": 0},
         ],
     }
+    _model_id = "sa.ServiceInstance"
     service = PlainReferenceField("sa.Service", required=True)
     # Instance Description
     type: InstanceType = EnumField(InstanceType, required=True, default=InstanceType.OTHER)

@@ -20,6 +20,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, IntField
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
 from .dialplan import DialPlan
@@ -35,8 +36,9 @@ class NumberCategoryRule(EmbeddedDocument):
 
 
 @on_delete_check(check=[("phone.PhoneNumber", "category")])
-class NumberCategory(DocumentByIdMixin, Document):
+class NumberCategory(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "numbercategories", "strict": False, "auto_create_index": False}
+    _model_id = "phone.NumberCategory"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField()

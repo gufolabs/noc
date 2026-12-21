@@ -19,6 +19,7 @@ from mongoengine.fields import BooleanField, DateTimeField, StringField
 from noc.aaa.models.user import User
 from noc.core.debug import error_report
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.scheduler.job import Job
 from noc.main.models.notificationgroup import NotificationGroup
@@ -29,8 +30,9 @@ logger = logging.getLogger(__name__)
 
 @on_save
 @on_delete
-class ReportSubscription(Document):
+class ReportSubscription(ModelIdMixin, Document):
     meta = {"collection": "reportsubscriptions", "strict": False, "auto_create_index": False}
+    _model_id = "main.ReportSubscription"
 
     # File name without extension
     file_name = StringField(unique=True)

@@ -13,12 +13,13 @@ from django.db import models
 from noc.core.i18n import t
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.label import Label
 
 
 @Label.model
 @on_delete_check(check=[("ip.VRF", "vrf_group")])
-class VRFGroup(NOCModel):
+class VRFGroup(ModelIdMixin, NOCModel):
     """
     Group of VRFs with common properties
 
@@ -32,6 +33,8 @@ class VRFGroup(NOCModel):
         db_table = "ip_vrfgroup"
         app_label = "ip"
         ordering = ["name"]
+
+    _model_id = "ip.VRFGroup"
 
     name = models.CharField(unique=True, max_length=64)
     address_constraint = models.CharField(

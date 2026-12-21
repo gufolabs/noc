@@ -22,6 +22,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -29,7 +30,9 @@ id_lock = threading.Lock()
 
 
 @on_delete_check(check=[("inv.ResourceGroup", "technology"), ("inv.Protocol", "technology")])
-class Technology(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Technology(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     Technology
 
@@ -41,6 +44,7 @@ class Technology(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "inv.Technology"
 
     _json_collection = CollectionConfig(
         name="inv.technologies",

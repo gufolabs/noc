@@ -9,14 +9,18 @@
 from mongoengine.document import Document
 from mongoengine.fields import IntField, ListField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class Tag(Document):
+
+class Tag(ModelIdMixin, Document):
     meta = {
         "collection": "tags",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["models"],
     }
+    _model_id = "main.Tag"
 
     tag = StringField(unique=True)
     models = ListField(StringField())

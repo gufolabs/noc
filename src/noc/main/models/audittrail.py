@@ -18,6 +18,7 @@ from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringF
 from noc.config import config
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.models import get_model_id
 
 logger = logging.getLogger(__name__)
@@ -33,7 +34,7 @@ class FieldChange(EmbeddedDocument):
         return self.field
 
 
-class AuditTrail(Document):
+class AuditTrail(ModelIdMixin, Document):
     meta = {
         "collection": "audittrail",
         "strict": False,
@@ -44,6 +45,7 @@ class AuditTrail(Document):
             {"fields": ["expires"], "expireAfterSeconds": 0},
         ],
     }
+    _model_id = "main.AuditTrail"
 
     timestamp = DateTimeField()
     user = StringField()

@@ -51,6 +51,7 @@ from noc.core.model.decorator import on_delete_check, on_init, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.inputsources import InputSource
 from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
 from noc.core.models.servicestatus import AffectedItem, Status
@@ -265,7 +266,8 @@ class ServiceDependency(EmbeddedDocument):
     ],
     delete=[("sa.ServiceInstance", "service")],
 )
-class Service(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Service(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+    _model_id = "sa.Service"
     _id_cache_maxsize: ClassVar[int] = 500
     _id_cache_ttl: ClassVar[int] = 60
     meta = {

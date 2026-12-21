@@ -15,6 +15,7 @@ from noc.core.gridvcs.manager import GridVCSField
 # NOC module
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.main.models.label import Label
 from noc.models_spike.project import Project
@@ -22,7 +23,7 @@ from noc.models_spike.project import Project
 
 @Label.model
 @on_save
-class ASSet(NOCModel):
+class ASSet(ModelIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -36,6 +37,8 @@ class ASSet(NOCModel):
     class Meta:
         db_table = "peer_asset"
         app_label = "peer"
+
+    _model_id = "peer.ASSet"
 
     name = models.CharField(max_length=32, unique=True)
     project = models.ForeignKey(

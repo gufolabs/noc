@@ -16,6 +16,7 @@ from mongoengine.fields import ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -23,8 +24,9 @@ from noc.main.models.remotesystem import RemoteSystem
 
 @Label.model
 @on_delete_check(check=[("inv.NetworkSegment", "allocation_group")])
-class AllocationGroup(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AllocationGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "allocationgroups", "strict": False, "auto_create_index": False}
+    _model_id = "inv.AllocationGroup"
 
     name = StringField(unique=True, required=True)
     description = StringField()

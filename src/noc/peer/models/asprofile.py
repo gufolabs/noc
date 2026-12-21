@@ -29,6 +29,7 @@ from mongoengine.fields import (
 from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.text import ranges_to_list
 from noc.main.models.style import Style
@@ -61,8 +62,9 @@ class MatchRule(EmbeddedDocument):
 
 
 @on_delete_check(check=[("peer.AS", "profile")])
-class ASProfile(DocumentByIdMixin, Document):
+class ASProfile(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "asprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "peer.ASProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

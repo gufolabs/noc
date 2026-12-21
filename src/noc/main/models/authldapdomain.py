@@ -21,6 +21,7 @@ from noc.aaa.models.group import Group
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 
 id_lock = Lock()
@@ -46,8 +47,9 @@ class AuthLDAPGroup(EmbeddedDocument):
 
 
 @on_save
-class AuthLDAPDomain(DocumentByNameMixin, DocumentByIdMixin, Document):
+class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "authldapdomain", "strict": False, "auto_create_index": False}
+    _model_id = "main.AuthLDAPDomain"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField()

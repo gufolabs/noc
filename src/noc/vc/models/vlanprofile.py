@@ -22,6 +22,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.vlanroles import VLANRole
 from noc.main.models.label import Label
@@ -46,13 +47,14 @@ VLAN_ROLE_LABEL_SCOPE = "vlanrole"
         ("inv.NetworkSegmentProfile", "default_vlan_profile"),
     ]
 )
-class VLANProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vlanprofiles",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["labels"],
     }
+    _model_id = "vc.VLANProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

@@ -24,6 +24,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.topology.base import loader as topo_loader
 from noc.core.topology.types import Layout, Portal, TopologyNode
@@ -201,7 +202,7 @@ class LinkItem(EmbeddedDocument):
     drawtype = StringField(choices=["solid", "bold", "dotted", "dashed"])
 
 
-class ConfiguredMap(DocumentByIdMixin, Document):
+class ConfiguredMap(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Customer MAC address database
     """
@@ -212,6 +213,7 @@ class ConfiguredMap(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": ["name"],
     }
+    _model_id = "inv.ConfiguredMap"
 
     name = StringField()
     #

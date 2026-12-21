@@ -21,6 +21,7 @@ from pymongo.errors import BulkWriteError, OperationFailure
 
 # NOC modules
 from noc.core.defer import call_later
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.crm.models.subscriber import Subscriber
 from noc.crm.models.subscriberprofile import SubscriberProfile
 from noc.inv.models.interfaceprofile import InterfaceProfile
@@ -69,13 +70,14 @@ class ObjectSummaryItem(EmbeddedDocument):
         return [ObjectSummaryItem(profile=k, summary=d[k]) for k in sorted(d)]
 
 
-class ServiceSummary(Document):
+class ServiceSummary(ModelIdMixin, Document):
     meta = {
         "collection": "servicesummary",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["managed_object", "interface"],
     }
+    _model_id = "sa.ServiceSummary"
     managed_object = IntField()
     interface = ObjectIdField()
     subinterface = ObjectIdField()

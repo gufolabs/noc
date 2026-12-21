@@ -17,16 +17,18 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.sa.models.managedobject import ManagedObject
 
 
-class Discovery(Document):
+class Discovery(ModelIdMixin, Document):
     meta = {
         "collection": "schedules.inv.discovery",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "inv.Discovery"
 
     job_class = StringField(db_field="jcls")
     schedule = DictField()

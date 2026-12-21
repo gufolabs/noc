@@ -39,6 +39,7 @@ from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.scheduler.scheduler import Scheduler
 
@@ -112,13 +113,16 @@ class EnvItem(EmbeddedDocument):
     ],
     delete=[("main.NotificationGroupSubscription", "remote_system")],
 )
-class RemoteSystem(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class RemoteSystem(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     meta = {
         "collection": "remotesystem",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["remote_collectors_policy"],
     }
+    _model_id = "main.RemoteSystem"
 
     name = StringField(unique=True, required=True)
     description = StringField()

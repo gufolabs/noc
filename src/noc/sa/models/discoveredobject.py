@@ -40,6 +40,7 @@ from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.purgatorium import (
     ETL_SOURCE,
@@ -138,7 +139,7 @@ class DataItem(EmbeddedDocument):
 
 @workflow
 @on_delete_check(clean=[("sa.DiscoveredObject", "origin")])
-class DiscoveredObject(DocumentBiSyncMixin, Document):
+class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "discoveredobjects",
         "strict": False,
@@ -156,6 +157,7 @@ class DiscoveredObject(DocumentBiSyncMixin, Document):
             "origin",
         ],
     }
+    _model_id = "sa.DiscoveredObject"
 
     pool: Pool = PlainReferenceField(Pool, required=True)
     address: str = StringField(required=True)

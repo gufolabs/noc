@@ -17,6 +17,7 @@ from mongoengine.fields import ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -35,8 +36,9 @@ from noc.wf.models.workflow import Workflow
         ("sa.ManagedObjectProfile", "vpn_profile_confdb"),
     ]
 )
-class VPNProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "vpnprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "vc.VPNProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

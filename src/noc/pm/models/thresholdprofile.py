@@ -25,6 +25,7 @@ from mongoengine.fields import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -109,12 +110,13 @@ class ThresholdConfig(EmbeddedDocument):
         ("inv.InterfaceProfile", "metrics__threshold_profile"),
     ]
 )
-class ThresholdProfile(DocumentByIdMixin, Document):
+class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "thresholdprofiles",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "pm.ThresholdProfile"
 
     _json_collection = CollectionConfig(
         name="pm.thresholdprofiles",

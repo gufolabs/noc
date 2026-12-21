@@ -10,9 +10,13 @@
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, GeoPointField, IntField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class Area(Document):
+
+class Area(ModelIdMixin, Document):
     meta = {"strict": False, "auto_create_index": False, "collection": "areas"}
+    _model_id = "gis.Area"
 
     name = StringField()
     is_active = BooleanField(default=True)

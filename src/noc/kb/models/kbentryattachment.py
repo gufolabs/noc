@@ -10,11 +10,12 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.kb.models.kbentry import KBEntry
 from noc.main.models.databasestorage import database_storage
 
 
-class KBEntryAttachment(NOCModel):
+class KBEntryAttachment(ModelIdMixin, NOCModel):
     """
     Attachments
 
@@ -30,6 +31,8 @@ class KBEntryAttachment(NOCModel):
         app_label = "kb"
         db_table = "kb_kbentryattachment"
         unique_together = [("kb_entry", "name")]
+
+    _model_id = "kb.KBEntryAttachment"
 
     kb_entry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
     name = models.CharField(max_length=256)

@@ -32,6 +32,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import TopologyBase, loader
 from noc.inv.models.resourcepool import ResourcePool
@@ -71,7 +72,7 @@ class PoolItem(EmbeddedDocument):
     ],
     clean=[("inv.SubInterface", "l2_domain")],
 )
-class L2Domain(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "l2domains",
         "strict": False,
@@ -81,6 +82,7 @@ class L2Domain(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             "effective_labels",
         ],
     }
+    _model_id = "vc.L2Domain"
 
     name = StringField(unique=True, required=True)
     profile: L2DomainProfile = PlainReferenceField(

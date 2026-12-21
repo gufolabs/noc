@@ -22,6 +22,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -72,12 +73,13 @@ class ConfDBQueryParam(EmbeddedDocument):
         ("cm.ObjectValidationPolicy", "rules.filter_query"),
     ]
 )
-class ConfDBQuery(DocumentByIdMixin, Document):
+class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "confdbqueries",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "cm.ConfDBQuery"
 
     _json_collection = CollectionConfig(
         name="cm.confdbqueries",

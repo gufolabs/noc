@@ -24,6 +24,7 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.gis.models.layer import Layer
 from noc.inv.models.object import Object
@@ -43,7 +44,7 @@ class ObjectConnectionItem(EmbeddedDocument):
 @change
 @on_save
 @on_delete
-class ObjectConnection(DocumentByIdMixin, Document):
+class ObjectConnection(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Inventory object connections
     """
@@ -54,6 +55,7 @@ class ObjectConnection(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": [("connection.object", "connection.name")],
     }
+    _model_id = "inv.ObjectConnection"
 
     # 2 or more items
     connection = EmbeddedDocumentListField(ObjectConnectionItem)

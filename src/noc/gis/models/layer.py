@@ -21,6 +21,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
@@ -28,12 +29,13 @@ DEFAULT_ZOOM = 11
 
 
 @on_delete_check(check=[("inv.Object", "layer"), ("inv.ObjectConnection", "layer")])
-class Layer(DocumentByCodeMixin, DocumentByIdMixin, Document):
+class Layer(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "layers",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "gis.Layer"
 
     _json_collection = CollectionConfig(
         name="gis.layers",

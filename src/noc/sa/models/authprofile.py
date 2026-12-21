@@ -21,6 +21,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -51,7 +52,7 @@ MatchRules = RootModel[list[MatchRule | None]]
 @Label.model
 @on_save
 @on_delete_check(check=[("sa.ManagedObject", "auth_profile")])
-class AuthProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -77,6 +78,8 @@ class AuthProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         db_table = "sa_authprofile"
         app_label = "sa"
         ordering = ["name"]
+
+    _model_id = "sa.AuthProfile"
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(null=True, blank=True)

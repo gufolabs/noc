@@ -19,6 +19,7 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(
@@ -43,7 +44,7 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
         ("vc.L2DomainProfile", "style"),
     ]
 )
-class Style(ModelByIdMixin, NOCModel):
+class Style(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     CSS Style
 
@@ -62,6 +63,8 @@ class Style(ModelByIdMixin, NOCModel):
         ordering = ["name"]
         app_label = "main"
         db_table = "main_style"
+
+    _model_id = "main.Style"
 
     name = models.CharField(max_length=64, unique=True)
     font_color = models.IntegerField(default=0)

@@ -23,6 +23,7 @@ from mongoengine.fields import (
 from pymongo import ReadPreference
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.script.scheme import CLI_PROTOCOLS, CLICredential, Protocol, SNMPCredential
 from noc.core.validators import is_oid
@@ -83,12 +84,13 @@ class SuggestAuthProfile(EmbeddedDocument):
     auth_profile: AuthProfile = ForeignKeyField(AuthProfile)
 
 
-class CredentialCheckRule(Document):
+class CredentialCheckRule(ModelIdMixin, Document):
     meta = {
         "collection": "credentialcheckrules",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "sa.CredentialCheckRule"
 
     name = StringField(required=True, unique=True)
     is_active = BooleanField(default=True)

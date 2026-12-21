@@ -23,6 +23,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC Modules
 from noc.main.models.label import Label
@@ -44,7 +45,8 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="pool",
 )
-class Pool(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Pool(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _model_id = "main.Pool"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 

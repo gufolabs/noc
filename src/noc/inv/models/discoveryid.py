@@ -27,6 +27,7 @@ from noc.core.change.decorator import change
 from noc.core.mac import MAC
 from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.perf import metrics
 from noc.inv.models.interface import Interface
@@ -72,7 +73,7 @@ class MACRange(EmbeddedDocument):
 
 @change(audit=False)
 @on_delete
-class DiscoveryID(DocumentByIdMixin, Document):
+class DiscoveryID(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Managed Object's discovery identity
     """
@@ -83,6 +84,7 @@ class DiscoveryID(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": ["object", "hostname", "hostname_id", "udld_id", "router_id", "macs"],
     }
+    _model_id = "inv.DiscoveryID"
     object = ForeignKeyField(ManagedObject, unique=True)
     chassis_mac = EmbeddedDocumentListField(MACRange)
     hostname = StringField()

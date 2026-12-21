@@ -16,12 +16,13 @@ from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, ListField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.models import get_model_id, get_object
 
 logger = logging.getLogger(__name__)
 
 
-class TextIndex(Document):
+class TextIndex(ModelIdMixin, Document):
     meta = {
         "collection": "textindex",
         "strict": False,
@@ -36,6 +37,7 @@ class TextIndex(Document):
             },
         ],
     }
+    _model_id = "main.TextIndex"
 
     # model name, like 'sa.ManagedObject'
     model = StringField()

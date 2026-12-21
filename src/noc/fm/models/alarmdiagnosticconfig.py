@@ -19,6 +19,7 @@ from mongoengine.fields import BooleanField, IntField, ReferenceField, StringFie
 from noc.core.debug import error_report
 from noc.core.defer import call_later
 from noc.core.handler import get_handler
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.wf.interaction import Interaction
 from noc.inv.models.resourcegroup import ResourceGroup
@@ -34,13 +35,14 @@ logger = logging.getLogger(__name__)
 PERIODIC_JOB_MAX_RUNS = 5
 
 
-class AlarmDiagnosticConfig(Document):
+class AlarmDiagnosticConfig(ModelIdMixin, Document):
     meta = {
         "collection": "alarmdiagnosticconfig",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["alarm_class"],
     }
+    _model_id = "fm.AlarmDiagnosticConfig"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)

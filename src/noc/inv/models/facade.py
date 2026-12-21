@@ -23,6 +23,7 @@ from noc.core.facade.utils import SLOT_PREFIX_LEN, is_slot_id, slot_to_id
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.svg import SVG
@@ -38,7 +39,8 @@ id_lock = threading.Lock()
         ("inv.ObjectModel", "rear_facade"),
     ]
 )
-class Facade(DocumentByNameMixin, DocumentByIdMixin, Document):
+class Facade(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+    _model_id = "inv.Facade"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
         "collection": "facades",

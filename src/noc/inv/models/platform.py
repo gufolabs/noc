@@ -30,6 +30,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.base import new_bi_id
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import DateField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -52,7 +53,7 @@ MAX_PLATFORM_LENGTH = 200
     ],
     clean_lazy_labels="platform",
 )
-class Platform(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Platform(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "platforms",
         "strict": False,
@@ -63,6 +64,7 @@ class Platform(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             "labels",
         ],
     }
+    _model_id = "inv.Platform"
 
     _json_collection = CollectionConfig(
         name="inv.platforms",

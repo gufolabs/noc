@@ -24,6 +24,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.wf.models.workflow import Workflow
 
 id_lock = Lock()
@@ -45,7 +46,7 @@ DataItems = RootModel[list[ModelDataItem]]
 @on_init
 @change
 @on_delete_check(check=[("peer.Peer", "profile"), ("sa.ManagedObjectProfile", "bgppeer_profile")])
-class PeerProfile(ModelByIdMixin, NOCModel):
+class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -57,6 +58,8 @@ class PeerProfile(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "peer_peerprofile"
         app_label = "peer"
+
+    _model_id = "peer.PeerProfile"
 
     name = CharField(max_length=32, unique=True)
     description = CharField(max_length=64)

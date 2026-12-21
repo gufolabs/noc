@@ -106,6 +106,7 @@ from noc.core.model.fields import (
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.problem import ProblemItem
@@ -471,7 +472,7 @@ class ManagedObjectManager(Manager):
         ("peer.Peer", "managed_object"),
     ],
 )
-class ManagedObject(ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
+class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
     """
     Managed Object
 
@@ -546,6 +547,8 @@ class ManagedObject(ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
     class Meta:
         db_table = "sa_managedobject"
         app_label = "sa"
+
+    _model_id = "sa.ManagedObject"
 
     name: str = CharField(max_length=64, unique=True)
     container: Object | None = DocumentReferenceField(Object, null=True, blank=True)
@@ -3286,7 +3289,7 @@ class ManagedObject(ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
 
 
 @on_save
-class ManagedObjectAttribute(NOCModel):
+class ManagedObjectAttribute(ModelIdMixin, NOCModel):
     """
     Attributes:
         key: Key
@@ -3300,6 +3303,8 @@ class ManagedObjectAttribute(NOCModel):
         unique_together = [("managed_object", "key")]
         ordering = ["managed_object", "key"]
 
+    _model_id = "sa.ManagedObjectAttribute"
+
     managed_object = ForeignKey(ManagedObject, on_delete=CASCADE)
     key = CharField(max_length=64)
     value = CharField(max_length=4096, blank=True, null=True)
@@ -3312,7 +3317,7 @@ class ManagedObjectAttribute(NOCModel):
 
 
 @on_save
-class ManagedObjectStatus(NOCModel):
+class ManagedObjectStatus(ModelIdMixin, NOCModel):
     """
     Attributes:
         last: Last update Time
@@ -3322,6 +3327,8 @@ class ManagedObjectStatus(NOCModel):
     class Meta:
         db_table = "sa_objectstatus"
         app_label = "sa"
+
+    _model_id = "sa.ManagedObjectStatus"
 
     managed_object = ForeignKey(ManagedObject, on_delete=CASCADE, unique=True)
     status = BooleanField()
@@ -3477,7 +3484,7 @@ class ManagedObjectStatus(NOCModel):
 
 
 @on_save
-class ManagedObjectWatchers(NOCModel):
+class ManagedObjectWatchers(ModelIdMixin, NOCModel):
     """
     Attributes:
         effect: Effect
@@ -3492,6 +3499,8 @@ class ManagedObjectWatchers(NOCModel):
         app_label = "sa"
         # For Maintenance
         unique_together = [("managed_object", "effect", "key", "remote_system")]
+
+    _model_id = "sa.ManagedObjectWatchers"
 
     class ObjectEffect(TextChoices):
         SUBSCRIPTION = "subscription", "Subscription"

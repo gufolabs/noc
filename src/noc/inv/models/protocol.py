@@ -41,6 +41,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # from mongoengine.errors import ValidationError
 from noc.core.mongo.fields import PlainReferenceField
@@ -175,7 +176,7 @@ class DiscriminatorAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])
-class Protocol(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Protocol(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     """
     Technology
 
@@ -188,6 +189,7 @@ class Protocol(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
         "auto_create_index": False,
         "indexes": ["code"],
     }
+    _model_id = "inv.Protocol"
 
     _json_collection = CollectionConfig(
         name="inv.protocols",

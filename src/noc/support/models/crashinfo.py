@@ -18,18 +18,20 @@ from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, StringField, UUIDField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.support.cp import CPClient
 
 logger = logging.getLogger(__name__)
 
 
-class Crashinfo(Document):
+class Crashinfo(ModelIdMixin, Document):
     meta = {
         "collection": "crashinfo",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("status", "timestamp")],
     }
+    _model_id = "support.Crashinfo"
     uuid = UUIDField(primary_key=True)
     timestamp = DateTimeField(required=True)
     status = StringField(

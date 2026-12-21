@@ -37,6 +37,7 @@ from noc.core.datasources.base import data_source_loader
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -233,12 +234,13 @@ class Permission(EmbeddedDocument):
     launch = BooleanField(default=False)  # Run to
 
 
-class Report(DocumentByNameMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+class Report(ModelIdMixin, DocumentByNameMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "reports",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "main.Report"
 
     _json_collection = CollectionConfig(
         name="main.reports",

@@ -11,10 +11,11 @@ from django.db import models
 # NOC modules
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.kb.models.kbentry import KBEntry
 
 
-class KBEntryHistory(NOCModel):
+class KBEntryHistory(ModelIdMixin, NOCModel):
     """
     Modification History
 
@@ -29,6 +30,8 @@ class KBEntryHistory(NOCModel):
         app_label = "kb"
         db_table = "kb_kbentryhistory"
         ordering = ("kb_entry", "timestamp")
+
+    _model_id = "kb.KBEntryHistory"
 
     kb_entry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
     timestamp = models.DateTimeField(auto_now_add=True)

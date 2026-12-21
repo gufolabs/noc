@@ -37,6 +37,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -63,13 +64,14 @@ _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 @on_delete_check(
     clean=[("sa.Service", "sla_probe")],
 )
-class SLAProbe(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class SLAProbe(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "sla_probes",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["managed_object", "labels", "effective_labels", ("managed_object", "target")],
     }
+    _model_id = "sla.SLAProbe"
 
     managed_object: ManagedObject = ForeignKeyField(ManagedObject)
     agent: Agent = PlainReferenceField(Agent)

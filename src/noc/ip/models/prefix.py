@@ -29,6 +29,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
 from noc.inv.models.resourcepool import ResourcePool
@@ -66,7 +67,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Allocated prefix
 
@@ -95,6 +96,8 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         db_table = "ip_prefix"
         app_label = "ip"
         unique_together = [("vrf", "afi", "prefix")]
+
+    _model_id = "ip.Prefix"
 
     parent = models.ForeignKey(
         "self",

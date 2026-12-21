@@ -11,6 +11,7 @@ from mongoengine.fields import StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(
@@ -20,8 +21,9 @@ from noc.core.model.decorator import on_delete_check
         ("inv.CoveredObject", "coverage"),
     ]
 )
-class Coverage(Document):
+class Coverage(ModelIdMixin, Document):
     meta = {"collection": "coverage", "strict": False, "auto_create_index": False}
+    _model_id = "inv.Coverage"
     # Subscriber name
     name = StringField(unique=True, required=True)
     # Arbitrary description

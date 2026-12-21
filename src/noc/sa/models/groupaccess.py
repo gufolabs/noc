@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # GroupAccess model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,11 +11,12 @@ from django.db import models
 # NOC modules
 from noc.aaa.models.group import Group
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .administrativedomain import AdministrativeDomain
 
 
-class GroupAccess(NOCModel):
+class GroupAccess(ModelIdMixin, NOCModel):
     """
     Attributes:
         group: Group
@@ -25,6 +26,8 @@ class GroupAccess(NOCModel):
         db_table = "sa_groupaccess"
         app_label = "sa"
         ordering = ["group"]
+
+    _model_id = "sa.GroupAccess"
 
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
     administrative_domain = models.ForeignKey(

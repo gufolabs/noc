@@ -32,6 +32,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.inv.models.capsitem import CapsItem
@@ -92,13 +93,14 @@ def gen_key() -> str:
     check=[("sa.Service", "agent"), ("inv.Sensor", "agent"), ("sla.SLAProbe", "agent")],
     clean=[("sa.DiscoveredObject", "agent")],
 )
-class Agent(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Agent(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "agents",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["serial", "ip.ip", "mac.mac", "labels", "effective_labels"],
     }
+    _model_id = "pm.Agent"
 
     name = StringField(unique=True, required=True)
     description = StringField()

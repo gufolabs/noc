@@ -58,6 +58,7 @@ from noc.core.model.decorator import on_delete_check, on_init, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.script.scheme import SSH, SNMPCredential
 from noc.core.script.scheme import Protocol as CredProtocol
@@ -176,7 +177,7 @@ rule_lock = Lock()
     ],
     clean_lazy_labels="managedobjectprofile",
 )
-class ManagedObjectProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -249,6 +250,8 @@ class ManagedObjectProfile(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         db_table = "sa_managedobjectprofile"
         app_label = "sa"
         ordering = ["name"]
+
+    _model_id = "sa.ManagedObjectProfile"
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(blank=True, null=True)

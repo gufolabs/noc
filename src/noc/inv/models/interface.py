@@ -42,6 +42,7 @@ from noc.core.model.decorator import on_delete, on_delete_check
 from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_NOTIFICATION_GROUP_ID, MX_PROFILE_ID, MessageType, send_message
@@ -80,7 +81,7 @@ logger = logging.getLogger(__name__)
         ("inv.MACDB", "interface"),
     ],
 )
-class Interface(DocumentByIdMixin, DocumentCapsMixin, Document):
+class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document):
     """
     Interfaces
     """
@@ -100,6 +101,7 @@ class Interface(DocumentByIdMixin, DocumentCapsMixin, Document):
             "effective_labels",
         ],
     }
+    _model_id = "inv.Interface"
     managed_object: ManagedObject = ForeignKeyField(ManagedObject)
     name = StringField()  # Normalized via Profile.convert_interface_name
     # Optional default interface name in case the `name` can be reconfigured

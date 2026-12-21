@@ -28,6 +28,7 @@ from mongoengine.fields import (
 from noc.config import config
 from noc.core.defer import call_later
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.fm.models.alarmclass import AlarmClass
 from noc.fm.models.ttsystem import TTSystem
@@ -71,12 +72,13 @@ class EscalationItem(EmbeddedDocument):
     stop_processing = BooleanField(default=False)
 
 
-class AlarmEscalation(DocumentByIdMixin, Document):
+class AlarmEscalation(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Alarm escalations
     """
 
     meta = {"collection": "alarmescalatons", "strict": False, "auto_create_index": False}
+    _model_id = "fm.AlarmEscalation"
 
     name = StringField(unique=True, required=True)
     description = StringField()

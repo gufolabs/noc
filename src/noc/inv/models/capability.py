@@ -27,6 +27,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -43,7 +44,8 @@ TCapsValue = bool | str | int | float | list[Any]
         ("main.ModelTemplate", "params__set_capability"),
     ]
 )
-class Capability(DocumentByNameMixin, DocumentByIdMixin, Document):
+class Capability(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+    _model_id = "inv.Capability"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
         "collection": "capabilities",

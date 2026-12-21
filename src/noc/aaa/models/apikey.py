@@ -21,6 +21,7 @@ from mongoengine.fields import BooleanField, DateTimeField, EmbeddedDocumentList
 from noc.core.acl import match
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 id_lock = Lock()
 
@@ -47,8 +48,9 @@ class APIAccessACL(EmbeddedDocument):
 
 
 @on_delete_check(check=[("main.RemoteSystem", "api_key")])
-class APIKey(DocumentByIdMixin, Document):
+class APIKey(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "apikeys", "strict": False, "auto_create_index": False}
+    _model_id = "aaa.APIKey"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField()

@@ -10,11 +10,12 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .communitytype import CommunityType
 
 
-class Community(NOCModel):
+class Community(ModelIdMixin, NOCModel):
     """
     Attributes:
         community: Community
@@ -25,6 +26,8 @@ class Community(NOCModel):
     class Meta:
         db_table = "peer_community"
         app_label = "peer"
+
+    _model_id = "peer.Community"
 
     community = models.CharField(max_length=20, unique=True)
     type = models.ForeignKey(CommunityType, on_delete=models.CASCADE)

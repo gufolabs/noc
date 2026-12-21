@@ -33,6 +33,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.core.topology.types import TopologyNode, TopologyNodeType
@@ -75,13 +76,14 @@ class VLANTranslation(EmbeddedDocument):
     ]
 )
 @on_save
-class NetworkSegment(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "networksegments",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["parent", "sibling", "adm_domains"],
     }
+    _model_id = "inv.NetworkSegment"
 
     name = StringField(unique=True, required=True)
     parent = ReferenceField("self", required=False)

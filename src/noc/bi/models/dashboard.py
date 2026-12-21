@@ -26,6 +26,7 @@ from mongoengine.fields import (
 from noc.aaa.models.group import Group
 from noc.aaa.models.user import User
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -42,13 +43,14 @@ class DashboardAccess(EmbeddedDocument):
     level = IntField(choices=[(DAL_RO, "Read-only"), (DAL_MODIFY, "Modify"), (DAL_ADMIN, "Admin")])
 
 
-class Dashboard(Document):
+class Dashboard(ModelIdMixin, Document):
     meta = {
         "collection": "dashboards",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["owner", "tags"],
     }
+    _model_id = "bi.Dashboard"
 
     _json_collection = CollectionConfig(
         name="bi.dashboards",

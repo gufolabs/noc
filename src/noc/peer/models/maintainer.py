@@ -13,6 +13,7 @@ from noc.core.crypto import md5crypt
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 
 from .person import Person
@@ -21,7 +22,7 @@ from .rir import RIR
 
 @on_delete_check(check=[("peer.Organisation", "mnt_ref")])
 @on_save
-class Maintainer(NOCModel):
+class Maintainer(ModelIdMixin, NOCModel):
     """
     Attributes:
         maintainer: mntner
@@ -35,6 +36,8 @@ class Maintainer(NOCModel):
     class Meta:
         db_table = "peer_maintainer"
         app_label = "peer"
+
+    _model_id = "peer.Maintainer"
 
     maintainer = models.CharField(max_length=64, unique=True)
     description = models.CharField(max_length=64)

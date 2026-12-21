@@ -11,10 +11,11 @@ from mongoengine.fields import BooleanField, IntField, ObjectIdField, ReferenceF
 from mongoengine.queryset import Q
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.remotesystem import RemoteSystem
 
 
-class ExtNRILink(Document):
+class ExtNRILink(ModelIdMixin, Document):
     """
     Links received from external NRI system via ETL.
     When *nri* topology discovery is enabled
@@ -27,6 +28,7 @@ class ExtNRILink(Document):
         "auto_create_index": False,
         "indexes": ["src_mo", "dst_mo", "link"],
     }
+    _model_id = "inv.ExtNRILink"
     # Source links on remote system
     source = StringField(required=False)
     # Source managed object (NOC's ManagedObject.id)

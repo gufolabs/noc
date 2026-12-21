@@ -27,6 +27,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.core.validators import is_ipv4, is_ipv6
 from noc.main.models.label import Label
@@ -48,7 +49,7 @@ ZONE_REVERSE_IPV6 = "6"
 @on_init
 @change
 @on_delete_check(check=[("dns.DNSZoneRecord", "zone")])
-class DNSZone(ModelByNameMixin, ModelByIdMixin, NOCModel):
+class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     DNS Zone
 
@@ -68,6 +69,8 @@ class DNSZone(ModelByNameMixin, ModelByIdMixin, NOCModel):
         ordering = ["name"]
         db_table = "dns_dnszone"
         app_label = "dns"
+
+    _model_id = "dns.DNSZone"
 
     name = models.CharField(max_length=256, unique=True)
     type = models.CharField(

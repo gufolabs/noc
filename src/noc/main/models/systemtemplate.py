@@ -11,11 +11,12 @@ from django.db import models
 # NOC modules
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .template import Template
 
 
-class SystemTemplate(NOCModel):
+class SystemTemplate(ModelIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -27,6 +28,8 @@ class SystemTemplate(NOCModel):
         app_label = "main"
         db_table = "main_systemtemplate"
         ordering = ["name"]
+
+    _model_id = "main.SystemTemplate"
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(null=True, blank=True)
