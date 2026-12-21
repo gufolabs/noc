@@ -16,7 +16,7 @@ from mongoengine.fields import EmbeddedDocumentListField, ListField
 
 # NOC modules
 from noc.core.model.fields import ObjectIDArrayField
-from noc.models import get_model, get_model_id
+from noc.models import get_model
 
 
 def is_document(klass):
@@ -338,7 +338,7 @@ def on_delete_check(
                     sender=cls,
                     weak=False,  # Cannot use weak reference due to lost of internal scope
                 )
-        setup["is_label"] = get_model_id(cls) == "main.Label"
+        setup["is_label"] = cls.get_model_id() == "main.Label"
         cls._on_delete = cfg
         return cls
 

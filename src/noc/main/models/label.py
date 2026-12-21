@@ -17,7 +17,7 @@ from functools import partial
 from itertools import accumulate
 from pathlib import Path
 from threading import Lock
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 import cachetools
@@ -48,7 +48,7 @@ from noc.core.prettyjson import to_json
 from noc.main.models.handler import Handler
 from noc.main.models.prefixtable import PrefixTable, PrefixTablePrefix
 from noc.main.models.remotesystem import RemoteSystem
-from noc.models import LABEL_MODELS, get_model, get_model_id, is_document
+from noc.models import LABEL_MODELS, get_model, is_document
 from noc.vc.models.vlanfilter import VLANFilter
 
 MATCH_OPS = {"=", "<", ">", "&"}
@@ -815,7 +815,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
 
         if not instance._has_effective_labels:
             return set(instance.labels)
-        model_id = get_model_id(instance)
+        model_id = instance.get_model_id()
         sender = sender or get_model(model_id)
         # Check Match labels
         match_labels = set()
@@ -963,12 +963,12 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
                         for pop in parent_op:
                             Label.ensure_label(
                                 f"noc::{category}::{instance.parent.name}::{matched_scope}{pop}",
-                                [get_model_id(instance)],
+                                [cast("ModelIdMixin", instance).get_model_id()],
                                 is_protected=False,
                             )
                     Label.ensure_label(
                         f"noc::{category}::{instance.name}::{matched_scope}{op}",
-                        [get_model_id(instance)],
+                        [cast("ModelIdMixin", instance).get_model_id()],
                         is_protected=False,
                     )
 
@@ -1289,7 +1289,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
                     mongo_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
                 if sync_labels:
                     mongo_signals.post_save.connect(
-                        partial(on_profile_post_save, instance_model_id=get_model_id(m_cls)),
+                        partial(on_profile_post_save, instance_model_id=m_cls.get_model_id()),
                         sender=get_model(profile_model_id),
                         weak=False,
                     )
@@ -1302,7 +1302,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
                     django_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
                 if sync_labels:
                     django_signals.post_save.connect(
-                        partial(on_profile_post_save, instance_model_id=get_model_id(m_cls)),
+                        partial(on_profile_post_save, instance_model_id=m_cls.get_model_id()),
                         sender=get_model(profile_model_id),
                         weak=False,
                     )

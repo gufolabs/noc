@@ -15,11 +15,10 @@ Class-introspection checks (no DB data required):
   ModelIdMixin subclass and get_model_id() works;
 - model ids are globally unique;
 - for Django models the app part of the id equals Meta.app_label;
-- for every _MODELS registry key, get_model(key).model_id == key;
-- the legacy noc.models.get_model_id() agrees with the new attribute
-  for every class whose registry path is its defining module (the two
-  stale re-export indirections, inv.SensorProfile and pm.AgentProfile,
-  are pinned separately and fixed in Stage 1).
+- for every _MODELS registry key, get_model(key).get_model_id() == key;
+- the two stale re-export indirections (inv.SensorProfile and
+  pm.AgentProfile) are pinned: their registry path points at a
+  re-exporting module, not the defining module (fixed in Stage 1).
 """
 
 # Python modules
@@ -36,7 +35,6 @@ import noc
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.models import _MODELS, get_model
-from noc.models import get_model_id as legacy_get_model_id
 from noc.settings import INSTALLED_APPS
 
 
@@ -121,28 +119,13 @@ def test_model_id_matches_registry(database):
         assert model_cls.get_model_id() == model_id, (model_id, path, model_cls.get_model_id())
 
 
-def test_model_id_legacy_convergence(database):
-    """Legacy get_model_id agrees with the new attribute where it works."""
-    diverged: list[str] = []
-    for model_id, path in _MODELS.items():
-        cls = get_model(model_id)
-        registry_module, _ = path.rsplit(".", 1)
-        if registry_module == cls.__module__:
-            try:
-                legacy = legacy_get_model_id(cls)
-            except AttributeError:
-                diverged.append(f"{model_id}: legacy AttributeError")
-                continue
-            if legacy != cast("type[ModelIdMixin]", cls).get_model_id():
-                diverged.append(f"{model_id}: legacy {legacy} != new")
-    assert not diverged, diverged
+def test_stale_reexport_indirections(database):
+    """Pinned: two registry entries point at re-exporting modules.
 
-    # Pinned stale re-export indirections: the registry module differs
-    # from the defining module, so the legacy module-based fallback is
-    # what keeps them correct today (Stage 1 re-points the registry
-    # values to the defining module)
+    Stage 1 re-points the registry values to the defining modules.
+    """
     for model_id in ("inv.SensorProfile", "pm.AgentProfile"):
         cls = get_model(model_id)
         registry_module, _ = _MODELS[model_id].rsplit(".", 1)
         assert registry_module != cls.__module__, model_id
-        assert legacy_get_model_id(cls) == model_id, model_id
+        assert cast("type[ModelIdMixin]", cls).get_model_id() == model_id, model_id

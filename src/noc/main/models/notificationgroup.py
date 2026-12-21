@@ -55,7 +55,7 @@ from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.systemtemplate import SystemTemplate
 from noc.main.models.template import Template
 from noc.main.models.timepattern import TimePattern
-from noc.models import get_model, get_model_id
+from noc.models import get_model
 from noc.settings import LANGUAGE_CODE
 
 logger = logging.getLogger(__name__)
@@ -316,11 +316,11 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
     ) -> list[NotificationGroupSubscription]:
         if not user:
             return NotificationGroupSubscription.objects.filter(
-                model_id=get_model_id(o),
+                model_id=o.get_model_id(),
                 instance_id=str(o.id),
             )
         return NotificationGroupSubscription.objects.filter(
-            model_id=get_model_id(o),
+            model_id=o.get_model_id(),
             instance_id=str(o.id),
             watchers__contains=[get_subscriber_id(user)],
         )
@@ -329,7 +329,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         """Getting subscription by user"""
         return NotificationGroupSubscription.objects.filter(
             notification_group=self,
-            model_id=get_model_id(o),
+            model_id=o.get_model_id(),
             instance_id=str(o.id),
             watchers__contains=[get_subscriber_id(user)],
         ).first()
@@ -608,7 +608,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         """Update notification subscription"""
         n = NotificationGroupSubscription.objects.get(
             notification_group=self,
-            model_id=get_model_id(o),
+            model_id=o.get_model_id(),
             instance_id=str(o.id),
             remote_system=remote_system,
         )
@@ -627,14 +627,14 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         c = get_subscriber_id(user)
         us = NotificationGroupSubscription.objects.filter(
             notification_group=self,
-            model_id=get_model_id(o),
+            model_id=o.get_model_id(),
             instance_id=str(o.id),
             remote_system=None,
         ).first()
         if not us:
             us = NotificationGroupSubscription(
                 notification_group=self,
-                model_id=get_model_id(o),
+                model_id=o.get_model_id(),
                 instance_id=str(o.id),
                 watchers=[],
             )
@@ -690,7 +690,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         # allow_edit
         # allow_suppress
         yield from NotificationGroupSubscription.objects.filter(
-            model_id=get_model_id(o),
+            model_id=o.get_model_id(),
             instance_id=str(o.id),
         )
 

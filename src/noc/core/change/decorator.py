@@ -11,7 +11,7 @@ from logging import getLogger
 
 # NOC modules
 from noc.core.model.decorator import _on_init_handler
-from noc.models import get_model_id, is_document
+from noc.models import is_document
 
 from .model import ChangeField
 from .policy import change_tracker
@@ -40,7 +40,7 @@ def get_applied_rules(instance, op: str, changed_fields=None) -> list[str] | Non
         ctx = instance.get_matcher_ctx()
     else:
         ctx = {}
-    return list(ReactionRule.iter_rules(get_model_id(instance), op, ctx))
+    return list(ReactionRule.iter_rules(instance.get_model_id(), op, ctx))
 
 
 def change(model=None, *, audit: bool = True):
@@ -53,7 +53,7 @@ def change(model=None, *, audit: bool = True):
         return partial(change, audit=audit)
 
     if not hasattr(model, "get_by_id"):
-        msg = f"[{get_model_id(model)}] Missed .get_by_id"
+        msg = f"[{model.get_model_id()}] Missed .get_by_id"
         raise ValueError(msg)
     if audit and not hasattr(model, "_flag_audit"):
         model._flag_audit = audit
@@ -71,7 +71,7 @@ def _track_document(model) -> None:
     # Third-party modules
     from mongoengine import signals
 
-    logger.debug("[%s] Tracking changes", get_model_id(model))
+    logger.debug("[%s] Tracking changes", model.get_model_id())
     signals.post_save.connect(_on_document_change, sender=model)
     signals.post_delete.connect(_on_document_delete, sender=model)
     signals.post_init.connect(_on_init_handler, sender=model)
@@ -84,7 +84,7 @@ def _track_model(model) -> None:
     # Third-party modules
     from django.db.models import signals
 
-    logger.debug("[%s] Tracking changes", get_model_id(model))
+    logger.debug("[%s] Tracking changes", model.get_model_id())
     signals.post_save.connect(_on_model_change, sender=model)
     signals.post_delete.connect(_on_model_delete, sender=model)
     signals.post_init.connect(_on_init_handler, sender=model)
@@ -133,7 +133,7 @@ def _on_document_change(sender, document, created: bool = False, *args, **kwargs
             new_label=nv_label,
         )
 
-    model_id = get_model_id(document)
+    model_id = document.get_model_id()
     op = "create" if created else "update"
     changed_fields: list[ChangeField] = []
     for f_name in document._changed_fields if not created else []:
@@ -154,7 +154,7 @@ def _on_document_change(sender, document, created: bool = False, *args, **kwargs
 
 
 def _on_document_delete(sender, document, *args, **kwargs) -> None:
-    model_id = get_model_id(document)
+    model_id = document.get_model_id()
     op = "delete"
     logger.debug("[%s|%s] Delete detected: %s", model_id, document.id, op)
     change_tracker.register(
@@ -172,7 +172,7 @@ def _on_document_delete(sender, document, *args, **kwargs) -> None:
     document = document.get_changed_instance()
     change_tracker.register(
         op="update",
-        model=get_model_id(document),
+        model=document.get_model_id(),
         id=str(document.id),
         fields=None,
         datastreams=get_datastreams(document),
@@ -217,7 +217,7 @@ def _on_model_change(sender, instance, created: bool = False, *args, **kwargs) -
             if cf:
                 changed_fields.append(cf)
     # Register change
-    model_id = get_model_id(instance)
+    model_id = instance.get_model_id()
     op = "create" if created else "update"
     logger.debug("[%s|%s] Change detected: %s; %s", model_id, instance.id, op, changed_fields)
     change_tracker.register(
@@ -233,7 +233,7 @@ def _on_model_change(sender, instance, created: bool = False, *args, **kwargs) -
 
 
 def _on_model_delete(sender, instance, *args, **kwargs) -> None:
-    model_id = get_model_id(instance)
+    model_id = instance.get_model_id()
     op = "delete"
     logger.debug("[%s|%s] Delete detected: %s", model_id, instance.id, op)
     change_tracker.register(
@@ -251,7 +251,7 @@ def _on_model_delete(sender, instance, *args, **kwargs) -> None:
     instance = instance.get_changed_instance()
     change_tracker.register(
         op="update",
-        model=get_model_id(instance),
+        model=instance.get_model_id(),
         id=str(instance.id),
         fields=None,
         datastreams=get_datastreams(instance),

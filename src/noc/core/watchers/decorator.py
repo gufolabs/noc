@@ -10,7 +10,7 @@ import datetime as dt
 from collections.abc import Iterable
 
 # NOC modules
-from noc.models import get_model_id, is_document
+from noc.models import is_document
 
 from .types import ObjectEffect, WatchItem
 
@@ -231,7 +231,7 @@ def update_document_watchers(
         return
     if wait_ts and (not m_ts or wait_ts <= m_ts):
         scheduler = Scheduler(SCHEDULER)
-        scheduler.submit(jcls=WATCHER_JCLS, key=get_model_id(self), ts=get_next_ts(wait_ts))
+        scheduler.submit(jcls=WATCHER_JCLS, key=self.get_model_id(), ts=get_next_ts(wait_ts))
     if self._created:
         return
     set_op = {"watchers": self.watchers, "watcher_wait_ts": self.watcher_wait_ts}

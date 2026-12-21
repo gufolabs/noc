@@ -18,7 +18,7 @@ from collections.abc import Iterable
 from contextlib import suppress
 from io import StringIO, TextIOWrapper
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 from gufo.loader import Loader
@@ -31,7 +31,8 @@ from noc.core.etl.compression import compressor
 from noc.core.etl.models.typing import MappingItem
 from noc.core.fileutils import safe_rewrite
 from noc.core.log import PrefixLoggerAdapter
-from noc.models import LABEL_MODELS, get_model_id
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models import LABEL_MODELS
 
 from ..models.base import BaseModel
 
@@ -569,7 +570,7 @@ class BaseLoader:
     def enable_labels(self) -> bool:
         if not self.model:
             return False
-        return get_model_id(self.model) in LABEL_MODELS
+        return self.model.get_model_id() in LABEL_MODELS
 
     def on_add(self, item: BaseModel) -> None:
         """
@@ -689,7 +690,7 @@ class BaseLoader:
         if not labels:
             return None
         r = []
-        model_id = get_model_id(self.model)
+        model_id = cast("type[ModelIdMixin]", self.model).get_model_id()
         for ll in set(labels or []):
             x = Label.ensure_label(ll, [model_id])
             if x:

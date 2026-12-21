@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 import threading
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 from django.db.models.fields import CharField, IntegerField
@@ -41,7 +41,7 @@ from noc.core.prettyjson import to_json
 from noc.inv.models.capability import Capability
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.label import Label
-from noc.models import get_model, get_model_id
+from noc.models import get_model
 from noc.wf.models.state import State
 
 id_lock = threading.Lock()
@@ -424,7 +424,7 @@ class ModelTemplate(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Docume
         if item.labels:
             for ll in item.labels:
                 # Check allowed set
-                if Label.has_model(ll, get_model_id(self.model_instance)):
+                if Label.has_model(ll, self.model_instance.get_model_id()):
                     r["labels"].append(ll)
         r["static_service_groups"] = []
         allowed_sg, deny_sg = set(), set()
@@ -465,10 +465,10 @@ class ModelTemplate(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Docume
         for field in self.model_instance._meta.fields:
             match field:
                 case ForeignKey():
-                    mid = get_model_id(field.remote_field.model)
+                    mid = field.remote_field.model.get_model_id()
                 case DocumentReferenceField():
                     mid = (
-                        get_model_id(field.document)
+                        field.document.get_model_id()
                         if not isinstance(field.document, str)
                         else field.document
                     )
@@ -516,25 +516,26 @@ class ModelTemplate(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Docume
                     d = f.document
                     if isinstance(d, str):
                         d = get_model(f.document)
-                    rest_url = get_model_id(d).lower().replace(".", "/")
+                    d = cast("type[ModelIdMixin]", d)
+                    rest_url = d.get_model_id().lower().replace(".", "/")
                     r.append(
                         TemplateField(
                             id=f.name,
                             label=f.verbose_name or f.name.capitalize(),
                             is_tree=hasattr(d, "get_path"),
-                            model_id=get_model_id(d),
+                            model_id=d.get_model_id(),
                             type="lookup",
                             rest_url=f"/{rest_url}/lookup",
                         )
                     )
                 case CachedForeignKey():
-                    rest_url = get_model_id(f.related_model).lower().replace(".", "/")
+                    rest_url = f.related_model.get_model_id().lower().replace(".", "/")
                     r.append(
                         TemplateField(
                             id=f.name,
                             label=f.verbose_name or f.name.capitalize(),
                             is_tree=hasattr(f.related_model, "get_path"),
-                            model_id=get_model_id(f.related_model),
+                            model_id=f.related_model.get_model_id(),
                             type="lookup",
                             rest_url=f"/{rest_url}/lookup",
                         )

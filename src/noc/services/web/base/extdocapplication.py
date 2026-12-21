@@ -56,7 +56,6 @@ from noc.core.mongo.fields import (
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int, is_uuid
 from noc.main.models.label import Label
-from noc.models import get_model_id
 
 from .api import api, view
 from .extapplication import ExtApplication
@@ -295,7 +294,7 @@ class ExtDocApplication(ExtApplication):
             )
         if self.model:
             li["params"]["protected_field"] = ModelProtectionProfile.get_effective_permissions(
-                model_id=get_model_id(self.model), user=request.user
+                model_id=self.model.get_model_id(), user=request.user
             )
         return li
 
@@ -416,7 +415,7 @@ class ExtDocApplication(ExtApplication):
         return True
 
     def has_field_editable(self, field):
-        return ModelProtectionProfile.has_editable(get_model_id(self.model), get_user(), field)
+        return ModelProtectionProfile.has_editable(self.model.get_model_id(), get_user(), field)
 
     def instance_to_dict_list(self, o, fields=None, nocustom: bool = False):
         return self.instance_to_dict(o, fields=fields, nocustom=False)

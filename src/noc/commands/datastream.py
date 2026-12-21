@@ -21,7 +21,7 @@ from noc.config import config
 from noc.core.datastream.base import data_stream_loader
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.models import get_model, get_model_id, is_document
+from noc.models import get_model, is_document
 
 BATCH_SIZE = 20000
 
@@ -88,7 +88,7 @@ class Command(BaseCommand):
         if not isinstance(model, tuple):
             model = (model,)
         for m in model:
-            model_id = get_model_id(m)
+            model_id = m.get_model_id()
             if is_document(m):
                 match, d = {}, None
                 while True:

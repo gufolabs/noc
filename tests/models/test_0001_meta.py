@@ -5,8 +5,12 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
-from noc.models import DB_MODEL_TYPE, get_model, get_model_id, iter_model_id
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models import DB_MODEL_TYPE, get_model, iter_model_id
 
 
 def test_iter_model_id() -> None:
@@ -28,7 +32,7 @@ def test_model_id(model_ids: str) -> None:
     """
     model = get_model(model_ids)
     assert model
-    real_model_id = get_model_id(model)
+    real_model_id = cast("type[ModelIdMixin]", model).get_model_id()
     assert real_model_id == model_ids
 
 

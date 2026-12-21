@@ -19,7 +19,6 @@ from noc.config import config
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models import get_model_id
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +78,7 @@ class AuditTrail(ModelIdMixin, Document):
             logger.debug("Nothing to log for %s", instance)
             return
         now = dt.datetime.now()
-        model_id = get_model_id(sender)
+        model_id = sender.get_model_id()
         cls._get_collection().insert_one(
             {
                 "timestamp": now,
@@ -152,7 +151,7 @@ class AuditTrail(ModelIdMixin, Document):
     def on_new_model(cls, sender, **kwargs) -> None:
         if str(sender._meta) in cls.EXCLUDE:
             return  # Ignore model
-        model_id = get_model_id(sender)
+        model_id = sender.get_model_id()
         ttl = cls.get_model_ttl(model_id)
         if not ttl:
             return  # Disabled

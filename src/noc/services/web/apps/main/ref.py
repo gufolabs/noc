@@ -104,7 +104,7 @@ class RefAppplication(ExtApplication):
         r += [
             {
                 "id": c._get_collection_name(),
-                "label": f"{c.__module__.split('.')[1]}.{n}",
+                "label": c.get_model_id(),
                 "collection": c._get_collection_name(),
             }
             for n, c in _document_registry.items()
