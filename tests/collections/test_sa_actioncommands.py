@@ -9,7 +9,7 @@
 import pytest
 
 # NOC modules
-from noc.sa.models.actioncommands import ActionCommands
+from noc.models.actioncommands import ActionCommands
 from tests.database import DatabaseInfo
 
 from .utils import CollectionTestHelper

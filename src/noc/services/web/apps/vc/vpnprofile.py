@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
+from noc.models.vpnprofile import VPNProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
-from noc.vc.models.vpnprofile import VPNProfile
 
 
 class VPNProfileApplication(ExtDocApplication):

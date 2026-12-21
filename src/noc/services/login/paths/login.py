@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # /api/login/login handler
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,8 +14,8 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
+from noc.models.user import User
 
 from ..auth import authenticate, register_last_login, set_jwt_cookie
 from ..models.login import LoginRequest

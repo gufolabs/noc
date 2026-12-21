@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 
 def fix() -> None:

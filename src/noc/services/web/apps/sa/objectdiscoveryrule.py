@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.objectdiscoveryrule import CheckItem, ObjectDiscoveryRule
+from noc.models.objectdiscoveryrule import CheckItem, ObjectDiscoveryRule
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

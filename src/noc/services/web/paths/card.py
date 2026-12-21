@@ -17,9 +17,9 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from jinja2 import Template
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.debug import ErrorReport, error_report
 from noc.core.perf import metrics
+from noc.models.user import User
 from noc.services.web.base.card import BaseAPI, get_card_template_path
 from noc.services.web.cards.base import BaseCard, card_loader
 

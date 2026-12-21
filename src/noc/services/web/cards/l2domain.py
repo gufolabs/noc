@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # L2Domain card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,10 +9,10 @@
 import operator
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.servicesummary import ServiceSummary
-from noc.vc.models.l2domain import L2Domain
+from noc.models.activealarm import ActiveAlarm
+from noc.models.l2domain import L2Domain
+from noc.models.managedobject import ManagedObject
+from noc.models.servicesummary import ServiceSummary
 
 from .base import BaseCard
 

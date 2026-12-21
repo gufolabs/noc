@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.vrfgroup import VRFGroup
+from noc.models.vrfgroup import VRFGroup
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

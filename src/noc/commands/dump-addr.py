@@ -13,7 +13,7 @@ import sys
 # NOC modules
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
-from noc.gis.models.division import Division
+from noc.models.division import Division
 
 
 class Command(BaseCommand):

@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.reactionrule import ReactionRule
+from noc.models.reactionrule import ReactionRule
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

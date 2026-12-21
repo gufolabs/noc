@@ -32,8 +32,8 @@ from noc.core.clickhouse.fields import (
     UInt16Field,
 )
 from noc.core.clickhouse.model import Model
-from noc.sa.models.administrativedomain import AdministrativeDomain as AdministrativeDomainM
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain as AdministrativeDomainM
+from noc.models.useraccess import UserAccess
 
 
 class ManagedObject(Model):

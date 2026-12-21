@@ -9,7 +9,7 @@
 from noc.core.clickhouse.fields import StringField, UInt64Field
 from noc.core.clickhouse.model import DictionaryModel
 from noc.core.text import ch_escape
-from noc.sla.models.slaprobe import SLAProbe as SLAProbeModel
+from noc.models.slaprobe import SLAProbe as SLAProbeModel
 
 
 class SLAProbe(DictionaryModel):

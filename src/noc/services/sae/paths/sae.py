@@ -17,18 +17,18 @@ from noc.core.script.loader import loader
 from noc.core.script.scheme import BEEF, CLI_PROTOCOLS, HTTP_PROTOCOLS, PROTOCOLS
 from noc.core.service.jsonrpcapi import JSONRPCAPI, APIError, api
 from noc.core.wf.interaction import Interaction
-from noc.inv.models.capability import Capability
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.platform import Platform
-from noc.inv.models.vendor import Vendor
-from noc.main.models.extstorage import ExtStorage
-from noc.main.models.template import Template
-from noc.sa.models.managedobject import (
+from noc.models.capability import Capability
+from noc.models.extstorage import ExtStorage
+from noc.models.firmware import Firmware
+from noc.models.managedobject import (
     CREDENTIAL_CACHE_VERSION,
     ManagedObject,
 )  # Do not delete
-from noc.sa.models.profile import Profile
-from noc.wf.models.state import State
+from noc.models.platform import Platform
+from noc.models.profile import Profile
+from noc.models.state import State
+from noc.models.template import Template
+from noc.models.vendor import Vendor
 
 # Increase whenever new field added or removed
 CREDENTIALS_CACHE_VERSION = 3

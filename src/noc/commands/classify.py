@@ -21,7 +21,7 @@ from noc.core.fm.enum import EventSource
 from noc.core.fm.event import Event, MessageType, Target
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.sa.models.profile import Profile
+from noc.models.profile import Profile
 from noc.services.classifier.ruleset import RuleSet
 
 

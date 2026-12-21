@@ -26,9 +26,9 @@ from django.db.models import Q as d_Q
 from gufo.loader import Loader
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.user import User
 
 from .report_objectstat import (
     AttributeIsolator,

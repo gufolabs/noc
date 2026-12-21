@@ -24,7 +24,7 @@ from noc.core.dcs.base import dcs
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.scheduler.scheduler import Scheduler
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 
 SHARDING_SCHEDULER = {"discovery", "correlator", "escalator"}
 
@@ -233,7 +233,7 @@ class Command(BaseCommand):
         import random
 
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         procc_mos = defaultdict(set)
         time_pattern = {}
@@ -407,7 +407,7 @@ class Command(BaseCommand):
         **options,
     ) -> None:
         # NOC modules
-        from noc.sa.models.profile import Profile
+        from noc.models.profile import Profile
 
         if isinstance(slots, str):
             slots = [int(s) for s in slots.split(",")]
@@ -473,7 +473,7 @@ class Command(BaseCommand):
             if detail:
                 for o in bucket["objects"]:
                     # NOC modules
-                    from noc.sa.models.managedobject import ManagedObject
+                    from noc.models.managedobject import ManagedObject
 
                     o = ManagedObject.objects.get(id=o)
                     self.print(f"Object:  {o.profile}:{o}")
@@ -511,7 +511,7 @@ class Command(BaseCommand):
             if detail:
                 for o in bucket["objects"]:
                     # NOC modules
-                    from noc.sa.models.managedobject import ManagedObject
+                    from noc.models.managedobject import ManagedObject
 
                     o = ManagedObject.objects.get(id=o)
                     self.print(f"Object:  {o.profile}:{o}")

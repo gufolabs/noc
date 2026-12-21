@@ -13,11 +13,11 @@ from django.db.models import Count
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.l2domain import L2Domain
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.state import StateMixin
-from noc.vc.models.l2domain import L2Domain
 
 
 class L2DomainApplication(StateMixin, ExtDocApplication):

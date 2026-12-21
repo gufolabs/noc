@@ -16,9 +16,9 @@ from mongoengine.queryset.visitor import Q
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.outage import Outage
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.outage import Outage
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
 
 

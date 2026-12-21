@@ -7,11 +7,11 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.link import Link
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
 from noc.services.web.base.simplereport import SectionRow, SimpleReport, TableColumn
 
 

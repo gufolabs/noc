@@ -16,7 +16,6 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.debug import error_report
 from noc.core.error import ERR_UNKNOWN
@@ -25,8 +24,9 @@ from noc.core.service.deps.user import get_current_user
 from noc.core.service.error import RPCError, RPCRemoteError
 from noc.core.service.loader import get_service
 from noc.core.span import Span
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
 from noc.services.mrt.models.mrt import MRTAnyScript, MRTCommandScript, MRTInterfaceScript
 
 logger = logging.getLogger(__name__)

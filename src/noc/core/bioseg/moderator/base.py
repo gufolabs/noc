@@ -9,10 +9,10 @@
 import logging
 
 # NOC modules
-from noc.inv.models.biosegtrial import BioSegTrial
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.networksegmentprofile import BioCollisionPolicy
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.biosegtrial import BioSegTrial
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.networksegmentprofile import BioCollisionPolicy
 
 from ..policies.base import bioseg_policy_loader
 

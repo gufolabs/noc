@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Managed Object Labels Stat Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from collections.abc import AsyncIterable, Iterable
 from typing import Any
 
 # NOC modules
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

@@ -17,7 +17,6 @@ from typing import Any
 import orjson
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig, AllowedAction, WhenCondition
 from noc.core.mx import MessageType, send_message
@@ -32,9 +31,10 @@ from noc.core.tt.types import (
     TTActionContext,
     TTUser,
 )
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmwatch import Effect
-from noc.fm.models.ttsystem import TTSystem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmwatch import Effect
+from noc.models.ttsystem import TTSystem
+from noc.models.user import User
 
 from .actionlog import ActionResult
 

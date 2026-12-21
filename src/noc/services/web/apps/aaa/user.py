@@ -13,10 +13,10 @@ from typing import Any, cast
 from django.http import HttpRequest, HttpResponse
 
 # NOC modules
-from noc.aaa.models.permission import Permission
-from noc.aaa.models.user import User
 from noc.core.adapters.base import StringParameter
 from noc.core.i18n import t
+from noc.models.permission import Permission
+from noc.models.user import User
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.site import site
 

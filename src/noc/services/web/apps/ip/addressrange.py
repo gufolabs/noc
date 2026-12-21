@@ -9,7 +9,7 @@
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import is_fqdn, is_ipv4, is_ipv6
-from noc.ip.models.addressrange import AddressRange
+from noc.models.addressrange import AddressRange
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.firmware import Firmware
+from noc.models.firmware import Firmware
 
 
 def fix() -> None:

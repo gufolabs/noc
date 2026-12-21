@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.dns.models.dnszoneprofile import DNSZoneProfile
+from noc.models.dnszoneprofile import DNSZoneProfile
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

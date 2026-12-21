@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.peeringpoint import PeeringPoint
+from noc.models.peeringpoint import PeeringPoint
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

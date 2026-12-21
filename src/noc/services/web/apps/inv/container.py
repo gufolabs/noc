@@ -9,8 +9,8 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

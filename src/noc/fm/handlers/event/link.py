@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.interface import Interface
+from noc.models.interface import Interface
 
 
 def _get_interface(object, name) -> None:

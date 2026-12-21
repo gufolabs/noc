@@ -16,9 +16,9 @@ from pymongo.read_preferences import ReadPreference
 
 # NOC modules
 from noc.core.mongo.connection import get_db
-from noc.fm.models.reboot import Reboot
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.sa.models.managedobject import ManagedObject, ManagedObjectStatus
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject, ManagedObjectStatus
+from noc.models.reboot import Reboot
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

@@ -27,14 +27,14 @@ from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.core.mac import MAC
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.macvendor import MACVendor
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.pool import Pool
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.macvendor import MACVendor
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.pool import Pool
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 logger = logging.getLogger(__name__)

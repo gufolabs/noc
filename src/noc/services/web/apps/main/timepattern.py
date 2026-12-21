@@ -14,8 +14,8 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.adapters.base import ListOfParameter, ModelParameter, StringParameter
 from noc.core.i18n import t
-from noc.main.models.timepattern import TimePattern
-from noc.main.models.timepatternterm import TimePatternTerm
+from noc.models.timepattern import TimePattern
+from noc.models.timepatternterm import TimePatternTerm
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.modelinline import ModelInline
 

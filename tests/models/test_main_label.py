@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # main.Label test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@
 import pytest
 
 # NOC modules
-from noc.main.models.label import Label
+from noc.models.label import Label
 
 
 @pytest.mark.parametrize(

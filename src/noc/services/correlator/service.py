@@ -44,22 +44,22 @@ from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.base import BaseService
 from noc.core.version import version
 from noc.core.wf.interaction import Interaction
-from noc.fm.models.activealarm import ActiveAlarm, ComponentHub
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.alarmdiagnosticconfig import AlarmDiagnosticConfig
-from noc.fm.models.alarmescalation import AlarmEscalation
-from noc.fm.models.alarmlog import AlarmLog
-from noc.fm.models.alarmrule import AlarmRule
-from noc.fm.models.alarmseverity import AlarmSeverity
-from noc.fm.models.alarmtrigger import AlarmTrigger
-from noc.fm.models.alarmwatch import Effect
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.eventclass import EventClass
-from noc.main.models.pool import Pool
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import SVC_REF_PREFIX, Service
-from noc.sa.models.servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
+from noc.models.activealarm import ActiveAlarm, ComponentHub
+from noc.models.alarmclass import AlarmClass
+from noc.models.alarmdiagnosticconfig import AlarmDiagnosticConfig
+from noc.models.alarmescalation import AlarmEscalation
+from noc.models.alarmlog import AlarmLog
+from noc.models.alarmrule import AlarmRule
+from noc.models.alarmseverity import AlarmSeverity
+from noc.models.alarmtrigger import AlarmTrigger
+from noc.models.alarmwatch import Effect
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.eventclass import EventClass
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.remotesystem import RemoteSystem
+from noc.models.service import SVC_REF_PREFIX, Service
+from noc.models.servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
 from noc.services.correlator import utils
 from noc.services.correlator.alarmjob import ALARM_WATCHER_JCLS
 from noc.services.correlator.alarmrule import AlarmRule as CAlarmRule
@@ -476,7 +476,7 @@ class CorrelatorService(BaseService):
     ) -> dict[str, Any]:
         """Apply alarm rules"""
         # NOC modules
-        from noc.fm.models.escalationprofile import EscalationProfile
+        from noc.models.escalationprofile import EscalationProfile
 
         groups = {}
         for rule in self.alarm_rule_set.iter_rules(alarm):
@@ -748,7 +748,7 @@ class CorrelatorService(BaseService):
             AlarmEscalation.watch_escalations(a)
         if a.affected_services:
             defer(
-                "noc.sa.models.service.refresh_service_status",
+                "noc.models.service.refresh_service_status",
                 svc_ids=[str(x) for x in a.affected_services],
             )
         # Ensure Alarm Jobs when set delayed actions
@@ -1990,7 +1990,7 @@ class CorrelatorService(BaseService):
     async def update_object_statuses(self) -> None:
         """Update object statuses"""
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObjectStatus
+        from noc.models.managedobject import ManagedObjectStatus
 
         self.logger.info("Running object status updater")
         while True:

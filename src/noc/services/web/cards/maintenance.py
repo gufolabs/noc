@@ -12,9 +12,9 @@ import datetime as dt
 import jinja2
 
 # NOC modules
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.servicesummary import ServiceSummary
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.servicesummary import ServiceSummary
 
 from .base import BaseCard
 

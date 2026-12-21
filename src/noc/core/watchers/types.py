@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Watch Mechanics Types
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 # NOC modules
 # NOC Modules
-from noc.core.models.cfgactions import ActionType
+from noc.models.cfgactions import ActionType
 
 
 class ObjectEffect(enum.Enum):

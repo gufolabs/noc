@@ -11,8 +11,8 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.adapters.base import UnicodeParameter
 from noc.core.i18n import t
-from noc.main.models.textindex import TextIndex
 from noc.models import get_model
+from noc.models.textindex import TextIndex
 from noc.services.web.base.extapplication import ExtApplication, api
 
 

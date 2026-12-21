@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # VRF card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
+from noc.models.prefix import Prefix
+from noc.models.vrf import VRF
 
 from .base import BaseCard
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ReportDsAlarms datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,20 +15,20 @@ import bson
 from pymongo import ReadPreference
 
 # NOC modules
-from noc.crm.models.subscriberprofile import SubscriberProfile
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.object import Object
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.maintenance.models.maintenance import Maintenance
-from noc.models_spike.project import Project
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmclass import AlarmClass
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.discoveryid import DiscoveryID
+from noc.models.firmware import Firmware
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.object import Object
+from noc.models.platform import Platform
+from noc.models.profile import Profile
+from noc.models.project import Project
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.subscriberprofile import SubscriberProfile
 from noc.services.web.apps.fm.alarm.views import AlarmApplication
 
 from .base import ReportDataSource, ReportField

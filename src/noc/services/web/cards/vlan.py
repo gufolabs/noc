@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # VLAN card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,9 +9,9 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.inv.models.subinterface import SubInterface
-from noc.vc.models.l2domain import L2Domain
-from noc.vc.models.vlan import VLAN
+from noc.models.l2domain import L2Domain
+from noc.models.subinterface import SubInterface
+from noc.models.vlan import VLAN
 
 from .base import BaseCard
 

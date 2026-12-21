@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ResourcePool card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,8 +14,8 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 # NOC modules
-from noc.inv.models.resourcepool import ResourcePool
-from noc.wf.models.state import State
+from noc.models.resourcepool import ResourcePool
+from noc.models.state import State
 
 from .base import BaseCard
 

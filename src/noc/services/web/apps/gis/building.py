@@ -8,9 +8,9 @@
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.i18n import t
-from noc.gis.models.address import Address
-from noc.gis.models.building import Building
-from noc.gis.models.division import Division
+from noc.models.address import Address
+from noc.models.building import Building
+from noc.models.division import Division
 from noc.services.web.base.docinline import DocInline
 from noc.services.web.base.extdocapplication import ExtDocApplication
 

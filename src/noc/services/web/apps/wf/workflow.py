@@ -21,12 +21,12 @@ from noc.core.adapters.base import (
     StringParameter,
 )
 from noc.core.i18n import t
-from noc.main.models.label import Label
 from noc.models import get_model
+from noc.models.label import Label
+from noc.models.state import State
+from noc.models.transition import Transition, TransitionVertex
+from noc.models.workflow import Workflow
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
-from noc.wf.models.state import State
-from noc.wf.models.transition import Transition, TransitionVertex
-from noc.wf.models.workflow import Workflow
 
 
 class WorkflowApplication(ExtDocApplication):

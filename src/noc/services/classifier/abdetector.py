@@ -8,7 +8,7 @@
 # Python modules
 
 # NOC modules
-from noc.inv.models.interface import Interface
+from noc.models.interface import Interface
 
 
 class AbductDetector:

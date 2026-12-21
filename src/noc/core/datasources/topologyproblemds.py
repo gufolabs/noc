@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Topology Problems DataSource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,12 +11,12 @@ from collections.abc import AsyncIterable, Iterable
 # NOC modules
 from noc.core.i18n import t
 from noc.core.profile.loader import GENERIC_PROFILE as GENERIC_PROFILE_NAME
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.profile import Profile
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.pool import Pool
+from noc.models.profile import Profile
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

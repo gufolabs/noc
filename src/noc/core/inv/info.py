@@ -15,9 +15,9 @@ from typing import Any
 from noc.core.feature import Feature
 from noc.core.glyph import Glyph
 from noc.core.i18n import t
-from noc.fm.models.activealarm import ActiveAlarm, PathCode
-from noc.inv.models.channel import Channel
-from noc.inv.models.object import Object
+from noc.models.activealarm import ActiveAlarm, PathCode
+from noc.models.channel import Channel
+from noc.models.object import Object
 
 
 @dataclass

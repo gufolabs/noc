@@ -20,8 +20,8 @@ from noc.core.scheduler.job import Job
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.pub import publish
 from noc.core.span import Span, get_spans
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.networksegment import NetworkSegment
+from noc.models.resourcegroup import ResourceGroup
 from noc.services.discovery.jobs.base import get_discovery_job
 
 

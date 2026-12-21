@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # ResourceGroup card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
 from noc.models import get_model
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseCard
 

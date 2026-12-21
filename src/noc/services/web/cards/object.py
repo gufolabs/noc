@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Object card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -18,14 +18,14 @@ from mongoengine.errors import DoesNotExist
 from noc.core.clickhouse.connect import connection
 from noc.core.perf import metrics
 from noc.core.pm.utils import is_nan
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.outage import Outage
-from noc.fm.models.uptime import Uptime
-from noc.inv.models.object import Object
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.activealarm import ActiveAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
+from noc.models.object import Object
+from noc.models.outage import Outage
+from noc.models.uptime import Uptime
 
 from .base import BaseCard
 

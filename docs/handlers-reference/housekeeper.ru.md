@@ -19,7 +19,7 @@ Housekeeper применяется в конце опроса [Discovery](../dis
 Устройствам с [Capabilities](../caps-reference/index.md) `"BRAS | IPoE"` назначается профиль объекта `bras`.
 
 ```python
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.managedobjectprofile import ManagedObjectProfile
 
 PROF_IPoE = ManagedObjectProfile.objects.get(name="bras")
 

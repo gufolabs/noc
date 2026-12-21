@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.networksegmentprofile import NetworkSegmentProfile
+from noc.models.networksegmentprofile import NetworkSegmentProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

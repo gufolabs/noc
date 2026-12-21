@@ -206,7 +206,7 @@ def update_document_watchers(
     """"""
     # NOC modules
     from noc.core.scheduler.scheduler import Scheduler
-    from noc.sa.models.objectwatchersitem import WatchDocumentItem
+    from noc.models.objectwatchersitem import WatchDocumentItem
 
     updates = []
     up_w = {(w.effect, w.key, w.remote_system): w for w in to_watchers}

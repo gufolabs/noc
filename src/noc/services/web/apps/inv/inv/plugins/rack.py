@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from noc.core.adapters.base import IntParameter, ObjectIdParameter
 from noc.core.facade.rack import get_svg_for_rack
 from noc.core.facade.response import svg_response
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 from .base import InvPlugin
 

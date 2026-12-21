@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # dns.DNSZoneProfile tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 import pytest
 
 # NOC modules
-from noc.dns.models.dnsserver import DNSServer
-from noc.dns.models.dnszoneprofile import DNSZoneProfile
+from noc.models.dnsserver import DNSServer
+from noc.models.dnszoneprofile import DNSZoneProfile
 
 
 @pytest.mark.parametrize(

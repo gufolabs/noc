@@ -10,9 +10,9 @@
 import json
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.inv.models.object import Object
-from noc.inv.models.subinterface import SubInterface
+from noc.models.interface import Interface
+from noc.models.object import Object
+from noc.models.subinterface import SubInterface
 
 from .mo import MODashboard
 

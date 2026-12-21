@@ -18,8 +18,8 @@ from noc.config import config
 from noc.core.i18n import t
 from noc.core.reporter.reportengine import ReportEngine
 from noc.core.reporter.types import OutputType, RunParams
-from noc.main.models.report import Report
 from noc.models import get_model
+from noc.models.report import Report
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

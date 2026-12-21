@@ -30,7 +30,7 @@ from noc.core.mx import (
     NOTIFICATION_METHODS,
     MessageType,
 )
-from noc.main.models.handler import Handler
+from noc.models.handler import Handler
 
 logger = logging.getLogger(__name__)
 
@@ -161,7 +161,7 @@ class MetricAction(Action):
 
     def load_handlers(self) -> None:
         # NOC modules
-        from noc.main.models.metricstream import MetricStream
+        from noc.models.metricstream import MetricStream
 
         for mss in MetricStream.objects.filter():
             if mss.is_active and mss.scope.table_name in set(config.message.enable_metric_scopes):
@@ -217,7 +217,7 @@ class MessageAction(Action):
 
     def get_notification_group(self, ng: bytes | None):
         # NOC modules
-        from noc.main.models.notificationgroup import NotificationGroup
+        from noc.models.notificationgroup import NotificationGroup
 
         if ng:
             return NotificationGroup.get_by_id(int(ng.decode()))
@@ -244,7 +244,7 @@ class MessageAction(Action):
             notification_group: Subject Tag
         """
         # NOC modules
-        from noc.main.models.template import Template
+        from noc.models.template import Template
 
         if self.rt:
             template = Template.get_by_id(self.rt)

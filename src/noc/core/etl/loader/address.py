@@ -6,9 +6,9 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.gis.models.address import Address
-from noc.gis.models.building import Building
-from noc.gis.models.street import Street
+from noc.models.address import Address
+from noc.models.building import Building
+from noc.models.street import Street
 
 from ..models.address import Address as AddressModel
 from .base import BaseLoader

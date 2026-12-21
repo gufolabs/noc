@@ -60,7 +60,7 @@ services/web/
 Файл карточки:
 
 ```python
-from noc.inv.models.firmware import Firmware
+from noc.models.firmware import Firmware
 from noc.services.web.cards.base import BaseCard
 
 

@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # DiagnosticPlugin
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.fm.models.alarmdiagnostic import AlarmDiagnostic
+from noc.models.alarmdiagnostic import AlarmDiagnostic
 
 from .base import AlarmPlugin
 

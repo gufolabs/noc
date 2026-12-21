@@ -18,7 +18,7 @@ from typing import Self
 from bson import ObjectId
 
 # NOC modules
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 from ..result import Result
 

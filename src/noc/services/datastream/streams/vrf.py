@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.datastream.base import DataStream
-from noc.ip.models.vrf import VRF
+from noc.models.vrf import VRF
 
 from ..models.vrf import VRFGroupDataStreamItem
 

@@ -12,7 +12,7 @@ from typing import Self
 
 # NOC modules
 from noc.core.fm.event import Target
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 
 @dataclass(eq=True, frozen=True)

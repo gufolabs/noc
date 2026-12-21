@@ -16,10 +16,10 @@ from django.template import Context, Template
 from noc.core.fm.event import Event, EventSource
 from noc.core.i18n import t
 from noc.core.validators import is_objectid
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.fm.models.mib import MIB
-from noc.fm.models.utils import get_event
+from noc.models.eventclass import EventClass
+from noc.models.eventclassificationrule import EventClassificationRule
+from noc.models.mib import MIB
+from noc.models.utils import get_event
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 

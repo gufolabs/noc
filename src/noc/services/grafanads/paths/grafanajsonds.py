@@ -14,14 +14,14 @@ from fastapi import APIRouter
 from fastapi.exceptions import HTTPException
 
 # NOC modules
-from noc.aaa.models.user import User
-from noc.inv.models.interface import Interface
-from noc.inv.models.subinterface import SubInterface
 from noc.models import get_model
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
+from noc.models.subinterface import SubInterface
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
 
 from ..jsonds import JsonDSAPI
 from ..models.managedobject import QueryPayloadItem, VariablePayloadItem

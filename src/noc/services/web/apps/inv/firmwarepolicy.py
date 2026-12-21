@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.firmwarepolicy import FirmwarePolicy
+from noc.models.firmwarepolicy import FirmwarePolicy
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

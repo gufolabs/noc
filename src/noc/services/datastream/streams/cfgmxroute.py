@@ -13,8 +13,8 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.main.models.messageroute import MessageRoute
-from noc.main.models.notificationgroup import NotificationGroup
+from noc.models.messageroute import MessageRoute
+from noc.models.notificationgroup import NotificationGroup
 
 
 class CfgMetricsCollectorDataStream(DataStream):

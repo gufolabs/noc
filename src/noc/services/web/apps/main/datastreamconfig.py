@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.datastreamconfig import DataStreamConfig
+from noc.models.datastreamconfig import DataStreamConfig
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

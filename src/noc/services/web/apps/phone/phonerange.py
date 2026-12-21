@@ -11,8 +11,8 @@ from mongoengine.queryset import Q
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.phone.models.phonerange import PhoneRange
+from noc.models.phonerange import PhoneRange
+from noc.models.resourcegroup import ResourceGroup
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.state import StateMixin
 

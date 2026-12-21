@@ -8,7 +8,7 @@
 from django.db.models import Q
 
 # NOC modules
-from noc.aaa.models.permission import Permission as DBPermission
+from noc.models.permission import Permission as DBPermission
 
 
 class PermissionDenied(Exception):

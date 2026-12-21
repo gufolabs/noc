@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.feature import Feature
 from noc.core.i18n import t
-from noc.inv.models.endpoint import Endpoint
+from noc.models.endpoint import Endpoint
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

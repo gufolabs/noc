@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.ipaddress import IPAddress
+from noc.models.ipaddress import IPAddress
 
 from .base import BaseCard
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Interface Profile Stats Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,8 +10,8 @@
 from collections.abc import AsyncIterable, Iterable
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

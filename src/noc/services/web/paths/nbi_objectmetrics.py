@@ -18,9 +18,9 @@ from pydantic import BaseModel, Field
 from noc.config import config
 from noc.core.clickhouse.connect import ClickhouseClient
 from noc.core.clickhouse.error import ClickhouseError
-from noc.pm.models.metrictype import MetricType
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.managedobject import ManagedObject
+from noc.models.metrictype import MetricType
+from noc.models.profile import Profile
 
 from .nbi_base import API_ACCESS_HEADER, FORBIDDEN_MESSAGE, NBIAPI
 

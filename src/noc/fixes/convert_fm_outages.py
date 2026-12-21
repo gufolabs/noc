@@ -15,8 +15,8 @@ import orjson
 # NOC modules
 from noc.config import config
 from noc.core.service.pub import publish
-from noc.fm.models.outage import Outage
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.outage import Outage
 
 CHUNK = 500
 

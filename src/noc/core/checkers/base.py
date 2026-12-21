@@ -20,10 +20,10 @@ import orjson
 
 # NOC modules
 from noc.core.log import PrefixLoggerAdapter
-from noc.core.models.inputsources import InputSource
 from noc.core.script.scheme import CLICredential, HTTPCredential, SNMPCredential, SNMPv3Credential
 from noc.core.service.loader import get_service
 from noc.core.threadpool import ThreadPoolExecutor
+from noc.models.inputsources import InputSource
 
 TCP_CHECK = "TCP"
 FAIL_CHECK = "FAIL"
@@ -321,7 +321,7 @@ def register_checks(
 ) -> None:
     """Push check result to history"""
     # NOC modules
-    from noc.main.models.remotesystem import RemoteSystem
+    from noc.models.remotesystem import RemoteSystem
 
     if isinstance(source, str):
         source = InputSource(source)

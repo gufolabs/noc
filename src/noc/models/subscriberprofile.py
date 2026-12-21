@@ -1,0 +1,66 @@
+# ----------------------------------------------------------------------
+# Subscriber Profile
+# ----------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ----------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Third-party modules
+from mongoengine.document import Document
+from mongoengine.fields import BooleanField, IntField, ListField, StringField
+
+# NOC modules
+from noc.core.change.decorator import change
+from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+
+# NOC models
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+
+from .label import Label
+from .remotesystem import RemoteSystem
+from .style import Style
+from .workflow import Workflow
+
+
+@Label.model
+@change
+@on_delete_check(check=[("crm.Subscriber", "profile")])
+class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "crm.SubscriberProfile"
+
+    name = StringField(unique=True, required=True)
+    description = StringField()
+    style = ForeignKeyField(Style, required=False)
+    workflow = PlainReferenceField(Workflow)
+    # FontAwesome glyph
+    glyph = StringField()
+    # Glyph order in summary
+    display_order = IntField(default=100)
+    # Show in total summary
+    show_in_summary = BooleanField(default=True)
+    # Labels
+    labels = ListField(StringField())
+    # Alarm weight
+    weight = IntField(default=0)
+    # Integration with external NRI and TT systems
+    # Reference to remote system object has been imported from
+    remote_system = PlainReferenceField(RemoteSystem)
+    # Object id in remote system
+    remote_id = StringField()
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    def can_set_label(cls, label):
+        return Label.get_effective_setting(label, setting="enable_subscriber")
+
+    def get_css_class(self) -> str | None:
+        return self.style.get_css_class() if self.style else None

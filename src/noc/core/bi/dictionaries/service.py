@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import ReferenceField, StringField, UInt32Field
 from noc.core.clickhouse.model import DictionaryModel
-from noc.sa.models.service import Service as ServiceModel
+from noc.models.service import Service as ServiceModel
 
 
 class Service(DictionaryModel):

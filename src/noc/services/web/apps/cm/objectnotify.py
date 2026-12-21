@@ -6,8 +6,8 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.cm.models.objectnotify import ObjectNotify
 from noc.core.i18n import t
+from noc.models.objectnotify import ObjectNotify
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

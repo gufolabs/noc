@@ -9,9 +9,9 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.servicesummary import SummaryItem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.networksegment import NetworkSegment
+from noc.models.servicesummary import SummaryItem
 
 from .base import BaseCard
 

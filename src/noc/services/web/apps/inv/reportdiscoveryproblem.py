@@ -12,14 +12,14 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.i18n import t
 from noc.core.profile.loader import GENERIC_PROFILE
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject, ManagedObjectProfile
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject, ManagedObjectProfile
+from noc.models.networksegment import NetworkSegment
+from noc.models.platform import Platform
+from noc.models.pool import Pool
+from noc.models.profile import Profile
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SimpleReport
 
 

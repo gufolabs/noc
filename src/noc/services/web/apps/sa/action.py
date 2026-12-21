@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.action import Action
+from noc.models.action import Action
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

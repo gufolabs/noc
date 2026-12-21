@@ -13,8 +13,8 @@ import time
 import orjson
 
 # NOC modules
-from noc.fm.models.activeevent import ActiveEvent
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.activeevent import ActiveEvent
+from noc.models.managedobject import ManagedObject
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

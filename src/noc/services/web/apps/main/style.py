@@ -11,7 +11,7 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.adapters.base import ColorParameter
 from noc.core.i18n import t
-from noc.main.models.style import Style
+from noc.models.style import Style
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 
 

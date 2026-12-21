@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # APIKey test
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 import datetime as dt
 
 # NOC modules
-from noc.aaa.models.apikey import APIAccess, APIKey
+from noc.models.apikey import APIAccess, APIKey
 
 
 def test_apikey_access_active() -> None:

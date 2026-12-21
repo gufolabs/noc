@@ -9,7 +9,7 @@
 import pytest
 
 # NOC modules
-from noc.main.models.language import Language
+from noc.models.language import Language
 
 
 @pytest.mark.parametrize(

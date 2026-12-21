@@ -17,14 +17,14 @@ from noc.core.adapters.base import DocumentParameter, IntParameter, StringParame
 from noc.core.cache.decorator import cachedmethod
 from noc.core.i18n import t
 from noc.core.ip import IP
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.resourcepool import ResourcePool
-from noc.inv.models.subinterface import SubInterface
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.l2domain import L2Domain
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.resourcepool import ResourcePool
+from noc.models.subinterface import SubInterface
+from noc.models.vlan import VLAN
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.state import StateMixin
-from noc.vc.models.l2domain import L2Domain
-from noc.vc.models.vlan import VLAN
 
 
 class VLANApplication(StateMixin, ExtDocApplication):

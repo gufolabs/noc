@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import ReferenceField, StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.inv.models.networksegment import NetworkSegment as NetworkSegmentModel
+from noc.models.networksegment import NetworkSegment as NetworkSegmentModel
 
 
 class NetworkSegment(DictionaryModel):

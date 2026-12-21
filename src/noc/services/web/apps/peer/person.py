@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.peer.models.person import Person
+from noc.models.person import Person
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.repoinline import RepoInline
 

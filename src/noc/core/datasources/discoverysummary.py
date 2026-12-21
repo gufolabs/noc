@@ -15,10 +15,10 @@ from django.contrib.postgres.aggregates.general import ArrayAgg
 from django.db.models.aggregates import Count
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

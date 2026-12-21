@@ -35,30 +35,24 @@ import noc
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.models import _MODELS, get_model
-from noc.settings import INSTALLED_APPS
 
 
 def _import_model_modules() -> None:
     """Import every model module.
 
     The _MODELS registry resolves lazily and a few concrete models are
-    not registered at all, so the model modules of every installed app
-    are imported from the filesystem. To be replaced by the flat
-    noc.models package walk in Step 2.3.
+    not registered at all, so every module of the flat noc.models
+    package (and the noc.bi.models ClickHouse models, which stay in
+    the bi app) is imported from the filesystem.
     """
     noc_root = Path(noc.__file__).parent
-    for app in INSTALLED_APPS:
-        app_dir = noc_root / app.rsplit(".", 1)[1] / "models"
-        if not app_dir.is_dir():
-            continue
-        for module in sorted(app_dir.glob("*.py")):
+    for models_dir, pkg in (
+        (noc_root / "models", "noc.models"),
+        (noc_root / "bi" / "models", "noc.bi.models"),
+    ):
+        for module in sorted(models_dir.glob("*.py")):
             if module.name != "__init__.py":
-                importlib.import_module(f"{app}.models.{module.stem}")
-    spike_dir = noc_root / "models_spike"
-    if spike_dir.is_dir():
-        for module in sorted(spike_dir.glob("*.py")):
-            if module.name != "__init__.py":
-                importlib.import_module(f"noc.models_spike.{module.stem}")
+                importlib.import_module(f"{pkg}.{module.stem}")
 
 
 def _mongo_documents() -> list[type]:

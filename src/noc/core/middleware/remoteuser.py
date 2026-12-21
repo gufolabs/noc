@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # RemoteUser Middleware
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 from django.utils.functional import SimpleLazyObject
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.perf import metrics
+from noc.models.user import User
 
 HEADER = "HTTP_REMOTE_USER"
 

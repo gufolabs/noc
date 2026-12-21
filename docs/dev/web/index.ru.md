@@ -128,7 +128,7 @@ class KeyOutageApplication(ExtApplication):
 
 ```python
 from noc.services.web.base.extmodelapplication import ExtModelApplication, view
-from noc.sa.models.administrativedomain import AdministrativeDomain
+from noc.models.administrativedomain import AdministrativeDomain
 from noc.core.comp import smart_text
 from noc.core.i18n import t
 

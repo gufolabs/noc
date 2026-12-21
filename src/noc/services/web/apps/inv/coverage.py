@@ -7,9 +7,9 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.coverage import Coverage
-from noc.inv.models.coveredbuilding import CoveredBuilding
-from noc.inv.models.coveredobject import CoveredObject
+from noc.models.coverage import Coverage
+from noc.models.coveredbuilding import CoveredBuilding
+from noc.models.coveredobject import CoveredObject
 from noc.services.web.base.docinline import DocInline
 from noc.services.web.base.extdocapplication import ExtDocApplication
 

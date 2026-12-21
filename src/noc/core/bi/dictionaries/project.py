@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.models_spike.project import Project as ProjectModel
+from noc.models.project import Project as ProjectModel
 
 
 class Project(DictionaryModel):

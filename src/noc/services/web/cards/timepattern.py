@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # TimePattern card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.main.models.timepattern import TimePattern
+from noc.models.timepattern import TimePattern
 
 from .base import BaseCard
 

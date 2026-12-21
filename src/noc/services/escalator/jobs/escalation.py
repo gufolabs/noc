@@ -31,12 +31,12 @@ from noc.core.tt.types import (
     TTAction,
     TTActionContext,
 )
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.escalation import Escalation
-from noc.fm.models.escalationprofile import EscalationItem
-from noc.fm.models.ttsystem import TTSystem
-from noc.main.models.notificationgroup import NotificationGroup
-from noc.sa.models.action import Action
+from noc.models.action import Action
+from noc.models.activealarm import ActiveAlarm
+from noc.models.escalation import Escalation
+from noc.models.escalationprofile import EscalationItem
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.ttsystem import TTSystem
 from noc.services.escalator.jobs.base import SequenceJob
 
 
@@ -248,7 +248,7 @@ class EscalationJob(SequenceJob):
             changed: Was Changed
         """
         # NOC modules
-        from noc.main.models.template import Template
+        from noc.models.template import Template
 
         for item in self.object.escalations:
             self.logger.info("Check waited: %s/%s", changed, item.status)

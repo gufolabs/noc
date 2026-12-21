@@ -17,8 +17,8 @@ from pydantic import BaseModel
 from noc.core.adapters.get_bgp_peer import IGetBGPPeer
 from noc.core.ip import IP
 from noc.core.perf import metrics
-from noc.peer.models.asn import AS
-from noc.peer.models.peer import Peer
+from noc.models.asn import AS
+from noc.models.peer import Peer
 from noc.services.discovery.jobs.base import PolicyDiscoveryCheck
 
 

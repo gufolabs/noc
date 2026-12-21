@@ -18,11 +18,11 @@ from noc.core.adapters.base import (
     UnicodeParameter,
 )
 from noc.gis.map import map
-from noc.gis.models.layer import Layer
-from noc.gis.models.layerusersettings import LayerUserSettings
-from noc.inv.models.object import Object, ObjectAttr
-from noc.inv.models.objectmodel import ObjectModel
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.layer import Layer
+from noc.models.layerusersettings import LayerUserSettings
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object, ObjectAttr
+from noc.models.objectmodel import ObjectModel
 
 from .base import InvPlugin
 

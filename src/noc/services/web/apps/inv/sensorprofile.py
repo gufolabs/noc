@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.sensorprofile import SensorProfile
+from noc.models.sensorprofile import SensorProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

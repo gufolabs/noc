@@ -20,7 +20,6 @@ from mongoengine.queryset.visitor import Q
 from pymongo import ReadPreference
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.adapters.base import (
     BooleanParameter,
@@ -34,27 +33,28 @@ from noc.core.adapters.base import (
 )
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
-from noc.crm.models.subscriberprofile import SubscriberProfile
-from noc.fm.models.activealarm import ActiveAlarm, Effect
-from noc.fm.models.activeevent import ActiveEvent
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.alarmescalation import AlarmEscalation
-from noc.fm.models.alarmplugin import AlarmPlugin
-from noc.fm.models.alarmseverity import AlarmSeverity
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.archivedevent import ArchivedEvent
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.utils import get_alarm
 from noc.gis.utils.addr.ru import normalize_division
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.object import Object
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.favorites import Favorites
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.serviceprofile import ServiceProfile
-from noc.sa.models.servicesummary import SummaryItem
-from noc.sa.models.useraccess import UserAccess
+from noc.models.activealarm import ActiveAlarm, Effect
+from noc.models.activeevent import ActiveEvent
+from noc.models.alarmclass import AlarmClass
+from noc.models.alarmescalation import AlarmEscalation
+from noc.models.alarmplugin import AlarmPlugin
+from noc.models.alarmseverity import AlarmSeverity
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.archivedevent import ArchivedEvent
+from noc.models.eventclass import EventClass
+from noc.models.favorites import Favorites
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.object import Object
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.serviceprofile import ServiceProfile
+from noc.models.servicesummary import SummaryItem
+from noc.models.subscriberprofile import SubscriberProfile
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
+from noc.models.utils import get_alarm
 from noc.services.web.base.extapplication import ExtApplication, api, view
 
 SQL_EVENTS = f"""select
@@ -845,12 +845,12 @@ class AlarmApplication(ExtApplication):
         r = []
         if "subscriber" in s:
             # NOC modules
-            from noc.crm.models.subscriberprofile import SubscriberProfile
+            from noc.models.subscriberprofile import SubscriberProfile
 
             r.append(get_summary(s["subscriber"], SubscriberProfile))
         if "service" in s:
             # NOC modules
-            from noc.sa.models.serviceprofile import ServiceProfile
+            from noc.models.serviceprofile import ServiceProfile
 
             r.append(get_summary(s["service"], ServiceProfile))
         r = [x for x in r if x]
@@ -955,12 +955,12 @@ class AlarmApplication(ExtApplication):
         r = []
         if "subscriber" in s:
             # NOC modules
-            from noc.crm.models.subscriberprofile import SubscriberProfile
+            from noc.models.subscriberprofile import SubscriberProfile
 
             r += get_summary(s["subscriber"], SubscriberProfile)
         if "service" in s:
             # NOC modules
-            from noc.sa.models.serviceprofile import ServiceProfile
+            from noc.models.serviceprofile import ServiceProfile
 
             r += get_summary(s["service"], ServiceProfile)
         return [x for x in r if x]

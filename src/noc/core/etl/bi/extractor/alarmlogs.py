@@ -1,16 +1,16 @@
 # ----------------------------------------------------------------------
 # Alarms Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.bi.models.alarmlogs import AlarmLogs
 from noc.core.etl.bi.stream import Stream
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.alarmclass import AlarmClass
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
 
 from .base import BaseExtractor
 

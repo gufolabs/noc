@@ -9,8 +9,8 @@
 from typing import Any
 
 # NOC modules
-from noc.maintenance.models.maintenance import Maintenance as MaintenanceModel
-from noc.maintenance.models.maintenancetype import MaintenanceType
+from noc.models.maintenance import Maintenance as MaintenanceModel
+from noc.models.maintenancetype import MaintenanceType
 
 from ..models.maintenance import Maintenance
 from .base import BaseLoader

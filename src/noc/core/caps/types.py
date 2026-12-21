@@ -10,12 +10,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 # NOC modules
-from noc.core.models.inputsources import InputSource
-from noc.core.models.valuetype import ValueType
+from noc.models.inputsources import InputSource
+from noc.models.valuetype import ValueType
 
 if TYPE_CHECKING:
     # NOC modules
-    from noc.inv.models.capability import Capability
+    from noc.models.capability import Capability
 
 
 @dataclass(frozen=True)

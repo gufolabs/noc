@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.prefixaccess import PrefixAccess
+from noc.models.prefixaccess import PrefixAccess
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

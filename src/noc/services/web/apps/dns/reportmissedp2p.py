@@ -8,7 +8,7 @@
 # NOC Modules
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.vrf import VRF
+from noc.models.vrf import VRF
 from noc.services.web.base.simplereport import SimpleReport
 
 

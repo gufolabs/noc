@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.sensor import Sensor
+from noc.models.sensor import Sensor
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.state import StateMixin
 

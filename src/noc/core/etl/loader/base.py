@@ -197,7 +197,7 @@ class BaseLoader:
 
     def load_wf_state_mappings(self) -> None:
         # NOC modules
-        from noc.wf.models.state import State
+        from noc.models.state import State
 
         self.logger.info("Loading Workflow states")
         for ws in State.objects.filter():
@@ -213,7 +213,7 @@ class BaseLoader:
             name: Loader name
         """
         # NOC modules
-        from noc.main.models.remotesystem import RemoteSystem
+        from noc.models.remotesystem import RemoteSystem
 
         rs = RemoteSystem.get_by_name(remote_system)
         if not rs:
@@ -685,7 +685,7 @@ class BaseLoader:
 
     def ensure_labels(self, labels: list[str] | None):
         # NOC modules
-        from noc.main.models.label import Label
+        from noc.models.label import Label
 
         if not labels:
             return None
@@ -779,7 +779,7 @@ class BaseLoader:
     @classmethod
     def clean_object_mappings(cls, value: list[MappingItem]) -> dict[Any, str] | None:
         # NOC modules
-        from noc.main.models.remotesystem import RemoteSystem
+        from noc.models.remotesystem import RemoteSystem
 
         r = {}
         for m in value:

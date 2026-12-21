@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # telemetry API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,8 +15,8 @@ from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 
 # NOC modules
-from noc.pm.models.metricscope import MetricScope
-from noc.pm.models.metrictype import MetricType
+from noc.models.metricscope import MetricScope
+from noc.models.metrictype import MetricType
 
 from .nbi_base import API_ACCESS_HEADER, FORBIDDEN_MESSAGE, NBIAPI
 

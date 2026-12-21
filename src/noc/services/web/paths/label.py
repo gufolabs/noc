@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Label REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.main.models.label import Label
+from noc.models.label import Label
 
 from ..models.label import DefaultLabelItem, FormLabelItem, LabelLabelItem
 from ..utils.ref import get_reference

@@ -22,11 +22,11 @@ from noc.core.fm.event import Event, EventSeverity, EventSource, MessageType, Ta
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.service.pub import publish
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.eventclassificationrule import EventClassificationRule
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import GENERIC_PROFILE
+from noc.models.eventclass import EventClass
+from noc.models.eventclassificationrule import EventClassificationRule
+from noc.models.managedobject import ManagedObject
+from noc.models.profile import GENERIC_PROFILE
+from noc.models.remotesystem import RemoteSystem
 from noc.services.classifier.eventconfig import EventConfig
 from noc.services.classifier.ruleset import RuleSet
 

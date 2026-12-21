@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.customfield import CustomField
+from noc.models.customfield import CustomField
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Alarm Action
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -15,8 +15,8 @@ from bson import ObjectId
 from pydantic import BaseModel, Field
 
 # NOC modules
-from noc.core.models.escalationpolicy import EscalationPolicy
-from noc.fm.models.alarmwatch import Effect
+from noc.models.alarmwatch import Effect
+from noc.models.escalationpolicy import EscalationPolicy
 
 from .enum import AlarmAction
 

@@ -19,9 +19,9 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.adapters.base import StringParameter
-from noc.inv.models.object import Object
-from noc.main.models.extstorage import ExtStorage
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.extstorage import ExtStorage
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
 
 from .base import InvPlugin
 

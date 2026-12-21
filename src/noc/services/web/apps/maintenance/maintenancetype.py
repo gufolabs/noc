@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.maintenance.models.maintenancetype import MaintenanceType
+from noc.models.maintenancetype import MaintenanceType
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

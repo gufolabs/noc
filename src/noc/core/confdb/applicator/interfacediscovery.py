@@ -1,14 +1,14 @@
 # ----------------------------------------------------------------------
 # InterfaceDiscovery
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.core.text import list_to_ranges
-from noc.inv.models.interface import Interface
-from noc.inv.models.subinterface import SubInterface
+from noc.models.interface import Interface
+from noc.models.subinterface import SubInterface
 
 from .base import BaseApplicator
 

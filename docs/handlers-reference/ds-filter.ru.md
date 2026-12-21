@@ -19,7 +19,7 @@ DS Filter применяются во время расчёта данных и�
 
 ```python
 import datetime
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 
 def ds_filter(data_record):

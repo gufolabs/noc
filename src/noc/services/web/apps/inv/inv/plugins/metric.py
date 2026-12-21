@@ -16,7 +16,7 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
-from noc.inv.models.sensor import Sensor
+from noc.models.sensor import Sensor
 
 from .base import InvPlugin
 

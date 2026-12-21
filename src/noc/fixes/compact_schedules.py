@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.scheduler.scheduler import Scheduler
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 
 
 def fix() -> None:

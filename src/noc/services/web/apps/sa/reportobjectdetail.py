@@ -21,19 +21,19 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.i18n import t
-from noc.inv.models.capability import Capability
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.inv.models.vendor import Vendor
-from noc.main.models.pool import Pool
-from noc.models_spike.project import Project
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.capability import Capability
+from noc.models.discoveryid import DiscoveryID
+from noc.models.firmware import Firmware
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.platform import Platform
+from noc.models.pool import Pool
+from noc.models.profile import Profile
+from noc.models.project import Project
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
+from noc.models.vendor import Vendor
 from noc.services.web.base.extapplication import ExtApplication, api
 from noc.services.web.base.reportdatasources.base import ReportModelFilter
 from noc.services.web.base.reportdatasources.report_container import (

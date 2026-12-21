@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.systemtemplate import SystemTemplate
+from noc.models.systemtemplate import SystemTemplate
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

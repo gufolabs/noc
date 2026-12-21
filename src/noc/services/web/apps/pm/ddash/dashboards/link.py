@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.link import Link
+from noc.models.link import Link
 
 from .jinja import JinjaDashboard
 

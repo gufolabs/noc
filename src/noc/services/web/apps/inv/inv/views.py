@@ -56,12 +56,12 @@ from noc.core.inv.remove import remote_all, remove_connections, remove_root
 from noc.core.inv.result import Result
 from noc.core.text import alnum_key
 from noc.core.validators import is_objectid
-from noc.fm.models.activealarm import HAS_FGALARMS, ActiveAlarm
-from noc.inv.models.configuredmap import ConfiguredMap
-from noc.inv.models.error import ConnectionError
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
-from noc.inv.models.sensor import Sensor
+from noc.inv.error import ConnectionError
+from noc.models.activealarm import HAS_FGALARMS, ActiveAlarm
+from noc.models.configuredmap import ConfiguredMap
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
+from noc.models.sensor import Sensor
 from noc.services.web.base.extapplication import ExtApplication, api
 
 from .pbuilder import CrossingProposalsBuilder

@@ -14,14 +14,14 @@ from mongoengine.errors import DoesNotExist
 
 # NOC modules
 from noc.core.perf import metrics
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmdiagnostic import AlarmDiagnostic
-from noc.fm.models.alarmseverity import AlarmSeverity
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.utils import get_alarm
-from noc.inv.models.object import Object
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.servicesummary import SummaryItem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmdiagnostic import AlarmDiagnostic
+from noc.models.alarmseverity import AlarmSeverity
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.maintenance import Maintenance
+from noc.models.object import Object
+from noc.models.servicesummary import SummaryItem
+from noc.models.utils import get_alarm
 
 from .base import BaseCard
 

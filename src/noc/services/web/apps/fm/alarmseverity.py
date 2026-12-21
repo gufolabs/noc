@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.alarmseverity import AlarmSeverity
+from noc.models.alarmseverity import AlarmSeverity
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

@@ -28,8 +28,8 @@ In case if you forgot your token or you want to change it:
 $ ./noc shell
 from noc.core.mongo.connection import connect
 connect()
-from noc.main.models.apitoken import APIToken
-from noc.aaa.models.user import User
+from noc.models.apitoken import APIToken
+from noc.models.user import User
 user = User.objects.get(username="YOUR_NOC_LOGIN")
 token = APIToken.objects.filter(type="noc-gitlab-api", user=user.id).first()
 token.token = "NEW_TOKEN"

@@ -12,9 +12,9 @@ import logging
 from noc.core.perf import metrics
 from noc.core.tt.base import TTSystemCtx
 from noc.core.tt.types import EscalationItem as ECtxItem
-from noc.fm.models.ttsystem import TTSystem
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.maintenance import Maintenance
+from noc.models.managedobject import ManagedObject
+from noc.models.ttsystem import TTSystem
 
 logger = logging.getLogger(__name__)
 

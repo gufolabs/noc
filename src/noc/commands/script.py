@@ -184,7 +184,7 @@ class Command(BaseCommand):
         from django.db.models import Q
 
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         connect()
 

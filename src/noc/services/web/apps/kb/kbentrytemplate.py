@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.kb.models.kbentrytemplate import KBEntryTemplate
+from noc.models.kbentrytemplate import KBEntryTemplate
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

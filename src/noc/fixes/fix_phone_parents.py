@@ -9,8 +9,8 @@
 from collections import defaultdict
 
 # NOC modules
-from noc.phone.models.phonenumber import PhoneNumber
-from noc.phone.models.phonerange import PhoneRange
+from noc.models.phonenumber import PhoneNumber
+from noc.models.phonerange import PhoneRange
 
 
 def fix() -> None:

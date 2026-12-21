@@ -19,11 +19,11 @@ from noc.core.dns.encoding import to_idna
 from noc.core.dns.rr import RR
 from noc.core.dns.zonefile import ZoneFile
 from noc.core.ip import IPv6
-from noc.dns.models.dnszone import ZONE_FORWARD, ZONE_REVERSE_IPV4, ZONE_REVERSE_IPV6, DNSZone
-from noc.dns.models.dnszonerecord import DNSZoneRecord
-from noc.ip.models.addressrange import AddressRange
-from noc.ip.models.ipaddress import IPAddress
-from noc.main.models.systemtemplate import SystemTemplate
+from noc.models.addressrange import AddressRange
+from noc.models.dnszone import ZONE_FORWARD, ZONE_REVERSE_IPV4, ZONE_REVERSE_IPV6, DNSZone
+from noc.models.dnszonerecord import DNSZoneRecord
+from noc.models.ipaddress import IPAddress
+from noc.models.systemtemplate import SystemTemplate
 
 from ..models.dnszone import DNSZoneDataStreamItem
 

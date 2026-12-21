@@ -10,8 +10,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.connectiontype import ConnectionType
-from noc.inv.models.modelinterface import ModelInterface
+from noc.models.connectiontype import ConnectionType
+from noc.models.modelinterface import ModelInterface
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 

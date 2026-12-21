@@ -9,10 +9,10 @@
 import datetime as dt
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.ttsystem import TTSystem
-from noc.sa.models.servicesummary import SummaryItem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.servicesummary import SummaryItem
+from noc.models.ttsystem import TTSystem
 
 from .base import BaseCard
 

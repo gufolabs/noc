@@ -10,8 +10,8 @@
 from django.db.models import Q
 
 # NOC modules
-from noc.sa.models.managedobject import ManagedObject
-from noc.sla.models.slaprobe import SLAProbe
+from noc.models.managedobject import ManagedObject
+from noc.models.slaprobe import SLAProbe
 
 from .jinja import JinjaDashboard
 

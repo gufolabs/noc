@@ -14,8 +14,8 @@ import orjson
 # NOC modules
 from noc.core.clickhouse.connect import connection
 from noc.core.ip import IP, PrefixDB
-from noc.ip.models.addressprofile import AddressProfile
-from noc.ip.models.prefix import Prefix
+from noc.models.addressprofile import AddressProfile
+from noc.models.prefix import Prefix
 
 from ..box.address import SRC_PING, DiscoveredAddress
 from ..box.address import AddressCheck as BaseAddressCheck

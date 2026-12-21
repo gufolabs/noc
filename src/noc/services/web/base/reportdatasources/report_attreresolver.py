@@ -9,10 +9,10 @@
 from django.db import connection
 
 # NOC modules
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.platform import Platform
-from noc.inv.models.vendor import Vendor
-from noc.sa.models.profile import Profile
+from noc.models.firmware import Firmware
+from noc.models.platform import Platform
+from noc.models.profile import Profile
+from noc.models.vendor import Vendor
 
 from .base import BaseReportColumn
 

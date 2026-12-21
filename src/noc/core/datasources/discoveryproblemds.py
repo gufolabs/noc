@@ -14,11 +14,11 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.scheduler.scheduler import Scheduler
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.profile import GENERIC_PROFILE, Profile
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.pool import Pool
+from noc.models.profile import GENERIC_PROFILE, Profile
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

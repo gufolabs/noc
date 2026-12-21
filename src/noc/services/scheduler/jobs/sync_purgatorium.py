@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.scheduler.periodicjob import PeriodicJob
-from noc.sa.models.discoveredobject import sync_purgatorium
-from noc.sa.models.objectdiscoveryrule import ObjectDiscoveryRule
+from noc.models.discoveredobject import sync_purgatorium
+from noc.models.objectdiscoveryrule import ObjectDiscoveryRule
 
 
 class SyncPurgatoriumJob(PeriodicJob):

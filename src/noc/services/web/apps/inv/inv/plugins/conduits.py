@@ -21,8 +21,8 @@ from noc.core.adapters.base import (
 )
 from noc.core.geo import bearing, bearing_sym, distance
 from noc.gis.map import map
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 from .base import InvPlugin
 

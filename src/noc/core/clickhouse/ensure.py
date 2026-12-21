@@ -59,7 +59,7 @@ def ensure_dictionary_models(
 
 def ensure_pm_scopes(connect: ClickhouseClient | None = None, allow_type: bool = False) -> bool:
     # NOC modules
-    from noc.pm.models.metricscope import MetricScope
+    from noc.models.metricscope import MetricScope
 
     logger.info("Ensuring PM scopes")
     allow_type |= config.clickhouse.enable_migrate_type
@@ -109,8 +109,8 @@ def ensure_report_ds_scopes(
 def sync_ch_policies() -> bool:
     """Create CHPolicy when necessary."""
     # NOC modules
-    from noc.main.models.chpolicy import CHPolicy
-    from noc.pm.models.metricscope import MetricScope
+    from noc.models.chpolicy import CHPolicy
+    from noc.models.metricscope import MetricScope
 
     seen = {p.table for p in CHPolicy.objects.all()}
     # Collect tables from pm scopes
@@ -134,7 +134,7 @@ DAY = 24 * 3600
 
 def ensure_ch_policies(connect: ClickhouseClient | None = None) -> bool:
     # NOC modules
-    from noc.main.models.chpolicy import CHPolicy
+    from noc.models.chpolicy import CHPolicy
 
     changed = False
     policy_ttl: dict[str, int] = {

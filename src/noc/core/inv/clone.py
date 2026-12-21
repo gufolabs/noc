@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Clone group
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -10,8 +10,8 @@
 from bson import ObjectId
 
 # NOC modules
-from noc.inv.models.object import Object, ObjectAttr
-from noc.inv.models.objectconnection import ObjectConnection, ObjectConnectionItem
+from noc.models.object import Object, ObjectAttr
+from noc.models.objectconnection import ObjectConnection, ObjectConnectionItem
 
 # interface, attr to clean from clone
 _SKIPPED_ATTRS = {

@@ -162,7 +162,7 @@ class MetricsNode(BaseCDAGNode):
             Result of loading mx metrics map rules.
         """
         # NOC modules
-        from noc.main.models.metricstream import MetricStream
+        from noc.models.metricstream import MetricStream
 
         r = {}
         for mss in MetricStream.objects.filter():

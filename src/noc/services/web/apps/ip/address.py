@@ -10,8 +10,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefixaccess import PrefixAccess
+from noc.models.ipaddress import IPAddress
+from noc.models.prefixaccess import PrefixAccess
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.mixins.state import StateMixin
 

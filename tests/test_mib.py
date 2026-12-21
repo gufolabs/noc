@@ -16,7 +16,7 @@ import pytest
 from noc.config import config
 from noc.core.mib import MIBRegistry, mib
 from noc.core.snmp.render import render_mac
-from noc.fm.models.mib import MIB
+from noc.models.mib import MIB
 
 CMIBS = config.noc_base / "cmibs"
 

@@ -16,11 +16,11 @@ from django.db.models import Count, ForeignKey, Model, QuerySet
 from fastapi import HTTPException
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.typing import SupportsGetById
 from noc.models import get_model
+from noc.models.user import User
 
 from ...models.utils import SummaryItem
 from .base import BaseResourceAPI

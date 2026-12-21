@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.eventtrigger import EventTrigger
+from noc.models.eventtrigger import EventTrigger
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

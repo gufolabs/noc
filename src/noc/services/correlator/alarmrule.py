@@ -21,10 +21,10 @@ from noc.core.fm.enum import AlarmAction, GroupType
 from noc.core.fm.request import ActionConfig, AlarmActionRequest, AllowedAction
 from noc.core.matcher import build_matcher
 from noc.core.span import get_current_span
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.alarmrule import AlarmRule as CfgAlarmRule
-from noc.fm.models.alarmwatch import Effect
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmclass import AlarmClass
+from noc.models.alarmrule import AlarmRule as CfgAlarmRule
+from noc.models.alarmwatch import Effect
 
 DEFAULT_GROUP_CLASS = "Group"
 

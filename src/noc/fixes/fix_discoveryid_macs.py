@@ -11,7 +11,7 @@ from pymongo.errors import BulkWriteError
 
 # NOC modules
 from noc.core.mac import MAC
-from noc.inv.models.discoveryid import DiscoveryID
+from noc.models.discoveryid import DiscoveryID
 
 BATCH_SIZE = 10000
 

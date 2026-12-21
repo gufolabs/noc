@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.pm.models.agentprofile import AgentProfile
+from noc.models.agentprofile import AgentProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

@@ -13,8 +13,8 @@ from collections.abc import AsyncIterable, Iterable
 from pymongo.read_preferences import ReadPreference
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

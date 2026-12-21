@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.sa.models.objectdiagnosticconfig import (
+from noc.models.objectdiagnosticconfig import (
     ObjectDiagnosticConfig as ObjectDiagnosticConfigModel,
 )
 

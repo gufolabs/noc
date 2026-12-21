@@ -16,11 +16,11 @@ from typing import Any, NamedTuple
 from noc.core.handler import get_handler
 from noc.core.ip import IP
 from noc.core.perf import metrics
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
-from noc.peer.models.asn import AS
+from noc.models.asn import AS
+from noc.models.prefix import Prefix
+from noc.models.vlan import VLAN
+from noc.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
-from noc.vc.models.vlan import VLAN
 
 
 class DiscoveredPrefix(NamedTuple):

@@ -7,10 +7,10 @@
 
 # NOC modules
 from noc.core.diagnostic.hub import SNMPTRAP_DIAG, SYSLOG_DIAG
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.firmwarepolicy import FS_DENIED, FirmwarePolicy
-from noc.inv.models.platform import MAX_PLATFORM_LENGTH, Platform
-from noc.inv.models.vendor import Vendor
+from noc.models.firmware import Firmware
+from noc.models.firmwarepolicy import FS_DENIED, FirmwarePolicy
+from noc.models.platform import MAX_PLATFORM_LENGTH, Platform
+from noc.models.vendor import Vendor
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

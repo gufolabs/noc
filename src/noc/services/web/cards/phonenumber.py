@@ -1,14 +1,14 @@
 # ---------------------------------------------------------------------
 # PhoneNumber card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.phone.models.phonenumber import PhoneNumber
-from noc.phone.models.phonerange import PhoneRange
+from noc.models.phonenumber import PhoneNumber
+from noc.models.phonerange import PhoneRange
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseCard
 

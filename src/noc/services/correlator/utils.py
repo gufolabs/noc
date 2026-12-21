@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Helper functions seen as utils.* in conditional rules
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2012, The NOC Project
+# Copyright (C) 2007-2026, The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -9,8 +9,8 @@
 import logging
 
 # NOC modules
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
+from noc.models.interface import Interface
+from noc.models.link import Link
 
 logger = logging.getLogger(__name__)
 

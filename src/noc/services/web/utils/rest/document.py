@@ -17,11 +17,11 @@ from mongoengine.fields import ReferenceField
 from mongoengine.queryset import QuerySet
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.config import config
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.typing import SupportsGetById
 from noc.models import get_model
+from noc.models.user import User
 
 from ...models.utils import SummaryItem
 from .base import BaseResourceAPI

@@ -11,8 +11,8 @@ import argparse
 # NOC modules
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.main.models.textindex import TextIndex
 from noc.models import FTS_MODELS, get_model
+from noc.models.textindex import TextIndex
 
 
 class Command(BaseCommand):

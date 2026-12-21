@@ -17,18 +17,18 @@ import cachetools
 from bson import ObjectId
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.graph.nexthop import iter_next_hops
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.log import PrefixLoggerAdapter
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.types import MapItem, MapMeta, PathItem, Portal
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.user import User
+from noc.models.useraccess import UserAccess
 
 logger = logging.getLogger(__name__)
 
@@ -250,7 +250,7 @@ class SegmentTopology(TopologyBase):
             return sorted(ups, key=lambda x: ups[x])
 
         # NOC modules
-        from noc.sa.models.managedobject import ObjectUplinks
+        from noc.models.managedobject import ObjectUplinks
 
         uplinks = self.get_uplinks()
         # @todo: Workaround for empty uplinks

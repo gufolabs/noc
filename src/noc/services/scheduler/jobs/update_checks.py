@@ -19,9 +19,9 @@ from noc.core.clickhouse.connect import connection
 from noc.core.clickhouse.error import ClickhouseError
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.periodicjob import PeriodicJob
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service
+from noc.models.managedobject import ManagedObject
+from noc.models.remotesystem import RemoteSystem
+from noc.models.service import Service
 
 WAIT_DEFAULT_INTERVAL_SEC = 180
 MIN_NEXT_SHIFT_SEC = 30

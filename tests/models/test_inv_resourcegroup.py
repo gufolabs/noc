@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # inv.ResourceGroup tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.resourcegroup import ResourceGroup
 
 
 def test_clean_leagacy_id() -> None:

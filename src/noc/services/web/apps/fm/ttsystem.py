@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.ttsystem import TTSystem
+from noc.models.ttsystem import TTSystem
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

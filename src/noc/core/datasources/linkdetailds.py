@@ -14,10 +14,10 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.mongo.connection import get_db
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.platform import Platform
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.platform import Platform
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

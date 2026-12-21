@@ -12,11 +12,11 @@ from typing import Any
 from mongoengine.queryset.visitor import Q as m_Q
 
 # NOC modules
-from noc.inv.models.cpe import CPE, ControllerItem
-from noc.inv.models.cpeprofile import CPEProfile
-from noc.main.models.label import Label
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.cpe import CPE, ControllerItem
+from noc.models.cpeprofile import CPEProfile
+from noc.models.label import Label
+from noc.models.managedobject import ManagedObject
+from noc.models.profile import Profile
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

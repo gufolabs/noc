@@ -59,7 +59,7 @@ class Router:
     def load(self) -> None:
         """Load up all the rules and populate the chains"""
         # NOC modules
-        from noc.main.models.messageroute import MessageRoute
+        from noc.models.messageroute import MessageRoute
 
         num = 0
         for num, route in enumerate(

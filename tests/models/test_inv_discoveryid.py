@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # inv.DiscoveryID tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ import pytest
 
 # NOC modules
 from noc.core.mac import MAC
-from noc.inv.models.discoveryid import DiscoveryID, MACRange
+from noc.models.discoveryid import DiscoveryID, MACRange
 
 
 @pytest.mark.parametrize(

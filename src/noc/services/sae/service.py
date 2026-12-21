@@ -16,7 +16,7 @@ from psycopg2.pool import ThreadedConnectionPool
 # NOC modules
 from noc.config import config
 from noc.core.service.base import BaseService
-from noc.main.models.pool import Pool
+from noc.models.pool import Pool
 
 
 class SAEService(BaseService):

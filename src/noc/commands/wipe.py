@@ -11,13 +11,13 @@ import sys
 from contextlib import contextmanager, suppress
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.change.policy import change_tracker
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
 from noc.core.validators import is_int
 from noc.models import get_model
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.user import User
 
 
 class Command(BaseCommand):
@@ -214,20 +214,20 @@ class Command(BaseCommand):
             o: User
         """
         # NOC modules
-        from noc.aaa.models.permission import Permission
-        from noc.aaa.models.usercontact import UserContact
-        from noc.fm.models.activealarm import ActiveAlarm
-        from noc.fm.models.alarmwatch import Effect
-        from noc.ip.models.prefixaccess import PrefixAccess
-        from noc.ip.models.prefixbookmark import PrefixBookmark
-        from noc.kb.models.kbentryhistory import KBEntryHistory
-        from noc.kb.models.kbentrypreviewlog import KBEntryPreviewLog
-        from noc.kb.models.kbuserbookmark import KBUserBookmark
-        from noc.main.models.audittrail import AuditTrail
-        from noc.main.models.favorites import Favorites
-        from noc.main.models.notificationgroup import NotificationGroupUserSettings
-        from noc.main.models.userstate import UserState
-        from noc.sa.models.useraccess import UserAccess
+        from noc.models.activealarm import ActiveAlarm
+        from noc.models.alarmwatch import Effect
+        from noc.models.audittrail import AuditTrail
+        from noc.models.favorites import Favorites
+        from noc.models.kbentryhistory import KBEntryHistory
+        from noc.models.kbentrypreviewlog import KBEntryPreviewLog
+        from noc.models.kbuserbookmark import KBUserBookmark
+        from noc.models.notificationgroup import NotificationGroupUserSettings
+        from noc.models.permission import Permission
+        from noc.models.prefixaccess import PrefixAccess
+        from noc.models.prefixbookmark import PrefixBookmark
+        from noc.models.useraccess import UserAccess
+        from noc.models.usercontact import UserContact
+        from noc.models.userstate import UserState
 
         # Clean UserState
         with self.log("Cleaning user preferences"):

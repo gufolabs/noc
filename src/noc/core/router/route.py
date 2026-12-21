@@ -271,8 +271,8 @@ class Route:
 
     def update(self, data) -> None:
         # NOC modules
-        from noc.main.models.handler import Handler
-        from noc.main.models.template import Template
+        from noc.models.handler import Handler
+        from noc.models.template import Template
 
         self.match_co = self.get_matcher(data["match"])
         # Compile transmute part
@@ -363,7 +363,7 @@ class DefaultETLEventRoute(Route):
     """
 
     MX_JOB = MessageType.ETL_PUSH.value.encode()
-    DEFAULT_HANDLER = "noc.main.models.remotesystem.processed_remote_event"
+    DEFAULT_HANDLER = "noc.models.remotesystem.processed_remote_event"
 
     def __init__(self) -> None:
         super().__init__(name="etl_jobs", r_type="*", order=999)

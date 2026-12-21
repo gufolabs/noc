@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.span import Span
-from noc.inv.models.networksegment import NetworkSegment
+from noc.models.networksegment import NetworkSegment
 
 from ..base import MODiscoveryJob
 from .mac import MACDiscoveryCheck

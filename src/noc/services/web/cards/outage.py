@@ -10,10 +10,10 @@ import datetime as dt
 import logging
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.servicesummary import ServiceSummary
+from noc.models.activealarm import ActiveAlarm
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.servicesummary import ServiceSummary
 
 from .base import BaseCard
 

@@ -24,13 +24,13 @@ from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.service.loader import get_service
 from noc.core.validators import is_ipv4
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.alarmrule import AlarmRule
-from noc.fm.models.escalationprofile import EscalationProfile
-from noc.fm.models.utils import get_alarm
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmclass import AlarmClass
+from noc.models.alarmrule import AlarmRule
+from noc.models.escalationprofile import EscalationProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.utils import get_alarm
 from noc.services.correlator.alarmjob import AlarmJob
 
 DEFAULT_CLEAN = dt.timedelta(weeks=4)

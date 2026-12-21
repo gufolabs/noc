@@ -9,7 +9,7 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.wf.models.transition import Transition
+from noc.models.transition import Transition
 
 from ..api import api
 from .base import WebAppHost

@@ -19,10 +19,10 @@ from pymongo import ReadPreference
 from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.mongo.connection import get_db
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

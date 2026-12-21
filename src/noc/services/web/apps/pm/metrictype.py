@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.pm.models.metrictype import MetricType
+from noc.models.metrictype import MetricType
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication
 
 

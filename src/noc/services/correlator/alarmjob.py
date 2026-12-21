@@ -21,25 +21,25 @@ from typing import Any, Self, cast
 from bson import ObjectId
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.change.policy import change_tracker
 from noc.core.debug import error_report
 from noc.core.fm.enum import ActionStatus, AlarmAction, GroupType, ItemStatus
 from noc.core.fm.request import ActionConfig, AlarmActionRequest, WhenCondition
 from noc.core.lock.process import ProcessLock
 from noc.core.log import PrefixLoggerAdapter
-from noc.core.models.escalationpolicy import EscalationPolicy
-from noc.core.models.servicestatus import Status as ServiceStatus
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.core.span import PARENT_SAMPLE, Span
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.alarmwatch import Effect, WatchItem
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.fm.models.ttsystem import TTSystem
-from noc.fm.models.utils import get_alarm
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service
+from noc.models.activealarm import ActiveAlarm
+from noc.models.alarmwatch import Effect, WatchItem
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.escalationpolicy import EscalationPolicy
+from noc.models.managedobject import ManagedObject
+from noc.models.service import Service
+from noc.models.servicestatus import Status as ServiceStatus
+from noc.models.ttsystem import TTSystem
+from noc.models.user import User
+from noc.models.utils import get_alarm
 
 from .actionlog import ActionLog, ActionResult
 from .alarmaction import AlarmActionRunner
@@ -194,7 +194,7 @@ class AlarmJob:
     @classmethod
     def get_by_id(cls, oid: str, is_dirty: bool = False) -> AlarmJob | None:
         # NOC modules
-        from noc.fm.models.alarmjob import AlarmJob as AlarmJobState
+        from noc.models.alarmjob import AlarmJob as AlarmJobState
 
         state = AlarmJobState.objects.filter(id=oid).as_pymongo()
         if state:
@@ -297,8 +297,8 @@ class AlarmJob:
     def ensure_profile_job(cls: type[Self], alarm: ActiveAlarm, pid: str) -> Self | None:
         """Ensure escalation Job"""
         # NOC modules
-        from noc.fm.models.alarmwatch import Effect
-        from noc.fm.models.escalationprofile import EscalationProfile
+        from noc.models.alarmwatch import Effect
+        from noc.models.escalationprofile import EscalationProfile
 
         profile = EscalationProfile.get_by_id(pid)
         if not profile:
@@ -653,15 +653,15 @@ class AlarmJob:
 
     def save_state(self, dry_run: bool = False, is_completed: bool = False, is_dirty: bool = False):
         # NOC modules
-        from noc.fm.models.alarmjob import (
+        from noc.models.alarmjob import (
             ActionLog,
             AlarmItem,
             JobStatus,
         )
-        from noc.fm.models.alarmjob import (
+        from noc.models.alarmjob import (
             AlarmJob as AlarmJobState,
         )
-        from noc.fm.models.alarmjob import (
+        from noc.models.alarmjob import (
             ServiceItem as ServiceItemState,
         )
 
@@ -843,7 +843,7 @@ class AlarmJob:
     ) -> None:
         """Run action on Job"""
         # NOC modules
-        from noc.fm.models.alarmjob import AlarmJob as AlarmJobState
+        from noc.models.alarmjob import AlarmJob as AlarmJobState
 
         if not self.is_allowed_action(action.action, user):
             self.logger.info("[%s] No Permission User for Run Action: %s", user, action.action)

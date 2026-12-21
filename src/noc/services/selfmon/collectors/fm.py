@@ -11,10 +11,10 @@ from functools import cached_property
 
 # NOC modules
 from noc.core.mongo.connection import get_db
-from noc.fm.models.alarmclass import AlarmClass
-from noc.fm.models.ttsystem import TTSystem
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.alarmclass import AlarmClass
+from noc.models.managedobject import ManagedObject
+from noc.models.pool import Pool
+from noc.models.ttsystem import TTSystem
 
 from .base import BaseCollector
 

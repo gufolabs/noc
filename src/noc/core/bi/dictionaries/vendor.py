@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.inv.models.vendor import Vendor as VendorModel
+from noc.models.vendor import Vendor as VendorModel
 
 
 class Vendor(DictionaryModel):

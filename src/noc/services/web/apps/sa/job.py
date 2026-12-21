@@ -16,7 +16,7 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.feature import Feature
 from noc.core.i18n import t
-from noc.sa.models.job import Job, JobStatus
+from noc.models.job import Job, JobStatus
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 SELECTABLE_CLASS = "job-selectable"

@@ -21,8 +21,8 @@ from noc.config import config
 from noc.core.checkers.base import Check, CheckResult, MetricValue, register_checks
 from noc.core.checkers.registry import DiagnosticCheckRegister
 from noc.core.ioloop.util import run_sync
-from noc.core.models.inputsources import InputSource
 from noc.models import is_document
+from noc.models.inputsources import InputSource
 
 from .item import DiagnosticItem
 from .types import DiagnosticConfig, DiagnosticState, DiagnosticValue
@@ -671,7 +671,7 @@ class DiagnosticHub:
         """
         # NOC modules
         from noc.core.service.loader import get_service
-        from noc.pm.models.metrictype import MetricType
+        from noc.models.metrictype import MetricType
 
         self.logger.debug("Register diagnostic metrics: %s", metrics)
         svc = get_service()

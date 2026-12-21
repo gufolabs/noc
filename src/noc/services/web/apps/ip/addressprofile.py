@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.addressprofile import AddressProfile
+from noc.models.addressprofile import AddressProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

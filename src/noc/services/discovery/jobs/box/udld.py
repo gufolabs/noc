@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # UDLD check
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2017 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.discoveryid import DiscoveryID
+from noc.models.managedobject import ManagedObject
 from noc.services.discovery.jobs.base import TopologyDiscoveryCheck
 
 

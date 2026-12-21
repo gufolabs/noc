@@ -2,13 +2,13 @@
 # Areas overlay -
 # Displays area bounds
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.gis.models.area import Area
 from noc.gis.overlays.base import OverlayHandler
+from noc.models.area import Area
 
 
 class AreasOverlay(OverlayHandler):

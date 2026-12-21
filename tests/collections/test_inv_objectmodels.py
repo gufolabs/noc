@@ -9,8 +9,8 @@
 import pytest
 
 # NOC modules
-from noc.inv.models.objectmodel import ObjectModel
-from noc.inv.models.protocol import ProtocolVariant
+from noc.models.objectmodel import ObjectModel
+from noc.models.protocol import ProtocolVariant
 
 from .utils import CollectionTestHelper
 

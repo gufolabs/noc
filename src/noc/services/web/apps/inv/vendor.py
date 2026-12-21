@@ -10,7 +10,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.vendor import Vendor
+from noc.models.vendor import Vendor
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

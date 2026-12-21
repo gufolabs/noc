@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # Technology card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.technology import Technology
+from noc.models.technology import Technology
 
 from .base import BaseCard
 

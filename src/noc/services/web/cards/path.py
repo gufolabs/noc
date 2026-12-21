@@ -11,7 +11,7 @@ import orjson
 # NOC modules
 from noc.config import config
 from noc.core.topology.path import get_shortest_path
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
 
 from .base import BaseCard
 

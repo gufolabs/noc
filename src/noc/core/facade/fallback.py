@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Generate facade for box
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,8 +12,8 @@ from threading import Lock
 from cachetools import cached
 
 # NOC modules
-from noc.inv.models.facade import Facade
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.facade import Facade
+from noc.models.objectmodel import ObjectModel
 
 _fallback_cache = {}
 _fallback_lock = Lock()

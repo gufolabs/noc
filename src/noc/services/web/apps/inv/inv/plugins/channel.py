@@ -31,12 +31,12 @@ from noc.core.techdomain.controller.base import (
     Endpoint,
     controller_loader,
 )
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.object import Object
-from noc.main.models.favorites import Favorites
-from noc.sa.models.job import Job
+from noc.models.activealarm import ActiveAlarm
+from noc.models.channel import Channel
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.favorites import Favorites
+from noc.models.job import Job
+from noc.models.object import Object
 
 from .base import InvPlugin
 

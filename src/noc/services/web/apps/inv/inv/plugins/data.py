@@ -17,10 +17,10 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.adapters.base import StringParameter
-from noc.inv.models.modelinterface import ModelInterface
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.modelinterface import ModelInterface
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 from .base import InvPlugin
 

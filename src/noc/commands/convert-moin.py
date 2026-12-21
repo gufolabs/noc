@@ -16,13 +16,13 @@ import sys
 from pathlib import Path
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.comp import smart_text
 from noc.core.management.base import BaseCommand
-from noc.kb.models.kbentry import KBEntry
-from noc.kb.models.kbentryattachment import KBEntryAttachment
-from noc.main.models.databasestorage import database_storage
-from noc.main.models.language import Language
+from noc.models.databasestorage import database_storage
+from noc.models.kbentry import KBEntry
+from noc.models.kbentryattachment import KBEntryAttachment
+from noc.models.language import Language
+from noc.models.user import User
 
 rx_hexseq = re.compile(r"\(((?:[0-9a-f][0-9a-f])+)\)")
 

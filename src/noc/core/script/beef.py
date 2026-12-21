@@ -17,7 +17,7 @@ import orjson
 
 # NOC modules
 from noc.core.comp import smart_bytes, smart_text
-from noc.main.models.extstorage import ExtStorage
+from noc.models.extstorage import ExtStorage
 
 
 class Box(NamedTuple):

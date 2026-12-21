@@ -15,9 +15,9 @@ from django.utils.html import escape
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
-from noc.main.models.audittrail import AuditTrail
+from noc.models.audittrail import AuditTrail
+from noc.models.ipaddress import IPAddress
+from noc.models.prefix import Prefix
 from noc.services.web.base.simplereport import SafeString, SectionRow, SimpleReport
 
 

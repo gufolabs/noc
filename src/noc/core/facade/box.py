@@ -13,7 +13,7 @@ from bson import ObjectId
 
 # NOC modules
 from noc.core.svg import SVG
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 from .fallback import get_fallback_facade_for_model
 from .interaction import Interaction, InteractionAction, InteractionEvent, InteractionItem

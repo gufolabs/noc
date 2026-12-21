@@ -19,11 +19,11 @@ from noc.core.adapters.base import (
 )
 from noc.core.i18n import t
 from noc.core.text import alnum_key, list_to_ranges
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.subinterface import SubInterface
-from noc.models_spike.project import Project
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.project import Project
+from noc.models.subinterface import SubInterface
 from noc.services.web.base.extapplication import api
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.caps import CapsApiMixin

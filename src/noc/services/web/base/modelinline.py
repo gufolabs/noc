@@ -176,7 +176,7 @@ class ModelInline[T: type[NOCModel]]:
 
     def get_custom_fields(self):
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         return list(CustomField.table_fields(self.model._meta.db_table))
 

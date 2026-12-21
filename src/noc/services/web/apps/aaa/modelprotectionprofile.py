@@ -9,13 +9,13 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.aaa.models.modelprotectionprofile import (
+from noc.core.i18n import t
+from noc.models import get_model, is_document
+from noc.models.modelprotectionprofile import (
     FIELD_PERMISSIONS,
     FieldAccess,
     ModelProtectionProfile,
 )
-from noc.core.i18n import t
-from noc.models import get_model, is_document
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 IGNORED_FIELDS = {"id", "bi_id"}

@@ -13,7 +13,7 @@ from functools import reduce
 # NOC modules
 from noc.core.mac import MAC
 from noc.core.perf import metrics
-from noc.inv.models.discoveryid import DiscoveryID
+from noc.models.discoveryid import DiscoveryID
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

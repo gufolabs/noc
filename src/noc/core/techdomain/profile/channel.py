@@ -11,9 +11,9 @@ from importlib import import_module
 # NOC modules
 from noc.core.profile.names import mangle_profile_name
 from noc.core.runner.models.jobreq import JobRequest
-from noc.inv.models.endpoint import Endpoint
-from noc.inv.models.object import Object
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.endpoint import Endpoint
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
 
 from .base import BaseProfileController
 

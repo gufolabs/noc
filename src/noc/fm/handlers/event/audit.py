@@ -10,7 +10,7 @@ import datetime as dt
 
 # NOC modules
 from noc.config import config
-from noc.sa.models.interactionlog import Interaction, InteractionLog
+from noc.models.interactionlog import Interaction, InteractionLog
 
 
 def get_seconds(section, option):

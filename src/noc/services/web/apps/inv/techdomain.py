@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.techdomain import TechDomain
+from noc.models.techdomain import TechDomain
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

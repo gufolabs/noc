@@ -12,10 +12,10 @@ import argparse
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.text import alnum_key
-from noc.inv.models.interface import Interface
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.label import Label
+from noc.models.interface import Interface
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.label import Label
+from noc.models.resourcegroup import ResourceGroup
 
 
 class Command(BaseCommand):

@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.crm.models.supplierprofile import SupplierProfile
+from noc.models.supplierprofile import SupplierProfile
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

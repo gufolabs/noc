@@ -16,9 +16,9 @@ from django.http import HttpRequest
 from noc.core.i18n import t
 from noc.core.service.client import open_sync_rpc
 from noc.core.service.error import RPCError
-from noc.fm.models.mib import MIB
-from noc.fm.models.mibdata import MIBData
-from noc.fm.models.syntaxalias import SyntaxAlias
+from noc.models.mib import MIB
+from noc.models.mibdata import MIBData
+from noc.models.syntaxalias import SyntaxAlias
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

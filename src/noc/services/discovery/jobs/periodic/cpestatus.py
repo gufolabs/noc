@@ -11,8 +11,8 @@
 from pymongo import ReadPreference
 
 # NOC modules
-from noc.inv.models.cpe import CPE
-from noc.inv.models.cpeprofile import CPEProfile
+from noc.models.cpe import CPE
+from noc.models.cpeprofile import CPEProfile
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

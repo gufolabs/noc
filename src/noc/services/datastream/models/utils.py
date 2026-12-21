@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # datastream models
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ from typing import Any
 from pydantic import BaseModel
 
 # NOC modules
-from noc.core.models.cfgactions import ActionType
+from noc.models.cfgactions import ActionType
 
 
 class RemoteSystemItem(BaseModel):

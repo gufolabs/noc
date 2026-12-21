@@ -21,7 +21,7 @@ from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
 from noc.core.reporter.reportengine import ReportEngine
 from noc.core.reporter.types import OutputType, RunParams
-from noc.main.models.report import Report
+from noc.models.report import Report
 
 
 class Command(BaseCommand):

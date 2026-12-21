@@ -9,11 +9,11 @@
 import logging
 
 # NOC modules
-from noc.gis.models.layer import Layer
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.object import Object
-from noc.inv.models.objectconnection import ObjectConnection
+from noc.models.interface import Interface
+from noc.models.layer import Layer
+from noc.models.link import Link
+from noc.models.object import Object
+from noc.models.objectconnection import ObjectConnection
 
 logger = logging.getLogger(__name__)
 

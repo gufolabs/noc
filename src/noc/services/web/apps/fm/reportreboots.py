@@ -15,9 +15,9 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.reboot import Reboot
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.reboot import Reboot
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
 
 

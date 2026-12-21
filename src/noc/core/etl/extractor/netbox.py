@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Netbox Extractors
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ from noc.core.etl.models.resourcegroup import ResourceGroup
 from noc.core.etl.models.typing import CapsItem, ETLMapping
 from noc.core.etl.remotesystem.base import BaseRemoteSystem
 from noc.core.http.sync import HttpClient
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.objectmodel import ObjectModel
 
 
 class NetBoxRemoteSystem(BaseRemoteSystem):

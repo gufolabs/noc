@@ -3,8 +3,8 @@ import re
 
 # NOC modules
 from noc.core.mx import MessageType, send_message
-from noc.inv.models.subinterface import SubInterface
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject
+from noc.models.subinterface import SubInterface
 
 MGMT_VLAN_CAPS = "Management | VlanID"
 IPv4 = "IPv4"

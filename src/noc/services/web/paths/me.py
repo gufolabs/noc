@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # /api/ui/me endpoint
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,9 +12,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.palette import get_avatar_bg_color, get_fg_color
 from noc.core.service.deps.user import get_current_user
+from noc.models.user import User
 
 from ..models.me import GroupItem, MeResponse
 

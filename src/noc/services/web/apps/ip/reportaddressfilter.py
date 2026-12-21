@@ -11,11 +11,11 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.ipaddress import IPAddress
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrf import VRF
-from noc.main.models.customfield import CustomField
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.customfield import CustomField
+from noc.models.ipaddress import IPAddress
+from noc.models.managedobject import ManagedObject
+from noc.models.prefix import Prefix
+from noc.models.vrf import VRF
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

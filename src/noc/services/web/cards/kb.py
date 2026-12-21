@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # KB card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
 from noc.config import config
-from noc.kb.models.kbentry import KBEntry
+from noc.models.kbentry import KBEntry
 
 from .base import BaseCard
 

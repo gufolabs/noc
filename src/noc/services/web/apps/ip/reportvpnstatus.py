@@ -7,9 +7,9 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.forwardinginstance import ForwardingInstance
-from noc.inv.models.subinterface import SubInterface
-from noc.ip.models.vrf import VRF
+from noc.models.forwardinginstance import ForwardingInstance
+from noc.models.subinterface import SubInterface
+from noc.models.vrf import VRF
 from noc.services.web.base.simplereport import SectionRow, SimpleReport
 
 

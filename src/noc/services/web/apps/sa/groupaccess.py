@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.sa.models.groupaccess import GroupAccess
+from noc.models.groupaccess import GroupAccess
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

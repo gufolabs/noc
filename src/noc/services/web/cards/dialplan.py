@@ -1,13 +1,13 @@
 # ---------------------------------------------------------------------
 # DialPlan card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.phone.models.dialplan import DialPlan
-from noc.phone.models.phonerange import PhoneRange
+from noc.models.dialplan import DialPlan
+from noc.models.phonerange import PhoneRange
 
 from .base import BaseCard
 

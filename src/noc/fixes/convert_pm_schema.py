@@ -14,7 +14,7 @@ from noc.config import config
 from noc.core.clickhouse.connect import ClickhouseClient, connection
 
 # NOC Modules
-from noc.pm.models.metricscope import MetricScope
+from noc.models.metricscope import MetricScope
 
 # DB with old schema data (with path)
 SOURCE_DB_NAME = "noc_old"

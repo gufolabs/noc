@@ -245,8 +245,8 @@ class BaseDataSource:
         Build Administrative Domain filter
         """
         # NOC modules
-        from noc.sa.models.administrativedomain import AdministrativeDomain
-        from noc.sa.models.useraccess import UserAccess
+        from noc.models.administrativedomain import AdministrativeDomain
+        from noc.models.useraccess import UserAccess
 
         ads = set()
         # Normalize administrative domain

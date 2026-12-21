@@ -12,7 +12,7 @@ from typing import NamedTuple
 from noc.core.handler import get_handler
 from noc.core.perf import metrics
 from noc.core.vpn import get_vpn_id
-from noc.ip.models.vrf import VRF
+from noc.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

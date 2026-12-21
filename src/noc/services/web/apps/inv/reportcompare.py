@@ -7,8 +7,8 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.objectmodel import ObjectModel
-from noc.inv.models.vendor import Vendor
+from noc.models.objectmodel import ObjectModel
+from noc.models.vendor import Vendor
 from noc.services.web.base.simplereport import SectionRow, SimpleReport
 
 

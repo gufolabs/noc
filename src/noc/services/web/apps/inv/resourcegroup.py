@@ -10,8 +10,8 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.label import MATCH_BADGES, MATCH_OPS
+from noc.models.label import MATCH_BADGES, MATCH_OPS
+from noc.models.resourcegroup import ResourceGroup
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

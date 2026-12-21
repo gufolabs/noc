@@ -14,7 +14,7 @@ from noc.core.collection.base import Collection
 from noc.core.comp import smart_text
 from noc.core.i18n import t
 from noc.core.text import indent
-from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models.eventclassificationrule import EventClassificationRule
 from noc.services.web.base.reportapplication import ReportApplication
 
 

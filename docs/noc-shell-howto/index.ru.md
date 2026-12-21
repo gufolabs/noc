@@ -78,7 +78,7 @@ connect()
 Модели расположены в подпапках `models` основных компонентов системы. Для *импорта модели* указывается путь к ней и название:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
+In [2]: from noc.models.managedobject import ManagedObject
 
 ```
 
@@ -94,7 +94,7 @@ In [2]: from noc.sa.models.managedobject import ManagedObject
 Для понимания на основе какого фреймворка реализована модель можно использовать функцию `is_document`:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
+In [2]: from noc.models.managedobject import ManagedObject
 In [3]: from noc.models import is_document
 
 In [4]: is_document(ManagedObject)
@@ -109,8 +109,8 @@ Out[4]: False
   Подробнее доступные выражения для фильтрации можно подсмотреть в документации по `FrameWork`:
 
 ```python
-In [2]: from noc.sa.models.managedobject import ManagedObject
-In [8]: from noc.main.models.pool import Pool
+In [2]: from noc.models.managedobject import ManagedObject
+In [8]: from noc.models.pool import Pool
 
 In [11]: ManagedObject.objects.filter(name="21-166506")
 Out[11]: <QuerySet [<ManagedObject: 21-166506>]>
@@ -131,7 +131,7 @@ Out[15]: <QuerySet [<ManagedObject: 20-049475>, <ManagedObject: 21-043981>, <Man
   `Referred from model` c указанием идентификатора модели и наименования записи.
 
 ```python
-In [8]: from noc.main.models.pool import Pool
+In [8]: from noc.models.pool import Pool
 
 In [10]: p = Pool.objects.get(name="default")
 In [14]: p.delete()
@@ -168,8 +168,8 @@ Out[17]: <Pool: default2>
 # В данном случае нам понадобится по идентификатру метрики получить запись MetricType, и вывести её имя
 # Также из вывода исключаются все Профили объекта с выключенным опросом метрик
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-In [12]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile
+In [12]: from noc.models.metrictype import MetricType
 In [32]: connect()
 
 In [29]: for mop in ManagedObjectProfile.objects.filter(enable_periodic_discovery_metrics=True, enable_periodic_discovery=True):
@@ -181,8 +181,8 @@ In [29]: for mop in ManagedObjectProfile.objects.filter(enable_periodic_discover
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [34]: metrics_check = ["CPU | Usage", "Memory | Usage"]  # Задаём список имён метрик для проверки
@@ -203,7 +203,7 @@ In [36]: for mop in ManagedObjectProfile.objects.filter(enable_periodic_discover
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [33]: from noc.inv.models.interfaceprofile import InterfaceProfile
+In [33]: from noc.models.interfaceprofile import InterfaceProfile
 In [34]: connect()
 
 In [36]: for ip in InterfaceProfile.objects.filter(metrics__exists=True):
@@ -215,7 +215,7 @@ In [36]: for ip in InterfaceProfile.objects.filter(metrics__exists=True):
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [33]: from noc.inv.models.interfaceprofile import InterfaceProfile
+In [33]: from noc.models.interfaceprofile import InterfaceProfile
 In [34]: connect()
 
 In [35]: metrics_check = ["CPU | Usage", "Memory | Usage"]  # Задаём список имён метрик для проверки
@@ -240,8 +240,8 @@ In [36]: for ip in InterfaceProfile.objects.filter(metrics__exists=True):
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.sa.models.managedobjectprofile import ManagedObjectProfile, ModelMetricConfigItem
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.managedobjectprofile import ManagedObjectProfile, ModelMetricConfigItem
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [36]: mop = ManagedObjectProfile.objects.get(name="default")  # Получаем инстанс Профиля объекта
@@ -255,8 +255,8 @@ In [38]: mop.save()  # Сохраняем изменение
 
 ```python
 In [30]: from noc.core.mongo.connection import connect
-In [31]: from noc.inv.models.interfaceprofile import InterfaceProfile, InterfaceProfileMetrics
-In [32]: from noc.pm.models.metrictype import MetricType
+In [31]: from noc.models.interfaceprofile import InterfaceProfile, InterfaceProfileMetrics
+In [32]: from noc.models.metrictype import MetricType
 In [33]: connect()
 
 In [36]: ip = InterfaceProfile.objects.get(name="default")  # Получаем инстанс Профиля интерфейса

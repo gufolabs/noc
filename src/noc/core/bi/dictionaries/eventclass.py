@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.fm.models.eventclass import EventClass as EventClassModel
+from noc.models.eventclass import EventClass as EventClassModel
 
 
 class EventClass(DictionaryModel):

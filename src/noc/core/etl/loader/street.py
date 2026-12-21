@@ -6,8 +6,8 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.gis.models.division import Division
-from noc.gis.models.street import Street
+from noc.models.division import Division
+from noc.models.street import Street
 
 from ..models.street import Street as StreetModel
 from .base import BaseLoader

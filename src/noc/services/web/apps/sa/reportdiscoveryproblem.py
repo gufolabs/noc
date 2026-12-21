@@ -12,12 +12,12 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.pool import Pool
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.managedobjectprofile import ManagedObjectProfile
-from noc.sa.models.profile import GENERIC_PROFILE, Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.managedobjectprofile import ManagedObjectProfile
+from noc.models.pool import Pool
+from noc.models.profile import GENERIC_PROFILE, Profile
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SectionRow, SimpleReport
 
 

@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
-from noc.main.models.remotesystem import RemoteSystem as RemoteSystemModel
+from noc.models.remotesystem import RemoteSystem as RemoteSystemModel
 
 
 class RemoteSystem(DictionaryModel):

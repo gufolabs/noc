@@ -12,9 +12,9 @@ import geojson
 
 # NOC modules
 from noc.core.geo import distance, get_bbox
-from noc.gis.models.layer import Layer
-from noc.inv.models.object import Object
-from noc.inv.models.objectconnection import ObjectConnection
+from noc.models.layer import Layer
+from noc.models.object import Object
+from noc.models.objectconnection import ObjectConnection
 
 
 class Map:

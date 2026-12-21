@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # Subscriber loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.crm.models.subscriber import Subscriber as SubscriberModel
-from noc.crm.models.subscriberprofile import SubscriberProfile
+from noc.models.subscriber import Subscriber as SubscriberModel
+from noc.models.subscriberprofile import SubscriberProfile
 
 from ..models.subscriber import Subscriber
 from .base import BaseLoader

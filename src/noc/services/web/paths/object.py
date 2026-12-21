@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Object REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,9 +9,9 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.inv.models.object import Object
-from noc.inv.models.objectmodel import ObjectModel
-from noc.main.models.label import Label
+from noc.models.label import Label
+from noc.models.object import Object
+from noc.models.objectmodel import ObjectModel
 
 from ..models.object import DefaultObjectItem, FormObjectItem, PointItem
 from ..utils.ref import get_reference, get_reference_label

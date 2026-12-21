@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.ip.models.ipaddress import IPAddress as DjangoIPAddress
+from noc.models.ipaddress import IPAddress as DjangoIPAddress
 
 from ..models.ipaddress import IPAddress
 from .base import BaseLoader

@@ -22,7 +22,7 @@ from bson import ObjectId
 from jinja2 import Template, TemplateSyntaxError
 
 # NOC modules
-from noc.sa.models.job import JobStatus
+from noc.models.job import JobStatus
 
 from .actions.base import BaseAction, action_loader
 from .env import Environment

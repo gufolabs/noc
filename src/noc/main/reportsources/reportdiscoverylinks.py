@@ -16,8 +16,8 @@ from noc.core.i18n import t
 from noc.core.reporter.band import Band, DataSet
 from noc.core.reporter.reportsource import ReportSource
 from noc.core.reporter.types import BandFormat, ColumnFormat
-from noc.main.models.pool import Pool
-from noc.main.models.report import Report
+from noc.models.pool import Pool
+from noc.models.report import Report
 
 
 class ReportDiscoveryLinks(ReportSource):

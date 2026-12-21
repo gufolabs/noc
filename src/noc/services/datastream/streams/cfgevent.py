@@ -10,7 +10,7 @@ from typing import Any
 
 # NOC modules
 from noc.core.datastream.base import DataStream
-from noc.fm.models.eventclass import EventClass
+from noc.models.eventclass import EventClass
 
 
 class CfgEventDataStream(DataStream):

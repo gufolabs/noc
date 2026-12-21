@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # TTSystem loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.models_spike.project import Project as ProjectModel
+from noc.models.project import Project as ProjectModel
 
 from ..models.project import Project
 from .base import BaseLoader

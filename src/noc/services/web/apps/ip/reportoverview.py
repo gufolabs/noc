@@ -12,9 +12,9 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.i18n import t
 from noc.core.ip import IP
-from noc.ip.models.prefix import Prefix
-from noc.ip.models.vrfgroup import VRFGroup
-from noc.main.models.customfield import CustomField
+from noc.models.customfield import CustomField
+from noc.models.prefix import Prefix
+from noc.models.vrfgroup import VRFGroup
 from noc.services.web.base.reportapplication import ReportApplication
 
 _prefix_fields = None

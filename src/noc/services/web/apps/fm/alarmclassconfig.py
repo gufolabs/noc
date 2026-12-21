@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.fm.models.alarmclassconfig import AlarmClassConfig
+from noc.models.alarmclassconfig import AlarmClassConfig
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

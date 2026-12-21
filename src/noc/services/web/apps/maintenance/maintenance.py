@@ -12,15 +12,15 @@ from mongoengine.queryset.visitor import Q
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.label import Label
-from noc.maintenance.models.maintenance import (
+from noc.models.label import Label
+from noc.models.maintenance import (
     Maintenance,
     MaintenanceObject,
     MaintenanceSegment,
 )
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.profile import Profile
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

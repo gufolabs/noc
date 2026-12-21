@@ -9,11 +9,11 @@
 import pytest
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.ttsystem import TTSystem
+from noc.models.activealarm import ActiveAlarm
+from noc.models.ttsystem import TTSystem
+from noc.models.user import User
 from noc.services.correlator.actionlog import ActionLog
 from noc.services.correlator.alarmaction import AlarmActionRunner
 from noc.services.correlator.alarmjob import Item

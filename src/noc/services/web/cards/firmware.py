@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------
 # Firmware card handler
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2016 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.inv.models.firmware import Firmware
+from noc.models.firmware import Firmware
 
 from .base import BaseCard
 

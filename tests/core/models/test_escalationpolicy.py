@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # EscalationPolicy tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from collections.abc import Iterable
 import pytest
 
 # NOC modules
-from noc.core.models.escalationpolicy import EscalationPolicy
+from noc.models.escalationpolicy import EscalationPolicy
 
 
 def test_default() -> None:

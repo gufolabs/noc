@@ -1,0 +1,811 @@
+# ---------------------------------------------------------------------
+# Prefix model
+# ---------------------------------------------------------------------
+# Copyright (C) 2007-2026 The NOC Project
+# See LICENSE for details
+# ---------------------------------------------------------------------
+
+# Future imports
+from __future__ import annotations
+
+# Python modules
+from collections import defaultdict
+from collections.abc import Iterable
+from typing import Any
+
+# Third-party modules
+from django.contrib.postgres.fields import ArrayField
+from django.db import connection, models
+from django.db.models.query_utils import Q
+from pydantic import BaseModel, RootModel
+
+# NOC modules
+from noc.config import config
+from noc.core.change.decorator import change
+from noc.core.ip import IP, IPv4
+from noc.core.model.base import NOCModel
+from noc.core.model.decorator import on_delete_check
+from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
+from noc.core.model.mixins.bi.model import ModelBiSyncMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
+from noc.core.wf.decorator import workflow
+
+from .addressprofile import AddressProfile
+from .afi import AFI_CHOICES
+from .asn import AS
+from .label import Label
+from .prefixprofile import PrefixProfile
+from .project import Project
+from .remotesystem import RemoteSystem
+from .resourcepool import ResourcePool
+from .state import State
+from .textindex import full_text_search
+from .user import User
+from .vlan import VLAN
+from .vrf import VRF
+
+
+class PoolItem(BaseModel):
+    pool: Any
+    ip_filter: str | None = None
+
+
+PoolItems = RootModel[list[PoolItem]]
+
+
+@Label.model
+@full_text_search
+@workflow
+@change
+@on_delete_check(
+    ignore=[
+        ("ip.PrefixBookmark", "prefix"),
+        ("ip.Prefix", "parent"),
+        ("ip.Prefix", "ipv6_transition"),
+        ("ip.Address", "prefix"),
+    ]
+)
+class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+    """
+    Allocated prefix
+
+    Attributes:
+        asn: Autonomous system granted with prefix
+        tt: Ticket #
+        allocated_till: Prefix temporary allocated till the date
+        afi: Address Family
+        prefix: Prefix
+        name: Name
+        description: Description
+        pools: Remote System Mapping Items
+        prefix_discovery_policy: Prefix Discovery Policy
+        address_discovery_policy: Address Discovery Policy
+        source: Source
+        state_changed: State Changed
+        expired: Expired
+        last_seen: Last Seen
+        first_discovered: First Discovered
+        parent: Parent
+        vrf: VRF
+        project: Project
+    """
+
+    class Meta:
+        db_table = "ip_prefix"
+        app_label = "ip"
+        unique_together = [("vrf", "afi", "prefix")]
+
+    _model_id = "ip.Prefix"
+
+    parent = models.ForeignKey(
+        "self",
+        related_name="children_set",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+    )
+    vrf: VRF = CachedForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
+    afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
+    prefix: str = CIDRField()
+    name: str = models.CharField(max_length=255, null=True, blank=True)
+    profile: PrefixProfile = DocumentReferenceField(PrefixProfile, null=False, blank=False)
+    asn: AS = CachedForeignKey(
+        AS,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+    )
+    project: Project = CachedForeignKey(
+        Project,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="prefix_set",
+    )
+    # VLAN bound to prefix
+    vlan: VLAN = DocumentReferenceField(VLAN, null=True, blank=True)
+    description: str = models.TextField(blank=True, null=True)
+    # Pools
+    pools: list[PoolItem] | None = PydanticField(
+        schema=PoolItems,
+        blank=True,
+        null=True,
+        default=list,
+    )
+    # Labels
+    labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
+    effective_labels = ArrayField(
+        models.CharField(max_length=250), blank=True, null=True, default=list
+    )
+    tt: int = models.IntegerField(blank=True, null=True)
+    state: State = DocumentReferenceField(State, null=True, blank=True)
+    allocated_till = models.DateField(
+        null=True,
+        blank=True,
+    )
+    ipv6_transition = models.OneToOneField(
+        "self",
+        related_name="ipv4_transition",
+        null=True,
+        blank=True,
+        limit_choices_to={"afi": "6"},
+        on_delete=models.SET_NULL,
+    )
+    prefix_discovery_policy: str = models.CharField(
+        max_length=1,
+        choices=[("P", "Profile"), ("E", "Enable"), ("D", "Disable")],
+        default="P",
+        blank=False,
+        null=False,
+    )
+    address_discovery_policy: str = models.CharField(
+        max_length=1,
+        choices=[("P", "Profile"), ("E", "Enable"), ("D", "Disable")],
+        default="P",
+        blank=False,
+        null=False,
+    )
+    default_address_profile: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
+    source = models.CharField(
+        max_length=1,
+        choices=[
+            ("M", "Manual"),
+            ("i", "Interface"),
+            ("w", "Whois"),
+            ("n", "Neighbor"),
+            ("P", "Ping"),
+        ],
+        null=False,
+        blank=False,
+        default="M",
+    )
+    # Last state change
+    state_changed = models.DateTimeField(null=True, blank=True)
+    # Timestamp expired
+    expired = models.DateTimeField(null=True, blank=True)
+    # Timestamp of last seen
+    last_seen = models.DateTimeField(null=True, blank=True)
+    # Timestamp of first discovery
+    first_discovered = models.DateTimeField(null=True, blank=True)
+    # Reference to remote system object has been imported from
+    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    # Object id in remote system
+    remote_id = models.CharField(max_length=64, null=True, blank=True)
+
+    csv_ignored_fields = ["parent"]
+
+    def __str__(self):
+        return f"{self.vrf.name}({self.afi}): {self.prefix}"
+
+    @classmethod
+    def get_by_resource_pool(cls, pool: ResourcePool) -> list[Prefix]:
+        """Getting Prefixes for resource pool"""
+        # Include VRF
+        q = Q(pools__contains=[{"pool": str(pool.id)}])
+        profiles = list(PrefixProfile.objects.filter(pools__pool=pool))
+        if profiles:
+            q |= Q(profile__in=profiles)
+        return list(Prefix.objects.filter(q))
+
+    def iter_pool_settings(self) -> Iterable[PoolItem]:
+        """Iterate over pool item"""
+        processed = []
+        for p in self.pools:
+            pool = ResourcePool.get_by_id(p["pool"])
+            p = PoolItem(pool=pool)
+            processed.append(p.pool.id)
+            yield p
+        for p in self.profile.pools:
+            if p.pool.id in processed:
+                continue
+            yield p
+
+    def get_pool_hints(self, pool) -> dict[str, Any] | None:
+        """Getting pool setting for L2Domain"""
+        return {}
+
+    @property
+    def has_transition(self) -> bool:
+        """
+        Check prefix has ipv4/ipv6 transition
+        """
+        if self.is_ipv4:
+            return bool(self.ipv6_transition)
+        try:
+            _ = self.ipv4_transition
+            return True
+        except Prefix.DoesNotExist:
+            return False
+
+    @classmethod
+    def get_parent(cls, vrf, afi, prefix) -> Prefix | None:
+        """
+        Get nearest closing prefix
+        """
+        r = Prefix.objects.filter(vrf=vrf, afi=str(afi)).extra(
+            select={"masklen": "masklen(prefix)"},
+            where=["prefix >> %s"],
+            params=[str(prefix)],
+            order_by=["-masklen"],
+        )[:1]
+        if r:
+            return r[0]
+        return None
+
+    @property
+    def is_ipv4(self) -> bool:
+        return self.afi == "4"
+
+    @property
+    def is_ipv6(self) -> bool:
+        return self.afi == "6"
+
+    @property
+    def is_root(self) -> bool:
+        """
+        Returns true if the prefix is a root of VRF
+        """
+        return (self.is_ipv4 and self.prefix == "0.0.0.0/0") or (
+            self.is_ipv6 and self.prefix == "::/0"
+        )
+
+    def clean(self) -> None:
+        """
+        Field validation
+        """
+        super().clean()
+        # Set defaults
+        self.afi = "6" if ":" in self.prefix else "4"
+        # Check prefix is of AFI type
+        if self.is_ipv4:
+            check_ipv4_prefix(self.prefix)
+        elif self.is_ipv6:
+            check_ipv6_prefix(self.prefix)
+        # Set defaults, if check self.vrf - raise NotRelatedField
+        if not self.vrf_id:
+            self.vrf = VRF.get_global()
+        if not self.is_root:
+            # Set proper parent
+            self.parent = Prefix.get_parent(self.vrf, self.afi, self.prefix)
+        # Check root prefix have no parent
+        if self.is_root and self.parent:
+            msg = "Root prefix cannot have parent"
+            raise ValidationError(msg)
+
+    def iter_changed_datastream(self, changed_fields=None):
+        if config.datastream.enable_prefix:
+            yield "prefix", self.id
+
+    def save(self, *args, **kwargs) -> None:
+        """
+        Save prefix
+        """
+        self.clean()
+        super().save(*args, **kwargs)
+        # Rebuild tree if necessary
+        # Reconnect children children prefixes
+        c = connection.cursor()
+        c.execute(
+            f"""
+            UPDATE {Prefix._meta.db_table}
+            SET    parent_id=%s
+            WHERE
+                    vrf_id=%s
+                AND afi=%s
+                AND prefix << %s
+                AND parent_id=%s
+            """,
+            [self.id, self.vrf.id, self.afi, self.prefix, self.parent.id if self.parent else None],
+        )
+        # Reconnect children addresses
+        c.execute(
+            f"""
+            UPDATE {IPAddress._meta.db_table}
+            SET prefix_id=%s
+            WHERE
+                    prefix_id=%s
+                AND address << %s
+            """,
+            [self.id, self.parent.id if self.parent else None, self.prefix],
+        )
+
+    def delete(self, *args, **kwargs) -> None:
+        """
+        Delete prefix
+        """
+        if self.is_root and not getattr(self, "_disable_delete_protection", False):
+            msg = "Cannot delete root prefix"
+            raise ValidationError(msg)
+        # Reconnect children prefixes
+        self.children_set.update(parent=self.parent)
+        # Reconnect children addresses
+        self.address_set.update(prefix=self.parent)
+        # Unlink dual-stack allocations
+        # self.clear_transition()
+        # Remove bookmarks
+        self.prefixbookmark_set.all().delete()
+        # Finally delete
+        super().delete(*args, **kwargs)
+
+    def delete_recursive(self) -> None:
+        """
+        Delete prefix and all descendancies
+        """
+        # Unlink dual-stack allocations
+        # self.clear_transition()
+        # Recursive delete
+        # Get nested prefixes
+        ids = (
+            Prefix.objects.filter(vrf=self.vrf, afi=self.afi)
+            .extra(where=["prefix <<= %s"], params=[self.prefix])
+            .values_list("id", flat=True)
+        )
+        #
+        # Delete nested addresses
+        IPAddress.objects.filter(prefix__in=ids).delete()
+        # Delete nested prefixes
+        Prefix.objects.filter(id__in=ids).delete()
+        # Delete permissions
+        PrefixAccess.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+            where=["prefix <<= %s"], params=[self.prefix]
+        )
+
+    @property
+    def maintainers(self):
+        """
+        List of persons having write access
+        @todo: PostgreSQL-independent implementation
+        """
+        return User.objects.raw(
+            f"""
+            SELECT id,username,first_name,last_name
+            FROM {User._meta.db_table} u
+            WHERE
+                is_active=TRUE
+                AND
+                    (is_superuser=TRUE
+                    OR
+                    EXISTS(SELECT id
+                           FROM {PrefixAccess._meta.db_table} a
+                           WHERE
+                                    user_id=u.id
+                                AND vrf_id=%s
+                                AND afi=%s
+                                AND prefix>>=%s
+                                AND can_change=TRUE
+                           ))
+            ORDER BY username
+            """,
+            [self.vrf.id, self.afi, self.prefix],
+        )
+
+    @property
+    def short_description(self) -> str:
+        """
+        Returns first line of description
+        """
+        if self.description:
+            return self.description.split("\n", 1)[0].strip()
+        return ""
+
+    @property
+    def netmask(self) -> str | None:
+        """
+        returns Netmask for IPv4
+        """
+        if self.is_ipv4:
+            return IPv4(self.prefix).netmask.address
+        return None
+
+    @property
+    def broadcast(self) -> str | None:
+        """
+        Returns Broadcast for IPv4
+        """
+        if self.is_ipv4:
+            return IPv4(self.prefix).last.address
+        return None
+
+    @property
+    def wildcard(self) -> str | None:
+        """
+        Returns Cisco wildcard for IPv4
+        """
+        if self.is_ipv4:
+            return IPv4(self.prefix).wildcard.address
+        return ""
+
+    @property
+    def size(self) -> int | None:
+        """
+        Returns IPv4 prefix size
+        """
+        if self.is_ipv4:
+            return IPv4(self.prefix).size
+        return None
+
+    def can_view(self, user) -> bool:
+        """
+        Returns True if user has view access
+        """
+        return PrefixAccess.user_can_view(user, self.vrf, self.afi, self.prefix)
+
+    def can_change(self, user) -> bool:
+        """
+        Returns True if user has change access
+        """
+        return PrefixAccess.user_can_change(user, self.vrf, self.afi, self.prefix)
+
+    def has_bookmark(self, user) -> bool:
+        """
+        Check the user has bookmark on prefix
+        """
+        from .prefixbookmark import PrefixBookmark
+
+        return bool(PrefixBookmark.objects.filter(user=user, prefix=self).first())
+
+    def toggle_bookmark(self, user) -> bool:
+        """
+        Toggle user bookmark. Returns new bookmark state
+        """
+        from .prefixbookmark import PrefixBookmark
+
+        b, created = PrefixBookmark.objects.get_or_create(user=user, prefix=self)
+        if created:
+            return True
+        b.delete()
+        return False
+
+    def get_index(self):
+        """
+        Full-text search
+        """
+        content = [self.prefix]
+        card = f"Prefix {self.prefix}"
+        if self.description:
+            content.append(self.description)
+            card += f" ({self.description})"
+        r = {
+            "id": f"ip.prefix:{self.id}",
+            "title": self.prefix,
+            "content": "\n".join(content),
+            "card": card,
+        }
+        if self.labels:
+            r["tags"] = self.labels
+        return r
+
+    @classmethod
+    def get_search_result_url(cls, obj_id) -> str:
+        return f"/api/card/view/prefix/{obj_id}/"
+
+    def get_path(self):
+        return (
+            Prefix.objects.filter(vrf=self.vrf, afi=self.afi)
+            .extra(where=["prefix >>= %s"], params=[self.prefix])
+            .order_by("prefix")
+            .values_list("id", flat=True)
+        )
+
+    @property
+    def address_ranges(self) -> list[AddressRange]:
+        """
+        All prefix-related address ranges
+        """
+        return list(
+            AddressRange.objects.raw(
+                """
+                SELECT *
+                FROM ip_addressrange
+                WHERE
+                        vrf_id=%s
+                    AND afi=%s
+                    AND is_active=TRUE
+                    AND
+                        (
+                                from_address << %s
+                            OR  to_address << %s
+                            OR  %s BETWEEN from_address AND to_address
+                        )
+                ORDER BY from_address, to_address
+                """,
+                [self.vrf.id, self.afi, self.prefix, self.prefix, self.prefix],
+            )
+        )
+
+    def rebase(self, vrf, new_prefix) -> Prefix | None:
+        """
+        Rebase prefix to a new location
+        """
+        b = IP.prefix(self.prefix)
+        nb = IP.prefix(new_prefix)
+        # Validation
+        if vrf == self.vrf and self.prefix == new_prefix:
+            msg = "Cannot rebase to self"
+            raise ValueError(msg)
+        if b.afi != nb.afi:
+            msg = "Cannot change address family during rebase"
+            raise ValueError(msg)
+        if b.mask < nb.mask:
+            msg = "Cannot rebase to prefix of lesser size"
+            raise ValueError(msg)
+        # Rebase prefix and all nested prefixes
+        # Parents are left untouched
+        for p in Prefix.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+            where=["prefix <<= %s"], params=[self.prefix]
+        ):
+            np = IP.prefix(p.prefix).rebase(b, nb).prefix
+            # Prefix.objects.filter(pk=p.pk).update(prefix=np, vrf=vrf)
+            p.prefix = np
+            p.vrf = vrf
+            p.save()  # Raise events
+        # Rebase addresses
+        # Parents are left untouched
+        for a in IPAddress.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+            where=["address <<= %s"], params=[self.prefix]
+        ):
+            na = IP.prefix(a.address).rebase(b, nb).address
+            # IPAddress.objects.filter(pk=a.pk).update(address=na, vrf=vrf)
+            a.address = na
+            a.vrf = vrf
+            a.save()  # Raise events
+        # Rebase permissions
+        # move all permissions to the nested blocks
+        for pa in PrefixAccess.objects.filter(vrf=self.vrf).extra(
+            where=["prefix <<= %s"], params=[self.prefix]
+        ):
+            np = IP.prefix(pa.prefix).rebase(b, nb).prefix
+            PrefixAccess.objects.filter(pk=pa.pk).update(prefix=np, vrf=vrf)
+        # create permissions for covered blocks
+        for pa in PrefixAccess.objects.filter(vrf=self.vrf).extra(
+            where=["prefix >> %s"], params=[self.prefix]
+        ):
+            PrefixAccess(
+                user=pa.user,
+                vrf=vrf,
+                afi=pa.afi,
+                prefix=new_prefix,
+                can_view=pa.can_view,
+                can_change=pa.can_change,
+            ).save()
+        # @todo: Rebase bookmarks
+        # @todo: Update caches
+        # Return rebased prefix
+        return Prefix.objects.get(pk=self.pk)  # Updated object
+
+    @property
+    def nested_prefix_set(self):
+        """
+        Queryset returning all nested prefixes inside the prefix
+        """
+        return Prefix.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+            where=["prefix <<= %s"], params=[self.prefix]
+        )
+
+    @property
+    def nested_address_set(self):
+        """
+        Queryset returning all nested addresses inside the prefix
+        """
+        return IPAddress.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+            where=["address <<= %s"], params=[self.prefix]
+        )
+
+    def iter_free(self):
+        """
+        Generator returning all available free prefixes inside
+        """
+        for fp in IP.prefix(self.prefix).iter_free([p.prefix for p in self.children_set.all()]):
+            yield str(fp)
+
+    @property
+    def effective_address_discovery(self) -> str:
+        if self.address_discovery_policy == "P":
+            return self.profile.address_discovery_policy
+        return self.address_discovery_policy
+
+    @property
+    def effective_prefix_discovery(self) -> str:
+        if self.prefix_discovery_policy == "P":
+            return self.profile.prefix_discovery_policy
+        return self.prefix_discovery_policy
+
+    @property
+    def effective_prefix_special_address(self) -> str:
+        return self.profile.prefix_special_address_policy
+
+    @property
+    def usage(self) -> float | None:
+        if self.is_ipv4:
+            usage = getattr(self, "_usage_cache", None)
+            if usage is not None:
+                # Use update_prefixes_usage results
+                return usage
+            size = IPv4(self.prefix).size
+            if not size:
+                return 100.0
+            n_ips = IPAddress.objects.filter(prefix=self).count()
+            if n_ips and size > 2 and self.effective_prefix_special_address == "X":
+                # Exclude special addresses
+                size -= len(IPv4(self.prefix).special_addresses)
+            n_pfx = sum(
+                IPv4(p).size
+                for p in Prefix.objects.filter(parent=self)
+                .only("prefix")
+                .values_list("prefix", flat=True)
+            )
+            return float(n_ips + n_pfx) * 100.0 / float(size)
+        return None
+
+    @property
+    def usage_percent(self) -> str:
+        u = self.usage
+        if u is None:
+            return ""
+        return f"{u:.2f}%"
+
+    @staticmethod
+    def update_prefixes_usage(prefixes) -> None:
+        """
+        Bulk calculate and update prefixes usages
+        Args:
+            prefixes: List of Prefix instances
+        """
+        # Filter IPv4 only
+        ipv4_prefixes = [p for p in prefixes if p.is_ipv4]
+        # Calculate nested prefixes
+        usage = defaultdict(int)
+        address_usage = defaultdict(int)
+        for parent, prefix in Prefix.objects.filter(parent__in=ipv4_prefixes).values_list(
+            "parent", "prefix"
+        ):
+            ln = int(prefix.split("/")[1])
+            usage[parent] += 2 ** (32 - ln)
+        # Calculate nested addresses
+        has_address = set()
+        for parent, count in (
+            IPAddress.objects.filter(prefix__in=ipv4_prefixes)
+            .values("prefix")
+            .annotate(count=models.Count("prefix"))
+            .values_list("prefix", "count")
+        ):
+            usage[parent] += count
+            has_address.add(parent)
+            address_usage[parent] += count
+        # Update usage cache
+        for p in ipv4_prefixes:
+            ln = int(p.prefix.split("/")[1])
+            size = 2 ** (32 - ln)
+            if p.id in has_address and size > 2:  # Not /31 or /32
+                if p.effective_prefix_special_address == "X":
+                    size -= 2  # Exclude broadcast and network
+            p._address_usage_cache = float(address_usage[p.id]) * 100.0 / float(size)
+            p._usage_cache = float(usage[p.id]) * 100.0 / float(size)
+
+    @property
+    def address_usage(self) -> float | None:
+        if not self.is_ipv4:
+            # Fix for ipv6
+            return None
+        usage = getattr(self, "_address_usage_cache", None)
+        if usage is not None:
+            # Use update_prefixes_usage results
+            return usage
+        size = IPv4(self.prefix).size
+        if not size:
+            return 100.0
+        n_ips = (
+            IPAddress.objects.filter(vrf=self.vrf, afi=self.afi)
+            .extra(where=["address <<= %s"], params=[str(self.prefix)])
+            .count()
+        )
+        if not n_ips:
+            return 0.0
+        if self.effective_prefix_special_address == "X":
+            n_pfx = (
+                Prefix.objects.filter(vrf=self.vrf, afi=self.afi)
+                .extra(where=["prefix <<= %s"], params=[str(self.prefix)])
+                .count()
+            )
+            size -= len(IPv4(self.prefix).special_addresses) * n_pfx
+        return float(n_ips) * 100.0 / float(size) if size else 100.0
+
+    @property
+    def address_usage_percent(self) -> str:
+        u = self.address_usage
+        if u is None:
+            return "-"
+        return f"{u:.2f}%"
+
+    def is_empty(self) -> bool:
+        """
+        Check prefix is empty and does not contain nested prefixes
+        and addresses
+        """
+        if Prefix.objects.filter(parent=self).count() > 0:
+            return False
+        return not IPAddress.objects.filter(prefix=self).count() > 0
+
+    def disable_delete_protection(self) -> None:
+        """
+        Disable root delete protection
+        """
+        self._disable_delete_protection = True
+
+    def get_effective_as(self) -> AS | None:
+        """
+        Return effective AS (first found upwards)
+        Returns:
+            AS instance or None
+        """
+        if self.asn:
+            return self.asn
+        if not self.parent:
+            return None
+        return self.parent.get_effective_as()
+
+    def get_effective_address_profile(self) -> AddressProfile | None:
+        """Return effective Address Profile (first found upwards)"""
+        if self.default_address_profile:
+            return self.default_address_profile
+        if self.profile.default_address_profile:
+            return self.profile.default_address_profile
+        if not self.parent:
+            return None
+        return self.parent.get_effective_address_profile()
+
+    def get_default_address_profile(self) -> AddressProfile:
+        p = self.get_effective_address_profile()
+        if p:
+            return p
+        return AddressProfile.get_default_profile()
+
+    @classmethod
+    def can_set_label(cls, label):
+        return Label.get_effective_setting(label, setting="enable_ipprefix")
+
+    @classmethod
+    def get_resource_pool_usage(
+        cls,
+        pools: list[ResourcePool],
+        domains: list[Prefix] | None = None,
+    ) -> float:
+        """"""
+        return 0.0
+
+    @property
+    def resource_usage(self) -> float | None:
+        return self.address_usage
+
+    def get_css_class(self) -> str | None:
+        return self.profile.get_css_class() if self.profile else None
+
+
+# Avoid circular references
+from .addressrange import AddressRange
+from .ipaddress import IPAddress
+from .prefixaccess import PrefixAccess

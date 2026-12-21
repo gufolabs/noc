@@ -772,7 +772,7 @@ class DataStream:
         if not cls.DIAGNOSTIC:
             return
         # NOC modules
-        from noc.sa.models.managedobject import ManagedObject
+        from noc.models.managedobject import ManagedObject
 
         mo = ManagedObject.objects.filter(id=int(obj_id)).first()
         if not mo:

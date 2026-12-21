@@ -11,11 +11,11 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.adapters.base import DictParameter, IPv4Parameter, ListOfParameter
-from noc.inv.models.capability import Capability
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.capability import Capability
+from noc.models.managedobject import ManagedObject
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 
 JP_CLAUSE_PATTERN = "jsonb_path_exists(caps, '$[*] ? (@.capability == \"{}\") ? (@.value {} {})')"

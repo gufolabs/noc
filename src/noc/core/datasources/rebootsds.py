@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Reboots Datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2023 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ from collections.abc import AsyncIterable, Iterable
 from django.db import connection
 
 # NOC modules
-from noc.fm.models.reboot import Reboot
+from noc.models.reboot import Reboot
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

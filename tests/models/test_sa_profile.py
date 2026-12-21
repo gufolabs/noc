@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # sa.Profile tests
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 import bson
 
 # NOC modules
-from noc.sa.models.profile import Profile
+from noc.models.profile import Profile
 
 
 def test_generic_profile_id() -> None:

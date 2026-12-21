@@ -27,11 +27,11 @@ from noc.core.topology.goal.base import BaseGoal
 from noc.core.topology.goal.level import ManagedObjectLevelGoal
 from noc.core.topology.goal.managedobject import ManagedObjectGoal
 from noc.core.topology.path import KSPFinder
-from noc.inv.models.interface import Interface
-from noc.inv.models.subinterface import SubInterface
-from noc.main.models.remotesystem import RemoteSystem
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.remotesystem import RemoteSystem
+from noc.models.service import Service
+from noc.models.subinterface import SubInterface
 
 from .nbi_base import API_ACCESS_HEADER, FORBIDDEN_MESSAGE, NBIAPI
 

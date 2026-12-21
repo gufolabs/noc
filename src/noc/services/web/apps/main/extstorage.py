@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.main.models.extstorage import ExtStorage
+from noc.models.extstorage import ExtStorage
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

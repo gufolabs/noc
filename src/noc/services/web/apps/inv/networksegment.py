@@ -13,9 +13,9 @@ from django.http import HttpRequest
 from noc.core.i18n import t
 from noc.core.middleware.tls import get_user
 from noc.core.validators import is_objectid
-from noc.inv.models.networksegment import NetworkSegment
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.useraccess import UserAccess
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 

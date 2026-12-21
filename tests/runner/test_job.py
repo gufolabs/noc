@@ -18,7 +18,7 @@ from bson import ObjectId
 from noc.core.runner.job import Job
 from noc.core.runner.models.jobreq import InputMapping, JobRequest
 from noc.core.runner.runner import Runner
-from noc.sa.models.job import JobStatus
+from noc.models.job import JobStatus
 
 
 @pytest.mark.parametrize(

@@ -9,7 +9,7 @@
 from noc.core.clickhouse.fields import ReferenceField, StringField
 from noc.core.clickhouse.model import DictionaryModel
 from noc.core.text import ch_escape
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 
 class Container(DictionaryModel):

@@ -1,13 +1,13 @@
 # ----------------------------------------------------------------------
 # ServiceProfile loader
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.sa.models.serviceprofile import ServiceProfile as ServiceProfileModel
-from noc.wf.models.workflow import Workflow
+from noc.models.serviceprofile import ServiceProfile as ServiceProfileModel
+from noc.models.workflow import Workflow
 
 from ..models.serviceprofile import ServiceProfile
 from .base import BaseLoader

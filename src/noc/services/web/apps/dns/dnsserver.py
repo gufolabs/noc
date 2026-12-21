@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.dns.models.dnsserver import DNSServer
+from noc.models.dnsserver import DNSServer
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 
 

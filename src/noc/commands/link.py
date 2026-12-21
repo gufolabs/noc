@@ -15,8 +15,8 @@ from collections import defaultdict
 # NOC modules
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
+from noc.models.interface import Interface
+from noc.models.link import Link
 
 ALARM_CLASSES_NAME = [
     "NOC | Managed Object | Ping Failed",
@@ -128,8 +128,8 @@ class Command(BaseCommand):
         self, ttl: int = 10, dry_run: bool = True, with_empty_ls: bool = False, *args, **options
     ) -> None:
         # NOC modules
-        from noc.fm.models.activealarm import ActiveAlarm
-        from noc.fm.models.alarmclass import AlarmClass
+        from noc.models.activealarm import ActiveAlarm
+        from noc.models.alarmclass import AlarmClass
 
         today = dt.datetime.now()
         deadline = today - dt.timedelta(days=ttl)

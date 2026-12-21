@@ -121,7 +121,7 @@ class Command(BaseCommand):
         if object:
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.objects.get(name=object)
             if not mo:
@@ -135,7 +135,7 @@ class Command(BaseCommand):
             # Mock up tokenizer
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.mock_object(profile=profile)
         else:
@@ -161,7 +161,7 @@ class Command(BaseCommand):
                 cfg = f.read()
         if object:
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             connect()
             mo = ManagedObject.objects.get(name=object)
@@ -176,7 +176,7 @@ class Command(BaseCommand):
             # Mock up tokenizer
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.mock_object(profile=profile)
         else:
@@ -206,7 +206,7 @@ class Command(BaseCommand):
         if object:
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.objects.get(name=object)
             if not mo:
@@ -220,7 +220,7 @@ class Command(BaseCommand):
             # Mock up tokenizer
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.mock_object(profile=profile)
         else:
@@ -248,7 +248,7 @@ class Command(BaseCommand):
         if object:
             connect()
             # NOC modules
-            from noc.sa.models.managedobject import ManagedObject
+            from noc.models.managedobject import ManagedObject
 
             mo = ManagedObject.objects.get(name=object)
             if not mo:

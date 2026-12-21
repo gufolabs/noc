@@ -29,9 +29,9 @@ from noc.core.topology.constraint.upwards import UpwardsConstraint
 from noc.core.topology.constraint.vlan import VLANConstraint
 from noc.core.topology.goal.level import ManagedObjectLevelGoal
 from noc.core.topology.path import KSPFinder
-from noc.inv.models.interface import Interface
-from noc.inv.models.subinterface import SubInterface
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.subinterface import SubInterface
 
 from .base import BaseCard
 

@@ -6,9 +6,9 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.cm.models.confdbquery import ConfDBQuery
 from noc.core.confdb.engine.base import Engine
 from noc.core.i18n import t
+from noc.models.confdbquery import ConfDBQuery
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

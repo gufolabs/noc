@@ -1,15 +1,15 @@
 # ----------------------------------------------------------------------
 # OTNOSCMapper class
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # Python modules
 
 # NOC modules
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.object import Object
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.object import Object
 
 from ..controller.base import Endpoint
 from ..controller.otn_osc import OTNOSCController

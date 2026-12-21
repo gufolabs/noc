@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # objectds datasource
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ from collections.abc import AsyncIterable, Iterable
 from typing import Any
 
 # NOC modules
-from noc.inv.models.object import Object
+from noc.models.object import Object
 
 from .base import BaseDataSource, FieldInfo
 

@@ -30,8 +30,6 @@ from django.db.utils import IntegrityError
 from django.http import HttpRequest, HttpResponse
 
 # NOC modules
-from noc.aaa.models.modelprotectionprofile import ModelProtectionProfile
-from noc.aaa.models.permission import Permission
 from noc.core.adapters.base import (
     BooleanParameter,
     DictParameter,
@@ -51,9 +49,11 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.util import is_related_field
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.main.models.label import Label
 from noc.models import is_document
+from noc.models.label import Label
+from noc.models.modelprotectionprofile import ModelProtectionProfile
+from noc.models.permission import Permission
+from noc.models.resourcegroup import ResourceGroup
 
 from .api import api, view
 from .extapplication import ExtApplication
@@ -202,7 +202,7 @@ class ExtModelApplication(ExtApplication):
 
     def get_custom_fields(self):
         # NOC modules
-        from noc.main.models.customfield import CustomField
+        from noc.models.customfield import CustomField
 
         return list(CustomField.table_fields(self.model._meta.db_table))
 

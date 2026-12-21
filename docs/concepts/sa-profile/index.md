@@ -78,7 +78,7 @@ Interaction with NOC is based on calling profile scripts from other system compo
     from noc.core.mongo.connection import connect
 
     connect()
-    from noc.sa.models.managedobject import ManagedObject
+    from noc.models.managedobject import ManagedObject
 
     mo = ManagedObject.objects.get(name="<MONAME>")
     r = mo.scripts.get_version()

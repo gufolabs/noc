@@ -9,7 +9,7 @@
 import pytest
 
 # NOC modules
-from noc.inv.models.connectiontype import ConnectionType
+from noc.models.connectiontype import ConnectionType
 
 from .utils import CollectionTestHelper
 

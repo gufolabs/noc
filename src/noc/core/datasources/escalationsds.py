@@ -12,9 +12,9 @@ from collections.abc import AsyncIterable, Iterable
 from typing import NamedTuple
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.archivedalarm import ArchivedAlarm
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.activealarm import ActiveAlarm
+from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.managedobject import ManagedObject
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

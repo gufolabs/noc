@@ -13,7 +13,7 @@ from ldap3.core.exceptions import LDAPCommunicationError, LDAPServerPoolExhauste
 from ldap3.utils.conv import escape_filter_chars
 
 # NOC modules
-from noc.main.models.authldapdomain import AuthLDAPDomain
+from noc.models.authldapdomain import AuthLDAPDomain
 
 from .base import BaseAuthBackend
 

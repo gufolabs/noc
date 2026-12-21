@@ -6,8 +6,8 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.aaa.models.apikey import APIKey
 from noc.core.i18n import t
+from noc.models.apikey import APIKey
 from noc.services.web.base.extdocapplication import ExtDocApplication
 
 

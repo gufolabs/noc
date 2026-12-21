@@ -24,17 +24,17 @@ from noc.core.adapters.base import (
 )
 from noc.core.i18n import t
 from noc.core.middleware.tls import get_user
-from noc.core.models.inputsources import InputSource
-from noc.core.models.serviceinstanceconfig import InstanceType
 from noc.core.resource import from_resource
 from noc.core.validators import is_ipv4, is_mac, is_objectid
-from noc.inv.models.interface import Interface
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.inv.models.subinterface import SubInterface
-from noc.main.models.notificationgroup import NotificationGroup
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.service import Service
-from noc.sa.models.serviceinstance import ServiceInstance
+from noc.models.inputsources import InputSource
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.resourcegroup import ResourceGroup
+from noc.models.service import Service
+from noc.models.serviceinstance import ServiceInstance
+from noc.models.serviceinstanceconfig import InstanceType
+from noc.models.subinterface import SubInterface
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.caps import CapsApiMixin
 from noc.services.web.base.mixins.state import StateMixin

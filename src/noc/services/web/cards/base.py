@@ -18,7 +18,7 @@ from jinja2 import Environment, Template
 from noc.config import config
 from noc.core.i18n import t
 from noc.core.perf import metrics
-from noc.sa.models.useraccess import UserAccess
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.card import get_card_template_path
 
 
@@ -210,12 +210,12 @@ class BaseCard:
         r = []
         if "subscriber" in s:
             # NOC modules
-            from noc.crm.models.subscriberprofile import SubscriberProfile
+            from noc.models.subscriberprofile import SubscriberProfile
 
             r.append(get_summary(s["subscriber"], SubscriberProfile))
         if "service" in s:
             # NOC modules
-            from noc.sa.models.serviceprofile import ServiceProfile
+            from noc.models.serviceprofile import ServiceProfile
 
             r.append(get_summary(s["service"], ServiceProfile))
         if s.get("fresh_alarms"):
@@ -231,7 +231,7 @@ class BaseCard:
         Returns managed object location
         """
         # NOC modules
-        from noc.inv.models.object import Object
+        from noc.models.object import Object
 
         if isinstance(object, dict) and "container" in object:
             container = Object.get_by_id(object["container"]) if object["container"] else None

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # OTNOMSCotrollerclass
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -14,10 +14,10 @@ from typing import Any
 from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.constraint.wave import LambdaConstraint
 from noc.core.runner.models.jobreq import JobRequest
-from noc.inv.models.channel import Channel
-from noc.inv.models.endpoint import ConstraintItem
-from noc.inv.models.endpoint import Endpoint as DBEndpoint
-from noc.inv.models.object import Object
+from noc.models.channel import Channel
+from noc.models.endpoint import ConstraintItem
+from noc.models.endpoint import Endpoint as DBEndpoint
+from noc.models.object import Object
 
 from ..profile.channel import ProfileChannelController
 from .base import BaseController, Endpoint, PathItem

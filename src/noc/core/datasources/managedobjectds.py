@@ -26,21 +26,21 @@ from noc.core.diagnostic.hub import (
     SYSLOG_DIAG,
 )
 from noc.core.diagnostic.types import DiagnosticState
-from noc.core.models.valuetype import ValueType
 from noc.core.validators import is_objectid
-from noc.inv.models.capability import Capability
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.firmware import Firmware
-from noc.inv.models.networksegment import NetworkSegment
-from noc.inv.models.object import Object
-from noc.inv.models.platform import Platform
-from noc.inv.models.vendor import Vendor
-from noc.main.models.pool import Pool
-from noc.main.models.remotesystem import RemoteSystem
-from noc.models_spike.project import Project
-from noc.sa.models.authprofile import AuthProfile
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.authprofile import AuthProfile
+from noc.models.capability import Capability
+from noc.models.discoveryid import DiscoveryID
+from noc.models.firmware import Firmware
+from noc.models.managedobject import ManagedObject
+from noc.models.networksegment import NetworkSegment
+from noc.models.object import Object
+from noc.models.platform import Platform
+from noc.models.pool import Pool
+from noc.models.profile import Profile
+from noc.models.project import Project
+from noc.models.remotesystem import RemoteSystem
+from noc.models.valuetype import ValueType
+from noc.models.vendor import Vendor
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo, caps_dtype_map
 
@@ -368,7 +368,7 @@ class ManagedObjectDS(BaseDataSource):
     @staticmethod
     def get_filter(filters: dict[str, Any]) -> dict[str, Any]:
         # NOC modules
-        from noc.inv.models.resourcegroup import ResourceGroup
+        from noc.models.resourcegroup import ResourceGroup
 
         r = {}
         if "pool" in filters:

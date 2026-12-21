@@ -19,8 +19,8 @@ from noc.core.adapters.base import (
 )
 from noc.core.i18n import t
 from noc.core.vpn import get_vpn_id
-from noc.ip.models.vrf import VRF
-from noc.ip.models.vrfgroup import VRFGroup
+from noc.models.vrf import VRF
+from noc.models.vrfgroup import VRFGroup
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.mixins.state import StateMixin
 

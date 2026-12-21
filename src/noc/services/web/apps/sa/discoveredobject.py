@@ -18,12 +18,12 @@ from noc.core.adapters.base import (
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.core.validators import is_ipv4_prefix
-from noc.main.models.modeltemplate import ModelTemplate
-from noc.sa.models.discoveredobject import CheckStatus, DataItem, DiscoveredObject
+from noc.models.discoveredobject import CheckStatus, DataItem, DiscoveredObject
+from noc.models.modeltemplate import ModelTemplate
+from noc.models.transition import Transition
+from noc.models.workflow import Workflow
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 from noc.services.web.base.mixins.state import StateMixin
-from noc.wf.models.transition import Transition
-from noc.wf.models.workflow import Workflow
 
 
 class DiscoveredObjectApplication(StateMixin, ExtDocApplication):

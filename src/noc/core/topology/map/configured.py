@@ -17,13 +17,13 @@ from bson import ObjectId
 from noc.core.i18n import t
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.types import BackgroundImage, Layout, MapItem, MapMeta, PathItem
-from noc.inv.models.configuredmap import ConfiguredMap
-from noc.inv.models.cpe import CPE
-from noc.inv.models.interface import Interface
-from noc.inv.models.link import Link
-from noc.inv.models.object import Object
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.configuredmap import ConfiguredMap
+from noc.models.cpe import CPE
+from noc.models.interface import Interface
+from noc.models.link import Link
+from noc.models.managedobject import ManagedObject
+from noc.models.object import Object
+from noc.models.resourcegroup import ResourceGroup
 
 
 class ConfiguredTopology(TopologyBase):

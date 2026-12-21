@@ -6,8 +6,8 @@ Tests of Object.get_path().
 from typing import Any, cast
 
 # NOC modules
-from noc.inv.models.object import Object, _path_cache
-from noc.inv.models.objectmodel import ObjectModel
+from noc.models.object import Object, _path_cache
+from noc.models.objectmodel import ObjectModel
 from tests.database import DatabaseInfo
 
 

@@ -15,7 +15,7 @@ from django.http import HttpRequest
 # NOC modules
 from noc.core.i18n import t
 from noc.core.profile.loader import loader as profile_loader
-from noc.fm.models.eventclassificationrule import EventClassificationRule
+from noc.models.eventclassificationrule import EventClassificationRule
 from noc.services.web.base.simplereport import SectionRow, SimpleReport
 
 

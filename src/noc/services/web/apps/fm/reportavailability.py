@@ -17,14 +17,14 @@ from pymongo import ReadPreference
 # NOC modules
 from noc.core.i18n import t
 from noc.core.mongo.connection import get_db
-from noc.fm.models.outage import Outage
-from noc.fm.models.reboot import Reboot
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interfaceprofile import InterfaceProfile
-from noc.sa.models.administrativedomain import AdministrativeDomain
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
-from noc.sa.models.useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interfaceprofile import InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.outage import Outage
+from noc.models.profile import Profile
+from noc.models.reboot import Reboot
+from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SectionRow, SimpleReport
 
 

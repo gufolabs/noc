@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Unclassified Trap OIDs Report
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -16,8 +16,8 @@ from noc.core.clickhouse.connect import connection
 from noc.core.reporter.band import Band
 from noc.core.reporter.reportsource import ReportSource
 from noc.core.reporter.types import BandFormat, ColumnFormat
-from noc.fm.models.eventclass import EventClass
-from noc.fm.models.mib import MIB
+from noc.models.eventclass import EventClass
+from noc.models.mib import MIB
 
 SQL = """
     SELECT snmp_trap_oid, count() as cnt

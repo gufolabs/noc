@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ResourceGroup REST API
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@
 from fastapi import APIRouter
 
 # NOC modules
-from noc.inv.models.resourcegroup import ResourceGroup
+from noc.models.resourcegroup import ResourceGroup
 
 from ..models.resourcegroup import DefaultResourceGroupItem, FormResourceGroupItem
 from ..utils.ref import get_reference, get_reference_label

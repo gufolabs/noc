@@ -22,7 +22,7 @@ import orjson
 from noc.config import config
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.fm.models.mib import MIB
+from noc.models.mib import MIB
 
 
 class Command(BaseCommand):

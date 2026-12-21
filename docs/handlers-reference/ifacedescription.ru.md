@@ -27,9 +27,9 @@ import re
 import logging
 
 # NOC modules
-from noc.inv.models.discoveryid import DiscoveryID
-from noc.inv.models.interface import Interface
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.discoveryid import DiscoveryID
+from noc.models.interface import Interface
+from noc.models.managedobject import ManagedObject
 
 logger = logging.getLogger()
 

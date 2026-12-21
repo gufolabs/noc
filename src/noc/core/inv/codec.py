@@ -15,9 +15,9 @@ from bson import ObjectId
 from pydantic import BaseModel, Field
 
 # NOC modules
-from noc.inv.models.object import Object, ObjectAttr, ObjectConnectionData
-from noc.inv.models.objectconnection import ObjectConnection, ObjectConnectionItem
-from noc.inv.models.objectmodel import Crossing, ObjectModel
+from noc.models.object import Object, ObjectAttr, ObjectConnectionData
+from noc.models.objectconnection import ObjectConnection, ObjectConnectionItem
+from noc.models.objectmodel import Crossing, ObjectModel
 
 from .result import Result
 

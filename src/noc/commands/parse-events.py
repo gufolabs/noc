@@ -21,10 +21,10 @@ from noc.core.mongo.connection import connect
 from noc.core.perf import metrics
 from noc.core.profile.loader import loader as profile_loader
 from noc.core.text import format_table
-from noc.fm.models.activeevent import ActiveEvent
-from noc.fm.models.mib import MIB
-from noc.sa.models.managedobject import ManagedObject
-from noc.sa.models.profile import Profile
+from noc.models.activeevent import ActiveEvent
+from noc.models.managedobject import ManagedObject
+from noc.models.mib import MIB
+from noc.models.profile import Profile
 from noc.services.classifier.ruleset import RuleSet
 
 

@@ -6,8 +6,8 @@
 # ---------------------------------------------------------------------
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.i18n import t
+from noc.models.user import User
 
 from .base import BaseAuthBackend
 

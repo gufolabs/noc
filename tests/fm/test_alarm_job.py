@@ -10,12 +10,12 @@ import orjson
 import pytest
 
 # NOC modules
-from noc.aaa.models.user import User
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig, AlarmActionRequest
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.fm.models.ttsystem import TTSystem
-from noc.main.models.notificationgroup import NotificationGroup
+from noc.models.activealarm import ActiveAlarm
+from noc.models.notificationgroup import NotificationGroup
+from noc.models.ttsystem import TTSystem
+from noc.models.user import User
 from noc.services.correlator.alarmjob import AlarmJob
 
 from .utils import get_alarm_mock, get_notification_group_mock, get_tt_system_mock

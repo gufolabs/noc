@@ -14,9 +14,9 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.text import list_to_ranges
-from noc.inv.models.interface import Interface, InterfaceProfile
-from noc.inv.models.resourcegroup import ResourceGroup
-from noc.sa.models.managedobject import ManagedObject
+from noc.models.interface import Interface, InterfaceProfile
+from noc.models.managedobject import ManagedObject
+from noc.models.resourcegroup import ResourceGroup
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo
 

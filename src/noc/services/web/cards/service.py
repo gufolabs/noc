@@ -10,9 +10,9 @@ import datetime as dt
 import operator
 
 # NOC modules
-from noc.fm.models.activealarm import ActiveAlarm
-from noc.maintenance.models.maintenance import Maintenance
-from noc.sa.models.service import Service
+from noc.models.activealarm import ActiveAlarm
+from noc.models.maintenance import Maintenance
+from noc.models.service import Service
 
 from .base import BaseCard
 
