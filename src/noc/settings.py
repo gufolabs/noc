@@ -116,9 +116,7 @@ INSTALLED_APPS = [
     "noc.aaa",
     "noc.main",
     "noc.project",
-    "noc.wf",
     "noc.gis",
-    "noc.crm",
     "noc.inv",
     "noc.sa",
     "noc.fm",
@@ -129,11 +127,8 @@ INSTALLED_APPS = [
     "noc.dns",
     "noc.peer",
     "noc.kb",
-    "noc.maintenance",
     "noc.support",
     "noc.bi",
-    "noc.sla",
-    "noc.phone",
 ]
 
 FORCE_SCRIPT_NAME = ""
