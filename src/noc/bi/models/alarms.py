@@ -34,9 +34,8 @@ from noc.core.clickhouse.fields import (
     UInt32Field,
 )
 from noc.core.clickhouse.model import Model, NestedModel
-
-from .administrativedomain import AdministrativeDomain as AdministrativeDomainM
-from .useraccess import UserAccess
+from noc.models.administrativedomain import AdministrativeDomain as AdministrativeDomainM
+from noc.models.useraccess import UserAccess
 
 
 class Services(NestedModel):

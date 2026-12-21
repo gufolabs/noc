@@ -334,8 +334,8 @@ _MODELS = {
     "sla.SLAProfile": "noc.models.slaprofile.SLAProfile",
     "sla.SLAProbe": "noc.models.slaprobe.SLAProbe",
     # bi models
-    "bi.DashboardLayout": "noc.models.dashboardlayout.DashboardLayout",
-    "bi.Dashboard": "noc.models.dashboard.Dashboard",
+    "bi.DashboardLayout": "noc.bi.models.dashboardlayout.DashboardLayout",
+    "bi.Dashboard": "noc.bi.models.dashboard.Dashboard",
     # phone models
     "phone.DialPlan": "noc.models.dialplan.DialPlan",
     "phone.NumberCategory": "noc.models.numbercategory.NumberCategory",

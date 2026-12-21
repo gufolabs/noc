@@ -15,6 +15,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.bi.macdb import MACDB
+from noc.bi.models.mac import MAC as MACHISTORY
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
 from noc.core.clickhouse.connect import connection
@@ -22,7 +23,6 @@ from noc.core.i18n import t
 from noc.core.mac import MAC
 from noc.core.validators import is_mac
 from noc.models.interfaceprofile import InterfaceProfile
-from noc.models.mac import MAC as MACHISTORY
 from noc.models.managedobject import ManagedObject
 from noc.models.pool import Pool
 from noc.services.web.base.extdocapplication import ExtApplication, api

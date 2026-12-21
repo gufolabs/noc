@@ -15,6 +15,7 @@ from mongoengine.queryset.visitor import Q
 from pymongo import ReadPreference
 
 # NOC modules
+from noc.bi.models.managedobjects import ManagedObject as ManagedObjectBI
 from noc.core.clickhouse.connect import connection
 from noc.core.etl.bi.stream import Stream
 from noc.core.text import ch_escape
@@ -22,7 +23,6 @@ from noc.models.discoveryid import DiscoveryID
 from noc.models.interface import Interface
 from noc.models.link import Link
 from noc.models.managedobject import ManagedObject
-from noc.models.managedobjects import ManagedObject as ManagedObjectBI
 from noc.models.outage import Outage
 from noc.models.reboot import Reboot
 from noc.models.servicesummary import ServiceSummary

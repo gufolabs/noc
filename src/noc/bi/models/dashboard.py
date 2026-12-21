@@ -28,9 +28,8 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-from .group import Group
-from .user import User
+from noc.models.group import Group
+from noc.models.user import User
 
 DAL_NONE = -1
 DAL_RO = 0

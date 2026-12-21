@@ -9,11 +9,11 @@
 import datetime as dt
 
 # NOC modules
+from noc.bi.models.alarms import Alarms
 from noc.config import config
 from noc.core.dateutils import hits_in_range
 from noc.core.etl.bi.stream import Stream
 from noc.models.alarmclass import AlarmClass
-from noc.models.alarms import Alarms
 from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.managedobject import ManagedObject
 from noc.models.reboot import Reboot

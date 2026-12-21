@@ -12,8 +12,8 @@ from typing import Any, cast
 import pytest
 
 # NOC modules
+from noc.bi.models.alarms import Alarms
 from noc.core.clickhouse.fields import BaseField
-from noc.models.alarms import Alarms
 
 MODEL = Alarms
 

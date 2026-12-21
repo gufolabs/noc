@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------------
-# Reboots model
+# Outages model
 # ----------------------------------------------------------------------
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
@@ -7,71 +7,44 @@
 
 # NOC modules
 from noc.core.bi.dictionaries.administrativedomain import AdministrativeDomain
-from noc.core.bi.dictionaries.container import Container
 from noc.core.bi.dictionaries.managedobject import ManagedObject
-from noc.core.bi.dictionaries.networksegment import NetworkSegment
-from noc.core.bi.dictionaries.objectprofile import ObjectProfile
-from noc.core.bi.dictionaries.platform import Platform
-from noc.core.bi.dictionaries.pool import Pool
-from noc.core.bi.dictionaries.profile import Profile
-from noc.core.bi.dictionaries.vendor import Vendor
-from noc.core.bi.dictionaries.version import Version
 from noc.core.clickhouse.engines import MergeTree
 from noc.core.clickhouse.fields import (
+    BooleanField,
     DateField,
     DateTimeField,
-    Float64Field,
-    IPv4Field,
     ReferenceField,
 )
 from noc.core.clickhouse.model import Model
+from noc.models.administrativedomain import AdministrativeDomain as AdministrativeDomainM
+from noc.models.useraccess import UserAccess
 
-from .administrativedomain import AdministrativeDomain as AdministrativeDomainM
-from .useraccess import UserAccess
 
-
-class Reboots(Model):
+class Outages(Model):
     """
     Attributes:
         date: Date
-        ts: Created
-        last: Last register
+        ts: Register
         managed_object: Object Name
-        pool: Pool Name
-        ip: IP Address
-        profile: Profile
-        object_profile: Object Profile
-        vendor: Vendor Name
-        platform: Platform
-        version: Version
+        start: Start Outage
+        stop: End Outage
+        final_register: End Outage Register
         administrative_domain: Admin. Domain
-        segment: Network Segment
-        container: Container
-        x: Longitude
-        y: Latitude
     """
 
     class Meta:
-        db_table = "reboots"
-        engine = MergeTree("date", ("ts", "managed_object"), primary_keys=("ts", "managed_object"))
+        db_table = "outages"
+        engine = MergeTree(
+            "date", ("start", "managed_object"), primary_keys=("start", "managed_object")
+        )
 
     date = DateField()
     ts = DateTimeField()
-    last = DateTimeField()
     managed_object = ReferenceField(ManagedObject)
-    pool = ReferenceField(Pool)
-    ip = IPv4Field()
-    profile = ReferenceField(Profile)
-    object_profile = ReferenceField(ObjectProfile)
-    vendor = ReferenceField(Vendor)
-    platform = ReferenceField(Platform)
-    version = ReferenceField(Version)
+    start = DateTimeField()
+    stop = DateTimeField()  # None for active outages
+    final_register = BooleanField()
     administrative_domain = ReferenceField(AdministrativeDomain)
-    segment = ReferenceField(NetworkSegment)
-    container = ReferenceField(Container)
-    # Coordinates
-    x = Float64Field()
-    y = Float64Field()
 
     @classmethod
     def transform_query(cls, query, user):
