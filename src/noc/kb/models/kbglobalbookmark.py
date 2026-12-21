@@ -10,10 +10,11 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.kb.models.kbentry import KBEntry
 
 
-class KBGlobalBookmark(NOCModel):
+class KBGlobalBookmark(ModelIdMixin, NOCModel):
     """
     Global Bookmarks
     @todo: Replace with boolean flag in KBEntry
@@ -25,6 +26,8 @@ class KBGlobalBookmark(NOCModel):
     class Meta:
         app_label = "kb"
         db_table = "kb_kbglobalbookmark"
+
+    _model_id = "kb.KBGlobalBookmark"
 
     kb_entry = models.ForeignKey(KBEntry, unique=True, on_delete=models.CASCADE)
 

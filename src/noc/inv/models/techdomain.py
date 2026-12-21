@@ -29,6 +29,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -48,7 +49,9 @@ class DiscriminatorItem(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.Channel", "tech_domain")])
-class TechDomain(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class TechDomain(
+    ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     Technological Domain.
 
@@ -81,6 +84,7 @@ class TechDomain(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "inv.TechDomain"
 
     _json_collection = CollectionConfig(
         name="inv.techdomains",

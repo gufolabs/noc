@@ -20,6 +20,7 @@ from mongoengine.fields import BooleanField, DictField, EmbeddedDocumentListFiel
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
 from noc.fm.models.alarmclass import AlarmClass
@@ -44,8 +45,9 @@ class ObjectValidationRule(EmbeddedDocument):
 
 
 @on_delete_check(check=[("sa.ManagedObjectProfile", "object_validation_policy")])
-class ObjectValidationPolicy(DocumentByIdMixin, Document):
+class ObjectValidationPolicy(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "objectvalidationpolicies", "strict": False, "auto_create_index": False}
+    _model_id = "cm.ObjectValidationPolicy"
 
     name = StringField(unique=True, required=True)
     description = StringField()

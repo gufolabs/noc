@@ -27,6 +27,7 @@ from mongoengine.queryset.visitor import Q
 
 # NOC modules
 from noc.config import config
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.base import loader as t_loader
 from noc.core.topology.types import Layout, TopologyNodeType
@@ -69,13 +70,14 @@ class LinkSettings(EmbeddedDocument):
         return f"{self.type}:{self.id}"
 
 
-class MapSettings(Document):
+class MapSettings(ModelIdMixin, Document):
     meta = {
         "collection": "mapsettings",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ["gen_type", "gen_id"], "unique": True}],
     }
+    _model_id = "inv.MapSettings"
 
     # Generator type
     gen_type = StringField()

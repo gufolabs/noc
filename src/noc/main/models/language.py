@@ -11,6 +11,7 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(
@@ -19,7 +20,7 @@ from noc.core.model.decorator import on_delete_check
         ("kb.KBEntryTemplate", "language"),
     ]
 )
-class Language(NOCModel):
+class Language(ModelIdMixin, NOCModel):
     """
     Language
 
@@ -33,6 +34,8 @@ class Language(NOCModel):
         app_label = "main"
         db_table = "main_language"
         ordering = ["name"]
+
+    _model_id = "main.Language"
 
     name = models.CharField(max_length=32, unique=True)
     native_name = models.CharField(max_length=32)

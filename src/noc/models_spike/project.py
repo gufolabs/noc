@@ -17,6 +17,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.topology.types import ShapeOverlayForm, ShapeOverlayPosition
 from noc.main.models.glyph import Glyph
 from noc.main.models.remotesystem import RemoteSystem
@@ -43,7 +44,7 @@ from noc.main.models.remotesystem import RemoteSystem
         ("vc.VLAN", "project"),
     ]
 )
-class Project(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class Project(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Projects are used to track investment projects expenses and profits
 
@@ -58,6 +59,8 @@ class Project(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     class Meta:
         app_label = "project"
         db_table = "project_project"
+
+    _model_id = "project.Project"
 
     code = models.CharField(max_length=256, unique=True)
     name = models.CharField(max_length=256)

@@ -18,13 +18,14 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
 from noc.core.model.fields import INETField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # Third-party modules modules
 
 
 @on_init
 @change
-class DNSServer(ModelByIdMixin, NOCModel):
+class DNSServer(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     DNS Server is an database object representing real DNS server.
     Args:
@@ -41,6 +42,8 @@ class DNSServer(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "dns_dnsserver"
         app_label = "dns"
+
+    _model_id = "dns.DNSServer"
 
     name = models.CharField(max_length=64, unique=True)
     ip = INETField(null=True, blank=True)

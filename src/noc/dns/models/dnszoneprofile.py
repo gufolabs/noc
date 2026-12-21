@@ -18,6 +18,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.notificationgroup import NotificationGroup
 
 from .dnsserver import DNSServer
@@ -26,7 +27,7 @@ from .dnsserver import DNSServer
 @on_init
 @change
 @on_delete_check(check=[("dns.DNSZone", "profile")])
-class DNSZoneProfile(ModelByNameMixin, ModelByIdMixin, NOCModel):
+class DNSZoneProfile(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     DNS Zone profile is a set of common parameters, shared between zones.
 
@@ -47,6 +48,8 @@ class DNSZoneProfile(ModelByNameMixin, ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "dns_dnszoneprofile"
         app_label = "dns"
+
+    _model_id = "dns.DNSZoneProfile"
 
     name = models.CharField(max_length=32, unique=True)
     masters = models.ManyToManyField(DNSServer, related_name="masters", blank=True)

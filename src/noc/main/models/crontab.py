@@ -17,13 +17,15 @@ from mongoengine.fields import BooleanField, StringField
 # NOC modules
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.scheduler import Scheduler
 
 
 @on_save
 @on_delete
-class CronTab(Document):
+class CronTab(ModelIdMixin, Document):
     meta = {"collection": "crontabs", "strict": False, "auto_create_index": False}
+    _model_id = "main.CronTab"
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)

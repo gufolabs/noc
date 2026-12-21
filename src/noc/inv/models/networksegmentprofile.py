@@ -24,6 +24,7 @@ from mongoengine.fields import (
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.style import Style
@@ -173,8 +174,9 @@ class BioCollisionPolicy(EmbeddedDocument):
     ]
 )
 @on_save
-class NetworkSegmentProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class NetworkSegmentProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "networksegmentprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "inv.NetworkSegmentProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField(required=False)

@@ -27,6 +27,7 @@ from noc.core.clickhouse.error import ClickhouseError
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.main.models.label import Label
@@ -116,7 +117,8 @@ class LabelItem(EmbeddedDocument):
 
 @on_delete_check(check=[("pm.MetricType", "scope"), ("main.MetricStream", "scope")])
 @on_save
-class MetricScope(DocumentByIdMixin, Document):
+class MetricScope(ModelIdMixin, DocumentByIdMixin, Document):
+    _model_id = "pm.MetricScope"
     _id_cache_maxsize: ClassVar[int] = 30
     _id_cache_ttl: ClassVar[int] = 300
     meta = {

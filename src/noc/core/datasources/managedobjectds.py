@@ -37,7 +37,7 @@ from noc.inv.models.platform import Platform
 from noc.inv.models.vendor import Vendor
 from noc.main.models.pool import Pool
 from noc.main.models.remotesystem import RemoteSystem
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.authprofile import AuthProfile
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.profile import Profile

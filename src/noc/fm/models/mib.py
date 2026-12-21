@@ -25,6 +25,7 @@ from noc.core.escape import fm_escape, fm_unescape
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.snmp.util import render_tc
 from noc.core.validators import is_oid
 
@@ -45,8 +46,9 @@ DEFAULT_PREFERENCE = 999_999
 
 
 @on_delete_check(check=[("fm.MIBData", "mib")])
-class MIB(DocumentByNameMixin, DocumentByIdMixin, Document):
+class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "mibs", "strict": False, "auto_create_index": False}
+    _model_id = "fm.MIB"
     name = StringField(required=True, unique=True)
     description = StringField(required=False)
     last_updated = DateTimeField(required=True)

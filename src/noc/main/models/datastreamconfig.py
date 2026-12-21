@@ -19,6 +19,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.handler import Handler
 
@@ -33,8 +34,9 @@ class DSFormat(EmbeddedDocument):
         return self.name
 
 
-class DataStreamConfig(DocumentByNameMixin, DocumentByIdMixin, Document):
+class DataStreamConfig(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "datastreamconfigs", "strict": False, "auto_create_index": False}
+    _model_id = "main.DataStreamConfig"
 
     name = StringField(unique=True, required=True)
     formats = EmbeddedDocumentListField(DSFormat)

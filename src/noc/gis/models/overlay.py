@@ -13,9 +13,13 @@ import inspect
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, DictField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class Overlay(Document):
+
+class Overlay(ModelIdMixin, Document):
     meta = {"collection": "overlays", "strict": False, "auto_create_index": False}
+    _model_id = "gis.Overlay"
 
     name = StringField(required=True)
     gate_id = StringField(unique=True)

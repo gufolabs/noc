@@ -22,9 +22,10 @@ from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.managedobject import ManagedObject
 from noc.vc.models.l2domain import L2Domain
 from noc.vc.models.vlan import VLAN
@@ -43,7 +44,7 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 @on_delete
 @Label.model
 @change(audit=False)
-class SubInterface(DocumentByIdMixin, Document):
+class SubInterface(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "subinterfaces",
         "strict": False,
@@ -62,6 +63,7 @@ class SubInterface(DocumentByIdMixin, Document):
             "effective_labels",
         ],
     }
+    _model_id = "inv.SubInterface"
     interface = PlainReferenceField(Interface)
     managed_object = ForeignKeyField(ManagedObject)
     forwarding_instance = PlainReferenceField(ForwardingInstance, required=False)

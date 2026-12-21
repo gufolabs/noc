@@ -16,6 +16,7 @@ from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, FloatField, IntField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.service.loader import get_service
 from noc.sa.models.managedobject import ManagedObject
 
@@ -24,13 +25,14 @@ from .reboot import Reboot
 logger = logging.getLogger(__name__)
 
 
-class Uptime(Document):
+class Uptime(ModelIdMixin, Document):
     meta = {
         "collection": "uptimes",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("object", "stop")],
     }
+    _model_id = "fm.Uptime"
 
     object = IntField()
     start = DateTimeField()

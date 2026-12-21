@@ -25,9 +25,10 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 
 from .asprofile import ASProfile
 from .maintainer import Maintainer
@@ -43,7 +44,7 @@ id_lock = Lock()
     check=[("peer.Peer", "local_asn"), ("peer.PeeringPoint", "local_as"), ("ip.Prefix", "asn")]
 )
 @on_save
-class AS(ModelByIdMixin, NOCModel):
+class AS(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         asn: ASN
@@ -63,6 +64,8 @@ class AS(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "peer_as"
         app_label = "peer"
+
+    _model_id = "peer.AS"
 
     asn = models.BigIntegerField(unique=True)
     # as-name RPSL Field

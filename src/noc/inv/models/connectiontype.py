@@ -28,6 +28,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -71,10 +72,12 @@ class ModelAttr(EmbeddedDocument):
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])
-class ConnectionType(DocumentByNameMixin, DocumentByIdMixin, Document):
+class ConnectionType(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _model_id = "inv.ConnectionType"
 
     _name_cache_maxsize: ClassVar[int] = 1000
 

@@ -33,6 +33,7 @@ from noc.core.matcher import build_matcher
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.handler import Handler
 from noc.main.models.label import Label
@@ -183,13 +184,16 @@ class Action(EmbeddedDocument):
 
 
 @change
-class AlarmRule(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AlarmRule(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     meta = {
         "collection": "alarmrules",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["match.labels", ("match.alarm_class", "match.labels")],
     }
+    _model_id = "fm.AlarmRule"
 
     name = StringField(unique=True, required=True)
     description = StringField()

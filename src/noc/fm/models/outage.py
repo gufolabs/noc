@@ -12,14 +12,18 @@ import datetime as dt
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, IntField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class Outage(Document):
+
+class Outage(ModelIdMixin, Document):
     meta = {
         "collection": "outages",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object", ("object", "-start")],
     }
+    _model_id = "fm.Outage"
 
     object = IntField()
     start = DateTimeField()

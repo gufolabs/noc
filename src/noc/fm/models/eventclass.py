@@ -38,6 +38,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.valuetype import ValueType
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -172,7 +173,9 @@ class EventPlugin(EmbeddedDocument):
         ("fm.ActiveEvent", "event_class"),
     ]
 )
-class EventClass(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class EventClass(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     Event class
     """
@@ -182,6 +185,7 @@ class EventClass(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "fm.EventClass"
 
     _json_collection = CollectionConfig(
         name="fm.eventclasses",

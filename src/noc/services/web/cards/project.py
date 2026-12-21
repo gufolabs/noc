@@ -14,12 +14,12 @@ from noc.inv.models.subinterface import SubInterface
 from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
+from noc.models_spike.project import Project
 from noc.peer.models.asn import AS
 from noc.peer.models.asset import ASSet
 from noc.peer.models.peer import Peer
 from noc.phone.models.phonenumber import PhoneNumber
 from noc.phone.models.phonerange import PhoneRange
-from noc.project.models.project import Project
 from noc.sa.models.managedobject import ManagedObject
 from noc.vc.models.vlan import VLAN
 from noc.vc.models.vpn import VPN

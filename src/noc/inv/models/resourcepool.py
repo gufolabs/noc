@@ -28,6 +28,7 @@ from noc.core.lock.base import get_locked_items
 from noc.core.lock.distributed import DistributedLock
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.perf import metrics
 from noc.models import get_model
 
@@ -45,7 +46,7 @@ def get_api_code_default():
 
 
 @on_delete_check(check=[("vc.L2Domain", "pools.pool"), ("vc.L2DomainProfile", "pools.pool")])
-class ResourcePool(DocumentByIdMixin, Document):
+class ResourcePool(ModelIdMixin, DocumentByIdMixin, Document):
     """
     ResourcePool
 
@@ -58,6 +59,7 @@ class ResourcePool(DocumentByIdMixin, Document):
         "auto_create_index": False,
         "indexes": [{"fields": ["type", "api_code"], "unique": True}],
     }
+    _model_id = "inv.ResourcePool"
 
     # Poole name
     name = StringField(unique=True, required=True)

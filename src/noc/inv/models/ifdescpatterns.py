@@ -23,6 +23,7 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 re_lock = Lock()
 
@@ -41,12 +42,13 @@ class IfDescPatternRule(EmbeddedDocument):
         ("inv.InterfaceProfile", "ifdesc_patterns"),
     ]
 )
-class IfDescPatterns(DocumentByIdMixin, Document):
+class IfDescPatterns(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "ifdescpatterns",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "inv.IfDescPatterns"
     name = StringField(unique=True, required=True)
     description = StringField()
     resolve_remote_port_by_object = BooleanField(default=False)

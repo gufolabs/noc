@@ -14,6 +14,7 @@ from mongoengine.fields import DateTimeField, IntField, StringField
 
 # NOC modules
 from noc.core.mac import MAC
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.sa.models.managedobject import ManagedObject
 
@@ -21,7 +22,7 @@ from .interface import Interface
 from .maclog import MACLog
 
 
-class MACDB(Document):
+class MACDB(ModelIdMixin, Document):
     """
     Customer MAC address database
     """
@@ -32,6 +33,7 @@ class MACDB(Document):
         "auto_create_index": False,
         "indexes": ["mac", "interface"],
     }
+    _model_id = "inv.MACDB"
     # Todo: Add Validation
     mac = StringField()
     vlan = IntField()

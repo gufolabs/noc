@@ -17,6 +17,7 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.label import Label
 
 from .dnszone import DNSZone
@@ -25,7 +26,7 @@ from .dnszone import DNSZone
 @Label.model
 @on_init
 @change
-class DNSZoneRecord(ModelByIdMixin, NOCModel):
+class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Zone RRs
 
@@ -41,6 +42,8 @@ class DNSZoneRecord(ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "dns_dnszonerecord"
         app_label = "dns"
+
+    _model_id = "dns.DNSZoneRecord"
 
     zone: DNSZone = models.ForeignKey(DNSZone, on_delete=models.CASCADE)
     name = models.CharField(max_length=64, blank=True, null=True)

@@ -18,18 +18,20 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.fm.enum import EventSource
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 DATASTREAM_RULE_PREFIX = "ignore_pattern"
 
 
 @change
-class IgnorePattern(DocumentByIdMixin, Document):
+class IgnorePattern(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "ignorepatterns",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ("source", "pattern"), "unique": True}],
     }
+    _model_id = "fm.IgnorePattern"
 
     source: EventSource = EnumField(EventSource, default=EventSource.SYSLOG)
     pattern: str = StringField(required=True)

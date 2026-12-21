@@ -9,13 +9,17 @@
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class WhoisOriginRoute(Document):
+
+class WhoisOriginRoute(ModelIdMixin, Document):
     """
     origin -> route
     """
 
     meta = {"collection": "route", "strict": False, "auto_create_index": False}
+    _model_id = "peer.WhoisOriginRoute"
 
     origin = StringField(primary_key=True)
     routes = ListField(StringField())

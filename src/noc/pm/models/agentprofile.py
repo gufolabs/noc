@@ -21,6 +21,7 @@ from mongoengine.fields import BooleanField, IntField, StringField
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.wf.models.workflow import Workflow
 
@@ -28,8 +29,9 @@ id_lock = Lock()
 
 
 @on_delete_check(check=[("pm.Agent", "profile")])
-class AgentProfile(DocumentByIdMixin, Document):
+class AgentProfile(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "agentprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "pm.AgentProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

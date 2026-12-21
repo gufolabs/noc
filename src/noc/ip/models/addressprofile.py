@@ -23,6 +23,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
@@ -46,8 +47,11 @@ id_lock = Lock()
         ("sa.ManagedObjectProfile", "address_profile_confdb"),
     ]
 )
-class AddressProfile(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AddressProfile(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     meta = {"collection": "addressprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "ip.AddressProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

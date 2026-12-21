@@ -9,8 +9,11 @@
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, IntField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class MACLog(Document):
+
+class MACLog(ModelIdMixin, Document):
     """
     Customer MAC address changes
     """
@@ -21,6 +24,7 @@ class MACLog(Document):
         "auto_create_index": False,
         "indexes": ["mac", "-timestamp"],
     }
+    _model_id = "inv.MACLog"
     # Todo: Add Validation
     timestamp = DateTimeField()
     mac = StringField()

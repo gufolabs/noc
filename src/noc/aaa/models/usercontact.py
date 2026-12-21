@@ -10,13 +10,14 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES
 from noc.main.models.timepattern import TimePattern
 
 from .user import User
 
 
-class UserContact(NOCModel):
+class UserContact(ModelIdMixin, NOCModel):
     """
     Attributes:
         notification_method: Method
@@ -29,6 +30,8 @@ class UserContact(NOCModel):
         unique_together = [("user", "time_pattern", "notification_method", "params")]
         app_label = "aaa"
         db_table = "aaa_usercontact"
+
+    _model_id = "aaa.UserContact"
 
     user: User = models.ForeignKey(User, on_delete=models.CASCADE)
     time_pattern = models.ForeignKey(TimePattern, on_delete=models.CASCADE)

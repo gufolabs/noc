@@ -36,6 +36,7 @@ from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.topology.types import ShapeOverlay, TopologyNode, TopologyNodeType
@@ -80,7 +81,7 @@ class ControllerItem(EmbeddedDocument):
 @workflow
 @Label.model
 @on_delete_check(clean=[("sa.ManagedObject", "cpe_id")])
-class CPE(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class CPE(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
     meta = {
         "collection": "cpes",
         "strict": False,
@@ -97,6 +98,7 @@ class CPE(DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
             # {"fields": ("controllers.controller", "controllers.local_id"), "unique": True},
         ],
     }
+    _model_id = "inv.CPE"
 
     # (<managed object>, <local_id>) Must be unique
     controllers = EmbeddedDocumentListField(ControllerItem)

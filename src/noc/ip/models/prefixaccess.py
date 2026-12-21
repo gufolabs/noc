@@ -17,6 +17,7 @@ from django.db.models import Q
 from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.validators import check_ipv4_prefix, check_ipv6_prefix
 
@@ -24,7 +25,7 @@ from .afi import AFI_CHOICES
 from .vrf import VRF
 
 
-class PrefixAccess(NOCModel):
+class PrefixAccess(ModelIdMixin, NOCModel):
     """
     Attributes:
         afi: Address Family
@@ -40,6 +41,8 @@ class PrefixAccess(NOCModel):
         app_label = "ip"
         unique_together = [("user", "vrf", "afi", "prefix")]
         ordering = ["user", "vrf", "afi", "prefix"]
+
+    _model_id = "ip.PrefixAccess"
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     vrf = models.ForeignKey(VRF, on_delete=models.CASCADE)

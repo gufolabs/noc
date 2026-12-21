@@ -25,6 +25,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -90,12 +91,13 @@ class Scope(EmbeddedDocument):
         )
 
 
-class ActionCommands(Document):
+class ActionCommands(ModelIdMixin, Document):
     meta = {
         "collection": "actioncommands",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "sa.ActionCommands"
 
     _json_collection = CollectionConfig(
         name="sa.actioncommands",

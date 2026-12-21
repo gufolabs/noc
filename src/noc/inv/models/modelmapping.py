@@ -10,12 +10,14 @@ from mongoengine.document import Document
 from mongoengine.fields import BooleanField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.inv.models.objectmodel import ObjectModel
 
 
-class ModelMapping(Document):
+class ModelMapping(ModelIdMixin, Document):
     meta = {"collection": "modelmappings", "strict": False, "auto_create_index": False}
+    _model_id = "inv.ModelMapping"
 
     # Vendor, as returned by get_inventory
     vendor = StringField()

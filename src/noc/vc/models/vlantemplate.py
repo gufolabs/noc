@@ -27,6 +27,7 @@ from mongoengine.queryset.visitor import Q
 from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.text import ranges_to_list
 
 from .vlanfilter import VLANFilter
@@ -53,12 +54,13 @@ class VLANItem(EmbeddedDocument):
 
 @on_save
 @on_delete_check(check=[("vc.L2DomainProfile", "vlan_template"), ("vc.L2Domain", "vlan_template")])
-class VLANTemplate(DocumentByIdMixin, Document):
+class VLANTemplate(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "vlantemplates",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "vc.VLANTemplate"
 
     name = StringField()
     description = StringField()

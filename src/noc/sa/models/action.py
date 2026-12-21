@@ -37,6 +37,7 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.mongo.fields import PlainReferenceField
@@ -150,7 +151,8 @@ class ActionParameter(EmbeddedDocument):
         ("fm.AlarmDiagnosticConfig", "on_raise_action"),
     ]
 )
-class Action(DocumentByNameMixin, DocumentByIdMixin, Document):
+class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+    _model_id = "sa.Action"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
         "collection": "actions",

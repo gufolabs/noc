@@ -21,11 +21,12 @@ from noc.aaa.models.user import User
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 perm_lock = Lock()
 
 
-class Permission(ModelByNameMixin, ModelByIdMixin, NOCModel):
+class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
     Permissions.
 
@@ -40,6 +41,8 @@ class Permission(ModelByNameMixin, ModelByIdMixin, NOCModel):
     class Meta:
         db_table = "main_permission"
         app_label = "aaa"
+
+    _model_id = "aaa.Permission"
 
     # module:app:permission
     name = CharField(max_length=128, unique=True)

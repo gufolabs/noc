@@ -13,10 +13,11 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_extension, check_mimetype
 
 
-class MIMEType(NOCModel):
+class MIMEType(ModelIdMixin, NOCModel):
     """
     MIME Type mapping
 
@@ -29,6 +30,8 @@ class MIMEType(NOCModel):
         app_label = "main"
         db_table = "main_mimetype"
         ordering = ["extension"]
+
+    _model_id = "main.MIMEType"
 
     extension = models.CharField(max_length=32, unique=True, validators=[check_extension])
     mime_type = models.CharField(max_length=63, validators=[check_mimetype])

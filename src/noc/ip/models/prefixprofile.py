@@ -29,6 +29,7 @@ from mongoengine.fields import (
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.inv.models.resourcepool import ResourcePool
@@ -64,8 +65,9 @@ class PoolItem(EmbeddedDocument):
         ("peer.ASProfile", "prefix_profile_whois_route"),
     ]
 )
-class PrefixProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "prefixprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "ip.PrefixProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

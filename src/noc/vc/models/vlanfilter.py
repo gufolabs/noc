@@ -25,6 +25,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.text import ranges_to_list
 
 rx_l2_filter = re.compile(r"^\s*\d+\s*(-\d+\s*)?(,\s*\d+\s*(-\d+)?)*$")
@@ -41,13 +42,14 @@ match_lock = Lock()
     ]
 )
 @on_save
-class VLANFilter(DocumentByIdMixin, Document):
+class VLANFilter(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "vlanfilters",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["include_vlans", "exclude_vlans"],
     }
+    _model_id = "vc.VLANFilter"
 
     name = StringField(unique=True, required=True)
     description = StringField()

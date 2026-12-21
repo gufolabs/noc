@@ -31,6 +31,7 @@ from noc.core.fm.enum import AlarmAction, GroupType
 from noc.core.fm.request import ActionConfig, ActionItem, AlarmActionRequest, AllowedAction
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.tt.types import EscalationMember, TTSystemConfig
@@ -230,7 +231,7 @@ class EscalationAction(EmbeddedDocument):
         ("fm.AlarmRule", "escalation_profile"),
     ]
 )
-class EscalationProfile(DocumentByIdMixin, Document):
+class EscalationProfile(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Description Escalation chain
     Attributes:
@@ -241,6 +242,8 @@ class EscalationProfile(DocumentByIdMixin, Document):
             * Manual
             * Close Alarm (after end)
     """
+
+    _model_id = "fm.EscalationProfile"
 
     _id_cache_maxsize: ClassVar[int] = 50
     _id_cache_ttl: ClassVar[int] = 60

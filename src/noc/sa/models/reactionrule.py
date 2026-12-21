@@ -41,6 +41,7 @@ from noc.core.model.decorator import on_delete_check, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgactions import ActionType
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.runner.job import JobRequest
@@ -259,13 +260,16 @@ class Match(EmbeddedDocument):
 @tree(field="replace_rule")
 @on_delete_check(check=[("sa.ReactionRule", "replace_rule")])
 @change
-class ReactionRule(DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ReactionRule(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     meta = {
         "collection": "reactionrules",
         "strict": False,
         "auto_create_index": False,
         "indexes": [("is_active", "object_model", "conditions")],
     }
+    _model_id = "sa.ReactionRule"
 
     _json_collection = CollectionConfig(
         name="sa.eventreactionrules",

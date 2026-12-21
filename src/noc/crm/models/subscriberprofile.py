@@ -17,6 +17,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC models
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -29,8 +30,9 @@ from noc.wf.models.workflow import Workflow
 @Label.model
 @change
 @on_delete_check(check=[("crm.Subscriber", "profile")])
-class SubscriberProfile(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "crm.SubscriberProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

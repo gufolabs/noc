@@ -43,6 +43,7 @@ from noc.core.discriminator import discriminator
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -480,10 +481,12 @@ class ObjectModelSensor(EmbeddedDocument):
 @change
 @on_delete_check(check=[("inv.ModelMapping", "model"), ("inv.Object", "model")])
 @on_save
-class ObjectModel(DocumentByNameMixin, DocumentByIdMixin, Document):
+class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     """
     Equipment vendor
     """
+
+    _model_id = "inv.ObjectModel"
 
     _name_cache_maxsize: ClassVar[int] = 1000
 
@@ -970,13 +973,14 @@ class ObjectModel(DocumentByNameMixin, DocumentByIdMixin, Document):
         return XcvrPortType.OTHER
 
 
-class ModelConnectionsCache(Document):
+class ModelConnectionsCache(ModelIdMixin, Document):
     meta = {
         "collection": "objectconnectionscache",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["model", ("type", "gender")],
     }
+    _model_id = "inv.ModelConnectionsCache"
     # Connection type
     type = ObjectIdField()
     gender = StringField(choices=["s", "m", "f"])

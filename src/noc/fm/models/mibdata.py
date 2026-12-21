@@ -13,18 +13,20 @@ from mongoengine.document import Document
 from mongoengine.fields import DictField, ListField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
 from .mib import MIB
 
 
-class MIBData(Document):
+class MIBData(ModelIdMixin, Document):
     meta = {
         "collection": "mibdata",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["name", "mib", "aliases"],
     }
+    _model_id = "fm.MIBData"
     mib = PlainReferenceField(MIB)
     oid = StringField(required=True, unique=True)
     name = StringField(required=True)

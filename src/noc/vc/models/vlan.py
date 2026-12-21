@@ -31,11 +31,12 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.wf.models.state import State
 
 from .l2domain import L2Domain
@@ -53,7 +54,7 @@ FULL_VLAN_RANGE = set(range(1, 4096))
 @change
 @on_save
 @on_delete_check(check=[("ip.Prefix", "vlan")])
-class VLAN(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "vlans",
         "strict": False,
@@ -65,6 +66,7 @@ class VLAN(DocumentByIdMixin, DocumentBiSyncMixin, Document):
             "effective_labels",
         ],
     }
+    _model_id = "vc.VLAN"
 
     name = StringField(default="")
     profile: VLANProfile = PlainReferenceField(

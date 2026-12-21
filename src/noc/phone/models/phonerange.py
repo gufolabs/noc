@@ -24,12 +24,13 @@ from noc.core.defer import defer
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.text import clean_number
 from noc.core.wf.decorator import workflow
 from noc.crm.models.supplier import Supplier
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.wf.models.state import State
 
@@ -47,7 +48,7 @@ _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 @workflow
 @on_delete
 @on_delete_check(check=[("phone.PhoneNumber", "phone_range"), ("phone.PhoneRange", "parent")])
-class PhoneRange(DocumentByIdMixin, Document):
+class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "phoneranges",
         "strict": False,
@@ -60,6 +61,7 @@ class PhoneRange(DocumentByIdMixin, Document):
             "effective_client_groups",
         ],
     }
+    _model_id = "phone.PhoneRange"
 
     name = StringField()
     description = StringField()

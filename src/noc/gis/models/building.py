@@ -27,6 +27,7 @@ from mongoengine.fields import (
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 
@@ -36,7 +37,8 @@ from .entrance import Entrance
 
 @on_save
 @on_delete_check(check=[("gis.Address", "building"), ("inv.CoveredBuilding", "building")])
-class Building(DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Building(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+    _model_id = "gis.Building"
     _id_cache_maxsize: ClassVar[int] = 10000
     _id_cache_ttl: ClassVar[int] = 60
     meta = {

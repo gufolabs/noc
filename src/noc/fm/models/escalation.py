@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Escalation model
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -17,6 +17,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.servicesummary import ObjectSummaryItem, SummaryItem
@@ -65,13 +66,14 @@ class EscalationItem(EmbeddedDocument):
         return self.escalation_status == "maintenance"
 
 
-class Escalation(Document):
+class Escalation(ModelIdMixin, Document):
     meta = {
         "collection": "escalations",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["items.alarm", "close_timestamp", "items.0.alarm"],
     }
+    _model_id = "fm.Escalation"
     profile = PlainReferenceField(EscalationProfile)
     timestamp = DateTimeField()
     close_timestamp = DateTimeField()

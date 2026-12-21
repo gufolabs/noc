@@ -33,6 +33,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, DocumentReferenceField
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
@@ -247,7 +248,8 @@ class ParamFormItem(EmbeddedDocument):
 
 
 @on_delete_check(check=[("sa.ObjectDiscoveryRule", "default_template")])
-class ModelTemplate(DocumentByCodeMixin, DocumentByIdMixin, Document):
+class ModelTemplate(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+    _model_id = "main.ModelTemplate"
     _code_cache_ttl: ClassVar[int] = 300
     _id_cache_maxsize: ClassVar[int] = 100
     _id_cache_ttl: ClassVar[int] = 120

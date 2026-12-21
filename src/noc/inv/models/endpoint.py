@@ -21,6 +21,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.model.decorator import on_delete
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.resource import from_resource, resource_label, resource_path
 
@@ -62,7 +63,7 @@ class ConstraintItem(EmbeddedDocument):
 
 
 @on_delete
-class Endpoint(Document):
+class Endpoint(ModelIdMixin, Document):
     """
     Enpoint.
 
@@ -87,6 +88,7 @@ class Endpoint(Document):
         "auto_create_index": False,
         "indexes": ["root_resource"],
     }
+    _model_id = "inv.Endpoint"
     channel = PlainReferenceField(Channel, required=True)
     resource = StringField(unique=True)
     root_resource = StringField()

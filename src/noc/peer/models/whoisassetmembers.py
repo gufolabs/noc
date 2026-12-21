@@ -9,13 +9,17 @@
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class WhoisASSetMembers(Document):
+
+class WhoisASSetMembers(ModelIdMixin, Document):
     """
     as-set -> members lookup
     """
 
     meta = {"collection": "members", "strict": False, "auto_create_index": False}
+    _model_id = "peer.WhoisASSetMembers"
 
     as_set = StringField(primary_key=True)
     members = ListField(StringField())

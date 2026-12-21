@@ -40,6 +40,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
@@ -336,7 +337,9 @@ class AlarmStatusRule(EmbeddedDocument):
     check=[("sa.Service", "profile")],
     clean_lazy_labels="serviceprofile",
 )
-class ServiceProfile(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ServiceProfile(
+    ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+):
     """
     Attributes:
         status_transfer_policy: Configure Transfer status to dependencies
@@ -351,6 +354,7 @@ class ServiceProfile(DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin
         "auto_create_index": False,
         "indexes": ["labels"],
     }
+    _model_id = "sa.ServiceProfile"
     name = StringField(unique=True, required=True)
     description = StringField()
     # Jinja2 service label template

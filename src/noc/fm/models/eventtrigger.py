@@ -11,13 +11,14 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.notificationgroup import NotificationGroup
 from noc.main.models.template import Template
 from noc.main.models.timepattern import TimePattern
 
 
-class EventTrigger(NOCModel):
+class EventTrigger(ModelIdMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -34,6 +35,8 @@ class EventTrigger(NOCModel):
     class Meta:
         db_table = "fm_eventtrigger"
         app_label = "fm"
+
+    _model_id = "fm.EventTrigger"
 
     name = models.CharField(max_length=64, unique=True)
     is_enabled = models.BooleanField(default=True)

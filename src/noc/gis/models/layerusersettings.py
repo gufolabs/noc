@@ -9,9 +9,13 @@
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, ObjectIdField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class LayerUserSettings(Document):
+
+class LayerUserSettings(ModelIdMixin, Document):
     meta = {"collection": "layerusersettings", "strict": False, "auto_create_index": False}
+    _model_id = "gis.LayerUserSettings"
     # User Id
     user = IntField()
     # Layer Id

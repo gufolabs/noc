@@ -14,6 +14,7 @@ from mongoengine.fields import BooleanField, FileField, IntField, StringField
 from noc.config import config
 from noc.core.mime import ContentType
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 def validate_content_type(value: int) -> None:
@@ -29,8 +30,9 @@ def validate_content_type(value: int) -> None:
 
 
 @on_delete_check(check=[("inv.ConfiguredMap", "background_image")])
-class ImageStore(Document):
+class ImageStore(ModelIdMixin, Document):
     meta = {"collection": "imagestore", "strict": False, "auto_create_index": False}
+    _model_id = "main.ImageStore"
 
     name = StringField(unique=True, required=True)
     type = StringField(choices=["background"], default="background")

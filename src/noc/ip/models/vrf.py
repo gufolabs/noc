@@ -24,13 +24,14 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_rd
 from noc.core.vpn import get_vpn_id
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.textindex import full_text_search
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.vc.models.vpnprofile import VPNProfile
 from noc.wf.models.state import State
 
@@ -56,7 +57,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     VRF
 
@@ -82,6 +83,8 @@ class VRF(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         db_table = "ip_vrf"
         app_label = "ip"
         ordering = ["name"]
+
+    _model_id = "ip.VRF"
 
     name = models.CharField(unique=True, max_length=64)
     profile: VPNProfile = DocumentReferenceField(VPNProfile)

@@ -167,7 +167,7 @@ _MODELS = {
     "main.TimePatternTerm": "noc.main.models.timepatternterm.TimePatternTerm",
     "main.UserState": "noc.main.models.userstate.UserState",
     # project models
-    "project.Project": "noc.project.models.project.Project",
+    "project.Project": "noc.models_spike.project.Project",
     # gis models
     "gis.Address": "noc.gis.models.address.Address",
     "gis.Area": "noc.gis.models.area.Area",

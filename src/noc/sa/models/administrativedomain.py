@@ -25,6 +25,7 @@ from noc.core.model.decorator import on_delete_check, on_init, tree
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.label import Label
 from noc.main.models.pool import Pool
 from noc.main.models.remotesystem import RemoteSystem
@@ -53,7 +54,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     clean_lazy_labels="adm_domain",
 )
-class AdministrativeDomain(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Administrative Domain
 
@@ -67,6 +68,8 @@ class AdministrativeDomain(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         db_table = "sa_administrativedomain"
         app_label = "sa"
         ordering = ["name"]
+
+    _model_id = "sa.AdministrativeDomain"
 
     name = models.CharField(max_length=255, unique=True)
     parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE)

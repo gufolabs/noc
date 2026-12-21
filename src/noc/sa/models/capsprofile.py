@@ -27,6 +27,7 @@ from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.inv.models.capability import Capability
 from noc.main.models.label import Label
 
@@ -80,8 +81,9 @@ class CapsSettings(EmbeddedDocument):
 @on_delete_check(
     check=[("sa.ManagedObjectProfile", "caps_profile"), ("sa.ServiceProfile", "caps_profile")]
 )
-class CapsProfile(DocumentByIdMixin, Document):
+class CapsProfile(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "capsprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "sa.CapsProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

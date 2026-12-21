@@ -29,6 +29,7 @@ from mongoengine.fields import (
 # NOC modules
 # NOC models
 from noc.core.fm.enum import ActionStatus, AlarmAction, ItemStatus
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.servicestatus import Status
 from noc.fm.models.alarmwatch import Effect
 from noc.sa.models.servicesummary import ObjectSummaryItem, SummaryItem
@@ -137,7 +138,7 @@ class ActionLog(EmbeddedDocument):
     ctx = DictField()
 
 
-class AlarmJob(Document):
+class AlarmJob(ModelIdMixin, Document):
     """
     Pipeline job.
 
@@ -159,6 +160,7 @@ class AlarmJob(Document):
             {"fields": ["expires"], "expireAfterSeconds": 0},
         ],
     }
+    _model_id = "fm.AlarmJob"
     name = StringField(required=True)
     description = StringField()
     # labels = ListField(StringField())

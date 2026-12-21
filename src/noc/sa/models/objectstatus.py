@@ -17,19 +17,21 @@ from mongoengine.fields import BooleanField, DateTimeField, IntField
 from pymongo import ReadPreference, UpdateOne
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.service.loader import get_service
 from noc.fm.models.outage import Outage
 
 id_lock = Lock()
 
 
-class ObjectStatus(Document):
+class ObjectStatus(ModelIdMixin, Document):
     meta = {
         "collection": "object_status",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object", "status"],
     }
+    _model_id = "sa.ObjectStatus"
     # Object id
     object = IntField(required=True, unique=True)
     # True - object is Up

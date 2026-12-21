@@ -15,6 +15,7 @@ from mongoengine.fields import StringField
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.style import Style
 from noc.wf.models.workflow import Workflow
@@ -23,8 +24,9 @@ from noc.wf.models.workflow import Workflow
 @on_delete_check(
     check=[("phone.PhoneNumber", "profile"), ("phone.PhoneRangeProfile", "default_number_profile")]
 )
-class PhoneNumberProfile(DocumentByIdMixin, Document):
+class PhoneNumberProfile(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "phonenumberprofiles", "strict": False, "auto_create_index": False}
+    _model_id = "phone.PhoneNumberProfile"
 
     name = StringField(unique=True, required=True)
     description = StringField()

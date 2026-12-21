@@ -14,11 +14,12 @@ from mongoengine.document import Document
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
-class CloneClassificationRule(Document):
+class CloneClassificationRule(ModelIdMixin, Document):
     """
     Classification rules cloning
     """
@@ -28,6 +29,7 @@ class CloneClassificationRule(Document):
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "fm.CloneClassificationRule"
 
     _json_collection = CollectionConfig(
         name="fm.cloneclassificationrules",

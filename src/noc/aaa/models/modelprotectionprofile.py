@@ -18,6 +18,7 @@ from mongoengine.queryset.visitor import Q
 
 # NOC modules
 from noc.aaa.models.group import Group
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyListField
 from noc.models import get_model
 
@@ -53,12 +54,13 @@ class FieldAccess(EmbeddedDocument):
         return f"{self.name}:{self.permission}"
 
 
-class ModelProtectionProfile(Document):
+class ModelProtectionProfile(ModelIdMixin, Document):
     meta = {
         "collection": "modelprotectionprofile",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "aaa.ModelProtectionProfile"
 
     name = StringField(required=True)
     description = StringField()

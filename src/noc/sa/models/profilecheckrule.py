@@ -21,6 +21,7 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
@@ -64,12 +65,13 @@ class SuggestProfile:
         return self.method, self.param, self.preference
 
 
-class ProfileCheckRule(Document):
+class ProfileCheckRule(ModelIdMixin, Document):
     meta = {
         "collection": "profilecheckrules",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "sa.ProfileCheckRule"
 
     _json_collection = CollectionConfig(
         name="sa.profilecheckrules",

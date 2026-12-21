@@ -18,6 +18,7 @@ from mongoengine.signals import post_save
 
 # NOC modules
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.remotesystem import RemoteSystem
 
@@ -25,13 +26,14 @@ from .building import Building
 from .street import Street
 
 
-class Address(DocumentBiSyncMixin, Document):
+class Address(ModelIdMixin, DocumentBiSyncMixin, Document):
     meta = {
         "collection": "addresses",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["building", "street", "remote_id"],
     }
+    _model_id = "gis.Address"
     building = PlainReferenceField(Building)
     # Address part
     street = PlainReferenceField(Street)

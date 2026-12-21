@@ -15,18 +15,20 @@ from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringField
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, RawDictField
 from noc.sa.models.managedobject import ManagedObject
 
 from .eventlog import EventLog
 
 
-class FailedEvent(Document):
+class FailedEvent(ModelIdMixin, Document):
     """
     Events that caused noc-classifier traceback
     """
 
     meta = {"collection": "events.failed", "strict": False, "auto_create_index": False}
+    _model_id = "fm.FailedEvent"
     status = "F"
     # Fields
     timestamp = DateTimeField(required=True)

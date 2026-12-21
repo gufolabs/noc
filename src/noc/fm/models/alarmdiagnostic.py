@@ -16,15 +16,17 @@ from mongoengine.fields import BinaryField, DateTimeField, ObjectIdField, String
 
 # NOC modules
 from noc.core.comp import smart_bytes
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
-class AlarmDiagnostic(Document):
+class AlarmDiagnostic(ModelIdMixin, Document):
     meta = {
         "collection": "alarmdiagnostic",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["alarm"],
     }
+    _model_id = "fm.AlarmDiagnostic"
 
     alarm = ObjectIdField()
     timestamp = DateTimeField(default=dt.datetime.now)

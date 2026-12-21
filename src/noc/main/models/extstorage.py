@@ -20,6 +20,7 @@ from mongoengine.fields import StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(
@@ -29,8 +30,9 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
         ("sa.ManagedObjectProfile", "config_download_storage"),
     ]
 )
-class ExtStorage(DocumentByNameMixin, DocumentByIdMixin, Document):
+class ExtStorage(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     meta = {"collection": "extstorages", "strict": False, "auto_create_index": False}
+    _model_id = "main.ExtStorage"
 
     name = StringField(unique=True, required=True)
     url = StringField()

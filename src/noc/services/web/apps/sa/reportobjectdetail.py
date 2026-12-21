@@ -29,7 +29,7 @@ from noc.inv.models.platform import Platform
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.inv.models.vendor import Vendor
 from noc.main.models.pool import Pool
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.profile import Profile

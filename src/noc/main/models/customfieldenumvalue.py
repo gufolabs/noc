@@ -10,11 +10,12 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .customfieldenumgroup import CustomFieldEnumGroup
 
 
-class CustomFieldEnumValue(NOCModel):
+class CustomFieldEnumValue(ModelIdMixin, NOCModel):
     """
     Enumeration groups values
 
@@ -29,6 +30,8 @@ class CustomFieldEnumValue(NOCModel):
         db_table = "main_customfieldenumvalue"
         app_label = "main"
         unique_together = [("enum_group", "key")]
+
+    _model_id = "main.CustomFieldEnumValue"
 
     enum_group = models.ForeignKey(
         CustomFieldEnumGroup,

@@ -36,6 +36,7 @@ from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.fm.models.alarmclass import AlarmClass
 from noc.main.models.label import Label
@@ -175,12 +176,13 @@ class MetricActionItem(EmbeddedDocument):
 
 
 @change
-class MetricRule(DocumentByIdMixin, Document):
+class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "metricrules",
         "strict": False,
         "auto_create_index": False,
     }
+    _model_id = "pm.MetricRule"
     name = StringField(unique=True, required=True)
     description = StringField()
     is_active = BooleanField(default=True)

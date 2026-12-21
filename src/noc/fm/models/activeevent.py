@@ -30,6 +30,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, RawDictField
 from noc.sa.models.managedobject import ManagedObject
 
@@ -37,7 +38,7 @@ from .eventclass import EventClass
 from .eventlog import EventLog
 
 
-class ActiveEvent(DocumentByIdMixin, Document):
+class ActiveEvent(ModelIdMixin, DocumentByIdMixin, Document):
     """
     Event in the Active state
     """
@@ -54,6 +55,7 @@ class ActiveEvent(DocumentByIdMixin, Document):
             {"fields": ["expires"], "expireAfterSeconds": 0},
         ],
     }
+    _model_id = "fm.ActiveEvent"
     status = "A"
     # Fields
     timestamp = DateTimeField(required=True)

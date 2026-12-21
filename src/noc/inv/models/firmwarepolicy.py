@@ -22,6 +22,7 @@ from mongoengine.queryset.visitor import Q
 from noc.core.cache.base import cache
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.main.models.label import Label
 
@@ -49,7 +50,7 @@ class ManagementPolicy(EmbeddedDocument):
 @on_delete
 @on_save
 @Label.model
-class FirmwarePolicy(DocumentByIdMixin, Document):
+class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "firmwarepolicy",
         "strict": False,
@@ -60,6 +61,7 @@ class FirmwarePolicy(DocumentByIdMixin, Document):
             {"fields": ("platform", "firmware", "condition"), "unique": True},
         ],
     }
+    _model_id = "inv.FirmwarePolicy"
     # Platform (Matched with get_version)
     platform = PlainReferenceField(Platform, required=False)
     description = StringField()

@@ -10,6 +10,7 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.main.models.notificationgroup import NotificationGroup
 from noc.sa.models.administrativedomain import AdministrativeDomain
 
@@ -17,7 +18,7 @@ OBJECT_TYPES = ["config", "dns", "prefix-list", "rpsl"]
 OBJECT_TYPE_CHOICES = [(x, x) for x in OBJECT_TYPES if x != "config"]
 
 
-class ObjectNotify(NOCModel):
+class ObjectNotify(ModelIdMixin, NOCModel):
     """
     Attributes:
         type: Type
@@ -30,6 +31,8 @@ class ObjectNotify(NOCModel):
     class Meta:
         app_label = "cm"
         db_table = "cm_objectnotify"
+
+    _model_id = "cm.ObjectNotify"
 
     type = models.CharField(max_length=16, choices=OBJECT_TYPE_CHOICES)
     administrative_domain = models.ForeignKey(

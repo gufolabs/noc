@@ -12,6 +12,7 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.main.models.notificationgroup import NotificationGroup
 from noc.sa.models.profile import Profile
@@ -20,7 +21,7 @@ from .asn import AS
 
 
 @on_delete_check(check=[("peer.Peer", "peering_point"), ("peer.PrefixListCache", "peering_point")])
-class PeeringPoint(NOCModel):
+class PeeringPoint(ModelIdMixin, NOCModel):
     """
     Attributes:
         hostname: FQDN
@@ -35,6 +36,8 @@ class PeeringPoint(NOCModel):
     class Meta:
         db_table = "peer_peeringpoint"
         app_label = "peer"
+
+    _model_id = "peer.PeeringPoint"
 
     # @todo: Replace with managed object
     hostname = models.CharField(max_length=64, unique=True)

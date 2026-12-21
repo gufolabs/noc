@@ -21,6 +21,7 @@ from mongoengine.base.common import _document_registry
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import is_int
 
 from .customfieldenumgroup import CustomFieldEnumGroup
@@ -30,7 +31,7 @@ logger = logging.getLogger(__name__)
 id_lock = threading.Lock()
 
 
-class CustomField(NOCModel):
+class CustomField(ModelIdMixin, NOCModel):
     """
     Custom field description
 
@@ -54,6 +55,8 @@ class CustomField(NOCModel):
         db_table = "main_customfield"
         app_label = "main"
         unique_together = [("table", "name")]
+
+    _model_id = "main.CustomField"
 
     table = models.CharField(max_length=64)
     name = models.CharField(max_length=64)

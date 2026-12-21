@@ -14,12 +14,13 @@ from mongoengine.fields import DateTimeField, IntField, ListField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete, on_save
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceListField
 
 
 @on_delete
 @on_save
-class L3Link(Document):
+class L3Link(ModelIdMixin, Document):
     """
     Network L3 links.
     Always contains a list of subinterface references
@@ -31,6 +32,7 @@ class L3Link(Document):
         "auto_create_index": False,
         "indexes": ["subinterfaces", "linked_objects"],
     }
+    _model_id = "inv.L3Link"
 
     subinterfaces = PlainReferenceListField("inv.SubInterface")
     # List of linked objects

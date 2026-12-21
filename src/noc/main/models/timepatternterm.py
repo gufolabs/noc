@@ -16,6 +16,7 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.timepattern import TimePattern as TP
 
 from .timepattern import TimePattern
@@ -23,7 +24,7 @@ from .timepattern import TimePattern
 
 @on_init
 @change
-class TimePatternTerm(ModelByIdMixin, NOCModel):
+class TimePatternTerm(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Time pattern terms
 
@@ -36,6 +37,8 @@ class TimePatternTerm(ModelByIdMixin, NOCModel):
         db_table = "main_timepatternterm"
         app_label = "main"
         unique_together = [("time_pattern", "term")]
+
+    _model_id = "main.TimePatternTerm"
 
     time_pattern = models.ForeignKey(TimePattern, on_delete=models.CASCADE)
     term = models.CharField(max_length=256)

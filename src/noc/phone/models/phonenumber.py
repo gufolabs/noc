@@ -15,11 +15,12 @@ from mongoengine.fields import DateTimeField, ListField, ObjectIdField, StringFi
 
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.text import clean_number
 from noc.core.wf.decorator import workflow
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.service import Service
 from noc.wf.models.state import State
@@ -32,7 +33,7 @@ from .phonerange import PhoneRange
 
 @resourcegroup
 @workflow
-class PhoneNumber(DocumentByIdMixin, Document):
+class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "phonenumbers",
         "strict": False,
@@ -44,6 +45,7 @@ class PhoneNumber(DocumentByIdMixin, Document):
             "effective_client_groups",
         ],
     }
+    _model_id = "phone.PhoneNumber"
 
     number = StringField()
     profile = PlainReferenceField(PhoneNumberProfile)

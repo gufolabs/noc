@@ -18,6 +18,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, RawDictField
 from noc.sa.models.managedobject import ManagedObject
 
@@ -25,13 +26,14 @@ from .eventclass import EventClass
 from .eventlog import EventLog
 
 
-class ArchivedEvent(Document):
+class ArchivedEvent(ModelIdMixin, Document):
     meta = {
         "collection": "events.archive",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["timestamp", "alarms"],
     }
+    _model_id = "fm.ArchivedEvent"
     status = "S"
 
     timestamp = DateTimeField(required=True)

@@ -23,17 +23,19 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.config import config
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.inv.models.networksegment import NetworkSegment
 from noc.sa.models.managedobject import ManagedObject
 
 
-class BioSegTrial(Document):
+class BioSegTrial(ModelIdMixin, Document):
     meta = {
         "collection": "biosegtrials",
         "strict": False,
         "auto_create_index": False,
         "indexes": [{"fields": ["expires"], "expireAfterSeconds": 0}],
     }
+    _model_id = "inv.BioSegTrial"
 
     # Reason of the trial
     reason = StringField()

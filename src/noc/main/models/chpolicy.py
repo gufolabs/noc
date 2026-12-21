@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CHPolicy model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,9 +9,13 @@
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class CHPolicy(Document):
+
+class CHPolicy(ModelIdMixin, Document):
     meta = {"collection": "chpolicies", "strict": False, "auto_create_index": False}
+    _model_id = "main.CHPolicy"
 
     table = StringField(unique=True, required=True)
     is_active = BooleanField(default=True)

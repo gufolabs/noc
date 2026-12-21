@@ -10,11 +10,12 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .notificationgroup import NotificationGroup
 
 
-class SystemNotification(NOCModel):
+class SystemNotification(ModelIdMixin, NOCModel):
     """
     System Notifications
 
@@ -26,6 +27,8 @@ class SystemNotification(NOCModel):
     class Meta:
         app_label = "main"
         db_table = "main_systemnotification"
+
+    _model_id = "main.SystemNotification"
 
     name = models.CharField(max_length=64, unique=True)
     notification_group = models.ForeignKey(

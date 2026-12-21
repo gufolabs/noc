@@ -9,14 +9,18 @@
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, ObjectIdField, StringField
 
+# NOC modules
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-class ObjectLog(Document):
+
+class ObjectLog(ModelIdMixin, Document):
     meta = {
         "collection": "objectlog",
         "strict": False,
         "auto_create_index": False,
         "indexes": ["object"],
     }
+    _model_id = "inv.ObjectLog"
 
     # Inventory object reference
     object = ObjectIdField()

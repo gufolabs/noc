@@ -15,6 +15,7 @@ from django.template import Context, Template
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.notificationgroup import NotificationGroup
 
@@ -74,7 +75,7 @@ def render_message(name, context=None):
     return None, "\n".join(ln)
 
 
-class ObjectNotification(NOCModel):
+class ObjectNotification(ModelIdMixin, NOCModel):
     """
     Attributes:
         config_changed: Config changed
@@ -94,6 +95,8 @@ class ObjectNotification(NOCModel):
     class Meta:
         db_table = "sa_objectnotification"
         app_label = "sa"
+
+    _model_id = "sa.ObjectNotification"
 
     resource_group = DocumentReferenceField(ResourceGroup)
     notification_group = models.ForeignKey(NotificationGroup, on_delete=models.CASCADE)

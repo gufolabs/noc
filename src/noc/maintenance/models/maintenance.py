@@ -34,6 +34,7 @@ from noc.core.change.decorator import change
 from noc.core.defer import call_later
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_TO_STAGE_NAME, MessageType, send_message
 from noc.core.watchers.decorator import watchers
@@ -102,7 +103,7 @@ class MaintenanceSegment(EmbeddedDocument):
 @change
 @watchers
 @on_delete
-class Maintenance(DocumentByIdMixin, Document):
+class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {
         "collection": "maintenance",
         "strict": False,
@@ -117,6 +118,7 @@ class Maintenance(DocumentByIdMixin, Document):
         ],
         "legacy_collections": ["noc.maintainance"],
     }
+    _model_id = "maintenance.Maintenance"
 
     type: MaintenanceType = ReferenceField(MaintenanceType, required=True)
     subject = StringField(required=True)
