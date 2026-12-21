@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from types import ModuleType
 from typing import Any, cast
 
 # Third-party modules
@@ -71,7 +72,20 @@ class NOCModelBase(ModelBase):
         # Fake up apps.populate
         app_config = apps.app_configs.get(label)
         if not app_config:
-            app_config = AppConfig.create(app_name)
+            try:
+                app_config = AppConfig.create(app_name)
+            except ModuleNotFoundError:
+                # Apps whose packages were removed after the models
+                # flattening have no importable module; build the app
+                # config around a stub module instead.
+                # NOC modules
+                import noc  # noqa: PLC0415 - avoid a circular import
+
+                stub_module = ModuleType(app_name)
+                # Give the stub a filesystem location so that
+                # AppConfig.path resolves to the noc package root.
+                stub_module.__file__ = noc.__file__
+                app_config = AppConfig(app_name, stub_module)
             app_config.apps = apps  # Hipsters have many pants now. Tuck up default pants
             app_config.models = {}
             apps.app_configs[label] = app_config

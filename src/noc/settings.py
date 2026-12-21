@@ -113,20 +113,14 @@ TEMPLATES = [
 
 
 INSTALLED_APPS = [
-    "noc.aaa",
     "noc.main",
-    "noc.project",
     "noc.gis",
     "noc.inv",
     "noc.sa",
     "noc.fm",
     "noc.pm",
-    "noc.cm",
-    "noc.ip",
     "noc.vc",
     "noc.dns",
-    "noc.peer",
-    "noc.kb",
     "noc.support",
     "noc.bi",
 ]
