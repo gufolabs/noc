@@ -42,12 +42,20 @@ def get_model_id(obj: DB_MODEL_INSTANCE | DB_MODEL_TYPE) -> str:
     """
     Returns model id for instance object.
 
+    The model id is resolved from the model registry first, so it is a
+    stable contract independent of the class name (e.g. the IPAddress
+    class keeps the historical ip.Address id).
+
     Args:
         obj: Django model or mongoengine document.
 
     Returns:
         Model id in form `<module>.<model>`
     """
+    cls = obj if isinstance(obj, type) else type(obj)
+    mapped = _MODELS_BY_CLASS.get(f"{cls.__module__}.{cls.__qualname__}")
+    if mapped is not None:
+        return mapped
     if is_document(obj):
         # Document
         app = obj.__module__.split(".")[1]
@@ -370,6 +378,9 @@ _MODELS = {
     "wf.Transition": "noc.wf.models.transition.Transition",
     "wf.WFMigration": "noc.wf.models.wfmigration.WFMigration",
 }
+
+# Reverse registry: "module.ClassName" -> model_id
+_MODELS_BY_CLASS: dict[str, str] = {v: k for k, v in _MODELS.items()}
 
 FTS_MODELS = ["ip.Address", "ip.Prefix", "ip.VRF", "sa.ManagedObject", "cpe.CPE"]
 
