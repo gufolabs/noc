@@ -51,7 +51,6 @@ from noc.core.resource import from_resource
 from noc.core.validators import is_fqdn, is_ipv4
 from noc.fm.models.activealarm import ActiveAlarm
 from noc.main.models.pool import Pool
-from noc.models import get_model_id
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.servicesummary import ServiceSummary
 
@@ -519,7 +518,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
     def bind_resource(self, o) -> None:
         """Add Resource to ServiceInstance"""
         if not hasattr(o, "as_resource"):
-            msg = f"Model {get_model_id(o)} not Supported Resource Method"
+            msg = f"Model {o.get_model_id()} not Supported Resource Method"
             raise AttributeError(msg)
         rid = o.as_resource()
         if rid in self.resources:
@@ -566,7 +565,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
                 # Bad resource value.
                 continue
             if not hasattr(o, "as_resource"):
-                msg = f"Model {get_model_id(o)} not Supported Resource Method"
+                msg = f"Model {o.get_model_id()} not Supported Resource Method"
                 raise AttributeError(msg)
             if hasattr(o, "state") and cfg.send_approve:
                 o.fire_event("approved")

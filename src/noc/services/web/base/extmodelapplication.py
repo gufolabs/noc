@@ -47,12 +47,13 @@ from noc.core.collection.config import get_collection_config, has_collection_con
 from noc.core.debug import error_report
 from noc.core.middleware.tls import get_user
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.util import is_related_field
 from noc.core.protocols.get_css_class import GetCssClass
 from noc.core.validators import is_int
 from noc.inv.models.resourcegroup import ResourceGroup
 from noc.main.models.label import Label
-from noc.models import get_model_id, is_document
+from noc.models import is_document
 
 from .api import api, view
 from .extapplication import ExtApplication
@@ -218,7 +219,7 @@ class ExtModelApplication(ExtApplication):
             )
         if self.model:
             li["params"]["protected_field"] = ModelProtectionProfile.get_effective_permissions(
-                model_id=get_model_id(self.model), user=request.user
+                model_id=cast("type[ModelIdMixin]", self.model).get_model_id(), user=request.user
             )
         return li
 
@@ -379,7 +380,9 @@ class ExtModelApplication(ExtApplication):
         return perm_name in Permission.get_effective_permissions(get_user())
 
     def has_field_editable(self, field):
-        return ModelProtectionProfile.has_editable(get_model_id(self.model), get_user(), field)
+        return ModelProtectionProfile.has_editable(
+            cast("type[ModelIdMixin]", self.model).get_model_id(), get_user(), field
+        )
 
     def instance_to_dict(self, o, fields=None):
         r = {}

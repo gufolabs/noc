@@ -46,7 +46,7 @@ from noc.core.prettyjson import to_json
 from noc.core.wf.interaction import Interaction
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
-from noc.models import get_model, get_model_id, is_document
+from noc.models import get_model, is_document
 
 from .workflow import Workflow
 
@@ -281,7 +281,7 @@ class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
                     STATE_JOB,
                     key=hash_int(obj.pk),
                     handler=self.job_handler,
-                    model=get_model_id(obj),
+                    model=obj.get_model_id(),
                     object=str(obj.pk),
                 )
             else:

@@ -13,14 +13,14 @@ from mongoengine import signals as mongo_signals
 from noc.inv.models.resourcegroup import ResourceGroup
 
 # NOC models
-from noc.models import get_model_id, is_document
+from noc.models import is_document
 
 
 def _apply_dynamic_service_groups(obj):
     dynamic_service_groups = []
     if hasattr(obj, "effective_labels"):
         dynamic_service_groups = ResourceGroup.get_dynamic_service_groups(
-            obj.effective_labels, get_model_id(obj)
+            obj.effective_labels, obj.get_model_id()
         )
     return (obj.static_service_groups or []) + dynamic_service_groups
 
@@ -29,7 +29,7 @@ def _apply_dynamic_client_groups(obj):
     dynamic_client_groups = []
     if hasattr(obj, "effective_labels"):
         dynamic_client_groups = ResourceGroup.get_dynamic_client_groups(
-            obj.effective_labels, get_model_id(obj)
+            obj.effective_labels, obj.get_model_id()
         )
     return (obj.static_client_groups or []) + dynamic_client_groups
 

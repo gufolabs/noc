@@ -17,7 +17,7 @@ from mongoengine.fields import DateTimeField, ListField, StringField
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models import get_model_id, get_object
+from noc.models import get_object
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +81,7 @@ class TextIndex(ModelIdMixin, Document):
         data = instance.get_index()
         if not data:
             return
-        model_id = get_model_id(sender)
+        model_id = sender.get_model_id()
         object_id = str(instance.id)
         logger.info("Update FTS index for %s:%s", model_id, object_id)
         TextIndex._get_collection().update_one(
@@ -101,7 +101,7 @@ class TextIndex(ModelIdMixin, Document):
 
     @classmethod
     def delete_index(cls, sender, instance) -> None:
-        model_id = get_model_id(sender)
+        model_id = sender.get_model_id()
         object_id = str(instance.id)
         logger.info("Remove FTS index for %s:%s", model_id, object_id)
         TextIndex._get_collection().delete_one({"model": model_id, "object": object_id})

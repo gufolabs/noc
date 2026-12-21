@@ -20,7 +20,7 @@ from noc.core.defer import call_later
 from noc.core.scheduler.job import Job
 from noc.core.watchers.types import ObjectEffect
 from noc.core.wf.interaction import Interaction
-from noc.models import get_model, get_model_id, is_document
+from noc.models import get_model, is_document
 
 logger = logging.getLogger(__name__)
 
@@ -142,7 +142,7 @@ def document_set_state(
     if not create:
         change_tracker.register(
             "update",
-            get_model_id(self),
+            self.get_model_id(),
             str(self.id),
             fields=[cf],
             datastreams=get_datastreams(self, {cf.field: cf.old}),
@@ -266,7 +266,7 @@ def model_set_state(
             delay=ttl,
             scheduler="scheduler",
             # pool=self.escalate_managed_object.escalator_shard,
-            model_id=get_model_id(self),
+            model_id=self.get_model_id(),
             oid=self.id,
         )
     # Handle became unmanaged
@@ -276,7 +276,7 @@ def model_set_state(
             delay=10,
             scheduler="scheduler",
             # pool=self.escalate_managed_object.escalator_shard,
-            model_id=get_model_id(self),
+            model_id=self.get_model_id(),
             oid=self.id,
         )
     if self._has_diagnostics:
@@ -289,7 +289,7 @@ def model_set_state(
     if not create:
         change_tracker.register(
             "update",
-            get_model_id(self),
+            self.get_model_id(),
             str(self.id),
             fields=[cf],
             datastreams=get_datastreams(self, {cf.field: cf.old}),

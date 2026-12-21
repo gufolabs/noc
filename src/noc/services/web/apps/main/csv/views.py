@@ -17,7 +17,7 @@ from django.http import HttpRequest, HttpResponse
 # NOC modules
 from noc.core.csvutils import IR_FAIL, IR_SKIP, IR_UPDATE, csv_export, csv_import, get_model_fields
 from noc.core.i18n import t
-from noc.models import get_model, get_model_id, load_models
+from noc.models import get_model, load_models
 from noc.services.web.base.application import Application, view
 
 
@@ -36,7 +36,7 @@ class CSVApplication(Application):
         class ModelForm(forms.Form):
             model = forms.ChoiceField(
                 choices=[
-                    (get_model_id(m), get_model_id(m))
+                    (m.get_model_id(), m.get_model_id())
                     for m in sorted(d_apps.get_models(), key=lambda x: x._meta.db_table)
                 ]
             )
@@ -98,7 +98,7 @@ class CSVApplication(Application):
             def import_check_perms():
                 accepted_row = []
                 forbidden_row = []
-                if get_model_id(m) == "ip.Address":
+                if m.get_model_id() == "ip.Address":
                     accepted_prefixes = (
                         get_model("ip.PrefixAccess")
                         .objects.filter(user=request.user, can_change=True)

@@ -9,13 +9,15 @@
 import logging
 from collections.abc import Callable
 from functools import partial
+from typing import cast
 
 # NOC modules
 from noc.core.change.policy import change_tracker
 from noc.core.defer import call_later
 from noc.core.matcher import build_matcher
 from noc.core.middleware.tls import get_user
-from noc.models import get_model, get_model_id, is_document
+from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models import get_model, is_document
 
 logger = logging.getLogger()
 
@@ -117,7 +119,7 @@ def dynamic_profile(
                 "noc.core.model.dynamicprofile.update_profiles",
                 delay=60,
                 instance_model_id=instance_model_id,
-                profile_model_id=get_model_id(instance),
+                profile_model_id=cast("ModelIdMixin", instance).get_model_id(),
                 profile_field=profile_field,
                 profile_id=str(instance.id),
                 user=str(user) if user else None,
@@ -136,7 +138,7 @@ def dynamic_profile(
                 # Profile set handlers
                 mongo_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
                 mongo_signals.post_save.connect(
-                    partial(on_profile_post_save, instance_model_id=get_model_id(m_cls)),
+                    partial(on_profile_post_save, instance_model_id=m_cls.get_model_id()),
                     sender=get_model(profile_model_id),
                     weak=False,
                 )
@@ -148,7 +150,7 @@ def dynamic_profile(
                 # Profile set handlers
                 django_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
                 django_signals.post_save.connect(
-                    partial(on_profile_post_save, instance_model_id=get_model_id(m_cls)),
+                    partial(on_profile_post_save, instance_model_id=m_cls.get_model_id()),
                     sender=get_model(profile_model_id),
                     weak=False,
                 )

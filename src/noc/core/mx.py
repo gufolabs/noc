@@ -17,7 +17,6 @@ from noc.core.ioloop.util import run_sync
 # NOC services
 from noc.core.service.loader import get_service
 from noc.core.timepattern import TimePatternList
-from noc.models import get_model_id
 from noc.settings import LANGUAGE_CODE
 
 
@@ -279,8 +278,8 @@ def get_mx_partitions() -> int:
 
 
 def get_subscription_id(o) -> str:
-    return f"m:{get_model_id(o)}:{o.id}"
+    return f"m:{o.get_model_id()}:{o.id}"
 
 
 def get_subscriber_id(o) -> str:
-    return f"{get_model_id(o)}:{o.id}"
+    return f"{o.get_model_id()}:{o.id}"

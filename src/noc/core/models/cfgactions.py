@@ -21,7 +21,6 @@ from noc.core.defer import call_later
 from noc.core.diagnostic.types import DiagnosticState
 from noc.core.handler import get_handler
 from noc.core.models.cfginteractions import Interaction
-from noc.models import get_model_id
 
 MIN_DISCOVERY_DELAY_SEC = 60
 
@@ -55,7 +54,7 @@ class ActionType(enum.Enum):
             case self.ACTION_COMMAND:
                 return hasattr(obj, "actions")
             case self.AUDIT_COMMAND:
-                return get_model_id(obj) == "sa.ManagedObject"
+                return obj.get_model_id() == "sa.ManagedObject"
             case self.RUN_DISCOVERY:
                 return hasattr(obj, "run_discovery")
             case self.FIRE_WF_EVENT:

@@ -22,7 +22,6 @@ from noc.core.change.decorator import get_applied_rules, get_datastreams, get_do
 from noc.core.change.model import ChangeField
 from noc.core.change.policy import change_tracker
 from noc.core.models.inputsources import InputSource
-from noc.models import get_model_id
 
 from .base import CapsHost, CapsMixin
 
@@ -42,6 +41,8 @@ class DocumentCapsHost(CapsHost, Protocol):
     pk: str
     caps: list[CapsItem]
     effective_labels: list[str]
+
+    def get_model_id(self) -> str: ...
 
     def update(self, **kwargs: Any) -> int: ...
 
@@ -144,7 +145,7 @@ class DocumentCapsMixin(CapsMixin):
         # Register changes
         change_tracker.register(
             "update",
-            get_model_id(self),
+            self.get_model_id(),
             str(self.pk),
             fields=changed_fields,
             audit=True,
