@@ -20,7 +20,7 @@ from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.wf.models.state import State
 
 from .subscriberprofile import SubscriberProfile

@@ -35,8 +35,8 @@ from noc.inv.models.resourcepool import ResourcePool
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.textindex import full_text_search
+from noc.models_spike.project import Project
 from noc.peer.models.asn import AS
-from noc.project.models.project import Project
 from noc.vc.models.vlan import VLAN
 from noc.wf.models.state import State
 

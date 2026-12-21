@@ -58,8 +58,8 @@ from noc.inv.models.resourcegroup import ResourceGroup
 from noc.inv.models.subinterface import SubInterface
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
+from noc.models_spike.project import Project
 from noc.pm.models.scale import Scale
-from noc.project.models.project import Project
 from noc.sa.models.action import Action
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.sa.models.cpestatus import CPEStatus

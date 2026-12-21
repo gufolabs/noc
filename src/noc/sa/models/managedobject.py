@@ -161,7 +161,7 @@ from noc.main.models.pool import Pool
 from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.textindex import TextIndex, full_text_search
 from noc.main.models.timepattern import TimePattern
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.profile import Profile
 from noc.vc.models.l2domain import L2Domain
 from noc.wf.models.state import State

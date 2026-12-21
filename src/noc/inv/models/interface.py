@@ -50,7 +50,7 @@ from noc.core.validators import is_ipv4, is_mac
 from noc.core.wf.decorator import workflow
 from noc.inv.models.capsitem import CapsItem
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.managedobject import ManagedObject
 from noc.wf.models.state import State
 

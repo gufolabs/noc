@@ -30,7 +30,7 @@ from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
 from noc.main.models.textindex import full_text_search
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.vc.models.vpnprofile import VPNProfile
 from noc.wf.models.state import State
 

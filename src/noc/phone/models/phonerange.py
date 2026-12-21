@@ -29,7 +29,7 @@ from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.text import clean_number
 from noc.core.wf.decorator import workflow
 from noc.crm.models.supplier import Supplier
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.administrativedomain import AdministrativeDomain
 from noc.wf.models.state import State
 

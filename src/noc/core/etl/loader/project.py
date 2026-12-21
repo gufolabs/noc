@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.project.models.project import Project as ProjectModel
+from noc.models_spike.project import Project as ProjectModel
 
 from ..models.project import Project
 from .base import BaseLoader

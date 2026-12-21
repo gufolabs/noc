@@ -27,7 +27,7 @@ from noc.crm.models.subscriber import Subscriber
 from noc.crm.models.supplier import Supplier
 from noc.main.models.label import Label
 from noc.main.models.remotesystem import RemoteSystem
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 
 from .techdomain import TechDomain
 

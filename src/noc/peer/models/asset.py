@@ -17,7 +17,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.rpsl import rpsl_format
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 
 
 @Label.model

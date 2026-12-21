@@ -32,7 +32,7 @@ from noc.core.validators import is_ipv4, is_ipv6
 from noc.main.models.label import Label
 from noc.main.models.notificationgroup import NotificationGroup
 from noc.main.models.systemnotification import SystemNotification
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 
 from .dnszoneprofile import DNSZoneProfile
 

@@ -38,7 +38,7 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mx import MX_PROFILE_ID, MessageType, send_message
 from noc.core.wf.decorator import workflow
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.wf.models.state import State
 
 from .asn import AS

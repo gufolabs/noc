@@ -26,7 +26,7 @@ from noc.inv.models.networksegment import NetworkSegment
 from noc.inv.models.object import Object
 from noc.inv.models.platform import Platform
 from noc.inv.models.resourcegroup import ResourceGroup
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.managedobject import ManagedObject
 from noc.sa.models.profile import Profile
 from noc.services.web.apps.fm.alarm.views import AlarmApplication

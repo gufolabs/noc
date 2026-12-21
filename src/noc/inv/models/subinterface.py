@@ -24,7 +24,7 @@ from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 from noc.sa.models.managedobject import ManagedObject
 from noc.vc.models.l2domain import L2Domain
 from noc.vc.models.vlan import VLAN

@@ -27,7 +27,7 @@ from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.main.models.label import Label
-from noc.project.models.project import Project
+from noc.models_spike.project import Project
 
 from .asprofile import ASProfile
 from .maintainer import Maintainer
