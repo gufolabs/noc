@@ -8,7 +8,7 @@
 # NOC modules
 from noc.core.comp import smart_text
 from noc.core.datastream.base import DataStream
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 
 from ..models.address import AddressDataStreamItem
 
@@ -26,7 +26,7 @@ class AddressDataStream(DataStream):
 
     @classmethod
     def get_object(cls, id):
-        address = Address.objects.filter(id=id).first()
+        address = IPAddress.objects.filter(id=id).first()
         if not address:
             raise KeyError
         r = {

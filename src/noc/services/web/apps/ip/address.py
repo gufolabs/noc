@@ -10,7 +10,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefixaccess import PrefixAccess
 from noc.services.web.base.extmodelapplication import ExtModelApplication
 from noc.services.web.base.mixins.state import StateMixin
@@ -22,7 +22,7 @@ class AddressApplication(StateMixin, ExtModelApplication):
     """
 
     title = t("app-title-address")
-    model = Address
+    model = IPAddress
     ignored_fields = ExtModelApplication.ignored_fields | {"prefix"}
 
     def can_create(self, user, obj):

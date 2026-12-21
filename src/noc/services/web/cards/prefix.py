@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Prefix card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 
 from .base import BaseCard
@@ -32,5 +32,5 @@ class PrefixCard(BaseCard):
             "path": reversed(path),
             "pools": [p.pool for p in self.object.iter_pool_settings()],
             "prefixes": list(Prefix.objects.filter(parent=self.object).order_by("prefix")),
-            "addresses": list(Address.objects.filter(prefix=self.object).order_by("address")),
+            "addresses": list(IPAddress.objects.filter(prefix=self.object).order_by("address")),
         }

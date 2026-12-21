@@ -21,8 +21,8 @@ from noc.core.dns.zonefile import ZoneFile
 from noc.core.ip import IPv6
 from noc.dns.models.dnszone import ZONE_FORWARD, ZONE_REVERSE_IPV4, ZONE_REVERSE_IPV6, DNSZone
 from noc.dns.models.dnszonerecord import DNSZoneRecord
-from noc.ip.models.address import Address
 from noc.ip.models.addressrange import AddressRange
+from noc.ip.models.ipaddress import IPAddress
 from noc.main.models.systemtemplate import SystemTemplate
 
 from ..models.dnszone import DNSZoneDataStreamItem
@@ -193,7 +193,7 @@ class DNSZoneDataStream(DataStream):
             "name", flat=True
         ):
             q &= ~(Q(fqdn__iexact=z) | Q(fqdn__iendswith=f".{z}"))
-        for afi, fqdn, address in Address.objects.filter(q).values_list("afi", "fqdn", "address"):
+        for afi, fqdn, address in IPAddress.objects.filter(q).values_list("afi", "fqdn", "address"):
             yield RR(
                 zone=zone.name,
                 name=fqdn[:-length],
@@ -217,7 +217,7 @@ class DNSZoneDataStream(DataStream):
             return f"{'.'.join(x)}.in-addr.arpa"
 
         length = len(zone.name) + 1
-        for a in Address.objects.filter(afi="4").extra(
+        for a in IPAddress.objects.filter(afi="4").extra(
             where=["address << %s"], params=[zone.reverse_prefix]
         ):
             if not a.fqdn:
@@ -238,7 +238,7 @@ class DNSZoneDataStream(DataStream):
             (name, type, content, ttl, prio)
         """
         origin_length = (len(zone.name) - 8 + 1) // 2
-        for a in Address.objects.filter(afi="6").extra(
+        for a in IPAddress.objects.filter(afi="6").extra(
             where=["address << %s"], params=[zone.reverse_prefix]
         ):
             yield RR(

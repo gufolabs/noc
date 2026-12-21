@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------
-# Address model
+# IPAddress model
 # ---------------------------------------------------------------------
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
@@ -49,7 +49,7 @@ FREE_ADDRESS_STATE = "Free"
 @full_text_search
 @workflow
 @on_delete_check(check=[("ip.Address", "ipv6_transition")])
-class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class IPAddress(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     """
     Attributes:
         fqdn: Full-qualified Domain Name
@@ -199,7 +199,7 @@ class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         return "6" if ":" in address else "4"
 
     @classmethod
-    def get_collision(cls, vrf: VRF, address: str) -> Address | None:
+    def get_collision(cls, vrf: VRF, address: str) -> IPAddress | None:
         """
         Check VRFGroup restrictions
         Returns:
@@ -208,7 +208,7 @@ class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         if not vrf.vrf_group or vrf.vrf_group.address_constraint != "G":
             return None
         afi = cls.get_afi(address)
-        a = Address.objects.filter(
+        a = IPAddress.objects.filter(
             afi=afi, address=address, vrf__in=vrf.vrf_group.vrf_set.exclude(id=vrf.id)
         ).first()
         if a:
@@ -350,7 +350,7 @@ class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         pp = IP.prefix(prefix.prefix)
         free_states = list(State.objects.filter(name=FREE_ADDRESS_STATE).values_list("id"))
         occupied_addresses = set(
-            Address.objects.filter(prefix=prefix)
+            IPAddress.objects.filter(prefix=prefix)
             .exclude(state__in=free_states)
             .values_list("address")
         )
@@ -376,9 +376,9 @@ class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         keys: Iterable[str],
         domain,
         allow_create: bool = False,
-    ) -> Iterable[tuple[str, Address | None, str | None]]:
+    ) -> Iterable[tuple[str, IPAddress | None, str | None]]:
         processed = set()
-        for addr in Address.objects.filter(prefix=domain, address__in=keys):
+        for addr in IPAddress.objects.filter(prefix=domain, address__in=keys):
             yield addr.address, addr, None
             processed.add(addr.address)
         # Create new record ? to resource class
@@ -404,7 +404,7 @@ class Address(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         prefix,
         name: str | None = None,
     ) -> Self:
-        """Create Address from Template"""
+        """Create IPAddress from Template"""
         addr = cls(
             address=address,
             name=name or address,

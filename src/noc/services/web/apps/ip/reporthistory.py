@@ -15,7 +15,7 @@ from django.utils.html import escape
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.main.models.audittrail import AuditTrail
 from noc.services.web.base.simplereport import SafeString, SectionRow, SimpleReport
@@ -49,7 +49,7 @@ class ReportHistoryApplication(SimpleReport):
 
     rx_detail = re.compile(r"^(.+?): (.+?) -> (.+?)$", re.MULTILINE | re.UNICODE)
 
-    MODELS = {"ip.Prefix": Prefix, "ip.Address": Address}
+    MODELS = {"ip.Prefix": Prefix, "ip.Address": IPAddress}
 
     def format_detail(self, o):
         r = [m.groups() for m in self.rx_detail.finditer(o)]
@@ -89,9 +89,9 @@ class ReportHistoryApplication(SimpleReport):
         if search_ip:
             try:
                 audit_trail = audit_trail.filter(
-                    object=str(Address.objects.get(address=search_ip).id)
+                    object=str(IPAddress.objects.get(address=search_ip).id)
                 )
-            except Address.DoesNotExist:
+            except IPAddress.DoesNotExist:
                 audit_trail = audit_trail.none()
         if search_prefix:
             try:

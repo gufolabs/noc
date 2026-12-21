@@ -321,7 +321,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         # Reconnect children addresses
         c.execute(
             f"""
-            UPDATE {Address._meta.db_table}
+            UPDATE {IPAddress._meta.db_table}
             SET prefix_id=%s
             WHERE
                     prefix_id=%s
@@ -363,7 +363,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         )
         #
         # Delete nested addresses
-        Address.objects.filter(prefix__in=ids).delete()
+        IPAddress.objects.filter(prefix__in=ids).delete()
         # Delete nested prefixes
         Prefix.objects.filter(id__in=ids).delete()
         # Delete permissions
@@ -562,11 +562,11 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
             p.save()  # Raise events
         # Rebase addresses
         # Parents are left untouched
-        for a in Address.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+        for a in IPAddress.objects.filter(vrf=self.vrf, afi=self.afi).extra(
             where=["address <<= %s"], params=[self.prefix]
         ):
             na = IP.prefix(a.address).rebase(b, nb).address
-            # Address.objects.filter(pk=a.pk).update(address=na, vrf=vrf)
+            # IPAddress.objects.filter(pk=a.pk).update(address=na, vrf=vrf)
             a.address = na
             a.vrf = vrf
             a.save()  # Raise events
@@ -608,7 +608,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         """
         Queryset returning all nested addresses inside the prefix
         """
-        return Address.objects.filter(vrf=self.vrf, afi=self.afi).extra(
+        return IPAddress.objects.filter(vrf=self.vrf, afi=self.afi).extra(
             where=["address <<= %s"], params=[self.prefix]
         )
 
@@ -645,7 +645,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
             size = IPv4(self.prefix).size
             if not size:
                 return 100.0
-            n_ips = Address.objects.filter(prefix=self).count()
+            n_ips = IPAddress.objects.filter(prefix=self).count()
             if n_ips and size > 2 and self.effective_prefix_special_address == "X":
                 # Exclude special addresses
                 size -= len(IPv4(self.prefix).special_addresses)
@@ -685,7 +685,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         # Calculate nested addresses
         has_address = set()
         for parent, count in (
-            Address.objects.filter(prefix__in=ipv4_prefixes)
+            IPAddress.objects.filter(prefix__in=ipv4_prefixes)
             .values("prefix")
             .annotate(count=models.Count("prefix"))
             .values_list("prefix", "count")
@@ -716,7 +716,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         if not size:
             return 100.0
         n_ips = (
-            Address.objects.filter(vrf=self.vrf, afi=self.afi)
+            IPAddress.objects.filter(vrf=self.vrf, afi=self.afi)
             .extra(where=["address <<= %s"], params=[str(self.prefix)])
             .count()
         )
@@ -745,7 +745,7 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         """
         if Prefix.objects.filter(parent=self).count() > 0:
             return False
-        return not Address.objects.filter(prefix=self).count() > 0
+        return not IPAddress.objects.filter(prefix=self).count() > 0
 
     def disable_delete_protection(self) -> None:
         """
@@ -803,6 +803,6 @@ class Prefix(ModelByIdMixin, ModelBiSyncMixin, NOCModel):
 
 
 # Avoid circular references
-from .address import Address
 from .addressrange import AddressRange
+from .ipaddress import IPAddress
 from .prefixaccess import PrefixAccess

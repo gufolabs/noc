@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------------
 # Address card
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 
 from .base import BaseCard
 
@@ -14,7 +14,7 @@ from .base import BaseCard
 class AddressCard(BaseCard):
     name = "address"
     default_template_name = "address"
-    model = Address
+    model = IPAddress
 
     SOURCES = {"M": "Manual", "i": "Interface", "m": "Management", "d": "DHCP", "n": "Neighbor"}
 

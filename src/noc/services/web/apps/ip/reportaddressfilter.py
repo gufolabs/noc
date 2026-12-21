@@ -11,7 +11,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
 from noc.main.models.customfield import CustomField
@@ -91,6 +91,6 @@ class ReportFilterApplication(SimpleReport):
 
         data = [
             get_row(a)
-            for a in Address.objects.filter(**q).order_by("vrf__name", "address").select_related()
+            for a in IPAddress.objects.filter(**q).order_by("vrf__name", "address").select_related()
         ]
         return self.from_dataset(title=self.title, columns=columns, data=data)

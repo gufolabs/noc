@@ -9,7 +9,7 @@
 from contextlib import suppress
 
 # NOC modules
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress as DjangoIPAddress
 
 from ..models.ipaddress import IPAddress
 from .base import BaseLoader
@@ -21,7 +21,7 @@ class IPAddressLoader(BaseLoader):
     """
 
     name = "ipaddress"
-    model = Address
+    model = DjangoIPAddress
     data_model = IPAddress
     ignore_unique = {"bi_id", "ipv6_transition"}
     unique_index = ("vrf", "afi", "address")

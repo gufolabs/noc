@@ -15,7 +15,7 @@ from noc.core.handler import get_handler
 from noc.core.ip import IP, PrefixDB
 from noc.core.perf import metrics
 from noc.core.validators import is_fqdn
-from noc.ip.models.address import Address
+from noc.ip.models.ipaddress import IPAddress
 from noc.ip.models.prefix import Prefix
 from noc.ip.models.vrf import VRF
 from noc.services.discovery.jobs.base import DiscoveryCheck
@@ -107,7 +107,7 @@ class AddressCheck(DiscoveryCheck):
         for vpn_id in vrfs:
             vrf = vrfs[vpn_id]
             seen = set()
-            for a in Address.objects.filter(vrf=vrf, address__in=vrf_addresses[vpn_id]):
+            for a in IPAddress.objects.filter(vrf=vrf, address__in=vrf_addresses[vpn_id]):
                 norm_address = IP.expand(a.address)
                 # Confirmed address, apply changes and touch
                 address = addresses[vpn_id, norm_address]
@@ -120,7 +120,7 @@ class AddressCheck(DiscoveryCheck):
         self.logger.debug("Checking for hanging addresses")
         if not self.do_detaching:
             return
-        for a in Address.objects.filter(managed_object=self.object):
+        for a in IPAddress.objects.filter(managed_object=self.object):
             norm_address = IP.expand(a.address)
             address = addresses.get((a.vrf.vpn_id, norm_address))
             if not address or address.source not in LOCAL_SRC:
@@ -330,7 +330,7 @@ class AddressCheck(DiscoveryCheck):
             )
             metrics["address_creation_denied"] += 1
             return
-        a = Address(
+        a = IPAddress(
             vrf=vrf,
             address=address.address,
             name=self.get_address_name(address) or address.address,
@@ -358,12 +358,12 @@ class AddressCheck(DiscoveryCheck):
         metrics["address_created"] += 1
 
     def apply_address_changes(
-        self, address: Address, discovered_address: DiscoveredAddress
+        self, address: IPAddress, discovered_address: DiscoveredAddress
     ) -> None:
         """
         Apply address changes and send signals
         Args:
-            address: Address instance
+            address: IPAddress instance
             discovered_address: DiscoveredAddress instance
         """
         if self.is_ignored_address(discovered_address):
@@ -517,7 +517,7 @@ class AddressCheck(DiscoveryCheck):
             or address.address.startswith("fe80:")
         )
 
-    def fire_seen(self, address: Address) -> None:
+    def fire_seen(self, address: IPAddress) -> None:
         """
         Fire `seen` event and process `seen_propagation_policy`
         """
