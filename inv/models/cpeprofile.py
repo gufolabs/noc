@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CPE Profile model
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -220,10 +220,12 @@ class CPEProfile(Document):
 
     @classmethod
     def _reset_caches(cls, id):
-        try:
-            del cls._id_cache[str(id),]  # Tuple
-        except KeyError:
-            pass
+        # cachetools methodkey is (arg,), lookup may use oid or str(oid)
+        for k in (id, str(id)):
+            try:
+                del cls._id_cache[(k,)]
+            except KeyError:
+                pass
 
     def iter_changed_datastream(self, changed_fields=None):
         from noc.inv.models.cpe import CPE
