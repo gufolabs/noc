@@ -90,6 +90,7 @@ from noc.core.model.fields import (
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
+from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -147,7 +148,7 @@ from .project import Project
 from .remotesystem import RemoteSystem
 from .resourcegroup import ResourceGroup
 from .state import State
-from .textindex import TextIndex, full_text_search
+from .textindex import TextIndex
 from .timepattern import TimePattern
 from .ttsystem import DEFAULT_TTSYSTEM_SHARD, TTSystem
 from .types.actionsproxy import ActionsProxy  # noqa: F401
@@ -204,7 +205,6 @@ e_labels_lock = Lock()
 logger = logging.getLogger(__name__)
 
 
-@full_text_search
 @dynamic_profile(profile_model_id="sa.ManagedObjectProfile", profile_field="object_profile")
 @on_init
 @on_save
@@ -249,7 +249,9 @@ logger = logging.getLogger(__name__)
         ("peer.Peer", "managed_object"),
     ],
 )
-class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, NOCModel):
+class ManagedObject(
+    ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, FTSMixin, NOCModel
+):
     """
     Managed Object
 

@@ -35,6 +35,7 @@ from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import PlainReferenceField
@@ -49,7 +50,6 @@ from .metricrule import MetricRule
 from .partials.capsitem import CapsItem
 from .partials.controlleritem import ControllerItem  # noqa: F401
 from .state import State
-from .textindex import full_text_search
 
 CPE_TYPES = IGetCPE.get_choices("type")
 logger = logging.getLogger(__name__)
@@ -61,13 +61,14 @@ def check_address(value) -> None:
         raise ValidationError(msg)
 
 
-@full_text_search
 @dynamic_profile(profile_model_id="inv.CPEProfile")
 @change
 @workflow
 @Label.model
 @on_delete_check(clean=[("sa.ManagedObject", "cpe_id")])
-class CPE(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class CPE(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, FTSMixin, Document
+):
     meta = {
         "collection": "cpes",
         "strict": False,

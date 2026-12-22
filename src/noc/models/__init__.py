@@ -350,7 +350,7 @@ _MODELS = {
     "wf.WFMigration": "noc.models.wfmigration.WFMigration",
 }
 
-FTS_MODELS = ["ip.Address", "ip.Prefix", "ip.VRF", "sa.ManagedObject", "cpe.CPE"]
+FTS_MODELS = ["ip.Address", "ip.Prefix", "ip.VRF", "sa.ManagedObject", "inv.CPE"]
 
 COLLECTIONS = [
     "main.Template",

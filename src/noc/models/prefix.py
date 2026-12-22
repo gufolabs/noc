@@ -27,6 +27,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
@@ -39,7 +40,6 @@ from .project import Project
 from .remotesystem import RemoteSystem
 from .resourcepool import ResourcePool
 from .state import State
-from .textindex import full_text_search
 from .types.afi import AFI_CHOICES
 from .types.poolitem import PoolItem  # noqa: F401
 from .user import User
@@ -50,7 +50,6 @@ PoolItems = RootModel[list[PoolItem]]
 
 
 @Label.model
-@full_text_search
 @workflow
 @change
 @on_delete_check(
@@ -61,7 +60,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
     """
     Allocated prefix
 
