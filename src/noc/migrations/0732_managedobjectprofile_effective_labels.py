@@ -26,5 +26,7 @@ class Migration(BaseMigration):
         self.db.add_column(
             "sa_managedobjectprofile",
             "effective_labels",
-            ArrayField(models.CharField(max_length=250), null=True, blank=True, default=lambda: "{}"),
+            ArrayField(
+                models.CharField(max_length=250), null=True, blank=True, default=lambda: "{}"
+            ),
         )
