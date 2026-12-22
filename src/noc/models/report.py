@@ -9,7 +9,6 @@
 
 # Python modules
 from collections import defaultdict
-from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -31,8 +30,8 @@ from noc.core.datasources.base import data_source_loader
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.reporter.types import (
     ROOT_BAND,
@@ -60,7 +59,14 @@ from .partials.template import Template  # noqa: F401
 perm_lock = Lock()
 
 
-class Report(ModelIdMixin, DocumentByNameMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+class Report(
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByCodeMixin,
+    DocumentByIdMixin,
+    CollectionMixin,
+    Document,
+):
     meta = {
         "collection": "reports",
         "strict": False,
@@ -153,9 +159,6 @@ class Report(ModelIdMixin, DocumentByNameMixin, DocumentByCodeMixin, DocumentByI
                 "description",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_param_by_name(self, param_name: str) -> ReportParam | None:
         return next(

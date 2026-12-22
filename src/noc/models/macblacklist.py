@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 
 # Third-party modules
@@ -17,8 +16,8 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.mac import MAC
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .partials.macblacklistaffected import MACBlacklistAffected  # noqa: F401
@@ -27,7 +26,7 @@ from .types.listitem import ListItem  # noqa: F401
 _list_lock = Lock()
 
 
-class MACBlacklist(ModelIdMixin, Document):
+class MACBlacklist(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "macblacklist",
         "strict": False,
@@ -89,9 +88,6 @@ class MACBlacklist(ModelIdMixin, Document):
                 "affected",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     @cachetools.cached(_list_cache, lock=_list_lock)

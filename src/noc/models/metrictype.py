@@ -9,7 +9,6 @@
 
 # Python modules
 from collections.abc import Callable
-from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
 
@@ -40,9 +39,9 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .capability import Capability
@@ -67,7 +66,12 @@ id_lock = Lock()
     ]
 )
 class MetricType(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
 ):
     _model_id = "pm.MetricType"
     _name_cache_maxsize: ClassVar[int] = 200
@@ -200,9 +204,6 @@ class MetricType(
                 "required_capability__name",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     @cachetools.cached(_field_cache, lock=id_lock)

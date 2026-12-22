@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 
 # Third-party modules
 from mongoengine.document import Document, EmbeddedDocument
@@ -14,8 +13,8 @@ from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField,
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
@@ -49,7 +48,7 @@ class DashboardCell(EmbeddedDocument):
         }
 
 
-class DashboardLayout(ModelIdMixin, Document):
+class DashboardLayout(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "dashboardlayouts",
         "strict": False,
@@ -81,6 +80,3 @@ class DashboardLayout(ModelIdMixin, Document):
             },
             order=["name", "uuid", "description", "cells"],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)

@@ -9,7 +9,6 @@
 
 # Python modules
 from collections.abc import Iterable
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -32,11 +31,11 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # from mongoengine.errors import ValidationError
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.protodcsources.base import BaseDiscriminatorSource
 
@@ -51,7 +50,14 @@ from .types.protocolvariant import ProtocolVariant  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])
-class Protocol(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Protocol(
+    ModelIdMixin,
+    DocumentByCodeMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
+):
     """
     Technology
 
@@ -135,9 +141,6 @@ class Protocol(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiS
             self.json_data,
             order=["name", "code", "$collection", "uuid", "description", "technology", "data"],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     def get_variant_by_code(cls, code: str) -> ProtocolVariant:

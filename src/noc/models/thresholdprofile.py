@@ -23,6 +23,7 @@ from mongoengine.fields import (
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -39,7 +40,7 @@ from .partials.thresholdprofile_thresholdconfig import ThresholdConfig  # noqa: 
         ("inv.InterfaceProfile", "metrics__threshold_profile"),
     ]
 )
-class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, Document):
+class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "thresholdprofiles",
         "strict": False,

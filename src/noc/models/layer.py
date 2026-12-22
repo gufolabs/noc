@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -21,15 +20,15 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 DEFAULT_ZOOM = 11
 
 
 @on_delete_check(check=[("inv.Object", "layer"), ("inv.ObjectConnection", "layer")])
-class Layer(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+class Layer(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "layers",
         "strict": False,
@@ -110,6 +109,3 @@ class Layer(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
 
     def to_json(self) -> str:
         return to_json(self.json_data, order=["name", "$collection", "uuid", "description"])
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)

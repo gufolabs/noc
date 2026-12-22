@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import logging
 from contextlib import suppress
-from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -33,8 +32,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from . import get_model
@@ -71,7 +70,14 @@ _wiping_state_cache = cachetools.TTLCache(maxsize=1000, ttl=1)
         ("vc.L2DomainProfile", "workflow"),
     ]
 )
-class Workflow(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Workflow(
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
+):
     meta = {
         "collection": "workflows",
         "strict": False,
@@ -129,9 +135,6 @@ class Workflow(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiS
                 "allowed_models",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     def get_default_workflow(cls, model_id):

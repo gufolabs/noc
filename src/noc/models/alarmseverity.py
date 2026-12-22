@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import itertools
-from pathlib import Path
 from threading import Lock
 from typing import ClassVar
 
@@ -24,9 +23,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .style import Style
@@ -40,7 +39,9 @@ id_lock = Lock()
         ("fm.AlarmRule", "max_severity"),
     ]
 )
-class AlarmSeverity(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+class AlarmSeverity(
+    ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, CollectionMixin, Document
+):
     """
     Alarm severities
     """
@@ -141,9 +142,6 @@ class AlarmSeverity(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Docume
     @cachetools.cached(_css_cache, lock=id_lock)
     def get_severity_css_class_name(cls, severity):
         return cls.get_severity(severity).style.css_class_name
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def to_json(self) -> str:
         return to_json(

@@ -11,7 +11,6 @@ from __future__ import annotations
 # Python modules
 import threading
 import uuid
-from pathlib import Path
 
 # Third-party modules
 import cachetools
@@ -25,8 +24,8 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 id_lock = threading.Lock()
@@ -43,7 +42,7 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="vendor",
 )
-class Vendor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Vendor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document):
     """
     Equipment vendor
     """
@@ -120,9 +119,6 @@ class Vendor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
             },
             order=["name", "uuid", "full_name", "code", "site"],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     @cachetools.cached(_ensure_cache, lock=id_lock)

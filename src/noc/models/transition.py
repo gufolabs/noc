@@ -30,6 +30,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -45,7 +46,7 @@ logger = logging.getLogger(__name__)
 id_lock = Lock()
 
 
-class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document):
     meta = {
         "collection": "transitions",
         "indexes": [

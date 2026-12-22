@@ -17,8 +17,9 @@ import pytest
 from mongoengine.document import Document
 
 # NOC modules
-from noc.core.collection.config import get_collection_config
-from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document
+from noc.core.collection.config import get_collection_config, has_collection_config
+from noc.core.model.mixins.collection import CollectionMixin
+from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document, iter_model_id
 from tests.database import DatabaseInfo
 
 ROOT = Path("collections")
@@ -134,6 +135,44 @@ def test_collection_config_declared(model_path: str) -> None:
     """
     cfg = get_collection_config(get_model(model_path))
     assert cfg.name
+
+
+@pytest.mark.parametrize("model_id", list(iter_model_id()), ids=str)
+def test_collection_mixin_membership(model_id: str) -> None:
+    """
+    CollectionMixin membership must exactly match the
+    _json_collection configuration, and the COLLECTIONS sync list
+    must not contain models without the mixin.
+    """
+    model = get_model(model_id)
+    in_list = model_id in COLLECTIONS
+    assert issubclass(model, CollectionMixin) == has_collection_config(model), (
+        f"{model_id}: CollectionMixin membership differs from _json_collection"
+    )
+    assert not in_list or issubclass(model, CollectionMixin), (
+        f"{model_id}: COLLECTIONS lists a model without CollectionMixin"
+    )
+
+
+@pytest.mark.parametrize("model_path", COLLECTIONS, ids=str)
+def test_collection_contract(model_path: str) -> None:
+    """
+    Every collection model must override the to_json() contract
+    method of CollectionMixin; the mixin default raises
+    NotImplementedError.
+    """
+    model = get_model(model_path)
+    assert getattr(model, "to_json", CollectionMixin.to_json) is not CollectionMixin.to_json
+
+
+def test_collection_default_json_path() -> None:
+    """
+    Models without their own get_json_path must inherit the mixin
+    default (the name-based JSON file path).
+    """
+    for model_path in ("main.ModelTemplate", "sa.ObjectDiscoveryRule"):
+        model = get_model(model_path)
+        assert getattr(model, "get_json_path", None) is CollectionMixin.get_json_path, model_path
 
 
 def _unique_constraints(model: DB_MODEL_TYPE) -> list[tuple[str, ...]]:

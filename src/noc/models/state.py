@@ -38,6 +38,7 @@ from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -84,7 +85,7 @@ STATE_JOB = "noc.core.wf.transition.state_job"
     ]
 )
 @on_save
-class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document):
     meta = {
         "collection": "states",
         "indexes": [{"fields": ["workflow", "name"], "unique": True}, "labels"],

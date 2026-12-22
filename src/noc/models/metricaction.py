@@ -9,7 +9,6 @@
 
 # Python modules
 from collections import defaultdict
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -31,9 +30,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.expr import get_fn, get_vars
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .metrictype import MetricType
@@ -46,7 +45,7 @@ from .types.metricaction_consts import TYPE_MAP  # noqa: F401
 
 @change
 @on_delete_check(check=[("pm.MetricRule", "actions.metric_action")])
-class MetricAction(ModelIdMixin, DocumentByIdMixin, Document):
+class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "metricactions",
         "strict": False,
@@ -140,9 +139,6 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, Document):
             self.json_data,
             order=["name", "$collection", "uuid", "description", "params", "compose_inputs"],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_config(
         self,

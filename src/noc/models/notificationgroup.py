@@ -34,6 +34,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import (
     MX_TO,
@@ -116,7 +117,7 @@ MessageTypes = RootModel[list[MessageTypeItem]]
         ("main.NotificationGroupUserSettings", "notification_group"),
     ],
 )
-class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
+class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, NOCModel):
     """
     Notification Groups
 
