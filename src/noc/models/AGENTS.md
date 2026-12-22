@@ -57,8 +57,8 @@ Rules:
 
 ## Import Rules
 
-- **Inside the package**, references to `partials/`/`types/` are **relative** to the importing file: `.partials.<stem>` / `.types.<stem>` from a top-level model module, `.<sibling>` / `..types.<stem>` / `..<parent>` from a `partials/` file, `.<sibling>` / `..partials.<stem>` / `..<parent>` from a `types/` file; package-root utilities (`get_model`, ...) — `from . import` / `from .. import` by depth. Top-level model modules referencing **each other** stay **absolute** (`from noc.models.<module> import X`).
-- **Outside the package** only absolute paths are used: `noc.models.<module>` for top-level models, the parent module (via its `__getattr__` proxy) for auxiliary models; direct `noc.models.partials.*` / `noc.models.types.*` imports outside the package are not used.
+- **Inside the package** all cross-references are **relative** to the importing file, including between top-level model modules (`from .label import Label`): `.partials.<stem>` / `.types.<stem>` / `.<sibling>` from a top-level model module, `.<sibling>` / `..types.<stem>` / `..<parent>` from a `partials/` file, `.<sibling>` / `..partials.<stem>` / `..<parent>` from a `types/` file; package-root utilities (`get_model`, ...) — `from . import` / `from .. import` by depth.
+- **Outside the package** only absolute paths are used: `noc.models.<module>` for top-level models, the parent module (via its `__getattr__` proxy) for auxiliary models. Pre-existing absolute imports of `noc.models.partials.*` / `noc.models.types.*` from outside the package (functions and constants that are not re-exported by a top-level module, e.g. `noc.models.types.utils`) remain importable and valid; new out-of-package code should not add them.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
 
