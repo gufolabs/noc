@@ -12,7 +12,7 @@ import datetime as dt
 import warnings
 from collections.abc import Iterable, Iterator
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -41,12 +41,12 @@ from noc.core.middleware.tls import get_user
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.inv.error import ConnectionError, ModelDataError
 
-from .label import Label
 from .layer import DEFAULT_ZOOM, Layer
 from .modelinterface import ModelInterface
 from .objectlog import ObjectLog
@@ -63,7 +63,6 @@ id_lock = Lock()
 _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
 
-@Label.model
 @on_save
 @change
 @on_delete_check(
@@ -74,7 +73,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     delete=[("inv.Sensor", "object")],
 )
-class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     """
     Inventory object
     """
@@ -94,6 +93,7 @@ class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "queryset_class": ObjectQuerySet,
     }
     _model_id = "inv.Object"
+    enable_setting: ClassVar[str | None] = "enable_object"
 
     name = StringField()
     model: ObjectModel = PlainReferenceField(ObjectModel)
@@ -1215,10 +1215,6 @@ class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         else:
             q["value"] = address
         yield from cls.objects.filter(data__match=q)
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_object")
 
     @classmethod
     def get_agent(cls, agent):

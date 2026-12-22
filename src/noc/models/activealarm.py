@@ -1390,7 +1390,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             )
 
     @classmethod
-    def can_set_label(cls, label):
+    def can_have_label(cls, label):
         return Label.get_effective_setting(label, "enable_alarm")
 
     def get_matcher_ctx(self) -> dict[str, Any]:

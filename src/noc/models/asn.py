@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -25,11 +25,11 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 
 from .asprofile import ASProfile
-from .label import Label
 from .maintainer import Maintainer
 from .organisation import Organisation
 from .person import Person
@@ -39,12 +39,11 @@ from .rir import RIR
 id_lock = Lock()
 
 
-@Label.model
 @on_delete_check(
     check=[("peer.Peer", "local_asn"), ("peer.PeeringPoint", "local_as"), ("ip.Prefix", "asn")]
 )
 @on_save
-class AS(ModelIdMixin, ModelByIdMixin, NOCModel):
+class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Attributes:
         asn: ASN
@@ -66,6 +65,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel):
         app_label = "peer"
 
     _model_id = "peer.AS"
+    enable_setting: ClassVar[str | None] = "enable_asn"
 
     asn = models.BigIntegerField(unique=True)
     # as-name RPSL Field
@@ -275,10 +275,6 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     def update_rir_db(self):
         return self.rir.update_rir_db(self.rpsl, self.maintainers.all()[0])
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_asn")
 
     def get_message_context(self) -> dict[str, Any]:
         return {

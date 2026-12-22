@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
@@ -17,16 +20,15 @@ from noc.core.change.decorator import change
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .dnszone import DNSZone
-from .label import Label
 
 
-@Label.model
 @on_init
 @change
-class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel):
+class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Zone RRs
 
@@ -44,6 +46,7 @@ class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel):
         app_label = "dns"
 
     _model_id = "dns.DNSZoneRecord"
+    enable_setting: ClassVar[str | None] = "enable_dnszonerecord"
 
     zone: DNSZone = models.ForeignKey(DNSZone, on_delete=models.CASCADE)
     name = models.CharField(max_length=64, blank=True, null=True)
@@ -61,7 +64,3 @@ class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     def get_changed_instance(self):
         return self.zone
-
-    @classmethod
-    def can_set_label(cls, label: str) -> bool:
-        return Label.get_effective_setting(label, setting="enable_dnszonerecord")

@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
@@ -21,17 +24,16 @@ from noc.core.ip import IP
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_ipv4, check_ipv6
 
-from .label import Label
 from .types.afi import AFI_CHOICES
 from .vrf import VRF
 
 
-@Label.model
 @change
-class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel):
+class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Attributes:
         is_locked: Check to deny address creation or editing within the range
@@ -55,6 +57,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel):
         unique_together = [("vrf", "afi", "from_address", "to_address")]
 
     _model_id = "ip.AddressRange"
+    enable_setting: ClassVar[str | None] = "enable_ipaddressrange"
 
     name = models.CharField(max_length=64, unique=True)
     is_active = models.BooleanField(default=True)
@@ -256,10 +259,6 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel):
             from_address__lte=address,
             to_address__gte=address,
         ).exists()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_ipaddressrange")
 
 
 # Avoid circular references

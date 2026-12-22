@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import difflib
+from typing import ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -16,14 +17,13 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.services.web.apps.kb.parsers.base import kb_parser_loader
 
-from .label import Label
 from .language import Language
 
 
-@Label.model
 @on_delete_check(
     delete=[
         ("kb.KBUserBookmark", "kb_entry"),
@@ -33,7 +33,7 @@ from .language import Language
         ("kb.KBEntryAttachment", "kb_entry"),
     ]
 )
-class KBEntry(ModelIdMixin, NOCModel):
+class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
     """
     KB Entry
 
@@ -50,6 +50,7 @@ class KBEntry(ModelIdMixin, NOCModel):
         ordering = ("id",)
 
     _model_id = "kb.KBEntry"
+    enable_setting: ClassVar[str | None] = "enable_kbentry"
 
     subject = models.CharField(max_length=256)
     body = models.TextField()
@@ -192,10 +193,6 @@ class KBEntry(ModelIdMixin, NOCModel):
     @property
     def has_visible_attachments(self):
         return self.kbentryattachment_set.filter(is_hidden=False).exists()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_kbentry")
 
 
 # No delete, fixed 'KBEntry' object has no attribute 'kbentryattachment_set'

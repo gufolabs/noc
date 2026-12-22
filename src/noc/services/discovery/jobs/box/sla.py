@@ -77,7 +77,7 @@ class SLACheck(DiscoveryCheck):
                     "target": new_data["target"],
                     "hw_timestamp": new_data.get("hw_timestamp", False),
                     "extra_labels": [
-                        ll for ll in new_data.get("tags", []) if SLAProbe.can_set_label(ll)
+                        ll for ll in new_data.get("tags", []) if SLAProbe.can_have_label(ll)
                     ],
                 },
             )
@@ -104,7 +104,7 @@ class SLACheck(DiscoveryCheck):
                 hw_timestamp=new_data.get("hw_timestamp", False),
             )
             if new_data.get("tags"):
-                probe.labels = [ll for ll in new_data["tags"] if SLAProbe.can_set_label(ll)]
+                probe.labels = [ll for ll in new_data["tags"] if SLAProbe.can_have_label(ll)]
                 probe.extra_labels["sa"] = new_data["tags"]
             probe.save()
             if not new_data["status"]:

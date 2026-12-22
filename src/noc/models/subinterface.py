@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 from mongoengine.document import Document
@@ -22,6 +22,7 @@ from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
@@ -42,9 +43,8 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 
 
 @on_delete
-@Label.model
 @change(audit=False)
-class SubInterface(ModelIdMixin, DocumentByIdMixin, Document):
+class SubInterface(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     meta = {
         "collection": "subinterfaces",
         "strict": False,
@@ -64,6 +64,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, Document):
         ],
     }
     _model_id = "inv.SubInterface"
+    enable_setting: ClassVar[str | None] = "enable_interface"
     interface = PlainReferenceField(Interface)
     managed_object = ForeignKeyField(ManagedObject)
     forwarding_instance = PlainReferenceField(ForwardingInstance, required=False)
@@ -130,10 +131,6 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, Document):
         if self.profile:
             return self.profile
         return self.interface.profile
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_interface")
 
     @classmethod
     def iter_effective_labels(cls, instance: SubInterface) -> Iterable[list[str]]:

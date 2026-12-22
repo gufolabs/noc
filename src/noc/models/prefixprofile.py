@@ -10,7 +10,7 @@
 # Python modules
 from functools import partial
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -28,12 +28,12 @@ from mongoengine.fields import (
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
 
 from .addressprofile import AddressProfile
-from .label import Label
 from .partials.prefixprofile_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
@@ -43,7 +43,6 @@ from .workflow import Workflow
 id_lock = Lock()
 
 
-@Label.model
 @on_save
 @on_delete_check(
     check=[
@@ -55,9 +54,10 @@ id_lock = Lock()
         ("peer.ASProfile", "prefix_profile_whois_route"),
     ]
 )
-class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {"collection": "prefixprofiles", "strict": False, "auto_create_index": False}
     _model_id = "ip.PrefixProfile"
+    enable_setting: ClassVar[str | None] = "enable_prefixprofile"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -107,10 +107,6 @@ class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_prefixprofile")
 
     def on_save(self) -> None:
         self.ensure_ip_discovery_job()

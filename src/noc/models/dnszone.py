@@ -13,6 +13,7 @@ import logging
 import re
 import time
 from contextlib import suppress
+from typing import ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -27,12 +28,12 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 from noc.core.validators import is_ipv4, is_ipv6
 
 from .dnszoneprofile import DNSZoneProfile
-from .label import Label
 from .notificationgroup import NotificationGroup
 from .project import Project
 from .systemnotification import SystemNotification
@@ -45,11 +46,10 @@ ZONE_REVERSE_IPV4 = "4"
 ZONE_REVERSE_IPV6 = "6"
 
 
-@Label.model
 @on_init
 @change
 @on_delete_check(check=[("dns.DNSZoneRecord", "zone")])
-class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
+class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     DNS Zone
 
@@ -71,6 +71,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
         app_label = "dns"
 
     _model_id = "dns.DNSZone"
+    enable_setting: ClassVar[str | None] = "enable_dnszone"
 
     name = models.CharField(max_length=256, unique=True)
     type = models.CharField(
@@ -387,7 +388,3 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     @property
     def is_reverse_ipv6(self):
         return self.type == ZONE_REVERSE_IPV6
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_dnszone")

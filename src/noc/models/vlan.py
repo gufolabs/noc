@@ -13,7 +13,7 @@ import datetime as dt
 import random
 from collections.abc import Iterable
 from threading import Lock
-from typing import Any, Self
+from typing import Any, ClassVar, Self
 
 # Third-party modules
 import cachetools
@@ -31,12 +31,12 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 
 from .l2domain import L2Domain
-from .label import Label
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
@@ -49,12 +49,11 @@ FREE_VLAN_STATE = "Free"
 FULL_VLAN_RANGE = set(range(1, 4096))
 
 
-@Label.model
 @workflow
 @change
 @on_save
 @on_delete_check(check=[("ip.Prefix", "vlan")])
-class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "vlans",
         "strict": False,
@@ -67,6 +66,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         ],
     }
     _model_id = "vc.VLAN"
+    enable_setting: ClassVar[str | None] = "enable_vlan"
 
     name = StringField(default="")
     profile: VLANProfile = PlainReferenceField(
@@ -249,10 +249,6 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
             "state": str(state.id),
             "provisioning_op": self.get_provisioning_op(),
         }
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_vlan")
 
     @property
     def vlan_role_label(self) -> str | None:

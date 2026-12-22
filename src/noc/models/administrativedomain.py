@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from threading import Lock
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 # Third-party modules
 import cachetools
@@ -25,9 +25,9 @@ from noc.core.model.decorator import on_delete_check, on_init, tree
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-from .label import Label
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .template import Template
@@ -37,8 +37,6 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
 
 @tree(field="parent")
-@Label.match_labels("adm_domain", allowed_op={"=", "<"})
-@Label.model
 @on_init
 @change
 @on_delete_check(
@@ -55,7 +53,7 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     clean_lazy_labels="adm_domain",
 )
-class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, LabelMixin):
     """
     Administrative Domain
 
@@ -71,6 +69,9 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         ordering = ["name"]
 
     _model_id = "sa.AdministrativeDomain"
+    enable_setting: ClassVar[str | None] = "enable_administrativedomain"
+    label_category: ClassVar[str | None] = "adm_domain"
+    label_match_ops: ClassVar[set[str] | None] = {"=", "<"}
 
     name = models.CharField(max_length=255, unique=True)
     parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE)
@@ -180,13 +181,9 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         return len(self.get_path()) - 1  # self
 
     @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_administrativedomain")
-
-    @classmethod
-    def iter_lazy_labels(cls, adm_domain: AdministrativeDomain):
-        for ad in AdministrativeDomain.objects.filter(id__in=adm_domain.get_path()):
-            if ad == adm_domain:
+    def iter_lazy_labels(cls, instance: AdministrativeDomain):
+        for ad in AdministrativeDomain.objects.filter(id__in=instance.get_path()):
+            if ad == instance:
                 yield f"noc::adm_domain::{ad.name}::="
             yield f"noc::adm_domain::{ad.name}::<"
 

@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, ListField, StringField
@@ -16,18 +19,17 @@ from mongoengine.fields import BooleanField, ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 
-from .label import Label
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
 from .supplierprofile import SupplierProfile
 
 
-@Label.model
 @workflow
 @on_delete_check(
     check=[
@@ -36,7 +38,7 @@ from .supplierprofile import SupplierProfile
         ("sa.Service", "supplier"),
     ]
 )
-class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "suppliers",
         "indexes": ["name", "labels", "effective_labels"],
@@ -44,6 +46,7 @@ class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "auto_create_index": False,
     }
     _model_id = "crm.Supplier"
+    enable_setting: ClassVar[str | None] = "enable_supplier"
 
     name = StringField()
     description = StringField()
@@ -62,10 +65,6 @@ class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_supplier")
 
     def get_css_class(self) -> str | None:
         return self.profile.get_css_class() if self.profile else None

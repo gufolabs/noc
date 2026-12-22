@@ -13,7 +13,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from functools import partial
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -35,10 +35,10 @@ from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .measurementunits import MeasurementUnits
 from .metrictype import MetricType
 from .partials.sensorprofile_matchrule import MatchRule  # noqa: F401
@@ -51,9 +51,8 @@ matcher_lock = Lock()
 
 
 @change
-@Label.model
 @on_delete_check(check=[("inv.Sensor", "profile")])
-class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "sensorprofiles",
         "strict": False,
@@ -65,6 +64,7 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         ],
     }
     _model_id = "inv.SensorProfile"
+    enable_setting: ClassVar[str | None] = "enable_sensorprofile"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -90,6 +90,7 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     match_rules = EmbeddedDocumentListField(MatchRule)
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _sensor_profile_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
@@ -112,10 +113,6 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
             )
             sp.save()
         return cast("Self", sp)
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_sensorprofile")
 
     def iter_changed_datastream(self, changed_fields=None):
         from .sensor import Sensor

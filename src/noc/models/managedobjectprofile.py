@@ -13,6 +13,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable
 from functools import partial
 from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
@@ -54,6 +55,7 @@ from noc.core.model.decorator import on_delete_check, on_init, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.script.scheme import SSH, SNMPCredential
@@ -67,7 +69,6 @@ from .extstorage import ExtStorage
 from .glyph import Glyph
 from .handler import Handler
 from .ifdescpatterns import IfDescPatterns
-from .label import Label
 from .metrictype import MetricType
 from .objectvalidationpolicy import ObjectValidationPolicy
 from .peer import PeerProfile
@@ -85,12 +86,9 @@ from .workflow import Workflow
 
 metrics_lock = Lock()
 
-
 MetricConfigItems = RootModel[list[ModelMetricConfigItem]]
 
-
 MatchRules = RootModel[list[MatchRule | None]]
-
 
 m_valid = DictListParameter(
     attrs={
@@ -103,8 +101,6 @@ m_valid = DictListParameter(
 rule_lock = Lock()
 
 
-@Label.match_labels("managedobjectprofile", allowed_op={"="})
-@Label.model
 @on_init
 @on_save
 @change
@@ -115,7 +111,7 @@ rule_lock = Lock()
     ],
     clean_lazy_labels="managedobjectprofile",
 )
-class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, LabelMixin):
     """
     Attributes:
         name: Name
@@ -190,6 +186,9 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         ordering = ["name"]
 
     _model_id = "sa.ManagedObjectProfile"
+    enable_setting: ClassVar[str | None] = "enable_managedobjectprofile"
+    label_category: ClassVar[str | None] = "managedobjectprofile"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(blank=True, null=True)
@@ -698,6 +697,9 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         # validators=[match_rules_validate],
     )
     labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
+    effective_labels = ArrayField(
+        models.CharField(max_length=250), blank=True, null=True, default=list
+    )
     # Dynamic Profile Classification
     dynamic_classification_policy = models.CharField(
         max_length=1,
@@ -1071,14 +1073,6 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
                 if m.get("interval", 0):
                     r.add(m["interval"])
         return max(r) if r else 0
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_managedobjectprofile")
-
-    @classmethod
-    def iter_lazy_labels(cls, object_profile: ManagedObjectProfile):
-        yield f"noc::managedobjectprofile::{object_profile.name}::="
 
     @classmethod
     @cachetools.cached(_object_profile_metrics, lock=metrics_lock)

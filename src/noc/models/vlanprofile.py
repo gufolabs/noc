@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -22,6 +22,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.vlanroles import VLANRole
@@ -33,11 +34,9 @@ from .workflow import Workflow
 
 id_lock = Lock()
 
-
 VLAN_ROLE_LABEL_SCOPE = "vlanrole"
 
 
-@Label.model
 @on_save
 @change
 @on_delete_check(
@@ -48,7 +47,7 @@ VLAN_ROLE_LABEL_SCOPE = "vlanrole"
         ("inv.NetworkSegmentProfile", "default_vlan_profile"),
     ]
 )
-class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "vlanprofiles",
         "strict": False,
@@ -56,6 +55,7 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
         "indexes": ["labels"],
     }
     _model_id = "vc.VLANProfile"
+    enable_setting: ClassVar[str | None] = "enable_vlan"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -75,6 +75,7 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
     )
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = PlainReferenceField(RemoteSystem)
@@ -88,10 +89,6 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_vlan")
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

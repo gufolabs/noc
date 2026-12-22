@@ -16,6 +16,7 @@ from mongoengine.fields import EmbeddedDocumentListField, ListField
 
 # NOC modules
 from noc.core.model.fields import ObjectIDArrayField
+from noc.core.model.mixins.label import LabelMixin, has_lazy_labels
 from noc.models import get_model
 
 
@@ -265,7 +266,8 @@ def on_delete_check(
     def iter_lazy_labels(instance):
         model = get_model("main.Label")
         category = cfg.get("clean_lazy_labels")
-        if not (hasattr(instance, "iter_lazy_labels") or category):
+        lazy = issubclass(type(instance), LabelMixin) and has_lazy_labels(type(instance))
+        if not (lazy or category):
             return
         yield from model.objects.filter(name__startswith=f"noc::{category}::{instance.name}::")
 

@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 from collections.abc import Iterable
-from typing import Any, Self
+from typing import Any, ClassVar, Self
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -28,12 +28,12 @@ from noc.core.model.fields import DocumentReferenceField, INETField, MACField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
 from noc.core.wf.decorator import workflow
 
 from .addressprofile import AddressProfile
-from .label import Label
 from .managedobject import ManagedObject
 from .project import Project
 from .remotesystem import RemoteSystem
@@ -44,12 +44,11 @@ from .vrf import VRF
 FREE_ADDRESS_STATE = "Free"
 
 
-@Label.model
 @on_init
 @change
 @workflow
 @on_delete_check(check=[("ip.Address", "ipv6_transition")])
-class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
+class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, LabelMixin):
     """
     Attributes:
         fqdn: Full-qualified Domain Name
@@ -80,6 +79,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         unique_together = [("vrf", "afi", "address")]
 
     _model_id = "ip.Address"
+    enable_setting: ClassVar[str | None] = "enable_ipaddress"
 
     prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
     vrf: VRF = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
@@ -292,10 +292,6 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     @property
     def is_ipv6(self) -> bool:
         return self.afi == "6"
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_ipaddress")
 
     @property
     def resource_key(self):

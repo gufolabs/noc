@@ -715,7 +715,7 @@ class AssetCheck(DiscoveryCheck):
         if labels is not None:
             for ll in labels:
                 Label.ensure_label(ll, ["inv.Sensor"])
-            s.labels = [ll for ll in labels if Sensor.can_set_label(ll)]
+            s.labels = [ll for ll in labels if Sensor.can_have_label(ll)]
             s.extra_labels = {"sa": s.labels}
         s.save()
         s.seen(source="asset")

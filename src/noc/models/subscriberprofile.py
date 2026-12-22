@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import BooleanField, IntField, ListField, StringField
@@ -17,23 +20,23 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC models
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .remotesystem import RemoteSystem
 from .style import Style
 from .workflow import Workflow
 
 
-@Label.model
 @change
 @on_delete_check(check=[("crm.Subscriber", "profile")])
-class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {"collection": "subscriberprofiles", "strict": False, "auto_create_index": False}
     _model_id = "crm.SubscriberProfile"
+    enable_setting: ClassVar[str | None] = "enable_subscriber"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -47,6 +50,7 @@ class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
     show_in_summary = BooleanField(default=True)
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Alarm weight
     weight = IntField(default=0)
     # Integration with external NRI and TT systems
@@ -57,10 +61,6 @@ class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_subscriber")
 
     def get_css_class(self) -> str | None:
         return self.style.get_css_class() if self.style else None

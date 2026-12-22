@@ -10,7 +10,7 @@
 # Python modules
 import itertools
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -28,10 +28,10 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .partials.l2domainprofile_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
@@ -43,10 +43,9 @@ from .workflow import Workflow
 id_lock = Lock()
 
 
-@Label.model
 @change
 @on_delete_check(check=[("vc.L2Domain", "profile")])
-class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "l2domainprofiles",
         "strict": False,
@@ -54,6 +53,7 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
         "indexes": ["labels"],
     }
     _model_id = "vc.L2DomainProfile"
+    enable_setting: ClassVar[str | None] = "enable_l2domain"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -80,6 +80,7 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
     # local_filter
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = PlainReferenceField(RemoteSystem)
@@ -93,10 +94,6 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_l2domain")
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

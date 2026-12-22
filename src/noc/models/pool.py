@@ -15,7 +15,7 @@ from typing import ClassVar
 
 # Third-party modules
 from mongoengine.document import Document
-from mongoengine.fields import IntField, StringField
+from mongoengine.fields import IntField, ListField, StringField
 
 # NOC modules
 from noc.core.change.decorator import change
@@ -23,15 +23,14 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC Modules
-from .label import Label
 
 id_lock = threading.Lock()
 
 
-@Label.match_labels("pool", allowed_op={"="})
 @change
 @on_delete_check(
     check=[
@@ -45,8 +44,12 @@ id_lock = threading.Lock()
     ],
     clean_lazy_labels="pool",
 )
-class Pool(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Pool(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin
+):
     _model_id = "main.Pool"
+    label_category: ClassVar[str | None] = "pool"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {"collection": "pools", "strict": False, "auto_create_index": False}
 
@@ -55,6 +58,7 @@ class Pool(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncM
     discovery_reschedule_limit = IntField(default=50)
 
     reschedule_lock = threading.Lock()
+    effective_labels = ListField(StringField())
     reschedule_ts = {}  # pool id -> timestamp
 
     def __str__(self):
@@ -82,7 +86,3 @@ class Pool(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncM
                 delta = 0
             self.reschedule_ts[self.id] = t + dt
         return delta
-
-    @classmethod
-    def iter_lazy_labels(cls, pool: Pool):
-        yield f"noc::pool::{pool.name}::="

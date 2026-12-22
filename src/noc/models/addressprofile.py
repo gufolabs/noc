@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 from functools import partial
 from threading import Lock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -23,10 +23,10 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
@@ -35,7 +35,6 @@ from .workflow import Workflow
 id_lock = Lock()
 
 
-@Label.model
 @on_delete_check(
     check=[
         ("ip.Address", "profile"),
@@ -49,10 +48,11 @@ id_lock = Lock()
     ]
 )
 class AddressProfile(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin
 ):
     meta = {"collection": "addressprofiles", "strict": False, "auto_create_index": False}
     _model_id = "ip.AddressProfile"
+    enable_setting: ClassVar[str | None] = "enable_addressprofile"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -83,10 +83,6 @@ class AddressProfile(
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_addressprofile")
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

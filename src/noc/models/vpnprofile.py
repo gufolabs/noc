@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
@@ -17,17 +20,16 @@ from mongoengine.fields import ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
 from .workflow import Workflow
 
 
-@Label.model
 @on_delete_check(
     check=[
         ("vc.VPN", "profile"),
@@ -37,9 +39,10 @@ from .workflow import Workflow
         ("sa.ManagedObjectProfile", "vpn_profile_confdb"),
     ]
 )
-class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {"collection": "vpnprofiles", "strict": False, "auto_create_index": False}
     _model_id = "vc.VPNProfile"
+    enable_setting: ClassVar[str | None] = "enable_vpn"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -65,6 +68,7 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document)
     default_prefix_profile = PlainReferenceField("ip.PrefixProfile")
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = PlainReferenceField(RemoteSystem)
@@ -78,10 +82,6 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document)
         if self.type == "vrf" and not self.default_prefix_profile:
             msg = "default_prefix_profile must be set for vrf type"
             raise ValidationError(msg)
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_vpn")
 
     def get_css_class(self) -> str | None:
         return self.style.get_css_class() if self.style else None

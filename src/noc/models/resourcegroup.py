@@ -10,6 +10,7 @@
 # Python modules
 import logging
 import threading
+from typing import ClassVar
 
 # Third-party modules
 import bson
@@ -28,12 +29,12 @@ from noc.core.defer import defer
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 
 from . import get_model, is_document
-from .label import Label
 from .partials.matchlabels import MatchLabels  # noqa: F401
 from .remotesystem import RemoteSystem
 from .technology import Technology
@@ -53,8 +54,6 @@ def check_rg_parent(parent: ResourceGroup) -> None:
 
 
 @tree()
-@Label.match_labels("resourcegroup", allowed_op={"="}, parent_op={"<"})
-@Label.model
 @change
 @on_save
 @on_delete_check(
@@ -97,7 +96,7 @@ def check_rg_parent(parent: ResourceGroup) -> None:
     ],
     clean_lazy_labels="resourcegroup",
 )
-class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     """
     Technology
 
@@ -116,6 +115,10 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         ],
     }
     _model_id = "inv.ResourceGroup"
+    enable_setting: ClassVar[str | None] = "enable_resourcegroup"
+    label_category: ClassVar[str | None] = "resourcegroup"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
+    label_parent_ops: ClassVar[set[str] | None] = {"<"}
 
     # Group | Name
     name = StringField()
@@ -189,10 +192,6 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         if convert_oid:
             return [str(s) for s in seen]
         return list(seen)
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_resourcegroup")
 
     def on_save(self) -> None:
         self._reset_caches(self.id)
@@ -473,9 +472,9 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         return labels
 
     @classmethod
-    def iter_lazy_labels(cls, resource_group: ResourceGroup):
-        for rg in ResourceGroup.objects.filter(id__in=resource_group.get_path()):
-            if rg == resource_group:
+    def iter_lazy_labels(cls, instance: ResourceGroup):
+        for rg in ResourceGroup.objects.filter(id__in=instance.get_path()):
+            if rg == instance:
                 # Optimize for less MatchLabels count
                 yield f"noc::resourcegroup::{rg.name}::="
                 continue

@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
+from typing import ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -35,12 +36,12 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.fields import DocumentReferenceField, INETField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MX_PROFILE_ID, MessageType, send_message
 from noc.core.wf.decorator import workflow
 
 from .asn import AS
-from .label import Label
 from .peeringpoint import PeeringPoint
 from .peerprofile import PeerProfile
 from .project import Project
@@ -49,11 +50,10 @@ from .state import State
 logger = logging.getLogger(__name__)
 
 
-@Label.model
 @workflow
 @change
 @on_save
-class Peer(ModelIdMixin, ModelByIdMixin, NOCModel):
+class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     BGP Peering session
 
@@ -92,6 +92,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel):
         app_label = "peer"
 
     _model_id = "peer.Peer"
+    enable_setting: ClassVar[str | None] = "enable_peer"
 
     profile: PeerProfile = ForeignKey(
         PeerProfile,
@@ -300,10 +301,6 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel):
     def on_save(self) -> None:
         if self.peering_point:
             self.touch_rpsl()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_peer")
 
     def get_partner_object(self):
         """Search ManagedObject by Remote asn"""

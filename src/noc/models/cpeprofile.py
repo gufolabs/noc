@@ -12,7 +12,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from functools import partial
 from threading import Lock, RLock
-from typing import Self, cast
+from typing import ClassVar, Self, cast
 
 # Third-party modules
 import cachetools
@@ -35,11 +35,11 @@ from noc.core.matcher import build_matcher
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
 from .glyph import Glyph
-from .label import Label
 from .managedobjectprofile import ManagedObjectProfile
 from .partials.cpeprofile_matchrule import MatchRule  # noqa: F401
 from .partials.cpeprofilemetrics import CPEProfileMetrics  # noqa: F401
@@ -55,9 +55,8 @@ rule_lock = Lock()
 
 
 @change
-@Label.model
 @on_delete_check(check=[("inv.CPE", "profile")])
-class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "cpeprofiles",
         "strict": False,
@@ -69,6 +68,7 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document)
         ],
     }
     _model_id = "inv.CPEProfile"
+    enable_setting: ClassVar[str | None] = "enable_cpeprofile"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -101,6 +101,7 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document)
     match_rules = EmbeddedDocumentListField(MatchRule)
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
@@ -136,10 +137,6 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document)
             .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
             .find({"cpe_status_discovery": {"$ne": "D"}}, {"_id": 1})
         ]
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_cpeprofile")
 
     @classmethod
     def _reset_caches(cls, id) -> None:

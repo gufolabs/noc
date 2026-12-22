@@ -12,7 +12,7 @@ import itertools
 import logging
 from collections.abc import Iterable
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -31,12 +31,12 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import TopologyBase, loader
 
 from .l2domainprofile import L2DomainProfile
-from .label import Label
 from .partials.l2domain_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .resourcepool import ResourcePool
@@ -52,7 +52,6 @@ FREE_VLAN_STATE = "Free"
 FULL_VLAN_RANGE = set(range(1, 4096))
 
 
-@Label.model
 @change
 @on_save
 @on_delete_check(
@@ -63,7 +62,7 @@ FULL_VLAN_RANGE = set(range(1, 4096))
     ],
     clean=[("inv.SubInterface", "l2_domain")],
 )
-class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "l2domains",
         "strict": False,
@@ -74,6 +73,7 @@ class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         ],
     }
     _model_id = "vc.L2Domain"
+    enable_setting: ClassVar[str | None] = "enable_l2domain"
 
     name = StringField(unique=True, required=True)
     profile: L2DomainProfile = PlainReferenceField(
@@ -113,10 +113,6 @@ class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_l2domain")
 
     @classmethod
     def get_by_resource_pool(cls, pool: ResourcePool) -> list[L2Domain]:

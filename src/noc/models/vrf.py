@@ -10,6 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
@@ -25,12 +26,12 @@ from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_rd
 from noc.core.vpn import get_vpn_id
 from noc.core.wf.decorator import workflow
 
-from .label import Label
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
@@ -40,8 +41,6 @@ from .vrfgroup import VRFGroup
 id_lock = Lock()
 
 
-@Label.match_labels("ipvrf", allowed_op={"="})
-@Label.model
 @on_init
 @workflow
 @change
@@ -56,7 +55,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
+class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, LabelMixin):
     """
     VRF
 
@@ -84,6 +83,9 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
         ordering = ["name"]
 
     _model_id = "ip.VRF"
+    enable_setting: ClassVar[str | None] = "enable_vrf"
+    label_category: ClassVar[str | None] = "ipvrf"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
 
     name = models.CharField(unique=True, max_length=64)
     profile: VPNProfile = DocumentReferenceField(VPNProfile)
@@ -256,14 +258,6 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
     @property
     def is_global(self):
         return self.vpn_id == self.GLOBAL_RD
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_vrf")
-
-    @classmethod
-    def iter_lazy_labels(cls, vrf: VRF):
-        yield f"noc::ipvrf::{vrf.name}::="
 
     def get_css_class(self) -> str | None:
         return self.profile.get_css_class() if self.profile else None

@@ -47,6 +47,7 @@ from noc.core.model.decorator import on_delete_check, on_init, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.inputsources import InputSource
 from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
@@ -87,7 +88,6 @@ SVC_REF_PREFIX = "svc"
 SCHEDULER = "scheduler"
 SVC_AC = "Service | Status | Change"
 
-
 # def is_match(
 #     self,
 #     profile: Optional[str] = None,
@@ -103,7 +103,6 @@ SVC_AC = "Service | Status | Change"
 #     return True
 
 
-@Label.model
 @tree
 @on_save
 @resourcegroup
@@ -121,8 +120,11 @@ SVC_AC = "Service | Status | Change"
     ],
     delete=[("sa.ServiceInstance", "service")],
 )
-class Service(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Service(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document, LabelMixin
+):
     _model_id = "sa.Service"
+    enable_setting: ClassVar[str | None] = "enable_service"
     _id_cache_maxsize: ClassVar[int] = 500
     _id_cache_ttl: ClassVar[int] = 60
     meta = {
@@ -1124,10 +1126,6 @@ class Service(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCaps
         if self.parent:
             return [*self.parent.get_path(), self.id]
         return [self.id]
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_service")
 
     @classmethod
     def iter_effective_labels(cls, instance: Service) -> Iterable[list[str]]:
