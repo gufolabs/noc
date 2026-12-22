@@ -13,7 +13,7 @@ import datetime as dt
 import logging
 import re
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -32,7 +32,6 @@ from mongoengine.queryset.visitor import Q
 from pymongo import ReadPreference
 
 # NOC modules
-# NOC Modules
 from noc.config import config
 from noc.core.adapters.base import MACAddressParameter
 from noc.core.adapters.get_interfaces import IGetInterfaces
@@ -42,6 +41,9 @@ from noc.core.model.decorator import on_delete, on_delete_check
 from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+
+# NOC Modules
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
@@ -61,7 +63,6 @@ from .state import State
 INTERFACE_TYPES = IGetInterfaces.get_choices("interfaces.type")
 INTERFACE_PROTOCOLS = IGetInterfaces.get_choices("interfaces.enabled_protocols")
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -69,7 +70,6 @@ logger = logging.getLogger(__name__)
 @on_delete
 @change(audit=False)
 @resourcegroup
-@Label.model
 @workflow
 @on_delete_check(
     clean=[
@@ -81,7 +81,7 @@ logger = logging.getLogger(__name__)
         ("inv.MACDB", "interface"),
     ],
 )
-class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document):
+class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document, LabelMixin):
     """
     Interfaces
     """
@@ -102,6 +102,7 @@ class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document):
         ],
     }
     _model_id = "inv.Interface"
+    enable_setting: ClassVar[str | None] = "enable_interface"
     managed_object: ManagedObject = ForeignKeyField(ManagedObject)
     name = StringField()  # Normalized via Profile.convert_interface_name
     # Optional default interface name in case the `name` can be reconfigured
@@ -167,7 +168,7 @@ class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document):
             self.labels += [
                 ll
                 for ll in Label.merge_labels(self.extra_labels.values())
-                if Interface.can_set_label(ll)
+                if Interface.can_have_label(ll)
             ]
 
     @property
@@ -547,10 +548,6 @@ class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document):
         if self.profile:
             return self.profile
         return InterfaceProfile.get_default_profile()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_interface")
 
     @classmethod
     def iter_effective_labels(cls, instance: Interface) -> Iterable[list[str]]:

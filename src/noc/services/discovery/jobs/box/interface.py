@@ -287,7 +287,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         labels = labels or []
         extra_labels = []
         for ll in labels:
-            if Interface.can_set_label(ll):
+            if Interface.can_have_label(ll):
                 if ll not in self.allowed_labels:
                     Label.ensure_label(ll, ["inv.Interface"])
                 extra_labels.append(ll)
@@ -328,7 +328,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
                 ifindex=ifindex,
             )
             if labels:
-                iface.labels = [ll for ll in labels if Interface.can_set_label(ll)]
+                iface.labels = [ll for ll in labels if Interface.can_have_label(ll)]
                 iface.extra_labels["sa"] = labels
             if caps:
                 iface.update_caps(caps, source="discovery", dry_run=True)  # scope=self.system.name

@@ -10,7 +10,7 @@
 # Python modules
 from collections import defaultdict
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -28,13 +28,13 @@ from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReference
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
 
 from .addressprofile import AddressProfile
 from .asn import AS
-from .label import Label
 from .prefixprofile import PrefixProfile
 from .project import Project
 from .remotesystem import RemoteSystem
@@ -49,7 +49,6 @@ from .vrf import VRF
 PoolItems = RootModel[list[PoolItem]]
 
 
-@Label.model
 @workflow
 @change
 @on_delete_check(
@@ -60,7 +59,7 @@ PoolItems = RootModel[list[PoolItem]]
         ("ip.Address", "prefix"),
     ]
 )
-class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
+class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, LabelMixin):
     """
     Allocated prefix
 
@@ -91,6 +90,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel)
         unique_together = [("vrf", "afi", "prefix")]
 
     _model_id = "ip.Prefix"
+    enable_setting: ClassVar[str | None] = "enable_ipprefix"
 
     parent = models.ForeignKey(
         "self",
@@ -776,10 +776,6 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel)
         if p:
             return p
         return AddressProfile.get_default_profile()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_ipprefix")
 
     @classmethod
     def get_resource_pool_usage(

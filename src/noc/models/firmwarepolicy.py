@@ -9,7 +9,7 @@
 
 # Python modules
 import operator
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -21,6 +21,7 @@ from mongoengine.queryset.visitor import Q
 from noc.core.cache.base import cache
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
@@ -34,7 +35,6 @@ FS_ACCEPTABLE = "a"
 FS_NOT_RECOMMENDED = "n"
 FS_DENIED = "d"
 
-
 PRIORITY_ORDER = [
     FS_DENIED,
     FS_NOT_RECOMMENDED,
@@ -45,8 +45,7 @@ PRIORITY_ORDER = [
 
 @on_delete
 @on_save
-@Label.model
-class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document):
+class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     meta = {
         "collection": "firmwarepolicy",
         "strict": False,
@@ -58,6 +57,7 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document):
         ],
     }
     _model_id = "inv.FirmwarePolicy"
+    enable_setting: ClassVar[str | None] = "enable_firmwarepolicy"
     # Platform (Matched with get_version)
     platform = PlainReferenceField(Platform, required=False)
     description = StringField()
@@ -198,10 +198,6 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document):
         return sorted(
             [fp for fp in fps if fp.is_fw_match(version)], key=operator.attrgetter("firmware")
         )
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_firmwarepolicy")
 
     def get_affected_firmwares(self) -> list[Firmware]:
         return [

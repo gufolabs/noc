@@ -7,6 +7,9 @@
 
 # Future imports
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
@@ -20,19 +23,18 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-from .label import Label
 from .remotesystem import RemoteSystem
 from .types.authprofile_matchrule import MatchRule  # noqa: F401
 
 MatchRules = RootModel[list[MatchRule | None]]
 
 
-@Label.model
 @on_save
 @on_delete_check(check=[("sa.ManagedObject", "auth_profile")])
-class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, LabelMixin):
     """
     Attributes:
         name: Name
@@ -60,6 +62,7 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
         ordering = ["name"]
 
     _model_id = "sa.AuthProfile"
+    enable_setting: ClassVar[str | None] = "enable_authprofile"
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(null=True, blank=True)
@@ -146,10 +149,6 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     @property
     def enable_suggest(self) -> bool:
         return self.enable_suggest_by_rule
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_authprofile")
 
     @classmethod
     def get_by_credential(cls, credential) -> AuthProfile | None:

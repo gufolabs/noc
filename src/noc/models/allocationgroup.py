@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
@@ -16,23 +19,24 @@ from mongoengine.fields import ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
-from .label import Label
 from .remotesystem import RemoteSystem
 
 
-@Label.model
 @on_delete_check(check=[("inv.NetworkSegment", "allocation_group")])
-class AllocationGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class AllocationGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {"collection": "allocationgroups", "strict": False, "auto_create_index": False}
     _model_id = "inv.AllocationGroup"
+    enable_setting: ClassVar[str | None] = "enable_allocationgroup"
 
     name = StringField(unique=True, required=True)
     description = StringField()
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = PlainReferenceField(RemoteSystem)
@@ -41,7 +45,3 @@ class AllocationGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
 
     def __str__(self):
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_allocationgroup")

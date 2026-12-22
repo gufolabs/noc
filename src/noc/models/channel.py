@@ -20,10 +20,10 @@ from noc.core.channel.types import ChannelKind, ChannelTopology
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
-from .label import Label
 from .partials.channel_constraintitem import ConstraintItem  # noqa: F401
 from .partials.paramitem import ParamItem  # noqa: F401
 from .project import Project
@@ -33,9 +33,8 @@ from .supplier import Supplier
 from .techdomain import TechDomain
 
 
-@Label.model
 @on_delete_check(check=[("inv.Channel", "parent"), ("inv.Endpoint", "channel")])
-class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     """
     Channel.
     """

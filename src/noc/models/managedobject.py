@@ -91,6 +91,7 @@ from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -176,15 +177,11 @@ SQL_MAINTENANCE_REMOVE = """
 """
 SCHEDULER = "scheduler"
 
-
 MaintenanceItems = RootModel[dict[str, MaintenanceItem]]
-
 
 CapsItems = RootModel[list[ModelCapsItem]]
 
-
 MappingItems = RootModel[list[MappingItem]]
-
 
 DiagnosticItems = RootModel[dict[str, DiagnosticValue]]
 
@@ -215,7 +212,6 @@ logger = logging.getLogger(__name__)
 @change
 @mappings
 @resourcegroup
-@Label.model
 @on_delete_check(
     check=[
         # ("cm.ValidationRule.ObjectItem", ""),
@@ -250,7 +246,7 @@ logger = logging.getLogger(__name__)
     ],
 )
 class ManagedObject(
-    ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, FTSMixin, NOCModel
+    ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMixin, FTSMixin, NOCModel, LabelMixin
 ):
     """
     Managed Object
@@ -328,6 +324,7 @@ class ManagedObject(
         app_label = "sa"
 
     _model_id = "sa.ManagedObject"
+    enable_setting: ClassVar[str | None] = "enable_managedobject"
 
     name: str = CharField(max_length=64, unique=True)
     container: Object | None = DocumentReferenceField(Object, null=True, blank=True)
@@ -2180,10 +2177,6 @@ class ManagedObject(
             if c.config.set_label:
                 yield Label.ensure_labels(c.get_labels(), ["sa.ManagedObject"])
         yield from Service.get_exposed_labels_for_object(instance.id)
-
-    @classmethod
-    def can_set_label(cls, label: str) -> bool:
-        return Label.get_effective_setting(label, "enable_managedobject")
 
     @classmethod
     def uplinks_for_objects(cls, objects: list[ManagedObject]) -> dict[int, list[int]]:

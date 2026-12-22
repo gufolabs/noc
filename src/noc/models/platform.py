@@ -13,6 +13,7 @@ import datetime as dt
 import threading
 import uuid
 from pathlib import Path
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
@@ -31,13 +32,13 @@ from noc.core.model.mixins.bi.base import new_bi_id
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.collection import CollectionMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import DateField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from . import get_model
-from .label import Label
 from .vendor import Vendor
 
 id_lock = threading.Lock()
@@ -45,7 +46,6 @@ id_lock = threading.Lock()
 MAX_PLATFORM_LENGTH = 200
 
 
-@Label.model
 @change
 @on_delete_check(
     check=[
@@ -54,7 +54,9 @@ MAX_PLATFORM_LENGTH = 200
     ],
     clean_lazy_labels="platform",
 )
-class Platform(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document):
+class Platform(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document, LabelMixin
+):
     meta = {
         "collection": "platforms",
         "strict": False,
@@ -66,6 +68,8 @@ class Platform(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
         ],
     }
     _model_id = "inv.Platform"
+    enable_setting: ClassVar[str | None] = "enable_platform"
+    label_category: ClassVar[str | None] = "platform"
 
     _json_collection = CollectionConfig(
         name="inv.platforms",
@@ -94,6 +98,7 @@ class Platform(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
     aliases = ListField(StringField())
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
@@ -240,11 +245,3 @@ class Platform(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
                 obj.save()
         # Finally delete aliases platform
         ap.delete()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_platform")
-
-    @classmethod
-    def iter_lazy_labels(cls, platform: Platform):
-        yield f"noc::platform::{platform.name}::="

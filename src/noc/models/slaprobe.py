@@ -13,7 +13,7 @@ import datetime as dt
 import re
 from collections.abc import Iterable
 from threading import Lock
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -37,6 +37,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -58,13 +59,14 @@ id_lock = Lock()
 _target_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
 
-@Label.model
 @change
 @workflow
 @on_delete_check(
     clean=[("sa.Service", "sla_probe")],
 )
-class SLAProbe(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class SLAProbe(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document, LabelMixin
+):
     meta = {
         "collection": "sla_probes",
         "strict": False,
@@ -72,6 +74,7 @@ class SLAProbe(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCap
         "indexes": ["managed_object", "labels", "effective_labels", ("managed_object", "target")],
     }
     _model_id = "sla.SLAProbe"
+    enable_setting: ClassVar[str | None] = "enable_slaprobe"
 
     managed_object: ManagedObject = ForeignKeyField(ManagedObject)
     agent: Agent = PlainReferenceField(Agent)
@@ -122,7 +125,7 @@ class SLAProbe(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCap
             self.labels += [
                 ll
                 for ll in Label.merge_labels(self.extra_labels.values())
-                if SLAProbe.can_set_label(ll)
+                if SLAProbe.can_have_label(ll)
             ]
 
     @cachetools.cached(_target_cache, key=lambda x: str(x.id), lock=id_lock)
@@ -143,12 +146,8 @@ class SLAProbe(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCap
             return si.managed_object
 
     @classmethod
-    def iter_effective_labels(cls, probe: SLAProbe) -> list[str]:
-        return probe.labels + probe.profile.labels
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_slaprobe")
+    def iter_effective_labels(cls, instance: SLAProbe) -> Iterable[list[str]]:
+        yield from (instance.labels, instance.profile.labels)
 
     @classmethod
     def get_component(

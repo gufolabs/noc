@@ -8,6 +8,7 @@
 # Python modules
 import re
 import shlex
+from typing import ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -17,15 +18,14 @@ from django.template import Context, Template
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-from .label import Label
 from .permission import Permission
 from .resourcegroup import ResourceGroup
 
 
-@Label.model
-class CommandSnippet(ModelIdMixin, NOCModel):
+class CommandSnippet(ModelIdMixin, NOCModel, LabelMixin):
     """
     Command snippet
 
@@ -48,6 +48,7 @@ class CommandSnippet(ModelIdMixin, NOCModel):
         ordering = ["name"]
 
     _model_id = "sa.CommandSnippet"
+    enable_setting: ClassVar[str | None] = "enable_commandsnippet"
 
     name = models.CharField(max_length=128, unique=True)
     description = models.TextField()
@@ -119,7 +120,3 @@ class CommandSnippet(ModelIdMixin, NOCModel):
                 Permission.objects.get(name=self.effective_permission_name)
             except Permission.DoesNotExist:
                 Permission(name=self.effective_permission_name).save()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_commandsnippet")

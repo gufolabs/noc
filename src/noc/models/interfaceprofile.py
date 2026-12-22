@@ -11,7 +11,7 @@
 from collections.abc import Callable
 from functools import partial
 from threading import Lock, RLock
-from typing import Self
+from typing import ClassVar, Self
 
 # Third-party modules
 import cachetools
@@ -35,13 +35,13 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
 from .handler import Handler
 from .ifdescpatterns import IfDescPatterns
 from .interfacevalidationpolicy import InterfaceValidationPolicy
-from .label import Label
 from .notificationgroup import NotificationGroup
 from .partials.capssettings import CapsSettings
 from .partials.interfaceprofile_matchrule import MatchRule  # noqa: F401
@@ -58,7 +58,6 @@ metrics_lock = Lock()
 NON_DISABLED_METRIC_TYPE = {"Interface | Status | Oper", "Interface | Status | Admin"}
 
 
-@Label.match_labels("interface_profile", allowed_op={"="})
 @on_init
 @change(audit=True)
 @on_delete_check(
@@ -69,7 +68,7 @@ NON_DISABLED_METRIC_TYPE = {"Interface | Status | Oper", "Interface | Status | A
     ]
 )
 class InterfaceProfile(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin
 ):
     """
     Interface SLA profile and settings
@@ -87,6 +86,9 @@ class InterfaceProfile(
         ],
     }
     _model_id = "inv.InterfaceProfile"
+    enable_setting: ClassVar[str | None] = "enable_interface"
+    label_category: ClassVar[str | None] = "interface_profile"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
     name = StringField(unique=True, required=True)
     description = StringField()
     style = ForeignKeyField(Style, required=False)
@@ -191,6 +193,7 @@ class InterfaceProfile(
     remote_id = StringField()
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _status_discovery_cache = cachetools.TTLCache(maxsize=10, ttl=120)
@@ -268,14 +271,6 @@ class InterfaceProfile(
     @property
     def is_enabled_notification(self) -> bool:
         return self.status_change_notification != "d"
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_interface")
-
-    @classmethod
-    def iter_lazy_labels(cls, interface_profile: InterfaceProfile):
-        yield f"noc::interface_profile::{interface_profile.name}::="
 
     @property
     def allow_subinterface_metrics(self):

@@ -122,7 +122,7 @@ def document_set_state(
                 {
                     "$addToSet": {
                         "effective_labels": {
-                            "$each": [ll for ll in state.labels if self.can_set_label(ll)]
+                            "$each": [ll for ll in state.labels if self.can_have_label(ll)]
                         }
                     }
                 },
@@ -245,7 +245,7 @@ def model_set_state(
         obj_labels = set(self.effective_labels)
         if obj_labels and prev_labels:
             obj_labels -= set(prev_labels)
-        state_labels = {ll for ll in state.labels if self.can_set_label(ll)}
+        state_labels = {ll for ll in state.labels if self.can_have_label(ll)}
         if state_labels:
             obj_labels.update(state_labels)
         set_op["effective_labels"] = list(obj_labels)

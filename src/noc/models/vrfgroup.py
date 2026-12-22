@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
@@ -13,14 +16,12 @@ from django.db import models
 from noc.core.i18n import t
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
-from .label import Label
 
-
-@Label.model
 @on_delete_check(check=[("ip.VRF", "vrf_group")])
-class VRFGroup(ModelIdMixin, NOCModel):
+class VRFGroup(ModelIdMixin, NOCModel, LabelMixin):
     """
     Group of VRFs with common properties
 
@@ -36,6 +37,7 @@ class VRFGroup(ModelIdMixin, NOCModel):
         ordering = ["name"]
 
     _model_id = "ip.VRFGroup"
+    enable_setting: ClassVar[str | None] = "enable_vrfgroup"
 
     name = models.CharField(unique=True, max_length=64)
     address_constraint = models.CharField(
@@ -55,7 +57,3 @@ class VRFGroup(ModelIdMixin, NOCModel):
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    def can_set_label(cls, label: str) -> bool:
-        return Label.get_effective_setting(label, setting="enable_vrfgroup")

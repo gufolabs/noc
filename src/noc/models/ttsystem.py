@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
+from typing import ClassVar
 
 # Third-party modules
 from mongoengine.document import Document
@@ -28,12 +29,12 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.tt.base import BaseTTSystem
 from noc.core.tt.types import TTSystemConfig
 
-from .label import Label
 from .remotesystem import RemoteSystem
 
 logger = logging.getLogger(__name__)
@@ -42,17 +43,19 @@ DEFAULT_TTSYSTEM_SHARD = "default"
 CHECK_TT_JOB = "noc.services.escalator.jobs.check_tt.CheckTTJob"
 
 
-@Label.match_labels("ttsystem", allowed_op={"="})
 @on_delete_check(
     check=[("sa.ManagedObject", "tt_system")],
     clean_lazy_labels="ttsystem",
 )
-class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document, LabelMixin):
     meta = {"collection": "ttsystem", "strict": False, "auto_create_index": False}
     _model_id = "fm.TTSystem"
+    label_category: ClassVar[str | None] = "ttsystem"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
 
     name = StringField(unique=True, required=True)
     is_active = BooleanField(default=False)
+    effective_labels = ListField(StringField())
     # Full path to BaseTTSystem instance
     handler = StringField()
     description = StringField()
@@ -189,10 +192,6 @@ class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
         TTSystem.objects.filter(id=self.id).update_one(
             last_update_ts=last_update_ts, last_update_id=last_update_id
         )
-
-    @classmethod
-    def iter_lazy_labels(cls, ttsystem: TTSystem):
-        yield f"noc::ttsystem::{ttsystem.name}::="
 
     def can_escalate(self, obj) -> bool:
         if self.promote_items == "I":

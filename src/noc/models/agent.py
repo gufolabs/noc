@@ -9,6 +9,7 @@
 
 # Python modules
 from collections.abc import Iterable
+from typing import ClassVar
 
 # Third-party modules
 from mongoengine import Document
@@ -30,6 +31,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
@@ -65,13 +67,14 @@ def gen_key() -> str:
 
 @workflow
 @change
-@Label.model
 @mappings
 @on_delete_check(
     check=[("sa.Service", "agent"), ("inv.Sensor", "agent"), ("sla.SLAProbe", "agent")],
     clean=[("sa.DiscoveredObject", "agent")],
 )
-class Agent(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document):
+class Agent(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document, LabelMixin
+):
     meta = {
         "collection": "agents",
         "strict": False,
@@ -79,6 +82,7 @@ class Agent(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMi
         "indexes": ["serial", "ip.ip", "mac.mac", "labels", "effective_labels"],
     }
     _model_id = "pm.Agent"
+    enable_setting: ClassVar[str | None] = "enable_agent"
 
     name = StringField(unique=True, required=True)
     description = StringField()
@@ -155,10 +159,6 @@ class Agent(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMi
         if changed:
             self.save()
             self._invalidate_cache()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_agent")
 
     @property
     def auth_level(self) -> int:

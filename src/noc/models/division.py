@@ -27,19 +27,19 @@ from mongoengine.fields import (
 from noc.core.comp import smart_text
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 
-from .label import Label
 from .remotesystem import RemoteSystem
 
 
-@Label.model
 @on_delete_check(
     check=[("gis.Street", "parent"), ("gis.Division", "parent"), ("gis.Building", "adm_division")]
 )
-class Division(ModelIdMixin, DocumentByIdMixin, Document):
+class Division(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     _model_id = "gis.Division"
+    enable_setting: ClassVar[str | None] = "enable_division"
     _id_cache_maxsize: ClassVar[int] = 10000
     _id_cache_ttl: ClassVar[int] = 60
     meta = {
@@ -112,7 +112,3 @@ class Division(ModelIdMixin, DocumentByIdMixin, Document):
             r = [smart_text(p), *r]
             p = p.parent
         return " | ".join(r)
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_division")

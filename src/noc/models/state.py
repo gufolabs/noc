@@ -11,7 +11,7 @@
 import logging
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 from mongoengine.document import Document
@@ -39,6 +39,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.collection import CollectionMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -57,7 +58,6 @@ STATE_JOB = "noc.core.wf.transition.state_job"
 
 
 @change
-@Label.model
 @on_delete_check(
     check=[
         ("wf.Transition", "from_state"),
@@ -85,7 +85,9 @@ STATE_JOB = "noc.core.wf.transition.state_job"
     ]
 )
 @on_save
-class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document):
+class State(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixin, Document, LabelMixin
+):
     meta = {
         "collection": "states",
         "indexes": [{"fields": ["workflow", "name"], "unique": True}, "labels"],
@@ -93,6 +95,7 @@ class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixi
         "auto_create_index": False,
     }
     _model_id = "wf.State"
+    enable_setting: ClassVar[str | None] = "enable_workflowstate"
 
     _json_collection = CollectionConfig(
         name="wf.states",
@@ -138,6 +141,7 @@ class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixi
     interaction_settings = MapField(EmbeddedDocumentField(InteractionSetting))
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = ReferenceField(RemoteSystem)
@@ -335,10 +339,6 @@ class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixi
                 "[%s|%s] No available transition for '%s'. Skipping", obj, self.name, event
             )
 
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_workflowstate")
-
     def clean(self) -> None:
         for mid in self.workflow.allowed_models:
             try:
@@ -418,7 +418,9 @@ class State(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMixi
                 for ll in Label.objects.filter(allow_models__all=["wf.State", model_id])
                 if ll.name not in self.labels
             )
-            add_labels.extend(ll for ll in self.labels if model.can_set_label(ll))
+            add_labels.extend(
+                ll for ll in self.labels if cast("type[LabelMixin]", model).can_receive_label(ll)
+            )
             if removed:
                 Label.remove_model_labels(model_id, removed, instance_filters=[("state", state_id)])
             if add_labels:

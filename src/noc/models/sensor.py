@@ -13,7 +13,7 @@ import datetime as dt
 import logging
 from collections import defaultdict
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 import orjson
@@ -35,6 +35,7 @@ from noc.core.change.decorator import change
 from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.models.sensorprotos import SensorProtocol
@@ -70,11 +71,10 @@ NS = 1_000_000_000
 
 
 @dynamic_profile(profile_model_id="inv.SensorProfile", sync_profile=True)
-@Label.model
 @change(audit=False)
 @watchers
 @workflow
-class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "sensors",
         "strict": False,
@@ -93,6 +93,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         ],
     }
     _model_id = "inv.Sensor"
+    enable_setting: ClassVar[str | None] = "enable_sensor"
 
     profile: SensorProfile = PlainReferenceField(
         SensorProfile, default=SensorProfile.get_default_profile
@@ -173,7 +174,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
             self.labels += [
                 ll
                 for ll in Label.merge_labels(self.extra_labels.values())
-                if Sensor.can_set_label(ll)
+                if Sensor.can_have_label(ll)
             ]
 
     @classmethod
@@ -234,10 +235,6 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         if self.dynamic_classification_policy == "P":
             return self.profile.dynamic_classification_policy
         return self.dynamic_classification_policy
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_sensor")
 
     @classmethod
     def iter_effective_labels(cls, instance: Sensor) -> Iterable[list[str]]:

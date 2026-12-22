@@ -16,7 +16,7 @@ from functools import partial
 from itertools import accumulate
 from pathlib import Path
 from threading import Lock
-from typing import Any, ClassVar, cast
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
@@ -332,7 +332,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         if not hasattr(obj, "effective_labels"):
             return
         el = Label.build_effective_labels(obj)
-        # Build and clean up effective labels. Filter can_set_labels
+        # Build and clean up effective labels. Filter can_receive_labels
         if not obj.effective_labels or el != set(obj.effective_labels):
             # mo.effective_labels = sorted(el)
             if is_document(obj):
@@ -779,7 +779,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         def default_iter_effective_labels(instance) -> Iterable[list[str]]:
             yield instance.labels or []
 
-        if not instance._has_effective_labels:
+        if not hasattr(instance, "effective_labels"):
             return set(instance.labels)
         model_id = instance.get_model_id()
         sender = sender or get_model(model_id)
@@ -791,169 +791,27 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
             else:
                 match_labels |= set(ml.get("labels", []))
         # Validate instance labels
-        can_set_label = getattr(
+        can_have_label = getattr(
             sender,
-            "can_set_label",
+            "can_have_label",
             partial(cls.has_model, model_id=model_id),
         )
+        can_receive_label = getattr(sender, "can_receive_label", can_have_label)
         for label in set(instance.labels):
-            if not can_set_label(label):
-                # Check can_set_label method
+            if not can_have_label(label):
+                # Check can_have_label method
                 msg = f"Invalid label: {label}"
                 raise ValueError(msg)
             if label in match_labels:
                 msg = f"Label on MatchRules and Label at the same time is not allowed: {label}"
                 raise ValueError(msg)
-        # Build and clean up effective labels. Filter can_set_labels
+        # Build and clean up effective labels. Filter can_receive_labels
         labels_iter = getattr(sender, "iter_effective_labels", default_iter_effective_labels)
         return {
             ll
             for ll in Label.merge_labels(labels_iter(instance), add_wildcard=True)
-            if ll[-1] in MATCH_OPS or can_set_label(ll) or ll[-1] == "*"
+            if ll[-1] in MATCH_OPS or can_receive_label(ll) or ll[-1] == "*"
         }
-
-    @classmethod
-    def model(cls, m_cls):
-        """
-        Decorator to denote models with labels.
-        Contains field validation and `effective_labels` generation.
-
-        Usage:
-        ```
-        @Label.model
-        class MyModel(...)
-        ```
-
-        Adds pre-save hook to check and process `.labels` fields. Raises ValueError
-        if any of the labels is not exists.
-
-        Target model may have `iter_effective_labels` method with following signature:
-        ```
-        def iter_effective_labels(self) -> Iterable[List[str]]
-        ```
-        which may yield a list of effective labels from related objects to form
-        `effective_labels` field.
-        Args:
-            m_cls: Target model class
-        """
-
-        def on_pre_save(sender, instance=None, document=None, *args, **kwargs) -> None:
-            instance = instance or document
-            # Clean up labels
-            labels = Label.merge_labels([instance.labels or []])
-            instance.labels = labels
-            # Block effective labels
-            if instance._has_effective_labels:
-                el = Label.build_effective_labels(instance, sender)
-                # Build and clean up effective labels. Filter can_set_labels
-                if not instance.effective_labels or el != set(instance.effective_labels):
-                    instance.effective_labels = sorted(el)
-            if instance._has_lazy_labels and instance.name != instance._last_name:
-                for label in Label.objects.filter(
-                    name=re.compile(f"noc::.+::{instance._last_name}::[{''.join(MATCH_OPS)}]")
-                ):
-                    label.delete()
-
-        def on_post_init_set_name(sender, instance=None, document=None, *args, **kwargs) -> None:
-            # For rename detect
-            instance = instance or document
-            instance._last_name = instance.name
-
-        m_cls._has_lazy_labels = hasattr(m_cls, "iter_lazy_labels")
-        m_cls._has_effective_labels = hasattr(m_cls, "effective_labels")
-
-        # Install handlers
-        if is_document(m_cls):
-            # Third-party modules
-            from mongoengine import signals as mongo_signals
-
-            mongo_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
-            if m_cls._has_lazy_labels:
-                mongo_signals.post_init.connect(on_post_init_set_name, sender=m_cls, weak=False)
-        else:
-            # Third-party modules
-            from django.db.models import signals as django_signals
-
-            django_signals.pre_save.connect(on_pre_save, sender=m_cls, weak=False)
-            if m_cls._has_lazy_labels:
-                django_signals.post_init.connect(on_post_init_set_name, sender=m_cls, weak=False)
-        return m_cls
-
-    @classmethod
-    def match_labels(
-        cls,
-        category,
-        allowed_op: set | None = None,
-        matched_scopes: set | None = None,
-        parent_op: set | None = None,
-    ):
-        """
-        Decorator to denote models with labels.
-        Ensure wildcard and contains labels
-
-        Usage:
-        ```
-        @Label.match_labels
-        class MyModel(...)
-        ```
-
-        Adds pre-save hook to ensure match labels:
-        * noc::<category>::<instance.name>::= - full match
-        * noc::<category>::<instance.name>::> - full contains in instance set
-        * noc::<category>::<instance.name>::< - full contains instance set
-        * noc::<category>::<instance.name>::& - interception
-        """
-
-        def on_post_save(
-            sender,
-            instance=None,
-            document=None,
-            category=category,
-            allowed_op=allowed_op,
-            matched_scopes=matched_scopes,
-            parent_op=parent_op,
-            *args,
-            **kwargs,
-        ) -> None:
-            instance = instance or document
-            matched_scopes = matched_scopes or {""}
-            # Ensure matches
-            ops = MATCH_OPS
-            if allowed_op:
-                ops = MATCH_OPS.intersection(allowed_op)
-            for op in ops:
-                for matched_scope in matched_scopes:
-                    if matched_scope:
-                        matched_scope += "::"
-                    if parent_op and getattr(instance, "parent", None):
-                        for pop in parent_op:
-                            Label.ensure_label(
-                                f"noc::{category}::{instance.parent.name}::{matched_scope}{pop}",
-                                [cast("ModelIdMixin", instance).get_model_id()],
-                                is_protected=False,
-                            )
-                    Label.ensure_label(
-                        f"noc::{category}::{instance.name}::{matched_scope}{op}",
-                        [cast("ModelIdMixin", instance).get_model_id()],
-                        is_protected=False,
-                    )
-
-        def inner(m_cls):
-            # Install handlers
-            if is_document(m_cls):
-                # Third-party modules
-                from mongoengine import signals as mongo_signals
-
-                mongo_signals.post_save.connect(on_post_save, sender=m_cls, weak=False)
-            else:
-                # Third-party modules
-                from django.db.models import signals as django_signals
-
-                django_signals.post_save.connect(on_post_save, sender=m_cls, weak=False)
-
-            return m_cls
-
-        return inner
 
     @classmethod
     def _change_model_labels(

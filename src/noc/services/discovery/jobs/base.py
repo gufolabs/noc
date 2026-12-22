@@ -521,7 +521,7 @@ class DiscoveryCheck:
         return [
             ll
             for ll in sorted(Label.merge_labels(obj.iter_effective_labels(obj), add_wildcard=True))
-            if obj.can_set_label(ll) or ll[-1] in MATCH_OPS or ll[-1] == "*"
+            if obj.can_have_label(ll) or ll[-1] in MATCH_OPS or ll[-1] == "*"
         ]
 
     def update_if_changed(

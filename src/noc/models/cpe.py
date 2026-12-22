@@ -11,7 +11,7 @@
 import datetime as dt
 import logging
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, ClassVar
 
 # Third-party modules
 from mongoengine.document import Document
@@ -36,6 +36,7 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import PlainReferenceField
@@ -64,10 +65,15 @@ def check_address(value) -> None:
 @dynamic_profile(profile_model_id="inv.CPEProfile")
 @change
 @workflow
-@Label.model
 @on_delete_check(clean=[("sa.ManagedObject", "cpe_id")])
 class CPE(
-    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, FTSMixin, Document
+    ModelIdMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    DocumentCapsMixin,
+    FTSMixin,
+    Document,
+    LabelMixin,
 ):
     meta = {
         "collection": "cpes",
@@ -86,6 +92,7 @@ class CPE(
         ],
     }
     _model_id = "inv.CPE"
+    enable_setting: ClassVar[str | None] = "enable_managedobject"
 
     # (<managed object>, <local_id>) Must be unique
     controllers = EmbeddedDocumentListField(ControllerItem)
@@ -139,11 +146,13 @@ class CPE(
     def clean(self) -> None:
         if self.extra_labels:
             self.labels += [
-                ll for ll in Label.merge_labels(self.extra_labels.values()) if CPE.can_set_label(ll)
+                ll
+                for ll in Label.merge_labels(self.extra_labels.values())
+                if CPE.can_have_label(ll)
             ]
 
     @classmethod
-    def iter_effective_labels(cls, instance: CPE) -> list[str]:
+    def iter_effective_labels(cls, instance: CPE) -> Iterable[list[str]]:
         yield list(instance.labels or [])
         if instance.profile.labels:
             yield list(instance.profile.labels)
@@ -154,10 +163,6 @@ class CPE(
             for ll in instance.controller.managed_object.get_effective_labels()
             if ll != "noc::is_linked::="
         ]
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_managedobject")
 
     @classmethod
     def _reset_caches(cls, cpe_id: int) -> None:

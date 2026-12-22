@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
@@ -15,16 +18,15 @@ from noc.core.gridvcs.manager import GridVCSField
 # NOC module
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
 
-from .label import Label
 from .project import Project
 
 
-@Label.model
 @on_save
-class ASSet(ModelIdMixin, NOCModel):
+class ASSet(ModelIdMixin, NOCModel, LabelMixin):
     """
     Attributes:
         name: Name
@@ -40,6 +42,7 @@ class ASSet(ModelIdMixin, NOCModel):
         app_label = "peer"
 
     _model_id = "peer.ASSet"
+    enable_setting: ClassVar[str | None] = "enable_assetpeer"
 
     name = models.CharField(max_length=32, unique=True)
     project = models.ForeignKey(
@@ -92,7 +95,3 @@ class ASSet(ModelIdMixin, NOCModel):
 
     def on_save(self) -> None:
         self.touch_rpsl()
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, setting="enable_assetpeer")

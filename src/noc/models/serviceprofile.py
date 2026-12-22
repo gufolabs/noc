@@ -12,6 +12,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from functools import partial
 from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
@@ -37,6 +38,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.serviceinstanceconfig import (
     InstanceType,
@@ -50,7 +52,6 @@ from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity
 from .capsprofile import CapsProfile
 from .interfaceprofile import InterfaceProfile
-from .label import Label
 from .partials.alarmstatusrule import AlarmStatusRule  # noqa: F401
 from .partials.calculatedstatusrule import CalculatedStatusRule  # noqa: F401
 from .partials.diagnosticsettings import DiagnosticSettings  # noqa: F401
@@ -60,7 +61,6 @@ from .types.serviceprofile_consts import condition_map  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()
-
 
 # def get_status(
 #     self, severities: List[int], max_services: Optional[int] = None
@@ -88,8 +88,6 @@ id_lock = Lock()
 #     return self.status
 
 
-@Label.match_labels("serviceprofile", allowed_op={"="})
-@Label.model
 @change
 @on_save
 @on_delete_check(
@@ -97,7 +95,7 @@ id_lock = Lock()
     clean_lazy_labels="serviceprofile",
 )
 class ServiceProfile(
-    ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin
 ):
     """
     Attributes:
@@ -114,6 +112,9 @@ class ServiceProfile(
         "indexes": ["labels"],
     }
     _model_id = "sa.ServiceProfile"
+    enable_setting: ClassVar[str | None] = "enable_serviceprofile"
+    label_category: ClassVar[str | None] = "serviceprofile"
+    label_match_ops: ClassVar[set[str] | None] = {"="}
     name = StringField(unique=True, required=True)
     description = StringField()
     # Jinja2 service label template
@@ -218,6 +219,7 @@ class ServiceProfile(
     remote_id = StringField()
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     _alarm_rule_cache = cachetools.TTLCache(50, ttl=120)
 
@@ -244,14 +246,6 @@ class ServiceProfile(
                 key=hash_int(self.id),
                 svc_profile_ids=[str(self.id)],
             )
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_serviceprofile")
-
-    @classmethod
-    def iter_lazy_labels(cls, service_profile: ServiceProfile):
-        yield f"noc::serviceprofile::{service_profile.name}::="
 
     @classmethod
     def get_status_by_severity(cls, severity: int) -> Status:

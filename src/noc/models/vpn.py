@@ -7,6 +7,9 @@
 
 # Future imports
 
+# Python modules
+from typing import ClassVar
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
@@ -16,11 +19,11 @@ from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
 
-from .label import Label
 from .partials.routetargetitem import RouteTargetItem  # noqa: F401
 from .project import Project
 from .remotesystem import RemoteSystem
@@ -28,10 +31,9 @@ from .state import State
 from .vpnprofile import VPNProfile
 
 
-@Label.model
 @on_delete_check(check=[("vc.VPN", "parent")])
 @workflow
-class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "vpns",
         "strict": False,
@@ -39,6 +41,7 @@ class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "indexes": ["labels", "effective_labels"],
     }
     _model_id = "vc.VPN"
+    enable_setting: ClassVar[str | None] = "enable_vpn"
 
     name = StringField(unique=True, required=True)
     profile = PlainReferenceField(VPNProfile)
@@ -81,10 +84,6 @@ class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
                 return True
             p = p.parent
         return False
-
-    @classmethod
-    def can_set_label(cls, label):
-        return Label.get_effective_setting(label, "enable_vpn")
 
     def get_css_class(self) -> str | None:
         return self.profile.get_css_class() if self.profile else None
