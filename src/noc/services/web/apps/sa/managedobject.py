@@ -57,9 +57,8 @@ from noc.models.interface import Interface
 from noc.models.interfaceprofile import InterfaceProfile
 from noc.models.label import Label
 from noc.models.link import Link
-from noc.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject, ManagedObjectAttribute
 from noc.models.object import Object
-from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
 from noc.models.platform import Platform
 from noc.models.profile import Profile
 from noc.models.project import Project

@@ -85,3 +85,14 @@ class PrefixTable(ModelIdMixin, NOCModel):
     def iter_lazy_labels(cls, prefixes: str | list[str]):
         for pt, condition in cls.iter_match_prefix(prefixes):
             yield f"noc::prefixfilter::{pt.name}::{condition}"
+
+
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "PrefixTablePrefix":
+        # NOC modules
+        from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+
+        return PrefixTablePrefix
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

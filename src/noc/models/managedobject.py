@@ -3085,3 +3085,24 @@ from noc.core.pm.utils import get_objects_metrics
 from .groupaccess import GroupAccess
 from .useraccess import UserAccess
 from .vrf import VRF
+
+
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "ManagedObjectAttribute":
+        # NOC modules
+        from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
+
+        return ManagedObjectAttribute
+    if name == "ManagedObjectStatus":
+        # NOC modules
+        from noc.models.partials.managedobjectstatus import ManagedObjectStatus
+
+        return ManagedObjectStatus
+    if name == "ManagedObjectWatchers":
+        # NOC modules
+        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+
+        return ManagedObjectWatchers
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

@@ -802,3 +802,19 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def get_json_path(self) -> Path:
         return safe_json_path(self.name)
+
+
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "NotificationGroupUserSettings":
+        # NOC modules
+        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+
+        return NotificationGroupUserSettings
+    if name == "NotificationGroupSubscription":
+        # NOC modules
+        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+
+        return NotificationGroupSubscription
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

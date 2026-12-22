@@ -220,7 +220,7 @@ class Command(BaseCommand):
         from noc.models.kbentryhistory import KBEntryHistory
         from noc.models.kbentrypreviewlog import KBEntryPreviewLog
         from noc.models.kbuserbookmark import KBUserBookmark
-        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+        from noc.models.notificationgroup import NotificationGroupUserSettings
         from noc.models.permission import Permission
         from noc.models.prefixaccess import PrefixAccess
         from noc.models.prefixbookmark import PrefixBookmark

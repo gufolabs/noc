@@ -556,3 +556,14 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         if n_sc == 1:
             return XcvrPortType.SC_BIDI
         return XcvrPortType.OTHER
+
+
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "ModelConnectionsCache":
+        # NOC modules
+        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+
+        return ModelConnectionsCache
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

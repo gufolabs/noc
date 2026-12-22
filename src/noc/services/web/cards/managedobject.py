@@ -24,9 +24,8 @@ from noc.models.firmwarepolicy import FirmwarePolicy
 from noc.models.interface import Interface
 from noc.models.link import Link
 from noc.models.maintenance import Maintenance
-from noc.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject, ManagedObjectAttribute
 from noc.models.object import Object
-from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.sensor import Sensor
 from noc.models.service import Service

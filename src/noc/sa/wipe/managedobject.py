@@ -19,9 +19,8 @@ from noc.models.interface import Interface
 from noc.models.ipaddress import IPAddress
 from noc.models.link import Link
 from noc.models.macdb import MACDB
-from noc.models.managedobject import ManagedObject
+from noc.models.managedobject import ManagedObject, ManagedObjectAttribute
 from noc.models.outage import Outage
-from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
 from noc.models.reboot import Reboot
 from noc.models.subinterface import SubInterface
 from noc.models.uptime import Uptime
