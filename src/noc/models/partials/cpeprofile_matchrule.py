@@ -18,8 +18,7 @@ from mongoengine.fields import (
 )
 from mongoengine.queryset.visitor import Q as m_q
 
-# NOC modules
-from noc.models.types.cpeprofile_consts import CPE_TYPES
+from ..types.cpeprofile_consts import CPE_TYPES
 
 
 class MatchRule(EmbeddedDocument):

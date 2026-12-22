@@ -20,8 +20,9 @@ from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.authldapgroup import AuthLDAPGroup  # noqa: F401
-from noc.models.partials.authldapserver import AuthLDAPServer  # noqa: F401
+
+from .partials.authldapgroup import AuthLDAPGroup  # noqa: F401
+from .partials.authldapserver import AuthLDAPServer  # noqa: F401
 
 id_lock = Lock()
 

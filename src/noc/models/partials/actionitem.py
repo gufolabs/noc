@@ -20,8 +20,9 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.models.cfgactions import ActionType
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.action import Action
-from noc.models.handler import Handler
+
+from ..action import Action
+from ..handler import Handler
 
 
 class ActionItem(EmbeddedDocument):

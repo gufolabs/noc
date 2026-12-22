@@ -59,16 +59,16 @@ from noc.core.validators import is_objectid
 from noc.core.watchers.decorator import watchers
 from noc.core.watchers.types import ObjectEffect
 from noc.core.wf.decorator import workflow
-from noc.models.partials.capsitem import CapsItem
-from noc.models.partials.diagnosticitem import DiagnosticItem
-from noc.models.partials.remotemappingitem import RemoteMappingItem
-from noc.models.partials.servicedependency import ServiceDependency  # noqa: F401
-from noc.models.partials.statusaffecteditem import StatusAffectedItem  # noqa: F401
-from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .agent import Agent
 from .label import Label
 from .objectdiagnosticconfig import ObjectDiagnosticConfig
+from .partials.capsitem import CapsItem
+from .partials.diagnosticitem import DiagnosticItem
+from .partials.remotemappingitem import RemoteMappingItem
+from .partials.servicedependency import ServiceDependency  # noqa: F401
+from .partials.statusaffecteditem import StatusAffectedItem  # noqa: F401
+from .partials.watchdocumentitem import WatchDocumentItem
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .resourcegroup import ResourceGroup

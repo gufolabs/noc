@@ -12,8 +12,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.types.label_consts import REGEX_LABEL_SCOPES
+from ..types.label_consts import REGEX_LABEL_SCOPES
 
 
 class RegexItem(EmbeddedDocument):

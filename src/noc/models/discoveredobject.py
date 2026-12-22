@@ -51,8 +51,6 @@ from noc.core.purgatorium import (
     iter_discovered_object,
 )
 from noc.core.wf.decorator import workflow
-from noc.models.partials.checkstatus import CheckStatus  # noqa: F401
-from noc.models.partials.dataitem import DataItem  # noqa: F401
 
 from .capability import Capability
 from .label import Label
@@ -67,6 +65,8 @@ from .modeltemplate import (
     ResourceItem,
 )
 from .objectdiscoveryrule import ObjectDiscoveryRule
+from .partials.checkstatus import CheckStatus  # noqa: F401
+from .partials.dataitem import DataItem  # noqa: F401
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .state import State

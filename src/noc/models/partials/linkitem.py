@@ -15,8 +15,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.link import Link
+from ..link import Link
 
 
 class LinkItem(EmbeddedDocument):

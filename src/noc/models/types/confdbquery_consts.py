@@ -7,7 +7,8 @@
 
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, IntParameter, StringParameter
-from noc.models.types.ipparameter import IPParameter
+
+from .ipparameter import IPParameter
 
 TYPE_MAP = {
     "str": StringParameter(),

@@ -17,7 +17,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.measurementunits import MeasurementUnits
+
+from ..measurementunits import MeasurementUnits
 
 
 class ObjectModelSensor(EmbeddedDocument):

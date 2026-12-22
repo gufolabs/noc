@@ -34,9 +34,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.requiredrule import RequiredRule  # noqa: F401
-from noc.models.partials.transitionvertex import TransitionVertex  # noqa: F401
 
+from .partials.requiredrule import RequiredRule  # noqa: F401
+from .partials.transitionvertex import TransitionVertex  # noqa: F401
 from .remotesystem import RemoteSystem
 from .state import State
 from .workflow import Workflow

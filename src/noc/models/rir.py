@@ -18,7 +18,8 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.types.rirdbupdateerror import RIRDBUpdateError  # noqa: F401
+
+from .types.rirdbupdateerror import RIRDBUpdateError  # noqa: F401
 
 RIPE_SYNCUPDATES_URL = "https://syncupdates.db.ripe.net"
 

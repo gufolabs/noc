@@ -17,11 +17,10 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.alarmclass import AlarmClass
-from noc.models.alarmseverity import AlarmSeverity
-from noc.models.label import Label
-from noc.models.remotesystem import RemoteSystem
+from ..alarmclass import AlarmClass
+from ..alarmseverity import AlarmSeverity
+from ..label import Label
+from ..remotesystem import RemoteSystem
 
 
 class Match(EmbeddedDocument):

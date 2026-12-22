@@ -18,10 +18,11 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.connectiontype import ConnectionType
-from noc.models.partials.objectmodel_modelattr import ModelAttr
-from noc.models.partials.protocolvariantitem import ProtocolVariantItem
-from noc.models.types.objectmodel_consts import rx_composite_pins_validate
+
+from ..connectiontype import ConnectionType
+from ..types.objectmodel_consts import rx_composite_pins_validate
+from .objectmodel_modelattr import ModelAttr
+from .protocolvariantitem import ProtocolVariantItem
 
 
 class ObjectModelConnection(EmbeddedDocument):

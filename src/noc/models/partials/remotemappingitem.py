@@ -11,7 +11,8 @@ from mongoengine.fields import StringField
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.remotesystem import RemoteSystem
+
+from ..remotesystem import RemoteSystem
 
 
 class RemoteMappingItem(EmbeddedDocument):

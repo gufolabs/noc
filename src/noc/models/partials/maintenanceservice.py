@@ -12,8 +12,7 @@ from mongoengine.fields import (
     ReferenceField,
 )
 
-# NOC modules
-from noc.models.service import Service
+from ..service import Service
 
 
 class MaintenanceService(EmbeddedDocument):

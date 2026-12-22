@@ -26,9 +26,10 @@ from noc.config import config
 from noc.core.defer import call_later
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.alarmclassitem import AlarmClassItem  # noqa: F401
-from noc.models.partials.alarmescalation_escalationitem import EscalationItem  # noqa: F401
-from noc.models.partials.prereasonitem import PreReasonItem  # noqa: F401
+
+from .partials.alarmclassitem import AlarmClassItem  # noqa: F401
+from .partials.alarmescalation_escalationitem import EscalationItem  # noqa: F401
+from .partials.prereasonitem import PreReasonItem  # noqa: F401
 
 logger = logging.getLogger(__name__)
 ac_lock = Lock()

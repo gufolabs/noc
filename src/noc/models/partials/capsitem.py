@@ -14,7 +14,8 @@ from mongoengine.fields import DynamicField, StringField
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.capability import Capability
+
+from ..capability import Capability
 
 
 class CapsItem(EmbeddedDocument):

@@ -8,8 +8,7 @@
 # Third-party modules
 from mongoengine import document, fields
 
-# NOC modules
-from noc.models.types.eventlog_consts import EVENT_STATE_CHOICES
+from ..types.eventlog_consts import EVENT_STATE_CHOICES
 
 
 class EventLog(document.EmbeddedDocument):

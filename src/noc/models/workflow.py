@@ -36,8 +36,8 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models import get_model
 
+from . import get_model
 from .remotesystem import RemoteSystem
 
 logger = logging.getLogger(__name__)
@@ -135,8 +135,7 @@ class Workflow(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiS
 
     @classmethod
     def get_default_workflow(cls, model_id):
-        # NOC modules
-        from noc.models import get_model
+        from . import get_model
 
         workflow = Workflow.objects.filter(allowed_models__in=[model_id]).first()
         if workflow:

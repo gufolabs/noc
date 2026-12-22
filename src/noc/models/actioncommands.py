@@ -29,11 +29,11 @@ from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.actioncommandstestcase import ActionCommandsTestCase  # noqa: F401
-from noc.models.partials.platformmatch import PlatformMatch  # noqa: F401
-from noc.models.partials.scope import Scope  # noqa: F401
 
 from .action import Action
+from .partials.actioncommandstestcase import ActionCommandsTestCase  # noqa: F401
+from .partials.platformmatch import PlatformMatch  # noqa: F401
+from .partials.scope import Scope  # noqa: F401
 from .profile import Profile
 
 

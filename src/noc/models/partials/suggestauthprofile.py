@@ -10,7 +10,8 @@ from mongoengine.document import EmbeddedDocument
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.authprofile import AuthProfile
+
+from ..authprofile import AuthProfile
 
 
 class SuggestAuthProfile(EmbeddedDocument):

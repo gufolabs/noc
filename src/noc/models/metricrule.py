@@ -30,9 +30,10 @@ from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.metricactionitem import MetricActionItem  # noqa: F401
-from noc.models.partials.metricrule_match import Match  # noqa: F401
-from noc.models.partials.metricrule_thresholdconfig import ThresholdConfig  # noqa: F401
+
+from .partials.metricactionitem import MetricActionItem  # noqa: F401
+from .partials.metricrule_match import Match  # noqa: F401
+from .partials.metricrule_thresholdconfig import ThresholdConfig  # noqa: F401
 
 rule_lock = Lock()
 rules_lock = Lock()

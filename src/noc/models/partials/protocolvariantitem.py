@@ -18,8 +18,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.objectmodel_modelattr import ModelAttr
-from noc.models.protocol import Protocol
+
+from ..protocol import Protocol
+from .objectmodel_modelattr import ModelAttr
 
 
 class ProtocolVariantItem(EmbeddedDocument):

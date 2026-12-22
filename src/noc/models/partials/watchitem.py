@@ -12,11 +12,12 @@ from mongoengine.fields import BooleanField, DateTimeField, DictField, EnumField
 # NOC modules
 from noc.core.handler import get_handler
 from noc.core.mx import MessageType
-from noc.models.alarmescalation import AlarmEscalation
-from noc.models.notificationgroup import NotificationGroup
-from noc.models.template import Template
-from noc.models.types.alarmwatch import Effect
-from noc.models.user import User
+
+from ..alarmescalation import AlarmEscalation
+from ..notificationgroup import NotificationGroup
+from ..template import Template
+from ..types.alarmwatch import Effect
+from ..user import User
 
 
 class WatchItem(EmbeddedDocument):

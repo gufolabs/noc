@@ -21,7 +21,8 @@ from noc.core.reporter.types import (
     ROOT_BAND,
     BandOrientation,
 )
-from noc.models.partials.query import Query
+
+from .query import Query
 
 
 class Band(EmbeddedDocument):

@@ -8,8 +8,7 @@
 # Python modules
 from dataclasses import dataclass
 
-# NOC modules
-from noc.models.metrictype import MetricType
+from ..metrictype import MetricType
 
 
 @dataclass

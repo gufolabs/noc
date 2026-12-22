@@ -28,12 +28,12 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MessageType
-from noc.models.partials.headermatch import HeaderMatch  # noqa: F401
-from noc.models.partials.mraheader import MRAHeader  # noqa: F401
-from noc.models.partials.mrmatch import MRMatch  # noqa: F401
 
 from .handler import Handler
 from .notificationgroup import NotificationGroup
+from .partials.headermatch import HeaderMatch  # noqa: F401
+from .partials.mraheader import MRAHeader  # noqa: F401
+from .partials.mrmatch import MRMatch  # noqa: F401
 from .template import Template
 
 id_lock = threading.Lock()

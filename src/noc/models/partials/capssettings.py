@@ -12,7 +12,8 @@ from mongoengine.fields import BooleanField, DynamicField, StringField
 # NOC modules
 from noc.core.caps.types import CapsConfig
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.capability import Capability
+
+from ..capability import Capability
 
 
 class CapsSettings(EmbeddedDocument):

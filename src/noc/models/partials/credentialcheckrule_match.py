@@ -12,8 +12,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.label import Label
+from ..label import Label
 
 
 class Match(EmbeddedDocument):

@@ -43,12 +43,12 @@ from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.validators import is_ipv4
 from noc.core.wf.decorator import workflow
-from noc.models.partials.capsitem import CapsItem
 
 from .agent import Agent
 from .label import Label
 from .managedobject import ManagedObject
 from .metricrule import MetricRule
+from .partials.capsitem import CapsItem
 from .slaprofile import SLAProfile
 from .state import State
 

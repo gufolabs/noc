@@ -40,9 +40,9 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.scheduler.scheduler import Scheduler
-from noc.models.partials.envitem import EnvItem  # noqa: F401
 
 from .apikey import APIKey
+from .partials.envitem import EnvItem  # noqa: F401
 
 id_lock = Lock()
 REFERENCE_CODE = "rs"

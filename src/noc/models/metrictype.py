@@ -44,11 +44,11 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.collectormappingitem import CollectorMappingItem  # noqa: F401
 
 from .capability import Capability
 from .measurementunits import MeasurementUnits
 from .metricscope import MetricScope
+from .partials.collectormappingitem import CollectorMappingItem  # noqa: F401
 from .scale import Scale
 
 id_lock = Lock()

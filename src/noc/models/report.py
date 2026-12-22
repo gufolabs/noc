@@ -48,13 +48,14 @@ from noc.core.reporter.types import (
 from noc.core.reporter.types import (
     Template as TemplateCfg,
 )
-from noc.models.partials.band import Band  # noqa: F401
-from noc.models.partials.bandformat import BandFormat  # noqa: F401
-from noc.models.partials.paramconditionvalue import ParamConditionValue  # noqa: F401
-from noc.models.partials.permission import Permission  # noqa: F401
-from noc.models.partials.query import Query  # noqa: F401
-from noc.models.partials.reportparam import ReportParam  # noqa: F401
-from noc.models.partials.template import Template  # noqa: F401
+
+from .partials.band import Band  # noqa: F401
+from .partials.bandformat import BandFormat  # noqa: F401
+from .partials.paramconditionvalue import ParamConditionValue  # noqa: F401
+from .partials.permission import Permission  # noqa: F401
+from .partials.query import Query  # noqa: F401
+from .partials.reportparam import ReportParam  # noqa: F401
+from .partials.template import Template  # noqa: F401
 
 perm_lock = Lock()
 

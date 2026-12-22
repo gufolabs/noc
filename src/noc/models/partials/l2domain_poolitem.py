@@ -12,9 +12,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.resourcepool import ResourcePool
-from noc.models.vlanfilter import VLANFilter
+from ..resourcepool import ResourcePool
+from ..vlanfilter import VLANFilter
 
 
 class PoolItem(EmbeddedDocument):

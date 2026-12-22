@@ -16,11 +16,12 @@ from mongoengine.fields import (
 from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.action import Action as ObjectAction
-from noc.models.handler import Handler
-from noc.models.notificationgroup import NotificationGroup
-from noc.models.template import Template
-from noc.models.user import User
+
+from ..action import Action as ObjectAction
+from ..handler import Handler
+from ..notificationgroup import NotificationGroup
+from ..template import Template
+from ..user import User
 
 
 class Action(EmbeddedDocument):

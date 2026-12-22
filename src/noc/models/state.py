@@ -43,10 +43,10 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.wf.interaction import Interaction
-from noc.models import get_model, is_document
-from noc.models.partials.interactionsetting import InteractionSetting  # noqa: F401
 
+from . import get_model, is_document
 from .label import Label
+from .partials.interactionsetting import InteractionSetting  # noqa: F401
 from .remotesystem import RemoteSystem
 from .workflow import Workflow
 

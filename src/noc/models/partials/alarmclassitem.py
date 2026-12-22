@@ -11,8 +11,7 @@ from mongoengine.fields import (
     ReferenceField,
 )
 
-# NOC modules
-from noc.models.alarmclass import AlarmClass
+from ..alarmclass import AlarmClass
 
 
 class AlarmClassItem(EmbeddedDocument):

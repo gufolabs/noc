@@ -30,7 +30,6 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
 from noc.core.wf.decorator import workflow
-from noc.models.types.afi import AFI_CHOICES
 
 from .addressprofile import AddressProfile
 from .label import Label
@@ -39,6 +38,7 @@ from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
 from .textindex import full_text_search
+from .types.afi import AFI_CHOICES
 from .vrf import VRF
 
 FREE_ADDRESS_STATE = "Free"

@@ -12,9 +12,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.partials.vertexposition import VertexPosition
-from noc.models.types.mapsettings_consts import LC_NORMAL, LC_ROUNDED, LC_SMOOTH
+from ..types.mapsettings_consts import LC_NORMAL, LC_ROUNDED, LC_SMOOTH
+from .vertexposition import VertexPosition
 
 
 class LinkSettings(EmbeddedDocument):

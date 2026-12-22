@@ -44,13 +44,8 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models import LABEL_MODELS, get_model, is_document
-from noc.models.types.label_consts import (
-    PREFIXFILTER_LABEL_SCOPES,  # noqa: F401
-    REGEX_LABEL_SCOPES,  # noqa: F401
-    VLANFILTER_LABEL_SCOPES,  # noqa: F401
-)
 
+from . import LABEL_MODELS, get_model, is_document
 from .handler import Handler
 from .partials.prefixfilteritem import PrefixFilterItem  # noqa: F401
 from .partials.prefixtableprefix import PrefixTablePrefix
@@ -58,6 +53,11 @@ from .partials.regexitem import RegexItem  # noqa: F401
 from .partials.vlanfilteritem import VLANFilterItem  # noqa: F401
 from .prefixtable import PrefixTable
 from .remotesystem import RemoteSystem
+from .types.label_consts import (
+    PREFIXFILTER_LABEL_SCOPES,  # noqa: F401
+    REGEX_LABEL_SCOPES,  # noqa: F401
+    VLANFILTER_LABEL_SCOPES,  # noqa: F401
+)
 from .vlanfilter import VLANFilter
 
 MATCH_OPS = {"=", "<", ">", "&"}

@@ -18,8 +18,7 @@ class ReportJob(Job):
     HOUR = 1  # @todo: Configurable
 
     def handler(self, **kwargs) -> None:
-        # NOC modules
-        from noc.models.reportsubscription import ReportSubscription
+        from ..reportsubscription import ReportSubscription
 
         site.autodiscover()
         ReportSubscription.send_reports()

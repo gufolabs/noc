@@ -19,9 +19,9 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.escalation_escalationitem import EscalationItem  # noqa: F401
 
 from .escalationprofile import EscalationProfile
+from .partials.escalation_escalationitem import EscalationItem  # noqa: F401
 from .servicesummary import ObjectSummaryItem, SummaryItem
 
 

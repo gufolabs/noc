@@ -17,9 +17,9 @@ from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringF
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, RawDictField
-from noc.models.partials.eventlog import EventLog
 
 from .managedobject import ManagedObject
+from .partials.eventlog import EventLog
 
 
 class FailedEvent(ModelIdMixin, Document):

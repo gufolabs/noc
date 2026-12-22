@@ -13,9 +13,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.alarmclass import AlarmClass
-from noc.models.alarmseverity import AlarmSeverity
+from ..alarmclass import AlarmClass
+from ..alarmseverity import AlarmSeverity
 
 
 class AlarmFilter(EmbeddedDocument):

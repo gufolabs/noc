@@ -11,7 +11,8 @@ from typing import Any
 
 # NOC modules
 from noc.core.wf.interaction import Interaction
-from noc.models.state import State
+
+from ..state import State
 
 
 class InteractionHub:

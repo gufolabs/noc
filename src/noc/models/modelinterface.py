@@ -33,8 +33,9 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.inv.error import ModelDataError
-from noc.models.partials.modelinterfaceattr import ModelInterfaceAttr  # noqa: F401
-from noc.models.types.modelinterface_consts import A_TYPE  # noqa: F401
+
+from .partials.modelinterfaceattr import ModelInterfaceAttr  # noqa: F401
+from .types.modelinterface_consts import A_TYPE  # noqa: F401
 
 id_lock = Lock()
 

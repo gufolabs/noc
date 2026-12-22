@@ -19,11 +19,12 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, PlainReferenceListField
 from noc.core.mx import MessageMeta
-from noc.models.administrativedomain import AdministrativeDomain
-from noc.models.label import Label
-from noc.models.partials.headermatch import HeaderMatch
-from noc.models.remotesystem import RemoteSystem
-from noc.models.resourcegroup import ResourceGroup
+
+from ..administrativedomain import AdministrativeDomain
+from ..label import Label
+from ..remotesystem import RemoteSystem
+from ..resourcegroup import ResourceGroup
+from .headermatch import HeaderMatch
 
 
 class MRMatch(EmbeddedDocument):

@@ -23,9 +23,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.types.suggestprofile import SuggestProfile  # noqa: F401
 
 from .profile import Profile
+from .types.suggestprofile import SuggestProfile  # noqa: F401
 
 rules_lock = Lock()
 

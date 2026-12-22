@@ -28,9 +28,9 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.window import get_window_function, wf_choices
-from noc.models.partials.thresholdprofile_thresholdconfig import ThresholdConfig  # noqa: F401
 
 from .handler import Handler
+from .partials.thresholdprofile_thresholdconfig import ThresholdConfig  # noqa: F401
 
 
 # @todo: on_delete_check for ManagedObjectProfile

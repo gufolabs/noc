@@ -19,12 +19,13 @@ from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import ActionConfig
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.tt.types import EscalationMember
-from noc.models.alarmseverity import AlarmSeverity
-from noc.models.notificationgroup import NotificationGroup
-from noc.models.template import Template
-from noc.models.timepattern import TimePattern
-from noc.models.ttsystem import TTSystem
-from noc.models.user import User
+
+from ..alarmseverity import AlarmSeverity
+from ..notificationgroup import NotificationGroup
+from ..template import Template
+from ..timepattern import TimePattern
+from ..ttsystem import TTSystem
+from ..user import User
 
 
 class EscalationItem(EmbeddedDocument):

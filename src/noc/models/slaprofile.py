@@ -33,11 +33,11 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.slaprofilemetrics import SLAProfileMetrics  # noqa: F401
-from noc.models.types.slaprofile_metricconfig import MetricConfig  # noqa: F401
 
 from .label import Label
+from .partials.slaprofilemetrics import SLAProfileMetrics  # noqa: F401
 from .style import Style
+from .types.slaprofile_metricconfig import MetricConfig  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()

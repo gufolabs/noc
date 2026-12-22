@@ -22,12 +22,12 @@ from noc.core.handler import get_handler
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.scheduler.job import Job
 from noc.core.wf.interaction import Interaction
-from noc.models.types.utils import get_alarm
 
 from .action import Action
 from .alarmclass import AlarmClass
 from .alarmdiagnostic import AlarmDiagnostic
 from .resourcegroup import ResourceGroup
+from .types.utils import get_alarm
 
 ac_lock = Lock()
 logger = logging.getLogger(__name__)

@@ -20,8 +20,9 @@ from noc.core.mac import MAC
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.macblacklistaffected import MACBlacklistAffected  # noqa: F401
-from noc.models.types.listitem import ListItem  # noqa: F401
+
+from .partials.macblacklistaffected import MACBlacklistAffected  # noqa: F401
+from .types.listitem import ListItem  # noqa: F401
 
 _list_lock = Lock()
 

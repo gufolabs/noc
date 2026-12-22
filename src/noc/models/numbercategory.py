@@ -20,7 +20,8 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, IntField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.numbercategoryrule import NumberCategoryRule  # noqa: F401
+
+from .partials.numbercategoryrule import NumberCategoryRule  # noqa: F401
 
 id_lock = Lock()
 

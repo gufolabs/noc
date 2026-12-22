@@ -27,8 +27,7 @@ class StaticMember(BaseModel):
 
     def get_contacts(self) -> list[NotificationContact]:
         """Build Notification Contact"""
-        # NOC modules
-        from noc.models.messageroute import MessageRoute
+        from ..messageroute import MessageRoute
 
         r = []
         method, route = self.notification_method, None

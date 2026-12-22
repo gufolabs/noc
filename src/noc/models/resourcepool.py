@@ -30,7 +30,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.perf import metrics
-from noc.models import get_model
+
+from . import get_model
 
 id_lock = threading.Lock()
 

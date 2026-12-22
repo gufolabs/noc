@@ -15,8 +15,9 @@ from mongoengine.fields import (
 from noc.core.fm.enum import AlarmAction
 from noc.core.fm.request import AllowedAction
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.group import Group
-from noc.models.user import User
+
+from ..group import Group
+from ..user import User
 
 
 class EscalationAction(EmbeddedDocument):

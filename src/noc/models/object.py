@@ -45,19 +45,19 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.inv.error import ConnectionError, ModelDataError
-from noc.models.partials.objectattr import ObjectAttr  # noqa: F401
-from noc.models.partials.objectconnectiondata import ObjectConnectionData  # noqa: F401
-from noc.models.types.connectiondata import ConnectionData  # noqa: F401
-from noc.models.types.objectqueryset import ObjectQuerySet  # noqa: F401
 
 from .label import Label
 from .layer import DEFAULT_ZOOM, Layer
 from .modelinterface import ModelInterface
 from .objectlog import ObjectLog
 from .objectmodel import Crossing, ObjectModel, ProtocolVariantItem
+from .partials.objectattr import ObjectAttr  # noqa: F401
+from .partials.objectconnectiondata import ObjectConnectionData  # noqa: F401
 from .protocol import ProtocolVariant
 from .remotesystem import RemoteSystem
 from .technology import Technology
+from .types.connectiondata import ConnectionData  # noqa: F401
+from .types.objectqueryset import ObjectQuerySet  # noqa: F401
 
 id_lock = Lock()
 _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)

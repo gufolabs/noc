@@ -14,10 +14,11 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.alarmclass import AlarmClass
-from noc.models.eventclass import EventClass
-from noc.models.handler import Handler
-from noc.models.template import Template
+
+from ..alarmclass import AlarmClass
+from ..eventclass import EventClass
+from ..handler import Handler
+from ..template import Template
 
 
 class ThresholdConfig(EmbeddedDocument):

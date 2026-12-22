@@ -23,7 +23,8 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.ifdescpatternrule import IfDescPatternRule  # noqa: F401
+
+from .partials.ifdescpatternrule import IfDescPatternRule  # noqa: F401
 
 re_lock = Lock()
 

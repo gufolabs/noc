@@ -22,10 +22,10 @@ from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.resource import from_resource, resource_label, resource_path
-from noc.models.partials.endpoint_constraintitem import ConstraintItem  # noqa: F401
-from noc.models.partials.usageitem import UsageItem  # noqa: F401
 
 from .channel import Channel
+from .partials.endpoint_constraintitem import ConstraintItem  # noqa: F401
+from .partials.usageitem import UsageItem  # noqa: F401
 
 
 @on_delete

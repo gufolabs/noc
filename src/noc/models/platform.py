@@ -34,8 +34,8 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import DateField, PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models import get_model
 
+from . import get_model
 from .label import Label
 from .vendor import Vendor
 

@@ -20,7 +20,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.diagnostic.types import DiagnosticState, DiagnosticValue
-from noc.models.partials.checkitem import CheckItem
+
+from .checkitem import CheckItem
 
 
 class DiagnosticItem(EmbeddedDocument):

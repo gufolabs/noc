@@ -13,8 +13,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.types.label_consts import VLANFILTER_LABEL_SCOPES
-from noc.models.vlanfilter import VLANFilter
+
+from ..types.label_consts import VLANFILTER_LABEL_SCOPES
+from ..vlanfilter import VLANFilter
 
 
 class VLANFilterItem(EmbeddedDocument):

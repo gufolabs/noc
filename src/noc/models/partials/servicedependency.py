@@ -25,11 +25,11 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.models.servicestatus import Status
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.resourcegroup import ResourceGroup
+
+from ..resourcegroup import ResourceGroup
 
 if TYPE_CHECKING:
-    # NOC modules
-    from noc.models.service import Service
+    from ..service import Service
 
 
 class ServiceDependency(EmbeddedDocument):

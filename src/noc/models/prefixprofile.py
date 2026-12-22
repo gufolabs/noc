@@ -31,10 +31,10 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
-from noc.models.partials.prefixprofile_poolitem import PoolItem  # noqa: F401
 
 from .addressprofile import AddressProfile
 from .label import Label
+from .partials.prefixprofile_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template

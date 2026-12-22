@@ -85,7 +85,6 @@ def get_severity(alarms):
     return severity
 
 
-# NOC modules
-from noc.models.activealarm import ActiveAlarm
-from noc.models.activeevent import ActiveEvent
-from noc.models.archivedalarm import ArchivedAlarm
+from ..activealarm import ActiveAlarm
+from ..activeevent import ActiveEvent
+from ..archivedalarm import ArchivedAlarm

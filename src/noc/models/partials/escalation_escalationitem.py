@@ -14,7 +14,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.managedobject import ManagedObject
+
+from ..managedobject import ManagedObject
 
 
 class EscalationItem(EmbeddedDocument):

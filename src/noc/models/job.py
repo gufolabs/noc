@@ -25,8 +25,9 @@ from mongoengine.fields import (
 # NOC models
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.job_inputmapping import InputMapping  # noqa: F401
-from noc.models.types.job_jobstatus import JobStatus  # noqa: F401
+
+from .partials.job_inputmapping import InputMapping  # noqa: F401
+from .types.job_jobstatus import JobStatus  # noqa: F401
 
 
 @on_delete_check(check=[("sa.Job", "parent")])

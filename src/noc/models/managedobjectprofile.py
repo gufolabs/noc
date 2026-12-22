@@ -60,9 +60,6 @@ from noc.core.script.scheme import SSH, SNMPCredential
 from noc.core.script.scheme import Protocol as CredProtocol
 from noc.core.topology.types import ShapeOverlayForm, ShapeOverlayPosition
 from noc.core.wf.interaction import Interaction
-from noc.models.types.managedobjectprofile_matchrule import MatchRule  # noqa: F401
-from noc.models.types.managedobjectprofile_metricconfig import MetricConfig  # noqa: F401
-from noc.models.types.modelmetricconfigitem import ModelMetricConfigItem  # noqa: F401
 
 from .addressprofile import AddressProfile
 from .capsprofile import CapsProfile
@@ -79,6 +76,9 @@ from .prefixprofile import PrefixProfile
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
+from .types.managedobjectprofile_matchrule import MatchRule  # noqa: F401
+from .types.managedobjectprofile_metricconfig import MetricConfig  # noqa: F401
+from .types.modelmetricconfigitem import ModelMetricConfigItem  # noqa: F401
 from .vlanfilter import VLANFilter
 from .vpnprofile import VPNProfile
 from .workflow import Workflow

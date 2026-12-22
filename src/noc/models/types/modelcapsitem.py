@@ -11,8 +11,7 @@ from typing import Any
 # Third-party modules
 from pydantic import BaseModel
 
-# NOC modules
-from noc.models.types.capsitem import CapsItem
+from .capsitem import CapsItem
 
 
 class ModelCapsItem(BaseModel):

@@ -21,10 +21,10 @@ from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.types.authprofile_matchrule import MatchRule  # noqa: F401
 
 from .label import Label
 from .remotesystem import RemoteSystem
+from .types.authprofile_matchrule import MatchRule  # noqa: F401
 
 MatchRules = RootModel[list[MatchRule | None]]
 

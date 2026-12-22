@@ -17,9 +17,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.label import Label
-from noc.models.remotesystem import RemoteSystem
+from ..label import Label
+from ..remotesystem import RemoteSystem
 
 
 class Match(EmbeddedDocument):

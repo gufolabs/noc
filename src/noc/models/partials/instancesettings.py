@@ -23,8 +23,9 @@ from noc.core.models.serviceinstanceconfig import (
     ServiceInstanceTypeConfig,
 )
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.capability import Capability
-from noc.models.resourcegroup import ResourceGroup
+
+from ..capability import Capability
+from ..resourcegroup import ResourceGroup
 
 
 class InstanceSettings(EmbeddedDocument):

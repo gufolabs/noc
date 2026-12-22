@@ -9,8 +9,7 @@
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import BooleanField, ReferenceField, StringField
 
-# NOC modules
-from noc.models.metrictype import MetricType
+from ..metrictype import MetricType
 
 
 class StreamField(EmbeddedDocument):

@@ -23,9 +23,9 @@ from noc.core.model.fields import CIDRField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_ipv4, check_ipv6
-from noc.models.types.afi import AFI_CHOICES
 
 from .label import Label
+from .types.afi import AFI_CHOICES
 from .vrf import VRF
 
 

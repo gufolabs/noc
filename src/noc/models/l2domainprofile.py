@@ -30,9 +30,9 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.l2domainprofile_poolitem import PoolItem  # noqa: F401
 
 from .label import Label
+from .partials.l2domainprofile_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
 from .vlanfilter import VLANFilter

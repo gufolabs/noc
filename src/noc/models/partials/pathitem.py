@@ -9,8 +9,7 @@
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import EnumField, ListField, StringField
 
-# NOC modules
-from noc.models.types.pathitem import PathCode
+from ..types.pathitem import PathCode
 
 
 class PathItem(EmbeddedDocument):

@@ -17,10 +17,9 @@ from mongoengine.fields import (
 )
 from mongoengine.queryset.visitor import Q as m_q
 
-# NOC modules
-from noc.models.remotesystem import RemoteSystem
-from noc.models.resourcegroup import ResourceGroup
-from noc.models.state import State
+from ..remotesystem import RemoteSystem
+from ..resourcegroup import ResourceGroup
+from ..state import State
 
 
 class Match(EmbeddedDocument):

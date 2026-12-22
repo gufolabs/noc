@@ -15,7 +15,8 @@ from mongoengine.fields import BooleanField, DateTimeField, DictField, EnumField
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.watchers.types import ObjectEffect, WatchItem
-from noc.models.remotesystem import RemoteSystem
+
+from ..remotesystem import RemoteSystem
 
 
 class WatchDocumentItem(EmbeddedDocument):

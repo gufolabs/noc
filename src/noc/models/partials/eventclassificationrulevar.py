@@ -13,7 +13,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.enumeration import Enumeration
+
+from ..enumeration import Enumeration
 
 
 class EventClassificationRuleVar(EmbeddedDocument):

@@ -28,11 +28,11 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.perf import metrics
-from noc.models.partials.macrange import MACRange  # noqa: F401
 
 from .interface import Interface
 from .macblacklist import MACBlacklist
 from .managedobject import ManagedObject
+from .partials.macrange import MACRange  # noqa: F401
 from .subinterface import SubInterface
 
 mac_lock = Lock()

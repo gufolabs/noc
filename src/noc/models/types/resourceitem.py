@@ -11,9 +11,8 @@ from typing import Any
 # Third-party modules
 from pydantic import BaseModel
 
-# NOC modules
-from noc.models.types.capsitem import CapsItem
-from noc.models.types.dataitem import DataItem
+from .capsitem import CapsItem
+from .dataitem import DataItem
 
 
 class ResourceItem(BaseModel):

@@ -24,7 +24,8 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.capsprofile_capssettings import CapsSettings  # noqa: F401
+
+from .partials.capsprofile_capssettings import CapsSettings  # noqa: F401
 
 id_lock = threading.Lock()
 

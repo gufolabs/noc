@@ -16,8 +16,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.state import State
+from ..state import State
 
 
 class MigrationItem(EmbeddedDocument):

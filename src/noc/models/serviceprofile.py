@@ -45,18 +45,18 @@ from noc.core.models.serviceinstanceconfig import (
 )
 from noc.core.models.servicestatus import Status
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.alarmstatusrule import AlarmStatusRule  # noqa: F401
-from noc.models.partials.calculatedstatusrule import CalculatedStatusRule  # noqa: F401
-from noc.models.partials.diagnosticsettings import DiagnosticSettings  # noqa: F401
-from noc.models.partials.instancesettings import InstanceSettings  # noqa: F401
-from noc.models.types.serviceprofile_consts import condition_map  # noqa: F401
 
 from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity
 from .capsprofile import CapsProfile
 from .interfaceprofile import InterfaceProfile
 from .label import Label
+from .partials.alarmstatusrule import AlarmStatusRule  # noqa: F401
+from .partials.calculatedstatusrule import CalculatedStatusRule  # noqa: F401
+from .partials.diagnosticsettings import DiagnosticSettings  # noqa: F401
+from .partials.instancesettings import InstanceSettings  # noqa: F401
 from .remotesystem import RemoteSystem
+from .types.serviceprofile_consts import condition_map  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()
