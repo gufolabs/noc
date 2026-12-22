@@ -13,7 +13,7 @@ import logging
 from noc.config import config
 from noc.core.scheduler.job import Job
 from noc.models.ttsystem import TTSystem
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 
 logger = logging.getLogger(__name__)
 

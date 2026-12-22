@@ -11,32 +11,29 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
-from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField
+from mongoengine.fields import EmbeddedDocumentListField, StringField
 from mongoengine.queryset.visitor import Q
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyListField
 from noc.models import get_model
+from noc.models.partials.fieldaccess import FieldAccess  # noqa: F401
+from noc.models.types.modelprotectionprofile_consts import (
+    FIELD_PERMISSIONS,  # noqa: F401
+    MFAL_DISABLE,  # noqa: F401
+    MFAL_HIDDEN,  # noqa: F401
+    MFAL_RO,  # noqa: F401
+    MFDAL_MODIFY,  # noqa: F401
+)
 
 from .group import Group
 
 MFAL_NONE = -1
-MFAL_HIDDEN = 0
-MFAL_DISABLE = 1
-MFAL_RO = 2
-MFDAL_MODIFY = 3
 
 perm_lock = Lock()
-
-FIELD_PERMISSIONS = {
-    MFAL_HIDDEN: "Hidden",
-    MFAL_DISABLE: "Disable",
-    MFAL_RO: "Read-only",
-    MFDAL_MODIFY: "Editable",
-}
 
 
 def check_model(model_name) -> None:
@@ -44,15 +41,6 @@ def check_model(model_name) -> None:
         get_model(model_name)
     except AssertionError as e:
         raise ValidationError from e
-
-
-class FieldAccess(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField()
-    permission = IntField(choices=[(x, FIELD_PERMISSIONS[x]) for x in FIELD_PERMISSIONS])
-
-    def __str__(self):
-        return f"{self.name}:{self.permission}"
 
 
 class ModelProtectionProfile(ModelIdMixin, Document):

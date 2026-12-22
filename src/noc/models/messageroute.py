@@ -6,21 +6,18 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import threading
-from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     EnumField,
     IntField,
-    ListField,
     StringField,
 )
 
@@ -29,82 +26,17 @@ from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField, PlainReferenceListField
-from noc.core.mx import MESSAGE_HEADERS, MessageMeta, MessageType
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.mx import MessageType
+from noc.models.partials.headermatch import HeaderMatch  # noqa: F401
+from noc.models.partials.mraheader import MRAHeader  # noqa: F401
+from noc.models.partials.mrmatch import MRMatch  # noqa: F401
 
-from .administrativedomain import AdministrativeDomain
 from .handler import Handler
-from .label import Label
 from .notificationgroup import NotificationGroup
-from .remotesystem import RemoteSystem
-from .resourcegroup import ResourceGroup
 from .template import Template
 
 id_lock = threading.Lock()
-
-
-class HeaderMatch(EmbeddedDocument):
-    header = StringField(choices=sorted(MESSAGE_HEADERS))
-    op = StringField(choices=["==", "!=", "regex"])
-    value = StringField()
-
-    def __str__(self):
-        return f"{self.op} {self.header} {self.value}"
-
-    @property
-    def is_eq(self) -> bool:
-        return self.op == "=="
-
-    @property
-    def is_ne(self) -> bool:
-        return self.op == "!="
-
-    @property
-    def is_re(self) -> bool:
-        return self.op == "regex"
-
-
-class MRMatch(EmbeddedDocument):
-    labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-    resource_groups = PlainReferenceListField(ResourceGroup)
-    administrative_domain = ForeignKeyField(AdministrativeDomain)
-    headers_match = EmbeddedDocumentListField(HeaderMatch)
-    remote_system = PlainReferenceField(RemoteSystem)
-
-    def __str__(self):
-        return f"{', '.join(self.labels)}, {self.administrative_domain or ''}"
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
-
-    def get_matcher(self) -> dict[str, Any]:
-        """"""
-        return {
-            MessageMeta.LABELS.value: list(self.labels),
-            "exclude_labels": list(self.exclude_labels),
-            MessageMeta.ADM_DOMAIN.value: (
-                AdministrativeDomain.get_nested_ids(self.administrative_domain)
-                if self.administrative_domain
-                else None
-            ),
-            MessageMeta.GROUPS.value: [str(g.id) for g in self.resource_groups or []],
-            MessageMeta.REMOTE_SYSTEMS.value: (
-                [str(self.remote_system.id)] if self.remote_system else []
-            ),
-            "headers": [
-                {"header": m.header, "op": m.op, "value": m.value} for m in self.headers_match or []
-            ],
-        }
-
-
-class MRAHeader(EmbeddedDocument):
-    header = StringField(choices=sorted(MESSAGE_HEADERS))
-    value = StringField(required=False)
-    transparent = BooleanField(default=False)  # For set - headers translate to Consumer
-
-    def __str__(self):
-        return self.header
 
 
 @change

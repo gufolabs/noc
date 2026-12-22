@@ -6,12 +6,10 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
     EmbeddedDocumentListField,
     ListField,
     StringField,
@@ -24,6 +22,8 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.channel_constraintitem import ConstraintItem  # noqa: F401
+from noc.models.partials.paramitem import ParamItem  # noqa: F401
 
 from .label import Label
 from .project import Project
@@ -31,26 +31,6 @@ from .remotesystem import RemoteSystem
 from .subscriber import Subscriber
 from .supplier import Supplier
 from .techdomain import TechDomain
-
-
-class ConstraintItem(EmbeddedDocument):
-    """
-    Constraint Item.
-
-    Attributes:
-        type: Constraint type, include of exclude.
-        strict: Generate fault if constraint cannot be met.
-        resource: Resource reference.
-    """
-
-    type = StringField(choices=["i", "e"])
-    strict = BooleanField()
-    resource = StringField()
-
-
-class ParamItem(EmbeddedDocument):
-    name = StringField()
-    value = StringField()
 
 
 @Label.model

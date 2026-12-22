@@ -30,7 +30,7 @@ from noc.models.alarmrule import AlarmRule
 from noc.models.escalationprofile import EscalationProfile
 from noc.models.managedobject import ManagedObject
 from noc.models.pool import Pool
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 from noc.services.correlator.alarmjob import AlarmJob
 
 DEFAULT_CLEAN = dt.timedelta(weeks=4)

@@ -10,7 +10,7 @@ import pytest
 
 # NOC modules
 from noc.models.activealarm import ActiveAlarm
-from noc.models.alarmwatch import Effect
+from noc.models.types.alarmwatch import Effect
 from noc.models.user import User
 
 from .utils import get_alarm_mock

@@ -17,7 +17,7 @@ from noc.models.alarmclass import AlarmClass
 from noc.models.label import Label
 from noc.models.serviceprofile import ServiceProfile
 from noc.models.subscriberprofile import SubscriberProfile
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 
 from ..models.alarm import AlarmDataStreamItem
 

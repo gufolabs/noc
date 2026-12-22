@@ -38,6 +38,7 @@ from noc.core.error import (
     ERR_CLI_SSH_PROTOCOL_ERROR,
 )
 from noc.core.log import PrefixLoggerAdapter
+from noc.core.models.problem import ProblemItem
 from noc.core.mongo.connection import get_db
 from noc.core.perf import metrics
 from noc.core.scheduler.periodicjob import PeriodicJob
@@ -50,7 +51,6 @@ from noc.models.interfaceprofile import InterfaceProfile
 from noc.models.label import MATCH_OPS, Label
 from noc.models.link import Link
 from noc.models.managedobject import ManagedObject
-from noc.models.problem import ProblemItem
 from noc.models.subinterface import SubInterface
 
 

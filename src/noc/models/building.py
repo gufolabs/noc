@@ -29,9 +29,9 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
+from noc.models.partials.entrance import Entrance
 
 from .division import Division
-from .entrance import Entrance
 from .remotesystem import RemoteSystem
 
 

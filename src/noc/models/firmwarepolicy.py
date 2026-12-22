@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import operator
@@ -14,7 +13,7 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import EmbeddedDocumentListField, IntField, ListField, StringField
 from mongoengine.queryset.visitor import Q
 
@@ -24,6 +23,7 @@ from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
+from noc.models.partials.managementpolicy import ManagementPolicy  # noqa: F401
 
 from .firmware import Firmware
 from .label import Label
@@ -41,10 +41,6 @@ PRIORITY_ORDER = [
     FS_ACCEPTABLE,
     FS_RECOMMENDED,
 ]
-
-
-class ManagementPolicy(EmbeddedDocument):
-    protocol = StringField(choices=[("cli", "CLI"), ("snmp", "SNMP"), ("http", "HTTP")])
 
 
 @on_delete

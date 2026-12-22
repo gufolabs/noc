@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import threading
@@ -14,34 +13,20 @@ from collections.abc import Iterable
 
 # Third-party modules
 from jinja2 import Template
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import BooleanField, DictField, EmbeddedDocumentListField, StringField
+from mongoengine.document import Document
+from mongoengine.fields import EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
+from noc.models.partials.interfacevalidationrule import InterfaceValidationRule  # noqa: F401
 
-from .alarmclass import AlarmClass
 from .confdbquery import ConfDBQuery
-from .problem import ProblemItem
 
 id_lock = threading.Lock()
-
-
-class InterfaceValidationRule(EmbeddedDocument):
-    query = PlainReferenceField(ConfDBQuery)
-    query_params = DictField()
-    filter_query = PlainReferenceField(ConfDBQuery)
-    is_active = BooleanField(default=True)
-    error_code = StringField()
-    error_text_template = StringField(default="{{error}}")
-    alarm_class = PlainReferenceField(AlarmClass)
-    is_fatal = BooleanField(default=False)
-
-    def __str__(self):
-        return self.query.name
 
 
 @on_delete_check(check=[("inv.InterfaceProfile", "interface_validation_policy")])

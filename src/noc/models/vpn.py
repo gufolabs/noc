@@ -6,10 +6,9 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 
@@ -20,25 +19,13 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
+from noc.models.partials.routetargetitem import RouteTargetItem  # noqa: F401
 
 from .label import Label
-from .managedobject import ManagedObject
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
 from .vpnprofile import VPNProfile
-
-
-class RouteTargetItem(EmbeddedDocument):
-    """
-    Global (managed_object is None) or object-local VRF topology settings
-    """
-
-    rd = StringField()
-    managed_object = ForeignKeyField(ManagedObject)
-    # forwarding_instance
-    op = StringField(choices=[("both", "both"), ("import", "import"), ("export", "export")])
-    target = StringField()
 
 
 @Label.model

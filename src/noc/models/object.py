@@ -6,13 +6,11 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
 import warnings
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
 from threading import Lock
 from typing import Any
 
@@ -20,15 +18,13 @@ from typing import Any
 import cachetools
 from bson import ObjectId
 from mongoengine import signals
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    DynamicField,
     EmbeddedDocumentListField,
     ListField,
     PointField,
     StringField,
 )
-from mongoengine.queryset.queryset import QuerySet
 from pymongo import ReadPreference
 
 # NOC modules
@@ -49,6 +45,10 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.inv.error import ConnectionError, ModelDataError
+from noc.models.partials.objectattr import ObjectAttr  # noqa: F401
+from noc.models.partials.objectconnectiondata import ObjectConnectionData  # noqa: F401
+from noc.models.types.connectiondata import ConnectionData  # noqa: F401
+from noc.models.types.objectqueryset import ObjectQuerySet  # noqa: F401
 
 from .label import Label
 from .layer import DEFAULT_ZOOM, Layer
@@ -61,56 +61,6 @@ from .technology import Technology
 
 id_lock = Lock()
 _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
-
-
-@dataclass(frozen=True)
-class ConnectionData:
-    name: str
-    protocols: list[ProtocolVariant]
-    data: dict[str, Any]
-    cross: str | None = None
-    group: str | None = None
-    interface_name: str | None = None
-
-
-class ObjectConnectionData(EmbeddedDocument):
-    # Connection name (from model)
-    name = StringField()
-    # Bound interface
-    interface_name = StringField()
-
-    def __str__(self):
-        return self.name
-
-
-class ObjectAttr(EmbeddedDocument):
-    interface = StringField()
-    attr = StringField()
-    value = DynamicField()
-    scope = StringField()
-
-    def __str__(self):
-        if self.scope:
-            return f"{self.interface}.{self.attr}@{self.scope} = {self.value}"
-        return f"{self.interface}.{self.attr} = {self.value}"
-
-
-class ObjectQuerySet(QuerySet):
-    """Fix Object.container usage"""
-
-    def __call__(self, q_obj=None, **query):
-        legacy = [k for k in query if k.startswith("container")]
-        if legacy:
-            # Rewrite container queryes
-            warnings.warn(
-                "Object.container is deprecated and will be removed in NOC 25.1",
-                RemovedInNOC2501Warning,
-                stacklevel=2,
-            )
-            for q in legacy:
-                query[f"parent{q[9:]}"] = query.pop(q)
-            query["parent_connection__exists"] = False
-        return super().__call__(q_obj, **query)
 
 
 @Label.model

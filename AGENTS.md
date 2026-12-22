@@ -111,6 +111,7 @@ These files provide context-specific instructions. Load the relevant file only w
 
 - **[tests/AGENTS.md](tests/AGENTS.md)** — pytest fixtures, infrastructure containers (Postgres/MongoDB/ClickHouse/Kafka), CI py-tests.yml
 - **[src/noc/i18n/AGENTS.md](src/noc/i18n/AGENTS.md)** — translation key prefixes, YAML catalog conventions, and key ordering
+- **[src/noc/models/AGENTS.md](src/noc/models/AGENTS.md)** — flat model package: `partials/`/`types/` layout, naming and re-export rules, import rules, model identity (`_model_id`), CH-model exclusion
 - **[ui/AGENTS.md](ui/AGENTS.md)** — frontend TypeScript workspaces, webpack bundles, Playwright E2E testing
 - **[ansible/AGENTS.md](ansible/AGENTS.md)** — NOC provisioning roles, system_roles, custom library/lookup_plugins, Molecule test suites
 - **[src/noc/adapters/AGENTS.md](src/noc/adapters/AGENTS.md)** — device adapters (108+ vendors), flat naming via `mangle_profile_name`, SNMP MIB rules, custom_path cascade inheritance, OID conventions per model

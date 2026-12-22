@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import re
@@ -14,25 +13,16 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, IntField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
-
-from .dialplan import DialPlan
+from noc.models.partials.numbercategoryrule import NumberCategoryRule  # noqa: F401
 
 id_lock = Lock()
-
-
-class NumberCategoryRule(EmbeddedDocument):
-    dialplan = PlainReferenceField(DialPlan)
-    mask = StringField()
-    is_active = BooleanField()
-    description = StringField()
 
 
 @on_delete_check(check=[("phone.PhoneNumber", "category")])

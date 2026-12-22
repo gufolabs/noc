@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from noc.core.i18n import t
 from noc.core.ip import IP
 from noc.models.peer import Peer
-from noc.models.whoiscache import WhoisCache
+from noc.models.types.whoiscache import WhoisCache
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
 
 

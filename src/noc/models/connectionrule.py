@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField, UUIDField
+from mongoengine.document import Document
+from mongoengine.fields import EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
@@ -19,61 +19,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-
-class Context(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    type = StringField()
-    scope = StringField()
-    reset_scopes = ListField(StringField())
-
-    def __str__(self):
-        return f"{self.type}, {self.scope}"
-
-    def __eq__(self, other):
-        return (
-            self.type == other.type
-            and self.scope == other.scope
-            and self.reset_scopes == other.reset_scopes
-        )
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"type": self.type, "scope": self.scope, "reset_scopes": self.reset_scopes}
-
-
-class Rule(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    match_type = StringField()
-    match_connection = StringField()
-    scope = StringField()
-    target_type = StringField()
-    target_number = StringField()
-    target_connection = StringField()
-
-    def __str__(self):
-        return f"{self.match_type}:{self.match_connection} -({self.scope})-> {self.target_type} {self.target_number}:{self.target_connection}"
-
-    def __eq__(self, other):
-        return (
-            self.match_type == other.match_type
-            and self.match_connection == other.match_connection
-            and self.scope == other.scope
-            and self.target_type == other.target_type
-            and self.target_number == other.target_number
-            and self.target_connection == other.target_connection
-        )
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "match_type": self.match_type,
-            "match_connection": self.match_connection,
-            "scope": self.scope,
-            "target_type": self.target_type,
-            "target_number": self.target_number,
-            "target_connection": self.target_connection,
-        }
+from noc.models.partials.context import Context  # noqa: F401
+from noc.models.partials.rule import Rule  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connection_rule")])

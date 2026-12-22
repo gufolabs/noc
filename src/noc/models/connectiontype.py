@@ -6,17 +6,15 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from pathlib import Path
 from typing import Any, ClassVar
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
-    DynamicField,
     EmbeddedDocumentListField,
     ListField,
     StringField,
@@ -32,43 +30,10 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.connectionmatcher import ConnectionMatcher  # noqa: F401
+from noc.models.partials.connectiontype_modelattr import ModelAttr  # noqa: F401
 
 from .facade import Facade
-
-
-class ConnectionMatcher(EmbeddedDocument):
-    # Matched scope
-    scope = StringField()
-    # Matching protocol
-    protocol = StringField()
-
-    def __str__(self):
-        return f"<ConnectionMatcher {self.scope}:{self.protocol}>"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "scope": self.scope,
-            "protocol": self.protocol,
-        }
-
-
-class ModelAttr(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    interface = StringField()
-    attr = StringField()
-    value = DynamicField()
-
-    def __str__(self) -> str:
-        return f"{self.interface}.{self.attr} = {self.value}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "interface": self.interface,
-            "attr": self.attr,
-            "value": self.value,
-        }
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])

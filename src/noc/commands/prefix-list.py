@@ -13,7 +13,7 @@ from pathlib import Path
 from noc.core.management.base import BaseCommand, CommandError
 from noc.core.mongo.connection import connect
 from noc.models.profile import Profile
-from noc.models.whoiscache import WhoisCache
+from noc.models.types.whoiscache import WhoisCache
 
 
 class Command(BaseCommand):

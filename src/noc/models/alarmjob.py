@@ -7,10 +7,9 @@
 
 # Python modules
 from collections.abc import Iterable
-from enum import Enum
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BinaryField,
     BooleanField,
@@ -28,115 +27,19 @@ from mongoengine.fields import (
 
 # NOC modules
 # NOC models
-from noc.core.fm.enum import ActionStatus, AlarmAction, ItemStatus
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.partials.actionlog import ActionLog  # noqa: F401
+from noc.models.partials.alarmitem import AlarmItem  # noqa: F401
+from noc.models.partials.alarmjob_groupitem import GroupItem  # noqa: F401
+from noc.models.partials.serviceitem import ServiceItem  # noqa: F401
+from noc.models.types.alarmjob_jobstatus import JobStatus  # noqa: F401
 
-from .alarmwatch import Effect
-from .servicestatus import Status
 from .servicesummary import ObjectSummaryItem, SummaryItem
 
-
-class JobStatus(Enum):
-    """
-    Job status.
-
-    Attributes:
-        * `p` - Pending, waiting for manual approve.
-        * `w` - Waiting, ready to run.
-        * `r` - Running
-        * `S` - Suspended
-        * `s` - Success
-        * `f` - Failed with error
-        * `w` - Warning. Failed, but allowed to fail.
-        * `c` - Cancelled
-    """
-
-    PENDING = "p"
-    WAITING = "w"
-    RUNNING = "r"
-    SUSPENDED = "S"
-    SUCCESS = "s"
-    FAILED = "f"
-    WARNING = "W"
-    CANCELLED = "c"
+# Already escalated doc
 
 
-class GroupItem(EmbeddedDocument):
-    reference = StringField()
-    id = StringField(required=True)
-
-
-class AlarmItem(EmbeddedDocument):
-    """
-    Escalation affected items. First item it escalation leader
-    Attributes:
-        alarm: Alarm Id item
-        status: Item status
-    """
-
-    meta = {"strict": False}
-
-    alarm = ObjectIdField()
-    # For requested Escalation by ManagedObject
-    # managed_object_id: Int
-    status = EnumField(ItemStatus, default=ItemStatus.NEW)
-    # Already escalated doc
-
-
-class ServiceItem(EmbeddedDocument):
-    """
-    Escalation affected items. First item it escalation leader
-    Attributes:
-        alarm: Alarm Id item
-        status: Item status
-    """
-
-    meta = {"strict": False}
-
-    service = ObjectIdField()
-    service_status: Status = EnumField(Status)
-    # managed_object_id: Int
-    status = EnumField(ItemStatus, default=ItemStatus.NEW)
-    # Already escalated doc
-
-
-class ActionLog(EmbeddedDocument):
-    """
-    Attributes:
-        status: Action Status
-        action: Action type
-        user: User for action
-    """
-
-    meta = {"strict": False}
-
-    timestamp = DateTimeField(required=True)
-    action: AlarmAction = EnumField(AlarmAction, required=True)
-    key: str = StringField()
-    # Message
-    template: str | None = StringField(required=False)
-    subject: str = StringField()
-    # Status
-    status: ActionStatus = EnumField(ActionStatus, default=ActionStatus.NEW)
-    error: str | None = StringField()
-    document_id = StringField()
-    # Condition
-    min_severity: int = IntField(default=0)
-    time_pattern = StringField()
-    alarm_ack = StringField()
-    when = StringField(default="any")
-    has_effect = EnumField(Effect, required=False)
-    ex_effect = EnumField(Effect, required=False)
-    stop_processing: bool = BooleanField(default=False)
-    allow_fail: bool = BooleanField(default=False)
-    repeat_num: int = IntField(default=0)
-    # policy: GroupPolicy = EnumField(GroupPolicy, default=GroupPolicy.ROOT)
-    # Approve flag (is user Approved Received Message)
-    # Notification adapter for sender
-    # User Actions
-    user: int | None = IntField()
-    tt_system: str | None = StringField()
-    ctx = DictField()
+# Already escalated doc
 
 
 class AlarmJob(ModelIdMixin, Document):

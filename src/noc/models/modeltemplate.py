@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import threading
@@ -15,8 +14,7 @@ from typing import Any, ClassVar, cast
 # Third-party modules
 from django.db.models.fields import CharField, IntegerField
 from django.db.models.fields.related import ForeignKey
-from jinja2 import Template as Jinja2Template
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -25,7 +23,6 @@ from mongoengine.fields import (
     StringField,
     UUIDField,
 )
-from pydantic import BaseModel
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
@@ -39,8 +36,16 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
 from noc.models import get_model
+from noc.models.partials.modeltemplate_groupitem import GroupItem  # noqa: F401
+from noc.models.partials.param import Param  # noqa: F401
+from noc.models.partials.paramformitem import ParamFormItem  # noqa: F401
+from noc.models.types.capsitem import CapsItem  # noqa: F401
+from noc.models.types.dataitem import DataItem  # noqa: F401
+from noc.models.types.paramitem import ParamItem  # noqa: F401
+from noc.models.types.resourceitem import ResourceItem  # noqa: F401
+from noc.models.types.result import Result  # noqa: F401
+from noc.models.types.templatefield import TemplateField  # noqa: F401
 
-from .capability import Capability
 from .label import Label
 from .resourcegroup import ResourceGroup
 from .state import State
@@ -53,199 +58,6 @@ def check_model(model_name: str) -> None:
         get_model(model_name)
     except AssertionError as e:
         raise ValidationError from e
-
-
-class TemplateField(BaseModel):
-    id: str
-    label: str
-    type: str = "string"
-    is_tree: bool = False
-    model_id: str | None = None
-    choices: list[Any] | None = None
-    rest_url: str | None = None
-
-
-class ParamItem(BaseModel):
-    name: str
-    model_id: str | None = None
-    schema: Any | None = None
-    # Schema
-
-    def clean(self, value) -> Any:
-        """
-        Validate parma
-
-        Args:
-            value: Validate Param
-        """
-        return value
-
-
-class DataItem(BaseModel):
-    name: str
-    value: str
-    remote_system: str | None = None  # Reference to Resource Group
-
-
-class CapsItem(BaseModel):
-    capabilities: dict[str, Any]
-    remote_system: str | None = None  # Scope
-
-    def __str__(self):
-        if not self.remote_system:
-            return f"{self.capabilities}"
-        return f"[{self.remote_system}]{self.capabilities}"
-
-
-class ResourceItem(BaseModel):
-    """
-    Attributes:
-        data: Setting data
-        labels: List of resource labels
-        service_groups: List or Resource groups
-        user: User setting data (for manual)
-    """
-
-    data: list[DataItem]
-    id: str | None = None
-    labels: list[str] | None = None
-    service_groups: list[str] | None = None
-    # Remote System map
-    mappings: dict[str, str] | None = None
-    # Caps
-    caps: list[CapsItem] | None = None
-    user: Any | None = None  # User for changes
-    # Send workflow event
-    event: str | None = None
-
-    def merge_data(self, ri: ResourceItem, systems_priority: list[str] | None = None) -> None:
-        """Merge data over Multiple Resource Item"""
-        if not self.mappings:
-            self.mappings = {}
-        for m in ri.mappings or {}:
-            if m not in self.mappings:
-                self.mappings[m] = ri.mappings[m]
-        # keys = {(d.name, d.remote_system) for d in self.data}
-        data = {d.name: d for d in self.data}
-        for d in ri.data:
-            if d.name not in data or (not data[d.name].remote_system and d.remote_system):
-                # Remote System priority over discovered data
-                data[d.name] = d
-                continue
-            if (
-                not systems_priority
-                or not d.remote_system
-                or d.remote_system not in systems_priority
-            ):
-                continue
-            if data[d.name].remote_system not in systems_priority:
-                data[d.name] = d
-                continue
-            i1, i2 = (
-                systems_priority.index(d.remote_system),
-                systems_priority.index(data[d.name].remote_system),
-            )
-            if i1 > i2:
-                data[d.name] = d
-        self.data = list(data.values())
-        if not self.caps:
-            self.caps = []
-        if ri.caps:
-            self.merge_caps(ri.caps)
-
-    def has_rs_data(self) -> bool:
-        """Check remote system data"""
-        return any(d.remote_system for d in self.data)
-
-    def merge_caps(self, caps: list[CapsItem]) -> None:
-        """Merge Capabilities"""
-        rs_ids = {c.remote_system for c in self.caps if c.remote_system}
-        for c in caps:
-            if c.remote_system in c.remote_system in rs_ids:
-                continue
-            self.caps.append(c)
-
-
-class Result(BaseModel):
-    id: str | None = None
-    status: bool = True
-    error: str | None = None
-    error_code: str | None = None
-    error_fields: list[str] | None = None
-
-
-class GroupItem(EmbeddedDocument):
-    group: ResourceGroup = PlainReferenceField(ResourceGroup, required=True)
-    action = StringField(
-        choices=[("allow", "Allow"), ("deny", "Deny"), ("set", "Set")], default="allow"
-    )
-    as_client = BooleanField(default=False)
-    as_service = BooleanField(default=True)
-
-
-class Param(EmbeddedDocument):
-    name = StringField(required=True)
-    ignore = BooleanField(default=False)  # Ignore field value
-    required = BooleanField(default=False)
-    hide = BooleanField(default=False)
-    default_expression = StringField()
-    param = StringField(required=False)
-    set_capability: Capability | None = PlainReferenceField(Capability, required=False)
-    preferred_template_value = BooleanField(default=False)  # Template value override user
-    override_existing = BooleanField(default=False)  # Template value
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            # "preferred_template_value": self.preferred_template_value,
-            "ignore": self.ignore,
-            "required": self.required,
-        }
-        if self.param:
-            r["param"] = self.param
-        if self.set_capability:
-            r["set_capability__uuid"] = self.set_capability.uuid
-        if self.default_expression:
-            r["default_expression"] = self.default_expression
-        return r
-
-    def render_default(self, **kwargs):
-        return Jinja2Template(self.default_expression).render(kwargs)
-
-
-class ParamFormItem(EmbeddedDocument):
-    # Validate
-    name = StringField(required=True)
-    hint = StringField()  # Comment for user
-    label = StringField()  # Field name
-    # is_required = BooleanField(default=False)
-    type = StringField(choices=[("integer", "Integer"), ("string", "String")], default="string")
-    model_id = StringField()
-    validation_method = StringField(choices=["regex", "eq", "choices"])
-    validation_expression = StringField()
-    validation_range = StringField()
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "type": self.type,
-        }
-        if self.label:
-            r["hint"] = self.label
-        if self.hint:
-            r["hint"] = self.hint
-        if self.validation_method:
-            r["validation_method"] = self.validation_method
-            r["validation_expression"] = self.validation_expression
-        return r
 
 
 @on_delete_check(check=[("sa.ObjectDiscoveryRule", "default_template")])

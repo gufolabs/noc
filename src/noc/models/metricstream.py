@@ -12,28 +12,20 @@ from threading import Lock
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import BooleanField, EmbeddedDocumentListField, ReferenceField, StringField
+from mongoengine.document import Document
+from mongoengine.fields import BooleanField, EmbeddedDocumentListField
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
+from noc.models.partials.streamfield import StreamField  # noqa: F401
 
 from .metricscope import MetricScope
-from .metrictype import MetricType
 
 transform_code = {}
 code_lock = Lock()
-
-
-class StreamField(EmbeddedDocument):
-    meta = {"strict": False}
-    metric_type = ReferenceField(MetricType, required=True)
-    external_alias = StringField(default=False)
-    expose_mx = BooleanField(default=True)
-    expose_condition = BooleanField(default=False)
 
 
 class MetricStream(ModelIdMixin, Document):

@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import itertools
@@ -17,7 +16,7 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     EmbeddedDocumentListField,
@@ -35,6 +34,7 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import TopologyBase, loader
+from noc.models.partials.l2domain_poolitem import PoolItem  # noqa: F401
 
 from .l2domainprofile import L2DomainProfile
 from .label import Label
@@ -50,15 +50,6 @@ logger = logging.getLogger(__name__)
 
 FREE_VLAN_STATE = "Free"
 FULL_VLAN_RANGE = set(range(1, 4096))
-
-
-class PoolItem(EmbeddedDocument):
-    pool = ReferenceField(ResourcePool, required=True)
-    description = StringField()
-    vlan_filter = ReferenceField(VLANFilter)
-
-    def __str__(self):
-        return f"{self.pool}: {self.vlan_filter}"
 
 
 @Label.model

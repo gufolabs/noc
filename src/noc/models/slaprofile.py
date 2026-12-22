@@ -6,10 +6,8 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
-from dataclasses import dataclass
 from functools import partial
 from threading import Lock
 from typing import ClassVar, Self, cast
@@ -17,13 +15,12 @@ from typing import ClassVar, Self, cast
 # Third-party modules
 import cachetools
 from bson import ObjectId
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    ReferenceField,
     StringField,
 )
 
@@ -36,32 +33,15 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.slaprofilemetrics import SLAProfileMetrics  # noqa: F401
+from noc.models.types.slaprofile_metricconfig import MetricConfig  # noqa: F401
 
 from .label import Label
-from .metrictype import MetricType
 from .style import Style
 from .workflow import Workflow
 
 id_lock = Lock()
 metrics_lock = Lock()
-
-
-@dataclass
-class MetricConfig:
-    metric_type: MetricType
-    is_stored: bool
-    interval: int
-
-
-class SLAProfileMetrics(EmbeddedDocument):
-    meta = {"strict": False}
-    metric_type: MetricType = ReferenceField(MetricType, required=True)
-    # Metric collection settings
-    # Enable during box discovery
-    # Send metrics to persistent store
-    is_stored = BooleanField(default=True)
-    # Threshold processing
-    interval = IntField(default=300, min_value=0)
 
 
 @on_save

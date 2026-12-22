@@ -6,21 +6,16 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
-import re
 from collections.abc import Iterable
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Self
+from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    DynamicField,
     EmbeddedDocumentListField,
-    IntField,
     ListField,
     ReferenceField,
     StringField,
@@ -31,10 +26,6 @@ from mongoengine.queryset.base import NULLIFY
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.discriminator import (
-    LambdaDiscriminator,
-    OduDiscriminator,
-    VlanDiscriminator,
-    discriminator,
     scopes,
 )
 from noc.core.model.decorator import on_delete_check
@@ -48,132 +39,15 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.protodcsources.base import BaseDiscriminatorSource
+from noc.models.partials.discriminatorattr import DiscriminatorAttr  # noqa: F401
+from noc.models.partials.protocolattr import ProtocolAttr  # noqa: F401
+from noc.models.types.protocol_consts import (
+    PROTOCOL_DIRECTION_CODES,  # noqa: F401
+    rx_mode,  # noqa: F401
+)
+from noc.models.types.protocolvariant import ProtocolVariant  # noqa: F401
 
 from .technology import Technology
-
-PROTOCOL_DIRECTION_CODES = {">", "<", "*"}
-rx_mode = re.compile(r"^(.+?)\s*\((.+)\)")
-
-
-@dataclass(frozen=True)
-class ProtocolVariant:
-    """
-    Add __contains__ for connection check
-    """
-
-    protocol: Protocol
-    direction: str = "*"
-    discriminator: str | None = None
-    data: dict[str, str] | None = None
-    modes: list[str] | None = None
-
-    def __str__(self) -> str:
-        return self.code
-
-    def __eq__(self, other: ProtocolVariant) -> bool:
-        r = self.protocol.id == other.protocol.id and self.direction == other.direction
-        if not self.discriminator:
-            return r
-        return r and self.discriminator == other.discriminator
-
-    def __contains__(self, item: ProtocolVariant) -> bool:
-        if self.protocol.id != item.protocol.id or self.direction != item.direction:
-            return False
-        if (self.discriminator and not item.discriminator) or (
-            not self.discriminator and item.discriminator
-        ):
-            return False
-        return self.discriminator == item.discriminator
-
-    def __hash__(self):
-        return hash(self.code)
-
-    @property
-    def code(self) -> str:
-        if not self.discriminator and self.direction == "*":
-            return self.protocol.code
-        if not self.discriminator:
-            return f"{self.direction}{self.protocol.code}"
-        return f"{self.direction}::{self.protocol.code}::{self.discriminator}"
-
-    @classmethod
-    def get_by_code(cls: type[Self], code: str) -> Self:
-        """
-        Generate Protocol Variant by code
-        LLDP -> LLDP
-        >LLDP > LLDP, >
-        >::LLDP > LLDP, >
-        """
-        # d_code, *x = code.split("::")
-        # vd_code = None  # Variant Discriminator Code
-        if code[0] in PROTOCOL_DIRECTION_CODES:
-            d_code, p_code = code[0], code[1:]
-        else:
-            d_code, p_code = "*", code
-        # Split modes
-        match = rx_mode.match(p_code)
-        if match:
-            p_code, m = match.groups()
-            modes = [x.strip() for x in m.split(",")]
-        else:
-            modes = None
-        p_code, *vd_code = p_code.strip(":").split("::")
-        # Detect Protocol Code
-        if len(vd_code) > 1:
-            msg = f"Unknown variant format: {code}"
-            raise ValueError(msg)
-        if vd_code:
-            vd_code = vd_code[0]
-        protocol = Protocol.get_by_code(p_code)
-        if not protocol and "-" in p_code:
-            # Old format
-            p_code, vd_code = p_code.rsplit("-", 1)
-            protocol = Protocol.get_by_code(p_code)
-        if not protocol:
-            msg = f"Unknown protocol code: {p_code}"
-            raise ValueError(msg)
-        return cls(protocol, d_code, vd_code, modes=modes)
-
-    def get_discriminator(
-        self,
-    ) -> LambdaDiscriminator | OduDiscriminator | VlanDiscriminator | None:
-        if not self.protocol.discriminator:
-            return None
-        if self.protocol.discriminator != "loader":
-            return discriminator(
-                f"{self.protocol.discriminator}::{self.discriminator or self.protocol.discriminator_default}"
-            )
-        ds = self.protocol.get_discriminator_source(self.data)
-        return ds.get_discriminator_instance(self.discriminator)
-
-
-class ProtocolAttr(EmbeddedDocument):
-    interface = StringField()
-    attr = StringField()
-    value = DynamicField()
-
-    def __str__(self):
-        return f"{self.interface}.{self.attr} = {self.value}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "interface": self.interface,
-            "attr": self.attr,
-            "value": self.value,
-        }
-
-
-class DiscriminatorAttr(EmbeddedDocument):
-    code: str = StringField(required=True)
-    limit: int = IntField(default=1)
-
-    def __str__(self):
-        return self.code
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"code": self.code, "data": [d.json_data for d in self.data]}
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])

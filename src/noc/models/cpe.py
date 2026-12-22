@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -15,7 +14,7 @@ from collections.abc import Iterable
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -37,13 +36,14 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
+from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import ShapeOverlay, TopologyNode, TopologyNodeType
 from noc.core.validators import is_ipv4
 from noc.core.wf.decorator import workflow
+from noc.models.partials.capsitem import CapsItem
+from noc.models.partials.controlleritem import ControllerItem  # noqa: F401
 
-from .capsitem import CapsItem
-from .cfgmetrics import MetricCollectorConfig, MetricItem
 from .cpeprofile import CPEProfile
 from .label import Label
 from .managedobject import ManagedObject
@@ -59,21 +59,6 @@ def check_address(value) -> None:
     if not is_ipv4(value):
         msg = f"Bad IPv4 Address: {value}"
         raise ValidationError(msg)
-
-
-class ControllerItem(EmbeddedDocument):
-    managed_object: ManagedObject = ForeignKeyField(ManagedObject)
-    local_id: str = StringField()
-    interface = StringField()
-    is_active: bool = BooleanField(default=True)
-
-    def __str__(self):
-        return f"{self.managed_object.name}: {self.local_id}"
-
-    def get_interface(self):
-        if not self.interface:
-            return None
-        return self.managed_object.get_interface(self.interface)
 
 
 @full_text_search

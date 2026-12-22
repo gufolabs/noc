@@ -11,7 +11,7 @@ import logging
 
 # Third-party modules
 from django.db.models import signals as django_signals
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringField
 
 # NOC modules
@@ -19,18 +19,9 @@ from noc.config import config
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.partials.fieldchange import FieldChange  # noqa: F401
 
 logger = logging.getLogger(__name__)
-
-
-class FieldChange(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    field = StringField()
-    old = StringField(required=False)
-    new = StringField(required=False)
-
-    def __str__(self):
-        return self.field
 
 
 class AuditTrail(ModelIdMixin, Document):

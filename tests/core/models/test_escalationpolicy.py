@@ -12,7 +12,7 @@ from collections.abc import Iterable
 import pytest
 
 # NOC modules
-from noc.models.escalationpolicy import EscalationPolicy
+from noc.core.models.escalationpolicy import EscalationPolicy
 
 
 def test_default() -> None:

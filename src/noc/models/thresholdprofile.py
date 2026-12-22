@@ -6,16 +6,14 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from pathlib import Path
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     EmbeddedDocumentListField,
-    FloatField,
     IntField,
     StringField,
     UUIDField,
@@ -26,83 +24,13 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.window import get_window_function, wf_choices
+from noc.models.partials.thresholdprofile_thresholdconfig import ThresholdConfig  # noqa: F401
 
-from .alarmclass import AlarmClass
-from .eventclass import EventClass
 from .handler import Handler
-from .template import Template
-
-
-class ThresholdConfig(EmbeddedDocument):
-    # Open condition
-    op = StringField(choices=["<", "<=", ">=", ">"])
-    value = FloatField()
-    # Closing condition
-    clear_op = StringField(choices=["<", "<=", ">=", ">"])
-    clear_value = FloatField()
-    # Umbrella alarm class
-    alarm_class = PlainReferenceField(AlarmClass)
-    # Send event to correlator
-    open_event_class = PlainReferenceField(EventClass)
-    close_event_class = PlainReferenceField(EventClass)
-    # Handlers to call on open and close thresholds
-    open_handler = PlainReferenceField(Handler)
-    close_handler = PlainReferenceField(Handler)
-    template = ForeignKeyField(Template)
-
-    def __str__(self):
-        return f"{self.op} {self.value} {self.clear_op} {self.clear_value}"
-
-    def is_open_match(self, value):
-        """
-        Check if threshold profile is matched for open condition
-        """
-        return (
-            (self.op == "<" and value < self.value)
-            or (self.op == "<=" and value <= self.value)
-            or (self.op == ">=" and value >= self.value)
-            or (self.op == ">" and value > self.value)
-        )
-
-    def is_clear_match(self, value):
-        """
-        Check if threshold profile is matched for clear condition
-        """
-        return (
-            (self.clear_op == "<" and value < self.clear_value)
-            or (self.clear_op == "<=" and value <= self.clear_value)
-            or (self.clear_op == ">=" and value >= self.clear_value)
-            or (self.clear_op == ">" and value > self.clear_value)
-        )
-
-    @property
-    def name(self):
-        return f"{self.op} {self.value} {self.clear_op} {self.clear_value}"
-
-    def to_json(self):
-        v = {
-            "op": self.op,
-            "value": self.value,
-            "clear_op": self.clear_op,
-            "clear_value": self.clear_value,
-        }
-        if self.alarm_class:
-            v["alarm_class__name"] = str(self.alarm_class.name)
-        if self.open_event_class:
-            v["open_event_class__name"] = str(self.open_event_class.name)
-        if self.close_event_class:
-            v["close_event_class__name"] = str(self.close_event_class.name)
-        if self.open_handler:
-            v["open_handler__name"] = str(self.open_handler.name)
-        if self.close_handler:
-            v["close_handler__name"] = str(self.close_handler.name)
-        if self.template:
-            v["template__name"] = str(self.template.name)
-        return v
 
 
 # @todo: on_delete_check for ManagedObjectProfile

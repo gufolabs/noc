@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from functools import partial
@@ -16,7 +15,7 @@ from typing import Any, Self, cast
 # Third-party modules
 import cachetools
 from django.db.models import CharField, IntegerField
-from pydantic import BaseModel, RootModel
+from pydantic import RootModel
 
 # NOC modules
 from noc.core.change.decorator import change
@@ -25,20 +24,12 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.types.modeldataitem import ModelDataItem  # noqa: F401
 
 from .workflow import Workflow
 
 id_lock = Lock()
 ips_lock = RLock()
-
-
-class ModelDataItem(BaseModel):
-    name: str
-    value: Any
-    source: str = "manual"
-
-    def __str__(self):
-        return f"{self.name}: {self.value}"
 
 
 DataItems = RootModel[list[ModelDataItem]]

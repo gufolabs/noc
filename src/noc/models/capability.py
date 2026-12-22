@@ -28,10 +28,9 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-from .valuetype import ARRAY_ANNEX, ValueType
 
 TCapsValue = bool | str | int | float | list[Any]
 

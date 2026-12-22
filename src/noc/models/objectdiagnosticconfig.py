@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import operator
@@ -18,7 +17,7 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -26,7 +25,6 @@ from mongoengine.fields import (
     EnumField,
     IntField,
     ListField,
-    ObjectIdField,
     ReferenceField,
     StringField,
     UUIDField,
@@ -42,81 +40,16 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.diagnosticcheck import DiagnosticCheck  # noqa: F401
+from noc.models.partials.objectdiagnosticconfig_match import Match  # noqa: F401
 
 from .alarmclass import AlarmClass
-from .capability import Capability
-from .label import Label
-from .remotesystem import RemoteSystem
 
 id_lock = Lock()
 rule_lock = Lock()
 matcher_lock = Lock()
-
-
-class Match(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-    resource_groups = ListField(ObjectIdField(required=True))
-    remote_system: RemoteSystem = ReferenceField(RemoteSystem)
-
-    def __str__(self):
-        return f"{', '.join(self.labels)}"
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.exclude_labels:
-            r["labels"] = {"$all_ne": list(self.labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": list(self.resource_groups)}
-        if self.remote_system:
-            r["remote_system"] = self.remote_system.id
-        return r
-
-
-class DiagnosticCheck(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    check = StringField(required=True)
-    script = StringField(required=False)
-    # Check Context
-    address_source = StringField(
-        choices=[
-            ("D", "Disable"),
-            ("O", "Management"),
-            ("C", "From Caps"),
-            ("M", "Context"),
-        ]
-    )
-    ctx = ListField(StringField(required=True))
-    address_caps: Capability | None = ReferenceField(Capability)
-    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem, required=False)
-    include_credential: bool = BooleanField(default=True)
-
-    def __str__(self):
-        if self.include_credential:
-            return f"{self.check}:creds;{self.ctx}"
-        if self.remote_system:
-            return f"{self.check}@{self.remote_system.name}:{self.ctx}"
-        return f"{self.check}:{self.ctx}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"check": self.check}
-        if self.ctx:
-            r["ctx"] = self.ctx
-        if self.script:
-            r["script"] = self.script
-        return r
 
 
 class ObjectDiagnosticConfig(

@@ -12,13 +12,12 @@ from contextlib import suppress
 from typing import Any, Self
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
 from mongoengine.fields import (
     DateTimeField,
     DictField,
     EmbeddedDocumentListField,
-    EnumField,
     FloatField,
     IntField,
     StringField,
@@ -30,44 +29,17 @@ from noc.config import config
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.base import loader as t_loader
-from noc.core.topology.types import Layout, TopologyNodeType
+from noc.core.topology.types import Layout
+from noc.models.partials.linksettings import LinkSettings  # noqa: F401
+from noc.models.partials.nodesettings import NodeSettings  # noqa: F401
+from noc.models.partials.vertexposition import VertexPosition  # noqa: F401
+from noc.models.types.mapsettings_consts import (
+    LC_NORMAL,  # noqa: F401
+    LC_ROUNDED,  # noqa: F401
+    LC_SMOOTH,  # noqa: F401
+)
 
 logger = logging.getLogger(__name__)
-
-LC_NORMAL = "normal"
-LC_SMOOTH = "smooth"
-LC_ROUNDED = "rounded"
-
-
-class NodeSettings(EmbeddedDocument):
-    type = EnumField(TopologyNodeType, required=True)
-    id = StringField()
-    x = FloatField()
-    y = FloatField()
-
-    def __str__(self):
-        return f"{self.type.value}:{self.id}"
-
-
-class VertexPosition(EmbeddedDocument):
-    x = FloatField()
-    y = FloatField()
-
-    def __str__(self):
-        return f"({self.x}, {self.y})"
-
-
-class LinkSettings(EmbeddedDocument):
-    type = StringField()
-    id = StringField()
-    connector = StringField(
-        choices=[(LC_NORMAL, "Normal"), (LC_SMOOTH, "Smooth"), (LC_ROUNDED, "Rounded")],
-        default=LC_NORMAL,
-    )
-    vertices = EmbeddedDocumentListField(VertexPosition)
-
-    def __str__(self):
-        return f"{self.type}:{self.id}"
 
 
 class MapSettings(ModelIdMixin, Document):

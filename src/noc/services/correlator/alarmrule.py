@@ -24,7 +24,7 @@ from noc.core.span import get_current_span
 from noc.models.activealarm import ActiveAlarm
 from noc.models.alarmclass import AlarmClass
 from noc.models.alarmrule import AlarmRule as CfgAlarmRule
-from noc.models.alarmwatch import Effect
+from noc.models.types.alarmwatch import Effect
 
 DEFAULT_GROUP_CLASS = "Group"
 

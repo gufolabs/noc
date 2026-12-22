@@ -6,14 +6,13 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
@@ -33,20 +32,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.discriminatoritem import DiscriminatorItem  # noqa: F401
 
 from .handler import Handler
-
-
-class DiscriminatorItem(EmbeddedDocument):
-    discriminator = StringField()
-    description = StringField(required=False)
-    is_required = BooleanField()
-
-    def to_json(self) -> str:
-        r = {"discriminator": self.discriminator, "is_required": self.is_required}
-        if self.description:
-            r["description"] = self.description
-        return r
 
 
 @on_delete_check(check=[("inv.Channel", "tech_domain")])

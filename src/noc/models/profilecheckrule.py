@@ -6,11 +6,9 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-import re
-from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
-from typing import Any, ClassVar, Literal
+from typing import Any
 
 # Third-party modules
 import cachetools
@@ -25,45 +23,11 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.types.suggestprofile import SuggestProfile  # noqa: F401
 
 from .profile import Profile
 
 rules_lock = Lock()
-
-
-@dataclass(frozen=True)
-class SuggestProfile:
-    method: Literal["snmp_v2c_get", "http_get", "https_get"]
-    param: str
-    match: Literal["eq", "contains", "re"]
-    value: str
-    profile: str
-    preference: int
-    name: str | None = None
-
-    _re_cache: ClassVar[dict[str, str]] = {}
-
-    @classmethod
-    @cachetools.cached(_re_cache)
-    def get_re(cls, regexp):
-        return re.compile(regexp)
-
-    def is_match(self, result: str) -> bool:
-        """
-        Returns True when result matches value
-        """
-        if self.match == "eq":
-            return result == self.value
-        if self.match == "contains":
-            return self.value in result
-        if self.match == "re":
-            return bool(self.get_re(self.value).search(result))
-        # self.logger.error("Invalid match method '%s'. Ignoring", self.method)
-        return False
-
-    @property
-    def query_key(self):
-        return self.method, self.param, self.preference
 
 
 class ProfileCheckRule(ModelIdMixin, Document):

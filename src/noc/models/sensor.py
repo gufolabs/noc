@@ -36,25 +36,25 @@ from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
+from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.loader import get_service
 from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
+from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .agent import Agent
-from .cfgmetrics import MetricCollectorConfig, MetricItem
 from .label import Label
 from .managedobject import ManagedObject
 from .measurementunits import MeasurementUnits
 from .metricrule import MetricRule
 from .metrictype import MetricType
 from .object import Object
-from .objectwatchersitem import WatchDocumentItem
 from .remotesystem import RemoteSystem
 from .sensorprofile import SensorProfile
-from .sensorprotos import SensorProtocol
 from .state import State
 
 SOURCES = {"objectmodel", "asset", "etl", "manual"}

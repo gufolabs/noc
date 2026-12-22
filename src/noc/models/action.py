@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import re
@@ -19,13 +18,10 @@ from typing import Any, ClassVar
 
 # Third-party modules
 import jinja2
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
     EmbeddedDocumentListField,
-    EnumField,
     IntField,
-    ListField,
     ReferenceField,
     StringField,
     UUIDField,
@@ -38,108 +34,19 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
+from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
+from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.runner.models.jobreq import InputMapping, JobRequest, KVInputMapping
 from noc.core.topology.base import TopologyBase
+from noc.models.partials.actionparameter import ActionParameter  # noqa: F401
+from noc.models.partials.actionsetitem import ActionSetItem  # noqa: F401
 
-from .cfgactioncommands import ActionCommandConfig, ScopeConfig
 from .handler import Handler
-from .valuetype import ARRAY_ANNEX, ValueType
 
 id_lock = threading.Lock()
 rx_empty_string = re.compile(r"\n{2,}")
-
-
-class ActionSetItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    action: Action = PlainReferenceField("sa.Action", required=True)
-    execute: str = StringField(
-        # Success/Failed ?, from param
-        choices=[
-            ("D", "Disable"),
-            ("E", "Enable"),
-            ("R", "Rollback"),
-            ("S", "Set"),
-        ],
-        default="S",
-    )
-    cancel: bool = BooleanField(default=False)
-    params_ctx: list[str] = ListField(StringField())
-    # domain: str = StringField()
-    domain_scopes: list[str] = ListField(StringField())
-
-    def is_match(self, scopes: list[ScopeConfig]) -> bool:
-        if scopes and not self.domain_scopes:
-            return False
-        if scopes:
-            return bool(set(self.domain_scopes).intersection({s.name for s in scopes}))
-        return True
-
-    def get_ctx(self, scopes: Iterable[ScopeConfig] | None = None, **kwargs) -> dict[str, Any]:
-        """Processed Context"""
-        r = {}
-        r |= kwargs
-        if not self.params_ctx:
-            return r
-        # Input
-        for c in self.params_ctx:
-            param, *set_params = c.split("::")
-            if set_params and param in kwargs:
-                r[set_params[0]] = kwargs[param]
-        for sc in scopes:
-            r[sc.name] = sc.value
-        # Output
-        return r
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "action__name": self.action.name,
-            "execute": self.execute,
-            "cancel": self.cancel,
-        }
-        if self.domain_scopes:
-            r["domain_scopes"] = list(self.domain_scopes)
-        if self.params_ctx:
-            r["params_ctx"] = list(self.params_ctx)
-        return r
-
-
-class ActionParameter(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    name = StringField()
-    type: ValueType = EnumField(ValueType, required=True)
-    multi = BooleanField(default=False)
-    description = StringField()
-    is_required = BooleanField(default=True)
-    default = StringField()
-    scope = StringField(required=False)
-    scope_command = StringField()
-    scope_exit = StringField()
-
-    def __str__(self):
-        return f"{self.name} ({self.type})"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "type": self.type.value,
-            "multi": self.multi,
-            "description": self.description,
-            "is_required": self.is_required,
-        }
-        if self.default is not None:
-            r["default"] = self.default
-        if self.scope:
-            r["scope"] = self.scope
-        if self.scope_command:
-            r["scope_command"] = self.scope_command
-        return r
 
 
 @on_delete_check(

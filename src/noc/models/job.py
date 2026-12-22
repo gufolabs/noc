@@ -7,10 +7,9 @@
 
 # Python modules
 from collections.abc import Iterable
-from enum import Enum
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     DateTimeField,
@@ -26,53 +25,8 @@ from mongoengine.fields import (
 # NOC models
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-
-
-class JobStatus(Enum):
-    """
-    Job status.
-
-    Attributes:
-        * `p` - Pending, waiting for manual approve.
-        * `w` - Waiting, ready to run.
-        * `r` - Running
-        * `S` - Suspended
-        * `s` - Success
-        * `f` - Failed with error
-        * `w` - Warning. Failed, but allowed to fail.
-        * `c` - Cancelled
-    """
-
-    PENDING = "p"
-    WAITING = "w"
-    RUNNING = "r"
-    SUSPENDED = "S"
-    SUCCESS = "s"
-    FAILED = "f"
-    WARNING = "W"
-    CANCELLED = "c"
-
-
-class InputMapping(EmbeddedDocument):
-    """
-    Input parameter mapping.
-
-    Arguments:
-        name: Input parameter name, as passed to the action.
-        value: Parameter value. Contains jinja2 template
-            which will be rendered at actual code,
-            using pipeline environment as context.
-        job: If not empty, expose `result` variable
-            containing job result.
-    """
-
-    name = StringField(required=True)
-    value = StringField(required=True)
-    job = StringField(required=False)
-
-    def __str__(self) -> str:
-        """Convert to string representation."""
-        return f"{self.name} = {self.value}"
+from noc.models.partials.job_inputmapping import InputMapping  # noqa: F401
+from noc.models.types.job_jobstatus import JobStatus  # noqa: F401
 
 
 @on_delete_check(check=[("sa.Job", "parent")])

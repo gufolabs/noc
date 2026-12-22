@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -15,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentField,
@@ -45,6 +44,7 @@ from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.wf.interaction import Interaction
 from noc.models import get_model, is_document
+from noc.models.partials.interactionsetting import InteractionSetting  # noqa: F401
 
 from .label import Label
 from .remotesystem import RemoteSystem
@@ -53,15 +53,6 @@ from .workflow import Workflow
 logger = logging.getLogger(__name__)
 
 STATE_JOB = "noc.core.wf.transition.state_job"
-
-
-class InteractionSetting(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    enable = BooleanField(default=True)
-    # raise_alarm = BooleanField(default=True)
-
-    def json_data(self) -> dict[str, Any]:
-        return {"enable": self.enable}
 
 
 @change

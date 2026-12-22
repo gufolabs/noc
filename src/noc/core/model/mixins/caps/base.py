@@ -26,7 +26,7 @@ from typing import Any, Protocol, runtime_checkable
 # NOC modules
 from noc.core.caps.types import CapsConfig, CapsValue
 from noc.core.change.model import ChangeField
-from noc.models.inputsources import InputSource
+from noc.core.models.inputsources import InputSource
 
 caps_logger = logging.getLogger(__name__)
 

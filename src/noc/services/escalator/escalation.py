@@ -26,6 +26,7 @@ from noc.core.defer import call_later
 from noc.core.fm.enum import RCA_DOWNLINK_MERGE
 from noc.core.lock.process import ProcessLock
 from noc.core.log import PrefixLoggerAdapter
+from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.core.perf import metrics
 from noc.core.scheduler.job import Job
 from noc.core.span import PARENT_SAMPLE, Span
@@ -37,7 +38,6 @@ from noc.models.alarmescalation import AlarmEscalation
 from noc.models.alarmescalation import EscalationItem as AEscalationItem
 from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.escalation import Escalation, EscalationItem
-from noc.models.escalationpolicy import EscalationPolicy
 from noc.models.maintenance import Maintenance
 from noc.models.managedobjectprofile import ManagedObjectProfile
 from noc.models.notificationgroup import NotificationGroup
@@ -45,7 +45,7 @@ from noc.models.serviceprofile import ServiceProfile
 from noc.models.servicesummary import ObjectSummaryItem, SummaryItem
 from noc.models.subscriberprofile import SubscriberProfile
 from noc.models.ttsystem import TTSystem
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 
 logger = logging.getLogger(__name__)
 

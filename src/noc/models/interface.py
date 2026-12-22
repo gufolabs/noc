@@ -43,14 +43,14 @@ from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_NOTIFICATION_GROUP_ID, MX_PROFILE_ID, MessageType, send_message
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.validators import is_ipv4, is_mac
 from noc.core.wf.decorator import workflow
+from noc.models.partials.capsitem import CapsItem
 
-from .capsitem import CapsItem
-from .cfgmetrics import MetricCollectorConfig, MetricItem
 from .coverage import Coverage
 from .interfaceprofile import InterfaceProfile
 from .label import Label

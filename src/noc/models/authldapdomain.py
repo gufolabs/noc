@@ -6,14 +6,13 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, IntField, StringField
 
 # NOC modules
@@ -21,30 +20,10 @@ from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField
-
-from .group import Group
+from noc.models.partials.authldapgroup import AuthLDAPGroup  # noqa: F401
+from noc.models.partials.authldapserver import AuthLDAPServer  # noqa: F401
 
 id_lock = Lock()
-
-
-class AuthLDAPServer(EmbeddedDocument):
-    name = StringField()
-    is_active = BooleanField()
-    address = StringField()
-    port = IntField()
-    use_tls = BooleanField()
-    connect_timeout = IntField(default=5, min_value=0)
-
-    def __str__(self):
-        return self.name or self.address
-
-
-class AuthLDAPGroup(EmbeddedDocument):
-    # LDAP group dn
-    group_dn = StringField()
-    is_active = BooleanField()
-    group = ForeignKeyField(Group)
 
 
 @on_save

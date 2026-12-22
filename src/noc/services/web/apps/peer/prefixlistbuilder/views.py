@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from noc.core.adapters.base import ModelParameter, UnicodeParameter
 from noc.core.i18n import t
 from noc.models.peeringpoint import PeeringPoint
-from noc.models.whoiscache import WhoisCache
+from noc.models.types.whoiscache import WhoisCache
 from noc.services.web.base.extapplication import ExtApplication, api
 
 # as_set_re = "^AS(?:\d+|-\S+)(:\S+)?(?:\s+AS(?:\d+|-\S+)(:\S+)?)*$"

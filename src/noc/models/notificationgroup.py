@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -27,7 +26,7 @@ from django.db.models import (
     UUIDField,
 )
 from django.db.models.query_utils import Q as d_Q
-from pydantic import BaseModel, RootModel, model_validator
+from pydantic import RootModel
 
 # NOC modules
 from noc.config import config
@@ -51,6 +50,10 @@ from noc.core.mx import (
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.models import get_model
+from noc.models.types.messagetypeitem import MessageTypeItem  # noqa: F401
+from noc.models.types.staticmember import StaticMember  # noqa: F401
+from noc.models.types.subscriptionconditionitem import SubscriptionConditionItem  # noqa: F401
+from noc.models.types.subscriptionsettingitem import SubscriptionSettingItem  # noqa: F401
 from noc.settings import LANGUAGE_CODE
 
 from .remotesystem import RemoteSystem
@@ -75,91 +78,16 @@ NOTIFICATION_METHOD_CHOICES = [(x, x) for x in sorted(NOTIFICATION_METHODS)]
 USER_NOTIFICATION_METHOD_CHOICES = NOTIFICATION_METHOD_CHOICES
 
 
-class StaticMember(BaseModel):
-    """
-    Contact Members for notification Set
-    """
-
-    notification_method: str
-    contact: str
-    language: str | None = None
-    time_pattern: int | None = None
-
-    def get_contacts(self) -> list[NotificationContact]:
-        """Build Notification Contact"""
-        from .messageroute import MessageRoute
-
-        r = []
-        method, route = self.notification_method, None
-        if method not in NOTIFICATION_METHODS:
-            # Try Forward
-            route = MessageRoute.get_by_id(method)
-            if route:
-                method, route = "webhook", str(route.id)
-        r.extend(
-            NotificationContact(
-                contact=c,
-                method=method,
-                time_pattern=self.time_pattern,
-                route=route,
-            )
-            for c in self.contact.split(",")
-        )
-        return r
-
-
 StaticMembers = RootModel[list[StaticMember]]
 
 
-class SubscriptionConditionItem(BaseModel):
-    """
-    Rules for Match message
-        Attributes:
-            labels: Match All labels in list
-            resource_groups: Match Any resource group in List
-            administrative_domain: Have Administrative domain in paths
-    """
-
-    labels: list[str] | None = None
-    resource_groups: list[str] | None = None
-    administrative_domain: int | None = None
-    # profile, group, container, administrative_domain
-
-
-class SubscriptionSettingItem(BaseModel):
-    """
-    Attributes:
-        group: User group for apply settings
-        allow_subscribe: Allow subscribe to group
-        auto_subscription: Create subscription record
-        notify_if_subscribed: Send notification if Subscription Changed
-    """
-
-    user: int | None = None
-    group: int | None = None
-    allow_subscribe: bool = False
-    auto_subscription: bool = False
-    notify_if_subscribed: bool = False
-
-    @model_validator(mode="after")
-    def check_user_group_match(self):
-        if not self.user and not self.group:
-            msg = "User or Group must be set"
-            raise ValueError(msg)
-        return self
+# profile, group, container, administrative_domain
 
 
 SubscriptionSettings = RootModel[list[SubscriptionSettingItem]]
 
 
 SubscriptionConditions = RootModel[list[SubscriptionConditionItem]]
-
-
-class MessageTypeItem(BaseModel):
-    message_type: MessageType
-    template: int | None = None
-    language: str | None = None
-    deny: bool = False
 
 
 MessageTypes = RootModel[list[MessageTypeItem]]

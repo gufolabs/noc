@@ -20,7 +20,7 @@ from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.managedobjectprofile import ManagedObjectProfile
 from noc.models.serviceprofile import ServiceProfile
 from noc.models.subscriberprofile import SubscriberProfile
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 
 
 class Command(BaseCommand):

@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
@@ -14,28 +13,17 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
-    BooleanField,
-    DictField,
     EmbeddedDocumentField,
     EmbeddedDocumentListField,
-    FloatField,
-    IntField,
     StringField,
     UUIDField,
 )
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.base import (
-    BooleanParameter,
-    FloatParameter,
-    IntParameter,
-    Parameter,
-    StringParameter,
-)
 from noc.core.cdag.factory.config import GraphConfig, InputItem, NodeItem
 from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
@@ -47,125 +35,13 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.activationconfig import ActivationConfig  # noqa: F401
+from noc.models.partials.alarmconfig import AlarmConfig  # noqa: F401
+from noc.models.partials.metricaction_inputmapping import InputMapping  # noqa: F401
+from noc.models.partials.metricactionparam import MetricActionParam  # noqa: F401
+from noc.models.types.metricaction_consts import TYPE_MAP  # noqa: F401
 
-from .alarmclass import AlarmClass
 from .metrictype import MetricType
-
-TYPE_MAP: dict[str, Parameter] = {
-    "str": StringParameter(),
-    "int": IntParameter(),
-    "float": FloatParameter(),
-    "bool": BooleanParameter(),
-}
-
-
-class MetricActionParam(EmbeddedDocument):
-    meta = {"strict": False}
-    name = StringField()
-    type = StringField(choices=["str", "int", "bool", "float"], default="int")
-    min_value = FloatField()
-    max_value = FloatField()
-    default = StringField()
-    description = StringField()
-
-    def __str__(self):
-        return f"{self.name} ({self.type})"
-
-    @property
-    def json_data(self):
-        return {
-            "name": self.name,
-            "type": self.type,
-            "description": self.description,
-            "min_value": self.min_value,
-            "max_value": self.max_value,
-            "default": self.default,
-        }
-
-    def clean_value(self, value):
-        validator = TYPE_MAP[self.type]
-        if hasattr(validator, "min_value") and self.min_value:
-            validator.min_value = self.min_value
-        if hasattr(validator, "max_value") and self.max_value:
-            validator.max_value = self.max_value
-        return validator.clean(value)
-
-
-class InputMapping(EmbeddedDocument):
-    metric_type: MetricType = PlainReferenceField(MetricType)
-    input_name = StringField(default="in")
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"metric_type__name": self.metric_type.name, "input_name": self.input_name}
-
-    @property
-    def config(self) -> dict[str, str]:
-        return {
-            "input_name": self.input_name,
-            "probe_id": self.metric_type.field_name,
-            "sender_id": self.metric_type.scope.table_name,
-        }
-
-
-class AlarmConfig(EmbeddedDocument):
-    alarm_class: AlarmClass = PlainReferenceField(AlarmClass)
-    reference = StringField()
-    activation_level = FloatField(default=1.0)
-    deactivation_level = FloatField(default=1.0)
-    invert_condition = BooleanField(default=False)
-    error_text_template = StringField()
-    vars = DictField()
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {}
-        if self.alarm_class:
-            r["alarm_class__name"] = self.alarm_class.name
-        if self.reference:
-            r["reference"] = self.reference
-        if self.activation_level != 1.0:
-            r["activation_level"] = self.activation_level
-        if self.deactivation_level != 1.0:
-            r["deactivation_level"] = self.deactivation_level
-        if self.invert_condition:
-            r["invert_condition"] = self.invert_condition
-        return r
-
-
-class ActivationConfig(EmbeddedDocument):
-    window_function = StringField(
-        choices=["percentile", "nth", "expdecay", "sumstep", "mean"], default=None
-    )
-    # Tick, Seconds
-    window_type = StringField(choices=["tick", "seconds"], default="tick")
-    window_config = DictField()
-    min_window = IntField(default=1)
-    max_window = IntField(default=1)
-    activation_function = StringField(choices=["relu", "logistic", "indicator", "softplus"])
-    activation_config = DictField()
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {}
-        if self.window_function:
-            r.update(
-                {
-                    "window_function": self.window_function,
-                    "window_type": self.window_type,
-                    "window_config": self.window_config,
-                    "min_window": self.min_window,
-                    "max_window": self.max_window,
-                }
-            )
-        if self.activation_function:
-            r.update(
-                {
-                    "activation_function": self.activation_function,
-                    "activation_config": self.activation_config,
-                }
-            )
-        return r
 
 
 @change

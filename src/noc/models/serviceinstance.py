@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -15,7 +14,7 @@ from collections.abc import Iterable
 from typing import Any, Self, cast
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BinaryField,
     BooleanField,
@@ -39,38 +38,27 @@ from noc.core.ip import IP
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.core.resource import from_resource
-from noc.core.validators import is_fqdn, is_ipv4
-
-from .activealarm import ActiveAlarm
-from .inputsources import InputSource
-from .managedobject import ManagedObject
-from .pool import Pool
-from .serviceinstanceconfig import (
+from noc.core.models.inputsources import InputSource
+from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
     ServiceInstanceTypeConfig,
 )
+from noc.core.models.valuetype import ValueType
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.resource import from_resource
+from noc.core.validators import is_fqdn, is_ipv4
+from noc.models.partials.addressitem import AddressItem  # noqa: F401
+
+from .activealarm import ActiveAlarm
+from .managedobject import ManagedObject
+from .pool import Pool
 from .servicesummary import ServiceSummary
-from .valuetype import ValueType
 
 DISCOVERY_SOURCE = InputSource.DISCOVERY
 CLIENT_INSTANCE_NAME = "client"
 
 logger = logging.getLogger(__name__)
-
-
-class AddressItem(EmbeddedDocument):
-    pool: Pool = PlainReferenceField(Pool, required=False)
-    address: str = StringField(required=True)
-    address_bin = IntField()
-    is_active = BooleanField(default=True)
-    sources: list[InputSource] = ListField(EnumField(InputSource))
-    # session
-
-    def clean(self) -> None:
-        self.address_bin = IP.prefix(self.address).d
 
 
 @change(audit=False)

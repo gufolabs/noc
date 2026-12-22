@@ -6,17 +6,15 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import bisect
 from collections.abc import Iterable
 from threading import Lock
-from typing import Self
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import EmbeddedDocumentListField, ListField, LongField, StringField
 from pymongo import ReadPreference, ReturnDocument
 
@@ -30,6 +28,7 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.perf import metrics
+from noc.models.partials.macrange import MACRange  # noqa: F401
 
 from .interface import Interface
 from .macblacklist import MACBlacklist
@@ -37,39 +36,6 @@ from .managedobject import ManagedObject
 from .subinterface import SubInterface
 
 mac_lock = Lock()
-
-
-class MACRange(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    first_mac = StringField()
-    last_mac = StringField()
-
-    def __str__(self) -> str:
-        if self.first_mac == self.last_mac:
-            return self.first_mac
-        return f"{self.first_mac} - {self.last_mac}"
-
-    @classmethod
-    def from_str(cls: type[Self], first: str, last: str) -> Self:
-        """
-        Create MACRange from two macs.
-
-        Rearrange when necessary.
-
-        Args:
-            first: First MAC.
-            last: Last MAC.
-
-        Returns:
-            New MACRange instance.
-        """
-        if first > last:
-            first, last = last, first
-        return cls(first_mac=str(MAC(first)), last_mac=str(MAC(last)))
-
-    def iter_as_int(self) -> Iterable[int]:
-        """Iterate all MACs in range as integers."""
-        return range(int(MAC(self.first_mac)), int(MAC(self.last_mac)) + 1)
 
 
 @change(audit=False)

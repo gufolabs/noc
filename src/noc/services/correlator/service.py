@@ -48,18 +48,18 @@ from noc.models.activealarm import ActiveAlarm, ComponentHub
 from noc.models.alarmclass import AlarmClass
 from noc.models.alarmdiagnosticconfig import AlarmDiagnosticConfig
 from noc.models.alarmescalation import AlarmEscalation
-from noc.models.alarmlog import AlarmLog
 from noc.models.alarmrule import AlarmRule
 from noc.models.alarmseverity import AlarmSeverity
 from noc.models.alarmtrigger import AlarmTrigger
-from noc.models.alarmwatch import Effect
 from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.eventclass import EventClass
 from noc.models.managedobject import ManagedObject
+from noc.models.partials.alarmlog import AlarmLog
 from noc.models.pool import Pool
 from noc.models.remotesystem import RemoteSystem
 from noc.models.service import SVC_REF_PREFIX, Service
 from noc.models.servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
+from noc.models.types.alarmwatch import Effect
 from noc.services.correlator import utils
 from noc.services.correlator.alarmjob import ALARM_WATCHER_JCLS
 from noc.services.correlator.alarmrule import AlarmRule as CAlarmRule

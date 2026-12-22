@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from pathlib import Path
@@ -15,8 +14,8 @@ from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
+from mongoengine.document import Document
+from mongoengine.fields import EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
 from noc.core.adapters.base import (
@@ -33,8 +32,9 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
-from noc.core.validators import is_objectid
 from noc.inv.error import ModelDataError
+from noc.models.partials.modelinterfaceattr import ModelInterfaceAttr  # noqa: F401
+from noc.models.types.modelinterface_consts import A_TYPE  # noqa: F401
 
 id_lock = Lock()
 
@@ -46,67 +46,6 @@ T_MAP = {
     "bool": BooleanParameter(),
     "strlist": StringListParameter(),
 }
-
-A_TYPE = ["str", "int", "float", "bool", "objectid", "ref", "strlist"]
-
-
-class ModelInterfaceAttr(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField()
-    type = StringField(choices=[(t, t) for t in A_TYPE])
-    description = StringField()
-    required = BooleanField(default=False)
-    is_const = BooleanField(default=False)
-    # default
-    # ref
-
-    def __str__(self):
-        return self.name
-
-    def __eq__(self, v):
-        return (
-            self.name == v.name
-            and self.type == v.type
-            and self.description == v.description
-            and self.required == v.required
-            and self.is_const == v.is_const
-        )
-
-    def _clean(self, value):
-        return getattr(self, f"clean_{self.type}")(value)
-
-    def clean_str(self, value):
-        return value
-
-    def clean_int(self, value):
-        return int(value)
-
-    def clean_float(self, value):
-        if isinstance(value, str):
-            return float(value.replace(",", "."))
-        return float(value)
-
-    def clean_bool(self, value):
-        value = value.lower()
-        if value in ("yes", "y", "t", "true"):
-            return True
-        try:
-            v = int(value)
-            return v != 0
-        except ValueError:
-            return False
-
-    def clean_objectid(self, value):
-        value = value.lower()
-        if is_objectid(value):
-            return value
-        msg = f"Value {value} is not ObjectID"
-        raise ValueError(msg)
-
-    def clean_strlist(self, value):
-        if isinstance(value, str):
-            return value.split(",")
-        return value
 
 
 class ModelInterface(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):

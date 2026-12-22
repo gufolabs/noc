@@ -21,13 +21,13 @@ from noc.core.caps.types import CapsConfig, CapsValue
 from noc.core.change.decorator import get_applied_rules, get_datastreams, get_domains
 from noc.core.change.model import ChangeField
 from noc.core.change.policy import change_tracker
-from noc.models.inputsources import InputSource
+from noc.core.models.inputsources import InputSource
 
 from .base import CapsHost, CapsMixin
 
 if TYPE_CHECKING:
     # NOC modules
-    from noc.models.capsitem import CapsItem
+    from noc.models.partials.capsitem import CapsItem
 
 caps_logger = logging.getLogger(__name__)
 
@@ -108,7 +108,7 @@ class DocumentCapsMixin(CapsMixin):
     ) -> None:
         """Persist capability items to the MongoDB database"""
         # NOC modules
-        from noc.models.capsitem import CapsItem
+        from noc.models.partials.capsitem import CapsItem
 
         prev_labels: set[str] = set()
         caps_labels: set[str] = set()

@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
@@ -16,14 +15,11 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     DictField,
     EmbeddedDocumentListField,
-    EnumField,
-    FileField,
-    ListField,
     MapField,
     StringField,
     UUIDField,
@@ -36,13 +32,11 @@ from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.reporter.types import (
     ROOT_BAND,
     BandCondition,
-    BandOrientation,
     Parameter,
     ReportBand,
     ReportConfig,
@@ -54,185 +48,15 @@ from noc.core.reporter.types import (
 from noc.core.reporter.types import (
     Template as TemplateCfg,
 )
-
-from .group import Group
-from .user import User
+from noc.models.partials.band import Band  # noqa: F401
+from noc.models.partials.bandformat import BandFormat  # noqa: F401
+from noc.models.partials.paramconditionvalue import ParamConditionValue  # noqa: F401
+from noc.models.partials.permission import Permission  # noqa: F401
+from noc.models.partials.query import Query  # noqa: F401
+from noc.models.partials.reportparam import ReportParam  # noqa: F401
+from noc.models.partials.template import Template  # noqa: F401
 
 perm_lock = Lock()
-
-
-class ParamConditionValue(EmbeddedDocument):
-    value = StringField(required=True)
-    # default value for related component
-    default_value = StringField(required=True)
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "value": self.value,
-            "default_value": self.default_value,
-        }
-
-
-class ReportParam(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField(required=True)
-    description = StringField(required=False)
-    label = StringField()
-    type = StringField(
-        choices=[
-            "integer",
-            "string",
-            "date",
-            "model",
-            "model_multi",
-            "choice",
-            "combo-choice",
-            "bool",
-            "fields_selector",
-        ],
-        required=True,
-    )
-    model_id = StringField()
-    choices = ListField(StringField())
-    required = BooleanField(default=False)
-    default = StringField(required=False)
-    condition_param = StringField(required=False)
-    condition_values = EmbeddedDocumentListField(ParamConditionValue, required=False)
-    hide = BooleanField(default=False)
-    localization = DictField()
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "description": self.description,
-            "label": self.label,
-            "type": self.type,
-            "hide": self.hide,
-        }
-        if self.model_id:
-            r["model_id"] = self.model_id
-        if self.choices:
-            r["choices"] = self.choices
-        if self.required:
-            r["required"] = self.required
-        if self.default:
-            r["default"] = self.default
-        if self.condition_param:
-            r["condition_param"] = self.condition_param
-        if self.condition_values:
-            r["condition_values"] = [x.json_data for x in self.condition_values]
-        return r
-
-
-class Template(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    output_type = StringField()
-    code = StringField(default="DEFAULT")
-    content = FileField(required=False)
-    output_name_pattern = StringField()
-    is_alterable_output = BooleanField(default=True)
-    has_preview = BooleanField(default=False)
-    handler = StringField(default="simplereport", required=True)
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "code": self.code,
-            "output_type": self.output_type,
-            "is_alterable_output": self.is_alterable_output,
-            "has_preview": self.has_preview,
-            "handler": self.handler,
-        }
-        if self.output_name_pattern:
-            r["output_name_pattern"] = self.output_name_pattern
-        return r
-
-
-class Query(EmbeddedDocument):
-    datasource = StringField()
-    ds_query = StringField()
-    json = StringField()
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {}
-        if self.datasource:
-            r["datasource"] = self.datasource
-        if self.ds_query:
-            r["ds_query"] = self.ds_query
-        if self.datasource:
-            r["json"] = self.json
-        return r
-
-
-class BandFormat(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField(required=True)
-    title_template = StringField()
-    # Do not in table print
-    is_header = BooleanField(default=False)
-    column_format = ListField(DictField())
-
-    @property
-    def is_root(self) -> bool:
-        return self.name == ROOT_BAND
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "title_template": self.title_template,
-        }
-        if self.column_format:
-            r["column_format"] = list(self.column_format)
-        if self.is_header:
-            r["is_header"] = self.is_header
-        return r
-
-
-class Band(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField()
-    parent = StringField()
-    orientation: BandOrientation = EnumField(BandOrientation)
-    queries = EmbeddedDocumentListField(Query)
-    condition_param = StringField(required=False)
-    condition_value = StringField(required=False)
-
-    @property
-    def is_root(self) -> bool:
-        return self.name == ROOT_BAND
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "orientation": self.orientation.value,
-        }
-        if self.parent:
-            r["parent"] = self.parent
-        if self.queries:
-            r["queries"] = [x.json_data for x in self.queries]
-        if self.condition_param and self.condition_value:
-            r["condition_param"] = self.condition_param
-            r["condition_value"] = self.condition_value
-        return r
-
-
-class Permission(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    user = ForeignKeyField(User)
-    group = ForeignKeyField(Group)
-    edit = BooleanField(default=True)  # Edit report settings
-    launch = BooleanField(default=False)  # Run to
 
 
 class Report(ModelIdMixin, DocumentByNameMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):

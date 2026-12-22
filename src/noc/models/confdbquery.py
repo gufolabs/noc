@@ -6,61 +6,27 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import threading
 from pathlib import Path
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
-from noc.core.adapters.base import BooleanParameter, IntParameter, StringParameter
 from noc.core.collection.config import CollectionConfig
-from noc.core.ip import IP
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-
-class IPParameter:
-    def clean(self, value):
-        return IP.prefix(value)
-
+from noc.models.partials.confdbqueryparam import ConfDBQueryParam  # noqa: F401
+from noc.models.types.confdbquery_consts import TYPE_MAP  # noqa: F401
+from noc.models.types.ipparameter import IPParameter  # noqa: F401
 
 id_lock = threading.Lock()
-TYPE_MAP = {
-    "str": StringParameter(),
-    "int": IntParameter(),
-    "bool": BooleanParameter(),
-    "ip": IPParameter(),
-}
-
-
-class ConfDBQueryParam(EmbeddedDocument):
-    meta = {"strict": False}
-    name = StringField()
-    type = StringField(choices=["str", "int", "bool", "ip"])
-    default = StringField()
-    description = StringField()
-
-    def __str__(self):
-        return self.name
-
-    def to_json(self):
-        return {
-            "name": self.name,
-            "type": self.type,
-            "description": self.description,
-            "default": self.default,
-        }
-
-    def get_parameter(self):
-        return TYPE_MAP[self.type]
 
 
 @on_delete_check(

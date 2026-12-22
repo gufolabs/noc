@@ -6,12 +6,9 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
-import re
 from collections.abc import Iterable
-from enum import Enum
 from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
@@ -20,15 +17,10 @@ from uuid import UUID
 # Third-party modules
 import cachetools
 from bson import ObjectId
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.errors import ValidationError
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
-    DynamicField,
     EmbeddedDocumentListField,
     EnumField,
-    FloatField,
-    IntField,
     ListField,
     ObjectIdField,
     StringField,
@@ -39,7 +31,6 @@ from pymongo import DeleteOne, InsertOne
 # NOC modules
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
-from noc.core.discriminator import discriminator
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
@@ -47,435 +38,25 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.crossing import Crossing  # noqa: F401
+from noc.models.partials.modeitem import ModeItem  # noqa: F401
+from noc.models.partials.objectmodel_modelattr import ModelAttr  # noqa: F401
+from noc.models.partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
+from noc.models.partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
+from noc.models.partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
+from noc.models.types.containertype import ContainerType  # noqa: F401
+from noc.models.types.objectmodel_consts import rx_composite_pins_validate  # noqa: F401
+from noc.models.types.xcvrporttype import XcvrPortType  # noqa: F401
 
 from .connectionrule import ConnectionRule
 from .connectiontype import ConnectionType
 from .facade import Facade
 from .glyph import Glyph
 from .label import Label
-from .measurementunits import MeasurementUnits
-from .protocol import Protocol
 from .unknownmodel import UnknownModel
 from .vendor import Vendor
 
 id_lock = Lock()
-
-rx_composite_pins_validate = re.compile(r"\d+\-\d+")
-
-
-class ContainerType(Enum):
-    """
-    Container type.
-
-    Attributes:
-        NONE: Not a container.
-        GROUP: Groupping element with no additional logic.
-        LOST_AND_FOUND: Lost and found storage.
-        LOCALITY: Inhabited locality.
-        POP: Point of presence (of any level).
-        RACK: Rack shelf.
-        SANDBOX: Inventory sandbox.
-        CHASSIS: Box chassis.
-    """
-
-    NONE = "none"
-    GROUP = "group"
-    LOST_AND_FOUND = "l&f"
-    LOCALITY = "locality"
-    POP = "pop"
-    RACK = "rack"
-    SANDBOX = "sandbox"
-    CHASSIS = "chassis"
-
-    def is_container(self) -> bool:
-        """Check if object is container."""
-        return self not in (ContainerType.NONE, ContainerType.CHASSIS)
-
-    def is_group(self) -> bool:
-        """Check if object is group."""
-        return self == ContainerType.GROUP
-
-    def is_lost_and_found(self) -> bool:
-        """Check if object is lost and found storage."""
-        return self == ContainerType.LOST_AND_FOUND
-
-    def is_locality(self) -> bool:
-        """Check if object is inhabited locality."""
-        return self == ContainerType.LOCALITY
-
-    def is_pop(self) -> bool:
-        """Check if object is pop of any level."""
-        return self == ContainerType.POP
-
-    def is_rack(self) -> bool:
-        """Check if object is rack shelf."""
-        return self == ContainerType.RACK
-
-    def is_sandbox(self) -> bool:
-        """Check if object is group."""
-        return self == ContainerType.SANDBOX
-
-    def is_chassis(self) -> bool:
-        """Check if object is chassis."""
-        return self == ContainerType.CHASSIS
-
-
-class XcvrPortType(Enum):
-    """
-    Transceiver port type.
-
-    Attributes:
-        LC: LC.
-        LC_BIDI: LC bidirection (single-fiber).
-        SC: SC.
-        SC_BIDI: SC bidirection (single-fiber).
-        RJ45: RJ45.
-        OTHER: Other Type.
-    """
-
-    LC = "lc"
-    LC_BIDI = "lc_bidi"
-    SC = "sc"
-    SC_BIDI = "sc_bidi"
-    RJ45 = "rj45"
-    OTHER = "other"
-
-    def glyph_css_class(self) -> str | None:
-        """Get glpyh class."""
-        match self:
-            case XcvrPortType.LC:
-                return "gf lc-duplex-o"
-            case XcvrPortType.LC_BIDI:
-                return "gf lc-simplex-o"
-            case XcvrPortType.SC:
-                return "gf sc-duplex-o"
-            case XcvrPortType.SC_BIDI:
-                return "gf sc-simplex-o"
-            case XcvrPortType.RJ45:
-                return "gf ethernet-s"
-            case XcvrPortType.OTHER:
-                return None
-
-
-class ModelAttr(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    interface = StringField()
-    attr = StringField()
-    value = DynamicField()
-
-    def __str__(self) -> str:
-        return f"{self.interface}.{self.attr} = {self.value}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "interface": self.interface,
-            "attr": self.attr,
-            "value": self.value,
-        }
-
-
-class ModeItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField()
-    description = StringField(required=False)
-    is_default = BooleanField(default=False)
-
-    def __str__(self) -> str:
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"name": self.name}
-        if self.description:
-            r["description"] = self.description
-        if self.is_default:
-            r["is_default"] = self.is_default
-        return r
-
-
-class ProtocolVariantItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    protocol: Protocol = PlainReferenceField(Protocol, required=True)
-    discriminator = StringField(required=False)
-    direction = StringField(choices=[">", "<", "*"], default="*")
-    data = EmbeddedDocumentListField(ModelAttr)
-    modes: list[str] | None = ListField(StringField(), required=False)
-
-    def __str__(self):
-        return self.code
-
-    def __hash__(self):
-        return hash(self.code)
-
-    @property
-    def code(self) -> str:
-        r: list[str] = []
-        if self.direction != "*":
-            r.append(self.direction)
-        r.append(self.protocol.code)
-        if self.discriminator:
-            r.append(self.discriminator)
-        c = "::".join(r)
-        if self.modes:
-            c = f"{c} ({', '.join(self.modes)})"
-        return c
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r: dict[str, Any] = {
-            "protocol__code": self.protocol.code,
-            "direction": self.direction,
-        }
-        if self.discriminator:
-            r["discriminator"] = self.discriminator
-        if self.modes:
-            r["modes"] = self.modes
-        return r
-
-    def __eq__(self, other):
-        r = self.protocol.id == other.protocol.id and self.direction == other.direction
-        if not self.discriminator:
-            return r
-        return r and self.discriminator == other.discriminator
-
-    def __contains__(self, item) -> bool:
-        r = self.protocol.id == item.protocol.id and self.direction != item.direction
-        if not self.discriminator:
-            return r
-        return r and self.discriminator == item.discriminator
-
-    @property
-    def is_inbound(self) -> bool:
-        """
-        Check if protocol is inbound only.
-        """
-        return self.direction == ">"
-
-    @property
-    def is_outbound(self) -> bool:
-        """
-        Check if protocol is outbound only.
-        """
-        return self.direction == "<"
-
-    @property
-    def is_bidi(self) -> bool:
-        """
-        Check if protocol is bidirectional.
-        """
-        return self.direction == "*"
-
-
-class Crossing(EmbeddedDocument):
-    """
-    Dynamic/Static crossing.
-
-    Attributes:
-        input: Input slot name.
-        input_discriminator: Input filter.
-        output: Output slot name.
-        output_discriminator: When not-empty, input to output mapping.
-        gain_db: When non-empty, signal gain in dB.
-        modes: List of modes for which crossing is applicable.
-    """
-
-    _meta = {"strict": False, "auto_create_index": False}
-    input = StringField(required=True)
-    input_discriminator = StringField(required=False)
-    output = StringField(required=True)
-    output_discriminator = StringField(required=False)
-    gain_db = FloatField(required=False)
-    modes = ListField(StringField(), required=False)
-
-    def __str__(self) -> str:
-        r = [self.input]
-        if self.input_discriminator:
-            r.append(f": {self.input_discriminator}")
-        r += [" -> ", self.output]
-        if self.output_discriminator:
-            r.append(f": {self.output_discriminator}")
-        if self.modes:
-            r += f" ({', '.join(m for m in self.modes)})"
-        return "".join(r)
-
-    def update_params(self, input_discriminator: str, output_discriminator: str, gain_db) -> None:
-        if self.input_discriminator != input_discriminator:
-            self.input_discriminator = input_discriminator
-        if self.output_discriminator != output_discriminator:
-            self.output_discriminator = output_discriminator
-        if self.gain_db != gain_db:
-            self.gain_db = gain_db
-        self.clean()
-
-    def clean(self) -> None:
-        if self.input_discriminator:
-            try:
-                discriminator(self.input_discriminator)
-            except ValueError as e:
-                msg = f"Invalid input_discriminator: {e}"
-                raise ValidationError(msg) from e
-        if self.output_discriminator:
-            try:
-                discriminator(self.output_discriminator)
-            except ValueError as e:
-                msg = f"Invalid output_discriminator: {e}"
-                raise ValidationError(msg) from e
-        super().clean()
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r: dict[str, Any] = {
-            "input": self.input,
-            "output": self.output,
-        }
-        if self.input_discriminator:
-            r["input_discriminator"] = self.input_discriminator
-        if self.output_discriminator:
-            r["output_discriminator"] = self.output_discriminator
-        if self.gain_db:
-            r["gain_db"] = self.gain_db
-        if self.modes:
-            r["modes"] = self.modes
-        return r
-
-
-class ObjectModelConnection(EmbeddedDocument):
-    _meta = {"strict": False, "auto_create_index": False}
-
-    name = StringField()
-    description = StringField()
-    type = PlainReferenceField(ConnectionType)
-    direction = StringField(choices=["i", "o", "s"])  # Inner slot  # Outer slot  # Connection
-    gender = StringField(choices=["s", "m", "f"])
-    combo = StringField(required=False)
-    group = StringField(required=False)
-    cross_direction: str | None = StringField(
-        choices=["i", "o", "s"], required=False
-    )  # Inner  # Outer  # Any
-    protocols = EmbeddedDocumentListField(ProtocolVariantItem)
-    cfg_context: str = StringField()
-    internal_name = StringField(required=False)
-    composite = StringField(required=False)
-    composite_pins = StringField(required=False)
-    data = EmbeddedDocumentListField(ModelAttr)
-
-    def __str__(self):
-        return self.name
-
-    def __eq__(self, other: ObjectModelConnection):
-        return (
-            self.name == other.name
-            and self.description == other.description
-            and self.type.id == other.type.id
-            and self.direction == other.direction
-            and self.gender == other.gender
-            and self.combo == other.combo
-            and self.cfg_context == other.cfg_context
-            and self.group == other.group
-            and self.cross_direction == other.cross_direction
-            and self.protocols == other.protocols
-            and self.internal_name == other.internal_name
-            and self.composite == other.composite
-            and self.composite_pins == other.composite_pins
-            and self.data != other.data
-        )
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "name": self.name,
-            "description": self.description,
-            "type__name": self.type.name,
-            "direction": self.direction,
-            "gender": self.gender,
-        }
-        if self.combo:
-            r["combo"] = self.combo
-        if self.protocols:
-            r["protocols"] = [pv.json_data for pv in self.protocols]
-        if self.internal_name:
-            r["internal_name"] = self.internal_name
-        if self.composite:
-            r["composite"] = self.composite
-        if self.composite_pins:
-            r["composite_pins"] = self.composite_pins
-        if self.cross_direction:
-            r["cross_direction"] = self.cross_direction
-        if self.group:
-            r["group"] = self.group
-        if self.data:
-            r["data"] = [d.json_data for d in self.data]
-        return r
-
-    def clean(self) -> None:
-        if self.type.name in {"Composed", "Combined"} and (
-            self.direction != "s" or self.gender != "s"
-        ):
-            msg = 'Direction and gender fields on Composed or Combined connection type must be "s"'
-            raise ValidationError(msg)
-        if self.composite_pins and not rx_composite_pins_validate.match(self.composite_pins):
-            msg = "Composite pins not match format: N-N"
-            raise ValidationError(msg)
-        super().clean()
-
-    def get_protocols(self, context: str) -> list[ProtocolVariantItem]:
-        r = []
-        for p in self.protocols:
-            if context and p.cfg_context != context:
-                continue
-            r.append(p)
-        return r
-
-    @property
-    def is_inner(self) -> bool:
-        """
-        Check if connection is inner.
-        """
-        return self.direction == "i"
-
-    @property
-    def is_outer(self) -> bool:
-        """
-        Check if connection is outer.
-        """
-        return self.direction == "o"
-
-    @property
-    def is_same_level(self) -> bool:
-        """
-        Check if connection is on same level.
-        """
-        return self.direction == "s"
-
-
-class ObjectModelSensor(EmbeddedDocument):
-    # Sensor name, may be duplicated for various collection methods
-    name = StringField()
-    description = StringField()
-    units = PlainReferenceField(MeasurementUnits)
-    # Register address for modbus access
-    modbus_register = IntField()
-    # Register address for modbus access
-    modbus_format = StringField()
-    # OID for SNMP access
-    snmp_oid = StringField()
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"name": self.name}
-        if self.description:
-            r["description"] = self.description
-        r["units__code"] = self.units.code
-        if self.modbus_register:
-            r["modbus_register"] = self.modbus_register
-            r["modbus_format"] = self.modbus_format
-        if self.snmp_oid:
-            r["snmp_oid"] = self.snmp_oid
-        return r
 
 
 @change

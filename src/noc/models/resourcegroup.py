@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -17,7 +16,7 @@ import bson
 import cachetools
 import orjson
 from django.db import connection as pg_connection
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import EmbeddedDocumentListField, ListField, StringField
 from pymongo import UpdateMany
@@ -33,6 +32,7 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.models import get_model, is_document
+from noc.models.partials.matchlabels import MatchLabels  # noqa: F401
 
 from .label import Label
 from .remotesystem import RemoteSystem
@@ -50,16 +50,6 @@ def check_rg_parent(parent: ResourceGroup) -> None:
     if not parent.technology.allow_children:
         msg = f"[{parent}] Parent technology is not allowed children"
         raise ValidationError(msg)
-
-
-class MatchLabels(EmbeddedDocument):
-    labels = ListField(StringField())
-
-    def __str__(self):
-        return ", ".join(self.labels)
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
 
 
 @tree()

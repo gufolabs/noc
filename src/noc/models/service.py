@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -16,20 +15,17 @@ from collections.abc import Iterable
 from contextlib import suppress
 from hashlib import sha512
 from threading import Lock
-from typing import Any, ClassVar, Self
+from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
 import orjson
 from bson import ObjectId
-from jinja2 import Template
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
     DateTimeField,
     EmbeddedDocumentListField,
     EnumField,
-    IntField,
     ListField,
     ObjectIdField,
     ReferenceField,
@@ -52,6 +48,9 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.inputsources import InputSource
+from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
+from noc.core.models.servicestatus import AffectedItem, Status
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.resourcegroup.decorator import resourcegroup
@@ -60,22 +59,21 @@ from noc.core.validators import is_objectid
 from noc.core.watchers.decorator import watchers
 from noc.core.watchers.types import ObjectEffect
 from noc.core.wf.decorator import workflow
+from noc.models.partials.capsitem import CapsItem
+from noc.models.partials.diagnosticitem import DiagnosticItem
+from noc.models.partials.remotemappingitem import RemoteMappingItem
+from noc.models.partials.servicedependency import ServiceDependency  # noqa: F401
+from noc.models.partials.statusaffecteditem import StatusAffectedItem  # noqa: F401
+from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .agent import Agent
-from .capsitem import CapsItem
-from .diagnosticitem import DiagnosticItem
-from .inputsources import InputSource
 from .label import Label
 from .objectdiagnosticconfig import ObjectDiagnosticConfig
-from .objectwatchersitem import WatchDocumentItem
 from .pool import Pool
-from .remotemappingsitem import RemoteMappingItem
 from .remotesystem import RemoteSystem
 from .resourcegroup import ResourceGroup
 from .serviceinstance import ServiceInstance
-from .serviceinstanceconfig import InstanceType, ServiceInstanceConfig
 from .serviceprofile import CalculatedStatusRule, ServiceProfile
-from .servicestatus import AffectedItem, Status
 from .slaprobe import SLAProbe
 from .state import State
 from .subscriber import Subscriber
@@ -90,162 +88,19 @@ SCHEDULER = "scheduler"
 SVC_AC = "Service | Status | Change"
 
 
-class StatusAffectedItem(EmbeddedDocument):
-    """
-    Factors affected to service oper status
-    Attributes:
-        * id: Factors instance id
-        * reason: Text reason that factors applied
-        * service_status: Set oper status/ for service factors
-        * label: Optional factor description
-        * weight: Factors weight
-        * inactive: Factors not affected
-        * source: Factor source
-    """
-
-    meta = {"strict": False, "auto_create_index": False}
-
-    id = StringField(required=True)
-    service_status: Status = EnumField(Status, default=Status.UNKNOWN)
-    reason = StringField(required=True)
-    label = StringField(required=False)
-    weight = IntField(default=1)
-    inactive = BooleanField(default=False)
-    source = StringField(required=True, default="other")
-
-    def __str__(self) -> str:
-        if self.inactive:
-            return f"{self.source} ({self.service_status}) INACTIVE"
-        return f"{self.source} ({self.service_status})"
-
-    @property
-    def item(self) -> AffectedItem:
-        """Return Affected"""
-        return AffectedItem(
-            id=self.id,
-            reason=self.reason,
-            service_status=self.service_status,
-            label=self.label or "",
-            weight=self.weight,
-            source=self.source,
-        )
-
-    @classmethod
-    def from_item(cls: type[Self], data: AffectedItem) -> Self:
-        """Build item from data"""
-        return cls(
-            id=str(data.id),
-            service_status=data.service_status,
-            reason=data.reason,
-            label=data.label,
-            weight=data.weight,
-            source=data.source,
-        )
-
-
-class ServiceDependency(EmbeddedDocument):
-    """
-    Service dependency status
-    Attributes:
-        service: Service from dependent status
-        group: Group for dependent status (client)
-        type: Dependency type:
-            * service - for dependent service or group as client
-            * group - for aggregating service or service group
-            * parent - for overwrite parent dependent
-            * children - for overwrite children dependent
-        oper_status_transfer:
-            * Disable - Not Transfer
-            * Send - Send Own Status
-            * Received - Received Own Status
-            * Both - Send and Received Status
-        min_status: Min Status value receive
-        max_status: Max Status value receive
-        set_status: Overwrite dependent status
-        weight: Dependent weight (used for calculate own status)
-        ignore: Ignore Dependent for calculate own status
-    """
-
-    meta = {"strict": False, "auto_create_index": False}
-
-    service: Service | None = PlainReferenceField("sa.Service", required=False)
-    # Add to effective group, check group of client
-    group: ResourceGroup | None = ReferenceField(ResourceGroup, required=False)
-    type = StringField(
-        choices=[
-            ("S", "Service (Using)"),
-            ("C", "Client (Using)"),
-            # ("G", "Service Group (Using)"),
-            ("U", "Parent (UP)"),
-            ("D", "Children (Down)"),
-        ],
-        default="S",
-    )
-    # Status
-    oper_status_transfer = StringField(
-        choices=[
-            ("D", "Disable"),
-            ("S", "Send"),
-            ("R", "Received"),
-            ("B", "Both"),
-        ],
-        default="D",
-    )
-    min_status = EnumField(Status, required=False)
-    max_status = EnumField(Status, required=False)
-    set_status = EnumField(Status, required=False)
-    weight: int = IntField(min_value=0)
-    # is_fatal = BooleanField(default=False)
-    #
-    register_instance: bool = BooleanField(default=False)  # Find Instance
-    include_resources: bool = BooleanField(default=False)
-    # match_labels: List[str] = ListField(StringField(required=True))
-    # Instance EndPoint
-    name_template = StringField()  # Instance Template ?
-    port_range = StringField()
-    active_instances = IntField(min_value=1)
-    reserve_instances = IntField(min_value=0)
-    # type - endpoint
-    # pool: "Pool" = PlainReferenceField(Pool, required=False)
-    # Propagate admin status
-    # propagate_status = BooleanField(default=False)
-    # ignore = BooleanField(default=False)
-
-    def is_match_status(self, status: Status) -> bool:
-        # port ?
-        if self.min_status and status < self.min_status:
-            return False
-        return not (self.max_status and status > self.max_status)
-
-    def get_names(self, me: Service, connected: Service) -> list[str]:
-        """Gen Connected instance name"""
-        r = {""}
-        if not self.name_template:
-            return list(r)
-        tmpl: Template = Template(self.name_template)
-        for num in range(self.active_instances):
-            r.add(tmpl.render(num=num, me=me, connected=connected))
-        return sorted(r)
-
-    def is_match_service(self, svc: Service) -> bool:
-        """port ?"""
-        if self.service and self.service.id == svc.id:
-            return True
-        return self.group and self.group.id in svc.effective_service_groups
-
-    # def is_match(
-    #     self,
-    #     profile: Optional[str] = None,
-    #     status: Optional[Status] = None,
-    #     weight: Optional[int] = None,
-    # ) -> bool:
-    #     if self.service_profile and profile != self.service_profile:
-    #         return False
-    #     if self.status and status == self.status:
-    #         return False
-    #     if self.op and self.weight and weight < self.weight:
-    #         return False
-    #     return True
+# def is_match(
+#     self,
+#     profile: Optional[str] = None,
+#     status: Optional[Status] = None,
+#     weight: Optional[int] = None,
+# ) -> bool:
+#     if self.service_profile and profile != self.service_profile:
+#         return False
+#     if self.status and status == self.status:
+#         return False
+#     if self.op and self.weight and weight < self.weight:
+#         return False
+#     return True
 
 
 @Label.model

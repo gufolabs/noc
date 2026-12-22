@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -14,11 +13,10 @@ from collections.abc import Iterable
 
 # Third-party modules
 from jinja2 import Template
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
-    ReferenceField,
     StringField,
 )
 from mongoengine.queryset.visitor import Q
@@ -29,27 +27,11 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.text import ranges_to_list
+from noc.models.partials.vlanitem import VLANItem  # noqa: F401
 
-from .vlanfilter import VLANFilter
 from .vlanprofile import VLANProfile
 
 logger = logging.getLogger(__name__)
-
-
-class VLANItem(EmbeddedDocument):
-    # vlan = IntField(required=True, min_value=1, max_value=4095)
-    vlan = StringField(required=True)
-    name = StringField()  # Autogenerate ?
-    description = StringField()
-    profile = ReferenceField(VLANProfile, required=False)
-
-    def __str__(self):
-        return f"{self.vlan}: {self.name}"
-
-    def clean(self) -> None:
-        # Validate vlan and name
-        VLANFilter.compile(self.vlan)
-        Template(self.name).render({"vlan": 1})
 
 
 @on_save

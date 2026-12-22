@@ -6,12 +6,11 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from dataclasses import dataclass
 from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -24,12 +23,13 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField
 from noc.core.script.scheme import CLI_PROTOCOLS, CLICredential, Protocol, SNMPCredential
 from noc.core.validators import is_oid
-
-from .authprofile import AuthProfile
-from .label import Label
+from noc.models.partials.credentialcheckrule_match import Match  # noqa: F401
+from noc.models.partials.suggestauthprofile import SuggestAuthProfile  # noqa: F401
+from noc.models.partials.suggestcli import SuggestCLI  # noqa: F401
+from noc.models.partials.suggestsnmp import SuggestSNMP  # noqa: F401
+from noc.models.types.suggestitem import SuggestItem  # noqa: F401
 
 rules_lock = Lock()
 
@@ -38,51 +38,6 @@ def check_model(oid) -> None:
     if not is_oid(oid):
         msg = f"Bad SNMP OID value: {oid}"
         raise ValidationError(msg)
-
-
-@dataclass(frozen=True)
-class SuggestItem:
-    """
-    Attributes:
-        credentials: List of suggests credentials
-        labels: Match labels for rule
-        protocols: List of allowed protocols
-    """
-
-    credentials: list[SNMPCredential | CLICredential]
-    labels: list[frozenset[str]]
-    protocols: tuple[Protocol, ...]
-
-    def is_match(self, labels: set[str]) -> bool:
-        if not self.labels:
-            return True
-        return bool(any(not set(ll) - labels for ll in self.labels))
-
-
-class Match(EmbeddedDocument):
-    labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-
-    def __str__(self):
-        return ", ".join(self.labels)
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
-
-
-class SuggestSNMP(EmbeddedDocument):
-    snmp_ro = StringField(blank=True, null=True, max_length=64)
-    snmp_rw = StringField(blank=True, null=True, max_length=64)
-
-
-class SuggestCLI(EmbeddedDocument):
-    user = StringField(max_length=32, blank=True, null=True)
-    password = StringField(max_length=32, blank=True, null=True)
-    super_password = StringField(max_length=32, blank=True, null=True)
-
-
-class SuggestAuthProfile(EmbeddedDocument):
-    auth_profile: AuthProfile = ForeignKeyField(AuthProfile)
 
 
 class CredentialCheckRule(ModelIdMixin, Document):

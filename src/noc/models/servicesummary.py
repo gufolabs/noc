@@ -14,7 +14,7 @@ from typing import Any
 
 # Third-party modules
 import bson
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import EmbeddedDocumentListField, IntField, ObjectIdField
 from pymongo import DeleteOne, InsertOne, ReadPreference, UpdateOne
 from pymongo.errors import BulkWriteError, OperationFailure
@@ -22,6 +22,8 @@ from pymongo.errors import BulkWriteError, OperationFailure
 # NOC modules
 from noc.core.defer import call_later
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.partials.objectsummaryitem import ObjectSummaryItem  # noqa: F401
+from noc.models.partials.summaryitem import SummaryItem  # noqa: F401
 
 from .interfaceprofile import InterfaceProfile
 from .managedobjectprofile import ManagedObjectProfile
@@ -30,44 +32,6 @@ from .subscriber import Subscriber
 from .subscriberprofile import SubscriberProfile
 
 logger = logging.getLogger(__name__)
-
-
-class SummaryItem(EmbeddedDocument):
-    profile = ObjectIdField()
-    summary = IntField()
-
-    @classmethod
-    def items_to_dict(cls, items):
-        """
-        Convert a list of summary items to dict profile -> summary
-        """
-        return {r.profile: r.summary for r in items}
-
-    @classmethod
-    def dict_to_items(cls, d):
-        """
-        Convert a dict of profile -> summary to list of SummaryItem
-        """
-        return [SummaryItem(profile=k, summary=d[k]) for k in sorted(d)]
-
-
-class ObjectSummaryItem(EmbeddedDocument):
-    profile = IntField()
-    summary = IntField()
-
-    @classmethod
-    def items_to_dict(cls, items):
-        """
-        Convert a list of summary items to dict profile -> summary
-        """
-        return {r.profile: r.summary for r in items}
-
-    @classmethod
-    def dict_to_items(cls, d):
-        """
-        Convert a dict of profile -> summary to list of SummaryItem
-        """
-        return [ObjectSummaryItem(profile=k, summary=d[k]) for k in sorted(d)]
 
 
 class ServiceSummary(ModelIdMixin, Document):

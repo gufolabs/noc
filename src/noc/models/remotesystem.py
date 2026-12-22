@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -17,7 +16,7 @@ from typing import Any
 # Third-party modules
 import cachetools
 import orjson
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     DateTimeField,
@@ -41,23 +40,12 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.scheduler.scheduler import Scheduler
+from noc.models.partials.envitem import EnvItem  # noqa: F401
 
 from .apikey import APIKey
 
 id_lock = Lock()
 REFERENCE_CODE = "rs"
-
-
-class EnvItem(EmbeddedDocument):
-    """
-    Environment item
-    """
-
-    key = StringField()
-    value = StringField()
-
-    def __str__(self):
-        return self.key
 
 
 @change
