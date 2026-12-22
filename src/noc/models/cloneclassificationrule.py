@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 
 # Third-party modules
 from mongoengine import fields
@@ -14,12 +13,12 @@ from mongoengine.document import Document
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
-class CloneClassificationRule(ModelIdMixin, Document):
+class CloneClassificationRule(ModelIdMixin, CollectionMixin, Document):
     """
     Classification rules cloning
     """
@@ -61,6 +60,3 @@ class CloneClassificationRule(ModelIdMixin, Document):
             },
             order=["name", "uuid", "re", "key_re", "value_re", "rewrite_from", "rewrite_to"],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)

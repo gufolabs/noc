@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import bisect
-from pathlib import Path
 from typing import Any, Self
 
 # Third-party modules
@@ -22,8 +21,8 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 DISPLAY_INTERVALS = (
@@ -37,7 +36,7 @@ DISPLAY_INTERVALS = (
 
 
 @on_delete_check(check=[("pm.MetricType", "scale")])
-class Scale(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
+class Scale(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "scales",
         "strict": False,
@@ -97,9 +96,6 @@ class Scale(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, Document):
                 "exp",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     def humanize_time(cls, seconds: int) -> str:

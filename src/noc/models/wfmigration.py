@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -19,14 +18,14 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .partials.migrationitem import MigrationItem  # noqa: F401
 
 
-class WFMigration(ModelIdMixin, Document):
+class WFMigration(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "wfmigrations",
         "strict": False,
@@ -71,9 +70,6 @@ class WFMigration(ModelIdMixin, Document):
                 "migrations",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_translation_map(self, target_wf):
         """

@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -25,9 +24,9 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MessageType
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.settings import LANGUAGES
 
@@ -62,7 +61,7 @@ def template_validator(value) -> None:
         ("maintenance.Maintenance", "template"),
     ]
 )
-class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
+class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, NOCModel):
     """
     Attributes:
         name: Name
@@ -131,9 +130,6 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
                 "message_type",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     @cachetools.cached(_message_type_cache, lock=id_lock)

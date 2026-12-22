@@ -9,7 +9,6 @@
 
 # Python modules
 import threading
-from pathlib import Path
 
 # Third-party modules
 from mongoengine.document import Document
@@ -19,8 +18,8 @@ from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringFi
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .partials.confdbqueryparam import ConfDBQueryParam  # noqa: F401
@@ -40,7 +39,7 @@ id_lock = threading.Lock()
         ("cm.ObjectValidationPolicy", "rules.filter_query"),
     ]
 )
-class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, Document):
+class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "confdbqueries",
         "strict": False,
@@ -68,9 +67,6 @@ class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, Document):
 
     def __str__(self):
         return self.name
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def query(self, engine, **kwargs):
         """

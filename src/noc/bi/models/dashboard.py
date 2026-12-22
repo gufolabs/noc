@@ -24,6 +24,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.path import safe_json_path
@@ -43,7 +44,7 @@ class DashboardAccess(EmbeddedDocument):
     level = IntField(choices=[(DAL_RO, "Read-only"), (DAL_MODIFY, "Modify"), (DAL_ADMIN, "Admin")])
 
 
-class Dashboard(ModelIdMixin, Document):
+class Dashboard(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "dashboards",
         "strict": False,

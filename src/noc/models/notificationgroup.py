@@ -12,7 +12,6 @@ from __future__ import annotations
 import datetime as dt
 import logging
 from collections.abc import Iterable
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 # Third-party modules
@@ -34,6 +33,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.fields import PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import (
     MX_TO,
@@ -44,7 +44,6 @@ from noc.core.mx import (
     get_subscriber_id,
     send_notification,
 )
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.settings import LANGUAGE_CODE
 
@@ -116,7 +115,7 @@ MessageTypes = RootModel[list[MessageTypeItem]]
         ("main.NotificationGroupUserSettings", "notification_group"),
     ],
 )
-class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
+class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, NOCModel):
     """
     Notification Groups
 
@@ -787,9 +786,6 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
                 "message_types",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
 
 def __getattr__(name: str) -> type:

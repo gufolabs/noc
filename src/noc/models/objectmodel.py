@@ -9,7 +9,6 @@
 
 # Python modules
 from collections.abc import Iterable
-from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
 from uuid import UUID
@@ -32,9 +31,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .connectionrule import ConnectionRule
@@ -60,7 +59,7 @@ id_lock = Lock()
 @change
 @on_delete_check(check=[("inv.ModelMapping", "model"), ("inv.Object", "model")])
 @on_save
-class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document):
     """
     Equipment vendor
     """
@@ -367,9 +366,6 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
                 "labels",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def clear_unknown_models(self) -> None:
         """

@@ -8,7 +8,6 @@
 # Future imports
 
 # Python modules
-from pathlib import Path
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -26,9 +25,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .facade import Facade
@@ -37,7 +36,9 @@ from .partials.connectiontype_modelattr import ModelAttr  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])
-class ConnectionType(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class ConnectionType(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document
+):
     """
     Equipment vendor
     """
@@ -119,9 +120,6 @@ class ConnectionType(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
 
     def to_json(self) -> str:
         return to_json(self.json_data, order=["name", "$collection", "uuid", "description"])
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_data(
         self,

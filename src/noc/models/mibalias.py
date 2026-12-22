@@ -14,12 +14,13 @@ from mongoengine.fields import StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
-class MIBAlias(ModelIdMixin, Document):
+class MIBAlias(ModelIdMixin, CollectionMixin, Document):
     """
     MIB Aliases
     """

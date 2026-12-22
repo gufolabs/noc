@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 
 # Third-party modules
 from mongoengine.document import Document
@@ -14,12 +13,12 @@ from mongoengine.fields import DictField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
-class SyntaxAlias(ModelIdMixin, Document):
+class SyntaxAlias(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "syntaxaliases",
         "strict": False,
@@ -46,9 +45,6 @@ class SyntaxAlias(ModelIdMixin, Document):
         if cls.cache is None:
             cls.cache = {o.name: o.syntax for o in cls.objects.all()}
         return cls.cache.get(name, syntax)
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def to_json(self) -> str:
         return to_json(

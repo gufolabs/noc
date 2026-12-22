@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -16,8 +15,8 @@ from mongoengine.fields import EmbeddedDocumentListField, StringField, UUIDField
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .partials.context import Context  # noqa: F401
@@ -25,7 +24,7 @@ from .partials.rule import Rule  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connection_rule")])
-class ConnectionRule(ModelIdMixin, Document):
+class ConnectionRule(ModelIdMixin, CollectionMixin, Document):
     """
     Equipment vendor
     """
@@ -67,6 +66,3 @@ class ConnectionRule(ModelIdMixin, Document):
         return to_json(
             self.json_data, order=["name", "$collection", "uuid", "description", "context", "rules"]
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)

@@ -17,8 +17,9 @@ import pytest
 from mongoengine.document import Document
 
 # NOC modules
-from noc.core.collection.config import get_collection_config
-from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document
+from noc.core.collection.config import get_collection_config, has_collection_config
+from noc.core.model.mixins.collection import CollectionMixin
+from noc.models import COLLECTIONS, DB_MODEL_TYPE, get_model, is_document, iter_model_id
 from tests.database import DatabaseInfo
 
 ROOT = Path("collections")
@@ -134,6 +135,53 @@ def test_collection_config_declared(model_path: str) -> None:
     """
     cfg = get_collection_config(get_model(model_path))
     assert cfg.name
+
+
+@pytest.mark.parametrize("model_id", list(iter_model_id()), ids=str)
+def test_collection_mixin_membership(model_id: str) -> None:
+    """
+    CollectionMixin members must declare the _json_collection
+    configuration, and the COLLECTIONS sync list must only contain
+    mixin members.
+
+    The reverse direction (configuration implies mixin) is not
+    enforced: a model may declare the configuration without
+    implementing the full contract (see sa.ReactionRule).
+    """
+    model = get_model(model_id)
+    has_mixin = issubclass(model, CollectionMixin)
+    assert not has_mixin or has_collection_config(model), (
+        f"{model_id}: CollectionMixin member without _json_collection"
+    )
+    assert model_id not in COLLECTIONS or has_mixin, (
+        f"{model_id}: COLLECTIONS lists a model without CollectionMixin"
+    )
+
+
+def test_collection_to_json_contract() -> None:
+    """
+    Every CollectionMixin member must override the to_json() contract
+    method; the mixin stub raises NotImplementedError and would break
+    the web JSON endpoints (ExtDocApplication registers them based on
+    the to_json attribute).
+    """
+    for model_id in iter_model_id():
+        model = get_model(model_id)
+        if not issubclass(model, CollectionMixin):
+            continue
+        assert getattr(model, "to_json", CollectionMixin.to_json) is not CollectionMixin.to_json, (
+            f"{model_id}: to_json is not overridden"
+        )
+
+
+def test_collection_default_json_path() -> None:
+    """
+    Models without their own get_json_path must inherit the mixin
+    default (the name-based JSON file path).
+    """
+    for model_path in ("main.ModelTemplate", "sa.ObjectDiscoveryRule"):
+        model = get_model(model_path)
+        assert getattr(model, "get_json_path", None) is CollectionMixin.get_json_path, model_path
 
 
 def _unique_constraints(model: DB_MODEL_TYPE) -> list[tuple[str, ...]]:

@@ -8,7 +8,6 @@
 # Future imports
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 
 # Third-party modules
@@ -35,8 +34,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 
 from .partials.eventclassvar import EventClassVar  # noqa: F401
 from .partials.eventdispositionrule import EventDispositionRule  # noqa: F401
@@ -54,7 +53,12 @@ handlers_lock = Lock()
     ]
 )
 class EventClass(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
 ):
     """
     Event class
@@ -243,9 +247,6 @@ class EventClass(
         r[-1] = r[-1].removesuffix(",")
         r += ["}", ""]
         return "\n".join(r)
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     def get_event_config(cls, event_class: EventClass):

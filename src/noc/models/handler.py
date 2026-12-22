@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 # Python modules
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -21,8 +20,8 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 
@@ -44,7 +43,7 @@ from noc.core.prettyjson import to_json
         ("main.MessageRoute", "transmute_handler"),
     ]
 )
-class Handler(ModelIdMixin, DocumentByIdMixin, Document):
+class Handler(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "handlers",
         "strict": False,
@@ -139,9 +138,6 @@ class Handler(ModelIdMixin, DocumentByIdMixin, Document):
                 "allow_fm_alarm",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_handler(self):
         return get_handler(self.handler)

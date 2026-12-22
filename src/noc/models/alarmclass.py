@@ -10,7 +10,6 @@
 # Python modules
 import re
 from collections.abc import Callable
-from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
 
@@ -37,8 +36,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .alarmseverity import AlarmSeverity
@@ -70,7 +69,12 @@ handlers_lock = Lock()
     ]
 )
 class AlarmClass(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
 ):
     """
     Alarm class
@@ -307,9 +311,6 @@ class AlarmClass(
                 "model",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @property
     def config(self):

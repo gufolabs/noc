@@ -8,7 +8,6 @@
 # Future imports
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 from typing import Any, Self
 
@@ -22,9 +21,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .partials.convertfrom import ConvertFrom  # noqa: F401
@@ -45,7 +44,9 @@ id_lock = Lock()
         ("pm.MeasurementUnits", "convert_from.unit"),
     ]
 )
-class MeasurementUnits(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class MeasurementUnits(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document
+):
     meta = {
         "collection": "measurementunits",
         "strict": False,
@@ -136,9 +137,6 @@ class MeasurementUnits(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Doc
                 "enum",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def humanize(self, value: float, with_units: bool = False) -> str:
         if self.code == "1":

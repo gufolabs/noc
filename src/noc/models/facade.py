@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import threading
-from pathlib import Path
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -23,8 +22,8 @@ from noc.core.facade.utils import SLOT_PREFIX_LEN, is_slot_id, slot_to_id
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.svg import SVG
 
@@ -39,7 +38,7 @@ id_lock = threading.Lock()
         ("inv.ObjectModel", "rear_facade"),
     ]
 )
-class Facade(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class Facade(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document):
     _model_id = "inv.Facade"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
@@ -78,9 +77,6 @@ class Facade(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
 
     def to_json(self) -> str:
         return to_json(self.json_data, order=["name", "$collection", "uuid", "description", "data"])
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def save(self, *args, **kwargs):
         # Calculate slots

@@ -8,7 +8,6 @@
 # Future imports
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
 
@@ -30,8 +29,8 @@ from noc.core.copy import deep_copy
 from noc.core.escape import json_escape as q
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.inv.error import ModelDataError
 
 from .partials.modelinterfaceattr import ModelInterfaceAttr  # noqa: F401
@@ -49,7 +48,9 @@ T_MAP = {
 }
 
 
-class ModelInterface(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class ModelInterface(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document
+):
     """
     Equipment vendor
     """
@@ -111,9 +112,6 @@ class ModelInterface(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
             "}",
         ]
         return "\n".join(r) + "\n"
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     def clean_data(cls, data: list[dict[str, str]]) -> list[dict[str, Any]]:

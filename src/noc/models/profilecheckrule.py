@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -19,9 +18,9 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .profile import Profile
@@ -30,7 +29,7 @@ from .types.suggestprofile import SuggestProfile  # noqa: F401
 rules_lock = Lock()
 
 
-class ProfileCheckRule(ModelIdMixin, Document):
+class ProfileCheckRule(ModelIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "profilecheckrules",
         "strict": False,
@@ -108,9 +107,6 @@ class ProfileCheckRule(ModelIdMixin, Document):
                 "profile__name",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @classmethod
     @cachetools.cached(_rules_cache, lock=rules_lock)

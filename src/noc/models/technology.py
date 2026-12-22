@@ -10,7 +10,6 @@ from __future__ import annotations
 
 # Python modules
 import threading
-from pathlib import Path
 
 # Third-party modules
 from mongoengine.document import Document
@@ -22,8 +21,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 id_lock = threading.Lock()
@@ -31,7 +30,12 @@ id_lock = threading.Lock()
 
 @on_delete_check(check=[("inv.ResourceGroup", "technology"), ("inv.Protocol", "technology")])
 class Technology(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin,
+    DocumentByNameMixin,
+    DocumentByIdMixin,
+    DocumentBiSyncMixin,
+    CollectionMixin,
+    Document,
 ):
     """
     Technology
@@ -63,9 +67,6 @@ class Technology(
 
     def __str__(self):
         return self.name
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def to_json(self) -> str:
         r = {

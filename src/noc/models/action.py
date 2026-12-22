@@ -13,7 +13,6 @@ import threading
 from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import suppress
-from pathlib import Path
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -33,10 +32,10 @@ from noc.core.handler import get_handler
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.runner.models.jobreq import InputMapping, JobRequest, KVInputMapping
 from noc.core.topology.base import TopologyBase
@@ -59,7 +58,7 @@ rx_empty_string = re.compile(r"\n{2,}")
         ("fm.AlarmDiagnosticConfig", "on_raise_action"),
     ]
 )
-class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document):
     _model_id = "sa.Action"
     _name_cache_maxsize: ClassVar[int] = 1000
     meta = {
@@ -89,9 +88,6 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
 
     def __str__(self):
         return self.name
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

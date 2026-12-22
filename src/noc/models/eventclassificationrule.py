@@ -10,7 +10,6 @@
 # Python modules
 import re
 from collections.abc import Iterable
-from pathlib import Path
 from typing import Any
 
 # Third-party modules
@@ -32,9 +31,9 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.escape import fm_unescape
 from noc.core.fm.event import Event, EventSource, MessageType, Target
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.profile.loader import loader as profile_loader
 
@@ -48,7 +47,7 @@ from .profile import GENERIC_PROFILE, Profile
 
 
 @change
-class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, Document):
+class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     """
     Classification rules
     """
@@ -132,9 +131,6 @@ class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, Document):
                 "patterns",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     @staticmethod
     def resolve_vars(data: list[dict[str, Any]]) -> dict[str, Any]:

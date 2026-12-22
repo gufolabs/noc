@@ -31,6 +31,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.ip import IP, IPv4
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
@@ -55,7 +56,7 @@ rules_lock = Lock()
 @change
 @on_save
 @on_delete_check(check=[("sa.DiscoveredObject", "rule")])
-class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, Document):
+class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     meta = {
         "collection": "objectdiscoveryrules",
         "strict": False,

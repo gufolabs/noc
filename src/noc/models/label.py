@@ -40,6 +40,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
@@ -117,7 +118,7 @@ logger = logging.getLogger(__name__)
     ],
     ignore=[],
 )
-class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
+class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document):
     """
     Scope
     Value

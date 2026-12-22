@@ -11,14 +11,12 @@ from typing import Any, cast
 from uuid import UUID
 
 # NOC modules
-from noc.core.protocols.to_json import ToJson
+from noc.core.model.mixins.collection import CollectionMixin
 from noc.models import DB_MODEL_TYPE
 
-from ..utils import check_protocol
 
-
-def test_to_json_protocol(json_documents: DB_MODEL_TYPE) -> None:
-    check_protocol(ToJson, json_documents)
+def test_to_json_mixin(json_documents: DB_MODEL_TYPE) -> None:
+    assert issubclass(json_documents, CollectionMixin)
 
 
 def test_get_json_path(json_documents: DB_MODEL_TYPE) -> None:
