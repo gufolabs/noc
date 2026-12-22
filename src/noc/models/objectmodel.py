@@ -36,12 +36,6 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.crossing import Crossing  # noqa: F401
-from noc.models.partials.modeitem import ModeItem  # noqa: F401
-from noc.models.partials.objectmodel_modelattr import ModelAttr  # noqa: F401
-from noc.models.partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
-from noc.models.partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
-from noc.models.partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
 from noc.models.types.containertype import ContainerType  # noqa: F401
 from noc.models.types.objectmodel_consts import rx_composite_pins_validate  # noqa: F401
 from noc.models.types.xcvrporttype import XcvrPortType  # noqa: F401
@@ -51,6 +45,12 @@ from .connectiontype import ConnectionType
 from .facade import Facade
 from .glyph import Glyph
 from .label import Label
+from .partials.crossing import Crossing  # noqa: F401
+from .partials.modeitem import ModeItem  # noqa: F401
+from .partials.objectmodel_modelattr import ModelAttr  # noqa: F401
+from .partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
+from .partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
+from .partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
 from .unknownmodel import UnknownModel
 from .vendor import Vendor
 
@@ -171,8 +171,7 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
 
     def on_save(self) -> None:
         # Fix connections
-        # NOC modules
-        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+        from .partials.modelconnectionscache import ModelConnectionsCache
 
         if hasattr(self, "_changed_fields") and "connections" in self._changed_fields:
             self._ensure_connection_names()
@@ -202,8 +201,7 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         Returns:
             Yield tuples of (model id, connection names)
         """
-        # NOC modules
-        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+        from .partials.modelconnectionscache import ModelConnectionsCache
 
         cn = self.get_model_connection(name)
         if not cn:
@@ -561,8 +559,7 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
 def __getattr__(name: str) -> type:
     """Proxy auxiliary models that live in the partials subpackage."""
     if name == "ModelConnectionsCache":
-        # NOC modules
-        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+        from .partials.modelconnectionscache import ModelConnectionsCache
 
         return ModelConnectionsCache
     msg = f"module {__name__!r} has no attribute {name!r}"

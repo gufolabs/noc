@@ -25,7 +25,8 @@ from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.watchers.types import ObjectEffect, WatchItem
-from noc.models.managedobject import ManagedObject
+
+from ..managedobject import ManagedObject
 
 
 @on_save

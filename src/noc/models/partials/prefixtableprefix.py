@@ -14,7 +14,8 @@ from noc.core.ip import IP
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.prefixtable import PrefixTable
+
+from ..prefixtable import PrefixTable
 
 
 class PrefixTablePrefix(ModelIdMixin, NOCModel):

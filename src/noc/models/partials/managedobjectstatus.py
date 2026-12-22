@@ -15,8 +15,9 @@ from django.db.models import CASCADE, BooleanField, DateTimeField, ForeignKey
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.managedobject import ManagedObject, logger
-from noc.models.pool import Pool
+
+from ..managedobject import ManagedObject, logger
+from ..pool import Pool
 
 
 @on_save

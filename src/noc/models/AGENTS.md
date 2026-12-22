@@ -42,7 +42,7 @@ A top-level re-export is impossible when the extracted class references the pare
 def __getattr__(name: str) -> type:
     """Proxy auxiliary models that live in the partials subpackage."""
     if name == "PrefixTablePrefix":
-        from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+        from .partials.prefixtableprefix import PrefixTablePrefix
 
         return PrefixTablePrefix
     msg = f"module {__name__!r} has no attribute {name!r}"
@@ -51,13 +51,14 @@ def __getattr__(name: str) -> type:
 
 Rules:
 
-- One proxy per parent module, covering every auxiliary model moved out of it; the canonical path for consumers **inside** the package stays `noc.models.partials.<stem>`.
+- One proxy per parent module, covering every auxiliary model moved out of it; in-package consumers use the relative partials path (see “Import Rules”), everything outside the package goes through the parent module.
 - The parent's own method bodies that use the auxiliary model keep an explicit lazy import inside the method (the proxy is for external consumers, not for in-module references).
 - Annotation-only references in the parent use an `if TYPE_CHECKING:` import; the module needs `from __future__ import annotations` if it has no other way to defer them.
 
 ## Import Rules
 
 - Imports are **absolute** (`from noc.models.<module> import X`) everywhere, including inside the package.
+- **Exception — auxiliary models of the four parents** (`managedobject`, `notificationgroup`, `objectmodel`, `prefixtable`): the parent modules and their `partials/` files reference each other via **relative** imports (`.partials.<stem>`, `..<parent>`); the in-package consumers (`label.py`, `types/managedobjectmanager.py`) use the canonical relative partials path. Unifying in-package imports across the rest of the package is a separate follow-up step.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
 

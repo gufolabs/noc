@@ -45,9 +45,6 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.models import LABEL_MODELS, get_model, is_document
-from noc.models.partials.prefixfilteritem import PrefixFilterItem  # noqa: F401
-from noc.models.partials.regexitem import RegexItem  # noqa: F401
-from noc.models.partials.vlanfilteritem import VLANFilterItem  # noqa: F401
 from noc.models.types.label_consts import (
     PREFIXFILTER_LABEL_SCOPES,  # noqa: F401
     REGEX_LABEL_SCOPES,  # noqa: F401
@@ -55,7 +52,10 @@ from noc.models.types.label_consts import (
 )
 
 from .handler import Handler
+from .partials.prefixfilteritem import PrefixFilterItem  # noqa: F401
 from .partials.prefixtableprefix import PrefixTablePrefix
+from .partials.regexitem import RegexItem  # noqa: F401
+from .partials.vlanfilteritem import VLANFilterItem  # noqa: F401
 from .prefixtable import PrefixTable
 from .remotesystem import RemoteSystem
 from .vlanfilter import VLANFilter

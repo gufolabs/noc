@@ -59,9 +59,8 @@ from .timepattern import TimePattern
 from .user import User
 
 if TYPE_CHECKING:  # for annotations
-    # NOC modules
-    from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
-    from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+    from .partials.notificationgroupsubscription import NotificationGroupSubscription
+    from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
 logger = logging.getLogger(__name__)
 
@@ -206,8 +205,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         user: User,
     ) -> NotificationGroupUserSettings | None:
         """Getting user settings for group"""
-        # NOC modules
-        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
         return NotificationGroupUserSettings.objects.filter(
             notification_group=group,
@@ -246,8 +244,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         o: Any,
         user: User | None = None,
     ) -> list[NotificationGroupSubscription]:
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         if not user:
             return NotificationGroupSubscription.objects.filter(
@@ -262,8 +259,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def get_user_subscription(self, o: Any, user: User) -> NotificationGroupSubscription | None:
         """Getting subscription by user"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         return NotificationGroupSubscription.objects.filter(
             notification_group=self,
@@ -379,9 +375,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         obj: str | None = None,
         ts: dt.datetime | None = None,
     ) -> list[NotificationContact]:
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
-        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
         now = ts or dt.datetime.now()
         contacts = []
@@ -416,8 +411,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
     @classmethod
     def get_user_subscriptions(cls, user: User, model_id: str) -> frozenset[str]:
         """Getting Subscription ids for model_id"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         return frozenset(
             NotificationGroupSubscription.objects.filter(
@@ -519,8 +513,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
             expired_at: Disable send notification after timestamp
             suppress: Suppress send notification
         """
-        # NOC modules
-        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
         # Check permission
         uss = self.get_user_settings(self, user)
@@ -553,8 +546,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         remote_system: RemoteSystem | None = None,
     ) -> NotificationGroupSubscription:
         """Update notification subscription"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         n = NotificationGroupSubscription.objects.get(
             notification_group=self,
@@ -571,8 +563,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def subscribe_object(self, o: Any, user: User):
         """Subscribe User to Group"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         us = self.get_user_subscription(o, user)
         if us:
@@ -597,8 +588,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def unsubscribe_object(self, o: Any, user: User):
         """Unsubscribe User"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         us = self.get_user_subscription(o, user)
         c = get_subscriber_id(user)
@@ -612,8 +602,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def supress_object(self, o: Any, user: User):
         """Supress Notification for subscription"""
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         us = self.get_user_subscription(o, user)
         if not us:
@@ -643,8 +632,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
             o: Object
             remote_system: RemoteSystem
         """
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         # Group
         # Subscription
@@ -807,13 +795,11 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 def __getattr__(name: str) -> type:
     """Proxy auxiliary models that live in the partials subpackage."""
     if name == "NotificationGroupUserSettings":
-        # NOC modules
-        from noc.models.partials.notificationgroupusersettings import NotificationGroupUserSettings
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
         return NotificationGroupUserSettings
     if name == "NotificationGroupSubscription":
-        # NOC modules
-        from noc.models.partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         return NotificationGroupSubscription
     msg = f"module {__name__!r} has no attribute {name!r}"

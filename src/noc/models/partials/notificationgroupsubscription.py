@@ -17,9 +17,10 @@ from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import MessageMeta, NotificationContact
-from noc.models import get_model
-from noc.models.notificationgroup import NotificationGroup
-from noc.models.remotesystem import RemoteSystem
+
+from .. import get_model
+from ..notificationgroup import NotificationGroup
+from ..remotesystem import RemoteSystem
 
 
 class NotificationGroupSubscription(ModelIdMixin, NOCModel):

@@ -1150,8 +1150,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         Return attribute as string
         """
-        # NOC modules
-        from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
+        from .partials.managedobjectattribute import ManagedObjectAttribute
 
         warnings.warn(
             "Capability should be used instead of Attributes."
@@ -1189,8 +1188,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         Set attribute
         """
-        # NOC modules
-        from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
+        from .partials.managedobjectattribute import ManagedObjectAttribute
 
         value = smart_text(value)
         try:
@@ -1228,8 +1226,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         return r[self.id]
 
     def get_last_status(self):
-        # NOC modules
-        from noc.models.partials.managedobjectstatus import ManagedObjectStatus
+        from .partials.managedobjectstatus import ManagedObjectStatus
 
         return ManagedObjectStatus.get_last_status(self)
 
@@ -1242,8 +1239,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         Returns:
             False if out-of-order update, True otherwise
         """
-        # NOC modules
-        from noc.models.partials.managedobjectstatus import ManagedObjectStatus
+        from .partials.managedobjectstatus import ManagedObjectStatus
 
         return ManagedObjectStatus.set_status(self, status, ts=ts)
 
@@ -2710,8 +2706,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
 
     def iter_object_watchers(self) -> Iterable[WatchItem]:
         """Iterate over Object Watchers"""
-        # NOC modules
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         for w in ManagedObjectWatchers.objects.filter(managed_object=self.id):
             yield w.item
@@ -2726,7 +2721,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """"""
         # NOC modules
         from noc.core.scheduler.scheduler import Scheduler
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         updated = [ManagedObjectWatchers.from_item(self, w) for w in to_watchers]
         if dry_run:
@@ -2755,8 +2751,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
     @classmethod
     def get_min_wait_ts(cls) -> dt.datetime | None:
         """"""
-        # NOC modules
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         r = ManagedObjectWatchers.objects.aggregate(Min("after"))
         return r.get("after__min")
@@ -3028,8 +3023,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         remote_ids: list[str] | None = None,
     ) -> None:
         """Update Maintenance"""
-        # NOC modules
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         updated = defaultdict(list)
         ids = {o.id for o in objects}
@@ -3067,8 +3061,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         # Third-party modules
         from django.db import connection as pg_connection
 
-        # NOC modules
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         with pg_connection.cursor() as cursor:
             cursor.execute(SQL_MAINTENANCE_REMOVE, [str(maintenance_id), str(maintenance_id)])
@@ -3090,18 +3083,15 @@ from .vrf import VRF
 def __getattr__(name: str) -> type:
     """Proxy auxiliary models that live in the partials subpackage."""
     if name == "ManagedObjectAttribute":
-        # NOC modules
-        from noc.models.partials.managedobjectattribute import ManagedObjectAttribute
+        from .partials.managedobjectattribute import ManagedObjectAttribute
 
         return ManagedObjectAttribute
     if name == "ManagedObjectStatus":
-        # NOC modules
-        from noc.models.partials.managedobjectstatus import ManagedObjectStatus
+        from .partials.managedobjectstatus import ManagedObjectStatus
 
         return ManagedObjectStatus
     if name == "ManagedObjectWatchers":
-        # NOC modules
-        from noc.models.partials.managedobjectwatchers import ManagedObjectWatchers
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         return ManagedObjectWatchers
     msg = f"module {__name__!r} has no attribute {name!r}"

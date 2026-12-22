@@ -50,8 +50,7 @@ class PrefixTable(ModelIdMixin, NOCModel):
         Args:
             prefix: Prefix
         """
-        # NOC modules
-        from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+        from .partials.prefixtableprefix import PrefixTablePrefix
 
         p = IP.prefix(prefix)
         return (
@@ -69,8 +68,7 @@ class PrefixTable(ModelIdMixin, NOCModel):
 
     @classmethod
     def iter_match_prefix(cls, prefixes: str | list[str]) -> Iterable[tuple[PrefixTable, str]]:
-        # NOC modules
-        from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+        from .partials.prefixtableprefix import PrefixTablePrefix
 
         if isinstance(prefixes, str):
             prefixes = [prefixes]
@@ -90,8 +88,7 @@ class PrefixTable(ModelIdMixin, NOCModel):
 def __getattr__(name: str) -> type:
     """Proxy auxiliary models that live in the partials subpackage."""
     if name == "PrefixTablePrefix":
-        # NOC modules
-        from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+        from .partials.prefixtableprefix import PrefixTablePrefix
 
         return PrefixTablePrefix
     msg = f"module {__name__!r} has no attribute {name!r}"

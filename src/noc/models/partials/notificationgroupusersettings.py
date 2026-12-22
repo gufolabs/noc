@@ -15,9 +15,10 @@ from django.db.models import CASCADE, BooleanField, CharField, DateTimeField, Fo
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mx import NotificationContact
-from noc.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES, NotificationGroup
-from noc.models.timepattern import TimePattern
-from noc.models.user import User
+
+from ..notificationgroup import USER_NOTIFICATION_METHOD_CHOICES, NotificationGroup
+from ..timepattern import TimePattern
+from ..user import User
 
 
 class NotificationGroupUserSettings(ModelIdMixin, NOCModel):

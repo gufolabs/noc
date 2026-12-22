@@ -13,7 +13,8 @@ from noc.core.cache.base import cache
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.managedobject import CREDENTIAL_CACHE_VERSION, ManagedObject
+
+from ..managedobject import CREDENTIAL_CACHE_VERSION, ManagedObject
 
 
 @on_save

@@ -12,7 +12,8 @@ from pymongo import DeleteOne, InsertOne
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.objectmodel import ObjectModel
+
+from ..objectmodel import ObjectModel
 
 
 class ModelConnectionsCache(ModelIdMixin, Document):
