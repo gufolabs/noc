@@ -9,8 +9,6 @@
 # NOC modules
 from noc.core.profile.base import BaseProfile
 
-# from noc.models.managedobject import ManagedObject
-
 
 class HP1910Profile(BaseProfile):
     name = "HP.1910"
