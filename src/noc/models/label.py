@@ -55,7 +55,8 @@ from noc.models.types.label_consts import (
 )
 
 from .handler import Handler
-from .prefixtable import PrefixTable, PrefixTablePrefix
+from .partials.prefixtableprefix import PrefixTablePrefix
+from .prefixtable import PrefixTable
 from .remotesystem import RemoteSystem
 from .vlanfilter import VLANFilter
 

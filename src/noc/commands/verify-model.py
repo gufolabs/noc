@@ -11,7 +11,8 @@ import argparse
 # NOC modules
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
-from noc.models.objectmodel import ModelConnectionsCache, ObjectModel
+from noc.models.objectmodel import ObjectModel
+from noc.models.partials.modelconnectionscache import ModelConnectionsCache
 from noc.models.protocol import ProtocolVariant
 
 

@@ -22,11 +22,9 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     EnumField,
     ListField,
-    ObjectIdField,
     StringField,
     UUIDField,
 )
-from pymongo import DeleteOne, InsertOne
 
 # NOC modules
 from noc.core.change.decorator import change
@@ -173,6 +171,9 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
 
     def on_save(self) -> None:
         # Fix connections
+        # NOC modules
+        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+
         if hasattr(self, "_changed_fields") and "connections" in self._changed_fields:
             self._ensure_connection_names()
         # Update connection cache
@@ -201,6 +202,9 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         Returns:
             Yield tuples of (model id, connection names)
         """
+        # NOC modules
+        from noc.models.partials.modelconnectionscache import ModelConnectionsCache
+
         cn = self.get_model_connection(name)
         if not cn:
             return  # Connection not found
@@ -552,61 +556,3 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         if n_sc == 1:
             return XcvrPortType.SC_BIDI
         return XcvrPortType.OTHER
-
-
-class ModelConnectionsCache(ModelIdMixin, Document):
-    meta = {
-        "collection": "objectconnectionscache",
-        "strict": False,
-        "auto_create_index": False,
-        "indexes": ["model", ("type", "gender")],
-    }
-    _model_id = "inv.ModelConnectionsCache"
-    # Connection type
-    type = ObjectIdField()
-    gender = StringField(choices=["s", "m", "f"])
-    model = ObjectIdField()
-    name = StringField()
-
-    @classmethod
-    def rebuild(cls) -> None:
-        """
-        Rebuild cache
-        """
-        nc = []
-        for m in ObjectModel.objects.all():
-            nc.extend(
-                {"type": c.type.id, "gender": c.gender, "model": m.id, "name": c.name}
-                for c in m.connections
-            )
-        collection = ModelConnectionsCache._get_collection()
-        collection.drop()
-        if nc:
-            collection.insert(nc)
-
-    @classmethod
-    def update_for_model(cls, model: ObjectModel) -> None:
-        """
-        Update connection cache for object model
-        Args:
-            model: ObjectModel instance
-        """
-        cache = {}
-        collection = ModelConnectionsCache._get_collection()
-        for cc in ModelConnectionsCache.objects.filter(model=model.id):
-            cache[(cc.type, cc.gender, cc.model, cc.name)] = cc.id
-        bulk = []
-        for c in model.connections:
-            k = (c.type.id, c.gender, model.id, c.name)
-            if k in cache:
-                del cache[k]
-                continue
-            bulk.append(
-                InsertOne(
-                    {"type": c.type.id, "gender": c.gender, "model": model.id, "name": c.name}
-                )
-            )
-        if cache:
-            bulk += [DeleteOne({"_id": x}) for x in cache.values()]
-        if bulk:
-            collection.bulk_write(bulk)

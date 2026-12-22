@@ -15,7 +15,8 @@ from django.http import HttpRequest
 from noc.core.adapters.base import IPParameter, ListOfParameter, ModelParameter
 from noc.core.i18n import t
 from noc.models.label import Label
-from noc.models.prefixtable import PrefixTable, PrefixTablePrefix
+from noc.models.partials.prefixtableprefix import PrefixTablePrefix
+from noc.models.prefixtable import PrefixTable
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.modelinline import ModelInline
 

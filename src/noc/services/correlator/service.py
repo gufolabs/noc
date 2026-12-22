@@ -1990,7 +1990,7 @@ class CorrelatorService(BaseService):
     async def update_object_statuses(self) -> None:
         """Update object statuses"""
         # NOC modules
-        from noc.models.managedobject import ManagedObjectStatus
+        from noc.models.partials.managedobjectstatus import ManagedObjectStatus
 
         self.logger.info("Running object status updater")
         while True:
