@@ -58,7 +58,7 @@ Rules:
 ## Import Rules
 
 - Imports are **absolute** (`from noc.models.<module> import X`) everywhere, including inside the package.
-- **Exception — auxiliary models of the four parents** (`managedobject`, `notificationgroup`, `objectmodel`, `prefixtable`): the parent modules and their `partials/` files reference each other via **relative** imports (`.partials.<stem>`, `..<parent>`); the in-package consumers (`label.py`, `types/managedobjectmanager.py`) use the canonical relative partials path. Unifying in-package imports across the rest of the package is a separate follow-up step (3.1c in `var/flatten-models.md`).
+- **Exception — auxiliary models of the four parents** (`managedobject`, `notificationgroup`, `objectmodel`, `prefixtable`): the parent modules and their `partials/` files reference each other via **relative** imports (`.partials.<stem>`, `..<parent>`); the in-package consumers (`label.py`, `types/managedobjectmanager.py`) use the canonical relative partials path.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
 
