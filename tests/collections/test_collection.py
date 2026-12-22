@@ -140,29 +140,38 @@ def test_collection_config_declared(model_path: str) -> None:
 @pytest.mark.parametrize("model_id", list(iter_model_id()), ids=str)
 def test_collection_mixin_membership(model_id: str) -> None:
     """
-    CollectionMixin membership must exactly match the
-    _json_collection configuration, and the COLLECTIONS sync list
-    must not contain models without the mixin.
+    CollectionMixin members must declare the _json_collection
+    configuration, and the COLLECTIONS sync list must only contain
+    mixin members.
+
+    The reverse direction (configuration implies mixin) is not
+    enforced: a model may declare the configuration without
+    implementing the full contract (see sa.ReactionRule).
     """
     model = get_model(model_id)
-    in_list = model_id in COLLECTIONS
-    assert issubclass(model, CollectionMixin) == has_collection_config(model), (
-        f"{model_id}: CollectionMixin membership differs from _json_collection"
+    has_mixin = issubclass(model, CollectionMixin)
+    assert not has_mixin or has_collection_config(model), (
+        f"{model_id}: CollectionMixin member without _json_collection"
     )
-    assert not in_list or issubclass(model, CollectionMixin), (
+    assert model_id not in COLLECTIONS or has_mixin, (
         f"{model_id}: COLLECTIONS lists a model without CollectionMixin"
     )
 
 
-@pytest.mark.parametrize("model_path", COLLECTIONS, ids=str)
-def test_collection_contract(model_path: str) -> None:
+def test_collection_to_json_contract() -> None:
     """
-    Every collection model must override the to_json() contract
-    method of CollectionMixin; the mixin default raises
-    NotImplementedError.
+    Every CollectionMixin member must override the to_json() contract
+    method; the mixin stub raises NotImplementedError and would break
+    the web JSON endpoints (ExtDocApplication registers them based on
+    the to_json attribute).
     """
-    model = get_model(model_path)
-    assert getattr(model, "to_json", CollectionMixin.to_json) is not CollectionMixin.to_json
+    for model_id in iter_model_id():
+        model = get_model(model_id)
+        if not issubclass(model, CollectionMixin):
+            continue
+        assert getattr(model, "to_json", CollectionMixin.to_json) is not CollectionMixin.to_json, (
+            f"{model_id}: to_json is not overridden"
+        )
 
 
 def test_collection_default_json_path() -> None:

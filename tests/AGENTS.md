@@ -15,7 +15,6 @@ All test files: `test_<name>.py` (snake_case). Directory-organized tests match d
 ```
 tests/                      # root-level standalone unit tests
   conftest.py              # pytest configuration, fixtures, timing
-  utils.py                 # shared utilities (check_protocol, etc.)
   test_0000_init_db.py     # database initialization marker
   ...                      # many standalone unit tests for core modules
   
@@ -84,14 +83,6 @@ Fixtures are loaded from JSON files specified in `config.tests.fixtures_paths`. 
 ```
 
 Data fields prefixed with `$` are metadata. Non-prefixed fields map to model attributes or FK references. Cross-record FK references are supported — if a fixture field name matches an existing FK target, the loader resolves it automatically by querying the database. This means fixture import order does NOT matter.
-
-### Protocol checking utility
-Use `tests/utils.py::check_protocol` to verify an implementation class matches an expected interface:
-```python
-from tests.utils import check_protocol
-
-check_protocol(ExpectedProtoClass, ActualImplClass)
-```
 
 ## CI Pipeline
 

@@ -12,7 +12,6 @@ from __future__ import annotations
 import datetime as dt
 import logging
 from collections.abc import Iterable
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 # Third-party modules
@@ -45,7 +44,6 @@ from noc.core.mx import (
     get_subscriber_id,
     send_notification,
 )
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.settings import LANGUAGE_CODE
 
@@ -788,9 +786,6 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
                 "message_types",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
 
 def __getattr__(name: str) -> type:

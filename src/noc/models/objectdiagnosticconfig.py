@@ -11,7 +11,6 @@
 import operator
 from collections import defaultdict
 from collections.abc import Callable, Iterable
-from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -41,7 +40,6 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 
 from .alarmclass import AlarmClass
@@ -155,9 +153,6 @@ class ObjectDiagnosticConfig(
                 "description",
             ],
         )
-
-    def get_json_path(self) -> Path:
-        return safe_json_path(self.name)
 
     def get_config(self, o: Any) -> DiagnosticConfig:
         checks, d_ctx = [], []
