@@ -48,6 +48,9 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.inputsources import InputSource
+from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
+from noc.core.models.servicestatus import AffectedItem, Status
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_message
 from noc.core.resourcegroup.decorator import resourcegroup
@@ -62,9 +65,6 @@ from noc.models.partials.remotemappingitem import RemoteMappingItem
 from noc.models.partials.servicedependency import ServiceDependency  # noqa: F401
 from noc.models.partials.statusaffecteditem import StatusAffectedItem  # noqa: F401
 from noc.models.partials.watchdocumentitem import WatchDocumentItem
-from noc.models.types.inputsources import InputSource
-from noc.models.types.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
-from noc.models.types.servicestatus import AffectedItem, Status
 
 from .agent import Agent
 from .label import Label

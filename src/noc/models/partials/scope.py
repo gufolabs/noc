@@ -16,7 +16,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.models.types.cfgactioncommands import ScopeConfig
+from noc.core.models.cfgactioncommands import ScopeConfig
 
 
 class Scope(EmbeddedDocument):

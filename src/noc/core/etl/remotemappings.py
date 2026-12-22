@@ -15,8 +15,8 @@ from typing import Any
 from jinja2 import Template
 
 # NOC modules
+from noc.core.models.inputsources import InputSource
 from noc.models import is_document
-from noc.models.types.inputsources import InputSource
 
 logger = logging.getLogger(__name__)
 DEFAULT_SOURCE = InputSource.UNKNOWN.value

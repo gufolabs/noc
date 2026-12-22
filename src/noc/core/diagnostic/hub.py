@@ -21,8 +21,8 @@ from noc.config import config
 from noc.core.checkers.base import Check, CheckResult, MetricValue, register_checks
 from noc.core.checkers.registry import DiagnosticCheckRegister
 from noc.core.ioloop.util import run_sync
+from noc.core.models.inputsources import InputSource
 from noc.models import is_document
-from noc.models.types.inputsources import InputSource
 
 from .item import DiagnosticItem
 from .types import DiagnosticConfig, DiagnosticState, DiagnosticValue

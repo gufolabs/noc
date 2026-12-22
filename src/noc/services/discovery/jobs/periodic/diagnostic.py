@@ -15,12 +15,12 @@ from noc.core.checkers.base import Check, CheckResult, MetricValue
 from noc.core.checkers.loader import loader
 from noc.core.diagnostic.hub import DiagnosticHub
 from noc.core.diagnostic.types import DiagnosticState
+from noc.core.models.inputsources import InputSource
 from noc.core.script.scheme import CLICredential, SNMPCredential, SNMPv3Credential
 from noc.core.service.client import open_sync_rpc
 from noc.core.service.error import RPCError
 from noc.models.credentialcheckrule import CredentialCheckRule
 from noc.models.metrictype import MetricType
-from noc.models.types.inputsources import InputSource
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

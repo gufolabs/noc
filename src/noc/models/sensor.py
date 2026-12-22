@@ -36,6 +36,8 @@ from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
+from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.loader import get_service
@@ -43,8 +45,6 @@ from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 from noc.models.partials.watchdocumentitem import WatchDocumentItem
-from noc.models.types.cfgmetrics import MetricCollectorConfig, MetricItem
-from noc.models.types.sensorprotos import SensorProtocol
 
 from .agent import Agent
 from .label import Label

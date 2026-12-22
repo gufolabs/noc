@@ -18,7 +18,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.models.types.servicestatus import AffectedItem, Status
+from noc.core.models.servicestatus import AffectedItem, Status
 
 
 class StatusAffectedItem(EmbeddedDocument):

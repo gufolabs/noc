@@ -14,7 +14,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.models.types.valuetype import ValueType
+from noc.core.models.valuetype import ValueType
 
 
 class EventClassVar(EmbeddedDocument):

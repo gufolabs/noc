@@ -39,6 +39,7 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgactions import ActionType
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.runner.job import JobRequest
 from noc.models import get_model
@@ -46,7 +47,6 @@ from noc.models.partials.actionitem import ActionItem  # noqa: F401
 from noc.models.partials.affectedrule import AffectedRule  # noqa: F401
 from noc.models.partials.fielddata import FieldData  # noqa: F401
 from noc.models.partials.reactionrule_match import Match  # noqa: F401
-from noc.models.types.cfgactions import ActionType
 
 from .notificationgroup import NotificationGroup
 

@@ -96,6 +96,8 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
+from noc.core.models.problem import ProblemItem
 from noc.core.mx import (
     MX_NOTIFICATION_DELAY,
     MessageMeta,
@@ -128,7 +130,6 @@ from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 from noc.core.wf.interaction import Interaction
 from noc.models.types.actionsproxy import ActionsProxy  # noqa: F401
-from noc.models.types.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.models.types.credentials import Credentials  # noqa: F401
 from noc.models.types.interactionhub import InteractionHub  # noqa: F401
 from noc.models.types.maintenanceitem import MaintenanceItem  # noqa: F401
@@ -137,7 +138,6 @@ from noc.models.types.mappingitem import MappingItem  # noqa: F401
 from noc.models.types.matchersproxy import MatchersProxy  # noqa: F401
 from noc.models.types.modelcapsitem import ModelCapsItem
 from noc.models.types.objectuplinks import ObjectUplinks  # noqa: F401
-from noc.models.types.problem import ProblemItem
 from noc.models.types.scriptsproxy import ScriptsProxy  # noqa: F401
 
 from .administrativedomain import AdministrativeDomain
@@ -2484,7 +2484,7 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         # NOC modules
         from noc.core.checkers.base import NODATA
-        from noc.models.types.serviceinstanceconfig import InstanceType
+        from noc.core.models.serviceinstanceconfig import InstanceType
 
         from .interface import Interface
         from .interfaceprofile import InterfaceProfile

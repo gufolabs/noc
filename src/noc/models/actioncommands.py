@@ -25,13 +25,13 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.models.partials.actioncommandstestcase import ActionCommandsTestCase  # noqa: F401
 from noc.models.partials.platformmatch import PlatformMatch  # noqa: F401
 from noc.models.partials.scope import Scope  # noqa: F401
-from noc.models.types.cfgactioncommands import ActionCommandConfig, ScopeConfig
 
 from .action import Action
 from .profile import Profile

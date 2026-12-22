@@ -9,11 +9,11 @@
 from typing import Any
 
 # NOC modules
+from noc.core.models.inputsources import InputSource
 from noc.models.capability import Capability
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.service import Service as ServiceModel
 from noc.models.serviceprofile import ServiceProfile
-from noc.models.types.inputsources import InputSource
 
 from ..models.service import Instance, Service
 from .base import BaseLoader

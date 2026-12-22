@@ -47,6 +47,7 @@ Rules:
 
 ## Out of Scope
 
+- **Framework dataclass definitions live in `noc/core/models/`** (`cfgmetrics`, `cfgactions`, `cfgactioncommands`, `cfginteractions`, `escalationpolicy`, `inputsources`, `problem`, `sensorprotos`, `serviceinstanceconfig`, `servicestatus`, `valuetype`). They are configuration/data types, not models: do not move them into this package or its subpackages.
 - **ClickHouse models stay in `noc/bi/models/`.** `noc.core.clickhouse.loader.ModelLoader` hardcodes `base_path = ("bi", "models")`; moving CH models here breaks `migrate-ch` until the loader is re-pointed.
 - `models/__init__.py` carries the `# TESTS: ALLOW_NON_EMPTY_INIT` marker (lazy loading and utilities). `partials/__init__.py` and `types/__init__.py` must remain empty.
 

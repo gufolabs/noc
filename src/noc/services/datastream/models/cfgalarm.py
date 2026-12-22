@@ -12,7 +12,7 @@ from typing import Any, Literal
 from pydantic import BaseModel
 
 # NOC modules
-from noc.models.types.valuetype import ValueType
+from noc.core.models.valuetype import ValueType
 
 from .utils import DisposeAction
 

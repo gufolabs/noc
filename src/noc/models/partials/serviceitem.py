@@ -14,7 +14,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.fm.enum import ItemStatus
-from noc.models.types.servicestatus import Status
+from noc.core.models.servicestatus import Status
 
 
 class ServiceItem(EmbeddedDocument):

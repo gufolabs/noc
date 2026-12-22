@@ -10,8 +10,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 # NOC modules
-from noc.models.types.inputsources import InputSource
-from noc.models.types.valuetype import ValueType
+from noc.core.models.inputsources import InputSource
+from noc.core.models.valuetype import ValueType
 
 if TYPE_CHECKING:
     # NOC modules

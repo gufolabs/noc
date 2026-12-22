@@ -27,6 +27,8 @@ from noc.core.fm.enum import ActionStatus, AlarmAction, GroupType, ItemStatus
 from noc.core.fm.request import ActionConfig, AlarmActionRequest, WhenCondition
 from noc.core.lock.process import ProcessLock
 from noc.core.log import PrefixLoggerAdapter
+from noc.core.models.escalationpolicy import EscalationPolicy
+from noc.core.models.servicestatus import Status as ServiceStatus
 from noc.core.scheduler.job import Job
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.core.span import PARENT_SAMPLE, Span
@@ -37,8 +39,6 @@ from noc.models.partials.watchitem import WatchItem
 from noc.models.service import Service
 from noc.models.ttsystem import TTSystem
 from noc.models.types.alarmwatch import Effect
-from noc.models.types.escalationpolicy import EscalationPolicy
-from noc.models.types.servicestatus import Status as ServiceStatus
 from noc.models.types.utils import get_alarm
 from noc.models.user import User
 

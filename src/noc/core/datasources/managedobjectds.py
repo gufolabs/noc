@@ -26,6 +26,7 @@ from noc.core.diagnostic.hub import (
     SYSLOG_DIAG,
 )
 from noc.core.diagnostic.types import DiagnosticState
+from noc.core.models.valuetype import ValueType
 from noc.core.validators import is_objectid
 from noc.models.authprofile import AuthProfile
 from noc.models.capability import Capability
@@ -39,7 +40,6 @@ from noc.models.pool import Pool
 from noc.models.profile import Profile
 from noc.models.project import Project
 from noc.models.remotesystem import RemoteSystem
-from noc.models.types.valuetype import ValueType
 from noc.models.vendor import Vendor
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo, caps_dtype_map

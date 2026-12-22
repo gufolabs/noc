@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 # NOC modules
 # NOC Modules
-from noc.models.types.cfgactions import ActionType
+from noc.core.models.cfgactions import ActionType
 
 
 class ObjectEffect(enum.Enum):

@@ -34,14 +34,14 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.cfgactioncommands import ActionCommandConfig, ScopeConfig
+from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.runner.models.jobreq import InputMapping, JobRequest, KVInputMapping
 from noc.core.topology.base import TopologyBase
 from noc.models.partials.actionparameter import ActionParameter  # noqa: F401
 from noc.models.partials.actionsetitem import ActionSetItem  # noqa: F401
-from noc.models.types.cfgactioncommands import ActionCommandConfig, ScopeConfig
-from noc.models.types.valuetype import ARRAY_ANNEX, ValueType
 
 from .handler import Handler
 

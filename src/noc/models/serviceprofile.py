@@ -38,18 +38,18 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.serviceinstanceconfig import (
+    InstanceType,
+    ServiceInstanceConfig,
+    ServiceInstanceTypeConfig,
+)
+from noc.core.models.servicestatus import Status
 from noc.core.mongo.fields import PlainReferenceField
 from noc.models.partials.alarmstatusrule import AlarmStatusRule  # noqa: F401
 from noc.models.partials.calculatedstatusrule import CalculatedStatusRule  # noqa: F401
 from noc.models.partials.diagnosticsettings import DiagnosticSettings  # noqa: F401
 from noc.models.partials.instancesettings import InstanceSettings  # noqa: F401
-from noc.models.types.serviceinstanceconfig import (
-    InstanceType,
-    ServiceInstanceConfig,
-    ServiceInstanceTypeConfig,
-)
 from noc.models.types.serviceprofile_consts import condition_map  # noqa: F401
-from noc.models.types.servicestatus import Status
 
 from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity

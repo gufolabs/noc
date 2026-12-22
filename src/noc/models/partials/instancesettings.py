@@ -17,14 +17,14 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.core.mongo.fields import PlainReferenceField
-from noc.models.capability import Capability
-from noc.models.resourcegroup import ResourceGroup
-from noc.models.types.serviceinstanceconfig import (
+from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
     ServiceInstanceTypeConfig,
 )
+from noc.core.mongo.fields import PlainReferenceField
+from noc.models.capability import Capability
+from noc.models.resourcegroup import ResourceGroup
 
 
 class InstanceSettings(EmbeddedDocument):

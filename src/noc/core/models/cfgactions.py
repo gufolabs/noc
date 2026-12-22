@@ -20,7 +20,7 @@ from noc.core.defer import call_later
 # NOC Modules
 from noc.core.diagnostic.types import DiagnosticState
 from noc.core.handler import get_handler
-from noc.models.types.cfginteractions import Interaction
+from noc.core.models.cfginteractions import Interaction
 
 MIN_DISCOVERY_DELAY_SEC = 60
 

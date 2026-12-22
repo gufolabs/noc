@@ -12,7 +12,7 @@ from datetime import datetime
 from pydantic import ConfigDict
 
 # NOC modules
-from noc.models.types.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
+from noc.core.models.serviceinstanceconfig import InstanceType, ServiceInstanceConfig
 
 from .base import BaseModel, _BaseModel
 from .resourcegroup import ResourceGroup

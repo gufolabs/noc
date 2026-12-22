@@ -17,9 +17,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.diagnostic.types import CtxItem, DiagnosticConfig
+from noc.core.models.servicestatus import Status
 from noc.models.alarmclass import AlarmClass
 from noc.models.handler import Handler
-from noc.models.types.servicestatus import Status
 
 
 class DiagnosticSettings(EmbeddedDocument):

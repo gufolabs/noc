@@ -28,12 +28,12 @@ from noc.core.fm.request import ActionConfig, ActionItem, AlarmActionRequest
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.core.tt.types import TTSystemConfig
 from noc.models.partials.escalationaction import EscalationAction  # noqa: F401
 from noc.models.partials.escalationprofile_escalationitem import EscalationItem  # noqa: F401
 from noc.models.partials.ttsystemitem import TTSystemItem  # noqa: F401
 from noc.models.types.alarmwatch import Effect
-from noc.models.types.escalationpolicy import EscalationPolicy
 
 from .activealarm import ActiveAlarm
 from .group import Group

@@ -18,9 +18,9 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.models.servicestatus import Status
 from noc.core.mongo.fields import PlainReferenceField
 from noc.models.alarmseverity import AlarmSeverity
-from noc.models.types.servicestatus import Status
 
 
 class AlarmStatusRule(EmbeddedDocument):

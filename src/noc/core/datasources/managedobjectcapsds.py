@@ -11,10 +11,10 @@ from collections.abc import AsyncIterable, Iterable
 from typing import Any
 
 # NOC modules
+from noc.core.models.valuetype import ValueType
 from noc.core.validators import is_objectid
 from noc.models.capability import Capability
 from noc.models.managedobject import ManagedObject
-from noc.models.types.valuetype import ValueType
 
 from .base import BaseDataSource, FieldInfo, FieldType
 

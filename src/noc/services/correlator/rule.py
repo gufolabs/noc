@@ -13,10 +13,10 @@ from typing import Any, Self
 # NOC modules
 from noc.core.fm.event import Event
 from noc.core.matcher import build_matcher
+from noc.core.models.valuetype import ValueType
 from noc.models import get_model
 from noc.models.alarmclass import AlarmClass
 from noc.models.eventclass import EventClass
-from noc.models.types.valuetype import ValueType
 from noc.services.datastream.models.cfgalarm import DispositionRule
 
 

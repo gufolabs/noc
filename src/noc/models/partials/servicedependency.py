@@ -23,9 +23,9 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.models.servicestatus import Status
 from noc.core.mongo.fields import PlainReferenceField
 from noc.models.resourcegroup import ResourceGroup
-from noc.models.types.servicestatus import Status
 
 if TYPE_CHECKING:
     # NOC modules

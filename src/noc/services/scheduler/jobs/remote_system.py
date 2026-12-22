@@ -14,13 +14,13 @@ from time import perf_counter
 from noc.config import config
 from noc.core.etl.remotesystem.base import StepResult
 from noc.core.jsonutils import iter_chunks
+from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mx import MessageType, send_message
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.core.service.loader import get_service
 from noc.models.remotesystem import RemoteSystem
 from noc.models.sensor import Sensor
 from noc.models.sensorprofile import SensorProfile
-from noc.models.types.sensorprotos import SensorProtocol
 
 NS = 1_000_000_000
 SEND_METRICS_CHUK_SIZE = 5_000

@@ -38,17 +38,17 @@ from noc.core.ip import IP
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.core.resource import from_resource
-from noc.core.validators import is_fqdn, is_ipv4
-from noc.models.partials.addressitem import AddressItem  # noqa: F401
-from noc.models.types.inputsources import InputSource
-from noc.models.types.serviceinstanceconfig import (
+from noc.core.models.inputsources import InputSource
+from noc.core.models.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
     ServiceInstanceTypeConfig,
 )
-from noc.models.types.valuetype import ValueType
+from noc.core.models.valuetype import ValueType
+from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.resource import from_resource
+from noc.core.validators import is_fqdn, is_ipv4
+from noc.models.partials.addressitem import AddressItem  # noqa: F401
 
 from .activealarm import ActiveAlarm
 from .managedobject import ManagedObject

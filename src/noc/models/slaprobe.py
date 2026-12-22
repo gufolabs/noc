@@ -39,11 +39,11 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
+from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.validators import is_ipv4
 from noc.core.wf.decorator import workflow
 from noc.models.partials.capsitem import CapsItem
-from noc.models.types.cfgmetrics import MetricCollectorConfig, MetricItem
 
 from .agent import Agent
 from .label import Label

@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 # NOC modules
-from noc.models.types.serviceinstanceconfig import InstanceType
+from noc.core.models.serviceinstanceconfig import InstanceType
 
 from .utils import ProjectItem, RemoteMapItem, RemoteSystemItem, StateItem
 

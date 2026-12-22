@@ -14,6 +14,9 @@ import orjson
 
 # NOC modules
 from noc.core.clickhouse.connect import connection
+from noc.core.models.inputsources import InputSource
+from noc.core.models.serviceinstanceconfig import InstanceType
+from noc.core.models.valuetype import ValueType
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.models.interface import Interface
 from noc.models.managedobject import ManagedObject
@@ -21,9 +24,6 @@ from noc.models.serviceinstance import ServiceInstance
 from noc.models.serviceprofile import ServiceProfile
 from noc.models.servicesummary import ServiceSummary
 from noc.models.subinterface import SubInterface
-from noc.models.types.inputsources import InputSource
-from noc.models.types.serviceinstanceconfig import InstanceType
-from noc.models.types.valuetype import ValueType
 
 # bitTest(mac, 41) filter locally administered
 # AND NOT bitTest(mac, 41)

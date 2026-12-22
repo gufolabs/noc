@@ -15,8 +15,8 @@ from bson import ObjectId
 from pydantic import BaseModel, Field
 
 # NOC modules
+from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.models.types.alarmwatch import Effect
-from noc.models.types.escalationpolicy import EscalationPolicy
 
 from .enum import AlarmAction
 

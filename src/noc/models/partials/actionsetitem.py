@@ -21,8 +21,8 @@ from mongoengine.fields import (
 )
 
 # NOC modules
+from noc.core.models.cfgactioncommands import ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.types.cfgactioncommands import ScopeConfig
 
 if TYPE_CHECKING:
     # NOC modules

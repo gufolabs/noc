@@ -21,7 +21,7 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.diagnostic.types import CheckStatus
-from noc.models.types.inputsources import InputSource
+from noc.core.models.inputsources import InputSource
 
 
 class CheckItem(EmbeddedDocument):

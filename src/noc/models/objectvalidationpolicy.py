@@ -20,9 +20,9 @@ from mongoengine.fields import EmbeddedDocumentListField, StringField
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
 from noc.models.partials.objectvalidationrule import ObjectValidationRule  # noqa: F401
-from noc.models.types.problem import ProblemItem
 
 from .confdbquery import ConfDBQuery
 

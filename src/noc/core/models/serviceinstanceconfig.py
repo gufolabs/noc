@@ -16,10 +16,9 @@ import bson
 from mongoengine.queryset.visitor import Q
 
 # NOC modules
-from noc.core.validators import is_fqdn, is_ipv4
-
 # NOC Modules
-from noc.models.types.valuetype import ValueType
+from noc.core.models.valuetype import ValueType
+from noc.core.validators import is_fqdn, is_ipv4
 
 
 class InstanceType(enum.Enum):

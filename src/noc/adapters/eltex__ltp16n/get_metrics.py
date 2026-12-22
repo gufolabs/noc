@@ -20,8 +20,8 @@ from noc.adapters.generic__host.get_metrics import (
     Script as GetMetricsScript,
 )
 from noc.core.adapters.get_metrics import IGetMetrics
+from noc.core.models.cfgmetrics import MetricCollectorConfig
 from noc.core.text import list_to_ranges, parse_kv
-from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 
 class Script(GetMetricsScript):

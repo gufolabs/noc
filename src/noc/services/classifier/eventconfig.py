@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import Self
 
 # NOC modules
-from noc.models.types.valuetype import ValueType
+from noc.core.models.valuetype import ValueType
 
 
 @dataclass(frozen=True, slots=True)

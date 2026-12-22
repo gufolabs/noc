@@ -17,9 +17,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.ip import IP
+from noc.core.models.inputsources import InputSource
 from noc.core.mongo.fields import PlainReferenceField
 from noc.models.pool import Pool
-from noc.models.types.inputsources import InputSource
 
 
 class AddressItem(EmbeddedDocument):
