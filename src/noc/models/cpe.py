@@ -41,13 +41,13 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import ShapeOverlay, TopologyNode, TopologyNodeType
 from noc.core.validators import is_ipv4
 from noc.core.wf.decorator import workflow
-from noc.models.partials.capsitem import CapsItem
-from noc.models.partials.controlleritem import ControllerItem  # noqa: F401
 
 from .cpeprofile import CPEProfile
 from .label import Label
 from .managedobject import ManagedObject
 from .metricrule import MetricRule
+from .partials.capsitem import CapsItem
+from .partials.controlleritem import ControllerItem  # noqa: F401
 from .state import State
 from .textindex import full_text_search
 

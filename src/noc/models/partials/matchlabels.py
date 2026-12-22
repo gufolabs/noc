@@ -9,8 +9,7 @@
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import ListField, StringField
 
-# NOC modules
-from noc.models.label import Label
+from ..label import Label
 
 
 class MatchLabels(EmbeddedDocument):

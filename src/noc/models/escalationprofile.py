@@ -30,14 +30,14 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.escalationpolicy import EscalationPolicy
 from noc.core.tt.types import TTSystemConfig
-from noc.models.partials.escalationaction import EscalationAction  # noqa: F401
-from noc.models.partials.escalationprofile_escalationitem import EscalationItem  # noqa: F401
-from noc.models.partials.ttsystemitem import TTSystemItem  # noqa: F401
-from noc.models.types.alarmwatch import Effect
 
 from .activealarm import ActiveAlarm
 from .group import Group
+from .partials.escalationaction import EscalationAction  # noqa: F401
+from .partials.escalationprofile_escalationitem import EscalationItem  # noqa: F401
+from .partials.ttsystemitem import TTSystemItem  # noqa: F401
 from .ttsystem import TTSystem
+from .types.alarmwatch import Effect
 from .user import User
 
 

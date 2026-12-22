@@ -22,9 +22,9 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.problem import ProblemItem
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.interfacevalidationrule import InterfaceValidationRule  # noqa: F401
 
 from .confdbquery import ConfDBQuery
+from .partials.interfacevalidationrule import InterfaceValidationRule  # noqa: F401
 
 id_lock = threading.Lock()
 

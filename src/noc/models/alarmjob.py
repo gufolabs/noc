@@ -28,13 +28,13 @@ from mongoengine.fields import (
 # NOC modules
 # NOC models
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.actionlog import ActionLog  # noqa: F401
-from noc.models.partials.alarmitem import AlarmItem  # noqa: F401
-from noc.models.partials.alarmjob_groupitem import GroupItem  # noqa: F401
-from noc.models.partials.serviceitem import ServiceItem  # noqa: F401
-from noc.models.types.alarmjob_jobstatus import JobStatus  # noqa: F401
 
+from .partials.actionlog import ActionLog  # noqa: F401
+from .partials.alarmitem import AlarmItem  # noqa: F401
+from .partials.alarmjob_groupitem import GroupItem  # noqa: F401
+from .partials.serviceitem import ServiceItem  # noqa: F401
 from .servicesummary import ObjectSummaryItem, SummaryItem
+from .types.alarmjob_jobstatus import JobStatus  # noqa: F401
 
 # Already escalated doc
 

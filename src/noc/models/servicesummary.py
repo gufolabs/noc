@@ -22,11 +22,11 @@ from pymongo.errors import BulkWriteError, OperationFailure
 # NOC modules
 from noc.core.defer import call_later
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.objectsummaryitem import ObjectSummaryItem  # noqa: F401
-from noc.models.partials.summaryitem import SummaryItem  # noqa: F401
 
 from .interfaceprofile import InterfaceProfile
 from .managedobjectprofile import ManagedObjectProfile
+from .partials.objectsummaryitem import ObjectSummaryItem  # noqa: F401
+from .partials.summaryitem import SummaryItem  # noqa: F401
 from .serviceprofile import ServiceProfile
 from .subscriber import Subscriber
 from .subscriberprofile import SubscriberProfile

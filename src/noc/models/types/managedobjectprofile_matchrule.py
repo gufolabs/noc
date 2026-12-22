@@ -12,8 +12,7 @@ from typing import Any
 from django.db.models.query_utils import Q as d_Q
 from pydantic import BaseModel, field_validator, model_validator
 
-# NOC modules
-from noc.models.resourcegroup import ResourceGroup
+from ..resourcegroup import ResourceGroup
 
 
 class MatchRule(BaseModel):

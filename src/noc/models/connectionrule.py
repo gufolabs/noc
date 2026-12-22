@@ -19,8 +19,9 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.context import Context  # noqa: F401
-from noc.models.partials.rule import Rule  # noqa: F401
+
+from .partials.context import Context  # noqa: F401
+from .partials.rule import Rule  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connection_rule")])

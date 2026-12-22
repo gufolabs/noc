@@ -19,7 +19,8 @@ from mongoengine.fields import EmbeddedDocumentListField, StringField
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.dsformat import DSFormat  # noqa: F401
+
+from .partials.dsformat import DSFormat  # noqa: F401
 
 
 class DataStreamConfig(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):

@@ -25,8 +25,7 @@ from noc.core.models.cfgactioncommands import ScopeConfig
 from noc.core.mongo.fields import PlainReferenceField
 
 if TYPE_CHECKING:
-    # NOC modules
-    from noc.models.action import Action
+    from ..action import Action
 
 
 class ActionSetItem(EmbeddedDocument):

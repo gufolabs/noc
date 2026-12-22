@@ -17,7 +17,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.pool import Pool
+
+from ..pool import Pool
 
 
 class NetworkRange(EmbeddedDocument):

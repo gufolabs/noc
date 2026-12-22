@@ -19,7 +19,8 @@ from noc.config import config
 from noc.core.comp import smart_text
 from noc.core.middleware.tls import get_user
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.fieldchange import FieldChange  # noqa: F401
+
+from .partials.fieldchange import FieldChange  # noqa: F401
 
 logger = logging.getLogger(__name__)
 

@@ -125,16 +125,6 @@ from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 from noc.core.wf.interaction import Interaction
-from noc.models.types.actionsproxy import ActionsProxy  # noqa: F401
-from noc.models.types.credentials import Credentials  # noqa: F401
-from noc.models.types.interactionhub import InteractionHub  # noqa: F401
-from noc.models.types.maintenanceitem import MaintenanceItem  # noqa: F401
-from noc.models.types.managedobjectmanager import ManagedObjectManager  # noqa: F401
-from noc.models.types.mappingitem import MappingItem  # noqa: F401
-from noc.models.types.matchersproxy import MatchersProxy  # noqa: F401
-from noc.models.types.modelcapsitem import ModelCapsItem
-from noc.models.types.objectuplinks import ObjectUplinks  # noqa: F401
-from noc.models.types.scriptsproxy import ScriptsProxy  # noqa: F401
 
 from .administrativedomain import AdministrativeDomain
 from .authprofile import AuthProfile
@@ -160,6 +150,16 @@ from .state import State
 from .textindex import TextIndex, full_text_search
 from .timepattern import TimePattern
 from .ttsystem import DEFAULT_TTSYSTEM_SHARD, TTSystem
+from .types.actionsproxy import ActionsProxy  # noqa: F401
+from .types.credentials import Credentials  # noqa: F401
+from .types.interactionhub import InteractionHub  # noqa: F401
+from .types.maintenanceitem import MaintenanceItem  # noqa: F401
+from .types.managedobjectmanager import ManagedObjectManager  # noqa: F401
+from .types.mappingitem import MappingItem  # noqa: F401
+from .types.matchersproxy import MatchersProxy  # noqa: F401
+from .types.modelcapsitem import ModelCapsItem
+from .types.objectuplinks import ObjectUplinks  # noqa: F401
+from .types.scriptsproxy import ScriptsProxy  # noqa: F401
 from .user import User
 from .vendor import Vendor
 

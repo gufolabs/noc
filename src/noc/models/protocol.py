@@ -39,15 +39,15 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.protodcsources.base import BaseDiscriminatorSource
-from noc.models.partials.discriminatorattr import DiscriminatorAttr  # noqa: F401
-from noc.models.partials.protocolattr import ProtocolAttr  # noqa: F401
-from noc.models.types.protocol_consts import (
+
+from .partials.discriminatorattr import DiscriminatorAttr  # noqa: F401
+from .partials.protocolattr import ProtocolAttr  # noqa: F401
+from .technology import Technology
+from .types.protocol_consts import (
     PROTOCOL_DIRECTION_CODES,  # noqa: F401
     rx_mode,  # noqa: F401
 )
-from noc.models.types.protocolvariant import ProtocolVariant  # noqa: F401
-
-from .technology import Technology
+from .types.protocolvariant import ProtocolVariant  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connections__protocols__protocol")])

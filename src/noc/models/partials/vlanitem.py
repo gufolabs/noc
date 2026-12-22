@@ -13,9 +13,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.vlanfilter import VLANFilter
-from noc.models.vlanprofile import VLANProfile
+from ..vlanfilter import VLANFilter
+from ..vlanprofile import VLANProfile
 
 
 class VLANItem(EmbeddedDocument):

@@ -11,7 +11,8 @@ from mongoengine.fields import BooleanField, StringField
 
 # NOC modules
 from noc.core.validators import is_objectid
-from noc.models.types.modelinterface_consts import A_TYPE
+
+from ..types.modelinterface_consts import A_TYPE
 
 
 class ModelInterfaceAttr(EmbeddedDocument):

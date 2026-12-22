@@ -30,10 +30,11 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.topology.base import TopologyBase
 from noc.core.topology.base import loader as t_loader
 from noc.core.topology.types import Layout
-from noc.models.partials.linksettings import LinkSettings  # noqa: F401
-from noc.models.partials.nodesettings import NodeSettings  # noqa: F401
-from noc.models.partials.vertexposition import VertexPosition  # noqa: F401
-from noc.models.types.mapsettings_consts import (
+
+from .partials.linksettings import LinkSettings  # noqa: F401
+from .partials.nodesettings import NodeSettings  # noqa: F401
+from .partials.vertexposition import VertexPosition  # noqa: F401
+from .types.mapsettings_consts import (
     LC_NORMAL,  # noqa: F401
     LC_ROUNDED,  # noqa: F401
     LC_SMOOTH,  # noqa: F401

@@ -44,7 +44,6 @@ from noc.core.service.loader import get_service
 from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
-from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .agent import Agent
 from .label import Label
@@ -53,6 +52,7 @@ from .measurementunits import MeasurementUnits
 from .metricrule import MetricRule
 from .metrictype import MetricType
 from .object import Object
+from .partials.watchdocumentitem import WatchDocumentItem
 from .remotesystem import RemoteSystem
 from .sensorprofile import SensorProfile
 from .state import State

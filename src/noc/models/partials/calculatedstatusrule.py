@@ -16,8 +16,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.models.servicestatus import Status
-from noc.models.resourcegroup import ResourceGroup
-from noc.models.types.serviceprofile_consts import condition_map
+
+from ..resourcegroup import ResourceGroup
+from ..types.serviceprofile_consts import condition_map
 
 
 class CalculatedStatusRule(EmbeddedDocument):

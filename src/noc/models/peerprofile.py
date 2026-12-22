@@ -24,8 +24,8 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.types.modeldataitem import ModelDataItem  # noqa: F401
 
+from .types.modeldataitem import ModelDataItem  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()

@@ -49,12 +49,12 @@ from noc.core.mx import MX_NOTIFICATION_GROUP_ID, MX_PROFILE_ID, MessageType, se
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.validators import is_ipv4, is_mac
 from noc.core.wf.decorator import workflow
-from noc.models.partials.capsitem import CapsItem
 
 from .coverage import Coverage
 from .interfaceprofile import InterfaceProfile
 from .label import Label
 from .managedobject import ManagedObject
+from .partials.capsitem import CapsItem
 from .project import Project
 from .state import State
 

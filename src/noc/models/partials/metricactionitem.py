@@ -20,10 +20,11 @@ from mongoengine.fields import (
 from noc.core.cdag.factory.config import GraphConfig, NodeItem
 from noc.core.cdag.node.alarm import VarItem
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.metricaction import MetricAction
-from noc.models.metrictype import MetricType
-from noc.models.partials.metricrule_thresholdconfig import ThresholdConfig
-from noc.models.pool import Pool
+
+from ..metricaction import MetricAction
+from ..metrictype import MetricType
+from ..pool import Pool
+from .metricrule_thresholdconfig import ThresholdConfig
 
 
 class MetricActionItem(EmbeddedDocument):

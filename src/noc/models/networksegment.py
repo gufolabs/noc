@@ -36,12 +36,12 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.core.topology.types import TopologyNode, TopologyNodeType
-from noc.models.partials.vlantranslation import VLANTranslation  # noqa: F401
 
 from .allocationgroup import AllocationGroup
 from .l2domain import L2Domain
 from .link import Link
 from .networksegmentprofile import NetworkSegmentProfile
+from .partials.vlantranslation import VLANTranslation  # noqa: F401
 from .remotesystem import RemoteSystem
 from .servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
 

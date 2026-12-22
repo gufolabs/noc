@@ -37,11 +37,11 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.sensorprofile_matchrule import MatchRule  # noqa: F401
 
 from .label import Label
 from .measurementunits import MeasurementUnits
 from .metrictype import MetricType
+from .partials.sensorprofile_matchrule import MatchRule  # noqa: F401
 from .style import Style
 from .workflow import Workflow
 

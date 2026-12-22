@@ -38,17 +38,17 @@ from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_TO_STAGE_NAME, MessageType, send_message
 from noc.core.watchers.decorator import watchers
 from noc.core.watchers.types import ObjectEffect
-from noc.models.partials.maintenanceobject import MaintenanceObject  # noqa: F401
-from noc.models.partials.maintenancesegment import MaintenanceSegment  # noqa: F401
-from noc.models.partials.maintenanceservice import MaintenanceService  # noqa: F401
-from noc.models.partials.remoteobject import RemoteObject  # noqa: F401
-from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .administrativedomain import AdministrativeDomain
 from .maintenancetype import MaintenanceType
 from .managedobject import ManagedObject
 from .networksegment import NetworkSegment
 from .notificationgroup import NotificationGroup
+from .partials.maintenanceobject import MaintenanceObject  # noqa: F401
+from .partials.maintenancesegment import MaintenanceSegment  # noqa: F401
+from .partials.maintenanceservice import MaintenanceService  # noqa: F401
+from .partials.remoteobject import RemoteObject  # noqa: F401
+from .partials.watchdocumentitem import WatchDocumentItem
 from .remotesystem import RemoteSystem
 from .service import Service
 from .template import Template

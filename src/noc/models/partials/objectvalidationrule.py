@@ -11,8 +11,9 @@ from mongoengine.fields import BooleanField, DictField, StringField
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.alarmclass import AlarmClass
-from noc.models.confdbquery import ConfDBQuery
+
+from ..alarmclass import AlarmClass
+from ..confdbquery import ConfDBQuery
 
 
 class ObjectValidationRule(EmbeddedDocument):

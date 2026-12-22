@@ -13,8 +13,7 @@ from mongoengine.fields import (
     ReferenceField,
 )
 
-# NOC modules
-from noc.models.metrictype import MetricType
+from ..metrictype import MetricType
 
 
 class InterfaceProfileMetrics(EmbeddedDocument):

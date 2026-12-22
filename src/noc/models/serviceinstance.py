@@ -48,10 +48,10 @@ from noc.core.models.valuetype import ValueType
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.resource import from_resource
 from noc.core.validators import is_fqdn, is_ipv4
-from noc.models.partials.addressitem import AddressItem  # noqa: F401
 
 from .activealarm import ActiveAlarm
 from .managedobject import ManagedObject
+from .partials.addressitem import AddressItem  # noqa: F401
 from .pool import Pool
 from .servicesummary import ServiceSummary
 

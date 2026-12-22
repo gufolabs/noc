@@ -24,9 +24,9 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.objectconnectionitem import ObjectConnectionItem  # noqa: F401
 
 from .layer import Layer
+from .partials.objectconnectionitem import ObjectConnectionItem  # noqa: F401
 
 
 @change

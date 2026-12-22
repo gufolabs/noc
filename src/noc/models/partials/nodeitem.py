@@ -21,14 +21,15 @@ from mongoengine.fields import (
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import loader as topo_loader
 from noc.core.topology.types import Portal, TopologyNode
-from noc.models.cpe import CPE
-from noc.models.glyph import Glyph
-from noc.models.managedobject import ManagedObject
-from noc.models.networksegment import NetworkSegment
-from noc.models.object import Object
-from noc.models.partials.alarmfilter import AlarmFilter
-from noc.models.partials.objectfilter import ObjectFilter
-from noc.models.resourcegroup import ResourceGroup
+
+from ..cpe import CPE
+from ..glyph import Glyph
+from ..managedobject import ManagedObject
+from ..networksegment import NetworkSegment
+from ..object import Object
+from ..resourcegroup import ResourceGroup
+from .alarmfilter import AlarmFilter
+from .objectfilter import ObjectFilter
 
 
 class NodeItem(EmbeddedDocument):
@@ -143,8 +144,7 @@ class NodeItem(EmbeddedDocument):
         return r
 
     def clean(self) -> None:
-        # NOC modules
-        from noc.models.mapsettings import MapSettings
+        from ..mapsettings import MapSettings
 
         if self.map_portal:
             self.portal_id = str(self.map_portal)

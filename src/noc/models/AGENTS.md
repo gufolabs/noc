@@ -25,7 +25,7 @@ Three tiers:
 A model module re-exports every class extracted out of it so existing `from noc.models.<module> import <Class>` call sites keep working:
 
 ```python
-from noc.models.partials.alarmrule_match import Match  # noqa: F401
+from .partials.alarmrule_match import Match  # noqa: F401
 ```
 
 Rules:
@@ -57,8 +57,8 @@ Rules:
 
 ## Import Rules
 
-- Imports are **absolute** (`from noc.models.<module> import X`) everywhere, including inside the package.
-- **Exception — auxiliary models of the four parents** (`managedobject`, `notificationgroup`, `objectmodel`, `prefixtable`): the parent modules and their `partials/` files reference each other via **relative** imports (`.partials.<stem>`, `..<parent>`); the in-package consumers (`label.py`, `types/managedobjectmanager.py`) use the canonical relative partials path.
+- **Inside the package** all cross-references are **relative** to the importing file, including between top-level model modules (`from .label import Label`): `.partials.<stem>` / `.types.<stem>` / `.<sibling>` from a top-level model module, `.<sibling>` / `..types.<stem>` / `..<parent>` from a `partials/` file, `.<sibling>` / `..partials.<stem>` / `..<parent>` from a `types/` file; package-root utilities (`get_model`, ...) — `from . import` / `from .. import` by depth.
+- **Outside the package** only absolute paths are used: `noc.models.<module>` for top-level models, the parent module (via its `__getattr__` proxy) for auxiliary models. Pre-existing absolute imports of `noc.models.partials.*` / `noc.models.types.*` from outside the package (functions and constants that are not re-exported by a top-level module, e.g. `noc.models.types.utils`) remain importable and valid; new out-of-package code should not add them.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
 

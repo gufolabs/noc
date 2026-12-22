@@ -18,7 +18,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.fm.enum import ActionStatus, AlarmAction
-from noc.models.types.alarmwatch import Effect
+
+from ..types.alarmwatch import Effect
 
 
 class ActionLog(EmbeddedDocument):

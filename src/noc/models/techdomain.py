@@ -32,9 +32,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.discriminatoritem import DiscriminatorItem  # noqa: F401
 
 from .handler import Handler
+from .partials.discriminatoritem import DiscriminatorItem  # noqa: F401
 
 
 @on_delete_check(check=[("inv.Channel", "tech_domain")])

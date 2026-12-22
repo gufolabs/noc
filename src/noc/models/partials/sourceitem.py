@@ -18,7 +18,8 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.purgatorium import SOURCES
-from noc.models.remotesystem import RemoteSystem
+
+from ..remotesystem import RemoteSystem
 
 
 class SourceItem(EmbeddedDocument):

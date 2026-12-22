@@ -35,15 +35,15 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
 from noc.core.purgatorium import ETL_SOURCE
-from noc.models.partials.matchcheck import MatchCheck  # noqa: F401
-from noc.models.partials.matchdata import MatchData  # noqa: F401
-from noc.models.partials.matchitem import MatchItem  # noqa: F401
-from noc.models.partials.networkrange import NetworkRange  # noqa: F401
-from noc.models.partials.objectdiscoveryrule_checkitem import CheckItem  # noqa: F401
-from noc.models.partials.sourceitem import SourceItem  # noqa: F401
 
 from .label import Label
 from .modeltemplate import ModelTemplate
+from .partials.matchcheck import MatchCheck  # noqa: F401
+from .partials.matchdata import MatchData  # noqa: F401
+from .partials.matchitem import MatchItem  # noqa: F401
+from .partials.networkrange import NetworkRange  # noqa: F401
+from .partials.objectdiscoveryrule_checkitem import CheckItem  # noqa: F401
+from .partials.sourceitem import SourceItem  # noqa: F401
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .workflow import Workflow

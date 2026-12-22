@@ -13,11 +13,12 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.cpe import CPE
-from noc.models.managedobject import ManagedObject
-from noc.models.networksegment import NetworkSegment
-from noc.models.object import Object
-from noc.models.resourcegroup import ResourceGroup
+
+from ..cpe import CPE
+from ..managedobject import ManagedObject
+from ..networksegment import NetworkSegment
+from ..object import Object
+from ..resourcegroup import ResourceGroup
 
 
 class ObjectFilter(EmbeddedDocument):

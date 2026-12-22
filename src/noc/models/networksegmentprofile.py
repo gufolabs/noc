@@ -25,10 +25,10 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.biocollisionpolicy import BioCollisionPolicy  # noqa: F401
-from noc.models.partials.segmenttopologysettings import SegmentTopologySettings  # noqa: F401
-from noc.models.partials.uplinkpolicysettings import UplinkPolicySettings  # noqa: F401
 
+from .partials.biocollisionpolicy import BioCollisionPolicy  # noqa: F401
+from .partials.segmenttopologysettings import SegmentTopologySettings  # noqa: F401
+from .partials.uplinkpolicysettings import UplinkPolicySettings  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template

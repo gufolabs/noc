@@ -51,13 +51,6 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
-from noc.models.partials.alarmlog import AlarmLog
-from noc.models.partials.pathitem import PathItem
-from noc.models.partials.watchitem import WatchItem
-from noc.models.types.alarmcomponent import AlarmComponent  # noqa: F401
-from noc.models.types.alarmwatch import Effect
-from noc.models.types.componenthub import ComponentHub  # noqa: F401
-from noc.models.types.pathitem import HAS_CHANNEL, HAS_FGALARMS, PathCode, _is_required_index
 
 from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity
@@ -65,12 +58,19 @@ from .endpoint import Endpoint
 from .label import Label
 from .managedobject import ManagedObject
 from .object import Object
+from .partials.alarmlog import AlarmLog
+from .partials.pathitem import PathItem
+from .partials.watchitem import WatchItem
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
 from .style import Style
 from .template import Template
 from .ttsystem import DEFAULT_TTSYSTEM_SHARD, TTSystem
+from .types.alarmcomponent import AlarmComponent  # noqa: F401
+from .types.alarmwatch import Effect
+from .types.componenthub import ComponentHub  # noqa: F401
+from .types.pathitem import HAS_CHANNEL, HAS_FGALARMS, PathCode, _is_required_index
 from .user import User
 
 if HAS_FGALARMS:
@@ -1666,7 +1666,5 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
 
 
 # Avoid circular references
-# NOC modules
-from noc.models.types.utils import get_alarm
-
 from .archivedalarm import ArchivedAlarm
+from .types.utils import get_alarm

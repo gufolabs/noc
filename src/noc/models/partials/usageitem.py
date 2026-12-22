@@ -14,7 +14,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.channel import Channel
+
+from ..channel import Channel
 
 
 class UsageItem(EmbeddedDocument):

@@ -19,8 +19,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.capability import Capability
-from noc.models.remotesystem import RemoteSystem
+
+from ..capability import Capability
+from ..remotesystem import RemoteSystem
 
 
 class DiagnosticCheck(EmbeddedDocument):

@@ -21,12 +21,12 @@ from mongoengine.fields import (
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.topology.types import Layout
-from noc.models.partials.alarmfilter import AlarmFilter  # noqa: F401
-from noc.models.partials.linkitem import LinkItem  # noqa: F401
-from noc.models.partials.nodeitem import NodeItem  # noqa: F401
-from noc.models.partials.objectfilter import ObjectFilter  # noqa: F401
 
 from .imagestore import ImageStore
+from .partials.alarmfilter import AlarmFilter  # noqa: F401
+from .partials.linkitem import LinkItem  # noqa: F401
+from .partials.nodeitem import NodeItem  # noqa: F401
+from .partials.objectfilter import ObjectFilter  # noqa: F401
 
 # drawtype
 # color

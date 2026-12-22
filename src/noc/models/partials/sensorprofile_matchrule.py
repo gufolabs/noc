@@ -21,8 +21,9 @@ from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.measurementunits import MeasurementUnits
-from noc.models.remotesystem import RemoteSystem
+
+from ..measurementunits import MeasurementUnits
+from ..remotesystem import RemoteSystem
 
 
 class MatchRule(EmbeddedDocument):

@@ -13,8 +13,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.prefixtable import PrefixTable
-from noc.models.types.label_consts import PREFIXFILTER_LABEL_SCOPES
+
+from ..prefixtable import PrefixTable
+from ..types.label_consts import PREFIXFILTER_LABEL_SCOPES
 
 
 class PrefixFilterItem(EmbeddedDocument):

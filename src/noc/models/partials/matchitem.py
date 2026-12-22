@@ -17,9 +17,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.partials.matchcheck import MatchCheck
-from noc.models.partials.matchdata import MatchData
+from .matchcheck import MatchCheck
+from .matchdata import MatchData
 
 
 class MatchItem(EmbeddedDocument):

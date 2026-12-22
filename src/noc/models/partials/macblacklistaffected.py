@@ -10,8 +10,9 @@ from mongoengine.document import EmbeddedDocument
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.platform import Platform
-from noc.models.vendor import Vendor
+
+from ..platform import Platform
+from ..vendor import Vendor
 
 
 class MACBlacklistAffected(EmbeddedDocument):

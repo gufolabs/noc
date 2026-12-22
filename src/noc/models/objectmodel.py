@@ -36,9 +36,6 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.types.containertype import ContainerType  # noqa: F401
-from noc.models.types.objectmodel_consts import rx_composite_pins_validate  # noqa: F401
-from noc.models.types.xcvrporttype import XcvrPortType  # noqa: F401
 
 from .connectionrule import ConnectionRule
 from .connectiontype import ConnectionType
@@ -51,6 +48,9 @@ from .partials.objectmodel_modelattr import ModelAttr  # noqa: F401
 from .partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
 from .partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
 from .partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
+from .types.containertype import ContainerType  # noqa: F401
+from .types.objectmodel_consts import rx_composite_pins_validate  # noqa: F401
+from .types.xcvrporttype import XcvrPortType  # noqa: F401
 from .unknownmodel import UnknownModel
 from .vendor import Vendor
 

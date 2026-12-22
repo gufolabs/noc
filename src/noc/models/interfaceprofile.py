@@ -37,18 +37,18 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.capssettings import CapsSettings
-from noc.models.partials.interfaceprofile_matchrule import MatchRule  # noqa: F401
-from noc.models.partials.interfaceprofilemetrics import InterfaceProfileMetrics  # noqa: F401
-from noc.models.types.interfaceprofile_metricconfig import MetricConfig  # noqa: F401
 
 from .handler import Handler
 from .ifdescpatterns import IfDescPatterns
 from .interfacevalidationpolicy import InterfaceValidationPolicy
 from .label import Label
 from .notificationgroup import NotificationGroup
+from .partials.capssettings import CapsSettings
+from .partials.interfaceprofile_matchrule import MatchRule  # noqa: F401
+from .partials.interfaceprofilemetrics import InterfaceProfileMetrics  # noqa: F401
 from .remotesystem import RemoteSystem
 from .style import Style
+from .types.interfaceprofile_metricconfig import MetricConfig  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()

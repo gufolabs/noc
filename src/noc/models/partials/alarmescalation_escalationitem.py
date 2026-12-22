@@ -15,11 +15,12 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.administrativedomain import AdministrativeDomain
-from noc.models.notificationgroup import NotificationGroup
-from noc.models.resourcegroup import ResourceGroup
-from noc.models.template import Template
-from noc.models.timepattern import TimePattern
+
+from ..administrativedomain import AdministrativeDomain
+from ..notificationgroup import NotificationGroup
+from ..resourcegroup import ResourceGroup
+from ..template import Template
+from ..timepattern import TimePattern
 
 
 class EscalationItem(EmbeddedDocument):

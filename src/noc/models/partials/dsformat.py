@@ -11,7 +11,8 @@ from mongoengine.fields import BooleanField, StringField
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.handler import Handler
+
+from ..handler import Handler
 
 
 class DSFormat(EmbeddedDocument):

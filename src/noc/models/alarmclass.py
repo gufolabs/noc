@@ -40,14 +40,14 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.alarmclassvar import AlarmClassVar  # noqa: F401
-from noc.models.partials.alarmplugin import AlarmPlugin
-from noc.models.partials.alarmrootcausecondition import AlarmRootCauseCondition
-from noc.models.partials.component import Component  # noqa: F401
-from noc.models.partials.componentargs import ComponentArgs  # noqa: F401
-from noc.models.partials.datasource import DataSource
 
 from .alarmseverity import AlarmSeverity
+from .partials.alarmclassvar import AlarmClassVar  # noqa: F401
+from .partials.alarmplugin import AlarmPlugin
+from .partials.alarmrootcausecondition import AlarmRootCauseCondition
+from .partials.component import Component  # noqa: F401
+from .partials.componentargs import ComponentArgs  # noqa: F401
+from .partials.datasource import DataSource
 
 id_lock = Lock()
 handlers_lock = Lock()

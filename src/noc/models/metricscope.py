@@ -28,11 +28,11 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.keyfield import KeyField  # noqa: F401
-from noc.models.partials.labelitem import LabelItem  # noqa: F401
-from noc.models.types.existingcolumn import ExistingColumn  # noqa: F401
 
 from .label import Label
+from .partials.keyfield import KeyField  # noqa: F401
+from .partials.labelitem import LabelItem  # noqa: F401
+from .types.existingcolumn import ExistingColumn  # noqa: F401
 
 id_lock = Lock()
 to_path_code = {}

@@ -40,10 +40,10 @@ from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.runner.models.jobreq import InputMapping, JobRequest, KVInputMapping
 from noc.core.topology.base import TopologyBase
-from noc.models.partials.actionparameter import ActionParameter  # noqa: F401
-from noc.models.partials.actionsetitem import ActionSetItem  # noqa: F401
 
 from .handler import Handler
+from .partials.actionparameter import ActionParameter  # noqa: F401
+from .partials.actionsetitem import ActionSetItem  # noqa: F401
 
 id_lock = threading.Lock()
 rx_empty_string = re.compile(r"\n{2,}")

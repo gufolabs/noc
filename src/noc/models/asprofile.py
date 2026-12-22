@@ -27,8 +27,8 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.asprofile_matchrule import MatchRule  # noqa: F401
 
+from .partials.asprofile_matchrule import MatchRule  # noqa: F401
 from .style import Style
 
 id_lock = Lock()

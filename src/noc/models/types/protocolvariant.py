@@ -19,11 +19,11 @@ from noc.core.discriminator import (
     VlanDiscriminator,
     discriminator,
 )
-from noc.models.types.protocol_consts import PROTOCOL_DIRECTION_CODES, rx_mode
+
+from .protocol_consts import PROTOCOL_DIRECTION_CODES, rx_mode
 
 if TYPE_CHECKING:
-    # NOC modules
-    from noc.models.protocol import Protocol
+    from ..protocol import Protocol
 
 
 @dataclass(frozen=True)
@@ -75,8 +75,7 @@ class ProtocolVariant:
         >LLDP > LLDP, >
         >::LLDP > LLDP, >
         """
-        # NOC modules
-        from noc.models.protocol import Protocol
+        from ..protocol import Protocol
 
         # d_code, *x = code.split("::")
         # vd_code = None  # Variant Discriminator Code

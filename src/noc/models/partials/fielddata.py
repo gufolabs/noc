@@ -15,9 +15,8 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.capability import Capability
-from noc.models.label import Label
+from ..capability import Capability
+from ..label import Label
 
 
 class FieldData(EmbeddedDocument):

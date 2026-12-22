@@ -34,10 +34,10 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.base import TopologyBase, loader
-from noc.models.partials.l2domain_poolitem import PoolItem  # noqa: F401
 
 from .l2domainprofile import L2DomainProfile
 from .label import Label
+from .partials.l2domain_poolitem import PoolItem  # noqa: F401
 from .remotesystem import RemoteSystem
 from .resourcepool import ResourcePool
 from .state import State

@@ -9,8 +9,7 @@
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import StringField
 
-# NOC modules
-from noc.models.types.confdbquery_consts import TYPE_MAP
+from ..types.confdbquery_consts import TYPE_MAP
 
 
 class ConfDBQueryParam(EmbeddedDocument):

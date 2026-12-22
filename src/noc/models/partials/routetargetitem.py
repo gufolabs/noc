@@ -11,7 +11,8 @@ from mongoengine.fields import StringField
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.managedobject import ManagedObject
+
+from ..managedobject import ManagedObject
 
 
 class RouteTargetItem(EmbeddedDocument):

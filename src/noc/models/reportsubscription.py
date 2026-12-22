@@ -21,10 +21,10 @@ from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
 from noc.core.scheduler.job import Job
-from noc.models.types.reportjob import ReportJob  # noqa: F401
 from noc.services.web.base.site import site
 
 from .notificationgroup import NotificationGroup
+from .types.reportjob import ReportJob  # noqa: F401
 from .user import User
 
 logger = logging.getLogger(__name__)

@@ -33,17 +33,17 @@ from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
-from noc.models.partials.agentip import AgentIp  # noqa: F401
-from noc.models.partials.agentmac import AgentMAC  # noqa: F401
-from noc.models.partials.capsitem import CapsItem
-from noc.models.partials.remotemappingitem import RemoteMappingItem
-from noc.models.types.agenttype import AgentType  # noqa: F401
 
 from .agentprofile import AgentProfile
 from .label import Label
 from .managedobject import ManagedObject
+from .partials.agentip import AgentIp  # noqa: F401
+from .partials.agentmac import AgentMAC  # noqa: F401
+from .partials.capsitem import CapsItem
+from .partials.remotemappingitem import RemoteMappingItem
 from .remotesystem import RemoteSystem
 from .state import State
+from .types.agenttype import AgentType  # noqa: F401
 
 
 def gen_key() -> str:

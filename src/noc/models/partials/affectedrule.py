@@ -22,8 +22,7 @@ from mongoengine.fields import (
 from noc.core.mongo.fields import PlainReferenceField
 
 if TYPE_CHECKING:
-    # NOC modules
-    from noc.models.reactionrule import ReactionRule
+    from ..reactionrule import ReactionRule
 
 
 class AffectedRule(EmbeddedDocument):

@@ -30,8 +30,6 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
-from noc.models.types.afi import AFI_CHOICES
-from noc.models.types.poolitem import PoolItem  # noqa: F401
 
 from .addressprofile import AddressProfile
 from .asn import AS
@@ -42,6 +40,8 @@ from .remotesystem import RemoteSystem
 from .resourcepool import ResourcePool
 from .state import State
 from .textindex import full_text_search
+from .types.afi import AFI_CHOICES
+from .types.poolitem import PoolItem  # noqa: F401
 from .user import User
 from .vlan import VLAN
 from .vrf import VRF

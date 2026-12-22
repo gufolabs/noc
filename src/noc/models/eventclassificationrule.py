@@ -37,13 +37,13 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.profile.loader import loader as profile_loader
-from noc.models.partials.eventclassificationpattern import EventClassificationPattern  # noqa: F401
-from noc.models.partials.eventclassificationrulelabel import EventClassificationRuleLabel  # noqa: F401
-from noc.models.partials.eventclassificationrulevar import EventClassificationRuleVar  # noqa: F401
-from noc.models.partials.eventclassificationtestcase import EventClassificationTestCase  # noqa: F401
 
 from .eventclass import EventClass
 from .mib import MIB
+from .partials.eventclassificationpattern import EventClassificationPattern  # noqa: F401
+from .partials.eventclassificationrulelabel import EventClassificationRuleLabel  # noqa: F401
+from .partials.eventclassificationrulevar import EventClassificationRuleVar  # noqa: F401
+from .partials.eventclassificationtestcase import EventClassificationTestCase  # noqa: F401
 from .profile import GENERIC_PROFILE, Profile
 
 

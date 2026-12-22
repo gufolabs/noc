@@ -31,10 +31,10 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
-from noc.models import get_model, is_document
-from noc.models.partials.matchlabels import MatchLabels  # noqa: F401
 
+from . import get_model, is_document
 from .label import Label
+from .partials.matchlabels import MatchLabels  # noqa: F401
 from .remotesystem import RemoteSystem
 from .technology import Technology
 

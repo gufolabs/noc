@@ -17,7 +17,8 @@ from mongoengine.fields import DateTimeField, ListField, StringField
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models import get_object
+
+from . import get_object
 
 logger = logging.getLogger(__name__)
 

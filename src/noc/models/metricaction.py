@@ -35,13 +35,13 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.activationconfig import ActivationConfig  # noqa: F401
-from noc.models.partials.alarmconfig import AlarmConfig  # noqa: F401
-from noc.models.partials.metricaction_inputmapping import InputMapping  # noqa: F401
-from noc.models.partials.metricactionparam import MetricActionParam  # noqa: F401
-from noc.models.types.metricaction_consts import TYPE_MAP  # noqa: F401
 
 from .metrictype import MetricType
+from .partials.activationconfig import ActivationConfig  # noqa: F401
+from .partials.alarmconfig import AlarmConfig  # noqa: F401
+from .partials.metricaction_inputmapping import InputMapping  # noqa: F401
+from .partials.metricactionparam import MetricActionParam  # noqa: F401
+from .types.metricaction_consts import TYPE_MAP  # noqa: F401
 
 
 @change

@@ -9,8 +9,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-# NOC modules
-from noc.models.protocol import ProtocolVariant
+from ..protocol import ProtocolVariant
 
 
 @dataclass(frozen=True)

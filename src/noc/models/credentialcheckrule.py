@@ -25,11 +25,12 @@ from pymongo import ReadPreference
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.script.scheme import CLI_PROTOCOLS, CLICredential, Protocol, SNMPCredential
 from noc.core.validators import is_oid
-from noc.models.partials.credentialcheckrule_match import Match  # noqa: F401
-from noc.models.partials.suggestauthprofile import SuggestAuthProfile  # noqa: F401
-from noc.models.partials.suggestcli import SuggestCLI  # noqa: F401
-from noc.models.partials.suggestsnmp import SuggestSNMP  # noqa: F401
-from noc.models.types.suggestitem import SuggestItem  # noqa: F401
+
+from .partials.credentialcheckrule_match import Match  # noqa: F401
+from .partials.suggestauthprofile import SuggestAuthProfile  # noqa: F401
+from .partials.suggestcli import SuggestCLI  # noqa: F401
+from .partials.suggestsnmp import SuggestSNMP  # noqa: F401
+from .types.suggestitem import SuggestItem  # noqa: F401
 
 rules_lock = Lock()
 

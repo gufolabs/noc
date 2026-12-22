@@ -16,8 +16,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.caps.types import CapsConfig
-from noc.models.capability import Capability
-from noc.models.label import Label
+
+from ..capability import Capability
+from ..label import Label
 
 
 class CapsSettings(EmbeddedDocument):

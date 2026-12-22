@@ -5,8 +5,7 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
-# NOC modules
-from noc.models.action import Action
+from ..action import Action
 
 
 class ActionsProxy:

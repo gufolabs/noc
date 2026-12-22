@@ -18,8 +18,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.partials.paramconditionvalue import ParamConditionValue
+from .paramconditionvalue import ParamConditionValue
 
 
 class ReportParam(EmbeddedDocument):

@@ -13,10 +13,11 @@ from typing import (
 
 # NOC modules
 from noc.core.handler import get_handler
-from noc.models import get_model
-from noc.models.alarmclass import AlarmClass
-from noc.models.managedobject import ManagedObject
-from noc.models.types.alarmcomponent import AlarmComponent
+
+from .. import get_model
+from ..alarmclass import AlarmClass
+from ..managedobject import ManagedObject
+from .alarmcomponent import AlarmComponent
 
 
 class ComponentHub:

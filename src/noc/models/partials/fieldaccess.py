@@ -9,8 +9,7 @@
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import IntField, StringField
 
-# NOC modules
-from noc.models.types.modelprotectionprofile_consts import FIELD_PERMISSIONS
+from ..types.modelprotectionprofile_consts import FIELD_PERMISSIONS
 
 
 class FieldAccess(EmbeddedDocument):

@@ -20,9 +20,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.streamfield import StreamField  # noqa: F401
 
 from .metricscope import MetricScope
+from .partials.streamfield import StreamField  # noqa: F401
 
 transform_code = {}
 code_lock = Lock()

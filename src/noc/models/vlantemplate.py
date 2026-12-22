@@ -27,8 +27,8 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.text import ranges_to_list
-from noc.models.partials.vlanitem import VLANItem  # noqa: F401
 
+from .partials.vlanitem import VLANItem  # noqa: F401
 from .vlanprofile import VLANProfile
 
 logger = logging.getLogger(__name__)

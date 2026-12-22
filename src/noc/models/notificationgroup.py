@@ -46,16 +46,16 @@ from noc.core.mx import (
 )
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.types.messagetypeitem import MessageTypeItem  # noqa: F401
-from noc.models.types.staticmember import StaticMember  # noqa: F401
-from noc.models.types.subscriptionconditionitem import SubscriptionConditionItem  # noqa: F401
-from noc.models.types.subscriptionsettingitem import SubscriptionSettingItem  # noqa: F401
 from noc.settings import LANGUAGE_CODE
 
 from .remotesystem import RemoteSystem
 from .systemtemplate import SystemTemplate
 from .template import Template
 from .timepattern import TimePattern
+from .types.messagetypeitem import MessageTypeItem  # noqa: F401
+from .types.staticmember import StaticMember  # noqa: F401
+from .types.subscriptionconditionitem import SubscriptionConditionItem  # noqa: F401
+from .types.subscriptionsettingitem import SubscriptionSettingItem  # noqa: F401
 from .user import User
 
 if TYPE_CHECKING:  # for annotations

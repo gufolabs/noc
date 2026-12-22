@@ -12,8 +12,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.ttsystem import TTSystem
+from ..ttsystem import TTSystem
 
 
 class PreReasonItem(EmbeddedDocument):

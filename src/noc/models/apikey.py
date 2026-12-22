@@ -21,8 +21,9 @@ from noc.core.acl import match
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models.partials.apiaccess import APIAccess  # noqa: F401
-from noc.models.partials.apiaccessacl import APIAccessACL  # noqa: F401
+
+from .partials.apiaccess import APIAccess  # noqa: F401
+from .partials.apiaccessacl import APIAccessACL  # noqa: F401
 
 id_lock = Lock()
 

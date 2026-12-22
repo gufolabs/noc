@@ -11,8 +11,7 @@ from mongoengine.fields import (
     ReferenceField,
 )
 
-# NOC modules
-from noc.models.networksegment import NetworkSegment
+from ..networksegment import NetworkSegment
 
 
 class MaintenanceSegment(EmbeddedDocument):

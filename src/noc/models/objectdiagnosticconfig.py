@@ -42,10 +42,10 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.diagnosticcheck import DiagnosticCheck  # noqa: F401
-from noc.models.partials.objectdiagnosticconfig_match import Match  # noqa: F401
 
 from .alarmclass import AlarmClass
+from .partials.diagnosticcheck import DiagnosticCheck  # noqa: F401
+from .partials.objectdiagnosticconfig_match import Match  # noqa: F401
 
 id_lock = Lock()
 rule_lock = Lock()

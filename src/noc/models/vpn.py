@@ -19,9 +19,9 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
-from noc.models.partials.routetargetitem import RouteTargetItem  # noqa: F401
 
 from .label import Label
+from .partials.routetargetitem import RouteTargetItem  # noqa: F401
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State

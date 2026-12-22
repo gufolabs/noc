@@ -29,13 +29,13 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.action import Action  # noqa: F401
-from noc.models.partials.alarmrule_match import Match  # noqa: F401
-from noc.models.partials.group import Group  # noqa: F401
 
 from .alarmclass import AlarmClass
 from .alarmseverity import AlarmSeverity
 from .escalationprofile import EscalationProfile
+from .partials.action import Action  # noqa: F401
+from .partials.alarmrule_match import Match  # noqa: F401
+from .partials.group import Group  # noqa: F401
 
 
 @change

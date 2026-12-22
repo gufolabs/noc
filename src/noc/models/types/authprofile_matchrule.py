@@ -8,8 +8,7 @@
 # Third-party modules
 from pydantic import BaseModel, field_validator
 
-# NOC modules
-from noc.models.handler import Handler
+from ..handler import Handler
 
 
 class MatchRule(BaseModel):

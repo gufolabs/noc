@@ -13,7 +13,8 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.object import Object
+
+from ..object import Object
 
 
 class ObjectConnectionItem(EmbeddedDocument):

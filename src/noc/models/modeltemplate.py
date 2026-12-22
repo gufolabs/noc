@@ -35,20 +35,20 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 # NOC Modules
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
-from noc.models import get_model
-from noc.models.partials.modeltemplate_groupitem import GroupItem  # noqa: F401
-from noc.models.partials.param import Param  # noqa: F401
-from noc.models.partials.paramformitem import ParamFormItem  # noqa: F401
-from noc.models.types.capsitem import CapsItem  # noqa: F401
-from noc.models.types.dataitem import DataItem  # noqa: F401
-from noc.models.types.paramitem import ParamItem  # noqa: F401
-from noc.models.types.resourceitem import ResourceItem  # noqa: F401
-from noc.models.types.result import Result  # noqa: F401
-from noc.models.types.templatefield import TemplateField  # noqa: F401
 
+from . import get_model
 from .label import Label
+from .partials.modeltemplate_groupitem import GroupItem  # noqa: F401
+from .partials.param import Param  # noqa: F401
+from .partials.paramformitem import ParamFormItem  # noqa: F401
 from .resourcegroup import ResourceGroup
 from .state import State
+from .types.capsitem import CapsItem  # noqa: F401
+from .types.dataitem import DataItem  # noqa: F401
+from .types.paramitem import ParamItem  # noqa: F401
+from .types.resourceitem import ResourceItem  # noqa: F401
+from .types.result import Result  # noqa: F401
+from .types.templatefield import TemplateField  # noqa: F401
 
 id_lock = threading.Lock()
 

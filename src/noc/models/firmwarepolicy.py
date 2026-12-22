@@ -23,10 +23,10 @@ from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-from noc.models.partials.managementpolicy import ManagementPolicy  # noqa: F401
 
 from .firmware import Firmware
 from .label import Label
+from .partials.managementpolicy import ManagementPolicy  # noqa: F401
 from .platform import Platform
 
 FS_RECOMMENDED = "r"

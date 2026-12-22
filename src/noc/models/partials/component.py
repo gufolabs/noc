@@ -15,8 +15,7 @@ from mongoengine.fields import (
     StringField,
 )
 
-# NOC modules
-from noc.models.partials.componentargs import ComponentArgs
+from .componentargs import ComponentArgs
 
 
 class Component(EmbeddedDocument):

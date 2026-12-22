@@ -11,7 +11,8 @@ from mongoengine.fields import BooleanField, StringField
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.group import Group
+
+from ..group import Group
 
 
 class AuthLDAPGroup(EmbeddedDocument):

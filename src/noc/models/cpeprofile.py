@@ -37,16 +37,16 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.models.partials.cpeprofile_matchrule import MatchRule  # noqa: F401
-from noc.models.partials.cpeprofilemetrics import CPEProfileMetrics  # noqa: F401
-from noc.models.types.cpeprofile_consts import CPE_TYPES  # noqa: F401
-from noc.models.types.cpeprofile_metricconfig import MetricConfig  # noqa: F401
 
 from .glyph import Glyph
 from .label import Label
 from .managedobjectprofile import ManagedObjectProfile
+from .partials.cpeprofile_matchrule import MatchRule  # noqa: F401
+from .partials.cpeprofilemetrics import CPEProfileMetrics  # noqa: F401
 from .pool import Pool
 from .style import Style
+from .types.cpeprofile_consts import CPE_TYPES  # noqa: F401
+from .types.cpeprofile_metricconfig import MetricConfig  # noqa: F401
 from .workflow import Workflow
 
 id_lock = Lock()

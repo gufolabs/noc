@@ -12,8 +12,8 @@ from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringF
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.partials.prefixlistcacheprefix import PrefixListCachePrefix  # noqa: F401
 
+from .partials.prefixlistcacheprefix import PrefixListCachePrefix  # noqa: F401
 from .peeringpoint import PeeringPoint
 
 

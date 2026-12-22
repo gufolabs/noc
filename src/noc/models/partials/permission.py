@@ -13,8 +13,9 @@ from mongoengine.fields import (
 
 # NOC modules
 from noc.core.mongo.fields import ForeignKeyField
-from noc.models.group import Group
-from noc.models.user import User
+
+from ..group import Group
+from ..user import User
 
 
 class Permission(EmbeddedDocument):

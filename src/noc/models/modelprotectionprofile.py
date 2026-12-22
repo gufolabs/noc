@@ -19,17 +19,17 @@ from mongoengine.queryset.visitor import Q
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyListField
-from noc.models import get_model
-from noc.models.partials.fieldaccess import FieldAccess  # noqa: F401
-from noc.models.types.modelprotectionprofile_consts import (
+
+from . import get_model
+from .group import Group
+from .partials.fieldaccess import FieldAccess  # noqa: F401
+from .types.modelprotectionprofile_consts import (
     FIELD_PERMISSIONS,  # noqa: F401
     MFAL_DISABLE,  # noqa: F401
     MFAL_HIDDEN,  # noqa: F401
     MFAL_RO,  # noqa: F401
     MFDAL_MODIFY,  # noqa: F401
 )
-
-from .group import Group
 
 MFAL_NONE = -1
 

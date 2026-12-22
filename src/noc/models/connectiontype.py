@@ -30,10 +30,10 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.connectionmatcher import ConnectionMatcher  # noqa: F401
-from noc.models.partials.connectiontype_modelattr import ModelAttr  # noqa: F401
 
 from .facade import Facade
+from .partials.connectionmatcher import ConnectionMatcher  # noqa: F401
+from .partials.connectiontype_modelattr import ModelAttr  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ConnectionType", "extend")])
