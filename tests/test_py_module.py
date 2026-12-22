@@ -8,8 +8,10 @@
 # Python modules
 import ast
 import importlib
+import re
 from collections.abc import Generator, Iterable
 from contextlib import contextmanager
+from itertools import chain
 from pathlib import Path
 from typing import cast
 
@@ -166,3 +168,102 @@ def test_init(path: Path) -> None:
         pytest.skip("allowed to be non-empty")
     n = cast("ast.Module", compile(data, path, "exec", ast.PyCF_ONLY_AST))
     assert bool(n.body) or not bool(data), f"{path} must be empty"
+
+
+# Fully qualified class path strings, e.g. "noc.core.x.y.ClassName"
+_RX_CLASS_REF = re.compile(
+    r"""["'](noc\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\.[A-Z][A-Za-z0-9_]*)["']"""
+)
+
+# Legacy config values matched by config rewriters during the deprecation
+# cycle of the removed msgstream clients; the modules are gone on purpose,
+# the values must stay matchable.
+_ALLOW_DANGLING = {
+    "noc.core.msgstream.liftbridge.LiftBridgeClient",
+    "noc.core.msgstream.redpanda.RedPandaClient",
+}
+
+# (ref, relative path) pairs that are allowed to dangle: historical data
+# filters, not importable handler references. Migrations (history) are
+# excluded from the scan entirely.
+_ALLOW_DANGLING_LOCATIONS = {
+    (
+        "noc.services.discovery.jobs.interval.job.IntervalDiscoveryJob",
+        "src/noc/commands/job.py",
+    ),
+}
+
+_REF_EXTS = (".py", ".json", ".yaml", ".yml")
+
+
+def _iter_string_refs() -> Iterable[tuple[str, Path, int]]:
+    """Yield (ref, path, line) for every class path string in the tree."""
+    src = config.noc_base.parent
+    for p in chain(
+        config.noc_base.rglob("*", recurse_symlinks=True),
+        (src.parent / "collections").rglob("*", recurse_symlinks=True),
+    ):
+        if p.suffix not in _REF_EXTS:
+            continue
+        # Migrations are history: stale references are expected there
+        if p.is_relative_to(config.noc_base) and "migrations" in p.parts:
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError, OSError:
+            continue
+        for i, line in enumerate(text.splitlines(), 1):
+            for m in _RX_CLASS_REF.finditer(line):
+                yield m.group(1), p, i
+
+
+def _resolve_class_ref(ref: str) -> str | None:
+    """Return a failure reason, or None if the reference resolves."""
+    src = config.noc_base.parent
+    mod_name, cls_name = ref.rsplit(".", 1)
+    rel = Path(*mod_name.split("."))
+    candidates = [
+        p for p in (src / rel.with_suffix(".py"), src / rel / "__init__.py") if p.exists()
+    ]
+    if not candidates:
+        return "module missing"
+    rx_class = re.compile(rf"^class {re.escape(cls_name)}\b", re.MULTILINE)
+    rx_import = re.compile(rf"\b{re.escape(cls_name)}\b(\s+as\s+\w+)?")
+    for cand in candidates:
+        text = cand.read_text(encoding="utf-8")
+        if rx_class.search(text):
+            return None
+        # Class imported on a single-line from-import
+        for im in re.finditer(r"^from .+ import .+$", text, re.MULTILINE):
+            tail = im.group(0).split(" import ", 1)[1]
+            if rx_import.search(tail):
+                return None
+        # Class imported in a parenthesized from-import
+        for im in re.finditer(r"^from .+ import \(([^)]*)\)", text, re.MULTILINE | re.DOTALL):
+            if rx_import.search(im.group(1)):
+                return None
+    return "class missing"
+
+
+def test_string_class_refs() -> None:
+    """
+    Every fully qualified "noc.<module>.<Class>" string must resolve to an
+    existing module with a class of that name (defined or imported).
+    """
+    failed: dict[str, list[str]] = {}
+    for ref, path, line in _iter_string_refs():
+        # Dynamic namespaces are loaded from MongoDB / custom directory
+        if ref.startswith(("noc.pyrules.", "noc.custom.")):
+            continue
+        if ref in _ALLOW_DANGLING:
+            continue
+        rel = path.relative_to(config.noc_base.parent.parent)
+        if (ref, str(rel)) in _ALLOW_DANGLING_LOCATIONS:
+            continue
+        reason = _resolve_class_ref(ref)
+        if reason:
+            failed.setdefault(ref, []).append(f"{rel}:{line} ({reason})")
+    msg = "Dangling class references:\n" + "\n".join(
+        f"  {ref}:\n    " + "; ".join(v) for ref, v in sorted(failed.items())
+    )
+    assert not failed, msg

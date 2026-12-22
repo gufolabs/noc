@@ -30,7 +30,6 @@ class Command(BaseCommand):
         "box": "noc.services.discovery.jobs.box.job.BoxDiscoveryJob",
         "periodic": "noc.services.discovery.jobs.periodic.job.PeriodicDiscoveryJob",
         "segment": "noc.services.discovery.jobs.segment.job.SegmentDiscoveryJob",
-        "interval": "noc.services.discovery.jobs.interval.job.IntervalDiscoveryJob",
     }
 
     checks = {

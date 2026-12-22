@@ -26,7 +26,6 @@ class MikroTikRouterOSProfile(BaseProfile):
     ]
     pattern_syntax_error = rb"bad command name"
     config_volatile = [r"^#.*?$", r"^\s?"]
-    default_parser = "noc.cm.parsers.MikroTik.RouterOS.base.RouterOSParser"
     rogue_chars = [b"\x1b[9999B", b"\r", b"\x00"]
     config_tokenizer = "routeros"
     config_normalizer = "RouterOSNormalizer"
