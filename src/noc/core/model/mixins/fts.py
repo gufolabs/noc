@@ -44,12 +44,12 @@ class FTSMixin:
         assert hasattr(cls, "get_search_result_url"), (
             f"{cls.__name__} must implement get_search_result_url()"
         )
-        # MongoEngine documents index themselves in on_save hooks
+        # MongoEngine documents are not auto-wired; they must call
+        # TextIndex.update_index() themselves
         if issubclass(cls, Document):
             return
         # NOC modules (lazy import: core must not import noc.models at
         # module level)
-        # NOC modules
         from noc.models.textindex import TextIndex
 
         # weak=False: the classmethod bound method is transient and
