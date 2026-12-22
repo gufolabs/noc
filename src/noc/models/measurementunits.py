@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from pathlib import Path
@@ -15,13 +14,11 @@ from typing import Any, Self
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.errors import ValidationError
+from mongoengine.document import Document
 from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
-from noc.core.expr import get_fn
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
@@ -29,48 +26,14 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.convertfrom import ConvertFrom  # noqa: F401
+from noc.models.partials.enumvalue import EnumValue  # noqa: F401
 
 from .scale import Scale
 
 DEFAULT_UNITS_NAME = "Scalar"
 
 id_lock = Lock()
-
-
-class ConvertFrom(EmbeddedDocument):
-    # Unit code
-    unit = PlainReferenceField("pm.MeasurementUnits")
-    # Expression to convert from other unit
-    expr = StringField()
-
-    def __str__(self):
-        return self.unit
-
-    def clean(self) -> None:
-        try:
-            get_fn(self.expr)
-        except SyntaxError as e:
-            msg = "Expression syntax error"
-            raise ValidationError(msg) from e
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "unit__code": self.unit.code,
-            "expr": self.expr,
-        }
-
-
-class EnumValue(EmbeddedDocument):
-    key = StringField()
-    value = IntField()
-
-    def __str__(self):
-        return f"{self.key}: {self.value}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"key": self.key, "value": self.value}
 
 
 @on_delete_check(

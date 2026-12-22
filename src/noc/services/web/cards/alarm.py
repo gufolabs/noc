@@ -21,7 +21,7 @@ from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.maintenance import Maintenance
 from noc.models.object import Object
 from noc.models.servicesummary import SummaryItem
-from noc.models.utils import get_alarm
+from noc.models.types.utils import get_alarm
 
 from .base import BaseCard
 

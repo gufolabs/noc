@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -18,18 +17,16 @@ from typing import Any
 # Third-party modules
 # from pathlib import Path
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
-    EnumField,
     IntField,
     ListField,
     ReferenceField,
     StringField,
     UUIDField,
 )
-from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.core.change.decorator import change
@@ -42,19 +39,16 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.mongo.fields import ForeignKeyField
 from noc.core.runner.job import JobRequest
 from noc.models import get_model
+from noc.models.partials.actionitem import ActionItem  # noqa: F401
+from noc.models.partials.affectedrule import AffectedRule  # noqa: F401
+from noc.models.partials.fielddata import FieldData  # noqa: F401
+from noc.models.partials.reactionrule_match import Match  # noqa: F401
+from noc.models.types.cfgactions import ActionType
 
-from .action import Action
-from .capability import Capability
-from .cfgactions import ActionType
-from .handler import Handler
-from .label import Label
 from .notificationgroup import NotificationGroup
-from .remotesystem import RemoteSystem
-from .resourcegroup import ResourceGroup
-from .state import State
 
 rule_lock = Lock()
 matcher_lock = Lock()
@@ -62,200 +56,8 @@ matcher_lock = Lock()
 react_logger = logging.getLogger(__name__)
 
 
-class ActionItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    action: ActionType = EnumField(ActionType, required=True)
-    commands: Action = PlainReferenceField(Action)
-    run: str = StringField(
-        choices=[
-            ("A", "Always"),
-            ("F", "Prev Failed"),
-            ("S", "Prev Success"),
-            # ("L", "All Success")
-            # ("P", "Partially") Move to Affected ?
-        ],
-        default="A",
-    )
-    handler: Handler = PlainReferenceField(Handler, required=False)
-    # End Commands Run
-    allow_fail: bool = BooleanField(default=True)
-    is_fatal: bool = BooleanField(default=False)
-    # repeat: bool = BooleanField(default=True)
-    # RollBack policy
-    # End, Wait, Rollback
-    cancel_command = BooleanField(default=False)
-    # Ctx
-    context = ListField(StringField())
-    # transmute Ctx
-    expand_domain_ctx = BooleanField(default=False)
-    # Apply over Topology
-    over_topology = BooleanField(default=False)
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "action": self.action.value,
-            "run": self.run,
-            "allow_fail": self.allow_fail,
-            "cancel_command": self.cancel_command,
-        }
-        if self.context:
-            r["context"] = list(self.context)
-        if self.commands:
-            r["commands__name"] = self.commands.name
-        # if self.interaction_audit:
-        #    r["interaction_audit"] = self.interaction_audit.value
-        if self.handler:
-            r["handler__name"] = list(self.handler.name)
-        return r
-
-    def get_context(self) -> dict[str, str]:
-        """"""
-        r = {}
-        for c in self.context:
-            key, *value = c.split(":")
-            if value:
-                r[key] = value[0]
-        return r
-
-    def get_config(self, **kwargs) -> dict[str, Any]:
-        """Get Action config from Ctx"""
-        key, args = None, {}
-        match self.action:
-            case ActionType.ACTION_COMMAND:
-                key = self.commands.name
-            case ActionType.FIRE_WF_EVENT:
-                key = ""
-            case ActionType.HANDLER:
-                key = self.handler.handler
-            case ActionType.RUN_DISCOVERY:
-                key = ""
-                # if self.interaction_audit:
-                #    args = {"audit": self.interaction_audit}
-        if key is not None:
-            return {"action": self.action.value, "key": key, "cfg": args}
-        return {}
-
-
-class AffectedRule(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    model_id: str = StringField(required=False)
-    op: str = StringField(default="topology")
-    rule: ReactionRule | None = PlainReferenceField("sa.ReactionRule", required=False)
-    # RollBack Rule
-    # Affected DataStream
-    # datastream = StringField(required=False)
-    # Add Result to Ctx
-    extend_ctx: bool = BooleanField(default=False)
-    suppress_action: bool = BooleanField(default=False)
-    # Handler for manupulate ctx/Transmute ctx
-    #
-
-
-class FieldData(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    field = StringField(required=False)
-    capability: Capability | None = ReferenceField(Capability)
-    wildcard = ReferenceField(Label, required=False)
-    # operations: List[str] = ListField(StringField(
-    #     choices=["create", "update", "delete", "topology", "any"], default="any"),
-    # )
-    condition = StringField(
-        choices=[
-            "regex",
-            "contains",
-            "exists",
-            "eq",
-            "ne",
-            "gte",
-            "gt",
-            "lte",
-            "lt",
-            "any",
-            # Len (for), exists, not_one, add_ctx
-        ],
-        default="any",
-    )
-    value = StringField(required=False)
-    # Action Context
-    set_context = StringField(required=False)
-
-    def __str__(self):
-        field = self.field or self.capability
-        if self.condition and self.value:
-            r = f"{field} {self.condition} {self.value}"
-        else:
-            r = field
-        if self.set_context:
-            r = f"{r} (set: {self.set_context})"
-        return r
-
-    def clean(self) -> None:
-        super().clean()
-        if not self.field and not self.capability:
-            msg = "Field or Caps Must Be set"
-            raise ValueError(msg)
-
-    def get_match_expr(self) -> dict[str, Any]:
-        """"""
-        if self.capability:
-            return {"caps": {"$in": [self.capability.name]}}
-        # Field matcher
-        if self.condition and self.value:
-            return {self.field: {f"${self.condition}": self.value}}
-        return {}
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"field": self.field}
-        if self.capability:
-            r["capability__uuid"] = str(self.capability.uuid)
-        if self.condition and self.value:
-            r |= {"condition": self.condition, "value": self.value}
-        if self.set_context:
-            r["set_context"] = self.set_context
-        return r
-
-
-class Match(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-    groups: list[ResourceGroup] = ListField(ReferenceField(ResourceGroup, required=True))
-    ex_groups: list[ResourceGroup] = ListField(ReferenceField(ResourceGroup, required=True))
-    remote_system: RemoteSystem | None = ReferenceField(RemoteSystem, required=False)
-    wf_states: list[State] = ListField(ReferenceField(State, required=True))
-
-    def clean(self) -> None:
-        super().clean()
-        if not self.groups and not self.labels and not self.remote_system and not self.wf_states:
-            msg = "One of condition must be set"
-            raise ValueError(msg)
-
-    def get_q(self):
-        """Return instance queryset"""
-        q = m_q()
-        if self.labels:
-            q &= m_q(effective_labels_all=self.labels)
-        if self.groups:
-            q &= m_q(effective_service_groups__all=self.groups)
-        return q
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.groups:
-            r["service_groups"] = {"$all": list(self.groups)}
-        if self.wf_states:
-            r["state"] = {"$in": [str(x.id) for x in self.wf_states]}
-        if self.remote_system:
-            r["remote_system"] = str(self.remote_system.name)
-        return r
+# Handler for manupulate ctx/Transmute ctx
+#
 
 
 @tree(field="replace_rule")

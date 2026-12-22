@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -16,9 +15,8 @@ import operator
 import re
 import warnings
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from contextlib import suppress
-from dataclasses import dataclass
 from itertools import chain
 from threading import Lock
 from typing import Any, ClassVar, Self
@@ -32,20 +30,14 @@ from django.db.models import (
     CASCADE,
     SET_NULL,
     BooleanField,
-    Case,
     CharField,
     DateTimeField,
     FloatField,
     ForeignKey,
     IntegerField,
     JSONField,
-    Manager,
     Min,
-    OuterRef,
-    Subquery,
     TextChoices,
-    Value,
-    When,
 )
 from django.db.models.query_utils import Q
 from pydantic import BaseModel, RootModel
@@ -65,7 +57,6 @@ from noc.core.defer import call_later
 from noc.core.deprecations import RemovedInNOC2301Warning
 from noc.core.diagnostic.decorator import diagnostic
 from noc.core.diagnostic.hub import (
-    ALARM_DIAG,
     CLI_DIAG,
     DIAGNOCSTIC_LABEL_SCOPE,
     FIRST_AVAIL,
@@ -84,7 +75,6 @@ from noc.core.etl.remotemappings import mappings
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.handler import get_handler
 from noc.core.ip import IP
-from noc.core.matcher import match
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import (
     _get_field_snapshot,
@@ -117,17 +107,13 @@ from noc.core.profile.names import mangle_profile_name
 from noc.core.protocols.scripts import ScriptsProto
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.scheduler.job import Job
-from noc.core.script.caller import ScriptCaller, SessionContext
-from noc.core.script.loader import loader as script_loader
+from noc.core.script.caller import SessionContext
 from noc.core.script.scheme import (
     SCHEME_CHOICES,
     TELNET,
     CLICredential,
     SNMPCredential,
     SNMPv3Credential,
-)
-from noc.core.script.scheme import (
-    Protocol as CredProtocol,
 )
 from noc.core.topology.types import (
     ShapeOverlay,
@@ -141,11 +127,21 @@ from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 from noc.core.wf.interaction import Interaction
+from noc.models.types.actionsproxy import ActionsProxy  # noqa: F401
+from noc.models.types.cfgmetrics import MetricCollectorConfig, MetricItem
+from noc.models.types.credentials import Credentials  # noqa: F401
+from noc.models.types.interactionhub import InteractionHub  # noqa: F401
+from noc.models.types.maintenanceitem import MaintenanceItem  # noqa: F401
+from noc.models.types.managedobjectmanager import ManagedObjectManager  # noqa: F401
+from noc.models.types.mappingitem import MappingItem  # noqa: F401
+from noc.models.types.matchersproxy import MatchersProxy  # noqa: F401
+from noc.models.types.modelcapsitem import ModelCapsItem
+from noc.models.types.objectuplinks import ObjectUplinks  # noqa: F401
+from noc.models.types.problem import ProblemItem
+from noc.models.types.scriptsproxy import ScriptsProxy  # noqa: F401
 
 from .administrativedomain import AdministrativeDomain
 from .authprofile import AuthProfile
-from .capsitem import ModelCapsItem
-from .cfgmetrics import MetricCollectorConfig, MetricItem
 from .extstorage import ExtStorage
 from .firmware import Firmware
 from .firmwarepolicy import FirmwarePolicy
@@ -160,7 +156,6 @@ from .object import Object
 from .objectdiagnosticconfig import ObjectDiagnosticConfig
 from .platform import Platform
 from .pool import Pool
-from .problem import ProblemItem
 from .profile import Profile
 from .project import Project
 from .remotesystem import RemoteSystem
@@ -185,178 +180,10 @@ SQL_MAINTENANCE_REMOVE = """
 SCHEDULER = "scheduler"
 
 
-@dataclass(frozen=True)
-class Credentials:
-    user: str
-    password: str
-    super_password: str
-    snmp_ro: str
-    snmp_rw: str
-    snmp_security_level: str
-    snmp_username: str
-    snmp_ctx_name: str
-    snmp_auth_key: str
-    snmp_auth_proto: str
-    snmp_priv_key: str
-    snmp_priv_proto: str
-    snmp_rate_limit: int
-
-    def get_snmp_credential(self) -> SNMPCredential | SNMPv3Credential | None:
-        if self.snmp_security_level == "Community" and self.snmp_ro:
-            return SNMPCredential(snmp_ro=self.snmp_ro, snmp_rw=self.snmp_rw)
-        if self.snmp_security_level != "Community" and self.snmp_username:
-            return SNMPv3Credential(
-                username=self.snmp_username,
-                auth_proto=self.snmp_auth_proto,
-                auth_key=self.snmp_auth_key,
-                private_proto=self.snmp_priv_proto,
-                private_key=self.snmp_priv_key,
-            )
-        return None
-
-    def get_cli_credential(
-        self,
-        protocol: CredProtocol | None = None,
-        raise_privilege: bool = True,
-    ) -> CLICredential | None:
-        if not self.user:
-            return None
-        if protocol:
-            return CLICredential(
-                username=self.user,
-                password=self.password,
-                super_password=self.super_password,
-                raise_privilege=raise_privilege,
-                enable_protocols=(protocol.value,),
-            )
-        return CLICredential(
-            username=self.user,
-            password=self.password,
-            super_password=self.super_password,
-            raise_privilege=raise_privilege,
-        )
-
-    def __eq__(self, other):
-        """Compare credential"""
-        match other:
-            case SNMPCredential():
-                return self.get_snmp_credential() == other
-            case SNMPv3Credential():
-                return self.get_snmp_credential() == other
-            case CLICredential():
-                return self.get_cli_credential() == other
-            case _:
-                return super().__eq__(other)
-
-    def update_credential(
-        self,
-        credential: SNMPCredential | SNMPv3Credential | CLICredential,
-    ):
-        """Update Credential"""
-        match credential:
-            case SNMPCredential():
-                return Credentials(
-                    snmp_security_level="Community",
-                    snmp_ro=credential.snmp_ro,
-                    snmp_rw=credential.snmp_rw,
-                    snmp_username=self.snmp_username,
-                    snmp_auth_proto=self.snmp_auth_proto,
-                    snmp_auth_key=self.snmp_auth_key,
-                    snmp_priv_proto=self.snmp_priv_proto,
-                    snmp_priv_key=self.snmp_priv_key,
-                    snmp_ctx_name=self.snmp_ctx_name,
-                    snmp_rate_limit=self.snmp_rate_limit,
-                    user=self.user,
-                    password=self.password,
-                    super_password=self.super_password,
-                )
-                # snmp_v1_only
-            case SNMPv3Credential():
-                return Credentials(
-                    snmp_ro=self.snmp_ro,
-                    snmp_rw=self.snmp_rw,
-                    snmp_security_level=credential.security_level,
-                    snmp_username=credential.username,
-                    snmp_auth_proto=credential.auth_proto,
-                    snmp_auth_key=credential.auth_key,
-                    snmp_priv_proto=credential.private_proto,
-                    snmp_priv_key=credential.private_key,
-                    snmp_ctx_name=self.snmp_ctx_name,
-                    snmp_rate_limit=self.snmp_rate_limit,
-                    user=self.user,
-                    password=self.password,
-                    super_password=self.super_password,
-                )
-            case CLICredential():
-                return Credentials(
-                    snmp_ro=self.snmp_ro,
-                    snmp_rw=self.snmp_rw,
-                    snmp_security_level=self.snmp_security_level,
-                    snmp_username=self.snmp_username,
-                    snmp_auth_proto=self.snmp_auth_proto,
-                    snmp_auth_key=self.snmp_auth_key,
-                    snmp_priv_proto=self.snmp_priv_proto,
-                    snmp_priv_key=self.snmp_priv_key,
-                    snmp_ctx_name=self.snmp_ctx_name,
-                    snmp_rate_limit=self.snmp_rate_limit,
-                    user=credential.user,
-                    password=credential.password,
-                    super_password=credential.super_password,
-                )
-            case _:
-                msg = "Unknown Credential"
-                raise ValueError(msg)
-
-    def iter_credential(
-        self,
-        cli_only: bool = False,
-        snmp_only: bool = False,
-    ) -> Iterable[tuple[str, str]]:
-        """Iterate over credentail"""
-        # CLI
-        if not snmp_only or cli_only:
-            for f, v in [
-                ("user", self.user),
-                ("password", self.password),
-                ("super_password", self.super_password),
-            ]:
-                yield f, v
-        if cli_only:
-            return
-        # SNMP
-        for f, v in [("snmp_ro", self.snmp_ro), ("snmp_rw", self.snmp_rw)]:
-            yield f, v
-        # SNMPv3
-        for f, v in [
-            ("snmp_username", self.snmp_username),
-            ("snmp_auth_proto", self.snmp_auth_proto),
-            ("snmp_auth_key", self.snmp_auth_key),
-            ("snmp_priv_proto", self.snmp_priv_proto),
-            ("snmp_priv_key", self.snmp_priv_key),
-        ]:
-            yield f, v
-
-
-class MaintenanceItem(BaseModel):
-    start: dt.datetime
-    # Time pattern when maintenance is active
-    # None - active all the time
-    time_pattern: int | None = None
-    stop: dt.datetime | None = None
-
-
 MaintenanceItems = RootModel[dict[str, MaintenanceItem]]
 
 
 CapsItems = RootModel[list[ModelCapsItem]]
-
-
-class MappingItem(BaseModel):
-    """source priority: m - manual, e - etl, o - other"""
-
-    remote_system: str
-    remote_id: str
-    sources: str = "o"
 
 
 MappingItems = RootModel[list[MappingItem]]
@@ -375,56 +202,10 @@ def default(obj):
             raise TypeError
 
 
-@dataclass(frozen=True)
-class ObjectUplinks:
-    object_id: int
-    uplinks: list[int]
-    rca_neighbors: list[int]
-
-
 id_lock = Lock()
 e_labels_lock = Lock()
 
 logger = logging.getLogger(__name__)
-
-
-class ManagedObjectManager(Manager):
-    """QuerySet manager for ManagedObject class to add non-database fields.
-
-    A @property in the model cannot be used because QuerySets (eg. return
-    value from .all()) are directly tied to the database Fields -
-    this does not include @property attributes."""
-
-    def get_queryset(self):
-        """Overrides the models.Manager method"""
-        # qs = super().get_queryset().annotate(cli_state=F("diagnostics__CLI__state"))
-        return (
-            super()
-            .get_queryset()
-            .annotate(
-                avail_status=Subquery(
-                    ManagedObjectStatus.objects.filter(managed_object=OuterRef("id")).values(
-                        "status"
-                    )
-                ),
-                # Watchers
-                is_managed=Case(
-                    When(Q(diagnostics__SA__state="enabled"), then=Value(True)),
-                    default=Value(False),
-                    output_field=BooleanField(),
-                ),
-                has_sa=Case(
-                    When(**{f"diagnostics__{SA_DIAG}__state": "blocked", "then": Value(False)}),
-                    default=Value(True),
-                    output_field=BooleanField(),
-                ),
-                has_alarm=Case(
-                    When(**{f"diagnostics__{ALARM_DIAG}__state": "blocked", "then": Value(False)}),
-                    default=Value(True),
-                    output_field=BooleanField(),
-                ),
-            )
-        )
 
 
 @full_text_search
@@ -2703,13 +2484,13 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         # NOC modules
         from noc.core.checkers.base import NODATA
+        from noc.models.types.serviceinstanceconfig import InstanceType
 
         from .interface import Interface
         from .interfaceprofile import InterfaceProfile
         from .metricrule import MetricRule
         from .sensor import Sensor
         from .serviceinstance import ServiceInstance
-        from .serviceinstanceconfig import InstanceType
 
         if Interaction.ServiceActivation not in mo.interactions:
             return {}
@@ -3582,127 +3363,10 @@ class ManagedObjectWatchers(ModelIdMixin, NOCModel):
         )
 
 
-# object.scripts. ...
-class ScriptsProxy:
-    def __init__(self, obj, caller=None) -> None:
-        self._object = obj
-        self._cache: dict[str, Any] = {}
-        self._caller = caller or ScriptCaller
-
-    def __getattr__(self, name: str) -> Any:
-        if name in self._cache:
-            return self._cache[name]
-        if not script_loader.has_script(f"{self._object.profile.name}.{name}"):
-            msg = f"Invalid script {name}"
-            raise AttributeError(msg)
-        cw = self._caller(self._object, name)
-        self._cache[name] = cw
-        return cw
-
-    def __getitem__(self, item: str) -> Any:
-        return getattr(self, item)
-
-    def __contains__(self, item: str) -> bool:
-        """Check object has script name"""
-        if "." not in item:
-            # Normalize to full name
-            item = f"{self._object.profile.name}.{item}"
-        return script_loader.has_script(item)
-
-    def __iter__(self) -> Iterator[str]:
-        prefix = self._object.profile.name + "."
-        return (x.split(".")[-1] for x in script_loader.iter_scripts() if x.startswith(prefix))
-
-
-class ActionsProxy:
-    class CallWrapper:
-        def __init__(self, obj, name, action) -> None:
-            self.name = name
-            self.object = obj
-            self.action = action
-
-        def __call__(self, **kwargs):
-            return self.action.execute(self.object, **kwargs)
-
-    def __init__(self, obj) -> None:
-        self._object = obj
-        self._cache = {}
-
-    def __getattr__(self, name):
-        if name in self._cache:
-            return self._cache[name]
-        a = Action.objects.filter(name=name).first()
-        if not a:
-            raise AttributeError(name)
-        cw = ActionsProxy.CallWrapper(self._object, name, a)
-        self._cache[name] = cw
-        return cw
-
-
-class MatchersProxy:
-    def __init__(self, obj) -> None:
-        self._object = obj
-        self._data = None
-
-    def _rebuild(self) -> None:
-        # Build version structure
-        version = {}
-        if self._object.vendor:
-            version["verndor"] = self._object.vendor.code
-        if self._object.platform:
-            version["platform"] = self._object.platform.name
-        if self._object.version:
-            version["version"] = self._object.version.version
-        if self._object.software_image:
-            version["image"] = self._object.software_image
-        # Compile matchers
-        matchers = self._object.get_profile().matchers
-        self._data = {m: match(version, matchers[m]) for m in matchers}
-
-    def __getattr__(self, name):
-        if self._data is None:
-            # Rebuild matchers
-            self._rebuild()
-        return self._data[name]
-
-    def __contains__(self, item):
-        if self._data is None:
-            self._rebuild()
-        return item in self._data
-
-
-class InteractionHub:
-    """
-    Return available interaction on object
-    If interaction is not supported - return None
-    If interaction is supported - return enabled/disabled
-    """
-
-    def __init__(self, obj) -> None:
-        self.logger = logging.getLogger(__name__)
-        self.__supported_interactions: set[Interaction] = self.load_supported_interactions()
-        self.__state: State = obj.state or obj.object_profile.workflow.get_default_state()
-
-    @staticmethod
-    def load_supported_interactions():
-        return {i for i in Interaction if "sa.ManagedObject" in i.config.models}
-
-    def __getattr__(self, name: str, default: Any | None = None) -> Any | None:
-        if name not in self.__supported_interactions:
-            return None
-        return self.__state.is_enabled_interaction(name)
-
-    def __contains__(self, interaction: str | Interaction) -> bool:
-        if interaction not in self.__supported_interactions:
-            return False
-        return self.__state.is_enabled_interaction(interaction)
-
-
 # Avoid circular references
 # NOC modules
 from noc.core.pm.utils import get_objects_metrics
 
-from .action import Action
 from .groupaccess import GroupAccess
 from .useraccess import UserAccess
 from .vrf import VRF

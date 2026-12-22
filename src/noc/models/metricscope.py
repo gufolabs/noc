@@ -6,18 +6,16 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable
-from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
 from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
@@ -30,6 +28,9 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.keyfield import KeyField  # noqa: F401
+from noc.models.partials.labelitem import LabelItem  # noqa: F401
+from noc.models.types.existingcolumn import ExistingColumn  # noqa: F401
 
 from .label import Label
 
@@ -38,82 +39,6 @@ to_path_code = {}
 code_lock = Lock()
 
 OLD_PM_SCHEMA_TABLE = "noc_old"
-
-
-@dataclass
-class ExistingColumn:
-    name: str
-    type: str
-    default_kind: str | None = None  # DEFAULT, MATERIALIZED
-    default_expression: str | None = None
-
-
-class KeyField(EmbeddedDocument):
-    # Table field name
-    field_name = StringField()
-    # Model reference, i.e. sa.ManagedObject
-    model = StringField()
-
-    def __str__(self):
-        return self.field_name
-
-    def to_json(self):
-        return {"field_name": self.field_name, "model": self.model}
-
-    @property
-    def field_type(self) -> str:
-        return "UInt64"
-
-
-class LabelItem(EmbeddedDocument):
-    # Wildcard label, noc::<scope>::* is preferable
-    label = StringField()
-    is_required = BooleanField(default=False)
-    is_key_label = BooleanField(default=False)
-    # Store data in separate table column `store_field`, if not empty
-    # store in `labels` field otherwise
-    store_column = StringField()
-    # Create separate view column `view_column`, if not empty.
-    # Otherwise, create separate view column `store_column` if set.
-    # Do not create view column otherwise.
-    view_column = StringField()
-    # Part of primary key, implies `store_column` if set
-    is_primary_key = BooleanField(default=False)
-    # Part of order key
-    is_order_key = BooleanField(default=False)
-    # Legacy path component, for transition period
-    # Path position is determined by item position.
-    # Do not set for newly created scopes
-    is_path = BooleanField(default=False)
-
-    def __str__(self):
-        return self.label
-
-    @property
-    def field_name(self):
-        name = self.label[:-3]  # Strip ::*
-        if name.startswith("noc::"):
-            return name[5:]
-        return name
-
-    @property
-    def label_prefix(self):
-        return self.label[:-1]  # skip trailing *
-
-    def to_json(self):
-        r = {
-            "label": self.label,
-            "is_required": self.is_required,
-            "is_key_label": self.is_key_label,
-            "is_primary_key": self.is_primary_key,
-            "is_order_key": self.is_order_key,
-            "is_path": self.is_path,
-        }
-        if self.store_column:
-            r["store_column"] = self.store_column
-        if self.view_column:
-            r["view_column"] = self.view_column
-        return r
 
 
 @on_delete_check(check=[("pm.MetricType", "scope"), ("main.MetricStream", "scope")])

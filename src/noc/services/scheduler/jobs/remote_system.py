@@ -20,7 +20,7 @@ from noc.core.service.loader import get_service
 from noc.models.remotesystem import RemoteSystem
 from noc.models.sensor import Sensor
 from noc.models.sensorprofile import SensorProfile
-from noc.models.sensorprotos import SensorProtocol
+from noc.models.types.sensorprotos import SensorProtocol
 
 NS = 1_000_000_000
 SEND_METRICS_CHUK_SIZE = 5_000

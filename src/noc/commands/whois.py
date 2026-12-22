@@ -45,7 +45,7 @@ class Command(BaseCommand):
     ) -> None:
         # NOC modules
         from noc.models.profile import Profile
-        from noc.models.whoiscache import WhoisCache
+        from noc.models.types.whoiscache import WhoisCache
 
         p = Profile.get_by_name(profile)
         if not p:

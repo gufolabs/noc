@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import itertools
@@ -15,7 +14,7 @@ from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     EmbeddedDocumentListField,
@@ -31,10 +30,10 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.l2domainprofile_poolitem import PoolItem  # noqa: F401
 
 from .label import Label
 from .remotesystem import RemoteSystem
-from .resourcepool import ResourcePool
 from .style import Style
 from .vlanfilter import VLANFilter
 from .vlanprofile import VLANProfile
@@ -42,15 +41,6 @@ from .vlantemplate import VLANTemplate
 from .workflow import Workflow
 
 id_lock = Lock()
-
-
-class PoolItem(EmbeddedDocument):
-    pool = ReferenceField(ResourcePool, required=True)
-    description = StringField()
-    vlan_filter = ReferenceField(VLANFilter)
-
-    def __str__(self):
-        return f"{self.pool}: {self.vlan_filter}"
 
 
 @Label.model

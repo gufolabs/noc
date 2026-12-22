@@ -6,25 +6,15 @@
 # ---------------------------------------------------------------------
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, IntField, StringField
+from mongoengine.document import Document
+from mongoengine.fields import DateTimeField, EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField
+from noc.models.partials.prefixlistcacheprefix import PrefixListCachePrefix  # noqa: F401
 
 from .peeringpoint import PeeringPoint
-
-
-class PrefixListCachePrefix(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    prefix = StringField(required=True)
-    min = IntField(required=True)
-    max = IntField(required=True)
-
-    def __str__(self):
-        return self.prefix
 
 
 class PrefixListCache(ModelIdMixin, Document):

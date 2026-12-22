@@ -10,11 +10,9 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
     EmbeddedDocumentListField,
-    ReferenceField,
     StringField,
     UUIDField,
 )
@@ -24,24 +22,7 @@ from noc.core.collection.config import CollectionConfig
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-from .state import State
-
-
-class MigrationItem(EmbeddedDocument):
-    from_state = ReferenceField(State)
-    to_state = ReferenceField(State)
-    is_active = BooleanField()
-    description = StringField()
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "from_state__name": self.from_state.name,
-            "to_state__name": self.to_state.name,
-            "is_active": self.is_active,
-            "description": self.description,
-        }
+from noc.models.partials.migrationitem import MigrationItem  # noqa: F401
 
 
 class WFMigration(ModelIdMixin, Document):

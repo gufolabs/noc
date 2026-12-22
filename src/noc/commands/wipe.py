@@ -215,7 +215,6 @@ class Command(BaseCommand):
         """
         # NOC modules
         from noc.models.activealarm import ActiveAlarm
-        from noc.models.alarmwatch import Effect
         from noc.models.audittrail import AuditTrail
         from noc.models.favorites import Favorites
         from noc.models.kbentryhistory import KBEntryHistory
@@ -225,6 +224,7 @@ class Command(BaseCommand):
         from noc.models.permission import Permission
         from noc.models.prefixaccess import PrefixAccess
         from noc.models.prefixbookmark import PrefixBookmark
+        from noc.models.types.alarmwatch import Effect
         from noc.models.useraccess import UserAccess
         from noc.models.usercontact import UserContact
         from noc.models.userstate import UserState

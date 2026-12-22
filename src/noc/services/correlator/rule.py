@@ -16,7 +16,7 @@ from noc.core.matcher import build_matcher
 from noc.models import get_model
 from noc.models.alarmclass import AlarmClass
 from noc.models.eventclass import EventClass
-from noc.models.valuetype import ValueType
+from noc.models.types.valuetype import ValueType
 from noc.services.datastream.models.cfgalarm import DispositionRule
 
 

@@ -21,7 +21,7 @@ from noc.adapters.generic__host.get_metrics import (
 from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.mib import mib
 from noc.core.text import parse_kv
-from noc.models.cfgmetrics import MetricCollectorConfig
+from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 SLA_ICMP_METRIC_MAP = {
     "SLA | RTT | Min": "CISCO-RTTMON-MIB::rttMonStatsCaptureCompletionTimeMin",

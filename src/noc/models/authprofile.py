@@ -6,13 +6,12 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.db.models.query_utils import Q
-from pydantic import BaseModel, RootModel, field_validator
+from pydantic import RootModel
 
 # NOC modules
 from noc.core.cache.base import cache
@@ -22,30 +21,10 @@ from noc.core.model.fields import DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.types.authprofile_matchrule import MatchRule  # noqa: F401
 
-from .handler import Handler
 from .label import Label
 from .remotesystem import RemoteSystem
-
-
-class MatchRule(BaseModel):
-    dynamic_order: int = 0
-    labels: list[str] = []
-    handler: str | None
-
-    @field_validator("handler")
-    def handler_must_handler(cls, v):  # pylint: disable=no-self-argument
-        if not v:
-            return v
-        h = Handler.objects.filter(id=v).first()
-        if not h:
-            msg = f"[{h}] Handler not found"
-            raise ValueError(msg)
-        if not h.allow_match_rule:
-            msg = f"[{h}] Handler must be set Allow Match Rule"
-            raise ValueError(msg)
-        return str(h.id)
-
 
 MatchRules = RootModel[list[MatchRule | None]]
 

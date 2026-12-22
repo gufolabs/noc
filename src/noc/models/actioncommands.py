@@ -12,10 +12,9 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
-    DictField,
     EmbeddedDocumentListField,
     IntField,
     ReferenceField,
@@ -29,67 +28,13 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.actioncommandstestcase import ActionCommandsTestCase  # noqa: F401
+from noc.models.partials.platformmatch import PlatformMatch  # noqa: F401
+from noc.models.partials.scope import Scope  # noqa: F401
+from noc.models.types.cfgactioncommands import ActionCommandConfig, ScopeConfig
 
 from .action import Action
-from .cfgactioncommands import ActionCommandConfig, ScopeConfig
 from .profile import Profile
-
-
-class PlatformMatch(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    platform_re = StringField()
-    version_re = StringField()
-
-    def __str__(self):
-        return f"{self.platform_re} - {self.version_re}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"platform_re": self.platform_re, "version_re": self.version_re}
-
-
-class ActionCommandsTestCase(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    output = StringField()
-    context = DictField()
-
-    @property
-    def json_data(self):
-        return {
-            "output": self.output,
-            "context": self.context,
-        }
-
-
-class Scope(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    scope = StringField()
-    command = StringField()
-    enter_scope = BooleanField(default=False)
-    exit_command = StringField()
-
-    def __str__(self):
-        return f"{self.scope} - {self.command}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"scope": self.scope, "enter_scope": self.enter_scope, "command": self.command}
-        if self.exit_command:
-            r["exit_command"] = self.exit_command
-        return r
-
-    @property
-    def config(self) -> ScopeConfig:
-        return ScopeConfig(
-            name=self.scope,
-            value="",
-            command=self.command,
-            enter=self.enter_scope,
-            # exit_command=self.exit_command,
-        )
 
 
 class ActionCommands(ModelIdMixin, Document):

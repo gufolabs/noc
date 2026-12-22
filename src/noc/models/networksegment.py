@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from contextlib import suppress
@@ -15,7 +14,7 @@ from threading import Lock
 # Third-party modules
 import cachetools
 from django.db.models.aggregates import Count
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     DictField,
@@ -37,6 +36,7 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.scheduler.job import Job
 from noc.core.topology.types import TopologyNode, TopologyNodeType
+from noc.models.partials.vlantranslation import VLANTranslation  # noqa: F401
 
 from .allocationgroup import AllocationGroup
 from .l2domain import L2Domain
@@ -44,25 +44,9 @@ from .link import Link
 from .networksegmentprofile import NetworkSegmentProfile
 from .remotesystem import RemoteSystem
 from .servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
-from .vlan import VLAN
-from .vlanfilter import VLANFilter
 
 id_lock = Lock()
 _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
-
-
-class VLANTranslation(EmbeddedDocument):
-    filter = ReferenceField(VLANFilter)
-    rule = StringField(
-        choices=[
-            # Rewrite tag to parent vlan's
-            ("map", "map"),
-            # Append parent tag as S-VLAN
-            ("push", "push"),
-        ],
-        default="push",
-    )
-    parent_vlan = ReferenceField(VLAN)
 
 
 @tree()

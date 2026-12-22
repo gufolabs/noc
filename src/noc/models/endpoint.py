@@ -6,16 +6,14 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
 
 # Third-party modules
 from mongoengine import signals
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
-    ListField,
     StringField,
 )
 
@@ -24,42 +22,10 @@ from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.resource import from_resource, resource_label, resource_path
+from noc.models.partials.endpoint_constraintitem import ConstraintItem  # noqa: F401
+from noc.models.partials.usageitem import UsageItem  # noqa: F401
 
 from .channel import Channel
-
-
-class UsageItem(EmbeddedDocument):
-    """
-    Endpoint usage item.
-
-    Attributes:
-        channel: Channel reference.
-        discriminator: Optional discriminator, if shared.
-        direction: Optional direction code.
-    """
-
-    channel = PlainReferenceField(Channel)
-    discriminator = StringField(required=False)
-    direction = IntField(required=False)
-
-    def to_json(self) -> dict[str, str]:
-        return {
-            "channel": str(self.channel.id),
-            "channel__label": self.channel.name,
-            "name": self.channel.name,
-            "discriminator": self.discriminator or "",
-        }
-
-
-class ConstraintItem(EmbeddedDocument):
-    name = StringField()
-    values = ListField(StringField())
-
-    def __str__(self) -> str:
-        return f"{self.name} = [{', '.join(v for v in self.values)}]"
-
-    def to_json(self) -> dict[str, Any]:
-        return {"name": self.name, "values": list(self.values)}
 
 
 @on_delete

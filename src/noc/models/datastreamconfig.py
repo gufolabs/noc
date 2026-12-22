@@ -6,33 +6,20 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable, Iterable
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField
+from mongoengine.document import Document
+from mongoengine.fields import EmbeddedDocumentListField, StringField
 
 # NOC modules
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
-
-from .handler import Handler
-
-
-class DSFormat(EmbeddedDocument):
-    name = StringField()
-    is_active = BooleanField()
-    handler = PlainReferenceField(Handler)
-    role = StringField()
-
-    def __str__(self):
-        return self.name
+from noc.models.partials.dsformat import DSFormat  # noqa: F401
 
 
 class DataStreamConfig(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):

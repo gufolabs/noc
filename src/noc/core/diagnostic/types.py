@@ -16,7 +16,7 @@ from pydantic import BaseModel
 
 # NOC modules
 from noc.core.checkers.base import Check, CheckResult
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 
 class DiagnosticState(enum.Enum):

@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
@@ -17,7 +16,7 @@ from typing import Any
 from django.contrib.postgres.fields import ArrayField
 from django.db import connection, models
 from django.db.models.query_utils import Q
-from pydantic import BaseModel, RootModel
+from pydantic import RootModel
 
 # NOC modules
 from noc.config import config
@@ -31,9 +30,10 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.core.wf.decorator import workflow
+from noc.models.types.afi import AFI_CHOICES
+from noc.models.types.poolitem import PoolItem  # noqa: F401
 
 from .addressprofile import AddressProfile
-from .afi import AFI_CHOICES
 from .asn import AS
 from .label import Label
 from .prefixprofile import PrefixProfile
@@ -45,12 +45,6 @@ from .textindex import full_text_search
 from .user import User
 from .vlan import VLAN
 from .vrf import VRF
-
-
-class PoolItem(BaseModel):
-    pool: Any
-    ip_filter: str | None = None
-
 
 PoolItems = RootModel[list[PoolItem]]
 

@@ -6,26 +6,22 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable
-from dataclasses import dataclass
 from functools import partial
 from threading import Lock, RLock
-from typing import Any, Self
+from typing import Self
 
 # Third-party modules
 import cachetools
 from bson import ObjectId
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    ObjectIdField,
-    ReferenceField,
     StringField,
 )
 from pymongo import ReadPreference
@@ -41,13 +37,15 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.capssettings import CapsSettings
+from noc.models.partials.interfaceprofile_matchrule import MatchRule  # noqa: F401
+from noc.models.partials.interfaceprofilemetrics import InterfaceProfileMetrics  # noqa: F401
+from noc.models.types.interfaceprofile_metricconfig import MetricConfig  # noqa: F401
 
-from .capsitem import CapsSettings
 from .handler import Handler
 from .ifdescpatterns import IfDescPatterns
 from .interfacevalidationpolicy import InterfaceValidationPolicy
 from .label import Label
-from .metrictype import MetricType
 from .notificationgroup import NotificationGroup
 from .remotesystem import RemoteSystem
 from .style import Style
@@ -58,59 +56,6 @@ ips_lock = RLock()
 metrics_lock = Lock()
 
 NON_DISABLED_METRIC_TYPE = {"Interface | Status | Oper", "Interface | Status | Admin"}
-
-
-@dataclass
-class MetricConfig:
-    metric_type: MetricType
-    is_stored: bool
-    interval: int
-
-
-class MatchRule(EmbeddedDocument):
-    dynamic_order = IntField(default=0)
-    labels = ListField(StringField())
-    resource_groups = ListField(ObjectIdField())
-    # untagged_vlan_filter: VLANFilter = PlainReferenceField(VLANFilter, required=False)
-    # tagged_vlan_filter: VLANFilter = PlainReferenceField(VLANFilter, required=False)
-    # prefix_filter = ForeignKeyField(PrefixTable, required=False)
-    # name_patter = StringField()
-    # description_patter = StringField()
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": [str(x) for x in self.resource_groups]}
-        # if self.untagged_vlan_filter:
-        #     r["untagged_vlan"] = {"$in": self.untagged_vlan_filter.include_vlans}
-        # if self.tagged_vlan_filter:
-        #     r["tagged_vlans"] = {"$any": self.tagged_vlan_filter.include_vlans}
-        # if self.name_patter:
-        #     r["name"] = {"$regex": self.name_patter}
-        # if self.description_patter:
-        #     r["description"] = {"$regex": self.description_patter}
-        return r
-
-    def __str__(self):
-        return f"{self.dynamic_order}: {', '.join(self.labels)}"
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
-
-
-class InterfaceProfileMetrics(EmbeddedDocument):
-    meta = {"strict": False}
-    metric_type = ReferenceField(MetricType, required=True)
-    # Metric collection settings
-    # Send metrics to persistent store
-    is_stored = BooleanField(default=True)
-    # Interval for collecter metrics
-    interval = IntField(min_value=0)
-
-    def __str__(self):
-        return self.metric_type.name
 
 
 @Label.match_labels("interface_profile", allowed_op={"="})

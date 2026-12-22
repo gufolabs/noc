@@ -6,14 +6,12 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
-import enum
 from collections.abc import Iterable
 
 # Third-party modules
-from mongoengine import Document, EmbeddedDocument
+from mongoengine import Document
 from mongoengine.fields import (
     DateTimeField,
     EmbeddedDocumentListField,
@@ -35,37 +33,17 @@ from noc.core.model.mixins.caps.document import DocumentCapsMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.wf.decorator import workflow
+from noc.models.partials.agentip import AgentIp  # noqa: F401
+from noc.models.partials.agentmac import AgentMAC  # noqa: F401
+from noc.models.partials.capsitem import CapsItem
+from noc.models.partials.remotemappingitem import RemoteMappingItem
+from noc.models.types.agenttype import AgentType  # noqa: F401
 
 from .agentprofile import AgentProfile
-from .capsitem import CapsItem
 from .label import Label
 from .managedobject import ManagedObject
-from .remotemappingsitem import RemoteMappingItem
 from .remotesystem import RemoteSystem
 from .state import State
-
-
-class AgentType(enum.Enum):
-    NOC_AGENT = "noc_agent"
-    GUFO_AGENT = "gufo_agent"
-    ZABBIX_AGENT = "zabbix_agent"
-    TELEGRAF = "telegraf"
-    OTHER = "other"
-    AUTO = "auto"
-
-
-class AgentIp(EmbeddedDocument):
-    ip = StringField()
-
-    def __str__(self):
-        return self.ip
-
-
-class AgentMAC(EmbeddedDocument):
-    mac = StringField()
-
-    def __str__(self):
-        return self.mac
 
 
 def gen_key() -> str:

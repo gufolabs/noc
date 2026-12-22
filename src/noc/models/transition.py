@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -16,11 +15,10 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
-    IntField,
     ListField,
     ReferenceField,
     StringField,
@@ -36,6 +34,8 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.requiredrule import RequiredRule  # noqa: F401
+from noc.models.partials.transitionvertex import TransitionVertex  # noqa: F401
 
 from .remotesystem import RemoteSystem
 from .state import State
@@ -43,46 +43,6 @@ from .workflow import Workflow
 
 logger = logging.getLogger(__name__)
 id_lock = Lock()
-
-
-class RequiredRule(EmbeddedDocument):
-    labels: list[str] = ListField(StringField())
-    exclude_labels: list[str] = ListField(StringField())
-
-    def __str__(self):
-        return f"{', '.join(self.labels)}"
-
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "labels": list(self.labels),
-            "exclude_labels": list(self.exclude_labels),
-        }
-
-    def is_match(self, labels: list[str]):
-        if self.exclude_labels and not set(self.exclude_labels) - set(labels):
-            return False
-        return bool(not set(self.labels) - set(labels))
-
-
-class TransitionVertex(EmbeddedDocument):
-    # vertex coordinates
-    x = IntField(default=0)
-    y = IntField(default=0)
-
-    def __str__(self):
-        return f"{self.x}, {self.y}"
-
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "x": self.x,
-            "y": self.y,
-        }
-
-    def __eq__(self, other):
-        return self.x == other.x and self.y == other.y
-
-    def __hash__(self) -> int:
-        return hash((self.x, self.y))
 
 
 class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):

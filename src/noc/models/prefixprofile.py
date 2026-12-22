@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from functools import partial
@@ -15,7 +14,7 @@ from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     DateTimeField,
@@ -32,25 +31,16 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.job import Job
+from noc.models.partials.prefixprofile_poolitem import PoolItem  # noqa: F401
 
 from .addressprofile import AddressProfile
 from .label import Label
 from .remotesystem import RemoteSystem
-from .resourcepool import ResourcePool
 from .style import Style
 from .template import Template
 from .workflow import Workflow
 
 id_lock = Lock()
-
-
-class PoolItem(EmbeddedDocument):
-    pool = ReferenceField(ResourcePool, required=True)
-    description = StringField()
-    ip_filter = StringField()
-
-    def __str__(self):
-        return f"{self.pool}: {self.ip_filter}"
 
 
 @Label.model

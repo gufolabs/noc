@@ -6,26 +6,23 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import operator
-import re
 from collections import defaultdict
 from collections.abc import Callable
 from functools import partial
 from threading import Lock
-from typing import Any, Self, cast
+from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    ObjectIdField,
     StringField,
 )
 from mongoengine.queryset.visitor import Q as m_q
@@ -40,58 +37,17 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.sensorprofile_matchrule import MatchRule  # noqa: F401
 
 from .label import Label
 from .measurementunits import MeasurementUnits
 from .metrictype import MetricType
-from .remotesystem import RemoteSystem
 from .style import Style
 from .workflow import Workflow
 
 id_lock = Lock()
 rule_lock = Lock()
 matcher_lock = Lock()
-
-
-class MatchRule(EmbeddedDocument):
-    dynamic_order = IntField(default=0)
-    labels = ListField(StringField())
-    resource_groups = ListField(ObjectIdField())
-    units = PlainReferenceField(MeasurementUnits)
-    remote_system = PlainReferenceField(RemoteSystem)
-    name_pattern = StringField()
-
-    def __str__(self):
-        return ", ".join(self.labels)
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": list(self.resource_groups)}
-        if self.remote_system:
-            r["remote_system"] = self.remote_system.id
-        if self.units:
-            r["units"] = self.units
-        if self.name_pattern:
-            r["name"] = {"$regex": self.name_pattern}
-        return r
-
-    def get_q(self):
-        """Return instance queryset"""
-        q = m_q()
-        if self.labels:
-            q &= m_q(effective_labels__all=self.labels)
-        if self.resource_groups:
-            q &= m_q(effective_service_groups__all=self.resource_groups)
-        if self.remote_system:
-            q &= m_q(remote_system=self.remote_system.id)
-        if self.units:
-            q &= m_q(units=self.units)
-        if self.name_pattern:
-            q &= m_q(label=re.compile(self.name_pattern))
-        return q
 
 
 @change

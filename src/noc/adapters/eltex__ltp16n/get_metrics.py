@@ -21,7 +21,7 @@ from noc.adapters.generic__host.get_metrics import (
 )
 from noc.core.adapters.get_metrics import IGetMetrics
 from noc.core.text import list_to_ranges, parse_kv
-from noc.models.cfgmetrics import MetricCollectorConfig
+from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 
 class Script(GetMetricsScript):

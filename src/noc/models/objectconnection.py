@@ -6,11 +6,10 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Third-party modules
 import geojson
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     DictField,
     EmbeddedDocumentListField,
@@ -25,21 +24,9 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
+from noc.models.partials.objectconnectionitem import ObjectConnectionItem  # noqa: F401
 
 from .layer import Layer
-from .object import Object
-
-
-class ObjectConnectionItem(EmbeddedDocument):
-    _meta = {"strict": False, "auto_create_index": False}
-    # Object reference
-    object = PlainReferenceField(Object)
-    # Connection name
-    name = StringField()
-
-    def __str__(self):
-        return f"{self.object}: {self.name}"
 
 
 @change

@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable
@@ -16,7 +15,7 @@ from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -45,6 +44,7 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.collectormappingitem import CollectorMappingItem  # noqa: F401
 
 from .capability import Capability
 from .measurementunits import MeasurementUnits
@@ -52,47 +52,6 @@ from .metricscope import MetricScope
 from .scale import Scale
 
 id_lock = Lock()
-
-
-class CollectorMappingItem(EmbeddedDocument):
-    meta = {"strict": False}
-
-    sender = StringField(choices=["zabbix", "noc_agent", "any"], default="any")
-    collector = StringField()
-    field = StringField()
-    aliases = ListField(StringField())
-    allow_partial_match = BooleanField(default=False)
-    in_labels = ListField(StringField())
-    unit = PlainReferenceField(MeasurementUnits)
-
-    def __str__(self):
-        return f"{self.collector}.{self.field}"
-
-    def json_data(self) -> dict[str, Any]:
-        r = {
-            "sender": self.sender,
-            "collector": self.collector,
-            "field": self.field,
-            "allow_partial_match": self.allow_partial_match,
-        }
-        if self.aliases:
-            r["aliases"] = list(self.aliases)
-        if self.in_labels:
-            r["in_labels"] = list(self.in_labels)
-        if self.unit:
-            r["unit__code"] = self.unit.code
-        return r
-
-    def get_config(self):
-        return {
-            "sender": self.sender,
-            "collector": self.collector,
-            "field": self.field,
-            "allow_partial_match": self.allow_partial_match,
-            "aliases": list(self.aliases or []),
-            "labels": list(self.in_labels or []),
-            "unit": self.unit.code if self.unit else None,
-        }
 
 
 @on_save

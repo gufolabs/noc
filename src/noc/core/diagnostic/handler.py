@@ -10,7 +10,7 @@ from collections.abc import Iterable
 
 # NOC modules
 from noc.core.checkers.base import Check, CheckResult, DataItem
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 from .types import CheckStatus, DiagnosticConfig, DiagnosticState
 

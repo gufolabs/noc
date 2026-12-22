@@ -35,12 +35,13 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
+from noc.models.partials.alarmlog import AlarmLog
+from noc.models.partials.pathitem import PathItem
+from noc.models.types.pathitem import HAS_FGALARMS, _is_required_index
 
 from .alarmclass import AlarmClass
-from .alarmlog import AlarmLog
 from .alarmseverity import AlarmSeverity
 from .managedobject import ManagedObject
-from .pathitem import HAS_FGALARMS, PathItem, _is_required_index
 from .remotesystem import RemoteSystem
 from .servicesummary import ObjectSummaryItem, SummaryItem
 

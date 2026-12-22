@@ -21,7 +21,7 @@ from noc.core.ip import IPv4, IPv6
 from noc.core.mib import mib
 from noc.core.script.metrics import scale
 from noc.core.snmp.render import render_IPV6
-from noc.models.cfgmetrics import MetricCollectorConfig
+from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 from .oidrules.slot import SlotRule
 from .oidrules.sslot import SSlotRule

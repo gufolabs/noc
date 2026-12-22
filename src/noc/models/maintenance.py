@@ -7,7 +7,6 @@
 
 # Python
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -18,7 +17,7 @@ from typing import Any
 # Third-party modules
 import orjson
 from django.db import connection as pg_connection
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -39,13 +38,17 @@ from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_TO_STAGE_NAME, MessageType, send_message
 from noc.core.watchers.decorator import watchers
 from noc.core.watchers.types import ObjectEffect
+from noc.models.partials.maintenanceobject import MaintenanceObject  # noqa: F401
+from noc.models.partials.maintenancesegment import MaintenanceSegment  # noqa: F401
+from noc.models.partials.maintenanceservice import MaintenanceService  # noqa: F401
+from noc.models.partials.remoteobject import RemoteObject  # noqa: F401
+from noc.models.partials.watchdocumentitem import WatchDocumentItem
 
 from .administrativedomain import AdministrativeDomain
 from .maintenancetype import MaintenanceType
 from .managedobject import ManagedObject
 from .networksegment import NetworkSegment
 from .notificationgroup import NotificationGroup
-from .objectwatchersitem import WatchDocumentItem
 from .remotesystem import RemoteSystem
 from .service import Service
 from .template import Template
@@ -61,42 +64,6 @@ SQL_REMOVE = """
   WHERE affected_maintenances ? %s
 """
 SCHEDULER = "scheduler"
-
-
-class RemoteObject(EmbeddedDocument):
-    model_id: str = StringField(
-        required=True,
-        choices=["sa.ManagedObject", "sa.Service", "inv.NetworkSegment"],
-    )
-    remote_id: str = StringField(required=True)
-    name: str = StringField(required=False)
-
-    def __str__(self):
-        if self.name:
-            return f"{self.model_id}@{self.remote_id} ({self.name})"
-        return f"{self.model_id}@{self.remote_id}"
-
-
-class MaintenanceService(EmbeddedDocument):
-    service = ReferenceField(Service, required=True)
-    include_object = BooleanField(default=False)
-
-    def __str__(self):
-        return f"{self.service}"
-
-
-class MaintenanceObject(EmbeddedDocument):
-    object = ForeignKeyField(ManagedObject, required=True)
-
-    def __str__(self):
-        return f"{self.object}"
-
-
-class MaintenanceSegment(EmbeddedDocument):
-    segment = ReferenceField(NetworkSegment, required=True)
-
-    def __str__(self):
-        return f"{self.segment}"
 
 
 @on_save

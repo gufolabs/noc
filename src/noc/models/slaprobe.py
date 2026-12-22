@@ -42,10 +42,10 @@ from noc.core.model.sql import SQL
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.validators import is_ipv4
 from noc.core.wf.decorator import workflow
+from noc.models.partials.capsitem import CapsItem
+from noc.models.types.cfgmetrics import MetricCollectorConfig, MetricItem
 
 from .agent import Agent
-from .capsitem import CapsItem
-from .cfgmetrics import MetricCollectorConfig, MetricItem
 from .label import Label
 from .managedobject import ManagedObject
 from .metricrule import MetricRule

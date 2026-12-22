@@ -14,7 +14,7 @@ from noc.core.i18n import t
 from noc.models.action import Action
 from noc.models.commandsnippet import CommandSnippet
 from noc.models.managedobject import ManagedObject
-from noc.models.valuetype import ValueType
+from noc.models.types.valuetype import ValueType
 from noc.services.web.base.application import api
 from noc.services.web.base.extapplication import ExtApplication
 

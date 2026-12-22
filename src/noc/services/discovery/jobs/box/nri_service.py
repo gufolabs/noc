@@ -12,11 +12,11 @@ from typing import Any
 # NOC modules
 from noc.core.change.policy import change_tracker
 from noc.core.ip import IP
-from noc.models.inputsources import InputSource
 from noc.models.interface import Interface
 from noc.models.serviceinstance import ServiceInstance
 from noc.models.servicesummary import ServiceSummary
 from noc.models.subinterface import SubInterface
+from noc.models.types.inputsources import InputSource
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

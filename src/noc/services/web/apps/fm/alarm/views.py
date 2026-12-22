@@ -38,7 +38,6 @@ from noc.models.activealarm import ActiveAlarm, Effect
 from noc.models.activeevent import ActiveEvent
 from noc.models.alarmclass import AlarmClass
 from noc.models.alarmescalation import AlarmEscalation
-from noc.models.alarmplugin import AlarmPlugin
 from noc.models.alarmseverity import AlarmSeverity
 from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.archivedevent import ArchivedEvent
@@ -48,13 +47,14 @@ from noc.models.maintenance import Maintenance
 from noc.models.managedobject import ManagedObject
 from noc.models.networksegment import NetworkSegment
 from noc.models.object import Object
+from noc.models.partials.alarmplugin import AlarmPlugin
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.serviceprofile import ServiceProfile
 from noc.models.servicesummary import SummaryItem
 from noc.models.subscriberprofile import SubscriberProfile
+from noc.models.types.utils import get_alarm
 from noc.models.user import User
 from noc.models.useraccess import UserAccess
-from noc.models.utils import get_alarm
 from noc.services.web.base.extapplication import ExtApplication, api, view
 
 SQL_EVENTS = f"""select

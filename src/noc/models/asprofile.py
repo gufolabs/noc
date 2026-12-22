@@ -6,22 +6,18 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Callable
 from threading import Lock
-from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
-    IntField,
-    ListField,
     StringField,
 )
 
@@ -31,35 +27,11 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.core.text import ranges_to_list
+from noc.models.partials.asprofile_matchrule import MatchRule  # noqa: F401
 
 from .style import Style
 
 id_lock = Lock()
-
-
-class MatchRule(EmbeddedDocument):
-    dynamic_order = IntField(default=0)
-    labels = ListField(StringField())
-    include_expression = StringField()
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.include_expression:
-            r["asn"] = {"$any": ranges_to_list(self.include_expression)}
-        return r
-
-    def clean(self) -> None:
-        if self.include_expression:
-            try:
-                ranges_to_list(self.include_expression)
-            except (SyntaxError, ValueError) as e:
-                raise ValidationError(
-                    field_name="asn_ranges", message="Syntax Error on ASN Ranges"
-                ) from e
-        super().clean()
 
 
 @on_delete_check(check=[("peer.AS", "profile")])

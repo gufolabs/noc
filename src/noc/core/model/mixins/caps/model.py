@@ -21,7 +21,7 @@ from noc.core.caps.types import CapsConfig, CapsValue
 from noc.core.change.decorator import get_applied_rules, get_datastreams, get_domains
 from noc.core.change.model import ChangeField
 from noc.core.change.policy import change_tracker
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 from .base import CapsHost, CapsMixin
 

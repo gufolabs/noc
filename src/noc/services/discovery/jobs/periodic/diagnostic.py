@@ -19,8 +19,8 @@ from noc.core.script.scheme import CLICredential, SNMPCredential, SNMPv3Credenti
 from noc.core.service.client import open_sync_rpc
 from noc.core.service.error import RPCError
 from noc.models.credentialcheckrule import CredentialCheckRule
-from noc.models.inputsources import InputSource
 from noc.models.metrictype import MetricType
+from noc.models.types.inputsources import InputSource
 from noc.services.discovery.jobs.base import DiscoveryCheck
 
 

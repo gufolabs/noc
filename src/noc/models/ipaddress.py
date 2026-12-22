@@ -30,9 +30,9 @@ from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
 from noc.core.wf.decorator import workflow
+from noc.models.types.afi import AFI_CHOICES
 
 from .addressprofile import AddressProfile
-from .afi import AFI_CHOICES
 from .label import Label
 from .managedobject import ManagedObject
 from .project import Project

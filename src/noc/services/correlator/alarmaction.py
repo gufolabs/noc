@@ -32,8 +32,8 @@ from noc.core.tt.types import (
     TTUser,
 )
 from noc.models.activealarm import ActiveAlarm
-from noc.models.alarmwatch import Effect
 from noc.models.ttsystem import TTSystem
+from noc.models.types.alarmwatch import Effect
 from noc.models.user import User
 
 from .actionlog import ActionResult

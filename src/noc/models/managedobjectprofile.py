@@ -6,16 +6,13 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import operator
 from collections import defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
 from functools import partial
 from threading import Lock
-from typing import Any
 
 # Third-party modules
 import cachetools
@@ -23,7 +20,7 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models.query_utils import Q as d_Q
-from pydantic import BaseModel, RootModel, field_validator, model_validator
+from pydantic import RootModel
 
 # NOC modules
 from noc.config import config
@@ -63,6 +60,9 @@ from noc.core.script.scheme import SSH, SNMPCredential
 from noc.core.script.scheme import Protocol as CredProtocol
 from noc.core.topology.types import ShapeOverlayForm, ShapeOverlayPosition
 from noc.core.wf.interaction import Interaction
+from noc.models.types.managedobjectprofile_matchrule import MatchRule  # noqa: F401
+from noc.models.types.managedobjectprofile_metricconfig import MetricConfig  # noqa: F401
+from noc.models.types.modelmetricconfigitem import ModelMetricConfigItem  # noqa: F401
 
 from .addressprofile import AddressProfile
 from .capsprofile import CapsProfile
@@ -77,7 +77,6 @@ from .peer import PeerProfile
 from .pool import Pool
 from .prefixprofile import PrefixProfile
 from .remotesystem import RemoteSystem
-from .resourcegroup import ResourceGroup
 from .style import Style
 from .template import Template
 from .vlanfilter import VLANFilter
@@ -87,68 +86,7 @@ from .workflow import Workflow
 metrics_lock = Lock()
 
 
-@dataclass
-class MetricConfig:
-    metric_type: MetricType
-    is_stored: bool
-    interval: int
-
-
-class ModelMetricConfigItem(BaseModel):
-    metric_type: str
-    is_stored: bool = True
-    interval: int | None = 0
-
-    def __str__(self):
-        return self.metric_type
-
-
 MetricConfigItems = RootModel[list[ModelMetricConfigItem]]
-
-
-class MatchRule(BaseModel):
-    dynamic_order: int = 0
-    labels: list[str] = []
-    resource_groups: list[str] = []
-
-    @field_validator("resource_groups")
-    def groups_must_groups(cls, v):  # pylint: disable=no-self-argument
-        if not v:
-            return []
-        for g in v:
-            rg = ResourceGroup.get_by_id(g)
-            if not rg:
-                msg = f"Unknown Group with id: {g}"
-                raise ValueError(msg)
-        return v
-
-    @model_validator(mode="after")
-    def check_any_conditions(self):
-        if not self.labels and not self.resource_groups:
-            msg = "One of condition must be set"
-            raise ValueError(msg)
-        return self
-
-    def get_q(self):
-        """Return instance queryset"""
-        q = d_Q()
-        if self.labels:
-            q &= d_Q(effective_labels__contains=self.labels)
-        if self.resource_groups:
-            q &= d_Q(effective_service_groups__contains=self.resource_groups)
-        return q
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": list(self.resource_groups)}
-        # if self.name_patter:
-        #     r["name"] = {"$regex": self.name_patter}
-        # if self.description_patter:
-        #     r["description"] = {"$regex": self.description_patter}
-        return r
 
 
 MatchRules = RootModel[list[MatchRule | None]]

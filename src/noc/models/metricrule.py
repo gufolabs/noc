@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
@@ -17,163 +16,26 @@ from typing import Any
 # Third-party modules
 import cachetools
 from django.db.models.query_utils import Q as d_q
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
-    DictField,
     EmbeddedDocumentListField,
-    FloatField,
-    ListField,
-    ObjectIdField,
     StringField,
 )
 from mongoengine.queryset.visitor import Q as m_q
 
 # NOC modules
 from noc.config import config
-from noc.core.cdag.factory.config import GraphConfig, NodeItem
-from noc.core.cdag.node.alarm import VarItem
 from noc.core.change.decorator import change
 from noc.core.matcher import build_matcher
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
-
-from .alarmclass import AlarmClass
-from .label import Label
-from .metricaction import MetricAction
-from .metrictype import MetricType
-from .pool import Pool
+from noc.models.partials.metricactionitem import MetricActionItem  # noqa: F401
+from noc.models.partials.metricrule_match import Match  # noqa: F401
+from noc.models.partials.metricrule_thresholdconfig import ThresholdConfig  # noqa: F401
 
 rule_lock = Lock()
 rules_lock = Lock()
-
-
-class Match(EmbeddedDocument):
-    labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-    resource_groups = ListField(ObjectIdField())
-
-    def __str__(self):
-        r = f"L: [{self.labels}]"
-        if self.exclude_labels:
-            r += f";EX:{self.exclude_labels}"
-        return r
-
-    def clean(self) -> None:
-        if not self.labels and not self.exclude_labels and not self.resource_groups:
-            raise ValueError
-
-    def get_labels(self):
-        return list(Label.objects.filter(name__in=self.labels))
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.exclude_labels:
-            r["labels"] = {"$all_ne": list(self.exclude_labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": list(self.resource_groups)}
-        return r
-
-    def get_q(self):
-        """Return instance queryset"""
-        q = m_q()
-        if self.labels:
-            q &= m_q(effective_labels__all=self.labels)
-        if self.exclude_labels:
-            q &= m_q(effective_labels__nin=self.exclude_labels)
-        if self.resource_groups:
-            q &= m_q(effective_service_groups__all=self.resource_groups)
-        return q
-
-    def get_model_q(self):
-        """Return model instance query"""
-        q = d_q()
-        if self.labels:
-            q &= d_q(effective_labels__contains=list(self.labels))
-        if self.resource_groups:
-            q &= d_q(effective_service_groups__contains=[str(g) for g in self.resource_groups])
-        return q
-
-
-class ThresholdConfig(EmbeddedDocument):
-    # Open condition
-    op = StringField(choices=["<", "<=", ">=", ">"])
-    value = FloatField(default=1.0, null=True)
-    # Closing condition
-    clear_value = FloatField(default=None, null=True)
-    # Alarm class
-    alarm_class = PlainReferenceField(AlarmClass)
-    alarm_labels = ListField(StringField())
-
-    def get_config(self):
-        r = {"op": self.op, "value": self.value}
-        if self.clear_value:
-            r["clear_value"] = self.clear_value
-        if self.alarm_class:
-            r["alarm_class"] = self.alarm_class.name
-        if self.alarm_labels:
-            r["alarm_labels"] = list(self.alarm_labels)
-        return r
-
-
-class MetricActionItem(EmbeddedDocument):
-    is_active = BooleanField(default=True)
-    metric_type: MetricType = PlainReferenceField(MetricType)
-    metric_action: MetricAction = PlainReferenceField(MetricAction)
-    metric_action_params: dict[str, Any] = DictField()
-    thresholds = EmbeddedDocumentListField(ThresholdConfig)
-
-    def __str__(self) -> str:
-        if self.metric_action:
-            return str(self.metric_action)
-        if self.metric_type:
-            return str(self.metric_type)
-        return ""
-
-    @property
-    def action_id(self) -> str:
-        if self.metric_action:
-            return str(self.metric_action.id)
-        if self.metric_type:
-            return str(self.metric_type.id)
-
-    def clean(self) -> None:
-        ma_params = {}
-        if not self.metric_action:
-            self.metric_action_params = {}
-            return
-        for param in self.metric_action.params:
-            if param.name not in self.metric_action_params:
-                continue
-            ma_params[param.name] = param.clean_value(self.metric_action_params[param.name])
-        self.metric_action_params = ma_params
-
-    def get_config(self, rule_id: str) -> GraphConfig:
-        return GraphConfig(
-            nodes=[
-                NodeItem(
-                    name="alarm",
-                    type="threshold",
-                    inputs=[{"name": "x", "node": self.metric_type.field_name}],
-                    config={
-                        "rule_id": str(rule_id),
-                        "action_id": str(self.action_id),
-                        "reference": "th:{{vars.rule}}:{{vars.threshold}}:{{object}}:"
-                        "{{alarm_class}}:{{';'.join(labels)}}",
-                        "error_text_template": None,
-                        "thresholds": [t.get_config() for t in self.thresholds],
-                        "pool": Pool.get_default_fm_pool().name,
-                        "vars": [
-                            VarItem(name="rule", value=str(rule_id)),
-                            VarItem(name="metric", value=str(self.metric_type.name)),
-                        ],
-                    },
-                )
-            ]
-        )
 
 
 @change

@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import logging
@@ -23,7 +22,7 @@ from typing import Any, ClassVar, cast
 import cachetools
 import orjson
 from django.db import connection as pg_connection
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
@@ -42,10 +41,18 @@ from noc.core.model.decorator import on_delete, on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.models import LABEL_MODELS, get_model, is_document
+from noc.models.partials.prefixfilteritem import PrefixFilterItem  # noqa: F401
+from noc.models.partials.regexitem import RegexItem  # noqa: F401
+from noc.models.partials.vlanfilteritem import VLANFilterItem  # noqa: F401
+from noc.models.types.label_consts import (
+    PREFIXFILTER_LABEL_SCOPES,  # noqa: F401
+    REGEX_LABEL_SCOPES,  # noqa: F401
+    VLANFILTER_LABEL_SCOPES,  # noqa: F401
+)
 
 from .handler import Handler
 from .prefixtable import PrefixTable, PrefixTablePrefix
@@ -63,24 +70,6 @@ MATCH_BADGES = {
 
 MATCH_PATHS = {"=": "eq", "<": "less", ">": "more", "&": "and"}
 
-REGEX_LABEL_SCOPES = {
-    "managedobject_name": ("sa.ManagedObject", "name"),
-    "managedobject_address": ("sa.ManagedObject", "address"),
-    "managedobject_description": ("sa.ManagedObject", "description"),
-    "interface_name": ("inv.Interface", "name"),
-    "interface_description": ("inv.Interface", "description"),
-    "sensor_local_id": ("inv.Sensor", "local_id"),
-}
-
-VLANFILTER_LABEL_SCOPES = {
-    "subinterface_tagged_vlans": ("inv.SubInterface", "tagged_vlans"),
-    "subinterface_untagged_vlan": ("inv.SubInterface", "untagged_vlan"),
-}
-
-PREFIXFILTER_LABEL_SCOPES = {
-    "managedobject_address": ("sa.ManagedObject", "address"),
-    "subinterface_ipv4_addresses": ("inv.SubInterface", "ipv4_addresses"),
-}
 
 re_lock = Lock()
 rx_labels_lock = Lock()
@@ -88,31 +77,6 @@ setting_lock = Lock()
 allow_model_lock = Lock()
 
 logger = logging.getLogger(__name__)
-
-
-class RegexItem(EmbeddedDocument):
-    regexp = StringField(required=True)
-    regexp_compiled = StringField(required=False)
-    # Set Multiline flag
-    flag_multiline = BooleanField(default=False)
-    # Set DotAll flag
-    flag_dotall = BooleanField(default=False)
-    scope = StringField(choices=list(REGEX_LABEL_SCOPES), required=True)
-
-    def __str__(self):
-        return f"{self.scope}: {self.regexp}, {'MULTI' if self.flag_multiline else ''}|{'DOTALL' if self.flag_dotall else ''}"
-
-
-class VLANFilterItem(EmbeddedDocument):
-    vlan_filter = PlainReferenceField(VLANFilter, required=True)
-    condition = StringField(choices=["all", "any"])
-    scope = StringField(choices=list(VLANFILTER_LABEL_SCOPES), required=True)
-
-
-class PrefixFilterItem(EmbeddedDocument):
-    prefix_table = ForeignKeyField(PrefixTable, required=True)
-    condition = StringField(choices=["all", "any"])
-    scope = StringField(choices=list(PREFIXFILTER_LABEL_SCOPES), required=True)
 
 
 @on_save

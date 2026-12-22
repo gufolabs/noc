@@ -6,26 +6,22 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass
 from functools import partial
 from threading import Lock, RLock
-from typing import Any, Self, cast
+from typing import Self, cast
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
     ListField,
-    ObjectIdField,
-    ReferenceField,
     StringField,
 )
 from mongoengine.queryset.visitor import Q as m_q
@@ -33,7 +29,6 @@ from pymongo import ReadPreference
 
 # NOC modules
 from noc.config import config
-from noc.core.adapters.get_cpe import IGetCPE
 from noc.core.change.decorator import change
 from noc.core.change.model import ChangeField
 from noc.core.matcher import build_matcher
@@ -42,11 +37,14 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.cpeprofile_matchrule import MatchRule  # noqa: F401
+from noc.models.partials.cpeprofilemetrics import CPEProfileMetrics  # noqa: F401
+from noc.models.types.cpeprofile_consts import CPE_TYPES  # noqa: F401
+from noc.models.types.cpeprofile_metricconfig import MetricConfig  # noqa: F401
 
 from .glyph import Glyph
 from .label import Label
 from .managedobjectprofile import ManagedObjectProfile
-from .metrictype import MetricType
 from .pool import Pool
 from .style import Style
 from .workflow import Workflow
@@ -54,68 +52,6 @@ from .workflow import Workflow
 id_lock = Lock()
 ips_lock = RLock()
 rule_lock = Lock()
-CPE_TYPES = IGetCPE.get_choices("type")
-
-
-@dataclass
-class MetricConfig:
-    metric_type: MetricType
-    is_stored: bool
-    interval: int
-
-
-class MatchRule(EmbeddedDocument):
-    dynamic_order = IntField(default=0, min_value=0)
-    labels = ListField(StringField())
-    resource_groups = ListField(ObjectIdField())
-    type = StringField(choices=[(x, x) for x in CPE_TYPES], required=False)
-
-    def __str__(self):
-        return ", ".join(self.labels)
-
-    def clean(self) -> None:
-        super().clean()
-        if not self.resource_groups and not self.labels and not self.type:
-            msg = "One of condition must be set"
-            raise ValueError(msg)
-
-    def get_q(self):
-        """Return instance queryset"""
-        q = m_q()
-        if self.labels:
-            q &= m_q(effective_labels__all=self.labels)
-        if self.resource_groups:
-            q &= m_q(effective_service_groups__all=self.resource_groups)
-        if self.type:
-            q &= m_q(type=self.type)
-        return q
-
-    def get_match_expr(self) -> dict[str, Any]:
-        r = {}
-        if self.labels:
-            r["labels"] = {"$all": list(self.labels)}
-        if self.resource_groups:
-            r["service_groups"] = {"$all": list(self.resource_groups)}
-        if self.type:
-            r["type"] = self.type
-        # if self.name_patter:
-        #     r["name"] = {"$regex": self.name_patter}
-        # if self.description_patter:
-        #     r["description"] = {"$regex": self.description_patter}
-        return r
-
-
-class CPEProfileMetrics(EmbeddedDocument):
-    meta = {"strict": False}
-    metric_type = ReferenceField(MetricType, required=True)
-    # Metric collection settings
-    # Send metrics to persistent store
-    is_stored = BooleanField(default=True)
-    # Interval for collecter metrics
-    interval = IntField(min_value=0)
-
-    def __str__(self):
-        return f"{self.metric_type} /({self.is_stored})"
 
 
 @change

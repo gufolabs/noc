@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import re
@@ -18,7 +17,7 @@ from typing import Any, ClassVar
 # Third-party modules
 import cachetools
 import jinja2
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
     BooleanField,
@@ -41,85 +40,17 @@ from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
+from noc.models.partials.alarmclassvar import AlarmClassVar  # noqa: F401
+from noc.models.partials.alarmplugin import AlarmPlugin
+from noc.models.partials.alarmrootcausecondition import AlarmRootCauseCondition
+from noc.models.partials.component import Component  # noqa: F401
+from noc.models.partials.componentargs import ComponentArgs  # noqa: F401
+from noc.models.partials.datasource import DataSource
 
-from .alarmplugin import AlarmPlugin
-from .alarmrootcausecondition import AlarmRootCauseCondition
 from .alarmseverity import AlarmSeverity
-from .datasource import DataSource
 
 id_lock = Lock()
 handlers_lock = Lock()
-
-
-class ComponentArgs(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    param = StringField(required=True)
-    var = StringField(required=True)
-
-
-class Component(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    name = StringField(required=True)
-    model = StringField(required=True)
-    args = EmbeddedDocumentListField(ComponentArgs)
-
-    def __str__(self):
-        return self.name
-
-    def __eq__(self, other):
-        return self.name == other.name and self.model == other.model and self.args == other.args
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {
-            "name": self.name,
-            "model": self.model,
-            "args": [{"param": a["param"], "var": a["var"]} for a in self.args],
-        }
-
-
-class AlarmClassVar(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-    name = StringField(required=True)
-    description = StringField(required=False)
-    default_labels = ListField(StringField())
-    default = StringField(required=False)
-
-    def __str__(self):
-        return self.name
-
-    def __eq__(self, other):
-        return (
-            self.name == other.name
-            and self.description == other.description
-            and self.default == other.default
-            and set(self.default_labels) == set(other.default_labels)
-        )
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"name": self.name, "description": self.description}
-        if self.default:
-            r["default"] = self.default
-        if self.default_labels:
-            r["default_labels"] = self.default_labels
-        return r
-
-    def get_config(self) -> dict[str, Any]:
-        """"""
-        r = {"name": self.name, "default": None}
-        if self.default and self.default.startswith("="):
-            # Expression
-            # Check component '=component.<name>'
-            _, c_name, *_ = self.default[1:].split(".", 2)
-            r |= {"component": c_name, "default": self.default[1:]}
-        elif self.default:
-            r["default"] = self.default
-        if self.default_labels:
-            r["default_labels"] = list(self.default_labels)
-        return r
 
 
 @change

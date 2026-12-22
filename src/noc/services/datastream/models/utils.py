@@ -13,7 +13,7 @@ from typing import Any
 from pydantic import BaseModel
 
 # NOC modules
-from noc.models.cfgactions import ActionType
+from noc.models.types.cfgactions import ActionType
 
 
 class RemoteSystemItem(BaseModel):

@@ -12,7 +12,7 @@ import time
 from noc.adapters.generic__host.get_metrics import ProfileMetricConfig
 from noc.adapters.generic__host.get_metrics import Script as GetMetricsScript
 from noc.core.adapters.get_metrics import IGetMetrics
-from noc.models.cfgmetrics import MetricCollectorConfig
+from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 NS = 1_000_000_000
 

@@ -19,7 +19,7 @@ from noc.core.validators import is_objectid
 from noc.models.eventclass import EventClass
 from noc.models.eventclassificationrule import EventClassificationRule
 from noc.models.mib import MIB
-from noc.models.utils import get_event
+from noc.models.types.utils import get_event
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
 
 

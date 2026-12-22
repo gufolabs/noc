@@ -39,7 +39,7 @@ from noc.models.pool import Pool
 from noc.models.profile import Profile
 from noc.models.project import Project
 from noc.models.remotesystem import RemoteSystem
-from noc.models.valuetype import ValueType
+from noc.models.types.valuetype import ValueType
 from noc.models.vendor import Vendor
 
 from .base import BaseDataSource, FieldInfo, FieldType, ParamInfo, caps_dtype_map

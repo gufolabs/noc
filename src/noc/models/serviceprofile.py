@@ -6,10 +6,8 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
-import re
 from collections import defaultdict
 from collections.abc import Iterable
 from functools import partial
@@ -17,11 +15,10 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
-    EnumField,
     IntField,
     ListField,
     ReferenceField,
@@ -34,7 +31,7 @@ from pymongo import UpdateOne
 from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change
 from noc.core.defer import defer
-from noc.core.diagnostic.types import CtxItem, DiagnosticConfig
+from noc.core.diagnostic.types import DiagnosticConfig
 from noc.core.hash import hash_int
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
@@ -42,292 +39,53 @@ from noc.core.model.mixins.by_code.document import DocumentByCodeMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
-
-from .alarmclass import AlarmClass
-from .alarmseverity import AlarmSeverity
-from .capability import Capability
-from .capsprofile import CapsProfile
-from .handler import Handler
-from .interfaceprofile import InterfaceProfile
-from .label import Label
-from .remotesystem import RemoteSystem
-from .resourcegroup import ResourceGroup
-from .serviceinstanceconfig import (
+from noc.models.partials.alarmstatusrule import AlarmStatusRule  # noqa: F401
+from noc.models.partials.calculatedstatusrule import CalculatedStatusRule  # noqa: F401
+from noc.models.partials.diagnosticsettings import DiagnosticSettings  # noqa: F401
+from noc.models.partials.instancesettings import InstanceSettings  # noqa: F401
+from noc.models.types.serviceinstanceconfig import (
     InstanceType,
     ServiceInstanceConfig,
     ServiceInstanceTypeConfig,
 )
-from .servicestatus import Status
+from noc.models.types.serviceprofile_consts import condition_map  # noqa: F401
+from noc.models.types.servicestatus import Status
+
+from .alarmclass import AlarmClass
+from .alarmseverity import AlarmSeverity
+from .capsprofile import CapsProfile
+from .interfaceprofile import InterfaceProfile
+from .label import Label
+from .remotesystem import RemoteSystem
 from .workflow import Workflow
 
 id_lock = Lock()
 
 
-class DiagnosticSettings(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    diagnostic: str = StringField(required=True)
-    # from_instance_checks
-    show_in_display = BooleanField(default=True)
-    state_policy = StringField(choices=["ALL", "ANY"], default="ANY")
-    # check_handler
-    handler: Handler = ReferenceField(Handler, required=False)
-    instance_checks = BooleanField(default=False)
-    ctx: str = ListField(StringField(required=True))
-    alarm_class: AlarmClass | None = ReferenceField(AlarmClass, required=False)
-    alarm_subject: str = StringField(max_length=256, required=False)
-    # For instance ?
-    failed_status = EnumField(Status, required=False)
-
-    def clean(self) -> None:
-        super().clean()
-        if self.handler and not self.handler.allow_diagnostics_checks:
-            msg = "Only Diagnostic Checks handler allowed"
-            raise ValueError(msg)
-        # Validate Ctx
-        if self.ctx:
-            for c in self.ctx:
-                CtxItem.from_string(c)
-
-    def get_config(self, checks=None) -> DiagnosticConfig:
-        return DiagnosticConfig(
-            diagnostic=self.diagnostic,
-            show_in_display=self.show_in_display,
-            state_policy=self.state_policy,
-            diagnostic_handler=self.handler.handler if self.handler else None,
-            diagnostic_ctx=[CtxItem.from_string(c) for c in self.ctx or []],
-            check_discovery_policy="L",
-        )
-
-
-condition_map = {
-    "=": lambda s, w: s == w,
-    ">=": lambda s, w: s >= w,
-    "<=": lambda s, w: s <= w,
-}
-
-
-class InstanceSettings(EmbeddedDocument):
-    """
-    Rules for Resource to Instance map.
-    Attributes:
-        # type:
-        #     * AS Service - on local instance
-        #     * AS Client - create binding instance
-        instance_type: global_id/resources
-            * L2 (MAC) - interface, vlan
-            * L3 (IP + Port ? pool) - interface, subinterface, vlan
-            * OS Process (ManagedObject + Pid|Name) - L3
-            * Chanel - Interface, BGP Peer
-
-        only_one_instance: Instance only one object (if more - replace)
-        allow_manual: Allow manual binding instance
-        send_approve: Send Resource Approve if bind to Instance   # Reserved ?
-        allow_resources: Resource Codes Allowed to bind
-        allow_register: Allow register instance for Discovery
-        ttl: Time to remove instance without sources
-    """
-
-    meta = {"strict": False, "auto_create_index": False}
-
-    # provide = StringField(choices=[("C", "AS Client"), ("S", "AS Service")], default="S")
-    instance_type: InstanceType = EnumField(InstanceType, default=InstanceType.OTHER, required=True)
-    allow_manual: bool = BooleanField(default=False)
-    only_one_instance = BooleanField(default=True)  # Allow bind multiple resources
-    allow_resources: list[str] = ListField(
-        StringField(choices=[("si", "SubInterface"), ("if", "Interface")])
-    )
-    send_approve: bool = BooleanField(default=False)
-    allow_register: bool = BooleanField(default=False)
-    asset_group: bool = PlainReferenceField(ResourceGroup, required=False)
-    network_type: str = StringField(
-        choices=[
-            ("A", "Access"),
-            ("P", "Peer"),
-            ("E", "Enhanced"),
-        ]
-    )
-    ttl: int = IntField(min_value=0, default=0)
-    refs_caps: Capability = ReferenceField(Capability)
-    name: str = StringField(required=False)
-    # Weight for calculate Alarm
-    weight: int = IntField(default=0)
-    checks: list[str] = ListField(StringField())
-    # Update Instance Status from resource
-    # update_status = BooleanField(default=False)
-
-    def __str__(self):
-        if self.refs_caps:
-            return f"{self.instance_type} ({self.refs_caps.name}): {self.name}"
-        return f"{self.instance_type}: {self.name}"
-
-    def get_config(self) -> ServiceInstanceTypeConfig:
-        return ServiceInstanceTypeConfig(
-            allow_manual=self.allow_manual,
-            only_one_instance=self.only_one_instance,
-            allow_resources=self.allow_resources,
-            send_approve=self.send_approve,
-            allow_register=self.allow_register,
-            ttl=self.ttl,
-            refs_caps=self.refs_caps,
-        )
-
-    def get_instance_type(self) -> type[ServiceInstanceConfig]:
-        return ServiceInstanceConfig.get_type(self.instance_type)
-
-
-class CalculatedStatusRule(EmbeddedDocument):
-    """
-    Calculate status rule
-    1. Input - List[Tuple[Status, <weight>]]
-    2. Filter input list by min/max status
-    3. Filtered weights - calculate weights
-    4. Compare calculate value with condition
-    5. if match - return set_status
-    6. Without match - return
-    """
-
-    meta = {"strict": False, "auto_create_index": False}
-
-    group: ResourceGroup | None = ReferenceField(ResourceGroup, required=False)
-    type = StringField(
-        choices=[
-            ("S", "Service (Using)"),
-            ("C", "Client (Using)"),
-            # ("G", "Service Group (Using)"),
-            ("U", "Parent (UP)"),
-            ("D", "Children (Down)"),
-        ],
-        default="S",
-    )
-    weight_function = StringField(
-        choices=[
-            ("C", "Count"),
-            ("CP", "Percent"),
-            ("MIN", "Minimal"),
-            ("MAX", "Maximum"),
-        ]
-    )
-    op = StringField(choices=["=", ">=", "<="], default="=")
-    weight = IntField(min_value=0)
-    # Value
-    # Capabilities, check int Type
-    min_status = EnumField(Status)
-    max_status = EnumField(Status)
-    # For instance ?
-    set_status = EnumField(Status, required=True)
-
-    def __str__(self):
-        if self.weight:
-            s = f" {self.op} {self.weight} -> {self.set_status.name}"
-        else:
-            s = f" {self.op} -> {self.set_status.name}"
-        if self.min_status or self.max_status:
-            return f"({self.min_status} <> {self.max_status}) {s}"
-        return s
-
-    def get_status(self, statuses: dict[Status, int]) -> Status | None:
-        weights = tuple(w for s, w in statuses.items() if self.is_match_status(s))
-        if not weights:
-            return None
-        if not self.weight:
-            return self.set_status
-        weight = self.calculate_weight(weights, max_weight=sum(w for s, w in statuses.items()))
-        if condition_map[self.op](weight, self.weight):
-            return self.set_status
-        return None
-
-    # calculate_status - statuses - List[(status, weight)]
-
-    def is_match_status(self, status: Status) -> bool:
-        if self.min_status and status < self.min_status:
-            return False
-        return not (self.max_status and status >= self.max_status)
-
-    def is_match(self, status: Status, weight: int) -> bool:
-        if not self.min_status and status < self.min_status:
-            return False
-        if self.max_status and status >= self.max_status:
-            return False
-        if self.weight:
-            return condition_map[self.op](weight, self.weight)
-        return True
-
-    def calculate_weight(self, weights: tuple[int, ...], max_weight: int = 1) -> float:
-        if self.weight_function == "C":
-            return len(weights)
-        if self.weight_function == "MIN":
-            return min(weights)
-        if self.weight_function == "MAX":
-            return max(weights)
-        if self.weight_function == "CP":
-            # filter by min/max status
-            return round(sum(weights) / max_weight * 100, 2)
-        return round(sum(weights) / len(weights), 2)
-
-    # def get_status(
-    #     self, severities: List[int], max_services: Optional[int] = None
-    # ) -> Optional[AlarmSeverity]:
-    #     severity = 0
-    #     if self.transfer_function == "max":
-    #         severity = max(severities)
-    #     elif self.transfer_function == "min":
-    #         severity = min(severities)
-    #     elif self.transfer_function == "percent" and self.percent:
-    #         c = Counter(sorted(severities, reverse=True))
-    #         r = 0
-    #         r_max = max_services or sum(c.values())
-    #         for s, count in c.items():
-    #             r += count
-    #             if (r / r_max) * 100 >= self.percent:
-    #                 if not self.severity:
-    #                     severity = s
-    #                     break
-    #                 if self.severity and AlarmSeverity.get_severity(s) >= self.severity:
-    #                     severity = s
-    #                     break
-    #     if not severity:
-    #         return None
-    #     return self.status
-
-
-class AlarmStatusRule(EmbeddedDocument):
-    """
-    Mapping Alarm to Service Status
-    Attributes:
-        alarm_class_template: Condition by Alarm Class Name Regex
-        min_severity: Minimum Alarm Severity for match
-        max_severity: Maximum Alarm Severity for match
-        status: Set Service Status
-    """
-
-    alarm_class_template: str | None = StringField(required=False)
-    allow_partial: bool = BooleanField(default=False)
-    include_labels = ListField(StringField())
-    exclude_labels = ListField(StringField())
-    affected_instance = BooleanField(default=False)  # Include ServiceInstance to
-    required_reference = BooleanField(default=False)  # Required service component on Alarm
-    min_severity: AlarmSeverity | None = PlainReferenceField(AlarmSeverity)  # Min Severity
-    max_severity: AlarmSeverity | None = PlainReferenceField(AlarmSeverity)  # Max Severity
-    # set_weight
-    status = EnumField(Status, required=False)  # Default status by Severity
-
-    def __str__(self):
-        return f"{self.alarm_class_template or 'ANY'} (AF:{self.affected_instance}, RR:{self.required_reference})"
-
-    def is_match(self, alarm, is_reference: bool = False) -> bool:
-        """"""
-        if self.required_reference and not is_reference:
-            return False
-        if self.min_severity and alarm.severity < self.min_severity.severity:
-            return False
-        if self.max_severity and alarm.severity > self.max_severity.severity:
-            return False
-        if self.allow_partial and self.alarm_class_template:
-            return bool(re.match(self.alarm_class_template, alarm.alarm_class.name))
-        if self.alarm_class_template:
-            return self.alarm_class_template == alarm.alarm_class.name
-        return not (self.include_labels and set(self.include_labels) - set(alarm.effective_labels))
+# def get_status(
+#     self, severities: List[int], max_services: Optional[int] = None
+# ) -> Optional[AlarmSeverity]:
+#     severity = 0
+#     if self.transfer_function == "max":
+#         severity = max(severities)
+#     elif self.transfer_function == "min":
+#         severity = min(severities)
+#     elif self.transfer_function == "percent" and self.percent:
+#         c = Counter(sorted(severities, reverse=True))
+#         r = 0
+#         r_max = max_services or sum(c.values())
+#         for s, count in c.items():
+#             r += count
+#             if (r / r_max) * 100 >= self.percent:
+#                 if not self.severity:
+#                     severity = s
+#                     break
+#                 if self.severity and AlarmSeverity.get_severity(s) >= self.severity:
+#                     severity = s
+#                     break
+#     if not severity:
+#         return None
+#     return self.status
 
 
 @Label.match_labels("serviceprofile", allowed_op={"="})

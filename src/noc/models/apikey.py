@@ -6,7 +6,6 @@
 # ----------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -14,7 +13,7 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, DateTimeField, EmbeddedDocumentListField, StringField
 
 # NOC modules
@@ -22,29 +21,10 @@ from noc.core.acl import match
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.models.partials.apiaccess import APIAccess  # noqa: F401
+from noc.models.partials.apiaccessacl import APIAccessACL  # noqa: F401
 
 id_lock = Lock()
-
-
-class APIAccess(EmbeddedDocument):
-    # Api name
-    api = StringField()
-    # Additional API role, * for wildcard
-    role = StringField()
-
-    def __str__(self):
-        return f"{self.api}:{self.role}"
-
-
-class APIAccessACL(EmbeddedDocument):
-    prefix = StringField()
-    is_active = BooleanField(default=True)
-    description = StringField()
-
-    def __str__(self):
-        if self.is_active:
-            return self.prefix
-        return f"{self.prefix} (inactive)"
 
 
 @on_delete_check(check=[("main.RemoteSystem", "api_key")])

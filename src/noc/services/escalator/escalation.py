@@ -37,7 +37,6 @@ from noc.models.alarmescalation import AlarmEscalation
 from noc.models.alarmescalation import EscalationItem as AEscalationItem
 from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.escalation import Escalation, EscalationItem
-from noc.models.escalationpolicy import EscalationPolicy
 from noc.models.maintenance import Maintenance
 from noc.models.managedobjectprofile import ManagedObjectProfile
 from noc.models.notificationgroup import NotificationGroup
@@ -45,7 +44,8 @@ from noc.models.serviceprofile import ServiceProfile
 from noc.models.servicesummary import ObjectSummaryItem, SummaryItem
 from noc.models.subscriberprofile import SubscriberProfile
 from noc.models.ttsystem import TTSystem
-from noc.models.utils import get_alarm
+from noc.models.types.escalationpolicy import EscalationPolicy
+from noc.models.types.utils import get_alarm
 
 logger = logging.getLogger(__name__)
 

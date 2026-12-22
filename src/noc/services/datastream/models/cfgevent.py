@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 # NOC modules
 from noc.core.fm.enum import EventAction
-from noc.models.valuetype import ValueType
+from noc.models.types.valuetype import ValueType
 
 from .utils import DisposeAction
 

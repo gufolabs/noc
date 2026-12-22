@@ -6,11 +6,9 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import operator
-import re
 from functools import partial
 from itertools import filterfalse
 from threading import Lock
@@ -18,13 +16,11 @@ from typing import Any
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
     IntField,
-    ListField,
-    ObjectIdField,
     StringField,
     UUIDField,
 )
@@ -38,7 +34,13 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
-from noc.core.purgatorium import ETL_SOURCE, SOURCES
+from noc.core.purgatorium import ETL_SOURCE
+from noc.models.partials.matchcheck import MatchCheck  # noqa: F401
+from noc.models.partials.matchdata import MatchData  # noqa: F401
+from noc.models.partials.matchitem import MatchItem  # noqa: F401
+from noc.models.partials.networkrange import NetworkRange  # noqa: F401
+from noc.models.partials.objectdiscoveryrule_checkitem import CheckItem  # noqa: F401
+from noc.models.partials.sourceitem import SourceItem  # noqa: F401
 
 from .label import Label
 from .modeltemplate import ModelTemplate
@@ -48,173 +50,6 @@ from .workflow import Workflow
 
 id_lock = Lock()
 rules_lock = Lock()
-
-
-class NetworkRange(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    network = StringField(required=True)  # Range or prefix
-    pool = PlainReferenceField(Pool, required=True)
-    exclude = BooleanField(default=False)
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"network": self.network}
-
-
-class CheckItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    check = StringField(required=True)
-    port = IntField(default=0)
-    arg0 = StringField()
-
-    def __str__(self):
-        if self.arg0:
-            return f"{self.check}:{self.port} -> {self.arg0}"
-        return f"{self.check}:{self.port}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"check": self.check}
-        if self.port:
-            r["port"] = self.port
-        if self.arg0:
-            r["arg0"] = self.arg0
-        return r
-
-
-class MatchData(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    field = StringField(required=True)
-    op = StringField(choices=["regex", "contains", "==", "!=", "gte", "lte"], default="eq")
-    value = StringField(required=True)
-
-    def __str__(self):
-        return f"{self.field} {self.op} {self.value}"
-
-    def is_match(self, data):
-        if self.field not in data:
-            return False
-        value = data[self.field]
-        if self.op == "regex":
-            return bool(re.match(self.value, value))
-        if self.op == "contains":
-            return value in self.value
-        if self.op == "gte":
-            return int(value) >= int(self.value)
-        if self.op == "lte":
-            return int(value) <= int(self.value)
-        return value == self.value
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"field": self.field, "op": self.op, "value": self.value}
-
-
-class MatchCheck(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    check = StringField(required=True)
-    port = IntField(required=False)
-    match_state = StringField(choices=["ok", "fail", "any"], default="any")
-
-    def __str__(self):
-        if self.port:
-            return f"{self.check}:{self.port} {self.match_state}"
-        return f"{self.check} {self.match_state}"
-
-    def is_match(self, checks: dict[tuple[str, int], bool | None]):
-        if (self.check, self.port or 0) not in checks:
-            return False
-        value = checks[(self.check, self.port or 0)]
-        if self.match_state == "ok" and not value:
-            return False
-        return not (self.match_state == "fail" and value)
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {"check": self.check, "match_state": self.match_state}
-        if self.port:
-            r["port"] = self.port
-        return r
-
-
-class MatchItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    match_labels = ListField(StringField())
-    match_groups = ListField(ObjectIdField())
-    match_checks = EmbeddedDocumentListField(MatchCheck)
-    match_data = EmbeddedDocumentListField(MatchData)
-    # Action
-    action = StringField(choices=["approve", "skip", "ignore"])
-
-    def __str__(self):
-        r = ""
-        if self.match_labels:
-            r += ",".join(self.match_labels)
-        if self.match_checks:
-            r += "AND" + ",".join(str(m) for m in self.match_checks)
-        if self.match_data:
-            r += "AND" + ",".join(str(m) for m in self.match_data)
-        return r
-
-    def is_match(
-        self,
-        labels: list[str],
-        data: dict[str, Any],
-        checks: dict[tuple[str, int], Any],
-        groups: list[str],
-    ) -> bool:
-        if self.match_labels and set(self.match_labels) - set(labels):
-            return False
-        if self.match_groups and set(self.match_groups) - set(groups):
-            return False
-        if self.match_data and not data:
-            return False
-        if self.match_data and data:
-            return all(d.is_match(data) for d in self.match_data)
-        if self.match_checks and not checks:
-            return False
-        if self.match_checks and checks:
-            return all(c.is_match(checks) for c in self.match_checks)
-        return True
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        r = {}
-        if self.match_labels:
-            r["match_labels"] = self.match_labels
-        if self.match_checks:
-            r["match_checks"] = [c.json_data for c in self.match_checks]
-        if self.match_data:
-            r["match_data"] = [c.json_data for c in self.match_data]
-        return r
-
-
-class SourceItem(EmbeddedDocument):
-    meta = {"strict": False, "auto_create_index": False}
-
-    source = StringField(choices=list(SOURCES), required=True)
-    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem, required=False)
-    update_last_seen = BooleanField(default=False)
-    sync_policy = StringField(choices=[("A", "All"), ("M", "Mappings Only")], default="A")
-    remove_policy = StringField(
-        choices=[("D", "Disable"), ("U", "Unmanaged"), ("R", "Remove")], default="D"
-    )
-    deny_create = BooleanField(default=False)
-    is_required = BooleanField(default=False)  # Check if source required for match
-
-    def __str__(self):
-        if self.remote_system:
-            return f"{self.source}#{self.remote_system.name}: ULS: {self.update_last_seen};P: {self.sync_policy};R:{self.is_required}"
-        return f"{self.source}: ULS: {self.update_last_seen};P: {self.sync_policy};R:{self.is_required}"
-
-    @property
-    def json_data(self) -> dict[str, Any]:
-        return {"source": self.source, "is_required": self.is_required}
 
 
 @change

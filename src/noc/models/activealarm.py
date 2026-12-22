@@ -6,12 +6,10 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import asyncio
 import datetime as dt
-import logging
 import operator
 import uuid
 from collections import defaultdict
@@ -21,9 +19,6 @@ from itertools import chain
 from threading import Lock
 from typing import (
     Any,
-    Generic,
-    Protocol,
-    runtime_checkable,
 )
 
 # Third-party modules
@@ -52,22 +47,24 @@ from noc.core.change.decorator import change
 from noc.core.debug import error_report
 from noc.core.defer import call_later, defer
 from noc.core.fm.enum import RCA_DOWNLINK_MERGE, RCA_NONE, RCA_OTHER, GroupType
-from noc.core.handler import get_handler
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.span import get_current_span
-from noc.models import get_model
+from noc.models.partials.alarmlog import AlarmLog
+from noc.models.partials.pathitem import PathItem
+from noc.models.partials.watchitem import WatchItem
+from noc.models.types.alarmcomponent import AlarmComponent  # noqa: F401
+from noc.models.types.alarmwatch import Effect
+from noc.models.types.componenthub import ComponentHub  # noqa: F401
+from noc.models.types.pathitem import HAS_CHANNEL, HAS_FGALARMS, PathCode, _is_required_index
 
 from .alarmclass import AlarmClass
-from .alarmlog import AlarmLog
 from .alarmseverity import AlarmSeverity
-from .alarmwatch import Effect, WatchItem
 from .endpoint import Endpoint
 from .label import Label
 from .managedobject import ManagedObject
 from .object import Object
-from .pathitem import HAS_CHANNEL, HAS_FGALARMS, PathCode, PathItem, _is_required_index
 from .pool import Pool
 from .remotesystem import RemoteSystem
 from .servicesummary import ObjectSummaryItem, ServiceSummary, SummaryItem
@@ -1668,98 +1665,8 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         return r
 
 
-@runtime_checkable
-class AlarmComponent(Protocol):
-    def get_component(self, **kwargs) -> Generic | None: ...
-
-
-class ComponentHub:
-    """
-    Resolve Model instance by Alarm Vars data
-    If component not find on the system - return None
-    If getting component not in AlarmClass - raise AttributeError
-    """
-
-    def __init__(
-        self,
-        alarm_class: AlarmClass,
-        managed_object: ManagedObject,
-        vars: dict[str, Any] | None = None,
-    ) -> None:
-        self.logger = logging.getLogger(__name__)
-        self.__alarm_class = alarm_class
-        self.__managed_object = managed_object
-        self.__vars = vars or {}
-        self.__components: dict[str, Any] = {}
-        self.__all_components: set[str] | None = None
-
-    def get_resources(self) -> list[str]:
-        """Return resources"""
-        r = []
-        for c in self.__alarm_class.components:
-            res = getattr(self, c.name)
-            if res and hasattr(res, "as_resource"):
-                r.append(res.as_resource())
-        self.__refresh_all_components()
-        return r
-
-    def get(self, name: str, default: Any | None = None) -> Any | None:
-        if name in self.__components:
-            return self.__components[name] if self.__components[name] is not None else default
-        self.__refresh_all_components()
-        if name not in self.__all_components:
-            if default is None:
-                raise AttributeError
-            return default
-        try:
-            v = self.__get_component(name)
-        except Exception as e:
-            self.logger.error("[%s] Error when getting component: %s", name, e)
-            v = None
-        self.__components[name] = v
-        return v if v is not None else default
-
-    def __getitem__(self, name: str) -> Any:
-        v = self.get(name)
-        if v is None:
-            raise KeyError
-        return v
-
-    def __getattr__(self, name: str, default: Any | None = None) -> Any | None:
-        v = self.get(name)
-        # if v is None and default is None:
-        #     raise AttributeError
-        return default if v is None else v
-
-    def __contains__(self, name: str) -> bool:
-        try:
-            return self.get(name) is not None
-        except AttributeError:
-            return False
-
-    def __get_component(self, name: str) -> Any | None:
-        for c in self.__alarm_class.components:
-            if c.name != name:
-                continue
-            if c.model.startswith("noc.custom"):
-                model = get_handler(c.model)
-            else:
-                model = get_model(c.model)
-            if not isinstance(model, AlarmComponent):
-                # Model has not supported component interface
-                break
-            args = {"managed_object": self.__managed_object}
-            for arg in c.args:
-                if arg["var"] in self.__vars:
-                    args[arg["param"]] = self.__vars[arg["var"]]
-            return model.get_component(**args)
-
-    def __refresh_all_components(self) -> None:
-        if self.__all_components is not None:
-            return
-        self.__all_components = {c.name for c in self.__alarm_class.components}
-
-
 # Avoid circular references
+# NOC modules
+from noc.models.types.utils import get_alarm
+
 from .archivedalarm import ArchivedAlarm
-from .utils import get_alarm

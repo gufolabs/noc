@@ -8,48 +8,22 @@
 # Python modules
 from pathlib import Path
 from threading import Lock
-from typing import NamedTuple
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import BooleanField, EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.mac import MAC
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-
-from .platform import Platform
-from .vendor import Vendor
+from noc.models.partials.macblacklistaffected import MACBlacklistAffected  # noqa: F401
+from noc.models.types.listitem import ListItem  # noqa: F401
 
 _list_lock = Lock()
-
-
-class ListItem(NamedTuple):
-    from_mac: str
-    to_mac: str
-    is_duplicated: bool
-    is_ignored: bool
-
-
-class MACBlacklistAffected(EmbeddedDocument):
-    vendor = PlainReferenceField(Vendor)
-    platform = PlainReferenceField(Platform)
-
-    def __str__(self):
-        if self.platform:
-            return f"{self.vendor.name}:{self.platform.name}"
-        return self.vendor.name
-
-    def to_json(self) -> str:
-        r = {"vendor__code": self.vendor.code}
-        if self.platform:
-            r["platform__name"] = self.platform.name
-        return r
 
 
 class MACBlacklist(ModelIdMixin, Document):

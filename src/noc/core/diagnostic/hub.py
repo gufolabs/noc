@@ -22,7 +22,7 @@ from noc.core.checkers.base import Check, CheckResult, MetricValue, register_che
 from noc.core.checkers.registry import DiagnosticCheckRegister
 from noc.core.ioloop.util import run_sync
 from noc.models import is_document
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 from .item import DiagnosticItem
 from .types import DiagnosticConfig, DiagnosticState, DiagnosticValue

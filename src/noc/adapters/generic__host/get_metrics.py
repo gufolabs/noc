@@ -37,7 +37,7 @@ from noc.core.script.oidrules.loader import load_rule, with_resolver
 from noc.core.script.oidrules.match import MatcherRule
 from noc.core.script.oidrules.oid import OIDRule
 from noc.core.script.oidrules.oids import OIDsRule
-from noc.models.cfgmetrics import MetricCollectorConfig
+from noc.models.types.cfgmetrics import MetricCollectorConfig
 
 NS = 1000_000_000.0
 SNMP_OVERLOAD_VALUE = 0xFFFFFFFFFFFFFFFF  # 18446744073709551615 for 64-bit counter

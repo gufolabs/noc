@@ -6,13 +6,12 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 from collections.abc import Iterable
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
     BooleanField,
     EmbeddedDocumentListField,
@@ -26,145 +25,15 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
+from noc.models.partials.biocollisionpolicy import BioCollisionPolicy  # noqa: F401
+from noc.models.partials.segmenttopologysettings import SegmentTopologySettings  # noqa: F401
+from noc.models.partials.uplinkpolicysettings import UplinkPolicySettings  # noqa: F401
 
 from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
 
 DEFAULT_UPLINK_POLICY = "seghier"
-
-
-class SegmentTopologySettings(EmbeddedDocument):
-    method = StringField(
-        choices=[
-            # Set by third-party scripts
-            ("custom", "Custom ..."),
-            # Call handler
-            ("handler", "Handler ..."),
-            # Builtin methods
-            ("cdp", "CDP"),
-            ("huawei_ndp", "Huawei NDP"),
-            ("lacp", "LACP"),
-            ("lldp", "LLDP"),
-            ("oam", "OAM"),
-            ("rep", "REP"),
-            ("stp", "STP"),
-            ("udld", "UDLD"),
-            ("fdp", "FDP"),
-            ("bfd", "BFD"),
-            ("mac", "MAC"),
-            ("xmac", "xMAC"),
-            ("nri", "NRI"),
-            ("ifdesc", "Iface Description"),
-        ]
-    )
-    # Custom method name for *custom*
-    # or handler for *handler*
-    handler = StringField()
-    is_active = BooleanField(default=True)
-
-    def __str__(self):
-        return self.method
-
-
-class UplinkPolicySettings(EmbeddedDocument):
-    method = StringField(
-        choices=[
-            ("seghier", "Segment Hierarchy"),
-            ("molevel", "Object Level"),
-            ("seg", "All Segment Objects"),
-            ("minaddr", "Lesser Management Address"),
-            ("maxaddr", "Greater Management Address"),
-        ]
-    )
-    is_active = BooleanField(default=True)
-
-    def __str__(self):
-        return self.method
-
-
-class BioCollisionPolicy(EmbeddedDocument):
-    # Minmal attacker level for apply rule
-    min_attacker_level = IntField(min_value=0, max_value=100, default=0)
-    # Max attacker level for apply rule
-    max_attacker_level = IntField(min_value=0, max_value=100, default=0)
-    # Type of segment to match: persistent, floating, all
-    match_type = StringField(choices=[("p", "Persistent"), ("f", "Float"), ("*", "All")])
-    # Neighbor level comparison (only with require_link)
-    match_level = StringField(
-        choices=[(x, x) for x in ("-", "<", "<=", "==", ">=", ">", "*")], default="-"
-    )
-    power_function = StringField(
-        choices=[
-            ("AVG", "Average level"),
-            ("SUM", "Summary level"),
-            ("MAX", "Max level"),
-            ("MIN", "Minimal"),
-            ("DIFF", "Diff level"),
-        ],
-        default="SUM",
-    )
-    # Proposed policy
-    policy = StringField(
-        choices=[
-            ("merge", "Merge"),
-            ("keep", "Keep"),
-            ("eat", "Eat"),
-            ("feed", "Feed"),
-            ("calcify", "Calcify"),
-        ],
-        default="keep",
-    )
-    # Target segment profile on calcification
-    calcified_profile = PlainReferenceField("inv.NetworkSegmentProfile")
-
-    def __str__(self):
-        return f"{self.match_type} {self.match_level} -> {self.policy}"
-
-    def check(
-        self,
-        persistent: bool,
-        attacker_level: int | None = None,
-        target_level: int | None = None,
-    ):
-        if (
-            attacker_level is not None
-            and target_level is not None
-            and (
-                (self.min_attacker_level and attacker_level < self.min_attacker_level)
-                or (self.max_attacker_level and attacker_level > self.max_attacker_level)
-            )
-        ):
-            # Rule is not applicable
-            return None
-        return self.check_type(persistent) and self.check_level(attacker_level, target_level)
-
-    def check_type(self, persistent: bool) -> bool:
-        """
-        Check for matching by type
-        """
-        if self.match_type == "p" and not persistent:
-            return False
-        return not (self.match_type == "f" and persistent)
-
-    def check_level(
-        self, attacker_level: int | None = None, target_level: int | None = None
-    ) -> bool:
-        if self.match_level == "-":
-            return attacker_level is None and target_level is None
-        if attacker_level is None or target_level is None:
-            return False
-        if self.match_level == "*":
-            return True
-        if self.match_level == "<" and attacker_level < target_level:
-            return True
-        if self.match_level == "<=" and attacker_level <= target_level:
-            return True
-        if self.match_level == "==" and attacker_level == target_level:
-            return True
-        if self.match_level == ">=" and attacker_level >= target_level:
-            return True
-        return bool(self.match_level == ">" and attacker_level > target_level)
 
 
 @on_delete_check(

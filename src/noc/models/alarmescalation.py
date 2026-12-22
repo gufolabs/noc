@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -15,12 +14,10 @@ from threading import Lock
 
 # Third-party modules
 import cachetools
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
     EmbeddedDocumentListField,
     IntField,
-    ReferenceField,
     StringField,
 )
 
@@ -29,48 +26,12 @@ from noc.config import config
 from noc.core.defer import call_later
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.core.mongo.fields import ForeignKeyField
-
-from .administrativedomain import AdministrativeDomain
-from .alarmclass import AlarmClass
-from .notificationgroup import NotificationGroup
-from .resourcegroup import ResourceGroup
-from .template import Template
-from .timepattern import TimePattern
-from .ttsystem import TTSystem
+from noc.models.partials.alarmclassitem import AlarmClassItem  # noqa: F401
+from noc.models.partials.alarmescalation_escalationitem import EscalationItem  # noqa: F401
+from noc.models.partials.prereasonitem import PreReasonItem  # noqa: F401
 
 logger = logging.getLogger(__name__)
 ac_lock = Lock()
-
-
-class AlarmClassItem(EmbeddedDocument):
-    alarm_class = ReferenceField(AlarmClass)
-
-
-class PreReasonItem(EmbeddedDocument):
-    tt_system = ReferenceField(TTSystem)
-    pre_reason = StringField()
-
-
-class EscalationItem(EmbeddedDocument):
-    # Delay part
-    delay = IntField()
-    # Match part
-    administrative_domain = ForeignKeyField(AdministrativeDomain)
-    resource_group = ReferenceField(ResourceGroup)
-    time_pattern = ForeignKeyField(TimePattern)
-    min_severity = IntField(default=0)
-    # Action part
-    notification_group = ForeignKeyField(NotificationGroup)
-    template = ForeignKeyField(Template)
-    clear_template = ForeignKeyField(Template)
-    create_tt = BooleanField(default=False)
-    promote_group_tt = BooleanField(default=True)
-    promote_affected_tt = BooleanField(default=True)
-    close_tt = BooleanField(default=False)
-    wait_tt = BooleanField(default=False)
-    # Stop or continue to next rule
-    stop_processing = BooleanField(default=False)
 
 
 class AlarmEscalation(ModelIdMixin, DocumentByIdMixin, Document):

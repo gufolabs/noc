@@ -11,8 +11,7 @@ from mongoengine.fields import DateTimeField, EnumField, IntField, StringField
 
 # NOC modules
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-
-from .cfginteractions import Interaction
+from noc.models.types.cfginteractions import Interaction
 
 
 class InteractionLog(ModelIdMixin, Document):

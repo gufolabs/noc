@@ -6,7 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Future imports
-from __future__ import annotations
 
 # Python modules
 import re
@@ -15,10 +14,8 @@ from pathlib import Path
 from typing import Any
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
+from mongoengine.document import Document
 from mongoengine.fields import (
-    BooleanField,
-    DictField,
     EmbeddedDocumentListField,
     EnumField,
     IntField,
@@ -40,93 +37,14 @@ from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
 from noc.core.profile.loader import loader as profile_loader
+from noc.models.partials.eventclassificationpattern import EventClassificationPattern  # noqa: F401
+from noc.models.partials.eventclassificationrulelabel import EventClassificationRuleLabel  # noqa: F401
+from noc.models.partials.eventclassificationrulevar import EventClassificationRuleVar  # noqa: F401
+from noc.models.partials.eventclassificationtestcase import EventClassificationTestCase  # noqa: F401
 
-from .enumeration import Enumeration
 from .eventclass import EventClass
 from .mib import MIB
 from .profile import GENERIC_PROFILE, Profile
-
-
-class EventClassificationRuleVar(EmbeddedDocument):
-    meta = {"strict": False}
-    name = StringField(required=True)
-    convert = StringField(
-        choices=[
-            ("ifindex", "Resolve ifindex"),
-            ("enum", "Enum"),
-            ("bin_mac", "Binary to MAC"),
-        ],
-        required=False,
-    )
-    enum = PlainReferenceField(Enumeration)
-    value = StringField(required=False)
-
-    def __str__(self):
-        return self.name
-
-    def __eq__(self, other):
-        return self.name == other.name and self.value == other.value
-
-    @property
-    def json_data(self):
-        return {"name": self.name, "value": self.value}
-
-
-class EventClassificationRuleLabel(EmbeddedDocument):
-    meta = {"strict": False}
-    wildcard = StringField(required=True)
-    is_required = BooleanField(default=True)
-    # set_label = StringField(required=False)
-    # rewrite_label
-    set_var = StringField()
-
-    def __str__(self):
-        if self.is_required:
-            return f"{self.wildcard} (required)"
-        return self.wildcard
-
-    @property
-    def json_data(self):
-        r = {"wildcard": self.wildcard, "is_required": self.is_required}
-        if self.set_var:
-            r["set_var"] = self.set_var
-        return r
-
-
-class EventClassificationPattern(EmbeddedDocument):
-    meta = {"strict": False}
-    key_re = StringField(required=True)
-    value_re = StringField(required=True)
-
-    def __str__(self):
-        return f"'{self.key_re}' : '{self.value_re}'"
-
-    def __eq__(self, other):
-        return self.key_re == other.key_re and self.value_re == other.value_re
-
-    @property
-    def json_data(self):
-        return {
-            "key_re": self.key_re,
-            "value_re": self.value_re,
-        }
-
-
-class EventClassificationTestCase(EmbeddedDocument):
-    meta = {"strict": False}
-    message = StringField()
-    raw_vars = ListField(DictField())
-    input_labels = ListField(StringField())
-
-    @property
-    def json_data(self):
-        r = {
-            "message": self.message,
-            "raw_vars": self.raw_vars,
-        }
-        if self.input_labels:
-            r["input_labels"] = list(self.input_labels)
-        return r
 
 
 @change

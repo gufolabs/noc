@@ -16,7 +16,7 @@ from jinja2 import Template
 
 # NOC modules
 from noc.models import is_document
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 logger = logging.getLogger(__name__)
 DEFAULT_SOURCE = InputSource.UNKNOWN.value
@@ -157,7 +157,7 @@ def iter_document_mappings(self) -> Iterable[RemoteMappingValue]:
 def save_document_mappings(self, mappings: list[RemoteMappingValue], dry_run: bool = False) -> None:
     """"""
     # NOC modules
-    from noc.models.remotemappingsitem import RemoteMappingItem
+    from noc.models.partials.remotemappingitem import RemoteMappingItem
 
     self.mappings = [
         RemoteMappingItem(

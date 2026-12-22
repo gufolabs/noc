@@ -31,15 +31,16 @@ from noc.core.scheduler.job import Job
 from noc.core.scheduler.periodicjob import PeriodicJob
 from noc.core.span import PARENT_SAMPLE, Span
 from noc.models.activealarm import ActiveAlarm
-from noc.models.alarmwatch import Effect, WatchItem
 from noc.models.archivedalarm import ArchivedAlarm
-from noc.models.escalationpolicy import EscalationPolicy
 from noc.models.managedobject import ManagedObject
+from noc.models.partials.watchitem import WatchItem
 from noc.models.service import Service
-from noc.models.servicestatus import Status as ServiceStatus
 from noc.models.ttsystem import TTSystem
+from noc.models.types.alarmwatch import Effect
+from noc.models.types.escalationpolicy import EscalationPolicy
+from noc.models.types.servicestatus import Status as ServiceStatus
+from noc.models.types.utils import get_alarm
 from noc.models.user import User
-from noc.models.utils import get_alarm
 
 from .actionlog import ActionLog, ActionResult
 from .alarmaction import AlarmActionRunner
@@ -297,8 +298,8 @@ class AlarmJob:
     def ensure_profile_job(cls: type[Self], alarm: ActiveAlarm, pid: str) -> Self | None:
         """Ensure escalation Job"""
         # NOC modules
-        from noc.models.alarmwatch import Effect
         from noc.models.escalationprofile import EscalationProfile
+        from noc.models.types.alarmwatch import Effect
 
         profile = EscalationProfile.get_by_id(pid)
         if not profile:

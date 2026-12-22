@@ -17,8 +17,8 @@ from noc.core.diagnostic.types import CheckStatus, DiagnosticConfig, DiagnosticS
 from noc.core.mib import mib
 from noc.core.script.scheme import SNMPCredential, SNMPv3Credential
 from noc.core.validators import is_oid
-from noc.models.inputsources import InputSource
 from noc.models.profilecheckrule import ProfileCheckRule, SuggestProfile
+from noc.models.types.inputsources import InputSource
 
 
 class ProfileDiagnostic:

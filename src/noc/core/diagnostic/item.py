@@ -16,7 +16,7 @@ from pydantic import BaseModel, PrivateAttr
 # NOC modules
 from noc.core.checkers.base import Check, CheckResult, DataItem
 from noc.core.handler import get_handler
-from noc.models.inputsources import InputSource
+from noc.models.types.inputsources import InputSource
 
 from .handler import DiagnosticHandler
 from .types import CheckStatus, DiagnosticConfig, DiagnosticState, DiagnosticValue
