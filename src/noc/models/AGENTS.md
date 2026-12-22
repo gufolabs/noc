@@ -7,10 +7,12 @@ The model package is **flat**: `src/noc/models/<model>.py`. Django apps are no l
 Three tiers:
 
 - **Top-level modules** — one module per DB model (`NOCModel` / mongoengine `Document`). These are the only modules that belong to the model registry.
-- **`partials/`** — embedded partials: `EmbeddedDocument` classes and the modules fully absorbed into them.
+- **`partials/`** — embedded partials: `EmbeddedDocument` classes, modules fully absorbed into them, and **auxiliary concrete models** — DB models attached to a main model (e.g. `partials/prefixtableprefix.py` next to `prefixtable.py`).
 - **`types/`** — non-persistent type classes: Pydantic models, dataclasses, enums, and value objects extracted from model modules.
 
 `partials/` and `types/` are **leaves**: they must not import top-level model modules (that would create import cycles). They may import `core/` modules, each other, and each other's submodules.
+
+**Exception — auxiliary concrete models.** A concrete model in `partials/` that is attached to a main model may import that parent module at the top level: its fields (`ForeignKey(Parent)`, ...) need the parent class at class-creation time. The direction is strictly child → parent; the parent module must never import the child at the top level. External visibility is provided by a PEP 562 `__getattr__` proxy at the end of the parent module, so `from noc.models.<parent> import <Child>` keeps working without any import-time cycle (see “Proxy re-exports” below).
 
 ## Naming Policy
 
@@ -32,9 +34,31 @@ Rules:
 - Every re-export carries `# noqa: F401` (NOC marks F401 as `unfixable` in `pyproject.toml`).
 - The re-export target is the file whose **class body** matches the original class. Several partials/types files may define classes with the same name (`CapsItem`, `ParamItem`, `Match`, `PoolItem`, ...); resolve the destination by comparing class bodies against the pre-extraction source, never by name alone.
 
+## Proxy re-exports (PEP 562)
+
+A top-level re-export is impossible when the extracted class references the parent model at class-creation time (fields): the parent re-export plus the child's parent import would be an import cycle in either import order. In that case the parent module ends with a lazy `__getattr__` proxy:
+
+```python
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "PrefixTablePrefix":
+        from .partials.prefixtableprefix import PrefixTablePrefix
+
+        return PrefixTablePrefix
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)
+```
+
+Rules:
+
+- One proxy per parent module, covering every auxiliary model moved out of it; in-package consumers use the relative partials path (see “Import Rules”), everything outside the package goes through the parent module.
+- The parent's own method bodies that use the auxiliary model keep an explicit lazy import inside the method (the proxy is for external consumers, not for in-module references).
+- Annotation-only references in the parent use an `if TYPE_CHECKING:` import; the module needs `from __future__ import annotations` if it has no other way to defer them.
+
 ## Import Rules
 
 - Imports are **absolute** (`from noc.models.<module> import X`) everywhere, including inside the package.
+- **Exception — auxiliary models of the four parents** (`managedobject`, `notificationgroup`, `objectmodel`, `prefixtable`): the parent modules and their `partials/` files reference each other via **relative** imports (`.partials.<stem>`, `..<parent>`); the in-package consumers (`label.py`, `types/managedobjectmanager.py`) use the canonical relative partials path.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
 

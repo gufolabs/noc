@@ -12,13 +12,11 @@ from collections.abc import Iterable
 from django.db import models
 
 # NOC modules
-from noc.core.i18n import t
 from noc.core.ip import IP
 
 # NOC Modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
-from noc.core.model.fields import CIDRField
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
@@ -52,6 +50,8 @@ class PrefixTable(ModelIdMixin, NOCModel):
         Args:
             prefix: Prefix
         """
+        from .partials.prefixtableprefix import PrefixTablePrefix
+
         p = IP.prefix(prefix)
         return (
             PrefixTablePrefix.objects.filter(table=self, afi=p.afi)
@@ -68,6 +68,8 @@ class PrefixTable(ModelIdMixin, NOCModel):
 
     @classmethod
     def iter_match_prefix(cls, prefixes: str | list[str]) -> Iterable[tuple[PrefixTable, str]]:
+        from .partials.prefixtableprefix import PrefixTablePrefix
+
         if isinstance(prefixes, str):
             prefixes = [prefixes]
         pp = [IP.prefix(prefix) for prefix in prefixes]
@@ -83,30 +85,11 @@ class PrefixTable(ModelIdMixin, NOCModel):
             yield f"noc::prefixfilter::{pt.name}::{condition}"
 
 
-class PrefixTablePrefix(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        afi: Address Family
-        prefix: Prefix
-        table: Prefix Table
-    """
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "PrefixTablePrefix":
+        from .partials.prefixtableprefix import PrefixTablePrefix
 
-    class Meta:
-        app_label = "main"
-        db_table = "main_prefixtableprefix"
-        unique_together = [("table", "afi", "prefix")]
-        ordering = ["table", "afi", "prefix"]
-
-    _model_id = "main.PrefixTablePrefix"
-
-    table = models.ForeignKey(PrefixTable, on_delete=models.CASCADE)
-    afi = models.CharField(max_length=1, choices=[("4", t("choice-ipv4")), ("6", t("choice-ipv6"))])
-    prefix = CIDRField()
-
-    def __str__(self):
-        return f"{self.table.name} {self.prefix}"
-
-    def save(self, *args, **kwargs):
-        # Set AFI
-        self.afi = IP.prefix(self.prefix).afi
-        return super().save(*args, **kwargs)
+        return PrefixTablePrefix
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

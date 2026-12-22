@@ -23,21 +23,17 @@ from typing import Any, ClassVar, Self
 
 # Third-party modules
 import cachetools
-import orjson
 from django.contrib.postgres.fields import ArrayField
 from django.core.validators import MinValueValidator
 from django.db.models import (
     CASCADE,
     SET_NULL,
-    BooleanField,
     CharField,
     DateTimeField,
     FloatField,
     ForeignKey,
     IntegerField,
-    JSONField,
     Min,
-    TextChoices,
 )
 from django.db.models.query_utils import Q
 from pydantic import BaseModel, RootModel
@@ -1154,6 +1150,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         Return attribute as string
         """
+        from .partials.managedobjectattribute import ManagedObjectAttribute
+
         warnings.warn(
             "Capability should be used instead of Attributes."
             " Will be strict requirement in NOC 23.1",
@@ -1190,6 +1188,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """
         Set attribute
         """
+        from .partials.managedobjectattribute import ManagedObjectAttribute
+
         value = smart_text(value)
         try:
             v = self.managedobjectattribute_set.get(key=name)
@@ -1226,6 +1226,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         return r[self.id]
 
     def get_last_status(self):
+        from .partials.managedobjectstatus import ManagedObjectStatus
+
         return ManagedObjectStatus.get_last_status(self)
 
     def set_status(self, status, ts=None):
@@ -1237,6 +1239,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         Returns:
             False if out-of-order update, True otherwise
         """
+        from .partials.managedobjectstatus import ManagedObjectStatus
+
         return ManagedObjectStatus.set_status(self, status, ts=ts)
 
     @classmethod
@@ -2702,6 +2706,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
 
     def iter_object_watchers(self) -> Iterable[WatchItem]:
         """Iterate over Object Watchers"""
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
+
         for w in ManagedObjectWatchers.objects.filter(managed_object=self.id):
             yield w.item
 
@@ -2715,6 +2721,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         """"""
         # NOC modules
         from noc.core.scheduler.scheduler import Scheduler
+
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
 
         updated = [ManagedObjectWatchers.from_item(self, w) for w in to_watchers]
         if dry_run:
@@ -2743,6 +2751,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
     @classmethod
     def get_min_wait_ts(cls) -> dt.datetime | None:
         """"""
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
+
         r = ManagedObjectWatchers.objects.aggregate(Min("after"))
         return r.get("after__min")
 
@@ -3013,6 +3023,8 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         remote_ids: list[str] | None = None,
     ) -> None:
         """Update Maintenance"""
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
+
         updated = defaultdict(list)
         ids = {o.id for o in objects}
         if remote_system and remote_ids:
@@ -3049,318 +3061,14 @@ class ManagedObject(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, ModelCapsMix
         # Third-party modules
         from django.db import connection as pg_connection
 
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
+
         with pg_connection.cursor() as cursor:
             cursor.execute(SQL_MAINTENANCE_REMOVE, [str(maintenance_id), str(maintenance_id)])
         ManagedObjectWatchers.objects.filter(key=maintenance_id).delete()
 
     def get_css_class(self) -> str | None:
         return self.object_profile.get_css_class() if self.object_profile else None
-
-
-@on_save
-class ManagedObjectAttribute(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        key: Key
-        value: Value
-        managed_object: Managed Object
-    """
-
-    class Meta:
-        db_table = "sa_managedobjectattribute"
-        app_label = "sa"
-        unique_together = [("managed_object", "key")]
-        ordering = ["managed_object", "key"]
-
-    _model_id = "sa.ManagedObjectAttribute"
-
-    managed_object = ForeignKey(ManagedObject, on_delete=CASCADE)
-    key = CharField(max_length=64)
-    value = CharField(max_length=4096, blank=True, null=True)
-
-    def __str__(self):
-        return f"{self.managed_object}: {self.key}"
-
-    def on_save(self) -> None:
-        cache.delete(f"cred-{self.managed_object.id}", version=CREDENTIAL_CACHE_VERSION)
-
-
-@on_save
-class ManagedObjectStatus(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        last: Last update Time
-        managed_object: Managed Object
-    """
-
-    class Meta:
-        db_table = "sa_objectstatus"
-        app_label = "sa"
-
-    _model_id = "sa.ManagedObjectStatus"
-
-    managed_object = ForeignKey(ManagedObject, on_delete=CASCADE, unique=True)
-    status = BooleanField()
-    last = DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"{self.managed_object}: {self.status}"
-
-    @classmethod
-    def get_last_status(cls, o) -> tuple[bool | None, dt.datetime | None]:
-        """
-        Returns last registered status and update time
-        Args:
-            o: Managed Object
-        Returns:
-            last status, last update or None
-        """
-        # Third-party modules
-        from django.db import connection as pg_connection
-
-        with pg_connection.cursor() as cursor:
-            cursor.execute(
-                """
-                SELECT status, last
-                FROM sa_objectstatus
-                WHERE managed_object_id = %s
-                """,
-                [o.id],
-            )
-            r = cursor.fetchone()
-            if r:
-                return r
-        return None, None
-
-    @classmethod
-    def set_status(cls, object, status, ts=None) -> None:
-        """
-        Update object status
-        Args:
-            object: Managed Object instance
-            status: New status
-            ts: Status change timestamp
-        Returns:
-            True, if status has been changed, False - out-of-order update
-        """
-        cls.update_status_bulk([(object.id, status, ts)])
-
-    @classmethod
-    def update_status_bulk(
-        cls,
-        statuses: list[tuple[int, bool, dt.datetime | None]],
-        update_jobs: bool = False,
-    ) -> None:
-        """
-        Update statuses bulk
-        Args:
-            statuses: Statuses bulk
-            update_jobs: Suspend ManagedObject jobs
-        """
-        # Python modules
-        from collections import defaultdict
-
-        # Third-party modules
-        from django.db import connection as pg_connection
-        from psycopg2.extras import execute_values
-
-        # NOC modules
-        from noc.core.scheduler.scheduler import Scheduler
-        from noc.core.service.loader import get_service
-
-        now = dt.datetime.now()
-        bulk = {}
-        outages: list[tuple[int, dt.datetime, dt.datetime]] = []
-        # Getting current status
-        # Getting current status
-        cs = {}
-        with pg_connection.cursor() as cursor:
-            cursor.execute(
-                """
-                SELECT id, os.status, os.last, mo.pool
-                FROM sa_managedobject AS mo
-                LEFT JOIN sa_objectstatus AS os ON mo.id = os.managed_object_id
-                WHERE id = ANY(%s::INT[])
-                """,
-                [[x[0] for x in statuses]],
-            )
-            for o, status, last, pool in cursor:
-                pool = Pool.get_by_id(pool)
-                cs[o] = {"status": status, "last": last, "pool": pool.name}
-        # Processed new statuses
-        suspended_jobs = defaultdict(list)  # Pool - ids
-        for oid, status, ts in statuses:
-            if oid not in cs:
-                logger.error("Unknown object id: %s", oid)
-                continue
-            ts = (ts or now).replace(microsecond=0, tzinfo=None)
-            if cs[oid]["status"] is None or cs[oid]["status"] != status:
-                if not cs[oid]["last"]:
-                    # Unknown state, from migration?
-                    pass
-                elif cs[oid]["last"] > ts:
-                    # Oops, out-of-order update
-                    # Restore correct state
-                    continue
-                bulk[oid] = (oid, status, ts)  # Only last status
-                if update_jobs:
-                    suspended_jobs[(cs[oid]["pool"], status)].append(oid)
-                # Update job timestamp to next, Add when outage was closed (device up)
-                if cs[oid]["last"] and status:
-                    outages.append((oid, cs[oid]["last"], ts))
-                cs[oid].update({"status": status, "last": ts})
-        if not bulk:
-            return
-        # Add/Remove suspended Jobs
-        # Ensure First Avail - check job
-        # Save statuses to db
-        with pg_connection.cursor() as cursor:
-            execute_values(
-                cursor,
-                """
-                INSERT INTO sa_objectstatus as os (managed_object_id, status, last) VALUES %s
-                ON CONFLICT (managed_object_id) DO UPDATE SET status = EXCLUDED.status, last = EXCLUDED.last
-                WHERE os.status != EXCLUDED.status and (os.last < EXCLUDED.last or os.last is Null)
-                """,
-                list(bulk.values()),
-                page_size=500,
-            )
-        svc = get_service()
-        # Send outages
-        for out in outages:
-            # Sent outages
-            oid, start, stop = out
-            mo = ManagedObject.get_by_id(oid)
-            if mo is None:
-                continue
-            svc.register_metrics(
-                "outages",
-                [
-                    {
-                        "date": now.date().isoformat(),
-                        "ts": now.replace(microsecond=0).isoformat(),
-                        "managed_object": mo.bi_id,
-                        "start": start.replace(microsecond=0).isoformat(),
-                        "stop": stop.replace(microsecond=0).isoformat(),
-                        "administrative_domain": mo.administrative_domain.bi_id,
-                    }
-                ],
-                key=mo.bi_id,
-            )
-        for (pool, status), keys in suspended_jobs.items():
-            sc = Scheduler("discovery", pool=pool)
-            sc.suspend_keys(keys, suspend=not status)
-
-
-@on_save
-class ManagedObjectWatchers(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        effect: Effect
-        key: Effect Key
-        after: Activate after time
-        remote_system: Effect Key
-        managed_object: Managed Object
-    """
-
-    class Meta:
-        db_table = "sa_managedobjectwatchers"
-        app_label = "sa"
-        # For Maintenance
-        unique_together = [("managed_object", "effect", "key", "remote_system")]
-
-    _model_id = "sa.ManagedObjectWatchers"
-
-    class ObjectEffect(TextChoices):
-        SUBSCRIPTION = "subscription", "Subscription"
-        MAINTENANCE = "maintenance", "Maintenance"
-        WF_EVENT = "wf_event", "WF Event"
-        WIPING = "wiping", "Wiping"
-        SUSPEND_JOB = "suspend_job", "Suspend Job"
-        DIAGNOSTIC_CHECK = "diagnostic_check", "Diagnostic Check"
-
-    managed_object = ForeignKey(
-        ManagedObject,
-        unique=False,
-        primary_key=False,
-        on_delete=CASCADE,
-    )
-    effect = CharField(
-        choices=ObjectEffect.choices,
-        max_length=20,
-        blank=False,
-        null=False,
-    )
-    key: str = CharField(max_length=64, blank=True, null=False)
-    once: bool = BooleanField(default=True)
-    wait_avail: bool = BooleanField(default=False)
-    after = DateTimeField(auto_now_add=False, blank=True, null=True)
-    # Before Postgres 15 nulls not equals. It and unique constraints not worked for NULL value
-    remote_system = CharField(max_length=24, blank=True, null=False)
-    args: dict[str, Any] = JSONField(default=dict)
-
-    @property
-    def item(self) -> WatchItem:
-        """"""
-        return WatchItem(
-            effect=ObjectEffect(self.effect),
-            key=self.key or None,
-            once=self.once,
-            wait_avail=self.wait_avail,
-            remote_system=self.remote_system,
-            after=self.after or None,
-            args=self.args or None,
-        )
-
-    @classmethod
-    def from_item(cls, managed_object, item: WatchItem) -> Self:
-        return cls(
-            managed_object=managed_object,
-            effect=item.effect.value,
-            key=item.key or "",
-            remote_system=item.remote_system or "",
-            once=item.once,
-            wait_avail=item.wait_avail,
-            after=item.after,
-            args=item.args or None,
-        )
-
-    @classmethod
-    def update_bulk(cls, updated: dict[int, list[WatchItem]]) -> None:
-        """Update bulk query"""
-        # Third-party modules
-        from django.db import connection as pg_connection
-        from psycopg2.extras import execute_values
-
-        bulk = []
-        for oid, items in updated.items():
-            for ii in items:
-                aa = orjson.dumps(ii.args or {}).decode()
-                bulk.append(
-                    (
-                        int(oid),
-                        ii.effect.value,
-                        ii.key or "",
-                        ii.once,
-                        ii.wait_avail,
-                        ii.after or None,
-                        aa,
-                        str(ii.remote_system.id) if ii.remote_system else "",
-                    )
-                )
-        cursor = pg_connection.cursor()
-        execute_values(
-            cursor,
-            """
-            INSERT INTO sa_managedobjectwatchers as ow
-            (managed_object_id, effect, key, once, wait_avail, after, args, remote_system) VALUES %s
-            ON CONFLICT ON CONSTRAINT sa_managedobjectwatchers_uniques DO UPDATE
-            SET once=EXCLUDED.once, wait_avail=EXCLUDED.wait_avail, after=EXCLUDED.after,
-                remote_system=EXCLUDED.remote_system, args=EXCLUDED.args::jsonb
-            """,
-            bulk,
-            page_size=1000,
-        )
 
 
 # Avoid circular references
@@ -3370,3 +3078,21 @@ from noc.core.pm.utils import get_objects_metrics
 from .groupaccess import GroupAccess
 from .useraccess import UserAccess
 from .vrf import VRF
+
+
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "ManagedObjectAttribute":
+        from .partials.managedobjectattribute import ManagedObjectAttribute
+
+        return ManagedObjectAttribute
+    if name == "ManagedObjectStatus":
+        from .partials.managedobjectstatus import ManagedObjectStatus
+
+        return ManagedObjectStatus
+    if name == "ManagedObjectWatchers":
+        from .partials.managedobjectwatchers import ManagedObjectWatchers
+
+        return ManagedObjectWatchers
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

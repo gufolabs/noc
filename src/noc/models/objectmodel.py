@@ -22,11 +22,9 @@ from mongoengine.fields import (
     EmbeddedDocumentListField,
     EnumField,
     ListField,
-    ObjectIdField,
     StringField,
     UUIDField,
 )
-from pymongo import DeleteOne, InsertOne
 
 # NOC modules
 from noc.core.change.decorator import change
@@ -38,12 +36,6 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models.partials.crossing import Crossing  # noqa: F401
-from noc.models.partials.modeitem import ModeItem  # noqa: F401
-from noc.models.partials.objectmodel_modelattr import ModelAttr  # noqa: F401
-from noc.models.partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
-from noc.models.partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
-from noc.models.partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
 from noc.models.types.containertype import ContainerType  # noqa: F401
 from noc.models.types.objectmodel_consts import rx_composite_pins_validate  # noqa: F401
 from noc.models.types.xcvrporttype import XcvrPortType  # noqa: F401
@@ -53,6 +45,12 @@ from .connectiontype import ConnectionType
 from .facade import Facade
 from .glyph import Glyph
 from .label import Label
+from .partials.crossing import Crossing  # noqa: F401
+from .partials.modeitem import ModeItem  # noqa: F401
+from .partials.objectmodel_modelattr import ModelAttr  # noqa: F401
+from .partials.objectmodelconnection import ObjectModelConnection  # noqa: F401
+from .partials.objectmodelsensor import ObjectModelSensor  # noqa: F401
+from .partials.protocolvariantitem import ProtocolVariantItem  # noqa: F401
 from .unknownmodel import UnknownModel
 from .vendor import Vendor
 
@@ -173,6 +171,8 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
 
     def on_save(self) -> None:
         # Fix connections
+        from .partials.modelconnectionscache import ModelConnectionsCache
+
         if hasattr(self, "_changed_fields") and "connections" in self._changed_fields:
             self._ensure_connection_names()
         # Update connection cache
@@ -201,6 +201,8 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         Returns:
             Yield tuples of (model id, connection names)
         """
+        from .partials.modelconnectionscache import ModelConnectionsCache
+
         cn = self.get_model_connection(name)
         if not cn:
             return  # Connection not found
@@ -554,59 +556,11 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document
         return XcvrPortType.OTHER
 
 
-class ModelConnectionsCache(ModelIdMixin, Document):
-    meta = {
-        "collection": "objectconnectionscache",
-        "strict": False,
-        "auto_create_index": False,
-        "indexes": ["model", ("type", "gender")],
-    }
-    _model_id = "inv.ModelConnectionsCache"
-    # Connection type
-    type = ObjectIdField()
-    gender = StringField(choices=["s", "m", "f"])
-    model = ObjectIdField()
-    name = StringField()
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "ModelConnectionsCache":
+        from .partials.modelconnectionscache import ModelConnectionsCache
 
-    @classmethod
-    def rebuild(cls) -> None:
-        """
-        Rebuild cache
-        """
-        nc = []
-        for m in ObjectModel.objects.all():
-            nc.extend(
-                {"type": c.type.id, "gender": c.gender, "model": m.id, "name": c.name}
-                for c in m.connections
-            )
-        collection = ModelConnectionsCache._get_collection()
-        collection.drop()
-        if nc:
-            collection.insert(nc)
-
-    @classmethod
-    def update_for_model(cls, model: ObjectModel) -> None:
-        """
-        Update connection cache for object model
-        Args:
-            model: ObjectModel instance
-        """
-        cache = {}
-        collection = ModelConnectionsCache._get_collection()
-        for cc in ModelConnectionsCache.objects.filter(model=model.id):
-            cache[(cc.type, cc.gender, cc.model, cc.name)] = cc.id
-        bulk = []
-        for c in model.connections:
-            k = (c.type.id, c.gender, model.id, c.name)
-            if k in cache:
-                del cache[k]
-                continue
-            bulk.append(
-                InsertOne(
-                    {"type": c.type.id, "gender": c.gender, "model": model.id, "name": c.name}
-                )
-            )
-        if cache:
-            bulk += [DeleteOne({"_id": x}) for x in cache.values()]
-        if bulk:
-            collection.bulk_write(bulk)
+        return ModelConnectionsCache
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

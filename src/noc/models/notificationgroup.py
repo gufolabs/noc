@@ -6,22 +6,19 @@
 # ---------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import datetime as dt
 import logging
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db.models import (
-    CASCADE,
-    BooleanField,
     CharField,
-    DateTimeField,
-    ForeignKey,
     TextField,
     UUIDField,
 )
@@ -34,7 +31,7 @@ from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check, on_save
-from noc.core.model.fields import DocumentReferenceField, PydanticField
+from noc.core.model.fields import PydanticField
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.by_name.model import ModelByNameMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
@@ -49,7 +46,6 @@ from noc.core.mx import (
 )
 from noc.core.path import safe_json_path
 from noc.core.prettyjson import to_json
-from noc.models import get_model
 from noc.models.types.messagetypeitem import MessageTypeItem  # noqa: F401
 from noc.models.types.staticmember import StaticMember  # noqa: F401
 from noc.models.types.subscriptionconditionitem import SubscriptionConditionItem  # noqa: F401
@@ -61,6 +57,10 @@ from .systemtemplate import SystemTemplate
 from .template import Template
 from .timepattern import TimePattern
 from .user import User
+
+if TYPE_CHECKING:  # for annotations
+    from .partials.notificationgroupsubscription import NotificationGroupSubscription
+    from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
 logger = logging.getLogger(__name__)
 
@@ -205,6 +205,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         user: User,
     ) -> NotificationGroupUserSettings | None:
         """Getting user settings for group"""
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
+
         return NotificationGroupUserSettings.objects.filter(
             notification_group=group,
             user=user,
@@ -242,6 +244,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         o: Any,
         user: User | None = None,
     ) -> list[NotificationGroupSubscription]:
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         if not user:
             return NotificationGroupSubscription.objects.filter(
                 model_id=o.get_model_id(),
@@ -255,6 +259,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def get_user_subscription(self, o: Any, user: User) -> NotificationGroupSubscription | None:
         """Getting subscription by user"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         return NotificationGroupSubscription.objects.filter(
             notification_group=self,
             model_id=o.get_model_id(),
@@ -369,6 +375,9 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         obj: str | None = None,
         ts: dt.datetime | None = None,
     ) -> list[NotificationContact]:
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
+
         now = ts or dt.datetime.now()
         contacts = []
         for ngo in self.iter_static_members():
@@ -402,6 +411,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
     @classmethod
     def get_user_subscriptions(cls, user: User, model_id: str) -> frozenset[str]:
         """Getting Subscription ids for model_id"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         return frozenset(
             NotificationGroupSubscription.objects.filter(
                 model_id=model_id, watchers__overlap=[get_subscriber_id(user)]
@@ -502,6 +513,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
             expired_at: Disable send notification after timestamp
             suppress: Suppress send notification
         """
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
+
         # Check permission
         uss = self.get_user_settings(self, user)
         if not uss:
@@ -533,6 +546,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         remote_system: RemoteSystem | None = None,
     ) -> NotificationGroupSubscription:
         """Update notification subscription"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         n = NotificationGroupSubscription.objects.get(
             notification_group=self,
             model_id=o.get_model_id(),
@@ -548,6 +563,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def subscribe_object(self, o: Any, user: User):
         """Subscribe User to Group"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         us = self.get_user_subscription(o, user)
         if us:
             return us
@@ -571,6 +588,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def unsubscribe_object(self, o: Any, user: User):
         """Unsubscribe User"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         us = self.get_user_subscription(o, user)
         c = get_subscriber_id(user)
         # RemoteSystem
@@ -583,6 +602,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
 
     def supress_object(self, o: Any, user: User):
         """Supress Notification for subscription"""
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         us = self.get_user_subscription(o, user)
         if not us:
             us = self.subscribe_object(o, user=user)
@@ -611,6 +632,8 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
             o: Object
             remote_system: RemoteSystem
         """
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
+
         # Group
         # Subscription
         # Remote
@@ -769,116 +792,15 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel
         return safe_json_path(self.name)
 
 
-class NotificationGroupUserSettings(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        method: Method
-        expired_at: Expired Subscription After
-        suppress: Deactivate Subscription
-        notification_group: Notification Group
-        time_pattern: Time Pattern
-        user: User
-    """
+def __getattr__(name: str) -> type:
+    """Proxy auxiliary models that live in the partials subpackage."""
+    if name == "NotificationGroupUserSettings":
+        from .partials.notificationgroupusersettings import NotificationGroupUserSettings
 
-    class Meta:
-        app_label = "main"
-        db_table = "main_notificationgroupusersettings"
-        unique_together = [("notification_group_id", "user_id")]
+        return NotificationGroupUserSettings
+    if name == "NotificationGroupSubscription":
+        from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
-    _model_id = "main.NotificationGroupUserSettings"
-
-    notification_group: NotificationGroup = ForeignKey(NotificationGroup, on_delete=CASCADE)
-    time_pattern: TimePattern | None = ForeignKey(
-        TimePattern, on_delete=CASCADE, null=True, blank=True
-    )
-    user: User = ForeignKey(User, on_delete=CASCADE)
-    method = CharField(max_length=16, choices=USER_NOTIFICATION_METHOD_CHOICES)
-    policy = CharField(
-        max_length=1,
-        choices=[
-            ("D", "Disable"),  # Direct
-            ("A", "Any"),
-            ("W", "Only Watch"),
-            ("F", "Favorites Only"),
-        ],
-        default="A",
-        null=False,
-        blank=False,
-    )
-    title_tag: str = CharField(max_length=30, blank=True)
-    expired_at: dt.datetime | None = DateTimeField(auto_now_add=False)
-    suppress = BooleanField(default=False)
-
-    def __str__(self):
-        return f"{self.user.username}@{self.notification_group.name}: {self.time_pattern.name if self.time_pattern else ''}"
-
-    @property
-    def contacts(self) -> list[NotificationContact]:
-        contacts = []
-        for c in self.user.contacts:
-            if self.method and c.method != self.method:
-                continue
-            if self.title_tag:
-                contacts.append(
-                    NotificationContact(
-                        contact=c.contact,
-                        method=c.method,
-                        language=c.language,
-                        time_pattern=c.time_pattern,
-                        title_tag=self.title_tag,
-                    )
-                )
-            else:
-                contacts.append(c)
-        return contacts
-
-
-class NotificationGroupSubscription(ModelIdMixin, NOCModel):
-    """
-    Attributes:
-        notification_group: Notification Group
-    """
-
-    class Meta:
-        app_label = "main"
-        db_table = "main_notificationgroupsubscription"
-        unique_together = [("notification_group_id", "model_id", "instance_id", "remote_system")]
-
-    _model_id = "main.NotificationGroupSubscription"
-
-    notification_group: NotificationGroup = ForeignKey(NotificationGroup, on_delete=CASCADE)
-    # On Group
-    model_id = CharField(max_length=50)
-    instance_id = CharField(max_length=100)
-    watchers: list[str] = ArrayField(CharField(max_length=100), blank=True, null=True)
-    suppresses: list[str] = ArrayField(CharField(max_length=100), blank=True, null=True)
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
-
-    def is_match(self, meta: dict[MessageMeta, Any]):
-        # time_pattern
-        if f"m:{self.model_id}:{self.instance_id}" == meta[MessageMeta.WATCH_FOR]:
-            return False
-        if not self.watchers:
-            return True
-        if self.watchers and MessageMeta.FROM not in meta:
-            return False
-        return meta[MessageMeta.FROM] in self.watchers
-
-    @property
-    def contacts(self) -> list[NotificationContact]:
-        contacts = []
-        for w in self.get_watchers(exclude_suppressed=True):
-            contacts += w.contacts
-        return contacts
-
-    def get_watchers(self, exclude_suppressed: bool = False):
-        r = []
-        for w in self.watchers:
-            if exclude_suppressed and self.suppresses and w in self.suppresses:
-                continue
-            mid, oid = w.split(":")
-            model = get_model(mid)
-            w = model.get_by_id(oid)
-            if w:
-                r.append(w)
-        return r
+        return NotificationGroupSubscription
+    msg = f"module {__name__!r} has no attribute {name!r}"
+    raise AttributeError(msg)

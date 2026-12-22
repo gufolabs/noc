@@ -33,8 +33,7 @@ class ManagedObjectManager(Manager):
 
     def get_queryset(self):
         """Overrides the models.Manager method"""
-        # NOC modules
-        from noc.models.managedobject import ManagedObjectStatus
+        from ..partials.managedobjectstatus import ManagedObjectStatus
 
         # qs = super().get_queryset().annotate(cli_state=F("diagnostics__CLI__state"))
         return (
