@@ -11,7 +11,6 @@ import logging
 import re
 
 # Third-party modules
-from django.db.models import signals as django_signals
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, ListField, StringField
 
@@ -130,34 +129,3 @@ class TextIndex(ModelIdMixin, Document):
             ]
         )
         return list(r)
-
-
-def full_text_search(cls):
-    """
-    Decorator to denote models supporting full text search
-
-    @full_text_search
-    class MyModel(Model):
-        ...
-        def get_index(self):
-            return {
-                "id": ...,
-                "title": ....,
-                "content": ....,
-                "card": ....,
-                "tags": ...
-            }
-
-        @classmethod
-        def get_search_result_url(cls, obj_id):
-           return "/api/card/view/mycard/%s/" % obj_id
-    """
-    assert hasattr(cls, "get_index")
-    assert hasattr(cls, "get_search_result_url")
-    logger.debug("Adding FTS index for %s", cls._meta)
-    if isinstance(cls._meta, dict):
-        pass
-    else:
-        django_signals.post_save.connect(TextIndex.on_update_model, sender=cls)
-        django_signals.post_delete.connect(TextIndex.on_delete_model, sender=cls)
-    return cls

@@ -27,6 +27,7 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, INETField, MACField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
 from noc.core.wf.decorator import workflow
@@ -37,7 +38,6 @@ from .managedobject import ManagedObject
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
-from .textindex import full_text_search
 from .types.afi import AFI_CHOICES
 from .vrf import VRF
 
@@ -47,10 +47,9 @@ FREE_ADDRESS_STATE = "Free"
 @Label.model
 @on_init
 @change
-@full_text_search
 @workflow
 @on_delete_check(check=[("ip.Address", "ipv6_transition")])
-class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
     """
     Attributes:
         fqdn: Full-qualified Domain Name

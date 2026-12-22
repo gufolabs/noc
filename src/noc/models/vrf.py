@@ -24,6 +24,7 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
+from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_rd
 from noc.core.vpn import get_vpn_id
@@ -33,7 +34,6 @@ from .label import Label
 from .project import Project
 from .remotesystem import RemoteSystem
 from .state import State
-from .textindex import full_text_search
 from .vpnprofile import VPNProfile
 from .vrfgroup import VRFGroup
 
@@ -42,7 +42,6 @@ id_lock = Lock()
 
 @Label.match_labels("ipvrf", allowed_op={"="})
 @Label.model
-@full_text_search
 @on_init
 @workflow
 @change
@@ -57,7 +56,7 @@ id_lock = Lock()
     ],
     clean_lazy_labels="ipvrf",
 )
-class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
+class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel):
     """
     VRF
 
