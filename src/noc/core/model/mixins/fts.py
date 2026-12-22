@@ -48,8 +48,8 @@ class FTSMixin:
         # TextIndex.update_index() themselves
         if issubclass(cls, Document):
             return
-        # NOC modules (lazy import: core must not import noc.models at
-        # module level)
+        # Lazy import: core must not import noc.models at module level
+        # NOC modules
         from noc.models.textindex import TextIndex
 
         # weak=False: the classmethod bound method is transient and
