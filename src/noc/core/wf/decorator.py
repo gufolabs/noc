@@ -116,13 +116,14 @@ def document_set_state(
     if hasattr(self, "effective_labels") and prev_labels:
         c_bulk.append(UpdateOne({"_id": self.id}, {"$pullAll": {"effective_labels": prev_labels}}))
     if hasattr(self, "effective_labels") and state.labels:
+        can_receive_label = getattr(self, "can_receive_label", self.can_have_label)
         c_bulk.append(
             UpdateOne(
                 {"_id": self.id},
                 {
                     "$addToSet": {
                         "effective_labels": {
-                            "$each": [ll for ll in state.labels if self.can_have_label(ll)]
+                            "$each": [ll for ll in state.labels if can_receive_label(ll)]
                         }
                     }
                 },
@@ -245,9 +246,9 @@ def model_set_state(
         obj_labels = set(self.effective_labels)
         if obj_labels and prev_labels:
             obj_labels -= set(prev_labels)
-        state_labels = {ll for ll in state.labels if self.can_have_label(ll)}
-        if state_labels:
-            obj_labels.update(state_labels)
+        if state.labels:
+            can_receive_label = getattr(self, "can_receive_label", self.can_have_label)
+            obj_labels.update(ll for ll in state.labels if can_receive_label(ll))
         set_op["effective_labels"] = list(obj_labels)
     # Update record
     self.__class__.objects.filter(id=self.id).update(**set_op)

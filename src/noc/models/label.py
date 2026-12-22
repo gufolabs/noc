@@ -797,7 +797,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
             partial(cls.has_model, model_id=model_id),
         )
         can_receive_label = getattr(sender, "can_receive_label", can_have_label)
-        for label in set(instance.labels):
+        for label in set(getattr(instance, "labels", None) or []):
             if not can_have_label(label):
                 # Check can_have_label method
                 msg = f"Invalid label: {label}"

@@ -187,7 +187,7 @@ def _wire_signals(signals: ModuleType, cls: type[LabelMixin]) -> None:
         cls: The model class.
     """
     signals.pre_save.connect(_label_pre_save, sender=cls, weak=False)
-    if _has_lazy_labels(cls):
+    if has_lazy_labels(cls):
         signals.post_init.connect(_label_post_init, sender=cls, weak=False)
     if cls.label_match_ops is not None:
         assert cls.label_category is not None, (
@@ -202,7 +202,7 @@ def _wire_signals(signals: ModuleType, cls: type[LabelMixin]) -> None:
         )
 
 
-def _has_lazy_labels(cls: type[LabelMixin]) -> bool:
+def has_lazy_labels(cls: type[LabelMixin]) -> bool:
     """
     Return whether the class contributes lazy labels.
 
@@ -235,9 +235,9 @@ def _label_pre_save(sender, instance=None, document=None, *args, **kwargs) -> No
     if hasattr(instance, "labels"):
         instance.labels = Label.merge_labels([instance.labels or []])
     el = Label.build_effective_labels(instance, sender)
-    if el != set(instance.effective_labels):
+    if not instance.effective_labels or el != set(instance.effective_labels):
         instance.effective_labels = sorted(el)
-    if _has_lazy_labels(sender) and instance.name != instance._last_name:
+    if has_lazy_labels(sender) and instance.name != instance._last_name:
         for label in Label.objects.filter(
             name=re.compile(f"noc::.+::{instance._last_name}::[{''.join(MATCH_OPS)}]")
         ):

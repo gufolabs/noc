@@ -147,7 +147,7 @@ class SLAProbe(
 
     @classmethod
     def iter_effective_labels(cls, instance: SLAProbe) -> Iterable[list[str]]:
-        yield from (instance.labels, instance.profile.labels)
+        yield from (instance.labels or [], instance.profile.labels or [])
 
     @classmethod
     def get_component(

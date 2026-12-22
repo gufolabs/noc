@@ -153,7 +153,7 @@ class ModelCapsMixin(CapsMixin):
         # Update database include effective labels directly
         # to avoid full save
         if hasattr(self, "effective_labels") and (caps_labels or prev_labels):
-            obj_labels = set(self.effective_labels)
+            obj_labels = set(self.effective_labels or [])
             if obj_labels and prev_labels:
                 obj_labels -= set(prev_labels)
             if caps_labels:
