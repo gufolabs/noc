@@ -113,27 +113,16 @@ TEMPLATES = [
 
 
 INSTALLED_APPS = [
-    "noc.aaa",
     "noc.main",
-    "noc.project",
-    "noc.wf",
     "noc.gis",
-    "noc.crm",
     "noc.inv",
     "noc.sa",
     "noc.fm",
     "noc.pm",
-    "noc.cm",
-    "noc.ip",
     "noc.vc",
     "noc.dns",
-    "noc.peer",
-    "noc.kb",
-    "noc.maintenance",
     "noc.support",
     "noc.bi",
-    "noc.sla",
-    "noc.phone",
 ]
 
 FORCE_SCRIPT_NAME = ""

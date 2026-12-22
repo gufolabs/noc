@@ -507,7 +507,9 @@ class Site:
         self.menu_roots = {
             app: self.add_module_menu(f"noc.{app}")
             for app in sorted(
-                {x.split(".")[0] for x in seen_apps}, key=lambda x: app_order.get(x, 999)
+                {x.split(".")[0] for x in seen_apps},
+                # Apps no longer listed in INSTALLED_APPS sort alphabetically
+                key=lambda x: (app_order.get(x, 999), x),
             )
         }
         # Register all collected applications

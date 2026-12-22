@@ -56,9 +56,9 @@ Each application is a top-level directory with the same structure:
   error.py      # app error classes (when present)
 ```
 
-All applications below share this same structure. Thea are enumerated in `INSTALLED_APPS` constant in `settings.py`. They will eventually be collapsed into a single consolidated directory in future:
+All applications below share this same structure. They are enumerated in the `INSTALLED_APPS` constant in `settings.py`. They will eventually be collapsed into a single consolidated directory in future:
 
-- `aaa` `bi`, `cm`,  `crm`, `dev`, `dns`, `fm`, `gis`, `inv`, `ip`, `kb`, `main`, `maintenance`, `peer`, `phone`, `pm`, `project`, `sa`, `sla`, `support`, `vc`, `wf`
+- `aaa` `bi`, `cm`, `dns`, `fm`, `gis`, `inv`, `ip`, `kb`, `main`, `peer`, `pm`, `project`, `sa`, `support`, `vc`
 
 Each application contains its own handlers and supporting services. Some are business logic modules (e.g., `fm/` for fault management, `inv/` for inventory), some are utility apps (e.g., `main/` for system configuration). Models of an application are found in the flat `src/noc/models/` package by their `app_label` / `_model_id` prefix.
 
