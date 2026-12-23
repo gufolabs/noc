@@ -45,6 +45,7 @@ from noc.core.model.mixins.caps.document import DocumentCapsMixin
 # NOC Modules
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.model.mixins.resource import ResourceMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_NOTIFICATION_GROUP_ID, MX_PROFILE_ID, MessageType, send_message
@@ -81,7 +82,9 @@ logger = logging.getLogger(__name__)
         ("inv.MACDB", "interface"),
     ],
 )
-class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document, LabelMixin):
+class Interface(
+    ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, ResourceMixin, Document, LabelMixin
+):
     """
     Interfaces
     """
@@ -103,6 +106,7 @@ class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document, La
     }
     _model_id = "inv.Interface"
     enable_setting: ClassVar[str | None] = "enable_interface"
+    resource_prefix: ClassVar[str | None] = "if"
     managed_object: ManagedObject = ForeignKeyField(ManagedObject)
     name = StringField()  # Normalized via Profile.convert_interface_name
     # Optional default interface name in case the `name` can be reconfigured
@@ -202,20 +206,6 @@ class Interface(ModelIdMixin, DocumentByIdMixin, DocumentCapsMixin, Document, La
         si = SubInterface.objects.filter(**q).first()
         if si:
             return si.interface
-
-    def as_resource(self, path: str | None = None) -> str:
-        """
-        Convert instance or connection to the resource reference.
-
-        Args:
-            path: Optional connection name
-
-        Returns:
-            Resource reference
-        """
-        if path:
-            return f"if:{self.id}:{path}"
-        return f"if:{self.id}"
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_managedobject:

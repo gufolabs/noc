@@ -24,6 +24,7 @@ from noc.core.model.decorator import on_delete
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.model.mixins.resource import ResourceMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
 from .forwardinginstance import ForwardingInstance
@@ -44,7 +45,7 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 
 @on_delete
 @change(audit=False)
-class SubInterface(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
+class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, LabelMixin):
     meta = {
         "collection": "subinterfaces",
         "strict": False,
@@ -65,6 +66,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     }
     _model_id = "inv.SubInterface"
     enable_setting: ClassVar[str | None] = "enable_interface"
+    resource_prefix: ClassVar[str | None] = "si"
     interface = PlainReferenceField(Interface)
     managed_object = ForeignKeyField(ManagedObject)
     forwarding_instance = PlainReferenceField(ForwardingInstance, required=False)
@@ -164,16 +166,15 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
 
     def as_resource(self, path: str | None = None) -> str:
         """
-        Convert instance or connection to the resource reference.
+        Convert instance to the resource reference.
 
         Args:
-            path: Optional connection name
+            path: Ignored; a subinterface reference has no subcomponent path.
 
         Returns:
             Resource reference
         """
-        # return f"if:{self.interface.id}:{self.id}"
-        return f"si:{self.id}"
+        return f"{self.resource_prefix}:{self.id}"
 
     def get_matcher_ctx(self) -> dict[str, Any]:
         return {

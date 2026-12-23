@@ -43,6 +43,7 @@ from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
+from noc.core.model.mixins.resource import ResourceMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.topology.types import TopologyNode, TopologyNodeType
 from noc.inv.error import ConnectionError, ModelDataError
@@ -73,7 +74,9 @@ _path_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
     ],
     delete=[("inv.Sensor", "object")],
 )
-class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
+class Object(
+    ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, ResourceMixin, Document, LabelMixin
+):
     """
     Inventory object
     """
@@ -94,6 +97,7 @@ class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
     }
     _model_id = "inv.Object"
     enable_setting: ClassVar[str | None] = "enable_object"
+    resource_prefix: ClassVar[str | None] = "o"
 
     name = StringField()
     model: ObjectModel = PlainReferenceField(ObjectModel)
@@ -1351,20 +1355,6 @@ class Object(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
             for c in self.cross
             if c.input != name and (not remote_name or remote_name == c.output)
         ]
-
-    def as_resource(self, path: str | None = None) -> str:
-        """
-        Convert instance or connection to the resource reference.
-
-        Args:
-            path: Optional connection name
-
-        Returns:
-            Resource reference
-        """
-        if path:
-            return f"o:{self.id}:{path}"
-        return f"o:{self.id}"
 
     def refresh_pop_links(self) -> None:
         """
