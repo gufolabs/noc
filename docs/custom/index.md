@@ -17,6 +17,7 @@ The following extensions are supported for the system:
     * `portmappers` - Adapters for mapping interfaces with external systems.
 * `handlers` - Directory with handlers [Handlers](../handlers-reference/index.md).
 * `migrations` - Custom migrations [Migrations](#migrations).
+* `models` - Application models [Models](#models).
 * `sa` - Interaction with devices.
     * `profiles` - SA (Service Activation) profiles [SA Profile](../profiles-reference/index.md).
     * `interfaces` - SA interfaces [SA Interface](../concepts/sa-profile/index.md#SA-Interfaces).
@@ -52,6 +53,7 @@ Extensions are stored separately from the main code and are dynamically loaded b
 ├── lib
 │   └── app
 ├── migrations
+├── models
 ├── sa
 │   └── interfaces
 ├── adapters
@@ -98,3 +100,12 @@ A migration is applied exactly once; the history is tracked by file name in the 
 `./noc migrate` logs a warning when the numbering convention is violated: a custom file with a sub-9000 number that does not shadow a repository file, or a repository file with a 9000+ number.
 
 See also the [migrate](../man/migrate.md) command reference.
+
+## Models
+
+Custom application models are stored flat: one model per module at `<custom_path>/models/<stem>.py`, following the same conventions as repository models (see [Writing NOC Models](../writing-model-howto/index.md)).
+
+* A custom file whose stem matches a repository model's stem **shadows** that model — your class is used everywhere the repository model is. Use this to extend or replace a repository model's behavior.
+* A stem with no repository match is **additive** — it registers a new model.
+
+Declare the persistent `_model_id` in the class: a shadowing model keeps the id of the model it shadows; an additive model declares its own id in the `<app>.<Class>` form. The model registry is populated from the package automatically, so there is no registry file to update (shadowing `noc/models.py` with a copy of the registry is no longer needed).
