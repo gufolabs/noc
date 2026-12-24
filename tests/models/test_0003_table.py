@@ -24,7 +24,8 @@ def test_db_table(models: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
 
 def test_model_count(models: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
     cursor = connection.cursor()
-    cursor.execute(f"SELECT COUNT(*) FROM {models._meta.db_table}")
+    table = connection.ops.quote_name(models._meta.db_table)
+    cursor.execute(f"SELECT COUNT(*) FROM {table}")
 
 
 def test_document_count(documents: DB_MODEL_TYPE, database: DatabaseInfo) -> None:
