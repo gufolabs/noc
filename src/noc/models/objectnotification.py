@@ -99,7 +99,7 @@ class ObjectNotification(ModelIdMixin, NOCModel):
 
     _model_id = "sa.ObjectNotification"
 
-    resource_group: ResourceGroup | None = DocumentReferenceField(ResourceGroup)
+    resource_group: ResourceGroup = DocumentReferenceField(ResourceGroup)
     notification_group: NotificationGroup = models.ForeignKey(
         NotificationGroup, on_delete=models.CASCADE
     )
