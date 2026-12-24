@@ -15,10 +15,9 @@ Class-introspection checks (no DB data required):
   ModelIdMixin subclass and get_model_id() works;
 - model ids are globally unique;
 - for Django models the app part of the id equals Meta.app_label;
-- for every _MODELS registry key, get_model(key).get_model_id() == key;
-- the two stale re-export indirections (inv.SensorProfile and
-  pm.AgentProfile) are pinned: their registry path points at a
-  re-exporting module, not the defining module (fixed in Stage 1).
+- for every registry model id, get_model(id).get_model_id() == id;
+- the two former re-export indirections (inv.SensorProfile and
+  pm.AgentProfile) resolve to their defining modules.
 """
 
 # Python modules
@@ -34,16 +33,15 @@ from mongoengine.document import Document
 import noc
 from noc.core.model.base import NOCModel
 from noc.core.model.mixins.model_id.base import ModelIdMixin
-from noc.models import _MODELS, get_model
+from noc.models import get_model, iter_model_id
 
 
 def _import_model_modules() -> None:
     """Import every model module.
 
-    The _MODELS registry resolves lazily and a few concrete models are
-    not registered at all, so every module of the flat noc.models
-    package (and the noc.bi.models ClickHouse models, which stay in
-    the bi app) is imported from the filesystem.
+    The registry resolves lazily, so every module of the flat
+    noc.models package (and the noc.bi.models ClickHouse models,
+    which stay in the bi app) is imported from the filesystem.
     """
     noc_root = Path(noc.__file__).parent
     for models_dir, pkg in (
@@ -106,20 +104,18 @@ def test_model_id_present_and_unique(database):
             )
 
 
-def test_model_id_matches_registry(database):
-    """For every _MODELS key, get_model(key).model_id == key."""
-    for model_id, path in _MODELS.items():
+def test_model_id_matches_registry(database) -> None:
+    """For every registry model id, get_model(id).get_model_id() == id."""
+    for model_id in iter_model_id():
         model_cls = cast("type[ModelIdMixin]", get_model(model_id))
-        assert model_cls.get_model_id() == model_id, (model_id, path, model_cls.get_model_id())
+        assert model_cls.get_model_id() == model_id, model_id
 
 
-def test_stale_reexport_indirections(database):
-    """Pinned: two registry entries point at re-exporting modules.
-
-    Stage 1 re-points the registry values to the defining modules.
-    """
-    for model_id in ("inv.SensorProfile", "pm.AgentProfile"):
+def test_profile_models_resolve_own_module(database) -> None:
+    """The former re-export indirections resolve to defining modules."""
+    for model_id, module in (
+        ("inv.SensorProfile", "noc.models.sensorprofile"),
+        ("pm.AgentProfile", "noc.models.agentprofile"),
+    ):
         cls = get_model(model_id)
-        registry_module, _ = _MODELS[model_id].rsplit(".", 1)
-        assert registry_module != cls.__module__, model_id
-        assert cast("type[ModelIdMixin]", cls).get_model_id() == model_id, model_id
+        assert cls.__module__ == module, (model_id, cls.__module__)

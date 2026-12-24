@@ -6,7 +6,7 @@ The model package is **flat**: `src/noc/models/<model>.py`. Django apps are no l
 
 Three tiers:
 
-- **Top-level modules** — one module per DB model (`NOCModel` / mongoengine `Document`). These are the only modules that belong to the model registry.
+- **Top-level modules** — one module per DB model (`NOCModel` / mongoengine `Document`).
 - **`partials/`** — embedded partials: `EmbeddedDocument` classes, modules fully absorbed into them, and **auxiliary concrete models** — DB models attached to a main model (e.g. `partials/prefixtableprefix.py` next to `prefixtable.py`).
 - **`types/`** — non-persistent type classes: Pydantic models, dataclasses, enums, and value objects extracted from model modules.
 
@@ -61,6 +61,19 @@ Rules:
 - **Outside the package** only absolute paths are used: `noc.models.<module>` for top-level models, the parent module (via its `__getattr__` proxy) for auxiliary models. Pre-existing absolute imports of `noc.models.partials.*` / `noc.models.types.*` from outside the package (functions and constants that are not re-exported by a top-level module, e.g. `noc.models.types.utils`) remain importable and valid; new out-of-package code should not add them.
 - Runtime imports of classes used at runtime (e.g. `EmbeddedDocumentListField(CapsItem)`, `Protocol.get_by_code()`) must be real imports, not `TYPE_CHECKING`-only ones.
 - `partials/` and `types/` files that use `TYPE_CHECKING` together with dataclass annotations need `from __future__ import annotations` (PEP 649 makes annotations lazy on Python 3.14, but the annotation must still evaluate correctly at class creation for dataclasses).
+
+## Model Registry
+
+The model registry is **self-populating** (no hand-maintained `_MODELS` dict):
+
+- `ModelLoader` (Gufo `Loader`, `noc.core.model.loaders.base`) scans the top-level modules plus `partials/` (auxiliary concrete models) and enforces **exactly one registered model per module** at scan time (`iter_members` guard; multiple classes raise `RuntimeError` with the stem in the message). `types/` is never scanned.
+- Custom model shadows (`noc.custom.models.*`) are picked up via `iter_customized_bases` (same convention as migrations): a `custom` stem overrides the core one, a stem with no core module is an addition.
+- The id → class map is built **lazily** on the first `models_by_id()` / `get_model()` / `iter_model_id()` call (`import noc.models` does no scanning). `load_models()` is a forced warm-up.
+- ClickHouse models are **out of scope** for the loader (BI deferral): they join the registry through the static `_EXTRA_MODELS` entries in `models/__init__.py`.
+- Derived feature registries: `FTS_MODELS` and `RESOURCE_MODELS` are resolved lazily (PEP 562 `__getattr__`) from `FeatureModelLoader` scans (mixin membership); consumers using `from noc.models import FTS_MODELS` / `RESOURCE_MODELS` are unchanged.
+- `LABEL_MODELS` and `COLLECTIONS` stay **literals**: LABEL_MODELS additionally covers four label models without `LabelMixin` (pre-existing semantics), COLLECTIONS preserves the topological `depends_on` order.
+- `_STEM_EXCEPTIONS` maps a model id to a non-lowercased stem and is the single source of truth for the stem-naming contract test (step 3.3).
+- New model modules need **no registry edits**: the id comes from `_model_id`, the stem from the class name. Golden registry tests (`tests/models/test_0012_registry.py`) pin the legacy id floor.
 
 ## Model Identity
 
