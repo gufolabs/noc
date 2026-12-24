@@ -52,7 +52,7 @@ class CustomField(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_customfield"
+        db_table = "customfield"
         app_label = "main"
         unique_together = [("table", "name")]
 

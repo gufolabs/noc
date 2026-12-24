@@ -64,7 +64,7 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     """
 
     class Meta:
-        db_table = "sa_administrativedomain"
+        db_table = "administrativedomain"
         app_label = "sa"
         ordering = ["name"]
 
@@ -144,11 +144,11 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
             f"""
             WITH RECURSIVE r AS (
                  SELECT id, parent_id
-                 FROM sa_administrativedomain
+                 FROM administrativedomain
                  WHERE id = {int(administrative_domain)}
                  UNION
                  SELECT ad.id, ad.parent_id
-                 FROM sa_administrativedomain ad JOIN r ON ad.parent_id = r.id
+                 FROM administrativedomain ad JOIN r ON ad.parent_id = r.id
             )
             SELECT id FROM r
         """

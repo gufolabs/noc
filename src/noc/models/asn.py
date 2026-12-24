@@ -61,7 +61,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "peer_as"
+        db_table = "as"
         app_label = "peer"
 
     _model_id = "peer.AS"
@@ -90,18 +90,28 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         related_name="as_administrative_contacts",
         null=True,
         blank=True,
+        db_table="peer_as_administrative_contacts",
     )
     tech_contacts = models.ManyToManyField(
-        Person, related_name="as_tech_contacts", null=True, blank=True
+        Person,
+        related_name="as_tech_contacts",
+        null=True,
+        blank=True,
+        db_table="peer_as_tech_contacts",
     )
     maintainers = models.ManyToManyField(
-        Maintainer, related_name="as_maintainers", null=True, blank=True
+        Maintainer,
+        related_name="as_maintainers",
+        null=True,
+        blank=True,
+        db_table="peer_as_maintainers",
     )
     routes_maintainers = models.ManyToManyField(
         Maintainer,
         related_name="as_route_maintainers",
         null=True,
         blank=True,
+        db_table="peer_as_routes_maintainers",
     )
     # remarks: will be prepended automatically
     header_remarks = models.TextField(null=True, blank=True)

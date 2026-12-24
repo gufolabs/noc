@@ -67,7 +67,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
 
     class Meta:
         ordering = ["name"]
-        db_table = "dns_dnszone"
+        db_table = "dnszone"
         app_label = "dns"
 
     _model_id = "dns.DNSZone"

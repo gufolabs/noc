@@ -69,9 +69,9 @@ class SAEAPI(JSONRPCAPI):
             ap.snmp_auth_key, ap.snmp_priv_proto, ap.snmp_priv_key,
             ap.snmp_ctx_name
         FROM
-            sa_managedobject mo
-            JOIN sa_managedobjectprofile mop ON (mo.object_profile_id = mop.id)
-            LEFT JOIN sa_authprofile ap ON (mo.auth_profile_id = ap.id)
+            managedobject mo
+            JOIN managedobjectprofile mop ON (mo.object_profile_id = mop.id)
+            LEFT JOIN authprofile ap ON (mo.auth_profile_id = ap.id)
         WHERE mo.id = %s
     """
 

@@ -46,7 +46,7 @@ class MaintenanceCard(BaseCard):
         summary = {"service": {}, "subscriber": {}}
         # Maintenance
         SQL = f"""SELECT id, name, platform, address
-            FROM sa_managedobject
+            FROM managedobject
             WHERE affected_maintenances @> '{{"{self.object.id!s}": {{}}}}' ORDER BY address;"""
         for mo in ManagedObject.objects.raw(SQL):
             ss = ServiceSummary.get_object_summary(mo.id)

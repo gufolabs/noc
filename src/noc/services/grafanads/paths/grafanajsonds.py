@@ -42,7 +42,7 @@ class GrafanaJsonDS(JsonDSAPI):
         cursor.execute(
             """
                   SELECT upper(left(name, 1)) as c, count(*)
-                  FROM sa_managedobject
+                  FROM managedobject
                   GROUP BY upper(left(name, 1))
                   ORDER BY upper(left(name, 1))
                 """

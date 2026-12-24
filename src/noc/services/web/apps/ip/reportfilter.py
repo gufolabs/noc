@@ -37,7 +37,7 @@ class ReportFilterApplication(SimpleReport):
             )
             description = forms.CharField(label=t("label-description"), required=False)
 
-        self.customize_form(RForm, "ip_prefix", search=True)
+        self.customize_form(RForm, "prefix", search=True)
         return RForm
 
     def get_data(self, request: HttpRequest, **kwargs):
@@ -71,7 +71,7 @@ class ReportFilterApplication(SimpleReport):
             t("header-as"),
             t("header-vlan-560367"),
         ]
-        cf = CustomField.table_fields("ip_prefix")
+        cf = CustomField.table_fields("prefix")
         for f in cf:
             if f.type == "bool":
                 columns.append(TableColumn(f.label, format="bool"))

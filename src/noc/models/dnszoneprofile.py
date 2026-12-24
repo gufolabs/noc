@@ -46,14 +46,18 @@ class DNSZoneProfile(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "dns_dnszoneprofile"
+        db_table = "dnszoneprofile"
         app_label = "dns"
 
     _model_id = "dns.DNSZoneProfile"
 
     name = models.CharField(max_length=32, unique=True)
-    masters = models.ManyToManyField(DNSServer, related_name="masters", blank=True)
-    slaves = models.ManyToManyField(DNSServer, related_name="slaves", blank=True)
+    masters = models.ManyToManyField(
+        DNSServer, related_name="masters", blank=True, db_table="dns_dnszoneprofile_masters"
+    )
+    slaves = models.ManyToManyField(
+        DNSServer, related_name="slaves", blank=True, db_table="dns_dnszoneprofile_slaves"
+    )
     zone_soa = models.CharField(max_length=64)
     zone_contact = models.CharField(max_length=64)
     zone_refresh = models.IntegerField(default=3600)

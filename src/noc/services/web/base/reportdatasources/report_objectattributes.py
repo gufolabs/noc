@@ -26,10 +26,12 @@ class ReportObjectAttributes(BaseReportColumn):
 
         base_select = "select %s "
         base_select += (
-            "from (select distinct managed_object_id from sa_managedobjectattribute) as saa "
+            "from (select distinct managed_object_id from managedobjectattribute) as saa "
         )
 
-        value_select = "LEFT JOIN (select managed_object_id,value from sa_managedobjectattribute where key='%s') "
+        value_select = (
+            "LEFT JOIN (select managed_object_id,value from managedobjectattribute where key='%s') "
+        )
         value_select += "as %s on %s.managed_object_id=saa.managed_object_id"
 
         s = ["saa.managed_object_id"]

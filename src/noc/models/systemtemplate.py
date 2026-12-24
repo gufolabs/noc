@@ -26,7 +26,7 @@ class SystemTemplate(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_systemtemplate"
+        db_table = "systemtemplate"
         ordering = ["name"]
 
     _model_id = "main.SystemTemplate"

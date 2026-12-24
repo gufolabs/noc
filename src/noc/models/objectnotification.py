@@ -94,7 +94,7 @@ class ObjectNotification(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_objectnotification"
+        db_table = "objectnotification"
         app_label = "sa"
 
     _model_id = "sa.ObjectNotification"

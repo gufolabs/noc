@@ -46,7 +46,7 @@ class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbentry"
+        db_table = "kbentry"
         ordering = ("id",)
 
     _model_id = "kb.KBEntry"
@@ -132,7 +132,7 @@ class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
         c.execute(
             f"""
             SELECT kb_entry_id,MAX(timestamp)
-            FROM kb_kbentryhistory
+            FROM kbentryhistory
             GROUP BY 1
             ORDER BY 2 DESC
             LIMIT {int(num)}"""
@@ -166,7 +166,7 @@ class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
         c.execute(
             f"""
             SELECT kb_entry_id,COUNT(*)
-            FROM kb_kbentrypreviewlog
+            FROM kbentrypreviewlog
             GROUP BY 1
             ORDER BY 2 DESC
             LIMIT {int(num)}"""

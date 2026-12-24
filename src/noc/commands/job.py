@@ -304,7 +304,7 @@ class Command(BaseCommand):
         cursor = connection.cursor()
 
         SQL = """SELECT mo.pool, mop.%s_discovery_interval, count(*)
-                 FROM sa_managedobject mo, sa_managedobjectprofile mop
+                 FROM managedobject mo, managedobjectprofile mop
                  WHERE mo.object_profile_id = mop.id and mop.enable_%s_discovery = true
                  GROUP BY mo.pool, mop.%s_discovery_interval;
         """
@@ -419,7 +419,7 @@ class Command(BaseCommand):
         self.print(f"Max Slots is {max_slots}")
         query = f"""
         SELECT mod(mo.id, {max_slots}) as slot, profile, count(*) as number
-        FROM sa_managedobject mo JOIN sa_managedobjectprofile mop ON (mo.object_profile_id = mop.id)
+        FROM managedobject mo JOIN managedobjectprofile mop ON (mo.object_profile_id = mop.id)
         WHERE mop.enable_periodic_discovery = true AND pool = %s {"AND mo.id=ANY(%s)" if mos else ""}
         GROUP BY profile, slot
         {f"HAVING mod(mo.id, {max_slots})=ANY(%s)" if slots else ""}

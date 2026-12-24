@@ -25,7 +25,7 @@ class IgnoreEventRules(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "fm"
-        db_table = "fm_ignoreeventrules"
+        db_table = "ignoreeventrules"
         unique_together = [("left_re", "right_re")]
 
     _model_id = "fm.IgnoreEventRules"

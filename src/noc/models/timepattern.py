@@ -47,7 +47,7 @@ class TimePattern(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_timepattern"
+        db_table = "timepattern"
         app_label = "main"
 
     _model_id = "main.TimePattern"

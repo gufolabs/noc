@@ -63,7 +63,7 @@ def import_file(repo, id, path) -> None:
 def migrate_dns() -> None:
     files = {Path(f).name: f for f in get_hg_files()}
     c = connection.cursor()
-    c.execute("SELECT id, name FROM dns_dnszone")
+    c.execute("SELECT id, name FROM dnszone")
     for id, name in c:
         if name in files:
             import_file("dns", id, files[name])
@@ -72,7 +72,7 @@ def migrate_dns() -> None:
 def migrate_config() -> None:
     files = set(get_hg_files())
     c = connection.cursor()
-    c.execute("SELECT id, repo_path FROM sa_managedobject")
+    c.execute("SELECT id, repo_path FROM managedobject")
     for id, path in c:
         if path in files:
             import_file("config", id, path)

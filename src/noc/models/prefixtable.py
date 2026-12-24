@@ -35,7 +35,7 @@ class PrefixTable(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_prefixtable"
+        db_table = "prefixtable"
         app_label = "main"
         ordering = ["name"]
 

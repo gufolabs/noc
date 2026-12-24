@@ -26,7 +26,7 @@ class SystemNotification(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_systemnotification"
+        db_table = "systemnotification"
 
     _model_id = "main.SystemNotification"
 

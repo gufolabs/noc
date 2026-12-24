@@ -33,7 +33,7 @@ class Reportreportexpiringdomains(SimpleReport):
             ],
             query=f"""
                 SELECT name,paid_till<='now'::date,paid_till
-                FROM dns_dnszone
+                FROM dnszone
                 WHERE paid_till IS NOT NULL
                     AND 'now'::date >= (paid_till-'{int(days)} days'::interval)
                 ORDER BY paid_till

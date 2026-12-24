@@ -22,12 +22,12 @@ class Reportreportmissedp2p(SimpleReport):
             columns=[t("header-prefix")],
             query="""
             SELECT prefix
-            FROM   ip_prefix p
+            FROM   prefix p
             WHERE
                 vrf_id=%s
                 AND afi='4'
                 AND masklen(prefix)=30
-                AND NOT EXISTS (SELECT * FROM ip_address WHERE vrf_id=%s AND afi='4' AND prefix=p.prefix)
+                AND NOT EXISTS (SELECT * FROM ipaddress WHERE vrf_id=%s AND afi='4' AND prefix=p.prefix)
             ORDER BY prefix
             """,
             params=[vrf_id, vrf_id],

@@ -29,7 +29,7 @@ class DatabaseStorage(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_databasestorage"
+        db_table = "databasestorage"
 
     _model_id = "main.DatabaseStorage"
 

@@ -28,7 +28,7 @@ class MIMEType(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_mimetype"
+        db_table = "mimetype"
         ordering = ["extension"]
 
     _model_id = "main.MIMEType"

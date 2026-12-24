@@ -27,7 +27,7 @@ class ManagedObjectAttribute(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_managedobjectattribute"
+        db_table = "managedobjectattribute"
         app_label = "sa"
         unique_together = [("managed_object", "key")]
         ordering = ["managed_object", "key"]

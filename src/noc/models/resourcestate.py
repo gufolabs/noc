@@ -27,7 +27,7 @@ class ResourceState(ModelIdMixin, NOCModel):
     class Meta:
         ordering = ["name"]
         app_label = "main"
-        db_table = "main_resourcestate"
+        db_table = "resourcestate"
 
     _model_id = "main.ResourceState"
 

@@ -73,8 +73,8 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     class Meta:
         app_label = "aaa"
-        # Point to django"s auth_user table
-        db_table = "auth_user"
+        # Point to Django auth user table
+        db_table = "user"
         ordering = ["username"]
 
     _model_id = "aaa.User"
@@ -102,6 +102,7 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
         blank=True,
         related_name="user_set",
         related_query_name="user",
+        db_table="auth_user_groups",
     )
     # Heatmap position
     heatmap_lon = models.FloatField(blank=True, null=True, default=config.web.heatmap_lon)

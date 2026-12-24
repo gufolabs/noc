@@ -40,7 +40,7 @@ class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_permission"
+        db_table = "permission"
         app_label = "aaa"
 
     _model_id = "aaa.Permission"
@@ -49,8 +49,8 @@ class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     name = CharField(max_length=128, unique=True)
     # comma-separated list of permissions
     implied = CharField(max_length=256, null=True, blank=True)
-    users = ManyToManyField(User, related_name="permissions")
-    groups = ManyToManyField(Group, related_name="permissions")
+    users = ManyToManyField(User, related_name="permissions", db_table="main_permission_users")
+    groups = ManyToManyField(Group, related_name="permissions", db_table="main_permission_groups")
 
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=3)
 

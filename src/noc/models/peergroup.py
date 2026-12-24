@@ -28,7 +28,7 @@ class PeerGroup(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_peergroup"
+        db_table = "peergroup"
         app_label = "peer"
 
     _model_id = "peer.PeerGroup"

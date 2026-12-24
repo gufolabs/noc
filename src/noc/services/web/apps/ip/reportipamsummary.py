@@ -24,11 +24,11 @@ class ReportIPAMSummaryApplication(SimpleReport):
             ],
             query="""
                 SELECT vrf.name, vrf.rd,
-                       (SELECT COUNT(*) FROM ip_prefix
+                       (SELECT COUNT(*) FROM prefix
                         WHERE vrf_id=vrf.id) AS prefixes,
-                       (SELECT COUNT(*) FROM ip_address
+                       (SELECT COUNT(*) FROM ipaddress
                         WHERE vrf_id=vrf.id) AS addresses
-                FROM ip_vrf vrf
+                FROM vrf vrf
                 ORDER BY 1
             """,
             enumerate=True,

@@ -67,7 +67,7 @@ class BaseBioSegPolicy:
             )
             query = f"""
                 SELECT {self.segment_power_function}(p.level)
-                FROM sa_managedobject mo JOIN sa_managedobjectprofile p ON mo.object_profile_id = p.id
+                FROM managedobject mo JOIN managedobjectprofile p ON mo.object_profile_id = p.id
                 WHERE segment = %s
             """
             cursor.execute(query, [str(seg.id)])

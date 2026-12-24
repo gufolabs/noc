@@ -24,14 +24,14 @@ class Reportreportnszonesummary(SimpleReport):
             query="""SELECT ns.name,
                     (
                         SELECT COUNT(*)
-                        FROM dns_dnszoneprofile_masters pm JOIN dns_dnszone z ON (z.profile_id=pm.dnszoneprofile_id)
+                        FROM dns_dnszoneprofile_masters pm JOIN dnszone z ON (z.profile_id=pm.dnszoneprofile_id)
                         WHERE pm.dnsserver_id=ns.id AND z.is_auto_generated
                     ) AS masters,
                     (
                         SELECT COUNT(*)
-                        FROM dns_dnszoneprofile_slaves ps JOIN dns_dnszone z ON (z.profile_id=ps.dnszoneprofile_id)
+                        FROM dns_dnszoneprofile_slaves ps JOIN dnszone z ON (z.profile_id=ps.dnszoneprofile_id)
                         WHERE ps.dnsserver_id=ns.id AND z.is_auto_generated
                     ) AS slaves
-                FROM dns_dnsserver ns
+                FROM dnsserver ns
                 ORDER BY 2 DESC, 1 ASC""",
         )

@@ -74,7 +74,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     """
 
     class Meta:
-        db_table = "ip_address"
+        db_table = "ipaddress"
         app_label = "ip"
         unique_together = [("vrf", "afi", "address")]
 

@@ -87,7 +87,7 @@ class ReportRebootsApplication(SimpleReport):
             cursor.execute(
                 """
                 SELECT id, address, name
-                FROM sa_managedobject
+                FROM managedobject
                 WHERE id IN ({})""".format(", ".join(chunk))
             )
             mo_names.update({c[0]: c[1:3] for c in cursor})

@@ -35,7 +35,7 @@ class KBEntryTemplate(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbentrytemplate"
+        db_table = "kbentrytemplate"
         ordering = ("id",)
 
     _model_id = "kb.KBEntryTemplate"

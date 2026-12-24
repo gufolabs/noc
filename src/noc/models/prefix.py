@@ -85,7 +85,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
     """
 
     class Meta:
-        db_table = "ip_prefix"
+        db_table = "prefix"
         app_label = "ip"
         unique_together = [("vrf", "afi", "prefix")]
 
@@ -513,7 +513,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
             AddressRange.objects.raw(
                 """
                 SELECT *
-                FROM ip_addressrange
+                FROM addressrange
                 WHERE
                         vrf_id=%s
                     AND afi=%s

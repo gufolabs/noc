@@ -28,7 +28,7 @@ class UserAccess(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_useraccess"
+        db_table = "useraccess"
         app_label = "sa"
         ordering = ["user"]
 

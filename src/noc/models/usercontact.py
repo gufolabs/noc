@@ -29,7 +29,7 @@ class UserContact(ModelIdMixin, NOCModel):
     class Meta:
         unique_together = [("user", "time_pattern", "notification_method", "params")]
         app_label = "aaa"
-        db_table = "aaa_usercontact"
+        db_table = "usercontact"
 
     _model_id = "aaa.UserContact"
 

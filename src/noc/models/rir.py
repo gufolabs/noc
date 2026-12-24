@@ -35,7 +35,7 @@ class RIR(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_rir"
+        db_table = "rir"
         app_label = "peer"
         ordering = ["name"]
 

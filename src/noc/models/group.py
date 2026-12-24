@@ -28,8 +28,8 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 class Group(ModelIdMixin, ModelByIdMixin, NOCModel):
     class Meta:
         app_label = "aaa"
-        # Point to django"s auth_user table
-        db_table = "auth_group"
+        # Point to Django auth group table
+        db_table = "group"
         ordering = ["name"]
 
     _model_id = "aaa.Group"

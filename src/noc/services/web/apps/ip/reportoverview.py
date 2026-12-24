@@ -22,12 +22,12 @@ _prefix_fields = None
 
 def get_prefix_fields() -> list[CustomField]:
     """
-    Return visible custom fields for the ip_prefix table.
+    Return visible custom fields for the prefix table.
     Lazily loaded to avoid database access at import time.
     """
     global _prefix_fields
     if _prefix_fields is None:
-        _prefix_fields = [f for f in CustomField.table_fields("ip_prefix") if not f.is_hidden]
+        _prefix_fields = [f for f in CustomField.table_fields("prefix") if not f.is_hidden]
     return _prefix_fields
 
 
@@ -263,13 +263,13 @@ class GPrefixNode(PrefixNode):
             GPrefixNode(self.app, p, self.vrfs)
             for p in Prefix.objects.raw(
                 """
-                SELECT * FROM ip_prefix p
+                SELECT * FROM prefix p
                 WHERE
                         vrf_id = ANY (%s::integer[])
                     AND prefix << %s
                     AND NOT EXISTS (
                         SELECT id
-                        FROM ip_prefix
+                        FROM prefix
                         WHERE
                             vrf_id = ANY (%s::integer[])
                             AND prefix << %s
@@ -294,7 +294,7 @@ class ReportOverviewApplication(ReportApplication):
         c.execute(
             """
             SELECT prefix_id, COUNT(*)
-            FROM ip_address
+            FROM ipaddress
             GROUP BY 1
             """
         )
@@ -309,7 +309,7 @@ class ReportOverviewApplication(ReportApplication):
         c.execute(
             """
             SELECT parent_id, COUNT(*)
-            FROM ip_prefix
+            FROM prefix
             GROUP BY 1
             """
         )

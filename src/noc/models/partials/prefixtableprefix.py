@@ -28,7 +28,7 @@ class PrefixTablePrefix(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_prefixtableprefix"
+        db_table = "prefixtableprefix"
         unique_together = [("table", "afi", "prefix")]
         ordering = ["table", "afi", "prefix"]
 

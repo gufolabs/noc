@@ -57,7 +57,7 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, Labe
     """
 
     class Meta:
-        db_table = "sa_authprofile"
+        db_table = "authprofile"
         app_label = "sa"
         ordering = ["name"]
 

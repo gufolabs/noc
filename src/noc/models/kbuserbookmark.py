@@ -27,7 +27,7 @@ class KBUserBookmark(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbuserbookmark"
+        db_table = "kbuserbookmark"
         unique_together = [("user", "kb_entry")]
 
     _model_id = "kb.KBUserBookmark"

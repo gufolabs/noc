@@ -50,7 +50,7 @@ def start_maintenance(maintenance_id) -> None:
         ECtxItem(id=m.escalate_managed_object.id, tt_id=m.escalate_managed_object.tt_system_id)
     ]
     SQL = f"""SELECT id, name, tt_system_id
-        FROM sa_managedobject
+        FROM managedobject
         WHERE affected_maintenances @> '{{"{maintenance_id!s}": {{}}}}';"""
     for mo in ManagedObject.objects.raw(SQL):
         logger.info("[%s] Appending object %s to TT", maintenance_id, mo)

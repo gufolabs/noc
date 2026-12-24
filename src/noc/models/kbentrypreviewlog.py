@@ -28,7 +28,7 @@ class KBEntryPreviewLog(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbentrypreviewlog"
+        db_table = "kbentrypreviewlog"
 
     _model_id = "kb.KBEntryPreviewLog"
 

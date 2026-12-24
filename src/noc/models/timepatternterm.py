@@ -34,7 +34,7 @@ class TimePatternTerm(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_timepatternterm"
+        db_table = "timepatternterm"
         app_label = "main"
         unique_together = [("time_pattern", "term")]
 

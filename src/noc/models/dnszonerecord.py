@@ -42,7 +42,7 @@ class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "dns_dnszonerecord"
+        db_table = "dnszonerecord"
         app_label = "dns"
 
     _model_id = "dns.DNSZoneRecord"

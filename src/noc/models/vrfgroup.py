@@ -32,7 +32,7 @@ class VRFGroup(ModelIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "ip_vrfgroup"
+        db_table = "vrfgroup"
         app_label = "ip"
         ordering = ["name"]
 

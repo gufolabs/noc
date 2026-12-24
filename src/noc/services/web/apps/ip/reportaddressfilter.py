@@ -38,7 +38,7 @@ class ReportFilterApplication(SimpleReport):
             name = forms.CharField(label=t("label-name"), required=False)
             prefix = forms.CharField(label=t("label-prefix"), required=False)
 
-        self.customize_form(RForm, "ip_address", search=True)
+        self.customize_form(RForm, "ipaddress", search=True)
         return RForm
 
     def get_data(self, request: HttpRequest, **kwargs):
@@ -81,7 +81,7 @@ class ReportFilterApplication(SimpleReport):
             t("header-state"),
             t("header-fqdn"),
         ]
-        cf = CustomField.table_fields("ip_address")
+        cf = CustomField.table_fields("ipaddress")
         for f in cf:
             if f.type == "bool":
                 columns.append(TableColumn(f.label, format="bool"))

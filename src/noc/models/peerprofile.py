@@ -48,7 +48,7 @@ class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_peerprofile"
+        db_table = "peerprofile"
         app_label = "peer"
 
     _model_id = "peer.PeerProfile"

@@ -43,7 +43,7 @@ class CommandSnippet(ModelIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "sa_commandsnippet"
+        db_table = "commandsnippet"
         app_label = "sa"
         ordering = ["name"]
 

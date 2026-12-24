@@ -16,8 +16,8 @@ class ReportIPUsageApplication(SimpleReport):
 
     QUERY = """
     SELECT v.name, v.rd, p.afi, p.prefix, p.description, COUNT(*)
-    FROM ip_vrf v JOIN ip_prefix p ON (v.id = p.vrf_id)
-        JOIN ip_address a ON (p.id = a.prefix_id)
+    FROM vrf v JOIN prefix p ON (v.id = p.vrf_id)
+        JOIN ipaddress a ON (p.id = a.prefix_id)
     GROUP BY 1, 2, 3, 4, 5 ORDER BY 1, 2, 3, 4"""
 
     def get_data(self, **kwargs):

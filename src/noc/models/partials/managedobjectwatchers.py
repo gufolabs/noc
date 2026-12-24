@@ -41,7 +41,7 @@ class ManagedObjectWatchers(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_managedobjectwatchers"
+        db_table = "managedobjectwatchers"
         app_label = "sa"
         # For Maintenance
         unique_together = [("managed_object", "effect", "key", "remote_system")]
@@ -129,7 +129,7 @@ class ManagedObjectWatchers(ModelIdMixin, NOCModel):
         execute_values(
             cursor,
             """
-            INSERT INTO sa_managedobjectwatchers as ow
+            INSERT INTO managedobjectwatchers as ow
             (managed_object_id, effect, key, once, wait_avail, after, args, remote_system) VALUES %s
             ON CONFLICT ON CONSTRAINT sa_managedobjectwatchers_uniques DO UPDATE
             SET once=EXCLUDED.once, wait_avail=EXCLUDED.wait_avail, after=EXCLUDED.after,
