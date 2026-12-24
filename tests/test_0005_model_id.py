@@ -40,17 +40,15 @@ def _import_model_modules() -> None:
     """Import every model module.
 
     The registry resolves lazily, so every module of the flat
-    noc.models package (and the noc.bi.models ClickHouse models,
-    which stay in the bi app) is imported from the filesystem.
+    noc.models package is imported from the filesystem. The ch/
+    subpackage (ClickHouse models, a different ORM, no _model_id)
+    is out of scope; the former noc.bi.models dashboard documents
+    now live at the package top level and are covered by the scan.
     """
     noc_root = Path(noc.__file__).parent
-    for models_dir, pkg in (
-        (noc_root / "models", "noc.models"),
-        (noc_root / "bi" / "models", "noc.bi.models"),
-    ):
-        for module in sorted(models_dir.glob("*.py")):
-            if module.name != "__init__.py":
-                importlib.import_module(f"{pkg}.{module.stem}")
+    for module in sorted((noc_root / "models").glob("*.py")):
+        if module.name != "__init__.py":
+            importlib.import_module(f"noc.models.{module.stem}")
 
 
 def _mongo_documents() -> list[type]:

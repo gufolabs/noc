@@ -9,6 +9,7 @@ Three tiers:
 - **Top-level modules** — one module per DB model (`NOCModel` / mongoengine `Document`).
 - **`partials/`** — embedded partials: `EmbeddedDocument` classes, modules fully absorbed into them, and **auxiliary concrete models** — DB models attached to a main model (e.g. `partials/prefixtableprefix.py` next to `prefixtable.py`).
 - **`types/`** — non-persistent type classes: Pydantic models, dataclasses, enums, and value objects extracted from model modules.
+- **`ch/`** — ClickHouse model modules (`noc.core.clickhouse.model.Model`), discovered by `noc.core.clickhouse.loader.ModelLoader` (`base_path = ("models", "ch")`). A separate ORM world (CH tables, not DB records): these modules are **not** indexed by the flat model registry. In-package imports to top-level models are relative (`from ..useraccess import UserAccess`), same convention as `partials/`/`types/`.
 
 `partials/` and `types/` are **leaves**: they must not import top-level model modules (that would create import cycles). They may import `core/` modules, each other, and each other's submodules.
 
@@ -85,7 +86,7 @@ The model registry is **self-populating** (no hand-maintained `_MODELS` dict):
 ## Out of Scope
 
 - **Framework dataclass definitions live in `noc/core/models/`** (`cfgmetrics`, `cfgactions`, `cfgactioncommands`, `cfginteractions`, `escalationpolicy`, `inputsources`, `problem`, `sensorprotos`, `serviceinstanceconfig`, `servicestatus`, `valuetype`). They are configuration/data types, not models: do not move them into this package or its subpackages.
-- **ClickHouse models stay in `noc/bi/models/`.** `noc.core.clickhouse.loader.ModelLoader` hardcodes `base_path = ("bi", "models")`; moving CH models here breaks `migrate-ch` until the loader is re-pointed.
+- **ClickHouse models live in the `ch/` subpackage** of this package (see above). Their `NestedModel` sub-structures stay in the CH module file (a CH nested field shape, not a registry model). Custom CH model overrides go to `custom/models/ch/<stem>.py`.
 - `models/__init__.py` carries the `# TESTS: ALLOW_NON_EMPTY_INIT` marker (lazy loading and utilities). `partials/__init__.py` and `types/__init__.py` must remain empty.
 
 ## Validation

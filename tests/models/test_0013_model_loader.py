@@ -100,8 +100,9 @@ def test_registry_stem_convention() -> None:
     """Module stem == cls.lower() for every registry model."""
     for model_id, model in models_by_id().items():
         module = model.__module__
-        if not module.startswith("noc.models."):
-            continue  # BI dashboard models (static _EXTRA_MODELS)
+        assert module.startswith("noc.models."), (
+            f"{model_id}: {module!r} is not in the flat package"
+        )
         stem = module.rsplit(".", 1)[1]
         expected = _STEM_EXCEPTIONS.get(model_id, model.__name__.lower())
         assert stem == expected, f"{model_id}: module stem {stem!r} != {expected!r}"

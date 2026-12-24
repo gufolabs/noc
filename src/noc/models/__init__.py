@@ -55,14 +55,6 @@ def is_document(obj: DB_MODEL_INSTANCE | DB_MODEL_TYPE) -> bool:
     return getattr(obj, "_is_document", False)
 
 
-# The ClickHouse dashboard models still live in noc.bi.models until
-# the CH-models migration stage; they are merged into the registry
-# from this static map
-_EXTRA_MODELS: dict[str, str] = {
-    "bi.Dashboard": "noc.bi.models.dashboard.Dashboard",
-    "bi.DashboardLayout": "noc.bi.models.dashboardlayout.DashboardLayout",
-}
-
 # Flat model package (per-stem custom shadowing, same convention as
 # migrations) plus the concrete partial models
 _MODEL_BASES = [
@@ -89,12 +81,6 @@ _FTS_MODELS: list[str] | None = None
 _RESOURCE_MODELS: dict[str, str] | None = None
 
 
-def _resolve_extra(model_id: str) -> DB_MODEL_TYPE:
-    """Resolve a static extra registry entry (module path)."""
-    mod_name, cls_name = _EXTRA_MODELS[model_id].rsplit(".", 1)
-    return getattr(importlib.import_module(mod_name), cls_name)
-
-
 def _resolve_model_direct(model_id: str) -> DB_MODEL_TYPE | None:
     """
     Import the defining module of a model id directly (no scan).
@@ -109,8 +95,6 @@ def _resolve_model_direct(model_id: str) -> DB_MODEL_TYPE | None:
     Returns:
         The model class, or None if it cannot be resolved.
     """
-    if model_id in _EXTRA_MODELS:
-        return _resolve_extra(model_id)
     _, _, cls_name = model_id.rpartition(".")
     stem = _STEM_EXCEPTIONS.get(model_id, cls_name.lower())
     for base in _MODEL_BASES:
@@ -160,8 +144,6 @@ def models_by_id() -> dict[str, DB_MODEL_TYPE]:
                 prefix = cast("type[ResourceMixin]", model).resource_prefix
                 if prefix is not None:
                     resource[prefix] = model_id
-        for model_id in _EXTRA_MODELS:
-            registry[model_id] = _resolve_extra(model_id)
     finally:
         _BUILDING = None
     _FTS_MODELS = fts
