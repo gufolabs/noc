@@ -36,8 +36,8 @@ class PrefixBookmark(ModelIdMixin, NOCModel):
 
     _model_id = "ip.PrefixBookmark"
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    prefix = models.ForeignKey(Prefix, on_delete=models.CASCADE)
+    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
+    prefix: Prefix = models.ForeignKey(Prefix, on_delete=models.CASCADE)
 
     def __str__(self):
         return f"Bookmark at {self.prefix} for {self.user.username}"

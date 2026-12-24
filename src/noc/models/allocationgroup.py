@@ -39,7 +39,7 @@ class AllocationGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

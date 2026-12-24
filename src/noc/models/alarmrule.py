@@ -91,7 +91,7 @@ class AlarmRule(
     )
     clear_after_delay = IntField(min_value=0, default=0)
     # checks
-    alarm_class = PlainReferenceField(AlarmClass, required=False)
+    alarm_class: AlarmClass | None = PlainReferenceField(AlarmClass, required=False)
     stop_processing = BooleanField(default=False)
 
     DEFAULT_AC_NAME = "Group"

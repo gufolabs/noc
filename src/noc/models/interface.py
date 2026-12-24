@@ -115,7 +115,7 @@ class Interface(
     description = StringField(required=False)
     ifindex = IntField(required=False)
     mac = StringField(required=False)
-    aggregated_interface = PlainReferenceField("self", required=False)
+    aggregated_interface: Interface | None = PlainReferenceField("self", required=False)
     enabled_protocols = ListField(
         StringField(choices=[(x, x) for x in INTERFACE_PROTOCOLS]), default=[]
     )
@@ -124,8 +124,8 @@ class Interface(
     )
     # profile locked on manual user change
     profile_locked = BooleanField(required=False, default=False)
-    project = ForeignKeyField(Project)
-    state = PlainReferenceField(State)
+    project: Project | None = ForeignKeyField(Project)
+    state: State | None = PlainReferenceField(State)
     # Current status
     admin_status = BooleanField(required=False)
     oper_status = BooleanField(required=False)
@@ -137,7 +137,7 @@ class Interface(
     # Interface hints: uplink, uni, nni
     hints = ListField(StringField(required=False))
     # Coverage
-    coverage = PlainReferenceField(Coverage)
+    coverage: Coverage | None = PlainReferenceField(Coverage)
     technologies = ListField(StringField())
     # External NRI interface name
     nri_name = StringField()

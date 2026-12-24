@@ -64,7 +64,7 @@ class SLAProfile(
     workflow: Workflow = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "sla.SLAProfile")
     )
-    style = ForeignKeyField(Style, required=False)
+    style: Style | None = ForeignKeyField(Style, required=False)
     # Provisioning
     provisioning_policy: str = StringField(
         choices=[("D", "Disable"), ("E", "Enable"), ("M", "Manual"), ("A", "Add Only")],

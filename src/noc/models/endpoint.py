@@ -55,7 +55,7 @@ class Endpoint(ModelIdMixin, Document):
         "indexes": ["root_resource"],
     }
     _model_id = "inv.Endpoint"
-    channel = PlainReferenceField(Channel, required=True)
+    channel: Channel = PlainReferenceField(Channel, required=True)
     resource = StringField(unique=True)
     root_resource = StringField()
     is_root = BooleanField()

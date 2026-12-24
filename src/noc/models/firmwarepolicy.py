@@ -59,10 +59,10 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     _model_id = "inv.FirmwarePolicy"
     enable_setting: ClassVar[str | None] = "enable_firmwarepolicy"
     # Platform (Matched with get_version)
-    platform = PlainReferenceField(Platform, required=False)
+    platform: Platform | None = PlainReferenceField(Platform, required=False)
     description = StringField()
     condition = StringField(choices=["<", "<=", ">=", ">", "="], default="=")
-    firmware = PlainReferenceField(Firmware, required=True)
+    firmware: Firmware = PlainReferenceField(Firmware, required=True)
     status = StringField(
         choices=[
             (FS_RECOMMENDED, "Recommended"),

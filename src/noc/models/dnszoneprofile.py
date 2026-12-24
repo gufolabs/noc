@@ -60,7 +60,7 @@ class DNSZoneProfile(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     zone_retry = models.IntegerField(default=900)
     zone_expire = models.IntegerField(default=86400)
     zone_ttl = models.IntegerField(default=3600)
-    notification_group = models.ForeignKey(
+    notification_group: NotificationGroup | None = models.ForeignKey(
         NotificationGroup,
         null=True,
         blank=True,

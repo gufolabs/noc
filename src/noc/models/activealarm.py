@@ -145,7 +145,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     watchers = EmbeddedDocumentListField(WatchItem)
     custom_subject = StringField(required=False)
     custom_object = StringField(required=False)
-    custom_style = ForeignKeyField(Style, required=False)
+    custom_style: Style | None = ForeignKeyField(Style, required=False)
     reopens = IntField(required=False)
     # RCA
     # Reference to root cause (Active Alarm or Archived Alarm instance)
@@ -187,7 +187,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem, required=False)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem, required=False)
     # Object id in remote system
     remote_id = StringField(required=False)
     if HAS_FGALARMS:

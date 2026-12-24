@@ -19,7 +19,7 @@ from collections.abc import Iterable
 from contextlib import suppress
 from itertools import chain
 from threading import Lock
-from typing import Any, ClassVar, Self
+from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 # Third-party modules
 import cachetools
@@ -164,6 +164,9 @@ from .types.objectuplinks import ObjectUplinks  # noqa: F401
 from .types.scriptsproxy import ScriptsProxy  # noqa: F401
 from .user import User
 from .vendor import Vendor
+
+if TYPE_CHECKING:  # for annotations
+    from .cpe import CPE
 
 # Increase whenever new field added or removed
 MANAGEDOBJECT_CACHE_VERSION = 56
@@ -336,7 +339,7 @@ class ManagedObject(
     )
     segment: NetworkSegment = DocumentReferenceField(NetworkSegment, null=False, blank=False)
     pool: Pool = DocumentReferenceField(Pool, null=False, blank=False)
-    project = CachedForeignKey(Project, on_delete=CASCADE, null=True, blank=True)
+    project: Project | None = CachedForeignKey(Project, on_delete=CASCADE, null=True, blank=True)
     # Workflow
     state: State = DocumentReferenceField(State, null=True, blank=True)
     # Last state change
@@ -350,7 +353,7 @@ class ManagedObject(
     # Last state change
     watcher_wait_ts = DateTimeField(null=True, blank=True)
     # Optional pool to route FM events
-    fm_pool = DocumentReferenceField(Pool, null=True, blank=True)
+    fm_pool: Pool | None = DocumentReferenceField(Pool, null=True, blank=True)
     profile: Profile = DocumentReferenceField(
         Profile,
         null=False,
@@ -428,18 +431,18 @@ class ManagedObject(
         blank=False,
         default="P",
     )
-    l2_domain = DocumentReferenceField(L2Domain, null=True, blank=True)
+    l2_domain: L2Domain | None = DocumentReferenceField(L2Domain, null=True, blank=True)
     # CM
     config = GridVCSField("config")
     # Default VRF
-    vrf = ForeignKey("ip.VRF", blank=True, null=True, on_delete=CASCADE)
+    vrf: VRF | None = ForeignKey("ip.VRF", blank=True, null=True, on_delete=CASCADE)
     # Reference to CPE
-    cpe_id = DocumentReferenceField("inv.CPE", null=True, blank=True)
+    cpe_id: CPE | None = DocumentReferenceField("inv.CPE", null=True, blank=True)
     # Reference to controller, when object is CPE
     controller: ManagedObject = ForeignKey("self", blank=True, null=True, on_delete=CASCADE)
     # Stencils
-    glyph = DocumentReferenceField(Glyph, null=True, blank=True)
-    shape_overlay_glyph = DocumentReferenceField(Glyph, null=True, blank=True)
+    glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
+    shape_overlay_glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
     shape_overlay_position = CharField(
         max_length=2,
         choices=[(x.value, x.value) for x in ShapeOverlayPosition],
@@ -453,7 +456,9 @@ class ManagedObject(
         blank=True,
     )
     shape_title_template = CharField(max_length=256, blank=True, null=True)
-    time_pattern = ForeignKey(TimePattern, null=True, blank=True, on_delete=SET_NULL)
+    time_pattern: TimePattern | None = ForeignKey(
+        TimePattern, null=True, blank=True, on_delete=SET_NULL
+    )
     # Config processing handlers
     config_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
     config_diff_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
@@ -467,7 +472,7 @@ class ManagedObject(
     software_image = CharField(max_length=255, null=True, blank=True)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     mappings: list[MappingItem] | None = PydanticField(
         schema=MappingItems,
         blank=True,

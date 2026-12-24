@@ -33,7 +33,7 @@ class CustomFieldEnumValue(ModelIdMixin, NOCModel):
 
     _model_id = "main.CustomFieldEnumValue"
 
-    enum_group = models.ForeignKey(
+    enum_group: CustomFieldEnumGroup = models.ForeignKey(
         CustomFieldEnumGroup,
         related_name="enumvalue_set",
         on_delete=models.CASCADE,

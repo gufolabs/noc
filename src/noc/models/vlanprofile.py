@@ -60,8 +60,8 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
     name = StringField(unique=True, required=True)
     description = StringField()
     # VLAN workflow
-    workflow = PlainReferenceField(Workflow, required=True)
-    style = ForeignKeyField(Style)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
+    style: Style | None = ForeignKeyField(Style)
     role: VLANRole | None = EnumField(VLANRole, required=False)
     provisioning_policy: str = StringField(
         choices=[
@@ -78,7 +78,7 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

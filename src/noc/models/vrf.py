@@ -89,7 +89,9 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
 
     name = models.CharField(unique=True, max_length=64)
     profile: VPNProfile = DocumentReferenceField(VPNProfile)
-    vrf_group = models.ForeignKey(VRFGroup, null=True, blank=True, on_delete=models.CASCADE)
+    vrf_group: VRFGroup | None = models.ForeignKey(
+        VRFGroup, null=True, blank=True, on_delete=models.CASCADE
+    )
     rd = models.CharField(
         max_length=21,
         validators=[check_rd],
@@ -100,7 +102,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     vpn_id = models.CharField(max_length=15, unique=True)
     afi_ipv4 = models.BooleanField(default=True)
     afi_ipv6 = models.BooleanField(default=False)
-    project = models.ForeignKey(
+    project: Project | None = models.ForeignKey(
         Project,
         null=True,
         blank=True,
@@ -114,7 +116,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     effective_labels = ArrayField(
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
-    state = DocumentReferenceField(State, null=True, blank=True)
+    state: State | None = DocumentReferenceField(State, null=True, blank=True)
     allocated_till = models.DateField(
         null=True,
         blank=True,
@@ -135,7 +137,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     # Timestamp of first discovery
     first_discovered = models.DateTimeField(null=True, blank=True)
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

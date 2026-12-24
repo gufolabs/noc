@@ -31,8 +31,8 @@ class PhoneNumberProfile(ModelIdMixin, DocumentByIdMixin, Document):
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    style = ForeignKeyField(Style)
-    workflow = PlainReferenceField(Workflow)
+    style: Style | None = ForeignKeyField(Style)
+    workflow: Workflow | None = PlainReferenceField(Workflow)
 
     def __str__(self):
         return self.name

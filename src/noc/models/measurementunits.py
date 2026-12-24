@@ -66,7 +66,7 @@ class MeasurementUnits(
     # Addressable code
     code = StringField(unique=True, required=True)
     # Base unit, for alternate ones
-    base_unit = PlainReferenceField("self", null=True)
+    base_unit: MeasurementUnits | None = PlainReferenceField("self", null=True)
     # Optional description
     description = StringField()
     # Short label

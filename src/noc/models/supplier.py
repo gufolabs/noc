@@ -51,12 +51,12 @@ class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, L
     name = StringField()
     description = StringField()
     is_affilated = BooleanField(default=False)
-    profile = PlainReferenceField(SupplierProfile)
-    state = PlainReferenceField(State)
-    project = ForeignKeyField(Project)
+    profile: SupplierProfile | None = PlainReferenceField(SupplierProfile)
+    state: State | None = PlainReferenceField(State)
+    project: Project | None = ForeignKeyField(Project)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # Labels

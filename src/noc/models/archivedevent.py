@@ -37,8 +37,8 @@ class ArchivedEvent(ModelIdMixin, Document):
     status = "S"
 
     timestamp = DateTimeField(required=True)
-    managed_object = ForeignKeyField(ManagedObject, required=True)
-    event_class = PlainReferenceField(EventClass, required=True)
+    managed_object: ManagedObject = ForeignKeyField(ManagedObject, required=True)
+    event_class: EventClass = PlainReferenceField(EventClass, required=True)
     start_timestamp = DateTimeField(required=True)
     repeats = IntField(required=True)
     raw_vars = RawDictField()

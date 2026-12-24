@@ -48,12 +48,12 @@ class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, La
     _model_id = "inv.Channel"
 
     name = StringField(unique=True, required=True)
-    parent = PlainReferenceField("self", allow_blank=True)
-    tech_domain = PlainReferenceField(TechDomain)
+    parent: Channel | None = PlainReferenceField("self", allow_blank=True)
+    tech_domain: TechDomain | None = PlainReferenceField(TechDomain)
     description = StringField()
-    project = ForeignKeyField(Project)
-    supplier = PlainReferenceField(Supplier)
-    subscriber = PlainReferenceField(Subscriber)
+    project: Project | None = ForeignKeyField(Project)
+    supplier: Supplier | None = PlainReferenceField(Supplier)
+    subscriber: Subscriber | None = PlainReferenceField(Subscriber)
     kind = StringField(choices=[x.value for x in ChannelKind])
     topology = StringField(choices=[x.value for x in ChannelTopology])
     discriminator = StringField(required=False)
@@ -65,7 +65,7 @@ class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, La
     controller = StringField(required=False)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

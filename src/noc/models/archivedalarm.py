@@ -72,8 +72,8 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
 
     timestamp = DateTimeField(required=True)
     clear_timestamp = DateTimeField(required=True)
-    managed_object = ForeignKeyField(ManagedObject)
-    alarm_class = PlainReferenceField(AlarmClass)
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
+    alarm_class: AlarmClass | None = PlainReferenceField(AlarmClass)
     severity = IntField(required=True)
     vars = DictField()
     log = EmbeddedDocumentListField(AlarmLog)
@@ -129,7 +129,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem, required=False)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem, required=False)
     # Object id in remote system
     remote_id = StringField(required=False)
     if HAS_FGALARMS:

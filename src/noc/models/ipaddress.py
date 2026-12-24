@@ -81,7 +81,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     _model_id = "ip.Address"
     enable_setting: ClassVar[str | None] = "enable_ipaddress"
 
-    prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
+    prefix: Prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
     vrf: VRF = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
     afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
     address: str = INETField()
@@ -93,7 +93,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         null=True,
         blank=True,
     )
-    project = models.ForeignKey(
+    project: Project | None = models.ForeignKey(
         Project,
         on_delete=models.SET_NULL,
         null=True,
@@ -102,7 +102,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     )
     mac = MACField(null=True, blank=True)
     auto_update_mac = models.BooleanField(default=False)
-    managed_object = models.ForeignKey(
+    managed_object: ManagedObject | None = models.ForeignKey(
         ManagedObject,
         null=True,
         blank=True,
@@ -117,7 +117,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
     tt = models.IntegerField(blank=True, null=True)
-    state = DocumentReferenceField(State, null=True, blank=True)
+    state: State | None = DocumentReferenceField(State, null=True, blank=True)
     allocated_till = models.DateField(
         null=True,
         blank=True,
@@ -126,7 +126,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         null=True,
         blank=True,
     )
-    ipv6_transition = models.OneToOneField(
+    ipv6_transition: IPAddress | None = models.OneToOneField(
         "self",
         related_name="ipv4_transition",
         null=True,
@@ -156,7 +156,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     # Timestamp of first discovery
     first_discovered = models.DateTimeField(null=True, blank=True)
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

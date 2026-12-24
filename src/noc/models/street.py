@@ -44,7 +44,7 @@ class Street(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "auto_create_index": False,
         "indexes": ["parent", "data", "remote_id"],
     }
-    parent = PlainReferenceField(Division)
+    parent: Division | None = PlainReferenceField(Division)
     # Normalized name
     name = StringField()
     # street/town/city, etc

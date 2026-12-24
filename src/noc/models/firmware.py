@@ -63,8 +63,8 @@ class Firmware(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
 
     # Global ID
     uuid = UUIDField(binary=True)
-    profile = PlainReferenceField(Profile)
-    vendor = PlainReferenceField(Vendor)
+    profile: Profile | None = PlainReferenceField(Profile)
+    vendor: Vendor | None = PlainReferenceField(Vendor)
     version = StringField()
     description = StringField()
     download_url = StringField()

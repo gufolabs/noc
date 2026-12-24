@@ -72,19 +72,21 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    workflow = PlainReferenceField(
+    workflow: Workflow | None = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "inv.CPE")
     )
-    style = ForeignKeyField(Style)
+    style: Style | None = ForeignKeyField(Style)
     # Stencils
-    glyph = PlainReferenceField(Glyph, required=False, null=True)
+    glyph: Glyph | None = PlainReferenceField(Glyph, required=False, null=True)
     shape_title_template = StringField(max_length=256, required=False, null=True)
     # Sync CPE with Inventory Object
     sync_asset = BooleanField(default=False)
     # Sync CPE with ManagedObject
     sync_managedobject = BooleanField(default=False)
-    object_profile = ForeignKeyField(ManagedObjectProfile, required=False)
-    object_pool = PlainReferenceField(Pool, required=False)
+    object_profile: ManagedObjectProfile | None = ForeignKeyField(
+        ManagedObjectProfile, required=False
+    )
+    object_pool: Pool | None = PlainReferenceField(Pool, required=False)
     # Sync CPE status
     cpe_status_discovery = StringField(choices=[("E", "Enable"), ("D", "Disable")], default="E")
     # Metrics

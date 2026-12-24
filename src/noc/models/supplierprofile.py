@@ -36,14 +36,14 @@ class SupplierProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    workflow = PlainReferenceField(Workflow)
-    style = ForeignKeyField(Style, required=False)
+    workflow: Workflow | None = PlainReferenceField(Workflow)
+    style: Style | None = ForeignKeyField(Style, required=False)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

@@ -117,7 +117,7 @@ class MetricType(
     # Text description
     description = StringField(required=False)
     # Measurement units
-    units = PlainReferenceField(
+    units: MeasurementUnits | None = PlainReferenceField(
         MeasurementUnits, default=MeasurementUnits.get_default_measurement_units
     )
     # Scale
@@ -133,7 +133,7 @@ class MetricType(
     # Remote Mappings
     collector_mappings = EmbeddedDocumentListField(CollectorMappingItem)
     # Optional required capability
-    required_capability = PlainReferenceField(Capability)
+    required_capability: Capability | None = PlainReferenceField(Capability)
     _field_cache = cachetools.TTLCache(maxsize=200, ttl=300)
 
     def __str__(self):

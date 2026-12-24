@@ -25,13 +25,13 @@ class CoveredBuilding(ModelIdMixin, Document):
         "indexes": ["building", "coverage"],
     }
     _model_id = "inv.CoveredBuilding"
-    coverage = PlainReferenceField(Coverage)
+    coverage: Coverage | None = PlainReferenceField(Coverage)
     # Coverage preference.
     # The more is the better
     # Zero means coverage is explicitly disabled for ordering
     preference = IntField(default=100)
 
-    building = PlainReferenceField(Building)
+    building: Building | None = PlainReferenceField(Building)
     entrance = StringField(required=False)
     # Covered homes
     homes = IntField()

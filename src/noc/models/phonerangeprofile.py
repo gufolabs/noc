@@ -31,12 +31,12 @@ class PhoneRangeProfile(ModelIdMixin, DocumentByIdMixin, Document):
     name = StringField(unique=True, required=True)
     description = StringField()
     # Default phone number profile
-    default_number_profile = PlainReferenceField(PhoneNumberProfile)
+    default_number_profile: PhoneNumberProfile | None = PlainReferenceField(PhoneNumberProfile)
     # Cooldown time in days
     # Time when number will be automatically transferred from C to F state
     cooldown = IntField(default=30)
-    style = ForeignKeyField(Style)
-    workflow = PlainReferenceField(Workflow)
+    style: Style | None = ForeignKeyField(Style)
+    workflow: Workflow | None = PlainReferenceField(Workflow)
 
     def __str__(self):
         return self.name

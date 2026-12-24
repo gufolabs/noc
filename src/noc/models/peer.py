@@ -12,7 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -46,6 +46,9 @@ from .peeringpoint import PeeringPoint
 from .peerprofile import PeerProfile
 from .project import Project
 from .state import State
+
+if TYPE_CHECKING:  # for annotations
+    from .managedobject import ManagedObject
 
 logger = logging.getLogger(__name__)
 
@@ -99,14 +102,14 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         on_delete=CASCADE,
         default=PeerProfile.get_default_profile,
     )
-    project = ForeignKey(
+    project: Project | None = ForeignKey(
         Project,
         null=True,
         blank=True,
         related_name="peer_set",
         on_delete=CASCADE,
     )
-    managed_object = ForeignKey(
+    managed_object: ManagedObject | None = ForeignKey(
         "sa.ManagedObject",
         null=True,
         blank=True,

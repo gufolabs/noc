@@ -50,7 +50,7 @@ class Division(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     }
     # Division type
     type = StringField(default="A", choices=[("A", "Administrative")])
-    parent = PlainReferenceField("self")
+    parent: Division | None = PlainReferenceField("self")
     # Normalized name
     name = StringField()
     # street/town/city, etc

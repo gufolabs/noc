@@ -71,7 +71,7 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     workflow: Workflow = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "inv.Sensor")
     )
-    style = ForeignKeyField(Style)
+    style: Style | None = ForeignKeyField(Style)
     enable_collect = BooleanField(default=False)
     collect_interval = IntField(default=60)
     # PM Integration

@@ -27,7 +27,7 @@ class MIBData(ModelIdMixin, Document):
         "indexes": ["name", "mib", "aliases"],
     }
     _model_id = "fm.MIBData"
-    mib = PlainReferenceField(MIB)
+    mib: MIB | None = PlainReferenceField(MIB)
     oid = StringField(required=True, unique=True)
     name = StringField(required=True)
     description = StringField(required=False)

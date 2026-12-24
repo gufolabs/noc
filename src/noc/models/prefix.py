@@ -92,7 +92,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
     _model_id = "ip.Prefix"
     enable_setting: ClassVar[str | None] = "enable_ipprefix"
 
-    parent = models.ForeignKey(
+    parent: Prefix | None = models.ForeignKey(
         "self",
         related_name="children_set",
         null=True,
@@ -138,7 +138,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         null=True,
         blank=True,
     )
-    ipv6_transition = models.OneToOneField(
+    ipv6_transition: Prefix | None = models.OneToOneField(
         "self",
         related_name="ipv4_transition",
         null=True,
@@ -185,7 +185,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
     # Timestamp of first discovery
     first_discovered = models.DateTimeField(null=True, blank=True)
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

@@ -123,14 +123,16 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     # Group | Name
     name = StringField()
     technology: Technology = PlainReferenceField(Technology)
-    parent = PlainReferenceField("inv.ResourceGroup", validation=check_rg_parent)
+    parent: ResourceGroup | None = PlainReferenceField(
+        "inv.ResourceGroup", validation=check_rg_parent
+    )
     description = StringField()
     dynamic_service_labels = EmbeddedDocumentListField(MatchLabels)
     dynamic_client_labels = EmbeddedDocumentListField(MatchLabels)
     # @todo: FM integration
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # Labels

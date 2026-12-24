@@ -33,7 +33,7 @@ class Escalation(ModelIdMixin, Document):
         "indexes": ["items.alarm", "close_timestamp", "items.0.alarm"],
     }
     _model_id = "fm.Escalation"
-    profile = PlainReferenceField(EscalationProfile)
+    profile: EscalationProfile | None = PlainReferenceField(EscalationProfile)
     timestamp = DateTimeField()
     close_timestamp = DateTimeField()
     # tt_system = PlainReferenceField(TTSystem)

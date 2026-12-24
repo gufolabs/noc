@@ -48,14 +48,14 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
     _model_id = "phone.PhoneNumber"
 
     number = StringField()
-    profile = PlainReferenceField(PhoneNumberProfile)
-    state = PlainReferenceField(State)
-    dialplan = PlainReferenceField(DialPlan)
-    phone_range = PlainReferenceField(PhoneRange)
-    category = PlainReferenceField(NumberCategory)
+    profile: PhoneNumberProfile | None = PlainReferenceField(PhoneNumberProfile)
+    state: State | None = PlainReferenceField(State)
+    dialplan: DialPlan | None = PlainReferenceField(DialPlan)
+    phone_range: PhoneRange | None = PlainReferenceField(PhoneRange)
+    category: NumberCategory | None = PlainReferenceField(NumberCategory)
     description = StringField()
-    service = PlainReferenceField(Service)
-    project = ForeignKeyField(Project)
+    service: Service | None = PlainReferenceField(Service)
+    project: Project | None = ForeignKeyField(Project)
     protocol = StringField(
         default="SIP",
         choices=[
@@ -72,7 +72,7 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
     allocated_till = DateTimeField()
     # Last state change
     changed = DateTimeField()
-    administrative_domain = ForeignKeyField(AdministrativeDomain)
+    administrative_domain: AdministrativeDomain | None = ForeignKeyField(AdministrativeDomain)
     # Resource groups
     static_service_groups = ListField(ObjectIdField())
     effective_service_groups = ListField(ObjectIdField())

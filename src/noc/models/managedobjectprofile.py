@@ -193,7 +193,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(blank=True, null=True)
     level = models.IntegerField(default=25)
-    style = models.ForeignKey(Style, blank=True, null=True, on_delete=models.CASCADE)
+    style: Style | None = models.ForeignKey(Style, blank=True, null=True, on_delete=models.CASCADE)
     # Workflow
     workflow: Workflow = DocumentReferenceField(
         Workflow,
@@ -202,8 +202,8 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default=partial(Workflow.get_default_workflow, "sa.ManagedObjectProfile"),
     )
     # Stencils
-    glyph = DocumentReferenceField(Glyph, null=True, blank=True)
-    shape_overlay_glyph = DocumentReferenceField(Glyph, null=True, blank=True)
+    glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
+    shape_overlay_glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
     shape_overlay_position = models.CharField(
         max_length=2,
         choices=[(x.value, x.value) for x in ShapeOverlayPosition],
@@ -231,7 +231,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default="D",
     )
     # Name to address resolver. socket.gethostbyname by default
-    resolver_handler = DocumentReferenceField(Handler, null=True, blank=True)
+    resolver_handler: Handler | None = DocumentReferenceField(Handler, null=True, blank=True)
     # @todo: Name validation function
     # FM settings
     enable_ping = models.BooleanField(default=True)
@@ -391,7 +391,9 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         choices=[("I", "Interface Profile"), ("A", "All")],
         default="A",
     )
-    mac_collect_vlanfilter = DocumentReferenceField(VLANFilter, null=True, blank=True)
+    mac_collect_vlanfilter: VLANFilter | None = DocumentReferenceField(
+        VLANFilter, null=True, blank=True
+    )
     # Collect metrics
     enable_metrics = models.BooleanField(default=False)
     # Enable Alarms
@@ -413,7 +415,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     periodic_discovery_peerstatus_interval = models.IntegerField(default=0)
     clear_links_on_platform_change = models.BooleanField(default=False)
     clear_links_on_serial_change = models.BooleanField(default=False)
-    hk_handler = DocumentReferenceField(Handler, null=True, blank=True)
+    hk_handler: Handler | None = DocumentReferenceField(Handler, null=True, blank=True)
     access_preference = models.CharField(
         max_length=8,
         choices=[("S", "SNMP Only"), ("C", "CLI Only"), ("SC", "SNMP, CLI"), ("CS", "CLI, SNMP")],
@@ -455,7 +457,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     enable_interface_autocreation = models.BooleanField(default=False)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
     # Caps discovery settings
@@ -533,19 +535,39 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default="D",
     )
     # VPN discovery profiles
-    vpn_profile_interface = DocumentReferenceField(VPNProfile, null=True, blank=True)
-    vpn_profile_mpls = DocumentReferenceField(VPNProfile, null=True, blank=True)
-    vpn_profile_confdb = DocumentReferenceField(VPNProfile, null=True, blank=True)
+    vpn_profile_interface: VPNProfile | None = DocumentReferenceField(
+        VPNProfile, null=True, blank=True
+    )
+    vpn_profile_mpls: VPNProfile | None = DocumentReferenceField(VPNProfile, null=True, blank=True)
+    vpn_profile_confdb: VPNProfile | None = DocumentReferenceField(
+        VPNProfile, null=True, blank=True
+    )
     # Prefix discovery profiles
-    prefix_profile_interface = DocumentReferenceField(PrefixProfile, null=True, blank=True)
-    prefix_profile_neighbor = DocumentReferenceField(PrefixProfile, null=True, blank=True)
-    prefix_profile_confdb = DocumentReferenceField(PrefixProfile, null=True, blank=True)
+    prefix_profile_interface: PrefixProfile | None = DocumentReferenceField(
+        PrefixProfile, null=True, blank=True
+    )
+    prefix_profile_neighbor: PrefixProfile | None = DocumentReferenceField(
+        PrefixProfile, null=True, blank=True
+    )
+    prefix_profile_confdb: PrefixProfile | None = DocumentReferenceField(
+        PrefixProfile, null=True, blank=True
+    )
     # Address discovery profiles
-    address_profile_interface = DocumentReferenceField(AddressProfile, null=True, blank=True)
-    address_profile_management = DocumentReferenceField(AddressProfile, null=True, blank=True)
-    address_profile_dhcp = DocumentReferenceField(AddressProfile, null=True, blank=True)
-    address_profile_neighbor = DocumentReferenceField(AddressProfile, null=True, blank=True)
-    address_profile_confdb = DocumentReferenceField(AddressProfile, null=True, blank=True)
+    address_profile_interface: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
+    address_profile_management: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
+    address_profile_dhcp: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
+    address_profile_neighbor: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
+    address_profile_confdb: AddressProfile | None = DocumentReferenceField(
+        AddressProfile, null=True, blank=True
+    )
     # BGP Peer discovery profiles
     bgppeer_profile: PeerProfile | None = models.ForeignKey(
         PeerProfile, blank=True, null=True, on_delete=models.CASCADE
@@ -561,8 +583,10 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         ],
         default="s",
     )
-    config_download_storage = DocumentReferenceField(ExtStorage, null=True, blank=True)
-    config_download_template = models.ForeignKey(
+    config_download_storage: ExtStorage | None = DocumentReferenceField(
+        ExtStorage, null=True, blank=True
+    )
+    config_download_template: Template | None = models.ForeignKey(
         Template,
         blank=True,
         null=True,
@@ -575,8 +599,10 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default="r",
     )
     # Config mirror settings
-    config_mirror_storage = DocumentReferenceField(ExtStorage, null=True, blank=True)
-    config_mirror_template = models.ForeignKey(
+    config_mirror_storage: ExtStorage | None = DocumentReferenceField(
+        ExtStorage, null=True, blank=True
+    )
+    config_mirror_template: Template | None = models.ForeignKey(
         Template,
         blank=True,
         null=True,
@@ -594,7 +620,9 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         choices=[("D", "Disable"), ("A", "Always"), ("C", "Change")],
         default="C",
     )
-    object_validation_policy = DocumentReferenceField(ObjectValidationPolicy, null=True, blank=True)
+    object_validation_policy: ObjectValidationPolicy | None = DocumentReferenceField(
+        ObjectValidationPolicy, null=True, blank=True
+    )
     # Interface discovery settings
     interface_discovery_policy = models.CharField(
         max_length=1,
@@ -656,8 +684,8 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default="I",
     )
     # Beef collection settings
-    beef_storage = DocumentReferenceField(ExtStorage, null=True, blank=True)
-    beef_path_template = models.ForeignKey(
+    beef_storage: ExtStorage | None = DocumentReferenceField(ExtStorage, null=True, blank=True)
+    beef_path_template: Template | None = models.ForeignKey(
         Template,
         blank=True,
         null=True,
@@ -676,8 +704,10 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         default="D",
     )
     # ifdesc settings
-    ifdesc_patterns = DocumentReferenceField(IfDescPatterns, null=True, blank=True)
-    ifdesc_handler = DocumentReferenceField(Handler, null=True, blank=True)
+    ifdesc_patterns: IfDescPatterns | None = DocumentReferenceField(
+        IfDescPatterns, null=True, blank=True
+    )
+    ifdesc_handler: Handler | None = DocumentReferenceField(Handler, null=True, blank=True)
     ifdesc_symmetric = models.BooleanField(default=False)
     # xRCA settings
     enable_rca_downlink_merge = models.BooleanField(default=False)

@@ -36,7 +36,7 @@ class ObjectValidationPolicy(ModelIdMixin, DocumentByIdMixin, Document):
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    filter_query = PlainReferenceField(ConfDBQuery)
+    filter_query: ConfDBQuery | None = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(ObjectValidationRule)
 
     def __str__(self):

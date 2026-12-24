@@ -103,10 +103,10 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Collecti
     sensors = EmbeddedDocumentListField(ObjectModelSensor)
     plugins = ListField(StringField(), required=False)
     # Facades
-    front_facade = PlainReferenceField(Facade, required=False)
-    rear_facade = PlainReferenceField(Facade, required=False)
+    front_facade: Facade | None = PlainReferenceField(Facade, required=False)
+    rear_facade: Facade | None = PlainReferenceField(Facade, required=False)
     # Glyph for navigation tree
-    glyph = PlainReferenceField(Glyph, required=False)
+    glyph: Glyph | None = PlainReferenceField(Glyph, required=False)
     # Labels
     labels = ListField(StringField())
     _model_cache = cachetools.TTLCache(maxsize=10000, ttl=60)

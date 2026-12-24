@@ -86,7 +86,7 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, Labe
     preferred_profile_credential = models.BooleanField(default=True)
     # Integration with external NRI systems
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
     #

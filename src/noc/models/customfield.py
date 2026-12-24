@@ -86,7 +86,7 @@ class CustomField(ModelIdMixin, NOCModel):
     # Field is excluded from forms
     is_hidden = models.BooleanField(default=False)
     # Is enumeration?
-    enum_group = models.ForeignKey(
+    enum_group: CustomFieldEnumGroup | None = models.ForeignKey(
         CustomFieldEnumGroup,
         null=True,
         blank=True,

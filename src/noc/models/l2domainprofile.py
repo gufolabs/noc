@@ -58,8 +58,8 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
     name = StringField(unique=True, required=True)
     description = StringField()
     # L2Domain workflow
-    workflow = PlainReferenceField(Workflow)
-    style = ForeignKeyField(Style)
+    workflow: Workflow | None = PlainReferenceField(Workflow)
+    style: Style | None = ForeignKeyField(Style)
     pools = EmbeddedDocumentListField(PoolItem)
     vlan_template = ReferenceField(VLANTemplate)
     default_vlan_profile = ReferenceField(VLANProfile, required=False)
@@ -83,7 +83,7 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

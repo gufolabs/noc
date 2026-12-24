@@ -107,7 +107,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     header_remarks = models.TextField(null=True, blank=True)
     # remarks: will be prepended automatically
     footer_remarks = models.TextField(null=True, blank=True)
-    rir = models.ForeignKey(RIR, null=True, blank=True, on_delete=models.CASCADE)
+    rir: RIR | None = models.ForeignKey(RIR, null=True, blank=True, on_delete=models.CASCADE)
     labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
     effective_labels = ArrayField(
         models.CharField(max_length=250), blank=True, null=True, default=list

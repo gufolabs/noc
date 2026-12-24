@@ -100,7 +100,7 @@ class Agent(
     fqdn: str = StringField(required=False)
     mac = EmbeddedDocumentListField(AgentMAC)
     # Workflow
-    state = PlainReferenceField(State)
+    state: State | None = PlainReferenceField(State)
     # Last state change
     state_changed = DateTimeField()
     last_metric_update = DateTimeField()

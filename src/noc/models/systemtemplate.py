@@ -33,7 +33,7 @@ class SystemTemplate(ModelIdMixin, NOCModel):
 
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(null=True, blank=True)
-    template = models.ForeignKey(Template, on_delete=models.CASCADE)
+    template: Template = models.ForeignKey(Template, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.name

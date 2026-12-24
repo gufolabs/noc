@@ -25,13 +25,13 @@ class CoveredObject(ModelIdMixin, Document):
         "indexes": ["coverage", "object"],
     }
     _model_id = "inv.CoveredObject"
-    coverage = PlainReferenceField(Coverage)
+    coverage: Coverage | None = PlainReferenceField(Coverage)
     # Coverage preference.
     # The more is the better
     # Zero means coverage is explicitly disabled for ordering
     preference = IntField(default=100)
 
-    object = PlainReferenceField(Object)
+    object: Object | None = PlainReferenceField(Object)
 
     def __str__(self):
         return f"{self.coverage.name} {self.object.name or self.object.id}"
