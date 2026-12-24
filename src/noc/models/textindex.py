@@ -69,12 +69,12 @@ class TextIndex(ModelIdMixin, Document):
         return get_object(self.model, self.object)
 
     @classmethod
-    def on_update_model(cls, sender, instance, **kwargs) -> None:
-        cls.update_index(sender, instance)
+    def on_update_model(cls, sender, instance=None, *, document=None, **kwargs) -> None:
+        cls.update_index(sender, instance if instance is not None else document)
 
     @classmethod
-    def on_delete_model(cls, sender, instance, **kwargs) -> None:
-        cls.delete_index(sender, instance)
+    def on_delete_model(cls, sender, instance=None, *, document=None, **kwargs) -> None:
+        cls.delete_index(sender, instance if instance is not None else document)
 
     @classmethod
     def update_index(cls, sender, instance) -> None:

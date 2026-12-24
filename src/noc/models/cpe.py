@@ -398,7 +398,7 @@ class CPE(
             "title": f"{self.global_id} {self.controller}",
             "content": "\n".join(content),
             "card": card,
-            "tags": self.labels,
+            "labels": self.labels,
         }
 
     @classmethod

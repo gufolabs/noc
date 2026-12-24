@@ -11,6 +11,8 @@ import pytest
 # NOC modules
 from noc.core.model.mixins.fts import FTSMixin
 from noc.models import FTS_MODELS, get_model, iter_model_id
+from noc.models.cpe import CPE
+from noc.models.textindex import TextIndex
 
 
 @pytest.mark.parametrize("model_id", list(iter_model_id()), ids=str)
@@ -53,3 +55,34 @@ def test_fts_models_resolvable() -> None:
         assert issubclass(get_model(model_id), FTSMixin), (
             f"FTS_MODELS lists {model_id} without FTSMixin"
         )
+
+
+def test_cpe_fts_incremental(db_mongo: None) -> None:
+    """
+    MongoEngine FTS models (CPE) get the TextIndex entry maintained
+    automatically: created on save, refreshed on update, removed on
+    delete; the label payload lands in the tags field.
+    """
+    global_id = "fts-cpe-test"
+    cpe = CPE.objects.create(
+        global_id=global_id, address="192.0.2.77", description="fts cpe", labels=["fts-label"]
+    )
+    try:
+        q = {"model": "inv.CPE", "object": str(cpe.id)}
+        doc = TextIndex._get_collection().find_one(q)
+        assert doc is not None, "CPE save did not create the TextIndex entry"
+        assert global_id in doc["title"]
+        assert "192.0.2.77" in doc["content"]
+        assert "fts cpe" in doc["content"]
+        assert doc["tags"] == ["fts-label"]
+        # Update
+        cpe.description = "fts cpe updated"
+        cpe.save()
+        doc = TextIndex._get_collection().find_one(q)
+        assert doc is not None
+        assert "fts cpe updated" in doc["content"]
+    finally:
+        cpe.delete()
+    assert (
+        TextIndex._get_collection().find_one({"model": "inv.CPE", "object": str(cpe.id)}) is None
+    ), "CPE delete did not remove the TextIndex entry"
