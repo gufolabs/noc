@@ -243,18 +243,18 @@ class NOCCustomLoader(NOCLoader):
 
     PREFIX = "noc.custom"
 
-    def get_source(self, fullname: str) -> str:
+    def get_source(self, fullname: str) -> str | None:
         """
         Load module source from custom directory.
+
+        The bare ``noc.custom`` prefix resolves to the empty source,
+        so that the namespace itself is importable.
 
         Args:
             fullname: Full module name.
 
         Returns:
-            Python source code.
-
-        Raises:
-            ModuleNotFoundError: If module is absent.
+            Python source code, or ``None`` if the module is absent.
         """
         key = fullname[len(self.PREFIX) + 1 :].split(".")
 
@@ -265,14 +265,10 @@ class NOCCustomLoader(NOCLoader):
         else:
             path = path.with_suffix(".py")
 
-        if path.exists():
-            return path.read_text(encoding="utf-8")
+        if not path.exists():
+            return self.INIT_SOURCE if fullname == self.PREFIX else None
 
-        msg = f"No module named '{fullname}'"
-        raise ModuleNotFoundError(
-            msg,
-            name=fullname,
-        )
+        return path.read_text(encoding="utf-8")
 
     def is_package(self, fullname: str) -> bool:
         """
@@ -345,12 +341,18 @@ class NOCImportRouter(importlib.abc.MetaPathFinder):
             loader = loader_cls(
                 path_entry=path[0] if path else None,
             )
-
-            return importlib.util.spec_from_loader(
+            spec = importlib.util.spec_from_loader(
                 fullname,
                 loader,
                 is_package=loader.is_package(fullname),
             )
+            assert spec is not None
+            # The base loader synthesizes relative file names; anchor the
+            # search path at the custom root so submodule enumeration
+            # (Gufo Loader, pkgutil) sees the real directory
+            if loader_cls is NOCCustomLoader and spec.submodule_search_locations is not None:
+                spec.submodule_search_locations = [config.path.custom_path]
+            return spec
 
         if self._check_custom and NOCCustomLoader.is_match(fullname):
             return get_spec(NOCCustomLoader)
