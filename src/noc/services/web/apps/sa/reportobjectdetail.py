@@ -89,9 +89,9 @@ class ReportAdPath:
         cursor = connection.cursor()
         cursor.execute(
             """SELECT ad.id, ad.name, r.name, ad2.name
-                          FROM sa_administrativedomain r
-                          JOIN sa_administrativedomain ad ON ad.parent_id = r.id
-                          JOIN sa_administrativedomain ad2 ON r.parent_id = ad2.id;
+                          FROM administrativedomain r
+                          JOIN administrativedomain ad ON ad.parent_id = r.id
+                          JOIN administrativedomain ad2 ON r.parent_id = ad2.id;
                 """
         )
         return {r[1]: (r[2], r[3]) for r in cursor}

@@ -23,7 +23,7 @@ class GroupAccess(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_groupaccess"
+        db_table = "groupaccess"
         app_label = "sa"
         ordering = ["group"]
 

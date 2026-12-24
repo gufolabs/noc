@@ -30,7 +30,7 @@ class Organisation(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_organisation"
+        db_table = "organisation"
         app_label = "peer"
 
     _model_id = "peer.Organisation"

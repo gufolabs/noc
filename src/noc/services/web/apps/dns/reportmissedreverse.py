@@ -28,11 +28,11 @@ class Reportreportmissedreverse(SimpleReport):
             columns=[t("header-prefix"), TableColumn(t("header-zone"), format=reverse_format)],
             query="""
                 SELECT prefix,prefix
-                FROM ip_prefix
+                FROM prefix
                 WHERE vrf_id=%s
                     AND masklen(prefix)=24
                     AND regexp_replace(host(prefix),E'([0-9]+)\\\\.([0-9]+)\\\\.([0-9]+)\\\\.([0-9]+)',E'\\\\3.\\\\2.\\\\1.in-addr.arpa')
-                        NOT IN (SELECT name FROM dns_dnszone WHERE name LIKE '%%.in-addr.arpa')
+                        NOT IN (SELECT name FROM dnszone WHERE name LIKE '%%.in-addr.arpa')
                 ORDER BY 1
             """,
             params=[vrf_id],

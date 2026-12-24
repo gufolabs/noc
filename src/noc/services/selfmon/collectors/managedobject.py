@@ -28,7 +28,7 @@ class ManagedObjectCollector(BaseCollector):
       COUNT(*) FILTER (where diagnostics -> 'SNMP' ->> 'state' = 'failed') as snmp_f_count,
       COUNT(*) FILTER (where diagnostics -> 'SNMP' ->> 'state' = 'enabled')  as snmp_e_count,
       COUNT(*) FILTER (where diagnostics -> 'SNMP' ->> 'state' = 'blocked')  as snmp_b_count
-    FROM sa_managedobject
+    FROM managedobject
     GROUP BY pool, state
     """
 

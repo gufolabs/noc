@@ -26,7 +26,7 @@ class KBGlobalBookmark(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbglobalbookmark"
+        db_table = "kbglobalbookmark"
 
     _model_id = "kb.KBGlobalBookmark"
 

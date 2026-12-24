@@ -34,7 +34,7 @@ class AlarmTrigger(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "fm_alarmtrigger"
+        db_table = "alarmtrigger"
         app_label = "fm"
 
     _model_id = "fm.AlarmTrigger"

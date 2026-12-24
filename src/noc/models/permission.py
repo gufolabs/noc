@@ -40,7 +40,7 @@ class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_permission"
+        db_table = "permission"
         app_label = "aaa"
 
     _model_id = "aaa.Permission"

@@ -46,7 +46,7 @@ class DNSZoneProfile(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "dns_dnszoneprofile"
+        db_table = "dnszoneprofile"
         app_label = "dns"
 
     _model_id = "dns.DNSZoneProfile"

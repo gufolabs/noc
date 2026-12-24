@@ -34,7 +34,7 @@ class Maintainer(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_maintainer"
+        db_table = "maintainer"
         app_label = "peer"
 
     _model_id = "peer.Maintainer"

@@ -92,13 +92,13 @@ class ReportObjectsSummary(SimpleReport):
         # By Profile
         if report_type == "profile":
             columns = [t("header-profile")]
-            query = """SELECT profile,COUNT(*) FROM sa_managedobject
+            query = """SELECT profile,COUNT(*) FROM managedobject
                     {}{} GROUP BY 1 ORDER BY 2 DESC""".format(*wr)
         # By Administrative Domain
         elif report_type == "domain":
             columns = [t("header-administrative-domain-d113be")]
             query = """SELECT a.name,COUNT(*)
-                  FROM sa_managedobject o JOIN sa_administrativedomain a ON (o.administrative_domain_id=a.id)
+                  FROM managedobject o JOIN administrativedomain a ON (o.administrative_domain_id=a.id)
                   {}{}
                   GROUP BY 1
                   ORDER BY 2 DESC""".format(*wr)
@@ -106,7 +106,7 @@ class ReportObjectsSummary(SimpleReport):
         elif report_type == "domain-profile":
             columns = [t("header-administrative-domain-d113be"), t("header-profile")]
             query = """SELECT d.name,profile,COUNT(*)
-                    FROM sa_managedobject o JOIN sa_administrativedomain d ON (o.administrative_domain_id=d.id)
+                    FROM managedobject o JOIN administrativedomain d ON (o.administrative_domain_id=d.id)
                     {}{}
                     GROUP BY 1,2
                     """.format(*wr)
@@ -117,7 +117,7 @@ class ReportObjectsSummary(SimpleReport):
               SELECT t.label, COUNT(*)
               FROM (
                 SELECT unnest(labels) AS label
-                FROM sa_managedobject
+                FROM managedobject
                 WHERE
                   labels IS NOT NULL
                   {}{}
@@ -129,14 +129,14 @@ class ReportObjectsSummary(SimpleReport):
         elif report_type == "platform":
             columns = [t("header-platform"), t("header-profile")]
             query = """select sam.profile, sam.platform, COUNT(platform)
-                    from sa_managedobject sam {}{} group by 1,2 order by count(platform) desc;""".format(
+                    from managedobject sam {}{} group by 1,2 order by count(platform) desc;""".format(
                 *wr
             )
 
         elif report_type == "version":
             columns = [t("header-profile"), t("header-version"), t("header-firmware-policy")]
             query = """select sam.profile, sam.version, COUNT(version)
-                    from sa_managedobject sam {}{} group by 1,2 order by count(version) desc;""".format(
+                    from managedobject sam {}{} group by 1,2 order by count(version) desc;""".format(
                 *wr
             )
 

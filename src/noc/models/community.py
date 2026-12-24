@@ -24,7 +24,7 @@ class Community(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_community"
+        db_table = "community"
         app_label = "peer"
 
     _model_id = "peer.Community"

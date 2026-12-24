@@ -37,7 +37,7 @@ class PrefixAccess(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "ip_prefixaccess"
+        db_table = "prefixaccess"
         app_label = "ip"
         unique_together = [("user", "vrf", "afi", "prefix")]
         ordering = ["user", "vrf", "afi", "prefix"]

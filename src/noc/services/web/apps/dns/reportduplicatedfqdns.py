@@ -25,12 +25,12 @@ class Reportreportduplicatedfqdns(SimpleReport):
             query="""
 SELECT fqdn, afi, COUNT(*),
     array_to_string(ARRAY(SELECT address
-                         FROM ip_address
+                         FROM ipaddress
                          WHERE fqdn=a.fqdn
                             AND vrf_id=%s
                             AND afi=a.afi
                         ORDER BY address),', ')
-FROM ip_address a
+FROM ipaddress a
 WHERE vrf_id=%s
 GROUP BY 1, 2
 HAVING COUNT(*)>1

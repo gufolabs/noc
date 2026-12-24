@@ -29,7 +29,7 @@ class KBEntryHistory(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbentryhistory"
+        db_table = "kbentryhistory"
         ordering = ("kb_entry", "timestamp")
 
     _model_id = "kb.KBEntryHistory"

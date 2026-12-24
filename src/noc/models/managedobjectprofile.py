@@ -181,7 +181,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     """
 
     class Meta:
-        db_table = "sa_managedobjectprofile"
+        db_table = "managedobjectprofile"
         app_label = "sa"
         ordering = ["name"]
 

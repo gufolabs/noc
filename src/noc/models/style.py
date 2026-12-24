@@ -62,7 +62,7 @@ class Style(ModelIdMixin, ModelByIdMixin, NOCModel):
     class Meta:
         ordering = ["name"]
         app_label = "main"
-        db_table = "main_style"
+        db_table = "style"
 
     _model_id = "main.Style"
 

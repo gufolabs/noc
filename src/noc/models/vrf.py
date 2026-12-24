@@ -78,7 +78,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     """
 
     class Meta:
-        db_table = "ip_vrf"
+        db_table = "vrf"
         app_label = "ip"
         ordering = ["name"]
 

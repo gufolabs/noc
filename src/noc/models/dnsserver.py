@@ -40,7 +40,7 @@ class DNSServer(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "dns_dnsserver"
+        db_table = "dnsserver"
         app_label = "dns"
 
     _model_id = "dns.DNSServer"

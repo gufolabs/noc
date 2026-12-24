@@ -59,7 +59,7 @@ logger = logging.getLogger(__name__)
 
 # Query for remove maintenance from affected structure
 SQL_REMOVE = """
-  UPDATE sa_managedobject
+  UPDATE managedobject
   SET affected_maintenances = affected_maintenances - %s
   WHERE affected_maintenances ? %s
 """
@@ -457,7 +457,7 @@ def update_affected_objects(
         # Cleanup Maintenance objects
         cursor.execute(SQL_REMOVE, [str(maintenance_id), str(maintenance_id)])
         # Add Maintenance objects
-        SQL_ADD = """UPDATE sa_managedobject
+        SQL_ADD = """UPDATE managedobject
         SET affected_maintenances = affected_maintenances || %s::jsonb
         WHERE id = ANY(%s::int[])"""
         cursor.execute(
@@ -480,7 +480,7 @@ def update_affected_objects(
     #     with pg_connection.cursor() as cursor:
     #         # Add Maintenance objects
     #         if len(nin_mai) != 0:
-    #             SQL_ADD = """UPDATE sa_managedobject
+    #             SQL_ADD = """UPDATE managedobject
     #             SET affected_maintenances = jsonb_insert(affected_maintenances,
     #             '{"%s"}', '{"start": "%s", "stop": "%s"}'::jsonb)
     #             WHERE id IN %s;""" % (
@@ -492,7 +492,7 @@ def update_affected_objects(
     #             cursor.execute(SQL_ADD)
     #         # Delete Maintenance objects
     #         if len(in_mai) != 0:
-    #             SQL_REMOVE = """UPDATE sa_managedobject
+    #             SQL_REMOVE = """UPDATE managedobject
     #                  SET affected_maintenances = affected_maintenances #- '{%s}'
     #                  WHERE id IN %s AND affected_maintenances @> '{"%s": {}}';""" % (
     #                 str(maintenance_id),

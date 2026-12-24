@@ -222,7 +222,7 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
 
         fws = [str(fw.id) for fw in self.get_affected_firmwares()]
         sql = """
-        UPDATE sa_managedobject
+        UPDATE managedobject
         SET effective_labels=ARRAY (
         SELECT DISTINCT e FROM unnest(effective_labels || %s::varchar[]) AS a(e)
         )
@@ -238,7 +238,7 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
         fws = [str(fw.id) for fw in self.get_affected_firmwares()]
 
         sql = """
-        UPDATE sa_managedobject
+        UPDATE managedobject
          SET effective_labels=array(
          SELECT unnest(effective_labels) EXCEPT SELECT unnest(%s::varchar[])
          ) WHERE effective_labels && %s::varchar[] AND version = ANY (%s::text[])

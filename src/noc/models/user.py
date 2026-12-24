@@ -73,8 +73,8 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     class Meta:
         app_label = "aaa"
-        # Point to django"s auth_user table
-        db_table = "auth_user"
+        # Point to Django auth user table
+        db_table = "user"
         ordering = ["username"]
 
     _model_id = "aaa.User"

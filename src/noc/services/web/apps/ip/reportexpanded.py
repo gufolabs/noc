@@ -68,7 +68,7 @@ class ExpandedReport(SimpleReport):
                 data += get_info(c, level + 1)
             return data
 
-        cf = CustomField.table_fields("ip_prefix")
+        cf = CustomField.table_fields("prefix")
         # Prepare columns
         columns = [t("header-prefix"), t("header-state"), t("header-vlan-560367")]
         columns.extend(f.label for f in cf)

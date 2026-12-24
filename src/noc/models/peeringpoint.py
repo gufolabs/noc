@@ -34,7 +34,7 @@ class PeeringPoint(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_peeringpoint"
+        db_table = "peeringpoint"
         app_label = "peer"
 
     _model_id = "peer.PeeringPoint"

@@ -31,7 +31,7 @@ class NotificationGroupSubscription(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_notificationgroupsubscription"
+        db_table = "notificationgroupsubscription"
         unique_together = [("notification_group_id", "model_id", "instance_id", "remote_system")]
 
     _model_id = "main.NotificationGroupSubscription"

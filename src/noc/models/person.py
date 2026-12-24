@@ -34,7 +34,7 @@ class Person(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_person"
+        db_table = "person"
         app_label = "peer"
 
     _model_id = "peer.Person"

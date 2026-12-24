@@ -34,7 +34,7 @@ class NotificationGroupUserSettings(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_notificationgroupusersettings"
+        db_table = "notificationgroupusersettings"
         unique_together = [("notification_group_id", "user_id")]
 
     _model_id = "main.NotificationGroupUserSettings"

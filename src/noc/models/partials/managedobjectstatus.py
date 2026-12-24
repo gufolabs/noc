@@ -29,7 +29,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "sa_objectstatus"
+        db_table = "managedobjectstatus"
         app_label = "sa"
 
     _model_id = "sa.ManagedObjectStatus"
@@ -57,7 +57,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
             cursor.execute(
                 """
                 SELECT status, last
-                FROM sa_objectstatus
+                FROM managedobjectstatus
                 WHERE managed_object_id = %s
                 """,
                 [o.id],
@@ -113,8 +113,8 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
             cursor.execute(
                 """
                 SELECT id, os.status, os.last, mo.pool
-                FROM sa_managedobject AS mo
-                LEFT JOIN sa_objectstatus AS os ON mo.id = os.managed_object_id
+                FROM managedobject AS mo
+                LEFT JOIN managedobjectstatus AS os ON mo.id = os.managed_object_id
                 WHERE id = ANY(%s::INT[])
                 """,
                 [[x[0] for x in statuses]],
@@ -153,7 +153,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
             execute_values(
                 cursor,
                 """
-                INSERT INTO sa_objectstatus as os (managed_object_id, status, last) VALUES %s
+                INSERT INTO managedobjectstatus as os (managed_object_id, status, last) VALUES %s
                 ON CONFLICT (managed_object_id) DO UPDATE SET status = EXCLUDED.status, last = EXCLUDED.last
                 WHERE os.status != EXCLUDED.status and (os.last < EXCLUDED.last or os.last is Null)
                 """,

@@ -52,7 +52,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "ip_addressrange"
+        db_table = "addressrange"
         app_label = "ip"
         unique_together = [("vrf", "afi", "from_address", "to_address")]
 
@@ -224,7 +224,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         return AddressRange.objects.raw(
             """
             SELECT *
-            FROM ip_addressrange
+            FROM addressrange
             WHERE
                     vrf_id=%(vrf)s
                 AND afi=%(afi)s

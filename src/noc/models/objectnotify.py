@@ -31,7 +31,7 @@ class ObjectNotify(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "cm"
-        db_table = "cm_objectnotify"
+        db_table = "objectnotify"
 
     _model_id = "cm.ObjectNotify"
 

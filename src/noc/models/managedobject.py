@@ -174,7 +174,7 @@ CREDENTIAL_CACHE_VERSION = 11
 
 # Query for remove maintenance from affected structure
 SQL_MAINTENANCE_REMOVE = """
-  UPDATE sa_managedobject
+  UPDATE managedobject
   SET affected_maintenances = affected_maintenances - %s
   WHERE affected_maintenances ? %s
 """
@@ -326,7 +326,7 @@ class ManagedObject(
     """
 
     class Meta:
-        db_table = "sa_managedobject"
+        db_table = "managedobject"
         app_label = "sa"
 
     _model_id = "sa.ManagedObject"
@@ -1266,7 +1266,7 @@ class ManagedObject(
                 cursor.execute(
                     """
                     SELECT managed_object_id, status
-                    FROM sa_objectstatus
+                    FROM managedobjectstatus
                     WHERE managed_object_id = ANY(%s::INT[])
                     """,
                     [chunk],
@@ -2234,7 +2234,7 @@ class ManagedObject(
                 cursor.execute(
                     """
                     SELECT mo.id, mop.enable_rca_downlink_merge, mop.rca_downlink_merge_window
-                    FROM sa_managedobject mo JOIN sa_managedobjectprofile mop
+                    FROM managedobject mo JOIN managedobjectprofile mop
                         ON mo.object_profile_id = mop.id
                     WHERE mo.id IN %s""",
                     [tuple(seen_neighbors)],
@@ -2306,7 +2306,7 @@ class ManagedObject(
             if r[lo]:
                 # Add Links
                 SQL = """
-                    UPDATE sa_managedobject
+                    UPDATE managedobject
                     SET effective_labels = CASE WHEN 'noc::is_linked::=' = ANY(effective_labels)
                         THEN effective_labels ELSE effective_labels || '{"noc::is_linked::="}' END,
                         links = %s::numeric[]
@@ -2315,7 +2315,7 @@ class ManagedObject(
             else:
                 # Remove Links
                 SQL = """
-                    UPDATE sa_managedobject
+                    UPDATE managedobject
                     SET effective_labels = CASE WHEN 'noc::is_linked::=' = ANY(effective_labels)
                         THEN array_remove(effective_labels, 'noc::is_linked::=') ELSE effective_labels END,
                         links = %s::numeric[]

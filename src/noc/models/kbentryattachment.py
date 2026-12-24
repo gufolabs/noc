@@ -30,7 +30,7 @@ class KBEntryAttachment(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "kb"
-        db_table = "kb_kbentryattachment"
+        db_table = "kbentryattachment"
         unique_together = [("kb_entry", "name")]
 
     _model_id = "kb.KBEntryAttachment"

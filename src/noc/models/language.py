@@ -32,7 +32,7 @@ class Language(ModelIdMixin, NOCModel):
 
     class Meta:
         app_label = "main"
-        db_table = "main_language"
+        db_table = "language"
         ordering = ["name"]
 
     _model_id = "main.Language"

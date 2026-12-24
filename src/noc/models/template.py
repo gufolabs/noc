@@ -74,7 +74,7 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, 
 
     class Meta:
         app_label = "main"
-        db_table = "main_template"
+        db_table = "template"
         ordering = ["name"]
 
     _model_id = "main.Template"

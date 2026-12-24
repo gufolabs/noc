@@ -36,4 +36,4 @@ class AddressApplication(StateMixin, ExtModelApplication):
 
     def queryset(self, request: HttpRequest, query=None):
         qs = super().queryset(request, query=query)
-        return qs.filter(PrefixAccess.read_Q(request.user, field="address", table="ip_address"))
+        return qs.filter(PrefixAccess.read_Q(request.user, field="address", table="ipaddress"))

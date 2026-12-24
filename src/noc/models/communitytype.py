@@ -23,7 +23,7 @@ class CommunityType(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "peer_communitytype"
+        db_table = "communitytype"
         app_label = "peer"
 
     _model_id = "peer.CommunityType"

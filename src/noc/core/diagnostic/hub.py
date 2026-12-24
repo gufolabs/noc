@@ -472,7 +472,7 @@ class DiagnosticHub:
             self.logger.debug("[%s] Saving changes", list(update))
             cursor.execute(
                 f"""
-                 UPDATE sa_managedobject
+                 UPDATE managedobject
                  SET diagnostics = diagnostics {query_set}
                  WHERE id = %s""",
                 params,

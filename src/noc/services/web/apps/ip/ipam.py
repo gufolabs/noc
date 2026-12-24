@@ -392,7 +392,7 @@ class IPAMApplication(ExtApplication):
         )
         #
         # Add custom fields
-        for f in CustomField.table_fields("ip_prefix"):
+        for f in CustomField.table_fields("prefix"):
             if f.is_hidden:
                 continue
             v = getattr(prefix, f.name)

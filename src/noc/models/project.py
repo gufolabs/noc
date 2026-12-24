@@ -59,7 +59,7 @@ class Project(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
 
     class Meta:
         app_label = "project"
-        db_table = "project_project"
+        db_table = "project"
 
     _model_id = "project.Project"
 

@@ -130,7 +130,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
 
     class Meta:
         app_label = "main"
-        db_table = "main_notificationgroup"
+        db_table = "notificationgroup"
         ordering = ["name"]
 
     _model_id = "main.NotificationGroup"

@@ -55,7 +55,7 @@ class RebootsDS(BaseDataSource):
             {"$sort": {"count": -1}},
         ]
         data = list(Reboot._get_collection().aggregate(pipeline))
-        # Get names and addresses from sa_managedobject
+        # Get names and addresses from managedobject
         ids = [x["_id"] for x in data]
         mo_names = {}
         cursor = connection.cursor()
@@ -65,7 +65,7 @@ class RebootsDS(BaseDataSource):
             cursor.execute(
                 f"""
                 SELECT id, name, address
-                FROM sa_managedobject
+                FROM managedobject
                 WHERE id IN ({", ".join(chunk)})"""
             )
             mo_names.update({c[0]: c[1:3] for c in cursor})

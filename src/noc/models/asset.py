@@ -38,7 +38,7 @@ class ASSet(ModelIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "peer_asset"
+        db_table = "asset"
         app_label = "peer"
 
     _model_id = "peer.ASSet"

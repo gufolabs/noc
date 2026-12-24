@@ -27,7 +27,7 @@ class CustomFieldEnumValue(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "main_customfieldenumvalue"
+        db_table = "customfieldenumvalue"
         app_label = "main"
         unique_together = [("enum_group", "key")]
 

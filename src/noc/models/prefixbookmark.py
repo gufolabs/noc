@@ -30,7 +30,7 @@ class PrefixBookmark(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "ip_prefixbookmark"
+        db_table = "prefixbookmark"
         app_label = "ip"
         unique_together = [("user", "prefix")]
 

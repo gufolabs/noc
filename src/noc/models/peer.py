@@ -91,7 +91,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "peer_peer"
+        db_table = "peer"
         app_label = "peer"
 
     _model_id = "peer.Peer"

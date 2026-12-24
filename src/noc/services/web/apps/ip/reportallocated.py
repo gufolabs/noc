@@ -54,7 +54,7 @@ class ReportAllocated(SimpleReport):
 
     def get_form(self):
         fc = super().get_form()
-        self.customize_form(fc, "ip_prefix", search=True)
+        self.customize_form(fc, "prefix", search=True)
         return fc
 
     def get_data(self, vrf, afi, prefix, **kwargs):
@@ -67,7 +67,7 @@ class ReportAllocated(SimpleReport):
             r += [p.description, p]
             return r
 
-        cf = CustomField.table_fields("ip_prefix")
+        cf = CustomField.table_fields("prefix")
         cfn = {f.name: f for f in cf}
         # Prepare columns
         columns = [t("header-prefix"), t("header-state"), t("header-vlan-560367")]

@@ -45,7 +45,7 @@ class ReportAttrResolver(BaseReportColumn):
         }
 
         cursor = connection.cursor()
-        base_select = "select id, profile, vendor, platform, version from sa_managedobject"
+        base_select = "select id, profile, vendor, platform, version from managedobject"
         query1 = base_select
         query = query1
 

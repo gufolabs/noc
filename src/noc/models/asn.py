@@ -61,7 +61,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
 
     class Meta:
-        db_table = "peer_as"
+        db_table = "as"
         app_label = "peer"
 
     _model_id = "peer.AS"

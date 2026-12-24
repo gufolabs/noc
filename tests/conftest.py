@@ -298,7 +298,7 @@ def _create_pg_db():
                 msg = "postgres database is not operational"
                 raise RuntimeError(msg)
             # Check if database is clean to prevent data destruction
-            cursor.execute("SELECT to_regclass('auth_user')")
+            cursor.execute("SELECT to_regclass('user')")
             row = cursor.fetchone()  # Always returns one row
             if row[0] is not None:
                 msg = "database is not clean"

@@ -34,7 +34,7 @@ class EventTrigger(ModelIdMixin, NOCModel):
     """
 
     class Meta:
-        db_table = "fm_eventtrigger"
+        db_table = "eventtrigger"
         app_label = "fm"
 
     _model_id = "fm.EventTrigger"
