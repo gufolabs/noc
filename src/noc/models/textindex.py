@@ -80,6 +80,8 @@ class TextIndex(ModelIdMixin, Document):
     def update_index(cls, sender, instance) -> None:
         data = instance.get_index()
         if not data:
+            # The object dropped out of the index; remove the stale entry
+            cls.delete_index(sender, instance)
             return
         model_id = sender.get_model_id()
         object_id = str(instance.id)
