@@ -16,14 +16,15 @@ identity via ``ModelIdMixin``; the ``model_id -> class`` mapping is
 built lazily on first access.
 
 The derived feature registries (``FTS_MODELS``,
-``RESOURCE_MODELS``) are resolved lazily as well (PEP 562).
+``RESOURCE_MODELS``) are computed during the registry build and
+resolved lazily (PEP 562).
 """
 
 # Python modules
 import importlib
 import logging
 from collections.abc import Iterable
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any, cast
 
 # Third-party modules
 from bson import ObjectId
@@ -33,13 +34,10 @@ from mongoengine.document import Document
 # NOC modules
 from noc.config import config
 from noc.core.model.base import NOCModel
-from noc.core.model.loaders.base import FeatureModelLoader, ModelLoader
+from noc.core.model.loaders.base import ModelLoader
 from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.mixins.resource import ResourceMixin
-
-if TYPE_CHECKING:
-    # NOC modules
-    from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 logger = logging.getLogger(__name__)
 
@@ -82,11 +80,16 @@ _STEM_EXCEPTIONS: dict[str, str] = {
 }
 
 model_loader: ModelLoader = ModelLoader(bases=_MODEL_BASES)
-fts_loader: FeatureModelLoader = FeatureModelLoader(FTSMixin, bases=_MODEL_BASES)
-resource_loader: FeatureModelLoader = FeatureModelLoader(ResourceMixin, bases=_MODEL_BASES)
 
-# Model registry cache: model_id -> class
+# Model registry cache: model_id -> class. ``_BUILDING`` holds the map
+# while it is being populated, so that re-entrant resolutions made from
+# a model module during the build see the partial state instead of
+# triggering a second scan.
 _MODELS_BY_ID: dict[str, DB_MODEL_TYPE] | None = None
+_BUILDING: dict[str, DB_MODEL_TYPE] | None = None
+# Derived feature registries, computed during the build
+_FTS_MODELS: list[str] | None = None
+_RESOURCE_MODELS: dict[str, str] | None = None
 
 
 def _resolve_extra(model_id: str) -> DB_MODEL_TYPE:
@@ -95,24 +98,76 @@ def _resolve_extra(model_id: str) -> DB_MODEL_TYPE:
     return getattr(importlib.import_module(mod_name), cls_name)
 
 
+def _resolve_model_direct(model_id: str) -> DB_MODEL_TYPE | None:
+    """
+    Import the defining module of a model id directly (no scan).
+
+    The fallback for ids missing from the (possibly partial) registry
+    map: re-entrant resolutions made from a model module during the
+    registry build.
+
+    Args:
+        model_id: Model identifier.
+
+    Returns:
+        The model class, or None if it cannot be resolved.
+    """
+    _, _, cls_name = model_id.rpartition(".")
+    stem = _STEM_EXCEPTIONS.get(model_id, cls_name.lower())
+    for base in _MODEL_BASES:
+        try:
+            module = importlib.import_module(f"{base}.{stem}")
+        except ImportError:
+            continue
+        model = getattr(module, cls_name, None)
+        if (
+            isinstance(model, type)
+            and issubclass(model, ModelIdMixin)
+            and model.get_model_id() == model_id
+        ):
+            return cast("DB_MODEL_TYPE", model)
+    return None
+
+
 def models_by_id() -> dict[str, DB_MODEL_TYPE]:
     """
     Return the model_id -> class registry, building it on first call.
 
+    A re-entrant call made from a model module during the build
+    (for example, the ``@dynamic_profile`` decorator resolving its
+    profile model at class-creation time) returns the map being
+    built: a second scan would re-import partially initialized
+    modules and duplicate model classes.
+
     Returns:
         Dict of model_id -> model class.
     """
-    global _MODELS_BY_ID
-    if _MODELS_BY_ID is None:
-        registry: dict[str, DB_MODEL_TYPE] = {
-            cast("type[ModelIdMixin]", model).get_model_id(): cast("DB_MODEL_TYPE", model)
-            for model in model_loader.values()
-        }
+    global _MODELS_BY_ID, _BUILDING, _FTS_MODELS, _RESOURCE_MODELS
+    if _MODELS_BY_ID is not None:
+        return _MODELS_BY_ID
+    if _BUILDING is not None:
+        return _BUILDING
+    registry: dict[str, DB_MODEL_TYPE] = {}
+    fts: list[str] = []
+    resource: dict[str, str] = {}
+    _BUILDING = registry
+    try:
+        for model in model_loader.values():
+            model_id = cast("type[ModelIdMixin]", model).get_model_id()
+            registry[model_id] = cast("DB_MODEL_TYPE", model)
+            if issubclass(model, FTSMixin):
+                fts.append(model_id)
+            if issubclass(model, ResourceMixin):
+                prefix = cast("type[ResourceMixin]", model).resource_prefix
+                if prefix is not None:
+                    resource[prefix] = model_id
         for model_id in _EXTRA_MODELS:
             registry[model_id] = _resolve_extra(model_id)
-        _MODELS_BY_ID = registry
-    registry = _MODELS_BY_ID
-    assert registry is not None
+    finally:
+        _BUILDING = None
+    _FTS_MODELS = fts
+    _RESOURCE_MODELS = resource
+    _MODELS_BY_ID = registry
     return registry
 
 
@@ -129,7 +184,16 @@ def get_model(model_id: str) -> DB_MODEL_TYPE:
     Raises:
         AssertionError: If the model id is unknown.
     """
-    model = models_by_id().get(model_id)
+    if _MODELS_BY_ID is None:
+        # The registry is not built yet. Resolve the id by importing the
+        # defining module directly, without a scan: a scan started from
+        # inside a model module's import would see partially initialized
+        # modules and miss them. The full build is deferred until the
+        # first enumeration (``iter_model_id`` / ``load_models`` /
+        # ``models_by_id``).
+        model = _resolve_model_direct(model_id)
+    else:
+        model = _MODELS_BY_ID.get(model_id)
     if model is None:
         msg = f"Invalid model id: {model_id}"
         raise AssertionError(msg)
@@ -178,15 +242,13 @@ def __getattr__(name: str) -> Any:
     Raises:
         AttributeError: If the attribute is unknown.
     """
-    if name == "FTS_MODELS":
-        return [cast("type[ModelIdMixin]", model).get_model_id() for model in fts_loader.values()]
-    if name == "RESOURCE_MODELS":
-        registry: dict[str, str] = {}
-        for model in resource_loader.values():
-            prefix = cast("type[ResourceMixin]", model).resource_prefix
-            if prefix is not None:
-                registry[prefix] = cast("type[ModelIdMixin]", model).get_model_id()
-        return registry
+    if name in ("FTS_MODELS", "RESOURCE_MODELS"):
+        models_by_id()
+        if name == "FTS_MODELS":
+            assert _FTS_MODELS is not None
+            return _FTS_MODELS
+        assert _RESOURCE_MODELS is not None
+        return _RESOURCE_MODELS
     msg = f"module {__name__!r} has no attribute {name!r}"
     raise AttributeError(msg)
 
