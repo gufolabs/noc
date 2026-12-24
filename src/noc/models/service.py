@@ -208,7 +208,7 @@ class Service(
     # Connection address
     address = StringField()
     # SLAProbe
-    sla_probe = PlainReferenceField(SLAProbe)
+    sla_probe: SLAProbe | None = PlainReferenceField(SLAProbe)
     # CPE information
     cpe_serial = StringField()
     cpe_mac = StringField()
@@ -218,10 +218,10 @@ class Service(
     caps = EmbeddedDocumentListField(CapsItem)
     diagnostics = EmbeddedDocumentListField(DiagnosticItem)
     # Link to agent
-    agent = PlainReferenceField(Agent)
+    agent: Agent | None = PlainReferenceField(Agent)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # Labels

@@ -93,7 +93,7 @@ class TechDomain(
     channel_discriminators = EmbeddedDocumentListField(DiscriminatorItem)
     endpoint_discriminators = EmbeddedDocumentListField(DiscriminatorItem)
     max_endpoints = IntField(required=False)
-    controller_handler = PlainReferenceField(Handler, required=False)
+    controller_handler: Handler | None = PlainReferenceField(Handler, required=False)
     allow_parent = BooleanField()
     allow_children = BooleanField()
     allow_p2p = BooleanField()

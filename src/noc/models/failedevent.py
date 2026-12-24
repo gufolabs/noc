@@ -32,7 +32,7 @@ class FailedEvent(ModelIdMixin, Document):
     status = "F"
     # Fields
     timestamp = DateTimeField(required=True)
-    managed_object = ForeignKeyField(ManagedObject, required=True)
+    managed_object: ManagedObject = ForeignKeyField(ManagedObject, required=True)
     source = StringField()
     raw_vars = RawDictField(required=True)
     # NOC version caused traceback

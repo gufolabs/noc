@@ -43,7 +43,7 @@ class KBEntryTemplate(ModelIdMixin, NOCModel):
     name = models.CharField(max_length=128, unique=True)
     subject = models.CharField(max_length=256)
     body = models.TextField()
-    language = models.ForeignKey(
+    language: Language = models.ForeignKey(
         Language,
         limit_choices_to={"is_active": True},
         on_delete=models.CASCADE,

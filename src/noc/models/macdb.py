@@ -37,8 +37,8 @@ class MACDB(ModelIdMixin, Document):
     # Todo: Add Validation
     mac = StringField()
     vlan = IntField()
-    managed_object = ForeignKeyField(ManagedObject)
-    interface = PlainReferenceField(Interface)
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
+    interface: Interface | None = PlainReferenceField(Interface)
     last_changed = DateTimeField()
 
     def __str__(self):

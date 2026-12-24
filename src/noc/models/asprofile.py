@@ -10,6 +10,7 @@
 # Python modules
 from collections.abc import Callable
 from threading import Lock
+from typing import TYPE_CHECKING
 
 # Third-party modules
 import cachetools
@@ -31,6 +32,9 @@ from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from .partials.asprofile_matchrule import MatchRule  # noqa: F401
 from .style import Style
 
+if TYPE_CHECKING:  # for annotations
+    from .prefixprofile import PrefixProfile
+
 id_lock = Lock()
 
 
@@ -41,7 +45,7 @@ class ASProfile(ModelIdMixin, DocumentByIdMixin, Document):
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    style = ForeignKeyField(Style, required=False)
+    style: Style | None = ForeignKeyField(Style, required=False)
     validation_policy = StringField(
         choices=[
             ("S", "Strict (Required RIR and Organisation)"),
@@ -53,7 +57,7 @@ class ASProfile(ModelIdMixin, DocumentByIdMixin, Document):
 
     enable_discovery_prefix_whois_route = BooleanField(default=False)
     enable_discovery_peer = BooleanField(default=True)
-    prefix_profile_whois_route = PlainReferenceField("ip.PrefixProfile")
+    prefix_profile_whois_route: PrefixProfile | None = PlainReferenceField("ip.PrefixProfile")
     # Dynamic Profile Classification
     dynamic_classification_policy = StringField(
         choices=[("R", "By Rule"), ("D", "Disable")],

@@ -75,14 +75,14 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
     vlan = IntField(min_value=1, max_value=4095)
     l2_domain: L2Domain = PlainReferenceField(L2Domain, required=True)
     description = StringField()
-    state = PlainReferenceField(State)
-    project = ForeignKeyField(Project)
+    state: State | None = PlainReferenceField(State)
+    project: Project | None = ForeignKeyField(Project)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # Discovery integration

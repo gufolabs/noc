@@ -52,7 +52,7 @@ class DiscoveryID(ModelIdMixin, DocumentByIdMixin, Document):
         "indexes": ["object", "hostname", "hostname_id", "udld_id", "router_id", "macs"],
     }
     _model_id = "inv.DiscoveryID"
-    object = ForeignKeyField(ManagedObject, unique=True)
+    object: ManagedObject | None = ForeignKeyField(ManagedObject, unique=True)
     chassis_mac = EmbeddedDocumentListField(MACRange)
     hostname = StringField()
     hostname_id = StringField()

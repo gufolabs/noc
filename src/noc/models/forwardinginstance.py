@@ -37,7 +37,7 @@ class ForwardingInstance(ModelIdMixin, DocumentByIdMixin, Document):
         "indexes": ["managed_object", "name"],
     }
     _model_id = "inv.ForwardingInstance"
-    managed_object = ForeignKeyField(ManagedObject)
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
     type = StringField(
         choices=[(x, x) for x in ("table", "bridge", "vrf", "vll", "vpls", "evpn", "vxlan")],
         default="table",

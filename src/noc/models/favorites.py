@@ -32,7 +32,7 @@ class Favorites(ModelIdMixin, Document):
     }
     _model_id = "main.Favorites"
 
-    user = ForeignKeyField(User)
+    user: User | None = ForeignKeyField(User)
     app = StringField()
     favorite_app = BooleanField(default=False)
     favorites = ListField()

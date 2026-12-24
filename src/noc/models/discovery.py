@@ -39,7 +39,7 @@ class Discovery(ModelIdMixin, Document):
     last_duration = FloatField(db_field="ldur")
     last_status = StringField(db_field="ls")
     status = StringField(db_field="s")
-    managed_object = ForeignKeyField(ManagedObject, db_field="key")
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject, db_field="key")
     data = DictField()
     traceback = DictField()
     runs = IntField()

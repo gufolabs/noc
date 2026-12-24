@@ -20,4 +20,4 @@ from .normativedocument import NormativeDocument
 class Change(ModelIdMixin, Document):
     meta = {"collection": "changes", "strict": False, "auto_create_index": False}
     _model_id = "gis.Change"
-    document = PlainReferenceField(NormativeDocument)
+    document: NormativeDocument | None = PlainReferenceField(NormativeDocument)

@@ -44,8 +44,8 @@ class PrefixAccess(ModelIdMixin, NOCModel):
 
     _model_id = "ip.PrefixAccess"
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    vrf = models.ForeignKey(VRF, on_delete=models.CASCADE)
+    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
+    vrf: VRF = models.ForeignKey(VRF, on_delete=models.CASCADE)
     afi = models.CharField(max_length=1, choices=AFI_CHOICES)
     prefix = CIDRField()
     can_view = models.BooleanField(default=False)

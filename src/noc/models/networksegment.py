@@ -71,7 +71,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
 
     name = StringField(unique=True, required=True)
     parent = ReferenceField("self", required=False)
-    profile = PlainReferenceField(NetworkSegmentProfile, required=True)
+    profile: NetworkSegmentProfile = PlainReferenceField(NetworkSegmentProfile, required=True)
     description = StringField(required=False)
     # Management VLAN processing order
     # * d - disable management vlan
@@ -92,7 +92,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
 
     settings = DictField(default=dict)
     labels = ListField(StringField())
-    l2_domain = PlainReferenceField(L2Domain, required=False)
+    l2_domain: L2Domain | None = PlainReferenceField(L2Domain, required=False)
     # Sibling segment, if part of larger structure with
     # horizontal links
     sibling = ReferenceField("self")
@@ -111,7 +111,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
     # and VLAN.parent
     vlan_translation = EmbeddedDocumentListField(VLANTranslation)
     # Share allocation resources with another segments
-    allocation_group = PlainReferenceField(AllocationGroup)
+    allocation_group: AllocationGroup | None = PlainReferenceField(AllocationGroup)
     # Provided L2 MTU
     l2_mtu = IntField(default=1504)
     # Administrative domains which have access to segment
@@ -142,7 +142,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
     total_subscribers = EmbeddedDocumentListField(SummaryItem)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

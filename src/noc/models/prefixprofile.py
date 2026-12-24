@@ -72,13 +72,13 @@ class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     # Enable nested prefix discovery
     enable_prefix_discovery = BooleanField(default=False)
     # Prefix workflow
-    workflow = PlainReferenceField(
+    workflow: Workflow | None = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "ip.PrefixProfile")
     )
-    style = ForeignKeyField(Style)
+    style: Style | None = ForeignKeyField(Style)
     pools = EmbeddedDocumentListField(PoolItem)
     # Template.subject to render Prefix.name
-    name_template = ForeignKeyField(Template)
+    name_template: Template | None = ForeignKeyField(Template)
     default_address_profile: AddressProfile | None = ReferenceField(AddressProfile, required=False)
     # Discovery policies
     prefix_discovery_policy = StringField(choices=[("E", "Enable"), ("D", "Disable")], default="D")
@@ -96,7 +96,7 @@ class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

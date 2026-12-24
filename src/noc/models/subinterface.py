@@ -72,10 +72,12 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     _model_id = "inv.SubInterface"
     enable_setting: ClassVar[str | None] = "enable_interface"
     resource_prefix: ClassVar[str | None] = "si"
-    interface = PlainReferenceField(Interface)
-    managed_object = ForeignKeyField(ManagedObject)
-    forwarding_instance = PlainReferenceField(ForwardingInstance, required=False)
-    l2_domain = PlainReferenceField(L2Domain, required=False)
+    interface: Interface | None = PlainReferenceField(Interface)
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
+    forwarding_instance: ForwardingInstance | None = PlainReferenceField(
+        ForwardingInstance, required=False
+    )
+    l2_domain: L2Domain | None = PlainReferenceField(L2Domain, required=False)
     name = StringField()
     description = StringField(required=False)
     profile: InterfaceProfile = PlainReferenceField(
@@ -101,7 +103,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     tunnel_type = StringField(choices=[(x, x) for x in TUNNEL_TYPES], required=False)
     tunnel_local_address = StringField(required=False)
     tunnel_remote_address = StringField(required=False)
-    project = ForeignKeyField(Project)
+    project: Project | None = ForeignKeyField(Project)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())

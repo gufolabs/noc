@@ -25,7 +25,7 @@ class CPEStatus(ModelIdMixin, Document):
     }
     _model_id = "sa.CPEStatus"
 
-    managed_object = ForeignKeyField(ManagedObject)
+    managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
     interface = StringField()
     local_id = StringField()
     global_id = StringField(unique=True)

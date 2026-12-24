@@ -11,7 +11,7 @@
 import datetime as dt
 import logging
 from collections.abc import Iterable
-from typing import Any, Self, cast
+from typing import TYPE_CHECKING, Any, Self, cast
 
 # Third-party modules
 from mongoengine.document import Document
@@ -54,6 +54,9 @@ from .managedobject import ManagedObject
 from .partials.addressitem import AddressItem  # noqa: F401
 from .pool import Pool
 from .servicesummary import ServiceSummary
+
+if TYPE_CHECKING:  # for annotations
+    from .service import Service
 
 DISCOVERY_SOURCE = InputSource.DISCOVERY
 CLIENT_INSTANCE_NAME = "client"
@@ -99,7 +102,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
         ],
     }
     _model_id = "sa.ServiceInstance"
-    service = PlainReferenceField("sa.Service", required=True)
+    service: Service = PlainReferenceField("sa.Service", required=True)
     # Instance Description
     type: InstanceType = EnumField(InstanceType, required=True, default=InstanceType.OTHER)
     name: str = StringField(required=False)

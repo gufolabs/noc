@@ -26,7 +26,7 @@ class PrefixListCache(ModelIdMixin, Document):
     meta = {"collection": "prefix_list_cache", "strict": False, "auto_create_index": False}
     _model_id = "peer.PrefixListCache"
 
-    peering_point = ForeignKeyField(PeeringPoint)
+    peering_point: PeeringPoint | None = ForeignKeyField(PeeringPoint)
     name = StringField()
     prefixes = EmbeddedDocumentListField(PrefixListCachePrefix)
     changed = DateTimeField()

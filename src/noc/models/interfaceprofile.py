@@ -91,8 +91,8 @@ class InterfaceProfile(
     label_match_ops: ClassVar[set[str] | None] = {"="}
     name = StringField(unique=True, required=True)
     description = StringField()
-    style = ForeignKeyField(Style, required=False)
-    workflow = PlainReferenceField(
+    style: Style | None = ForeignKeyField(Style, required=False)
+    workflow: Workflow | None = PlainReferenceField(
         Workflow,
         default=partial(Workflow.get_default_workflow, "inv.Interface"),
     )
@@ -152,7 +152,9 @@ class InterfaceProfile(
         ],
         default="d",
     )
-    default_notification_group = ForeignKeyField(NotificationGroup, required=False)
+    default_notification_group: NotificationGroup | None = ForeignKeyField(
+        NotificationGroup, required=False
+    )
     metrics_default_interval = IntField(default=0, min_value=0)
     # Interface profile metrics
     metrics = EmbeddedDocumentListField(InterfaceProfileMetrics)
@@ -165,9 +167,11 @@ class InterfaceProfile(
     allow_autosegmentation = BooleanField(default=False)
     allow_vacuum_bulling = BooleanField(default=False)
     # Validation policy
-    interface_validation_policy = PlainReferenceField(InterfaceValidationPolicy)
-    ifdesc_patterns = PlainReferenceField(IfDescPatterns)
-    ifdesc_handler = PlainReferenceField(Handler)
+    interface_validation_policy: InterfaceValidationPolicy | None = PlainReferenceField(
+        InterfaceValidationPolicy
+    )
+    ifdesc_patterns: IfDescPatterns | None = PlainReferenceField(IfDescPatterns)
+    ifdesc_handler: Handler | None = PlainReferenceField(Handler)
     # Enable abduct detection on interface
     enable_abduct_detection = BooleanField(default=False)
     subinterface_apply_policy = StringField(
@@ -188,7 +192,7 @@ class InterfaceProfile(
     match_rules = EmbeddedDocumentListField(MatchRule)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # Labels

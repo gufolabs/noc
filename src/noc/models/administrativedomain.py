@@ -74,19 +74,21 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     label_match_ops: ClassVar[set[str] | None] = {"=", "<"}
 
     name = models.CharField(max_length=255, unique=True)
-    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE)
+    parent: AdministrativeDomain | None = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.CASCADE
+    )
     description = models.TextField(null=True, blank=True)
-    default_pool = DocumentReferenceField(Pool, null=True, blank=True)
+    default_pool: Pool | None = DocumentReferenceField(Pool, null=True, blank=True)
     # Biosegmentation settings
-    bioseg_floating_name_template = models.ForeignKey(
+    bioseg_floating_name_template: Template | None = models.ForeignKey(
         Template, null=True, blank=True, on_delete=models.CASCADE
     )
-    bioseg_floating_parent_segment = DocumentReferenceField(
+    bioseg_floating_parent_segment: NetworkSegment | None = DocumentReferenceField(
         "inv.NetworkSegment", null=True, blank=True
     )
     # Integration with external NRI systems
     # Reference to remote system object has been imported from
-    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

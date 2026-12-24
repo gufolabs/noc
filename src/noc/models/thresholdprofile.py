@@ -58,7 +58,7 @@ class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Documen
     uuid = UUIDField(binary=True, unique=True)
     description = StringField()
     # Handler to filter and modify umbrella alarms
-    umbrella_filter_handler = PlainReferenceField(Handler)
+    umbrella_filter_handler: Handler | None = PlainReferenceField(Handler)
     # Window function settings
     # Window depth
     window_type = StringField(max_length=1, choices=[("m", "Measurements"), ("t", "Time")])
@@ -74,7 +74,7 @@ class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Documen
     # Window function configuration
     window_config = StringField()
     # Window preprocessor
-    value_handler = PlainReferenceField(Handler)
+    value_handler: Handler | None = PlainReferenceField(Handler)
     # thresholds config
     thresholds = EmbeddedDocumentListField(ThresholdConfig)
 

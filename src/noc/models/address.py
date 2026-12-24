@@ -34,9 +34,9 @@ class Address(ModelIdMixin, DocumentBiSyncMixin, Document):
         "indexes": ["building", "street", "remote_id"],
     }
     _model_id = "gis.Address"
-    building = PlainReferenceField(Building)
+    building: Building | None = PlainReferenceField(Building)
     # Address part
-    street = PlainReferenceField(Street)
+    street: Street | None = PlainReferenceField(Street)
     # Number
     num = IntField()
     num2 = IntField()  # Corner number

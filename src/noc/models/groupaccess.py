@@ -29,8 +29,8 @@ class GroupAccess(ModelIdMixin, NOCModel):
 
     _model_id = "sa.GroupAccess"
 
-    group = models.ForeignKey(Group, on_delete=models.CASCADE)
-    administrative_domain = models.ForeignKey(
+    group: Group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    administrative_domain: AdministrativeDomain | None = models.ForeignKey(
         AdministrativeDomain, null=True, blank=True, on_delete=models.CASCADE
     )
 

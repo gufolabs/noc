@@ -30,7 +30,7 @@ class KBGlobalBookmark(ModelIdMixin, NOCModel):
 
     _model_id = "kb.KBGlobalBookmark"
 
-    kb_entry = models.ForeignKey(KBEntry, unique=True, on_delete=models.CASCADE)
+    kb_entry: KBEntry = models.ForeignKey(KBEntry, unique=True, on_delete=models.CASCADE)
 
     def __str__(self):
         return str(self.kb_entry)

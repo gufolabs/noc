@@ -54,8 +54,8 @@ class MessageRoute(ModelIdMixin, DocumentByIdMixin, Document):
     match = EmbeddedDocumentListField(MRMatch)
     telemetry_sample = IntField()
     # Message transmuting handler
-    transmute_handler = PlainReferenceField(Handler)
-    transmute_template = ForeignKeyField(Template)
+    transmute_handler: Handler | None = PlainReferenceField(Handler)
+    transmute_template: Template | None = ForeignKeyField(Template)
     # Message actions
     action: str = StringField(
         choices=[
@@ -69,8 +69,8 @@ class MessageRoute(ModelIdMixin, DocumentByIdMixin, Document):
     )
     register_notification_method = BooleanField(default=False)
     stream = StringField()
-    notification_group = ForeignKeyField(NotificationGroup)
-    render_template = ForeignKeyField(Template)
+    notification_group: NotificationGroup | None = ForeignKeyField(NotificationGroup)
+    render_template: Template | None = ForeignKeyField(Template)
     headers = EmbeddedDocumentListField(MRAHeader)
 
     def iter_changed_datastream(self, changed_fields=None):

@@ -9,6 +9,7 @@
 
 # Python modules
 from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 # Third-party modules
 from mongoengine.document import Document
@@ -33,6 +34,9 @@ from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
 
+if TYPE_CHECKING:  # for annotations
+    from .vlanprofile import VLANProfile
+
 DEFAULT_UPLINK_POLICY = "seghier"
 
 
@@ -53,7 +57,7 @@ class NetworkSegmentProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin
     # segment discovery interval
     discovery_interval = IntField(default=86400)
     # Segment style
-    style = ForeignKeyField(Style, required=False)
+    style: Style | None = ForeignKeyField(Style, required=False)
     # Restrict MAC discovery to management vlan
     mac_restrict_to_management_vlan = BooleanField(default=False)
     # Management vlan, to restrict MAC search for MAC topology discovery
@@ -69,7 +73,7 @@ class NetworkSegmentProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin
     # Default profile for autocreated children segments
     # (i.e. during autosegmentation)
     # Copy this segment profile otherwise
-    autocreated_profile = PlainReferenceField("self")
+    autocreated_profile: NetworkSegmentProfile | None = PlainReferenceField("self")
     # List of enabled topology method
     # in order of preference (most preferable first)
     topology_methods = EmbeddedDocumentListField(SegmentTopologySettings)
@@ -78,17 +82,17 @@ class NetworkSegmentProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin
     # Enable VLAN discovery for appropriative management objects
     enable_vlan = BooleanField(default=False)
     # Default VLAN profile for discovered VLANs
-    default_vlan_profile = PlainReferenceField("vc.VLANProfile")
+    default_vlan_profile: VLANProfile | None = PlainReferenceField("vc.VLANProfile")
     # Biosegmentation persistence
     is_persistent = BooleanField(default=True)
     # Biosegmentation collision policy
     bio_collision_policy = EmbeddedDocumentListField(BioCollisionPolicy)
     # Target segment name template on calcification
     # Applied to calcified profile
-    calcified_name_template = ForeignKeyField(Template)
+    calcified_name_template: Template | None = ForeignKeyField(Template)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

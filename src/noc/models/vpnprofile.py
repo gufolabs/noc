@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 # Python modules
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 # Third-party modules
 from mongoengine.document import Document
@@ -28,6 +28,9 @@ from .remotesystem import RemoteSystem
 from .style import Style
 from .template import Template
 from .workflow import Workflow
+
+if TYPE_CHECKING:  # for annotations
+    from .prefixprofile import PrefixProfile
 
 
 @on_delete_check(
@@ -59,19 +62,19 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
         ],
         default="vrf",
     )
-    workflow = PlainReferenceField(Workflow)
+    workflow: Workflow | None = PlainReferenceField(Workflow)
     # Template.subject to render VPN/VRF.name
-    name_template = ForeignKeyField(Template)
-    style = ForeignKeyField(Style)
+    name_template: Template | None = ForeignKeyField(Template)
+    style: Style | None = ForeignKeyField(Style)
     # For vrf type -- default prefix profile
     # Used to create AFI root prefixes
-    default_prefix_profile = PlainReferenceField("ip.PrefixProfile")
+    default_prefix_profile: PrefixProfile | None = PlainReferenceField("ip.PrefixProfile")
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

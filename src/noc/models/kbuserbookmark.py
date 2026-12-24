@@ -32,8 +32,8 @@ class KBUserBookmark(ModelIdMixin, NOCModel):
 
     _model_id = "kb.KBUserBookmark"
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    kb_entry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
+    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
+    kb_entry: KBEntry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
 
     def __str__(self) -> str:
         return f"{self.user}: {self.kb_entry}"

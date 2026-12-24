@@ -94,11 +94,11 @@ class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
     stop = DateTimeField(required=False)
     is_completed = BooleanField(default=False)
     auto_confirm = BooleanField(default=True)
-    template = ForeignKeyField(Template)
+    template: Template | None = ForeignKeyField(Template)
     contacts = StringField()
     suppress_alarms = BooleanField()
     # Escalate TT during maintenance
-    escalate_managed_object = ForeignKeyField(ManagedObject)
+    escalate_managed_object: ManagedObject | None = ForeignKeyField(ManagedObject)
     # Time pattern when maintenance is active
     # None - active all the time
     time_pattern: TimePattern | None = ForeignKeyField(TimePattern)

@@ -62,7 +62,7 @@ class ProfileCheckRule(ModelIdMixin, CollectionMixin, Document):
     value = StringField(required=True)
     action = StringField(required=True, choices=["match", "maybe"], default="match")
     # Resulting profile name
-    profile = PlainReferenceField(Profile, required=True)
+    profile: Profile = PlainReferenceField(Profile, required=True)
     _rules_cache = cachetools.TTLCache(10, ttl=60)
 
     def __str__(self):

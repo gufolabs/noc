@@ -63,7 +63,7 @@ class ConnectionType(
     is_builtin = BooleanField(default=False)
     description = StringField()
     # Type extends another type, if not null
-    extend = PlainReferenceField("self", required=False)
+    extend: ConnectionType | None = PlainReferenceField("self", required=False)
     # List of available genders
     genders = StringField(
         choices=[
@@ -87,8 +87,8 @@ class ConnectionType(
     # Connection matchers
     matchers = EmbeddedDocumentListField(ConnectionMatcher)
     # Facade
-    male_facade = PlainReferenceField(Facade, required=False)
-    female_facade = PlainReferenceField(Facade, required=False)
+    male_facade: Facade | None = PlainReferenceField(Facade, required=False)
+    female_facade: Facade | None = PlainReferenceField(Facade, required=False)
 
     OPPOSITE_GENDER = {"s": "s", "m": "f", "f": "m"}
 

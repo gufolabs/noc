@@ -57,14 +57,14 @@ class AddressProfile(
     name = StringField(unique=True, required=True)
     description = StringField()
     # Address workflow
-    workflow = PlainReferenceField(
+    workflow: Workflow | None = PlainReferenceField(
         Workflow, default=partial(Workflow.get_default_workflow, "ip.Address")
     )
-    style = ForeignKeyField(Style)
+    style: Style | None = ForeignKeyField(Style)
     # Template.subject to render Address.name
-    name_template = ForeignKeyField(Template)
+    name_template: Template | None = ForeignKeyField(Template)
     # Template.subject to render Address.fqdn
-    fqdn_template = ForeignKeyField(Template)
+    fqdn_template: Template | None = ForeignKeyField(Template)
     # Send seen event to prefix
     seen_propagation_policy = StringField(choices=[("E", "Enable"), ("D", "Disable")], default="D")
     # Labels
@@ -72,7 +72,7 @@ class AddressProfile(
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

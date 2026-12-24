@@ -35,7 +35,7 @@ class KBEntryAttachment(ModelIdMixin, NOCModel):
 
     _model_id = "kb.KBEntryAttachment"
 
-    kb_entry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
+    kb_entry: KBEntry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
     name = models.CharField(max_length=256)
     description = models.CharField(max_length=256, null=True, blank=True)
     is_hidden = models.BooleanField(default=False)

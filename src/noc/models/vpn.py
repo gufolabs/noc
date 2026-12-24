@@ -44,19 +44,19 @@ class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelM
     enable_setting: ClassVar[str | None] = "enable_vpn"
 
     name = StringField(unique=True, required=True)
-    profile = PlainReferenceField(VPNProfile)
+    profile: VPNProfile | None = PlainReferenceField(VPNProfile)
     description = StringField()
-    state = PlainReferenceField(State)
+    state: State | None = PlainReferenceField(State)
     # Link to parent overlay
-    parent = PlainReferenceField("self")
-    project = ForeignKeyField(Project)
+    parent: VPN | None = PlainReferenceField("self")
+    project: Project | None = ForeignKeyField(Project)
     route_target = EmbeddedDocumentListField(RouteTargetItem)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
     # @todo: last_seen

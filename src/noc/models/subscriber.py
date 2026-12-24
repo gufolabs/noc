@@ -44,20 +44,20 @@ class Subscriber(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
 
     name = StringField()
     description = StringField()
-    profile = PlainReferenceField(SubscriberProfile)
-    state = PlainReferenceField(State)
+    profile: SubscriberProfile | None = PlainReferenceField(SubscriberProfile)
+    state: State | None = PlainReferenceField(State)
     # Main address
     address = StringField()
     # Technical contacts
     tech_contact_person = StringField()
     tech_contact_phone = StringField()
-    project = ForeignKeyField(Project)
+    project: Project | None = ForeignKeyField(Project)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system = PlainReferenceField(RemoteSystem)
+    remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem)
     # Object id in remote system
     remote_id = StringField()
 

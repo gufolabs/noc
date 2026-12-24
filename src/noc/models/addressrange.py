@@ -61,7 +61,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
 
     name = models.CharField(max_length=64, unique=True)
     is_active = models.BooleanField(default=True)
-    vrf = models.ForeignKey(VRF, on_delete=models.CASCADE)
+    vrf: VRF = models.ForeignKey(VRF, on_delete=models.CASCADE)
     afi = models.CharField(max_length=1, choices=AFI_CHOICES)
     from_address = CIDRField()
     to_address = CIDRField()

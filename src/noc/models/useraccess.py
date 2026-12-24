@@ -34,8 +34,8 @@ class UserAccess(ModelIdMixin, NOCModel):
 
     _model_id = "sa.UserAccess"
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    administrative_domain = models.ForeignKey(
+    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
+    administrative_domain: AdministrativeDomain | None = models.ForeignKey(
         AdministrativeDomain, null=True, blank=True, on_delete=models.CASCADE
     )
 
