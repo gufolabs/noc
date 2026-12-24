@@ -42,8 +42,10 @@ _IMPORTS = (
     "from noc.core.model.mixins.model_id.base import ModelIdMixin\n\n"
 )
 
+# Synthetic models are abstract so that the process-wide Document
+# subclass walk (test_0005_model_id) never sees them after teardown
 _MODEL_TPL = """class {name}(ModelIdMixin, Document):
-    meta = {{"collection": "{coll}", "strict": False, "auto_create_index": False}}
+    meta = {{"abstract": True}}
     _model_id = "test.{name}"
     name = StringField()
 """
@@ -126,10 +128,7 @@ def custom_path(tmp_path: Path) -> Generator[Path, Any]:
     (custom / "models").mkdir(parents=True)
     (custom / "models" / "__init__.py").write_text("", encoding="utf-8")
     (custom / "models" / "tag.py").write_text(
-        _IMPORTS
-        + "class CustomTag(ModelIdMixin, Document):\n"
-        + '    meta = {"collection": "customtagtest", '
-        '"strict": False, "auto_create_index": False}\n'
+        _IMPORTS + "class CustomTag(ModelIdMixin, Document):\n" + '    meta = {"abstract": True}\n'
         '    _model_id = "main.Tag"\n'
         "    name = StringField()\n",
         encoding="utf-8",
