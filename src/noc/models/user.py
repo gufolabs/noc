@@ -102,6 +102,7 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
         blank=True,
         related_name="user_set",
         related_query_name="user",
+        db_table="auth_user_groups",
     )
     # Heatmap position
     heatmap_lon = models.FloatField(blank=True, null=True, default=config.web.heatmap_lon)

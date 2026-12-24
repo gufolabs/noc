@@ -28,8 +28,10 @@ from noc.models import models_by_id
 
 _SRC = Path(noc.__file__).parent
 
-# M2M through tables keep their Django-generated names (decision B:
-# M2M relations are planned for removal from the schema).
+# M2M through tables keep their legacy prefixed names (decision B:
+# M2M relations are planned for removal from the schema). They are
+# pinned with an explicit db_table on the M2M fields, because Django
+# derives the through table from the model's db_table.
 _EXEMPT_TABLES = {
     "auth_user_groups",
     "dns_dnszoneprofile_masters",
@@ -65,6 +67,28 @@ def test_flat_db_table(database) -> None:
     djs = [c for c in models_by_id().values() if issubclass(c, Model)]
     assert djs
     bad = [(c.__name__, c._meta.db_table) for c in djs if c._meta.db_table != c.__name__.lower()]
+    assert not bad, bad
+
+
+def test_m2m_through_tables_pinned(database) -> None:
+    """
+    Every M2M field without an explicit through model pins its through
+    table name.
+
+    Django derives the through table from the model's ``db_table``
+    (``<db_table>_<field>``), so an unpinned M2M on a flat-named model
+    would silently point at a table that does not exist.
+    """
+    bad = [
+        f"{model.__name__}.{field.name}"
+        for model in models_by_id().values()
+        if issubclass(model, Model)
+        for field in model._meta.local_many_to_many
+        # An explicit through model manages its own table name; only
+        # auto-created throughs derive the name from the model's db_table.
+        if field.remote_field.through._meta.auto_created is not None
+        if not field.db_table
+    ]
     assert not bad, bad
 
 
