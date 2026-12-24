@@ -7,7 +7,7 @@
     "container_type": "chassis",
     "connection_rule__name": "Juniper | EX8200",
     "cr_context": "CHASSIS",
-    "labels": ["chasis"],
+    "labels": ["noc::inv::chassis"],
     "connections": [
         {
             "name": "fpm",

@@ -32,6 +32,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
 from noc.core.model.mixins.collection import CollectionMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.prettyjson import to_json
@@ -40,7 +41,6 @@ from .connectionrule import ConnectionRule
 from .connectiontype import ConnectionType
 from .facade import Facade
 from .glyph import Glyph
-from .label import Label
 from .partials.crossing import Crossing  # noqa: F401
 from .partials.modeitem import ModeItem  # noqa: F401
 from .partials.objectmodel_modelattr import ModelAttr  # noqa: F401
@@ -59,12 +59,15 @@ id_lock = Lock()
 @change
 @on_delete_check(check=[("inv.ModelMapping", "model"), ("inv.Object", "model")])
 @on_save
-class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document):
+class ObjectModel(
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixin, Document, LabelMixin
+):
     """
     Equipment vendor
     """
 
     _model_id = "inv.ObjectModel"
+    enable_setting: ClassVar[str | None] = "enable_objectmodel"
 
     _name_cache_maxsize: ClassVar[int] = 1000
 
@@ -109,6 +112,7 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Collecti
     glyph: Glyph | None = PlainReferenceField(Glyph, required=False)
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     _model_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
     _uuid_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
@@ -380,12 +384,10 @@ class ObjectModel(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Collecti
                 vendor = Vendor.get_by_id(vendor)
             UnknownModel.clear_unknown(vendor.code, part_no)
 
-    def iter_effective_labels(self):
-        return []
-
     @classmethod
-    def can_have_label(cls, label):
-        return Label.get_effective_setting(label, "enable_objectmodel")
+    def iter_effective_labels(cls, instance: ObjectModel) -> Iterable[list[str]]:
+        # Object model labels do not flow into the effective labels
+        return []
 
     def iter_next_connections(self, start: str, n: int) -> Iterable[ObjectModelConnection]:
         """

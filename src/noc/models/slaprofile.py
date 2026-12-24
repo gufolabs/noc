@@ -31,6 +31,7 @@ from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.by_name.document import DocumentByNameMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 
@@ -48,13 +49,15 @@ metrics_lock = Lock()
 @change
 @on_delete_check(check=[("sla.SLAProbe", "profile")])
 class SLAProfile(
-    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
+    ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin
 ):
     """
     SLA profile and settings
     """
 
     _model_id = "sla.SLAProfile"
+    # The profile inherits the label policy of the probe
+    enable_setting: ClassVar[str | None] = "enable_slaprobe"
 
     _name_cache_maxsize: ClassVar[int] = 1000
 
@@ -82,6 +85,7 @@ class SLAProfile(
     metrics = EmbeddedDocumentListField(SLAProfileMetrics)
     # Labels
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
 
     # Caches
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
@@ -104,10 +108,6 @@ class SLAProfile(
             )
             sp.save()
         return cast("Self", sp)
-
-    @classmethod
-    def can_have_label(cls, label):
-        return Label.get_effective_setting(label, "enable_slaprobe")
 
     @staticmethod
     def config_from_settings(
