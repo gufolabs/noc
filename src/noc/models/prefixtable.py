@@ -22,6 +22,9 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 @on_delete_check(
     check=[("main.Label", "match_prefixfilter.prefix_table")],
+    delete=[
+        ("main.PrefixTablePrefix", "table"),
+    ],
     clean_lazy_labels="prefixfilter",
 )
 class PrefixTable(ModelIdMixin, NOCModel):

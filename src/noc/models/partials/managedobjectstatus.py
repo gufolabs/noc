@@ -34,8 +34,8 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
 
     _model_id = "sa.ManagedObjectStatus"
 
-    managed_object = ForeignKey(ManagedObject, on_delete=CASCADE, unique=True)
-    status = BooleanField()
+    managed_object = ForeignKey(ManagedObject, on_delete=CASCADE, primary_key=True)
+    status = BooleanField(default=False)
     last = DateTimeField(auto_now_add=True)
 
     def __str__(self):

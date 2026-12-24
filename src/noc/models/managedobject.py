@@ -224,8 +224,11 @@ logger = logging.getLogger(__name__)
     ],
     delete=[
         ("sa.ManagedObjectAttribute", "managed_object"),
+        ("sa.ManagedObjectStatus", "managed_object"),
+        ("sa.ManagedObjectWatchers", "managed_object"),
         ("sa.CPEStatus", "managed_object"),
         ("inv.CPE", "controllers__managed_object"),
+        ("inv.Discovery", "managed_object"),
         ("inv.MACDB", "managed_object"),
         ("sa.ServiceSummary", "managed_object"),
         ("inv.DiscoveryID", "object"),

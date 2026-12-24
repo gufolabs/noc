@@ -30,6 +30,8 @@ logger = logging.getLogger(__name__)
 class GeocoderCache(ModelIdMixin, Document):
     meta = {
         "collection": "geocodercache",
+        "strict": False,
+        "auto_create_index": False,
         "indexes": [{"fields": ["expires"], "expireAfterSeconds": 0}],
     }
     _model_id = "gis.GeocoderCache"
