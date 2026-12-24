@@ -70,7 +70,7 @@ The model registry is **self-populating** (no hand-maintained `_MODELS` dict):
 - Custom model shadows (`noc.custom.models.*`) are picked up via `iter_customized_bases` (same convention as migrations): a `custom` stem overrides the core one, a stem with no core module is an addition.
 - The id → class map is built **lazily** on the first `models_by_id()` / `get_model()` / `iter_model_id()` call (`import noc.models` does no scanning). `load_models()` is a forced warm-up.
 - ClickHouse models are **out of scope** for the loader (BI deferral): they join the registry through the static `_EXTRA_MODELS` entries in `models/__init__.py`.
-- Derived feature registries: `FTS_MODELS` and `RESOURCE_MODELS` are resolved lazily (PEP 562 `__getattr__`) from `FeatureModelLoader` scans (mixin membership); consumers using `from noc.models import FTS_MODELS` / `RESOURCE_MODELS` are unchanged.
+- Derived feature registries: `FTS_MODELS` and `RESOURCE_MODELS` are computed during the one-time registry build (mixin membership in the same scan pass) and exposed lazily (PEP 562 `__getattr__`); consumers using `from noc.models import FTS_MODELS` / `RESOURCE_MODELS` are unchanged.
 - `LABEL_MODELS` and `COLLECTIONS` stay **literals**: LABEL_MODELS additionally covers four label models without `LabelMixin` (pre-existing semantics), COLLECTIONS preserves the topological `depends_on` order.
 - `_STEM_EXCEPTIONS` maps a model id to a non-lowercased stem and is the single source of truth for the stem-naming contract test (step 3.3).
 - New model modules need **no registry edits**: the id comes from `_model_id`, the stem from the class name. Golden registry tests (`tests/models/test_0012_registry.py`) pin the legacy id floor.

@@ -22,7 +22,6 @@ resolved lazily (PEP 562).
 
 # Python modules
 import importlib
-import logging
 from collections.abc import Iterable
 from typing import Any, cast
 
@@ -38,8 +37,6 @@ from noc.core.model.loaders.base import ModelLoader
 from noc.core.model.mixins.fts import FTSMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.mixins.resource import ResourceMixin
-
-logger = logging.getLogger(__name__)
 
 DB_MODEL_INSTANCE = DjangoModel | Document
 DB_MODEL_TYPE = type[NOCModel] | type[Document]

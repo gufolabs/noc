@@ -11,16 +11,11 @@ ModelLoader
     Gufo Loader for the flat model package: one module, exactly
     one model. A module defining more than one model raises
     ``RuntimeError``.
-
-FeatureModelLoader
-    ModelLoader filtered by a feature mixin: only models
-    inheriting the given mixin are yielded.
 """
 
 # Python modules
 from collections.abc import Iterable
 from types import ModuleType
-from typing import Any
 
 # Third-party modules
 from django.db.models import Model as DjangoModel
@@ -63,30 +58,3 @@ class ModelLoader(Loader[type[DjangoModel | Document]]):
             msg = f"Module {module.__name__} defines multiple models: {names}"
             raise RuntimeError(msg)
         return members
-
-
-class FeatureModelLoader(ModelLoader):
-    """
-    ModelLoader filtered by a feature mixin.
-
-    Only models inheriting the ``feature`` mixin are yielded; the
-    one-model-per-module guard still applies.
-    """
-
-    def __init__(self, feature: type, **kwargs: Any) -> None:
-        super().__init__(**kwargs)
-        self._feature = feature
-
-    def iter_members(self, module: ModuleType) -> Iterable[tuple[str, object]]:
-        """
-        Yield only the feature models of the module.
-
-        Args:
-            module: Module to inspect.
-
-        Returns:
-            Tuples with member names and feature models.
-        """
-        for name, member in super().iter_members(module):
-            if isinstance(member, type) and issubclass(member, self._feature):
-                yield name, member
