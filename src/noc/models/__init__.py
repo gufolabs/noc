@@ -109,6 +109,8 @@ def _resolve_model_direct(model_id: str) -> DB_MODEL_TYPE | None:
     Returns:
         The model class, or None if it cannot be resolved.
     """
+    if model_id in _EXTRA_MODELS:
+        return _resolve_extra(model_id)
     _, _, cls_name = model_id.rpartition(".")
     stem = _STEM_EXCEPTIONS.get(model_id, cls_name.lower())
     for base in _MODEL_BASES:
@@ -189,6 +191,14 @@ def get_model(model_id: str) -> DB_MODEL_TYPE:
         # first enumeration (``iter_model_id`` / ``load_models`` /
         # ``models_by_id``).
         model = _resolve_model_direct(model_id)
+        if model is None and _BUILDING is None:
+            # A direct import cannot see ids whose historical class name
+            # differs from the current one (for example, the
+            # "ip.Address" id carried by the IPAddress class). Fall back
+            # to the full scan; a re-entrant call made from inside the
+            # build keeps the direct-only behavior.
+            models_by_id()
+            model = (_MODELS_BY_ID or {}).get(model_id)
     else:
         model = _MODELS_BY_ID.get(model_id)
     if model is None:

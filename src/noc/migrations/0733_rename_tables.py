@@ -91,9 +91,14 @@ class Migration(BaseMigration):
 
     def migrate(self) -> None:
         # Re-key custom field rows while the registry table still has
-        # its old name.
+        # its old name. The column name is quoted: "table" is a
+        # reserved word in PostgreSQL.
+        qn = self.db.quote_name
         for old, new in self.RENAMES.items():
-            self.db.execute("UPDATE main_customfield SET table = %s WHERE table = %s", (new, old))
+            self.db.execute(
+                f"UPDATE main_customfield SET {qn('table')} = %s WHERE {qn('table')} = %s",
+                (new, old),
+            )
         # Rename the tables. Indexes, constraints and sequences move
         # with the table.
         for old, new in self.RENAMES.items():

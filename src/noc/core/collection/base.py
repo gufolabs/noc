@@ -22,7 +22,7 @@ from uuid import UUID
 import bson
 import cachetools
 import orjson
-from django.db.utils import IntegrityError
+from django.db.utils import IntegrityError, ProgrammingError
 from mongoengine.document import Document
 from mongoengine.errors import NotUniqueError
 from mongoengine.fields import (
@@ -143,9 +143,11 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         if not cls._MODELS:
             for c in COLLECTIONS:
                 cm = get_model(c)
-                # Fail fast on models without collection configuration
-                get_collection_config(cm)
-                cls._MODELS[cls.create(cm).name] = cm
+                # Fail fast on models without collection configuration.
+                # The name comes from the configuration directly: building
+                # a collection instance here would run its constructor (and
+                # its database probe) for no reason.
+                cls._MODELS[get_collection_config(cm).name] = cm
         return cls._MODELS
 
     @classmethod
@@ -391,7 +393,13 @@ class BaseCollection[T: DB_MODEL_TYPE](ABC):
         Returns:
             True if the collection is empty, False otherwise.
         """
-        return not bool(self.objects.all()[:1])
+        try:
+            return not bool(self.objects.all()[:1])
+        except ProgrammingError:
+            # A missing table means there are no records. This can happen
+            # during the migration replay, when the model already points
+            # to a table name that is renamed by a later migration.
+            return True
 
     def find_by_unique_fields(self, d: dict[str, Any]) -> DB_MODEL_INSTANCE | None:
         """
