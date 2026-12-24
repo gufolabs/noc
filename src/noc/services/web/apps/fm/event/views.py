@@ -13,13 +13,13 @@ import orjson
 from django.http import HttpRequest
 
 # NOC modules
-from noc.bi.models.events import Events
 from noc.config import config
 from noc.core.clickhouse.connect import connection
 from noc.core.fm.event import Event, EventSeverity, EventSource, MessageType, Target, Var
 from noc.core.i18n import t
 from noc.core.service.loader import get_service
 from noc.models.administrativedomain import AdministrativeDomain
+from noc.models.ch.events import Events
 from noc.models.eventclass import EventClass
 from noc.models.managedobject import ManagedObject
 from noc.models.networksegment import NetworkSegment

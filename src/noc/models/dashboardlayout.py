@@ -8,8 +8,8 @@
 # Python modules
 
 # Third-party modules
-from mongoengine.document import Document, EmbeddedDocument
-from mongoengine.fields import EmbeddedDocumentListField, IntField, StringField, UUIDField
+from mongoengine.document import Document
+from mongoengine.fields import EmbeddedDocumentListField, StringField, UUIDField
 
 # NOC modules
 from noc.core.collection.config import CollectionConfig
@@ -17,35 +17,7 @@ from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.prettyjson import to_json
 
-
-class DashboardCell(EmbeddedDocument):
-    name = StringField()
-    # Row number
-    row = IntField(min_value=0)
-    # Height
-    height = IntField()
-    # Extra small devices columns (Phones, <768px)
-    xs = IntField()
-    # Small devices columns (Tablets, <992px)
-    sm = IntField()
-    # Medium devices (Desktop, <1200px)
-    md = IntField()
-    # Large devices (Desktop, > 1200px)
-    lg = IntField()
-
-    def __str__(self):
-        return self.name
-
-    def to_json(self, *args, **kwargs):
-        return {
-            "name": self.name,
-            "row": self.row,
-            "xs": self.xs,
-            "sm": self.sm,
-            "md": self.md,
-            "lg": self.lg,
-            "height": self.height,
-        }
+from .partials.dashboardcell import DashboardCell  # noqa: F401
 
 
 class DashboardLayout(ModelIdMixin, CollectionMixin, Document):

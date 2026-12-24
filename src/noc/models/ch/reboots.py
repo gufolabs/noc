@@ -25,8 +25,9 @@ from noc.core.clickhouse.fields import (
     ReferenceField,
 )
 from noc.core.clickhouse.model import Model
-from noc.models.administrativedomain import AdministrativeDomain as AdministrativeDomainM
-from noc.models.useraccess import UserAccess
+
+from ..administrativedomain import AdministrativeDomain as AdministrativeDomainM
+from ..useraccess import UserAccess
 
 
 class Reboots(Model):

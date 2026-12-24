@@ -6,10 +6,10 @@
 # ----------------------------------------------------------------------
 
 # NOC modules
-from noc.bi.models.alarmlogs import AlarmLogs
 from noc.core.etl.bi.stream import Stream
 from noc.models.alarmclass import AlarmClass
 from noc.models.archivedalarm import ArchivedAlarm
+from noc.models.ch.alarmlogs import AlarmLogs
 from noc.models.managedobject import ManagedObject
 
 from .base import BaseExtractor

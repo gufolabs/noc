@@ -9,8 +9,8 @@
 from django.http import HttpRequest
 
 # NOC modules
-from noc.bi.models.dashboardlayout import DashboardLayout
 from noc.core.i18n import t
+from noc.models.dashboardlayout import DashboardLayout
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
 
 
