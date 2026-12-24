@@ -18,7 +18,6 @@ Covers the self-populating registry machinery:
 """
 
 # Python modules
-import importlib
 import sys
 from collections.abc import Generator
 from contextlib import contextmanager
@@ -144,8 +143,6 @@ def custom_path(tmp_path: Path) -> Generator[Path, Any]:
         router.set_custom_path(original)
         for mod in [m for m in sys.modules if m.startswith("noc.custom")]:
             del sys.modules[mod]
-        if "noc.custom.models" in sys.modules:
-            importlib.reload(sys.modules["noc.custom.models"])
 
 
 def _custom_loader() -> ModelLoader:
