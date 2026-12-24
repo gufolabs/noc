@@ -10,6 +10,7 @@
 # Python modules
 from contextlib import suppress
 from threading import Lock
+from typing import ClassVar
 
 # Third-party modules
 import cachetools
@@ -32,6 +33,7 @@ from noc.core.change.decorator import change
 from noc.core.model.decorator import on_delete_check, on_save, tree
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import PlainReferenceField
 from noc.core.scheduler.job import Job
@@ -60,7 +62,7 @@ _path_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     ]
 )
 @on_save
-class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
+class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
     meta = {
         "collection": "networksegments",
         "strict": False,
@@ -68,6 +70,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         "indexes": ["parent", "sibling", "adm_domains"],
     }
     _model_id = "inv.NetworkSegment"
+    enable_setting: ClassVar[str | None] = "enable_networksegment"
 
     name = StringField(unique=True, required=True)
     parent = ReferenceField("self", required=False)
@@ -92,6 +95,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
 
     settings = DictField(default=dict)
     labels = ListField(StringField())
+    effective_labels = ListField(StringField())
     l2_domain: L2Domain | None = PlainReferenceField(L2Domain, required=False)
     # Sibling segment, if part of larger structure with
     # horizontal links

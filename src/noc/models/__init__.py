@@ -242,10 +242,13 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(msg)
 
 
-# Model -> label enable setting. A literal (not derived): it also
-# covers the four label models without LabelMixin (ActiveAlarm,
-# NetworkSegment, ObjectModel, SLAProfile), whose settings carry
-# pre-existing semantics (see the test_0010_label_mixin contract)
+# Model -> label enable setting. A literal (not derived): it covers
+# fm.ActiveAlarm, which supports labels without LabelMixin (hot path,
+# hand-written policy), and its values drive the UI allow_models
+# mapping. Profile models that validate against the parent entity
+# (vc.VLANProfile, vc.VPNProfile, sla.SLAProfile) carry the own
+# setting here while their enable_setting points to the parent.
+# See tests/models/test_0010_label_mixin.py for the registry guard.
 LABEL_MODELS = {
     "pm.Agent": "enable_agent",
     "sa.Service": "enable_service",
