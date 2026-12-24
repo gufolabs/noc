@@ -18,5 +18,5 @@ class EventLog(document.EmbeddedDocument):
     to_status = fields.StringField(max_length=1, choices=EVENT_STATE_CHOICES, required=True)
     message = fields.StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.timestamp} [{self.from_status} -> {self.to_status}]: {self.message}"

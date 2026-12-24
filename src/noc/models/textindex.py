@@ -57,7 +57,7 @@ class TextIndex(ModelIdMixin, Document):
 
     rx_phrases = re.compile(r"(\d+(?:[-_.:]\d+)+)")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.model}:{self.object}"
 
     def get_object(self):

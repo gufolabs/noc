@@ -71,10 +71,10 @@ class Division(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.short_name:
             return self.short_name
-        return self.name
+        return str(self.name)
 
     def get_children(self):
         return Division.objects.filter(parent=self.id)

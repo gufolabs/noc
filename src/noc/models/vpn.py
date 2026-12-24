@@ -62,7 +62,7 @@ class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelM
     # @todo: last_seen
     # @todo: expired
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

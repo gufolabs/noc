@@ -136,7 +136,7 @@ class MetricType(
     required_capability: Capability | None = PlainReferenceField(Capability)
     _field_cache = cachetools.TTLCache(maxsize=200, ttl=300)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property
@@ -349,7 +349,7 @@ class MetricType(
             yield "cfgmetrics", self.id
 
     @classmethod
-    def get_config(cls, metric_type: MetricType):
+    def get_config(cls, metric_type: MetricType) -> dict:
         """Create config for Services"""
         rules = []
         for num, cm in enumerate(metric_type.collector_mappings):

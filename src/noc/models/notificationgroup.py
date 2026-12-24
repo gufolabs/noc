@@ -181,7 +181,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         default=list,
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

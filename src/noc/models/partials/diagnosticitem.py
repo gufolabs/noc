@@ -33,7 +33,7 @@ class DiagnosticItem(EmbeddedDocument):
     reason: str | None = StringField(required=False)
     changed: dt.datetime | None = DateTimeField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.diagnostic}: {','.join(c.name for c in self.checks)}; C: {self.changed}"
 
     def get_value(self) -> DiagnosticValue:

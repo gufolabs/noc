@@ -226,7 +226,7 @@ class ServiceProfile(
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "Service Default"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def on_save(self) -> None:

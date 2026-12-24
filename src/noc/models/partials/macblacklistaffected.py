@@ -19,7 +19,7 @@ class MACBlacklistAffected(EmbeddedDocument):
     vendor = PlainReferenceField(Vendor)
     platform = PlainReferenceField(Platform)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.platform:
             return f"{self.vendor.name}:{self.platform.name}"
         return self.vendor.name

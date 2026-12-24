@@ -63,7 +63,7 @@ class DiscoveryID(ModelIdMixin, DocumentByIdMixin, Document):
     _mac_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
     _udld_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.object.name
 
     def iter_changed_datastream(self, changed_fields=None):

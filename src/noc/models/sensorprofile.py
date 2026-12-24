@@ -99,7 +99,7 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "Sensor Default"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

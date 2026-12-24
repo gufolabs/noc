@@ -49,7 +49,7 @@ class ReportParam(EmbeddedDocument):
     hide = BooleanField(default=False)
     localization = DictField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

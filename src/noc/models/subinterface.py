@@ -108,7 +108,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object.name} {self.name}"
 
     @property

@@ -23,7 +23,7 @@ class AlarmLog(EmbeddedDocument):
     internal = BooleanField(default=True)
     error_code = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
 
         if self.tt_id:
             return f"{self.timestamp} [{self.from_status} -> {self.to_status}]: [TT_ID: {self.tt_id}] {self.message}"

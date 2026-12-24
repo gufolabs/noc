@@ -30,5 +30,5 @@ class AlarmClassConfig(ModelIdMixin, Document):
     control_time1 = IntField(required=False)
     control_timeN = IntField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.alarm_class.name

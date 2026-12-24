@@ -109,7 +109,7 @@ class Report(
 
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_localization(self, field: str, lang: str | None = None):

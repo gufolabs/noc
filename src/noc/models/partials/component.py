@@ -25,7 +25,7 @@ class Component(EmbeddedDocument):
     model = StringField(required=True)
     args = EmbeddedDocumentListField(ComponentArgs)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __eq__(self, other):

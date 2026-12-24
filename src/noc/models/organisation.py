@@ -46,5 +46,5 @@ class Organisation(ModelIdMixin, NOCModel):
     # mnt-ref
     mnt_ref: Maintainer = models.ForeignKey(Maintainer, on_delete=models.CASCADE)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f" {self.organisation} ({self.org_name})"

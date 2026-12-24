@@ -54,8 +54,8 @@ class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
 
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=3)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def get_implied_permissions(self):
         if not self.implied:

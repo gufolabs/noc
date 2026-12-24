@@ -73,7 +73,7 @@ class Vendor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMix
     _code_cache = cachetools.TTLCache(1000, ttl=60)
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

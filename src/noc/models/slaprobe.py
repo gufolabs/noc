@@ -107,7 +107,7 @@ class SLAProbe(
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.name}"
 
     @property
@@ -228,7 +228,7 @@ class SLAProbe(
             )
 
     @classmethod
-    def get_metric_config(cls, sla_probe: SLAProbe):
+    def get_metric_config(cls, sla_probe: SLAProbe) -> dict:
         """
         Return MetricConfig for Metrics service
         """

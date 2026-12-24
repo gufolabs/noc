@@ -86,7 +86,7 @@ class ObjectConnection(ModelIdMixin, DocumentByIdMixin, Document):
                 coordinates=[o1.point["coordinates"], o2.point["coordinates"]]
             )
 
-    def p2p_get_other(self, object):
+    def p2p_get_other(self, object) -> tuple:
         """
         Return other side
         as object, name

@@ -96,7 +96,7 @@ class CustomField(ModelIdMixin, NOCModel):
     _installed = set()
     _table_fields = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.table}.{self.name}"
 
     @property
@@ -104,11 +104,11 @@ class CustomField(ModelIdMixin, NOCModel):
         return "." not in self.table
 
     @property
-    def db_column(self):
+    def db_column(self) -> str:
         return f"cust_{self.name}"
 
     @property
-    def index_name(self):
+    def index_name(self) -> str:
         return f"{self.table}_{self.name}"
 
     def get_enums(self):
@@ -164,7 +164,7 @@ class CustomField(ModelIdMixin, NOCModel):
         raise NotImplementedError
 
     @property
-    def db_create_statement(self):
+    def db_create_statement(self) -> str:
         # @todo: Use django's capabilities to generate SQL
         # field.db_type ?
         if self.type == "str":
@@ -184,7 +184,7 @@ class CustomField(ModelIdMixin, NOCModel):
         return f'ALTER TABLE {self.table} ADD COLUMN "{self.db_column}" {r} NULL'
 
     @property
-    def db_drop_statement(self):
+    def db_drop_statement(self) -> str:
         return f'ALTER TABLE {self.table} DROP COLUMN "{self.db_column}"'
 
     def execute(self, sql) -> None:
@@ -343,7 +343,7 @@ class CustomField(ModelIdMixin, NOCModel):
             m._fields_ordered = (*m._fields_ordered, fn)
 
     @property
-    def ext_model_field(self):
+    def ext_model_field(self) -> dict:
         """
         Dict containing ExtJS model field description
         """

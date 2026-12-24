@@ -24,5 +24,5 @@ class RemoteMappingItem(EmbeddedDocument):
     remote_id: str = StringField(required=True)
     sources: str = StringField(default="o")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.remote_system.name}@{self.remote_id} ({''.join(self.sources)})"

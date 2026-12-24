@@ -30,5 +30,5 @@ class InteractionLog(ModelIdMixin, Document):
     op = EnumField(Interaction)
     text = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)

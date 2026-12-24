@@ -30,7 +30,7 @@ class Overlay(ModelIdMixin, Document):
 
     _overlay_cache = {}  # name -> Overlay
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_overlay(self):

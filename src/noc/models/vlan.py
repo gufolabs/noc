@@ -95,7 +95,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
 
     _domain_vlan_cache = cachetools.TTLCache(maxsize=200, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.l2_domain}:{self.vlan} ({self.name})"
 
     @classmethod
@@ -236,7 +236,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
         """
         yield "vc.L2Domain", str(self.l2_domain.id)
 
-    def get_matcher_ctx(self):
+    def get_matcher_ctx(self) -> dict:
         """"""
         if not self.state:
             state = self.profile.workflow.get_default_state()

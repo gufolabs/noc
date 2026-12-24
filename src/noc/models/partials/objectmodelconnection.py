@@ -45,8 +45,8 @@ class ObjectModelConnection(EmbeddedDocument):
     composite_pins = StringField(required=False)
     data = EmbeddedDocumentListField(ModelAttr)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def __eq__(self, other: ObjectModelConnection):
         return (

@@ -204,7 +204,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
     # Enable -> Model_id map
     ENABLE_MODEL_ID_MAP = {v: k for k, v in LABEL_MODELS.items()}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property
@@ -275,7 +275,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         return self.name.split("::")[-1]
 
     @property
-    def badges(self):
+    def badges(self) -> list:
         if self.is_builtin:
             return ["fa-ils"]
         return []

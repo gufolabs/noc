@@ -35,7 +35,7 @@ class BandFormat(EmbeddedDocument):
     def is_root(self) -> bool:
         return self.name == ROOT_BAND
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

@@ -37,7 +37,7 @@ class MIBPreference(ModelIdMixin, CollectionMixin, Document):
     preference = IntField(required=True, unique=True)  # The less the better
     uuid = UUIDField(binary=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.mib}({int(self.preference)})"
 
     def get_json_path(self) -> Path:

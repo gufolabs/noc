@@ -17,5 +17,5 @@ from ..managedobject import ManagedObject
 class MaintenanceObject(EmbeddedDocument):
     object = ForeignKeyField(ManagedObject, required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.object}"

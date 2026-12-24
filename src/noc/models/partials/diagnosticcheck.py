@@ -43,7 +43,7 @@ class DiagnosticCheck(EmbeddedDocument):
     remote_system: RemoteSystem | None = PlainReferenceField(RemoteSystem, required=False)
     include_credential: bool = BooleanField(default=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.include_credential:
             return f"{self.check}:creds;{self.ctx}"
         if self.remote_system:

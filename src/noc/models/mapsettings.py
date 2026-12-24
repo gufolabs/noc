@@ -71,7 +71,7 @@ class MapSettings(ModelIdMixin, Document):
     nodes = EmbeddedDocumentListField(NodeSettings)
     links = EmbeddedDocumentListField(LinkSettings)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.gen_type}: {self.gen_id} ({self.gen_version})"
 
     def get_nodes(self):

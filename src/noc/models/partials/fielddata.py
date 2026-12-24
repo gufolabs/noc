@@ -48,7 +48,7 @@ class FieldData(EmbeddedDocument):
     # Action Context
     set_context = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         field = self.field or self.capability
         if self.condition and self.value:
             r = f"{field} {self.condition} {self.value}"
@@ -56,7 +56,7 @@ class FieldData(EmbeddedDocument):
             r = field
         if self.set_context:
             r = f"{r} (set: {self.set_context})"
-        return r
+        return str(r)
 
     def clean(self) -> None:
         super().clean()

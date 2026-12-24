@@ -124,12 +124,12 @@ class CPE(
     effective_labels = ListField(StringField())
     extra_labels = DictField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if not self.state:
             return f"{self.label or self.id} ({self.controllers})"
         return f"{self.label or self.id} ({self.controllers}) - ({self.state.name})"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return str(self.controller)
 
     @property
@@ -323,7 +323,7 @@ class CPE(
             )
 
     @classmethod
-    def get_metric_config(cls, cpe: CPE):
+    def get_metric_config(cls, cpe: CPE) -> dict:
         """Return MetricConfig for Metrics service"""
         if not cpe.state or not cpe.state.is_productive:
             return {}
@@ -386,7 +386,7 @@ class CPE(
                     )
                 )
 
-    def get_index(self):
+    def get_index(self) -> dict:
         """
         Get FTS index
         """
@@ -402,7 +402,7 @@ class CPE(
         }
 
     @classmethod
-    def get_search_result_url(cls, obj_id):
+    def get_search_result_url(cls, obj_id) -> str:
         return f"/api/card/view/cpe/{obj_id}/"
 
     @classmethod

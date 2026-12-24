@@ -58,7 +58,7 @@ class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
     # Compiled MIB version
     version = IntField(required=False, default=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -232,7 +232,7 @@ class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
         return oid
 
     @classmethod
-    def get_name_and_syntax(cls, oid):
+    def get_name_and_syntax(cls, oid) -> tuple:
         """
         Resolve oid to name and syntax
         Args:

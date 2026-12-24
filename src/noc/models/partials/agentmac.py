@@ -15,5 +15,5 @@ from mongoengine.fields import (
 class AgentMAC(EmbeddedDocument):
     mac = StringField()
 
-    def __str__(self):
-        return self.mac
+    def __str__(self) -> str:
+        return str(self.mac)

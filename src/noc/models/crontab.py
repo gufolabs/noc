@@ -46,7 +46,7 @@ class CronTab(ModelIdMixin, Document):
     SCHEDULER = "scheduler"
     JCLS = "noc.services.scheduler.jobs.cron.CronJob"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

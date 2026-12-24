@@ -29,7 +29,7 @@ class Outage(ModelIdMixin, Document):
     start = DateTimeField()
     stop = DateTimeField()  # None for active outages
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{int(self.object)}"
 
     @property

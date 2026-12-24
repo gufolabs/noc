@@ -40,7 +40,7 @@ class FailedEvent(ModelIdMixin, Document):
     traceback = StringField()
     log = EmbeddedDocumentListField(EventLog)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.id}"
 
     def mark_as_new(self, message=None) -> None:

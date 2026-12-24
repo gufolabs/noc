@@ -34,7 +34,7 @@ class Reboot(ModelIdMixin, Document):
     ts = DateTimeField()  # Recovered time
     last = DateTimeField()  # Last up timestamp
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{int(self.object)}"
 
     @classmethod

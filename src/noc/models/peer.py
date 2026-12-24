@@ -171,7 +171,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
 
     rpsl = GridVCSField("rpsl_peer")
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.peering_point:
             return f" {self.remote_asn} ({self.remote_ip}@{self.peering_point.hostname})"
         return f" {self.remote_asn} ({self.remote_ip})"

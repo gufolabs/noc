@@ -105,7 +105,7 @@ class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "Default Resource"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def on_save(self) -> None:

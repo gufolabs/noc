@@ -142,7 +142,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=120)
     _lazy_labels_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.technology.name})"
 
     @classmethod
@@ -150,7 +150,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self):
+    def get_path(self) -> list:
         """
         Returns list of parent segment ids
         """

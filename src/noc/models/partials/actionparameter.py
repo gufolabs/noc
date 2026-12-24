@@ -33,7 +33,7 @@ class ActionParameter(EmbeddedDocument):
     scope_command = StringField()
     scope_exit = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.type})"
 
     @property

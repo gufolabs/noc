@@ -47,7 +47,7 @@ class Action(EmbeddedDocument):
     # manually: bool = BooleanField(default=True)
     # Sync collection Default ?
 
-    def __str__(self):
+    def __str__(self) -> str:
         r = []
         if self.handler:
             r.append(f"H::{self.handler}")

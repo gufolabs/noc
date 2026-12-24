@@ -19,5 +19,5 @@ class EventPlugin(EmbeddedDocument):
     name = StringField()
     config = DictField(default={})
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

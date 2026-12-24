@@ -34,7 +34,7 @@ class PhoneNumberProfile(ModelIdMixin, DocumentByIdMixin, Document):
     style: Style | None = ForeignKeyField(Style)
     workflow: Workflow | None = PlainReferenceField(Workflow)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_css_class(self) -> str | None:

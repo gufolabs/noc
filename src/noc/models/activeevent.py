@@ -75,7 +75,7 @@ class ActiveEvent(ModelIdMixin, DocumentByIdMixin, Document):
     _id_l2_key: ClassVar[str | None] = "activeevent-%s"
     _id_l2_ttl: ClassVar[int | None] = 900
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.id}"
 
     def mark_as_new(self, message=None) -> None:

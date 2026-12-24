@@ -38,7 +38,7 @@ class IgnorePattern(ModelIdMixin, DocumentByIdMixin, Document):
     is_active = BooleanField(default=True)
     description = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.source}: {self.pattern}"
 
     def iter_changed_datastream(self, changed_fields=None):
@@ -46,7 +46,7 @@ class IgnorePattern(ModelIdMixin, DocumentByIdMixin, Document):
             yield "cfgeventrules", f"ignore_pattern:{self.id}"
 
     @classmethod
-    def get_rule_config(cls, pattern: IgnorePattern):
+    def get_rule_config(cls, pattern: IgnorePattern) -> dict:
         """Return MetricConfig for Metrics service"""
         if not pattern.is_active:
             msg = "Rule not activated"

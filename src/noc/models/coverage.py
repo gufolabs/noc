@@ -29,7 +29,7 @@ class Coverage(ModelIdMixin, Document):
     # Arbitrary description
     description = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_interfaces(self, technology=None):

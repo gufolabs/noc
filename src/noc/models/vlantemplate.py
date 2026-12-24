@@ -53,8 +53,8 @@ class VLANTemplate(ModelIdMixin, DocumentByIdMixin, Document):
     vlans = EmbeddedDocumentListField(VLANItem)
     to_allocate_vlans = BooleanField(default=False)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def on_save(self) -> None:
         # Allocate vlans when necessary

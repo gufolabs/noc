@@ -148,7 +148,7 @@ class State(
     # Object id in remote system
     remote_id = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.workflow.name}: {self.name}"
 
     @property

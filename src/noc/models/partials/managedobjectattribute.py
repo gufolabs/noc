@@ -38,7 +38,7 @@ class ManagedObjectAttribute(ModelIdMixin, NOCModel):
     key = CharField(max_length=64)
     value = CharField(max_length=4096, blank=True, null=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object}: {self.key}"
 
     def on_save(self) -> None:

@@ -20,5 +20,5 @@ class EnvItem(EmbeddedDocument):
     key = StringField()
     value = StringField()
 
-    def __str__(self):
-        return self.key
+    def __str__(self) -> str:
+        return str(self.key)

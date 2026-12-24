@@ -80,7 +80,7 @@ class AlarmSeverity(
     _order_cache = {}
     _weight_cache = {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __gt__(self, other):
@@ -115,7 +115,7 @@ class AlarmSeverity(
 
     @classmethod
     @cachetools.cached(_weight_cache, lock=id_lock)
-    def get_weights(cls):
+    def get_weights(cls) -> tuple:
         """
         Returns list of (weight, alpha)
         """

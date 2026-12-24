@@ -28,7 +28,7 @@ class ObjectFilter(EmbeddedDocument):
     container = ReferenceField(Object)
     cpe = ReferenceField(CPE)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return (
             f"Segment: {self.segment}; Group: {self.resource_group}; "
             f"ManagedObject: {self.managed_object}; Container: {self.container}"

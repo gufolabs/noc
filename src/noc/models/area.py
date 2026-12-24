@@ -27,5 +27,5 @@ class Area(ModelIdMixin, Document):
     NE = GeoPointField()
     description = StringField(required=False)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

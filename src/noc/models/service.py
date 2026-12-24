@@ -337,7 +337,7 @@ class Service(
             .next()["wait_ts"]
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.label:
             return self.label
         return str(self.id) if self.id else "new"
@@ -1119,7 +1119,7 @@ class Service(
         self._refresh_managed_object()
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self):
+    def get_path(self) -> list:
         """
         Returns list of parent segment ids
         """
@@ -1348,7 +1348,7 @@ class Service(
             "mappings": self.get_mappings(),
         }
 
-    def get_matcher_ctx(self):
+    def get_matcher_ctx(self) -> dict:
         """"""
         if not self.state:
             state = self.profile.workflow.get_default_state()

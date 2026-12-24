@@ -156,7 +156,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
 
     DISCOVERY_JOB = "noc.services.discovery.jobs.segment.job.SegmentDiscoveryJob"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -164,7 +164,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self):
+    def get_path(self) -> list:
         """
         Returns list of parent segment ids
         """
@@ -266,7 +266,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
             {"_id": self.id}, {"$set": {"lost_redundancy": bool(status)}}
         )
 
-    def get_direct_summary(self):
+    def get_direct_summary(self) -> tuple:
         objects = {
             d["object_profile"]: d["count"]
             for d in self.managed_objects.values("object_profile")
@@ -492,7 +492,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         for link in self.iter_links():
             link.save()
 
-    def get_total_summary(self, ids=None, parent_id=None):
+    def get_total_summary(self, ids=None, parent_id=None) -> tuple:
         """
         Args:
             ids: Network segment ID list

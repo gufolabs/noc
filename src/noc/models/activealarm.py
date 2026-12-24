@@ -193,7 +193,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     if HAS_FGALARMS:
         resource_path = EmbeddedDocumentListField(PathItem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     @classmethod
@@ -1406,7 +1406,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             r["remote_system"] = str(self.remote_system.id)
         return r
 
-    def get_message_ctx(self, include_affected: bool = True):
+    def get_message_ctx(self, include_affected: bool = True) -> dict:
         """
         Get escalation context
         """

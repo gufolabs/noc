@@ -21,7 +21,7 @@ class PlatformMatch(EmbeddedDocument):
     platform_re = StringField()
     version_re = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.platform_re} - {self.version_re}"
 
     @property

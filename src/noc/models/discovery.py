@@ -46,5 +46,5 @@ class Discovery(ModelIdMixin, Document):
     faults = IntField(db_field="f")
     log = ListField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object}: {self.job_class}"

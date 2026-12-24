@@ -80,7 +80,7 @@ class EscalationItem(EmbeddedDocument):
     # Stop or continue to next rule
     stop_processing = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.delay}: {self.create_tt}/{self.template}"
 
     @property

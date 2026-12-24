@@ -36,7 +36,7 @@ class DataItem(EmbeddedDocument):
     event: str = StringField(required=False)
     is_delete: bool = BooleanField(default=False)  # Delete Flag
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.remote_system:
             return f"{self.source}({self.last_update})@{self.remote_system.name}:{self.remote_id}: {','.join(self.data)}"
         return f"{self.source}({self.last_update}): {','.join(self.data)}"

@@ -48,7 +48,7 @@ class ConnectionRule(ModelIdMixin, CollectionMixin, Document):
     rules = EmbeddedDocumentListField(Rule)
     uuid = UUIDField(binary=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

@@ -103,7 +103,7 @@ class ObjectDiagnosticConfig(
     _object_diagnostics_matcher = cachetools.TTLCache(maxsize=100, ttl=300)
     _diagnostic_rules = cachetools.TTLCache(maxsize=15, ttl=600)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

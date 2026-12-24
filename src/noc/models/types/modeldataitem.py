@@ -17,5 +17,5 @@ class ModelDataItem(BaseModel):
     value: Any
     source: str = "manual"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name}: {self.value}"

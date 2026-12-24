@@ -68,8 +68,8 @@ class CommandSnippet(ModelIdMixin, NOCModel, LabelMixin):
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     rx_var = re.compile(r"{{\s*([^|}]+?)\s*(?:\|.+?)?}}", re.MULTILINE)
     rx_vartag = re.compile(

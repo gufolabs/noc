@@ -44,7 +44,7 @@ class WatchItem(EmbeddedDocument):
     job = StringField(required=False)
     args = DictField(default=dict)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.effect}:{self.key}"
 
     def get_args(self, alarm, is_clear):

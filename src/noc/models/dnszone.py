@@ -113,8 +113,8 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
     objects = models.Manager()
     zone = GridVCSField("dnszone")
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_dnszone:
@@ -363,7 +363,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
             return get_closest(f"{c}.ip6.arpa") or get_closest(f"{c}.ip6.int")
         return get_closest(name)
 
-    def get_notification_groups(self):
+    def get_notification_groups(self) -> list:
         """
         Get a list of notification groups to notify
         about zone changes

@@ -20,7 +20,7 @@ class TransitionVertex(EmbeddedDocument):
     x = IntField(default=0)
     y = IntField(default=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.x}, {self.y}"
 
     def json_data(self) -> dict[str, Any]:

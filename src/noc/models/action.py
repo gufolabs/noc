@@ -86,7 +86,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
     #
     params = EmbeddedDocumentListField(ActionParameter)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property
@@ -160,7 +160,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
                 return ac
         return None
 
-    def expand_ex(self, profile, match_ctx: dict[str, Any] | None = None, **kwargs):
+    def expand_ex(self, profile, match_ctx: dict[str, Any] | None = None, **kwargs) -> tuple:
         ctx = match_ctx or {}
         ac = self.get_commands(profile.id, ctx)
         if not ac:

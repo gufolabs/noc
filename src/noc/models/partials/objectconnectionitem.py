@@ -24,5 +24,5 @@ class ObjectConnectionItem(EmbeddedDocument):
     # Connection name
     name = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.object}: {self.name}"

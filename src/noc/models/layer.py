@@ -81,7 +81,7 @@ class Layer(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, CollectionMixi
     # Text symbolizers
     show_labels = BooleanField(default=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

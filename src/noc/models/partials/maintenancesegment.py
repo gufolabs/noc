@@ -17,5 +17,5 @@ from ..networksegment import NetworkSegment
 class MaintenanceSegment(EmbeddedDocument):
     segment = ReferenceField(NetworkSegment, required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.segment}"

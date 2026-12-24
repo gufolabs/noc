@@ -84,7 +84,7 @@ class MeasurementUnits(
 
     DEFAULT_MU_NAME = "Scalar"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

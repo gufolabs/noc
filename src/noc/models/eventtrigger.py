@@ -61,5 +61,5 @@ class EventTrigger(ModelIdMixin, NOCModel):
     )
     handler = models.CharField(max_length=128, null=True, blank=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.event_class_re} <<<{self.condition}>>>"

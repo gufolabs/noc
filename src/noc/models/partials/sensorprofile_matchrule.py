@@ -34,7 +34,7 @@ class MatchRule(EmbeddedDocument):
     remote_system = PlainReferenceField(RemoteSystem)
     name_pattern = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ", ".join(self.labels)
 
     def get_match_expr(self) -> dict[str, Any]:

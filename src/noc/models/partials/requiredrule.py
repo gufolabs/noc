@@ -20,7 +20,7 @@ class RequiredRule(EmbeddedDocument):
     labels: list[str] = ListField(StringField())
     exclude_labels: list[str] = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{', '.join(self.labels)}"
 
     def json_data(self) -> dict[str, Any]:

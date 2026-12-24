@@ -81,11 +81,11 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
     static_client_groups = ListField(ObjectIdField())
     effective_client_groups = ListField(ObjectIdField())
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self):
+    def get_path(self) -> list:
         """
         Returns list of parent range ids
         """
