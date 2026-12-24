@@ -13,12 +13,14 @@ FTSMixin
     the ``get_index()`` index payload and the
     ``get_search_result_url()`` card URL.
 
-Subclasses must implement both methods. Django models get the
-``post_save``/``post_delete`` wiring to the ``TextIndex`` collection
-automatically; MongoEngine documents must call
-``TextIndex.update_index()`` themselves (the mixin does not wire
-Mongo signals).
+Subclasses must implement both methods. Both Django models and
+MongoEngine documents get the ``post_save``/``post_delete`` wiring
+to the ``TextIndex`` collection automatically; the handlers accept
+the store-specific signal arguments.
 """
+
+# Python modules
+from types import ModuleType
 
 # Third-party modules
 from django.db.models import signals as django_signals
@@ -33,9 +35,9 @@ class FTSMixin:
     ``None`` disables indexing) and the ``get_search_result_url()``
     classmethod (the card URL for search results).
 
-    Django models automatically get ``post_save``/``post_delete``
-    signal wiring to the ``TextIndex`` collection. MongoEngine
-    documents must call ``TextIndex.update_index()`` themselves.
+    Both Django models and MongoEngine documents get the
+    ``post_save``/``post_delete`` wiring to the ``TextIndex``
+    collection automatically.
     """
 
     def __init_subclass__(cls, **kwargs):
@@ -44,15 +46,29 @@ class FTSMixin:
         assert hasattr(cls, "get_search_result_url"), (
             f"{cls.__name__} must implement get_search_result_url()"
         )
-        # MongoEngine documents are not auto-wired; they must call
-        # TextIndex.update_index() themselves
         if issubclass(cls, Document):
-            return
-        # Lazy import: core must not import noc.models at module level
-        # NOC modules
-        from noc.models.textindex import TextIndex
+            # Third-party modules
+            from mongoengine import signals as mongo_signals
 
-        # weak=False: the classmethod bound method is transient and
-        # would be garbage-collected with the default weak reference
-        django_signals.post_save.connect(TextIndex.on_update_model, sender=cls, weak=False)
-        django_signals.post_delete.connect(TextIndex.on_delete_model, sender=cls, weak=False)
+            _wire_signals(mongo_signals, cls)
+        else:
+            _wire_signals(django_signals, cls)
+
+
+def _wire_signals(signals: ModuleType, cls: type[FTSMixin]) -> None:
+    """
+    Connect the FTS signal handlers for the model class.
+
+    Lazy import: core must not import ``noc.models`` at module level.
+
+    Args:
+        signals: The store signal module (Django or MongoEngine).
+        cls: The model class.
+    """
+    # NOC modules
+    from noc.models.textindex import TextIndex
+
+    # weak=False: the classmethod bound method is transient and
+    # would be garbage-collected with the default weak reference
+    signals.post_save.connect(TextIndex.on_update_model, sender=cls, weak=False)
+    signals.post_delete.connect(TextIndex.on_delete_model, sender=cls, weak=False)
