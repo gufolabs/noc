@@ -20,7 +20,7 @@ from mongoengine.fields import IntField, ListField, StringField
 from noc.config import config
 from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.change.decorator import change
-from noc.core.model.decorator import on_delete
+from noc.core.model.decorator import on_delete, on_delete_check
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
@@ -45,6 +45,11 @@ TUNNEL_TYPES = IGetInterfaces.get_choices("interfaces.subinterfaces.tunnel.type"
 
 @on_delete
 @change(audit=False)
+@on_delete_check(
+    delete=[
+        ("inv.L3Link", "subinterfaces"),
+    ],
+)
 class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, LabelMixin):
     meta = {
         "collection": "subinterfaces",

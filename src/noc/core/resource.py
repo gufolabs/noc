@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Resource manipulating attributes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ from django.db.models import Model
 from mongoengine.document import Document
 
 # NOC modules
-from noc.models import RESOURCE_MODELS, get_model
+from noc.models import get_model
 
 
 def from_resource(resource: str) -> tuple[Model | Document, str | None]:
@@ -29,6 +29,9 @@ def from_resource(resource: str) -> tuple[Model | Document, str | None]:
         ValueError: on invalid reference format
         KeyError: on dereference error
     """
+    # NOC modules
+    from noc.models import RESOURCE_MODELS
+
     parts = resource.split(":", 3)
     if len(parts) < 2:
         msg = "Resource reference is too short"

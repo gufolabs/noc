@@ -17,7 +17,7 @@ import pytest
 from noc.config import config
 from noc.core.migration.base import migration_loader
 from noc.core.migration.runner import MigrationRunner
-from noc.models import _MODELS, get_model, is_document, load_models
+from noc.models import get_model, is_document, iter_model_id, load_models
 
 
 def _catalog_names() -> list[str]:
@@ -205,7 +205,7 @@ def test_model_collection_renames_covered() -> None:
             new_names.add(new)
 
     load_models()
-    for alias in _MODELS:
+    for alias in iter_model_id():
         model = get_model(alias)
         if not is_document(model):
             continue

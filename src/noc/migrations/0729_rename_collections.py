@@ -114,6 +114,7 @@ RENAMES = {
     "noc.servicesummary": "servicesummary",
     "noc.sla_probes": "sla_probes",
     "noc.sla_profiles": "sla_profiles",
+    "noc.schedules.inv.discovery": "schedules.inv.discovery",
     "noc.slowops": "slowops",
     "noc.streets": "streets",
     "noc.subinterfaces": "subinterfaces",
