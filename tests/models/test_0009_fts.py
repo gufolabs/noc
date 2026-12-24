@@ -12,6 +12,7 @@ import pytest
 from noc.core.model.mixins.fts import FTSMixin
 from noc.models import FTS_MODELS, get_model, iter_model_id
 from noc.models.cpe import CPE
+from noc.models.label import Label
 from noc.models.textindex import TextIndex
 
 
@@ -64,6 +65,9 @@ def test_cpe_fts_incremental(db_mongo: None) -> None:
     delete; the label payload lands in the tags field.
     """
     global_id = "fts-cpe-test"
+    # CPE validates its own labels on save (LabelMixin); the label must
+    # be permitted for the managed object scope (enable_managedobject)
+    label = Label.objects.create(name="fts-label", allow_models=["sa.ManagedObject"])
     cpe = CPE.objects.create(
         global_id=global_id, address="192.0.2.77", description="fts cpe", labels=["fts-label"]
     )
@@ -86,3 +90,4 @@ def test_cpe_fts_incremental(db_mongo: None) -> None:
     assert (
         TextIndex._get_collection().find_one({"model": "inv.CPE", "object": str(cpe.id)}) is None
     ), "CPE delete did not remove the TextIndex entry"
+    label.delete()
