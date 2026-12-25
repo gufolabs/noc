@@ -13,7 +13,7 @@ import datetime as dt
 import operator
 import uuid
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import suppress
 from itertools import chain
 from threading import Lock
@@ -200,7 +200,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     def get_by_tt_id(cls, tt_id: str) -> ActiveAlarm | None:
         return ActiveAlarm.objects.filter(log__tt_id=tt_id).first()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_alarm:
             yield "alarm", str(self.id)
 
@@ -1356,7 +1356,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         """
         yield from ActiveAlarm.objects.filter(groups__in=[self.reference])
 
-    def iter_affected(self):
+    def iter_affected(self) -> Iterator[ManagedObject]:
         """
         Generator yielding all affected managed objects
         """
@@ -1372,7 +1372,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
                 seen.add(a.managed_object)
                 yield a.managed_object
 
-    def iter_escalated(self):
+    def iter_escalated(self) -> Iterator[ActiveAlarm]:
         """
         Generator yielding all escalated consequences
         """

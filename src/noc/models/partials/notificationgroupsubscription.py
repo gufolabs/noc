@@ -44,7 +44,7 @@ class NotificationGroupSubscription(ModelIdMixin, NOCModel):
     suppresses: list[str] = ArrayField(CharField(max_length=100), blank=True, null=True)
     remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
 
-    def is_match(self, meta: dict[MessageMeta, Any]):
+    def is_match(self, meta: dict[MessageMeta, Any]) -> bool:
         # time_pattern
         if f"m:{self.model_id}:{self.instance_id}" == meta[MessageMeta.WATCH_FOR]:
             return False

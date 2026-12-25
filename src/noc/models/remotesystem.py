@@ -10,6 +10,7 @@
 # Python modules
 import datetime as dt
 import operator
+from collections.abc import Iterator
 from threading import Lock
 from typing import Any
 
@@ -244,7 +245,7 @@ class RemoteSystem(
     def managed_object_as_discovered(self) -> bool:
         return self.managed_object_loader_policy == "D"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         from .managedobject import ManagedObject
 
         changed_fields = set(changed_fields or [])

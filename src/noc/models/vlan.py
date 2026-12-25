@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import random
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from threading import Lock
 from typing import Any, ClassVar, Self
 
@@ -229,7 +229,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
             vlan.name = name
         return vlan
 
-    def iter_changed_domains(self, changed_fields=None):
+    def iter_changed_domains(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         """
         Iterate over changed Domain, Configured domains, Migrate to Configuration Context
         In/Out

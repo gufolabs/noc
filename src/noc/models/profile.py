@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import threading
 import uuid
+from collections.abc import Iterator
 from pathlib import Path
 from typing import ClassVar
 
@@ -99,7 +100,7 @@ class Profile(
             raise SANoProfileError from e
 
     @property
-    def is_generic(self):
+    def is_generic(self) -> bool:
         return self.name == GENERIC_PROFILE
 
     @classmethod
@@ -109,7 +110,7 @@ class Profile(
         return cls._generic_profile_id
 
     @classmethod
-    def iter_lazy_labels(cls, profile: Profile):
+    def iter_lazy_labels(cls, profile: Profile) -> Iterator[str]:
         yield f"noc::profile::{profile.name}::="
 
     @classmethod

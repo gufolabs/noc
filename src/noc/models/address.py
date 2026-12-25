@@ -70,7 +70,7 @@ class Address(ModelIdMixin, DocumentBiSyncMixin, Document):
         def q(x):
             return x or ""
 
-        def nq(x):
+        def nq(x) -> str:
             if not x:
                 x = 0
             return f"{int(x):06}"

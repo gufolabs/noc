@@ -35,7 +35,7 @@ class MatchersProxy:
             self._rebuild()
         return self._data[name]
 
-    def __contains__(self, item):
+    def __contains__(self, item) -> bool:
         if self._data is None:
             self._rebuild()
         return item in self._data

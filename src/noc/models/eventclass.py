@@ -8,6 +8,7 @@
 # Future imports
 
 # Python modules
+from collections.abc import Iterator
 from threading import Lock
 
 # Third-party modules
@@ -154,7 +155,7 @@ class EventClass(
             raise ValidationError(msg) from e
         super().clean()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgevent:
             yield "cfgevent", f"ec:{self.id}"
 

@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 # Python modules
+from collections.abc import Iterator
 from typing import ClassVar
 
 # Third-party modules
@@ -102,7 +103,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     def __str__(self) -> str:
         return f"{self.vrf.name} (IPv{self.afi}): {self.from_address} -- {self.to_address}"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if not config.datastream.enable_dnszone:
             return
 

@@ -8,6 +8,7 @@
 # Future imports
 
 # Python modules
+from collections.abc import Iterator
 from contextlib import suppress
 from threading import Lock
 from typing import ClassVar, cast
@@ -445,7 +446,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
             current = current.parent
 
     @classmethod
-    def iter_vlan_domain_segments(cls, segment):
+    def iter_vlan_domain_segments(cls, segment) -> Iterator[NetworkSegment]:
         """
         Get all segments related to same VLAN domains
         """
@@ -485,7 +486,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
             segment__in=[s.id for s in cls.get_vlan_domain_segments(segment)]
         ).values_list("id", flat=True)
 
-    def iter_links(self):
+    def iter_links(self) -> Iterator[Link]:
         yield from Link.objects.filter(linked_segments__in=[self.id])
 
     def update_links(self) -> None:

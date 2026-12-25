@@ -10,7 +10,7 @@
 # Python modules
 import operator
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from functools import partial
 from threading import Lock
 from typing import ClassVar, Self, cast
@@ -114,7 +114,7 @@ class SensorProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
             sp.save()
         return cast("Self", sp)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         from .sensor import Sensor
 
         if not config.datastream.enable_cfgmetricstarget:

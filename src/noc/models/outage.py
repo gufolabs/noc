@@ -33,7 +33,7 @@ class Outage(ModelIdMixin, Document):
         return f"{int(self.object)}"
 
     @property
-    def is_active(self):
+    def is_active(self) -> bool:
         return self.stop is None
 
     @classmethod

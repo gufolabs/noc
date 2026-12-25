@@ -51,7 +51,7 @@ class ModelInterfaceAttr(EmbeddedDocument):
             return float(value.replace(",", "."))
         return float(value)
 
-    def clean_bool(self, value):
+    def clean_bool(self, value) -> bool:
         value = value.lower()
         if value in ("yes", "y", "t", "true"):
             return True

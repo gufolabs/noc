@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 from collections import defaultdict
+from collections.abc import Iterator
 
 # Third-party modules
 from mongoengine.document import Document
@@ -92,7 +93,7 @@ class Link(ModelIdMixin, DocumentByIdMixin, Document):
             return f"({si})"
         return f"Stale link ({self.id})"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_managedobject:
             for mo_id in self.linked_objects:
                 yield "managedobject", mo_id
@@ -102,7 +103,7 @@ class Link(ModelIdMixin, DocumentByIdMixin, Document):
         self.linked_segments = sorted({i.managed_object.segment.id for i in self.interfaces})
         self.type = self.get_type()
 
-    def contains(self, iface):
+    def contains(self, iface) -> bool:
         """
         Check link contains interface
         Returns:

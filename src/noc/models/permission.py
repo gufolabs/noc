@@ -63,7 +63,7 @@ class Permission(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
         return [Permission.objects.get(name=p.strip()) for p in self.implied.split(",")]
 
     @classmethod
-    def has_perm(cls, user, perm):
+    def has_perm(cls, user, perm) -> bool:
         """
         Check user has permission either directly either via groups
         """

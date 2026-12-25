@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from collections.abc import Iterator
+
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import ListField, StringField
@@ -53,7 +56,7 @@ class ForwardingInstance(ModelIdMixin, DocumentByIdMixin, Document):
     def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.name or 'default'}"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_managedobject:
             yield "managedobject", self.managed_object.id
 

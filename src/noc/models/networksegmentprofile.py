@@ -117,7 +117,7 @@ class NetworkSegmentProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin
             self._topology_methods = ml
         return ml
 
-    def is_preferable_method(self, m1, m2):
+    def is_preferable_method(self, m1, m2) -> bool:
         """
         Returns True if m1 topology discovery method is
         preferable over m2

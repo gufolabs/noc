@@ -10,12 +10,14 @@
 # Python modules
 import logging
 import threading
-from typing import ClassVar, cast
+from collections.abc import Iterator
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 import bson
 import cachetools
 import orjson
+from bson import ObjectId
 from django.db import connection as pg_connection
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
@@ -158,7 +160,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
             return [*self.parent.get_path(), cast("bson.ObjectId", self.id)]
         return [cast("bson.ObjectId", self.id)]
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_resourcegroup:
             yield "resourcegroup", self.id
 
@@ -474,7 +476,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         return labels
 
     @classmethod
-    def iter_lazy_labels(cls, instance: ResourceGroup):
+    def iter_lazy_labels(cls, instance: ResourceGroup) -> Iterator[str]:
         for rg in ResourceGroup.objects.filter(id__in=instance.get_path()):
             if rg == instance:
                 # Optimize for less MatchLabels count
@@ -564,7 +566,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         )
 
     @classmethod
-    def iter_document_groups(cls, model_id):
+    def iter_document_groups(cls, model_id) -> Iterator[dict[str, Any]]:
         model = get_model(model_id)
         if not model:
             return

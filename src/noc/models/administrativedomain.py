@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 # Python modules
+from collections.abc import Iterator
 from threading import Lock
 from typing import TYPE_CHECKING, ClassVar
 
@@ -102,7 +103,7 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     def __str__(self) -> str:
         return str(self.name)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_administrativedomain:
             yield "administrativedomain", self.id
 

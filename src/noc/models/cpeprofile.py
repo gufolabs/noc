@@ -9,7 +9,7 @@
 
 # Python modules
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from functools import partial
 from threading import Lock, RLock
 from typing import ClassVar, Self, cast
@@ -144,7 +144,7 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
     def _reset_caches(cls, id) -> None:
         cls.invalidate_id_cache(id)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         from .cpe import CPE
 
         if not config.datastream.enable_cfgmetricstarget:

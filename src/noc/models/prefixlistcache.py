@@ -35,7 +35,7 @@ class PrefixListCache(ModelIdMixin, Document):
     def __str__(self) -> str:
         return f" {self.peering_point.hostname}/{self.name}"
 
-    def cmp_prefixes(self, prefixes):
+    def cmp_prefixes(self, prefixes) -> bool:
         """
         Compare cached prefixes with a list of (prefix, min, max)
         """

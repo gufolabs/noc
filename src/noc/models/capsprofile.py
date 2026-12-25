@@ -232,7 +232,7 @@ class CapsProfile(ModelIdMixin, DocumentByIdMixin, Document):
             nsp: Network Segment Profile instance
         """
 
-        def l2_is_enabled(method):
+        def l2_is_enabled(method) -> bool:
             cp = getattr(self, f"{method}_policy")
             if cp == "E":
                 return True
@@ -244,7 +244,7 @@ class CapsProfile(ModelIdMixin, DocumentByIdMixin, Document):
             tm = nsp.get_topology_methods()
             return method in tm
 
-        def l3_is_enabled(method):
+        def l3_is_enabled(method) -> bool:
             cp = getattr(self, f"{method}_policy")
             # Treat `T` policy as `E` temporarily
             return cp != "D"

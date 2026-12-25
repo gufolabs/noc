@@ -8,12 +8,13 @@
 # Future imports
 
 # Python modules
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from threading import Lock
 from typing import Any, ClassVar
 
 # Third-party modules
 import cachetools
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -344,7 +345,7 @@ class MetricType(
     def clean_String(value) -> str:
         return str(value)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_cfgmetrics:
             yield "cfgmetrics", self.id
 

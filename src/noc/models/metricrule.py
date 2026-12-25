@@ -9,12 +9,13 @@
 
 # Python modules
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from threading import Lock
 from typing import Any
 
 # Third-party modules
 import cachetools
+from bson import ObjectId
 from django.db.models.query_utils import Q as d_q
 from mongoengine.document import Document
 from mongoengine.fields import (
@@ -103,7 +104,9 @@ class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
                 scopes.add(ci.metric_type.scope.table_name)
         return scopes
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(
+        self, changed_fields=None
+    ) -> Iterator[tuple[str, ObjectId | str | None]]:
         from .cpe import CPE
         from .interface import Interface
         from .managedobject import ManagedObject

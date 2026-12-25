@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any
 
 # Third-party modules
@@ -143,7 +143,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     def get_by_tt_id(cls, tt_id: str) -> ArchivedAlarm | None:
         return ArchivedAlarm.objects.filter(escalation_tt=tt_id).first()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_alarm:
             yield "alarm", str(self.id)
 
@@ -179,7 +179,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         return Jinja2Template(self.alarm_class.body_template).render(self.get_template_vars())
 
     @property
-    def duration(self):
+    def duration(self) -> int:
         delta = self.clear_timestamp - self.timestamp
         return delta.days * 86400 + delta.seconds
 
@@ -264,7 +264,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             yield a
             yield from a.iter_consequences()
 
-    def iter_affected(self):
+    def iter_affected(self) -> Iterator[ManagedObject | None]:
         """
         Generator yielding all affected managed objects
         """

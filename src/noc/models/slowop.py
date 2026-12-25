@@ -86,7 +86,7 @@ class SlowOp(ModelIdMixin, Document):
         future.slow_op = so
         return future
 
-    def is_ready(self):
+    def is_ready(self) -> bool:
         return self.status in (self.STATUS_COMPLETE, self.STATUS_FAILED)
 
     def result(self):

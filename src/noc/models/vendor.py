@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import threading
 import uuid
+from collections.abc import Iterator
 
 # Third-party modules
 import cachetools
@@ -145,5 +146,5 @@ class Vendor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionMix
             raise ValueError(msg) from e
 
     @classmethod
-    def iter_lazy_labels(cls, vendor: Vendor):
+    def iter_lazy_labels(cls, vendor: Vendor) -> Iterator[str]:
         yield f"noc::vendor::{vendor.name}::="

@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from threading import Lock
 from typing import Any, ClassVar
 
@@ -116,7 +116,7 @@ class SLAProbe(
 
         return Service.objects.filter(sla_probe=self).first()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"sla.SLAProbe::{self.bi_id}"
 
@@ -331,7 +331,7 @@ class SLAProbe(
             "provisioning_op": self.get_provisioning_op(),
         }
 
-    def iter_changed_domains(self, changed_fields=None):
+    def iter_changed_domains(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         """
         Iterate over changed Domain, Configured domains, Migrate to Configuration Context
         In/Out

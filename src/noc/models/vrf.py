@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 # Python modules
+from collections.abc import Iterator
 from threading import Lock
 from typing import ClassVar, cast
 
@@ -157,7 +158,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     def get_by_vpn_id(cls, vpn_id: str) -> VRF | None:
         return VRF.objects.filter(vpn_id=vpn_id).first()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_vrf:
             yield "vrf", self.id
 
@@ -255,7 +256,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
         super().delete(*args, **kwargs)
 
     @property
-    def is_global(self):
+    def is_global(self) -> bool:
         return self.vpn_id == self.GLOBAL_RD
 
     def get_css_class(self) -> str | None:

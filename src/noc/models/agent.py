@@ -8,7 +8,7 @@
 # Future imports
 
 # Python modules
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import ClassVar
 
 # Third-party modules
@@ -134,7 +134,7 @@ class Agent(
         with cls._bi_id_lock:
             cls._bi_id_cache[cls, self.bi_id] = self
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"pm.Agent::{self.bi_id}"
 

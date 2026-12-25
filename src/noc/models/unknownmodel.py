@@ -36,7 +36,7 @@ class UnknownModel(ModelIdMixin, Document):
         return f"{self.vendor}, {self.managed_object}, {self.part_no}"
 
     @classmethod
-    def mark_unknown(cls, vendor, managed_object, part_no, description=""):
+    def mark_unknown(cls, vendor, managed_object, part_no, description="") -> None:
         cls._get_collection().find_one_and_update(
             {
                 "vendor": vendor,

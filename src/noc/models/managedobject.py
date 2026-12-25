@@ -15,7 +15,7 @@ import operator
 import re
 import warnings
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import suppress
 from itertools import chain
 from threading import Lock
@@ -47,6 +47,7 @@ from noc.core.caps.types import CapsConfig
 from noc.core.change.decorator import change, get_datastreams
 from noc.core.change.policy import change_tracker
 from noc.core.comp import smart_text
+from noc.core.confdb.collator.typing import PortItem
 from noc.core.confdb.engine.base import Engine
 from noc.core.confdb.tokenizer.base import tokenizer_loader
 from noc.core.defer import call_later
@@ -866,7 +867,7 @@ class ManagedObject(
             q |= Q(segment__in=ns)
         return ManagedObject.objects.filter(q)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         changed_fields = set(changed_fields or [])
         if config.datastream.enable_managedobject:
             yield "managedobject", self.id
@@ -875,7 +876,7 @@ class ManagedObject(
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"sa.ManagedObject::{self.bi_id}"
 
-    def iter_changed_domains(self, changed_fields=None):
+    def iter_changed_domains(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         """
         Iterate over changed Domain, Configured domains, Migrate to Configuration Context
         In/Out
@@ -1145,7 +1146,7 @@ class ManagedObject(
         return f"/api/card/view/managedobject/{obj_id}/"
 
     @property
-    def is_router(self):
+    def is_router(self) -> bool:
         """
         Returns True if Managed Object presents in more than one networks
         """
@@ -1218,7 +1219,7 @@ class ManagedObject(
                 self.set_attr(k, v)
                 logger.info("%s: %s -> %s", k, ov, v)
 
-    def is_ignored_interface(self, interface):
+    def is_ignored_interface(self, interface) -> bool:
         interface = self.get_profile().convert_interface_name(interface)
         rx = self.get_attr("ignored_interfaces")
         if rx:
@@ -1832,7 +1833,7 @@ class ManagedObject(
         return DEFAULT_TTSYSTEM_SHARD
 
     @property
-    def to_raise_privileges(self):
+    def to_raise_privileges(self) -> bool:
         if self.cli_privilege_policy == "E":
             return True
         if self.cli_privilege_policy == "P":
@@ -1845,11 +1846,11 @@ class ManagedObject(
         return self.autosegmentation_policy
 
     @property
-    def enable_autosegmentation(self):
+    def enable_autosegmentation(self) -> bool:
         return self.get_autosegmentation_policy() in ("o", "c")
 
     @property
-    def allow_autosegmentation(self):
+    def allow_autosegmentation(self) -> bool:
         return self.get_autosegmentation_policy() == "e"
 
     def get_access_preference(self):
@@ -2076,7 +2077,7 @@ class ManagedObject(
         mo.is_mock = True
         return mo
 
-    def iter_technology(self, technologies):
+    def iter_technology(self, technologies) -> Iterator[PortItem]:
         for o in Object.get_managed(self):
             yield from o.iter_technology(technologies)
 

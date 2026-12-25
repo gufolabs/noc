@@ -7,6 +7,10 @@
 
 # Future imports
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # Third-party modules
 import geojson
 from mongoengine.document import Document
@@ -58,7 +62,7 @@ class ObjectConnection(ModelIdMixin, DocumentByIdMixin, Document):
         conns = ", ".join(str(c) for c in self.connection)
         return f"<{conns}>"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, Any]]:
         if config.datastream.enable_managedobject:
             for c in self.connection:
                 yield from c.object.iter_changed_datastream()

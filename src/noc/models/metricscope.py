@@ -8,7 +8,7 @@
 # Future imports
 
 # Python modules
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from threading import Lock
 from typing import Any, ClassVar
 
@@ -113,7 +113,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             ],
         )
 
-    def iter_metrics_fields(self):
+    def iter_metrics_fields(self) -> Iterator[tuple[str, str, str, str | int | float]]:
         """Yield metric field"""
         from .metrictype import MetricType
 

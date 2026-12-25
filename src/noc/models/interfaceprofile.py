@@ -8,7 +8,7 @@
 # Future imports
 
 # Python modules
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from functools import partial
 from threading import Lock, RLock
 from typing import ClassVar, Self
@@ -205,7 +205,7 @@ class InterfaceProfile(
 
     DEFAULT_PROFILE_NAME = "default"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         from .interface import Interface
         from .managedobject import ManagedObject
 
@@ -281,7 +281,7 @@ class InterfaceProfile(
         return self.subinterface_apply_policy != "D" and self.metrics
 
     @property
-    def is_default(self):
+    def is_default(self) -> bool:
         return self.name == self.DEFAULT_PROFILE_NAME
 
     def get_caps_config(self) -> dict[str, CapsConfig]:

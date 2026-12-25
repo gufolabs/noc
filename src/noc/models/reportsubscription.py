@@ -151,7 +151,7 @@ class ReportSubscription(ModelIdMixin, Document):
             self.remove_job()
 
     @classmethod
-    def has_subscriptions(cls):
+    def has_subscriptions(cls) -> bool:
         return ReportSubscription.objects.filter(is_active=True).count() > 0
 
     def submit_job(self) -> None:

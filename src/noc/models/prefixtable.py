@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 
 # Third-party modules
 from django.db import models
@@ -83,7 +83,7 @@ class PrefixTable(ModelIdMixin, NOCModel):
             yield pt.table, "<"
 
     @classmethod
-    def iter_lazy_labels(cls, prefixes: str | list[str]):
+    def iter_lazy_labels(cls, prefixes: str | list[str]) -> Iterator[str]:
         for pt, condition in cls.iter_match_prefix(prefixes):
             yield f"noc::prefixfilter::{pt.name}::{condition}"
 
