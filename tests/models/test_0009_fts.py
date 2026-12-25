@@ -30,7 +30,7 @@ def test_fts_mixin_membership(model_id: str) -> None:
 
 def test_fts_contract() -> None:
     """
-    Every FTSMixin member must implement the contract methods;
+    Every FTSMixin member must override the contract stubs;
     FTSMixin.__init_subclass__ enforces it at class creation, this
     guards against bypassing the mixin checks.
     """
@@ -38,10 +38,10 @@ def test_fts_contract() -> None:
         model = get_model(model_id)
         if not issubclass(model, FTSMixin):
             continue
-        assert hasattr(model, "get_index"), f"{model_id}: get_index is missing"
-        assert hasattr(model, "get_search_result_url"), (
-            f"{model_id}: get_search_result_url is missing"
-        )
+        assert model.get_index is not FTSMixin.get_index, f"{model_id}: get_index is not overridden"
+        assert (
+            model.get_search_result_url.__func__ is not FTSMixin.get_search_result_url.__func__
+        ), f"{model_id}: get_search_result_url is not overridden"
 
 
 def test_fts_models_resolvable() -> None:

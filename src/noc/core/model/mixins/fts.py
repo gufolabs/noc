@@ -57,19 +57,48 @@ class FTSMixin:
     Subclasses must implement ``get_index()`` returning
     ``FTSData | None`` (``None`` disables indexing for the object)
     and the ``get_search_result_url()`` classmethod (the card URL
-    for search results).
+    for search results). Both are declared here as stubs raising
+    ``NotImplementedError``; ``__init_subclass__`` enforces the
+    override at class creation.
 
     Both Django models and MongoEngine documents get the
     ``post_save``/``post_delete`` wiring to the ``TextIndex``
     collection automatically.
     """
 
+    def get_index(self) -> FTSData | None:
+        """
+        Return the FTS index payload.
+
+        Subclasses must override. ``None`` disables indexing for
+        the object.
+
+        Returns:
+            FTSData payload or None
+        """
+        raise NotImplementedError
+
+    @classmethod
+    def get_search_result_url(cls, obj_id) -> str:
+        """
+        Return the card URL for a search result.
+
+        Subclasses must override.
+
+        Args:
+            obj_id: The object id to build the URL for
+
+        Returns:
+            Card URL
+        """
+        raise NotImplementedError
+
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
-        assert hasattr(cls, "get_index"), f"{cls.__name__} must implement get_index()"
-        assert hasattr(cls, "get_search_result_url"), (
-            f"{cls.__name__} must implement get_search_result_url()"
-        )
+        for name in ("get_index", "get_search_result_url"):
+            if not _is_overridden(cls, name):
+                msg = f"{cls.__name__} must implement {name}()"
+                raise TypeError(msg)
         if issubclass(cls, Document):
             # Third-party modules
             from mongoengine import signals as mongo_signals
@@ -77,6 +106,23 @@ class FTSMixin:
             _wire_signals(mongo_signals, cls)
         else:
             _wire_signals(django_signals, cls)
+
+
+def _is_overridden(cls: type, name: str) -> bool:
+    """
+    Check whether the class overrides the ``FTSMixin`` stub method.
+
+    Args:
+        cls: The class to check
+        name: The method name
+
+    Returns:
+        True if the method is defined outside ``FTSMixin``
+    """
+    for klass in cls.__mro__:
+        if name in klass.__dict__:
+            return klass is not FTSMixin
+    return False
 
 
 def _wire_signals(signals: ModuleType, cls: type[FTSMixin]) -> None:
