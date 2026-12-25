@@ -25,8 +25,8 @@ class ModelInterfaceAttr(EmbeddedDocument):
     # default
     # ref
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def __eq__(self, v):
         return (

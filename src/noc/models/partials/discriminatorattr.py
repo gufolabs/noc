@@ -20,7 +20,7 @@ class DiscriminatorAttr(EmbeddedDocument):
     code: str = StringField(required=True)
     limit: int = IntField(default=1)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.code
 
     @property

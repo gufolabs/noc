@@ -19,8 +19,8 @@ class AlarmPlugin(EmbeddedDocument):
     name = fields.StringField()
     config = fields.DictField(default={})
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

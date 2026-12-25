@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import re
@@ -13,7 +14,7 @@ import threading
 from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import suppress
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 # Third-party modules
 import jinja2
@@ -39,6 +40,9 @@ from noc.core.models.valuetype import ARRAY_ANNEX, ValueType
 from noc.core.prettyjson import to_json
 from noc.core.runner.models.jobreq import InputMapping, JobRequest, KVInputMapping
 from noc.core.topology.base import TopologyBase
+
+if TYPE_CHECKING:
+    from .actioncommands import ActionCommands
 
 from .handler import Handler
 from .partials.actionparameter import ActionParameter  # noqa: F401
@@ -86,7 +90,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
     #
     params = EmbeddedDocumentListField(ActionParameter)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property
@@ -160,7 +164,9 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
                 return ac
         return None
 
-    def expand_ex(self, profile, match_ctx: dict[str, Any] | None = None, **kwargs):
+    def expand_ex(
+        self, profile, match_ctx: dict[str, Any] | None = None, **kwargs
+    ) -> tuple[ActionCommands | None, str | None]:
         ctx = match_ctx or {}
         ac = self.get_commands(profile.id, ctx)
         if not ac:

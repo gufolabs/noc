@@ -33,5 +33,5 @@ class Community(ModelIdMixin, NOCModel):
     type: CommunityType = models.ForeignKey(CommunityType, on_delete=models.CASCADE)
     description = models.TextField()
 
-    def __str__(self):
-        return self.community
+    def __str__(self) -> str:
+        return str(self.community)

@@ -67,7 +67,7 @@ class CredentialCheckRule(ModelIdMixin, Document):
 
     _rules_cache = cachetools.TTLCache(10, ttl=300)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_suggest_proto(self) -> list[Protocol]:

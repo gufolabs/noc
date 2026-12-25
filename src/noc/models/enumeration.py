@@ -35,7 +35,7 @@ class Enumeration(ModelIdMixin, CollectionMixin, Document):
     uuid = UUIDField(binary=True)
     values = DictField()  # value -> [possible combinations]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def to_json(self) -> str:

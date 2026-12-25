@@ -28,11 +28,11 @@ class PyRule(ModelIdMixin, Document):
     source = StringField()
     last_changed = DateTimeField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
-    def full_name(self):
+    def full_name(self) -> str:
         return f"noc.pyrules.{self.name}"
 
     def clean(self) -> None:

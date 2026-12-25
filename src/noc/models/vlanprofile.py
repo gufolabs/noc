@@ -87,7 +87,7 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "Default Resource"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

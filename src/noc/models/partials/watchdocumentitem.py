@@ -40,7 +40,7 @@ class WatchDocumentItem(EmbeddedDocument):
     remote_system = PlainReferenceField(RemoteSystem)
     args = DictField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.effect}:{self.key}"
 
     @property

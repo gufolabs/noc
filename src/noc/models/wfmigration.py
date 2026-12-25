@@ -43,7 +43,7 @@ class WFMigration(ModelIdMixin, CollectionMixin, Document):
     description = StringField()
     migrations = EmbeddedDocumentListField(MigrationItem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

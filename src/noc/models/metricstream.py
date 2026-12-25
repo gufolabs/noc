@@ -41,7 +41,7 @@ class MetricStream(ModelIdMixin, Document):
     # Metric scope reference
     fields = EmbeddedDocumentListField(StreamField)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.scope.name or ''}"
         # return self.scope
 

@@ -35,8 +35,8 @@ class SystemTemplate(ModelIdMixin, NOCModel):
     description = models.TextField(null=True, blank=True)
     template: Template = models.ForeignKey(Template, on_delete=models.CASCADE)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def render_subject(self, LANG=None, **kwargs):
         return self.template.render_subject(lang=LANG, **kwargs)

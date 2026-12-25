@@ -41,7 +41,7 @@ class KBEntryAttachment(ModelIdMixin, NOCModel):
     is_hidden = models.BooleanField(default=False)
     file = models.FileField(upload_to=KBEntry.upload_to, storage=database_storage)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{int(self.kb_entry.id)}: {self.name}"
 
     def delete(self):

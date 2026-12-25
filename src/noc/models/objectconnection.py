@@ -26,6 +26,7 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .layer import Layer
+from .object import Object
 from .partials.objectconnectionitem import ObjectConnectionItem  # noqa: F401
 
 
@@ -86,7 +87,7 @@ class ObjectConnection(ModelIdMixin, DocumentByIdMixin, Document):
                 coordinates=[o1.point["coordinates"], o2.point["coordinates"]]
             )
 
-    def p2p_get_other(self, object):
+    def p2p_get_other(self, object) -> tuple[Object | None, str | None]:
         """
         Return other side
         as object, name

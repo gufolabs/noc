@@ -51,7 +51,7 @@ def render_template(name, context=None):
     return None
 
 
-def render_message(name, context=None):
+def render_message(name, context=None) -> tuple[str | None, str | None]:
     """
     Render template. Treat first Subject: line as a subject.
     Returns subject, body tuple
@@ -116,7 +116,7 @@ class ObjectNotification(ModelIdMixin, NOCModel):
     script_failed = models.BooleanField(default=False)
     config_policy_violation = models.BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.resource_group}, {self.notification_group}"
 
     @classmethod

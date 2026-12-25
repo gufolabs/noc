@@ -23,7 +23,7 @@ class AlarmClassVar(EmbeddedDocument):
     default_labels = ListField(StringField())
     default = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __eq__(self, other):

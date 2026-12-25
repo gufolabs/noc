@@ -25,5 +25,5 @@ class InterfaceProfileMetrics(EmbeddedDocument):
     # Interval for collecter metrics
     interval = IntField(min_value=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.metric_type.name

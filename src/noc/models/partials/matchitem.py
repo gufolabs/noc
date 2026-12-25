@@ -31,7 +31,7 @@ class MatchItem(EmbeddedDocument):
     # Action
     action = StringField(choices=["approve", "skip", "ignore"])
 
-    def __str__(self):
+    def __str__(self) -> str:
         r = ""
         if self.match_labels:
             r += ",".join(self.match_labels)

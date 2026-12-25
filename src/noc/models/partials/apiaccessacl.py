@@ -15,7 +15,7 @@ class APIAccessACL(EmbeddedDocument):
     is_active = BooleanField(default=True)
     description = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.is_active:
-            return self.prefix
+            return str(self.prefix)
         return f"{self.prefix} (inactive)"

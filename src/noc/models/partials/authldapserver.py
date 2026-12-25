@@ -18,5 +18,5 @@ class AuthLDAPServer(EmbeddedDocument):
     use_tls = BooleanField()
     connect_timeout = IntField(default=5, min_value=0)
 
-    def __str__(self):
-        return self.name or self.address
+    def __str__(self) -> str:
+        return str(self.name or self.address)

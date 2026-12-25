@@ -16,7 +16,7 @@ class CapsItem(BaseModel):
     capabilities: dict[str, Any]
     remote_system: str | None = None  # Scope
 
-    def __str__(self):
+    def __str__(self) -> str:
         if not self.remote_system:
             return f"{self.capabilities}"
         return f"[{self.remote_system}]{self.capabilities}"

@@ -217,7 +217,7 @@ class RemoteSystem(
     JCLS_METRIC = "noc.services.scheduler.jobs.remote_system.ETLMetricSyncJob"
     # Sync Event
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -476,7 +476,7 @@ class RemoteSystem(
         return {}
 
     @classmethod
-    def clean_reference(cls, remote_system: RemoteSystem, remote_id: str):
+    def clean_reference(cls, remote_system: RemoteSystem, remote_id: str) -> str:
         """Build reference string. Maybe add aliases ?"""
         return f"{REFERENCE_CODE}:{remote_system.name}:{remote_id}"
 
@@ -501,7 +501,7 @@ class RemoteSystem(
         return self.enable_metrics or self.enable_fmevent
 
     @classmethod
-    def get_metric_config(cls, remote_system: RemoteSystem):
+    def get_metric_config(cls, remote_system: RemoteSystem) -> dict[str, Any]:
         """Return MetricConfig for Target service"""
         enable_fmevent = remote_system.enable_fmevent and remote_system.event_sync_mode == "P"
         if not remote_system.enable_metrics and not enable_fmevent:

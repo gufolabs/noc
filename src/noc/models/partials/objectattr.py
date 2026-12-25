@@ -19,7 +19,7 @@ class ObjectAttr(EmbeddedDocument):
     value = DynamicField()
     scope = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.scope:
             return f"{self.interface}.{self.attr}@{self.scope} = {self.value}"
         return f"{self.interface}.{self.attr} = {self.value}"

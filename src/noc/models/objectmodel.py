@@ -116,7 +116,7 @@ class ObjectModel(
     _model_cache = cachetools.TTLCache(maxsize=10000, ttl=60)
     _uuid_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

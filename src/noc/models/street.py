@@ -60,10 +60,10 @@ class Street(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
     start_date = DateTimeField()
     end_date = DateTimeField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.short_name:
             return f"{self.name}, {self.short_name}"
-        return self.name
+        return str(self.name)
 
     @property
     def full_path(self):

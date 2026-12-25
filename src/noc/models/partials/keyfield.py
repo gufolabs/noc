@@ -16,8 +16,8 @@ class KeyField(EmbeddedDocument):
     # Model reference, i.e. sa.ManagedObject
     model = StringField()
 
-    def __str__(self):
-        return self.field_name
+    def __str__(self) -> str:
+        return str(self.field_name)
 
     def to_json(self):
         return {"field_name": self.field_name, "model": self.model}

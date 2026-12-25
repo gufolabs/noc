@@ -21,7 +21,7 @@ class ModelCapsItem(BaseModel):
     source: str = "manual"
     scope: str | None = ""
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.capability.name
 
     @classmethod

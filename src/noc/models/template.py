@@ -99,8 +99,8 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, 
     # ? RU
     _message_type_cache = cachetools.TTLCache(maxsize=10, ttl=300)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

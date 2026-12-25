@@ -33,7 +33,7 @@ class CollectorMappingItem(EmbeddedDocument):
     in_labels = ListField(StringField())
     unit = PlainReferenceField(MeasurementUnits)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.collector}.{self.field}"
 
     def json_data(self) -> dict[str, Any]:
@@ -51,7 +51,7 @@ class CollectorMappingItem(EmbeddedDocument):
             r["unit__code"] = self.unit.code
         return r
 
-    def get_config(self):
+    def get_config(self) -> dict[str, Any]:
         return {
             "sender": self.sender,
             "collector": self.collector,

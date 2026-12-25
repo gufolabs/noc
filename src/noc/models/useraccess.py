@@ -39,7 +39,7 @@ class UserAccess(ModelIdMixin, NOCModel):
         AdministrativeDomain, null=True, blank=True, on_delete=models.CASCADE
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         r = [f"user={self.user.username}"]
         if self.administrative_domain:
             r.append(f"domain={self.administrative_domain.name}")

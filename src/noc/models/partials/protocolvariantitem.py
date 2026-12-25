@@ -31,7 +31,7 @@ class ProtocolVariantItem(EmbeddedDocument):
     data = EmbeddedDocumentListField(ModelAttr)
     modes: list[str] | None = ListField(StringField(), required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.code
 
     def __hash__(self):

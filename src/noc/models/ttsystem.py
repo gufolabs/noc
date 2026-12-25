@@ -105,7 +105,7 @@ class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document, L
     # Object id in remote system
     remote_id = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_tt_id(self, doc_id) -> str:

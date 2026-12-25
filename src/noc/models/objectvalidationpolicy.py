@@ -39,7 +39,7 @@ class ObjectValidationPolicy(ModelIdMixin, DocumentByIdMixin, Document):
     filter_query: ConfDBQuery | None = PlainReferenceField(ConfDBQuery)
     rules = EmbeddedDocumentListField(ObjectValidationRule)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def iter_problems(self, engine) -> Iterable[ProblemItem]:

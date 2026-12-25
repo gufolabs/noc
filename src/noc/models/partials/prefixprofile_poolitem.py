@@ -20,5 +20,5 @@ class PoolItem(EmbeddedDocument):
     description = StringField()
     ip_filter = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.pool}: {self.ip_filter}"

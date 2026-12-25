@@ -20,7 +20,7 @@ class ActionCommandsTestCase(EmbeddedDocument):
     context = DictField()
 
     @property
-    def json_data(self):
+    def json_data(self) -> dict[str, str | dict[str, str] | None]:
         return {
             "output": self.output,
             "context": self.context,

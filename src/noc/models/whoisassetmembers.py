@@ -24,7 +24,7 @@ class WhoisASSetMembers(ModelIdMixin, Document):
     as_set = StringField(primary_key=True)
     members = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.as_set
 
     @classmethod

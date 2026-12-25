@@ -59,7 +59,7 @@ class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
     # Object id in remote system
     remote_id = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_css_class(self) -> str | None:

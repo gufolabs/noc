@@ -43,7 +43,7 @@ class CloneClassificationRule(ModelIdMixin, CollectionMixin, Document):
     rewrite_from = fields.StringField()
     rewrite_to = fields.StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def to_json(self) -> str:

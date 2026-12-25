@@ -77,7 +77,7 @@ class MessageRoute(ModelIdMixin, DocumentByIdMixin, Document):
         if config.datastream.enable_cfgmxroute:
             yield "cfgmxroute", self.id
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

@@ -143,7 +143,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
 
     SUPPORTED_EFFECTS = frozenset([ObjectEffect.WF_EVENT, ObjectEffect.WIPING])
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.object:
             return f"{self.object}: {self.local_id}"
         if self.managed_object:

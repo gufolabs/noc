@@ -27,7 +27,7 @@ class ParamFormItem(EmbeddedDocument):
     validation_expression = StringField()
     validation_range = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

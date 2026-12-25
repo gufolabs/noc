@@ -55,10 +55,10 @@ class PeeringPoint(ModelIdMixin, NOCModel):
         on_delete=models.CASCADE,
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.location:
             return f" {self.hostname} ({self.location})"
-        return self.hostname
+        return str(self.hostname)
 
     @property
     def generated_prefix_lists(self):

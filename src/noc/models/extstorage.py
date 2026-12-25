@@ -49,7 +49,7 @@ class ExtStorage(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document)
 
     StorageErrors = (BlobError, KeyError)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

@@ -20,7 +20,7 @@ class HeaderMatch(EmbeddedDocument):
     op = StringField(choices=["==", "!=", "regex"])
     value = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.op} {self.header} {self.value}"
 
     @property

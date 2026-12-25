@@ -20,7 +20,7 @@ class RemoteObject(EmbeddedDocument):
     remote_id: str = StringField(required=True)
     name: str = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.name:
             return f"{self.model_id}@{self.remote_id} ({self.name})"
         return f"{self.model_id}@{self.remote_id}"

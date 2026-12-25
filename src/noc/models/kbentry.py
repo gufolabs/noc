@@ -65,7 +65,7 @@ class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.id:
             return f"KB{int(self.id)}: {self.subject}"
         return f"New: {self.subject}"
@@ -174,7 +174,7 @@ class KBEntry(ModelIdMixin, NOCModel, LabelMixin):
         return [KBEntry.objects.get(id=r[0]) for r in c.fetchall()]
 
     @classmethod
-    def upload_to(cls, instance, filename):
+    def upload_to(cls, instance, filename) -> str:
         """
         Callable for KBEntryAttachment.file.upload_to
         """

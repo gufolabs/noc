@@ -122,8 +122,8 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
     _name_cache = cachetools.TTLCache(maxsize=100, ttl=60)
     _contact_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
-    def __str__(self):
-        return self.username
+    def __str__(self) -> str:
+        return str(self.username)
 
     @classmethod
     @cachetools.cached(_name_cache, lock=id_lock)

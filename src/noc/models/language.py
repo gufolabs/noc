@@ -41,5 +41,5 @@ class Language(ModelIdMixin, NOCModel):
     native_name = models.CharField(max_length=32)
     is_active = models.BooleanField(default=False)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

@@ -46,7 +46,7 @@ class MatchRule(EmbeddedDocument):
         #     r["description"] = {"$regex": self.description_patter}
         return r
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.dynamic_order}: {', '.join(self.labels)}"
 
     def get_labels(self):

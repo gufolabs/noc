@@ -53,7 +53,7 @@ class AlarmEscalation(ModelIdMixin, DocumentByIdMixin, Document):
 
     _ac_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

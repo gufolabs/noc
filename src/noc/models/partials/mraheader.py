@@ -21,5 +21,5 @@ class MRAHeader(EmbeddedDocument):
     value = StringField(required=False)
     transparent = BooleanField(default=False)  # For set - headers translate to Consumer
 
-    def __str__(self):
-        return self.header
+    def __str__(self) -> str:
+        return str(self.header)

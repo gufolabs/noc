@@ -23,7 +23,7 @@ class MatchCheck(EmbeddedDocument):
     port = IntField(required=False)
     match_state = StringField(choices=["ok", "fail", "any"], default="any")
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.port:
             return f"{self.check}:{self.port} {self.match_state}"
         return f"{self.check} {self.match_state}"

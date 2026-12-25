@@ -27,7 +27,7 @@ class MatchRule(EmbeddedDocument):
     resource_groups = ListField(ObjectIdField())
     type = StringField(choices=[(x, x) for x in CPE_TYPES], required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ", ".join(self.labels)
 
     def clean(self) -> None:

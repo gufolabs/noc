@@ -112,7 +112,7 @@ class CPEProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "Sensor Default"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

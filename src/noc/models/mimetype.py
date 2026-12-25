@@ -36,7 +36,7 @@ class MIMEType(ModelIdMixin, NOCModel):
     extension = models.CharField(max_length=32, unique=True, validators=[check_extension])
     mime_type = models.CharField(max_length=63, validators=[check_mimetype])
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.extension} -> {self.mime_type}"
 
     @classmethod

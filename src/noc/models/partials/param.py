@@ -33,7 +33,7 @@ class Param(EmbeddedDocument):
     preferred_template_value = BooleanField(default=False)  # Template value override user
     override_existing = BooleanField(default=False)  # Template value
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

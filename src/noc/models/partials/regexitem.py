@@ -24,5 +24,5 @@ class RegexItem(EmbeddedDocument):
     flag_dotall = BooleanField(default=False)
     scope = StringField(choices=list(REGEX_LABEL_SCOPES), required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.scope}: {self.regexp}, {'MULTI' if self.flag_multiline else ''}|{'DOTALL' if self.flag_dotall else ''}"

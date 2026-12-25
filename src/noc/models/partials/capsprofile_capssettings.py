@@ -36,7 +36,7 @@ class CapsSettings(EmbeddedDocument):
     exposed = BooleanField(default=False)
     required = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.capability.name}: D:{self.default_value}; M: {self.allow_manual}"
 
     def clean(self) -> None:

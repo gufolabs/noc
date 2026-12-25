@@ -25,5 +25,5 @@ class CPEProfileMetrics(EmbeddedDocument):
     # Interval for collecter metrics
     interval = IntField(min_value=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.metric_type} /({self.is_stored})"

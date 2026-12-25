@@ -38,7 +38,7 @@ class Group(EmbeddedDocument):
     # Labels for set Group Alarm
     labels = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.alarm_class or ''}/{self.title_template or ''}: {self.reference_template}"
 
     def get_config(self) -> dict[str, Any]:

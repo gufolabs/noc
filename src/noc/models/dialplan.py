@@ -28,7 +28,7 @@ class DialPlan(ModelIdMixin, DocumentByIdMixin, Document):
     # Phone mask (regular expression)
     mask = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_category(self, number):

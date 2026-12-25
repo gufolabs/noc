@@ -37,7 +37,7 @@ class SyntaxAlias(ModelIdMixin, CollectionMixin, Document):
     # Lookup cache
     cache = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

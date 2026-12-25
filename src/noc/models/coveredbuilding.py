@@ -36,5 +36,5 @@ class CoveredBuilding(ModelIdMixin, Document):
     # Covered homes
     homes = IntField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.coverage.name} {self.building.primary_address.display_ru()}"

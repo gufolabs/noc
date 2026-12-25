@@ -44,7 +44,7 @@ class MIBAlias(ModelIdMixin, CollectionMixin, Document):
     # Lookup cache
     cache = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.rewrite_mib} -> {self.to_mib}"
 
     @classmethod

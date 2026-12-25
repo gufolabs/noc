@@ -231,7 +231,7 @@ class InterfaceProfile(
             for bi_id in ManagedObject.objects.filter(id__in=mos).values_list("bi_id", flat=True):
                 yield "cfgmetricstarget", f"sa.ManagedObject::{bi_id}"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

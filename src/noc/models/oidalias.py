@@ -41,7 +41,7 @@ class OIDAlias(ModelIdMixin, CollectionMixin, Document):
     # Lookup cache
     cache = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.rewrite_oid} -> {self.to_oid}"
 
     @classmethod
