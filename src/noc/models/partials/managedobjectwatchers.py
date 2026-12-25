@@ -107,7 +107,9 @@ class ManagedObjectWatchers(ModelIdMixin, NOCModel):
         """Update bulk query"""
         # Third-party modules
         from django.db import connection as pg_connection
-        from psycopg2.extras import execute_values
+
+        # NOC modules
+        from noc.core.dbutil import execute_values
 
         bulk = []
         for oid, items in updated.items():

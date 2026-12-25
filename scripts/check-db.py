@@ -2,7 +2,7 @@
 # ----------------------------------------------------------------------
 # Check database connection
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,12 +12,12 @@ import sys
 
 def check_pg():
     # Third-party modules
-    import psycopg2
+    import psycopg
     from django.db import connection
 
     try:
         connection.cursor()
-    except psycopg2.OperationalError as why:
+    except psycopg.OperationalError as why:
         sys.stderr.write(f"ERROR: {why}\n")
         sys.exit(1)
 

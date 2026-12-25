@@ -10,9 +10,9 @@ from itertools import chain
 
 # Third-party modules
 from django.db import connection
-from psycopg2.extras import execute_values
 
 # NOC modules
+from noc.core.dbutil import execute_values
 from noc.core.migration.base import BaseMigration
 
 

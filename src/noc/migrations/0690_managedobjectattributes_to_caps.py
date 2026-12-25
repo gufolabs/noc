@@ -13,10 +13,10 @@ from collections import defaultdict
 import bson
 import orjson
 from django.db import connection
-from psycopg2.extras import execute_values
 from pymongo import InsertOne
 
 # NOC modules
+from noc.core.dbutil import execute_values
 from noc.core.migration.base import BaseMigration
 
 

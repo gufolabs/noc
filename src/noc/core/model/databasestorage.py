@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Third-party modules
-import psycopg2
+import psycopg
 from django.core.files.base import ContentFile
 from django.core.files.storage import Storage
 
@@ -72,7 +72,7 @@ class DatabaseStorage(Storage):
         cursor = self.get_cursor()
         binary = content.read()
         size = len(binary)
-        binary = psycopg2.Binary(binary)
+        binary = psycopg.Binary(binary)
         if self.exists(name):
             cursor.execute(
                 f"UPDATE {self.db_table} "

@@ -1194,7 +1194,7 @@ class Config(BaseConfig):
     def pg_connection_args(self) -> dict[str, str | int]:
         """
         PostgreSQL database connection arguments
-        suitable to pass to psycopg2.connect
+        suitable to pass to psycopg.connect
         """
         return {
             "host": self.pg.addresses[0].host,

@@ -11,7 +11,8 @@ import contextlib
 import threading
 
 # Third-party modules
-from psycopg2.pool import ThreadedConnectionPool
+from psycopg import conninfo as pg_conninfo
+from psycopg_pool import ConnectionPool
 
 # NOC modules
 from noc.config import config
@@ -40,8 +41,26 @@ class SAEService(BaseService):
 
     async def on_activate(self) -> None:
         self.load_pools()
-        self.pg_pool = ThreadedConnectionPool(1, config.sae.db_threads, **config.pg_connection_args)
+        args = config.pg_connection_args
+        self.pg_pool = ConnectionPool(
+            pg_conninfo.make_conninfo(
+                host=args["host"],
+                port=args["port"],
+                dbname=args["database"],
+                user=args["user"],
+                password=args["password"],
+            ),
+            min_size=1,
+            max_size=config.sae.db_threads,
+            kwargs={"autocommit": True},
+        )
         self.pg_pool_ready.set()
+
+    async def on_deactivate(self) -> None:
+        if self.pg_pool is not None:
+            self.pg_pool.close()
+            self.pg_pool = None
+        await super().on_deactivate()
 
     def get_pool_name(self, pool_id):
         """

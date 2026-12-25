@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Third-party modules
-import psycopg2.extensions
+from psycopg import Cursor
 
 # NOC modules
 from noc.core.hist.monitor import get_hist
@@ -14,8 +14,8 @@ from noc.core.quantile.monitor import get_quantile
 from noc.core.span import Span
 
 
-class SpanCursor(psycopg2.extensions.cursor):
-    def execute(self, query, vars=None) -> None:
+class SpanCursor(Cursor):
+    def execute(self, query, params=None, *, prepare=None, binary=None):
         label = query.split(None, 1)[0].lower()[:10]
         with Span(
             service="postgres",
@@ -23,4 +23,4 @@ class SpanCursor(psycopg2.extensions.cursor):
             quantile=get_quantile("postgres", ("command", label)),
             in_label=label,
         ):
-            super().execute(query, vars)
+            return super().execute(query, params, prepare=prepare, binary=binary)

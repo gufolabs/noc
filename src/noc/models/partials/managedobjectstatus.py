@@ -97,9 +97,9 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
 
         # Third-party modules
         from django.db import connection as pg_connection
-        from psycopg2.extras import execute_values
 
         # NOC modules
+        from noc.core.dbutil import execute_values
         from noc.core.scheduler.scheduler import Scheduler
         from noc.core.service.loader import get_service
 

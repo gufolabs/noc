@@ -233,11 +233,11 @@ def check_fatal_errors(t: type, v: Exception) -> None:
     ) or "pgbouncer cannot connect to server" in v:
         die("Failed to connect PostgreSQL: %s", v)
     elif (
-        xn in {"psycopg2.InterfaceError", "django.db.utils.InterfaceError"}
+        xn in {"psycopg.InterfaceError", "django.db.utils.InterfaceError"}
         and "connection already closed" in v
     ):
         die("PostgreSQL connection closed: %s", v)
-    elif xn in {"psycopg2.OperationalError", "django.db.utils.OperationalError"}:
+    elif xn in {"psycopg.OperationalError", "django.db.utils.OperationalError"}:
         die("PostgreSQL operational error: %s", v)
     elif xn == "django.db.utils.DatabaseError":
         die("PostgreSQL database error: %s", v)
