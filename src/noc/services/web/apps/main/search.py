@@ -37,7 +37,7 @@ class SearchApplication(ExtApplication):
                 {
                     "title": str(qr["title"]),
                     "card": str(qr["card"]),
-                    "tags:": [str(x) for x in (qr.get("tags", []) or [])],
+                    "tags": [str(x) for x in (qr.get("tags", []) or [])],
                     "url": url,
                     "score": qr["score"],
                 }
