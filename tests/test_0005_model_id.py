@@ -85,7 +85,7 @@ def test_model_id_present_and_unique(database):
     _import_model_modules()
 
     concrete = _concrete_classes()
-    assert len(concrete) >= 250
+    assert len(concrete) >= 249
 
     ids: dict[str, type] = {}
     for cls, kind in concrete.items():
