@@ -294,7 +294,7 @@ def _create_pg_db():
             pg_conninfo.make_conninfo(
                 host=args["host"],
                 port=args["port"],
-                database=args["database"],
+                dbname=args["database"],
                 user=args["user"],
                 password=args["password"],
             )
