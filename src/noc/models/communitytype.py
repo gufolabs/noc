@@ -12,11 +12,12 @@ from django.db import models
 # NOC models
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(check=[("peer.Community", "type")])
-class CommunityType(ModelIdMixin, NOCModel):
+class CommunityType(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Description

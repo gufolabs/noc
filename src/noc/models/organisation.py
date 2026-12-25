@@ -11,6 +11,7 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .maintainer import Maintainer
@@ -19,7 +20,7 @@ ORG_TYPE_CHOICES = [(x, x) for x in ("IANA", "RIR", "NIR", "LIR", "OTHER")]
 
 
 @on_delete_check(check=[("peer.AS", "organisation")])
-class Organisation(ModelIdMixin, NOCModel):
+class Organisation(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         organisation: Organisation

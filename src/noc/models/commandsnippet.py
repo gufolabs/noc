@@ -18,6 +18,7 @@ from django.template import Context, Template
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
@@ -25,7 +26,7 @@ from .permission import Permission
 from .resourcegroup import ResourceGroup
 
 
-class CommandSnippet(ModelIdMixin, NOCModel, LabelMixin):
+class CommandSnippet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Command snippet
 

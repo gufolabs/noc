@@ -11,11 +11,12 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(check=[("peer.Peer", "peer_group")])
-class PeerGroup(ModelIdMixin, NOCModel):
+class PeerGroup(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name

@@ -12,6 +12,7 @@ from django.db import models
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format, rpsl_multiple
 
@@ -19,7 +20,7 @@ from .rir import RIR
 
 
 @on_save
-class Person(ModelIdMixin, NOCModel):
+class Person(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         nic_hdl: nic-hdl

@@ -18,6 +18,7 @@ from noc.core.gridvcs.manager import GridVCSField
 # NOC module
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_save
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.rpsl import rpsl_format
@@ -26,7 +27,7 @@ from .project import Project
 
 
 @on_save
-class ASSet(ModelIdMixin, NOCModel, LabelMixin):
+class ASSet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Attributes:
         name: Name

@@ -13,11 +13,12 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_extension, check_mimetype
 
 
-class MIMEType(ModelIdMixin, NOCModel):
+class MIMEType(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     MIME Type mapping
 

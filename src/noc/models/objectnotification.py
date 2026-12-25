@@ -15,6 +15,7 @@ from django.template import Context, Template
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .notificationgroup import NotificationGroup
@@ -76,7 +77,7 @@ def render_message(name, context=None) -> tuple[str | None, str | None]:
     return None, "\n".join(ln)
 
 
-class ObjectNotification(ModelIdMixin, NOCModel):
+class ObjectNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         config_changed: Config changed
