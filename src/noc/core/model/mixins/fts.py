@@ -8,9 +8,13 @@
 """
 Full-text search support.
 
+FTSData
+    The FTS index payload returned by ``get_index()``: title,
+    content, card and labels.
+
 FTSMixin
     Mixin declaring that a model supports full-text search (FTS):
-    the ``get_index()`` index payload and the
+    the ``get_index()`` index payload (``FTSData | None``) and the
     ``get_search_result_url()`` card URL.
 
 Subclasses must implement both methods. Both Django models and
@@ -20,6 +24,7 @@ the store-specific signal arguments.
 """
 
 # Python modules
+from dataclasses import dataclass, field
 from types import ModuleType
 
 # Third-party modules
@@ -27,13 +32,32 @@ from django.db.models import signals as django_signals
 from mongoengine.document import Document
 
 
+@dataclass(frozen=True)
+class FTSData:
+    """
+    Full-text search index payload.
+
+    Attributes:
+        title: Short title
+        content: Content to search
+        card: Card to show in search results
+        labels: List of tags
+    """
+
+    title: str
+    content: str
+    card: str
+    labels: list[str] = field(default_factory=list)
+
+
 class FTSMixin:
     """
     Full-text search support.
 
-    Subclasses must implement ``get_index()`` (the index payload;
-    ``None`` disables indexing) and the ``get_search_result_url()``
-    classmethod (the card URL for search results).
+    Subclasses must implement ``get_index()`` returning
+    ``FTSData | None`` (``None`` disables indexing for the object)
+    and the ``get_search_result_url()`` classmethod (the card URL
+    for search results).
 
     Both Django models and MongoEngine documents get the
     ``post_save``/``post_delete`` wiring to the ``TextIndex``

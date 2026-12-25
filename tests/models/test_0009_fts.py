@@ -9,7 +9,7 @@
 import pytest
 
 # NOC modules
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.models import FTS_MODELS, get_model, iter_model_id
 from noc.models.cpe import CPE
 from noc.models.label import Label
@@ -91,6 +91,25 @@ def test_cpe_fts_incremental(db_mongo: None) -> None:
         TextIndex._get_collection().find_one({"model": "inv.CPE", "object": str(cpe.id)}) is None
     ), "CPE delete did not remove the TextIndex entry"
     label.delete()
+
+
+def test_cpe_fts_index_data(db_mongo: None) -> None:
+    """
+    get_index() must return the FTSData contract type, not a dict;
+    the signature is statically enforced, this guards the payload
+    contents and the label pass-through to the tags field.
+    """
+    global_id = "fts-cpe-data"
+    cpe = CPE.objects.create(global_id=global_id, address="192.0.2.79")
+    try:
+        data = cpe.get_index()
+        assert isinstance(data, FTSData), "get_index() must return FTSData"
+        assert data.title.startswith(global_id)
+        assert "192.0.2.79" in data.content
+        assert cpe.global_id in data.card
+        assert data.labels == []
+    finally:
+        cpe.delete()
 
 
 def test_cpe_fts_update_index_none_removes_entry(db_mongo: None, monkeypatch) -> None:

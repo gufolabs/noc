@@ -10,7 +10,7 @@
 # Python modules
 from collections import defaultdict
 from collections.abc import Iterable
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -27,7 +27,7 @@ from noc.core.model.decorator import on_delete_check
 from noc.core.model.fields import CachedForeignKey, CIDRField, DocumentReferenceField, PydanticField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
@@ -473,7 +473,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         b.delete()
         return False
 
-    def get_index(self):
+    def get_index(self) -> FTSData:
         """
         Full-text search
         """
@@ -482,15 +482,12 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         if self.description:
             content.append(self.description)
             card += f" ({self.description})"
-        r = {
-            "id": f"ip.prefix:{self.id}",
-            "title": self.prefix,
-            "content": "\n".join(content),
-            "card": card,
-        }
-        if self.labels:
-            r["tags"] = self.labels
-        return r
+        return FTSData(
+            title=self.prefix,
+            content="\n".join(content),
+            card=card,
+            labels=cast("list[str]", self.labels or []),
+        )
 
     @classmethod
     def get_search_result_url(cls, obj_id) -> str:

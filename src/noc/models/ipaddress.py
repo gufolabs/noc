@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 from collections.abc import Iterable
-from typing import Any, ClassVar, Self
+from typing import Any, ClassVar, Self, cast
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -27,7 +27,7 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField, INETField, MACField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import ValidationError, check_fqdn, is_ipv4, is_ipv6
@@ -256,7 +256,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
             return self.description.split("\n", 1)[0].strip()
         return ""
 
-    def get_index(self):
+    def get_index(self) -> FTSData:
         """
         Full-text search
         """
@@ -271,15 +271,12 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         if self.description:
             content.append(self.description)
             card += f" ({self.description})"
-        r = {
-            "id": f"ip.address:{self.id}",
-            "title": self.address,
-            "content": "\n".join(content),
-            "card": card,
-        }
-        if self.labels:
-            r["tags"] = self.labels
-        return r
+        return FTSData(
+            title=self.address,
+            content="\n".join(content),
+            card=card,
+            labels=cast("list[str]", self.labels or []),
+        )
 
     @classmethod
     def get_search_result_url(cls, obj_id) -> str:

@@ -90,7 +90,7 @@ from noc.core.model.fields import (
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.caps.model import ModelCapsMixin
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
@@ -1107,7 +1107,7 @@ class ManagedObject(
         self._reset_caches(self.id, credential=True)
         self.event(self.EV_DELETED)
 
-    def get_index(self):
+    def get_index(self) -> FTSData:
         """
         Get FTS index
         """
@@ -1134,12 +1134,12 @@ class ManagedObject(
                 content.append(config[:10000000])
             else:
                 content.append(config)
-        return {
-            "title": self.name,
-            "content": "\n".join(content),
-            "card": card,
-            "tags": self.labels,
-        }
+        return FTSData(
+            title=self.name,
+            content="\n".join(content),
+            card=card,
+            labels=self.labels or [],
+        )
 
     @classmethod
     def get_search_result_url(cls, obj_id):

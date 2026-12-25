@@ -90,10 +90,10 @@ class TextIndex(ModelIdMixin, Document):
             {"model": model_id, "object": object_id},
             {
                 "$set": {
-                    "title": data.get("title"),
-                    "content": data.get("content"),
-                    "card": data.get("card"),
-                    "tags": data.get("labels"),
+                    "title": data.title,
+                    "content": data.content,
+                    "card": data.card,
+                    "tags": data.labels,
                     "language": "english",
                     "changed": dt.datetime.now(),
                 }

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 from threading import Lock
-from typing import ClassVar
+from typing import ClassVar, cast
 
 # Third-party modules
 import cachetools
@@ -25,7 +25,7 @@ from noc.core.model.decorator import on_delete_check, on_init
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.model import ModelBiSyncMixin
 from noc.core.model.mixins.by_id.model import ModelByIdMixin
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.validators import check_rd
@@ -226,7 +226,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
                 },
             )
 
-    def get_index(self):
+    def get_index(self) -> FTSData:
         """
         Full-text search
         """
@@ -235,15 +235,12 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
         if self.description:
             content.append(self.description)
             card += f" ({self.description})"
-        r = {
-            "id": f"ip.vrf:{self.id}",
-            "title": self.name,
-            "content": "\n".join(content),
-            "card": card,
-        }
-        if self.labels:
-            r["tags"] = self.labels
-        return r
+        return FTSData(
+            title=cast("str", self.name),
+            content="\n".join(content),
+            card=card,
+            labels=cast("list[str]", self.labels or []),
+        )
 
     @classmethod
     def get_search_result_url(cls, obj_id):

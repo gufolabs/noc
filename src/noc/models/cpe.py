@@ -35,7 +35,7 @@ from noc.core.model.dynamicprofile import dynamic_profile
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.caps.document import DocumentCapsMixin
-from noc.core.model.mixins.fts import FTSMixin
+from noc.core.model.mixins.fts import FTSData, FTSMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.models.cfgmetrics import MetricCollectorConfig, MetricItem
@@ -386,7 +386,7 @@ class CPE(
                     )
                 )
 
-    def get_index(self):
+    def get_index(self) -> FTSData:
         """
         Get FTS index
         """
@@ -394,12 +394,12 @@ class CPE(
         content: list[str] = [self.global_id, self.address]
         if self.description:
             content.append(self.description)
-        return {
-            "title": f"{self.global_id} {self.controller}",
-            "content": "\n".join(content),
-            "card": card,
-            "labels": self.labels,
-        }
+        return FTSData(
+            title=f"{self.global_id} {self.controller}",
+            content="\n".join(content),
+            card=card,
+            labels=self.labels or [],
+        )
 
     @classmethod
     def get_search_result_url(cls, obj_id):
