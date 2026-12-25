@@ -58,7 +58,7 @@ class TimePattern(ModelIdMixin, ModelByIdMixin, NOCModel):
     _code_cache = cachetools.TTLCache(1000, ttl=60)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     @classmethod
     @cachetools.cached(_code_cache, lock=id_lock)

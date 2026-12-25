@@ -32,4 +32,4 @@ class CommunityType(ModelIdMixin, ModelByIdMixin, NOCModel):
     name = models.CharField(max_length=32, unique=True)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name

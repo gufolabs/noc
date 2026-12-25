@@ -149,7 +149,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     def __str__(self) -> str:
         if self.rd == self.GLOBAL_RD:
             return "global"
-        return str(self.name)
+        return self.name
 
     _vpn_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 

@@ -35,4 +35,4 @@ class Community(ModelIdMixin, ModelByIdMixin, NOCModel):
     description = models.TextField()
 
     def __str__(self) -> str:
-        return str(self.community)
+        return self.community

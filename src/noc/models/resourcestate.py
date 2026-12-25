@@ -49,7 +49,7 @@ class ResourceState(ModelIdMixin, ModelByIdMixin, NOCModel):
     )
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def save(self, *args, **kwargs) -> None:
         """

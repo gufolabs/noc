@@ -43,4 +43,4 @@ class PeerGroup(ModelIdMixin, ModelByIdMixin, NOCModel):
     export_med = models.IntegerField(blank=True, null=True)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name

@@ -64,7 +64,7 @@ class ASSet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     rpsl = GridVCSField("rpsl_asset")
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     @property
     def member_list(self):

@@ -115,7 +115,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
     zone = GridVCSField("dnszone")
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_dnszone:

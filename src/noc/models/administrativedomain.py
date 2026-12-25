@@ -101,7 +101,7 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     _nested_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_administrativedomain:
