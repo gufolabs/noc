@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Full-text search index
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -77,6 +77,8 @@ class TextIndex(Document):
     def update_index(cls, sender, instance):
         data = instance.get_index()
         if not data:
+            # The object dropped out of the index; remove the stale entry
+            cls.delete_index(sender, instance)
             return
         model_id = get_model_id(sender)
         object_id = str(instance.id)
