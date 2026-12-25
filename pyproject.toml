@@ -28,7 +28,7 @@ dependencies = [
   "cachetools==8.0.5",
   "crontab==1.0.1",
   "demjson3==3.0.6",
-  "Django==4.2.30",
+  "Django==6.1.4",
   "dnspython==2.7.0",
   "FastAPI==0.166.0",
   "geojson==3.2.0",

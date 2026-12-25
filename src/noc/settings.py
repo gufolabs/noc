@@ -133,7 +133,7 @@ def _(s):
     return s
 
 
-LANGUAGES = [("en", _("English")), ("ru", _("Russian")), ("pt_BR", _("Portuguese (BRAZIL)"))]
+LANGUAGES = [("en", _("English")), ("ru", _("Russian")), ("pt-br", _("Portuguese (BRAZIL)"))]
 
 LOCALE_PATHS = ["locale"]
 # Do not enforce lowercase tags
