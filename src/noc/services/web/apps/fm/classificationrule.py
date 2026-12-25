@@ -9,18 +9,40 @@
 import re
 
 # Third-party modules
+import orjson
 from django.http import HttpRequest
 from django.template import Context, Template
 
 # NOC modules
+from noc.core.clickhouse.connect import connection
 from noc.core.fm.event import Event, EventSource
 from noc.core.i18n import t
 from noc.core.validators import is_objectid
 from noc.models.eventclass import EventClass
 from noc.models.eventclassificationrule import EventClassificationRule
 from noc.models.mib import MIB
-from noc.models.types.utils import get_event
+from noc.services.web.apps.fm.eventrecord import EventRecord
 from noc.services.web.base.extdocapplication import CategoryTreeMixin, ExtDocApplication, api
+
+
+def get_event(event_id: str) -> EventRecord | None:
+    """
+    Fetch an event from ClickHouse by event_id
+    """
+    sql = f"""select
+        e.event_id, e.ts,
+        e.event_class as event_class_bi_id,
+        e.managed_object as managed_object_bi_id,
+        e.start_ts, e.source, e.raw_vars, e.resolved_vars, e.vars
+        from events e
+        where e.event_id = '{event_id}'
+        limit 1
+        format JSONEachRow
+    """
+    res = connection().execute(sql, return_raw=True).decode()
+    if res:
+        return EventRecord.create_from_dict(orjson.loads(res))
+    return None
 
 
 class EventClassificationRuleApplication(CategoryTreeMixin, ExtDocApplication):
@@ -52,7 +74,8 @@ class EventClassificationRuleApplication(CategoryTreeMixin, ExtDocApplication):
                 event = get_event(q["data"])
                 if event:
                     data = event.raw_vars.copy()
-                    data["profile"] = event.managed_object.profile.name
+                    mo = event.managed_object
+                    data["profile"] = mo.profile.name if mo else ""
                     data["source"] = event.source
                 else:
                     errors.append(f"Event not found: {q['data']}")
