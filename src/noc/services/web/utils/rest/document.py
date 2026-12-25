@@ -19,9 +19,8 @@ from mongoengine.queryset import QuerySet
 # NOC modules
 from noc.config import config
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
-from noc.core.typing import SupportsGetById
-from noc.models import get_model
 from noc.models.user import User
 
 from ...models.utils import SummaryItem
@@ -117,7 +116,7 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
             item.delete()
         return bool(item)
 
-    def add_ref_cleaner(self, name: str, remote: SupportsGetById) -> None:
+    def add_ref_cleaner(self, name: str, remote: type[ModelByIdMixin | DocumentByIdMixin]) -> None:
         def inner(value: dict[str, Any] | None) -> Any | None:
             if not value:
                 return None
@@ -130,21 +129,19 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
                 raise ValueError(msg)
             return item
 
-        if not hasattr(remote, "get_by_id"):
+        if not issubclass(remote, (ModelByIdMixin, DocumentByIdMixin)):
             msg = f"{self.model.__class__.__name__}.{name} references to {remote.__class__.__name__} without get_by_id() method"
             raise ValueError(msg)
         self.add_cleaner(name, inner)
 
     def setup_cleaners(self) -> None:
-        def ensure_remote(remote: SupportsGetById | str) -> SupportsGetById:
-            if isinstance(remote, str):
-                return get_model(remote)
-            return remote
-
         for field in self.model._fields.values():
             match field:
                 case ForeignKeyField():
-                    self.add_ref_cleaner(field.name, ensure_remote(field.document_type))
+                    # document_type is a Django model class
+                    self.add_ref_cleaner(
+                        field.name, cast("type[ModelByIdMixin]", field.document_type)
+                    )
                 case ReferenceField() | PlainReferenceField():
                     # document_type property resolves the str/"self" form to a class
                     self.add_ref_cleaner(

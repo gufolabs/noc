@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # typing definitions
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 """
@@ -11,10 +11,7 @@ Attributes:
 """
 
 # Python modules
-from typing import Any, Protocol
-
-# Third-party modules
-from bson import ObjectId
+from typing import Protocol
 
 
 class _Sentinel:
@@ -30,16 +27,6 @@ class _Sentinel:
 
 
 SENTINEL = _Sentinel()
-
-
-class SupportsGetById(Protocol):
-    """
-    Defines get_by_id method
-    """
-
-    @classmethod
-    def get_by_id(cls, id: int | ObjectId | str) -> Any:  # -> Self
-        ...
 
 
 class AsResource(Protocol):
