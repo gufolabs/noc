@@ -25,5 +25,5 @@ class LinkSettings(EmbeddedDocument):
     )
     vertices = EmbeddedDocumentListField(VertexPosition)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.type}:{self.id}"

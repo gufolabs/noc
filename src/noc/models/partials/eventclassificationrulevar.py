@@ -31,12 +31,12 @@ class EventClassificationRuleVar(EmbeddedDocument):
     enum = PlainReferenceField(Enumeration)
     value = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __eq__(self, other):
         return self.name == other.name and self.value == other.value
 
     @property
-    def json_data(self):
+    def json_data(self) -> dict[str, str | None]:
         return {"name": self.name, "value": self.value}

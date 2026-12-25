@@ -14,5 +14,5 @@ class IfDescPatternRule(EmbeddedDocument):
     is_active = BooleanField(default=True)
     pattern = StringField()
 
-    def __str__(self):
-        return self.pattern
+    def __str__(self) -> str:
+        return str(self.pattern)

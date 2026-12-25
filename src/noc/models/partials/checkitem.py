@@ -35,7 +35,7 @@ class CheckItem(EmbeddedDocument):
     source: InputSource = EnumField(InputSource, required=True, default=InputSource.UNKNOWN)
     error: str | None = StringField(required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if not self.args:
             return f"{self.name} = {self.status}"
         arg0 = ";".join(f"{k}={v}" for k, v in self.args.items())

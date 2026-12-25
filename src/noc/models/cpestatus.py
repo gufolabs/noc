@@ -43,5 +43,5 @@ class CPEStatus(ModelIdMixin, Document):
     location = StringField()
     distance = IntField()
 
-    def __str__(self):
-        return self.global_id
+    def __str__(self) -> str:
+        return str(self.global_id)

@@ -113,7 +113,7 @@ class EventClass(
 
     _handlers_cache = {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

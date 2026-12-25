@@ -26,5 +26,5 @@ class ObjectValidationRule(EmbeddedDocument):
     alarm_class = PlainReferenceField(AlarmClass)
     is_fatal = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.query.name

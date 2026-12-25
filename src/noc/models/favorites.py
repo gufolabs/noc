@@ -37,7 +37,7 @@ class Favorites(ModelIdMixin, Document):
     favorite_app = BooleanField(default=False)
     favorites = ListField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user.username}:{self.app}"
 
     @classmethod

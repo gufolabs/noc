@@ -101,8 +101,8 @@ class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "BGP Peer Default"
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)

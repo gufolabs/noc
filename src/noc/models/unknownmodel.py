@@ -32,7 +32,7 @@ class UnknownModel(ModelIdMixin, Document):
     part_no = StringField()
     description = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.vendor}, {self.managed_object}, {self.part_no}"
 
     @classmethod

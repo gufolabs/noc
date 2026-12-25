@@ -15,7 +15,7 @@ from ..label import Label
 class MatchLabels(EmbeddedDocument):
     labels = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ", ".join(self.labels)
 
     def get_labels(self):

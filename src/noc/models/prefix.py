@@ -191,7 +191,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
 
     csv_ignored_fields = ["parent"]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.vrf.name}({self.afi}): {self.prefix}"
 
     @classmethod

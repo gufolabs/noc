@@ -17,7 +17,7 @@ class EnumValue(EmbeddedDocument):
     key = StringField()
     value = IntField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.key}: {self.value}"
 
     @property

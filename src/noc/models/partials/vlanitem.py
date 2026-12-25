@@ -24,7 +24,7 @@ class VLANItem(EmbeddedDocument):
     description = StringField()
     profile = ReferenceField(VLANProfile, required=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.vlan}: {self.name}"
 
     def clean(self) -> None:

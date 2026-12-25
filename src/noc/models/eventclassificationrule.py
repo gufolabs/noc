@@ -81,7 +81,7 @@ class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, 
     labels = EmbeddedDocumentListField(EventClassificationRuleLabel)
     test_cases = EmbeddedDocumentListField(EventClassificationTestCase)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def iter_changed_datastream(self, changed_fields=None):
@@ -170,7 +170,7 @@ class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, 
             )
 
     @classmethod
-    def get_rule_config(cls, rule: EventClassificationRule):
+    def get_rule_config(cls, rule: EventClassificationRule) -> dict[str, Any]:
         """Return MetricConfig for Metrics service"""
         rule_profiles = {p.name for p in rule.profiles}
         for x in rule.patterns:

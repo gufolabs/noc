@@ -17,5 +17,5 @@ class FieldAccess(EmbeddedDocument):
     name = StringField()
     permission = IntField(choices=[(x, FIELD_PERMISSIONS[x]) for x in FIELD_PERMISSIONS])
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name}:{self.permission}"

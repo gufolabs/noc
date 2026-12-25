@@ -21,7 +21,7 @@ class ConnectionMatcher(EmbeddedDocument):
     # Matching protocol
     protocol = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"<ConnectionMatcher {self.scope}:{self.protocol}>"
 
     @property

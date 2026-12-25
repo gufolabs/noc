@@ -65,7 +65,7 @@ class Technology(
     single_client = BooleanField(default=False)
     allow_children = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def to_json(self) -> str:

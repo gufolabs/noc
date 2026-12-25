@@ -66,7 +66,7 @@ class NodeItem(EmbeddedDocument):
         "cpe": CPE,
     }
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.node_type}:{self.object_filter}"
 
     def __hash__(self):

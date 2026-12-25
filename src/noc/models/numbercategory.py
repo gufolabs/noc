@@ -39,7 +39,7 @@ class NumberCategory(ModelIdMixin, DocumentByIdMixin, Document):
 
     _rule_cache = cachetools.TTLCache(100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

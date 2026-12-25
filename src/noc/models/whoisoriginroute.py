@@ -24,7 +24,7 @@ class WhoisOriginRoute(ModelIdMixin, Document):
     origin = StringField(primary_key=True)
     routes = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.as_set
 
     @classmethod

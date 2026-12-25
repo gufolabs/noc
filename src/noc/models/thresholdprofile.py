@@ -78,7 +78,7 @@ class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Documen
     # thresholds config
     thresholds = EmbeddedDocumentListField(ThresholdConfig)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name or str(self.uuid)
 
     def get_window_function(self):

@@ -16,5 +16,5 @@ class FieldChange(EmbeddedDocument):
     old = StringField(required=False)
     new = StringField(required=False)
 
-    def __str__(self):
-        return self.field
+    def __str__(self) -> str:
+        return str(self.field)

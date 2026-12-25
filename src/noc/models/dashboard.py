@@ -69,11 +69,11 @@ class Dashboard(ModelIdMixin, CollectionMixin, Document):
     # Global ID
     uuid = UUIDField(binary=True, unique=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title or str(self.uuid)
 
     @property
-    def name(self):
+    def name(self) -> str:
         # For collection sync
         return f"{self.owner.username if self.owner else 'noc'}: {self.title or str(self.uuid)}"
 

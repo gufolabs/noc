@@ -24,11 +24,11 @@ class MetricActionParam(EmbeddedDocument):
     default = StringField()
     description = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.type})"
 
     @property
-    def json_data(self):
+    def json_data(self) -> dict[str, str | float | None]:
         return {
             "name": self.name,
             "type": self.type,

@@ -80,8 +80,8 @@ class Handler(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     allow_reaction = BooleanField()
     allow_action = BooleanField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

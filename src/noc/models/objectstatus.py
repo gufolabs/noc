@@ -43,7 +43,7 @@ class ObjectStatus(ModelIdMixin, Document):
 
     _failed_object_cache = cachetools.TTLCache(maxsize=10, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.object}: {self.status}"
 
     @classmethod

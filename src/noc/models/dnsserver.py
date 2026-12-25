@@ -49,8 +49,8 @@ class DNSServer(ModelIdMixin, ModelByIdMixin, NOCModel):
     ip = INETField(null=True, blank=True)
     description = models.CharField(max_length=128, blank=True, null=True)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def iter_changed_datastream(self, changed_fields=None):
         if not config.datastream.enable_dnszone:

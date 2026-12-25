@@ -33,8 +33,8 @@ class ObjectModelSensor(EmbeddedDocument):
     # OID for SNMP access
     snmp_oid = StringField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

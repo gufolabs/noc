@@ -21,7 +21,7 @@ class ProtocolAttr(EmbeddedDocument):
     attr = StringField()
     value = DynamicField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.interface}.{self.attr} = {self.value}"
 
     @property

@@ -38,7 +38,7 @@ class ThresholdConfig(EmbeddedDocument):
     close_handler = PlainReferenceField(Handler)
     template = ForeignKeyField(Template)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.op} {self.value} {self.clear_op} {self.clear_value}"
 
     def is_open_match(self, value):
@@ -64,7 +64,7 @@ class ThresholdConfig(EmbeddedDocument):
         )
 
     @property
-    def name(self):
+    def name(self) -> str:
         return f"{self.op} {self.value} {self.clear_op} {self.clear_value}"
 
     def to_json(self):

@@ -57,7 +57,7 @@ class BioSegTrial(ModelIdMixin, Document):
     # Schedule for expiration, only when processed is True
     expires = DateTimeField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     @classmethod

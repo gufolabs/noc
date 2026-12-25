@@ -19,7 +19,7 @@ class Match(EmbeddedDocument):
     labels = ListField(StringField())
     exclude_labels = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ", ".join(self.labels)
 
     def get_labels(self):

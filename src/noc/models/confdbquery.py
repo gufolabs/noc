@@ -65,7 +65,7 @@ class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     allow_interface_classification = BooleanField(default=False)
     require_raw = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def query(self, engine, **kwargs):

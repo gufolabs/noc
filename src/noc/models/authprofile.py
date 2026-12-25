@@ -135,8 +135,8 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, Labe
     snmp_priv_key = models.CharField(max_length=32, null=True, blank=True)
     snmp_ctx_name = models.CharField(max_length=32, null=True, blank=True)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def on_save(self) -> None:
         from .managedobject import CREDENTIAL_CACHE_VERSION

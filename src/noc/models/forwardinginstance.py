@@ -50,7 +50,7 @@ class ForwardingInstance(ModelIdMixin, DocumentByIdMixin, Document):
     rt_export = ListField(StringField(required=False))
     rt_import = ListField(StringField(required=False))
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.name or 'default'}"
 
     def iter_changed_datastream(self, changed_fields=None):

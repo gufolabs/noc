@@ -162,7 +162,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
 
     csv_ignored_fields = ["prefix"]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.vrf.name}({self.afi}): {self.address}"
 
     def iter_changed_datastream(self, changed_fields=None):

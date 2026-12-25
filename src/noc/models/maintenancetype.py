@@ -40,5 +40,5 @@ class MaintenanceType(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docu
     suppress_alarms = BooleanField()
     card_template = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name

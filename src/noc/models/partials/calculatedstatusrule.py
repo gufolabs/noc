@@ -62,7 +62,7 @@ class CalculatedStatusRule(EmbeddedDocument):
     # For instance ?
     set_status = EnumField(Status, required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.weight:
             s = f" {self.op} {self.weight} -> {self.set_status.name}"
         else:

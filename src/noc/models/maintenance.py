@@ -136,7 +136,7 @@ class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
     MAINTENANCE_AFFECTED_HANDLER = "noc.models.maintenance.update_affected_objects"
     SUPPORTED_EFFECTS = frozenset([ObjectEffect.WF_EVENT, ObjectEffect.MX_EVENT])
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"[{'V' if self.is_completed else ' '}] {self.start}-{self.stop}: {self.subject}"
 
     @classmethod

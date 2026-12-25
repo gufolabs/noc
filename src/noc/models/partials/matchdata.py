@@ -23,7 +23,7 @@ class MatchData(EmbeddedDocument):
     op = StringField(choices=["regex", "contains", "==", "!=", "gte", "lte"], default="eq")
     value = StringField(required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.field} {self.op} {self.value}"
 
     def is_match(self, data):

@@ -103,7 +103,7 @@ class TechDomain(
     allow_up2mp = BooleanField()
     allow_star = BooleanField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.code
 
     @property

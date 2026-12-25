@@ -92,7 +92,7 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
 
     _effective_policy_cache = cachetools.TTLCache(maxsize=100, ttl=600)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.platform}: {self.condition} {self.firmware.version}"
 
     @classmethod

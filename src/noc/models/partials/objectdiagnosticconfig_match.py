@@ -29,7 +29,7 @@ class Match(EmbeddedDocument):
     resource_groups = ListField(ObjectIdField(required=True))
     remote_system: RemoteSystem = ReferenceField(RemoteSystem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{', '.join(self.labels)}"
 
     def get_labels(self):

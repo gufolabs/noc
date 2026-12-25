@@ -102,8 +102,8 @@ class Platform(
 
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
 
-    def __str__(self):
-        return self.full_name
+    def __str__(self) -> str:
+        return str(self.full_name)
 
     def clean(self) -> None:
         self.full_name = f"{self.vendor.name} {self.name}"

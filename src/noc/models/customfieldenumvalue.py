@@ -42,5 +42,5 @@ class CustomFieldEnumValue(ModelIdMixin, NOCModel):
     key = models.CharField(max_length=256)
     value = models.CharField(max_length=256)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.enum_group.name}@{self.key}:{self.value}"

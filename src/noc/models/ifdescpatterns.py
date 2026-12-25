@@ -49,7 +49,7 @@ class IfDescPatterns(ModelIdMixin, DocumentByIdMixin, Document):
 
     _re_cache = {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

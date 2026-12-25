@@ -16,5 +16,5 @@ class APIAccess(EmbeddedDocument):
     # Additional API role, * for wildcard
     role = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.api}:{self.role}"

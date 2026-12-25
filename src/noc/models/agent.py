@@ -119,7 +119,7 @@ class Agent(
     # Remote Mappings
     mappings = EmbeddedDocumentListField(RemoteMappingItem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_effective_check_interval(self) -> int:

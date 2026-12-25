@@ -71,7 +71,7 @@ class Capability(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Collectio
     # Collector param
     agent_param = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

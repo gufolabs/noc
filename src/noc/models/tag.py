@@ -26,8 +26,8 @@ class Tag(ModelIdMixin, Document):
     models = ListField(StringField())
     count = IntField(default=0)
 
-    def __str__(self):
-        return self.tag
+    def __str__(self) -> str:
+        return str(self.tag)
 
     @classmethod
     def register_tag(cls, tag, model) -> None:

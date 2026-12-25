@@ -24,7 +24,7 @@ class ControllerItem(EmbeddedDocument):
     interface = StringField()
     is_active: bool = BooleanField(default=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.local_id}"
 
     def get_interface(self):

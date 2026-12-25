@@ -74,7 +74,7 @@ class Profile(
 
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def to_json(self) -> str:

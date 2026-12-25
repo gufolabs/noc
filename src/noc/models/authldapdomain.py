@@ -108,7 +108,7 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
 
     _default_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -148,7 +148,7 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
     def get_attr_mappings(self):
         return self.DEFAULT_ATTR_MAPPING[self.type]
 
-    def get_user_search_attributes(self):
+    def get_user_search_attributes(self) -> list[str]:
         return ["distinguishedName", *list(self.DEFAULT_ATTR_MAPPING[self.type])]
 
     def get_user_search_dn(self):

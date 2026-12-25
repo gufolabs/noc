@@ -25,8 +25,8 @@ class DashboardCell(EmbeddedDocument):
     # Large devices (Desktop, > 1200px)
     lg = IntField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def to_json(self, *args, **kwargs):
         return {

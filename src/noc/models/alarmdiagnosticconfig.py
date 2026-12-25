@@ -75,7 +75,7 @@ class AlarmDiagnosticConfig(ModelIdMixin, Document):
 
     _ac_cache = cachetools.TTLCache(1000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

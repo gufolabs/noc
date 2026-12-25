@@ -65,7 +65,7 @@ class ProfileCheckRule(ModelIdMixin, CollectionMixin, Document):
     profile: Profile = PlainReferenceField(Profile, required=True)
     _rules_cache = cachetools.TTLCache(10, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

@@ -86,7 +86,7 @@ class Link(ModelIdMixin, DocumentByIdMixin, Document):
     # L3 path cost
     l3_cost = IntField(default=1)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.interfaces:
             si = ", ".join(str(i) for i in self.interfaces)
             return f"({si})"

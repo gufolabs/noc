@@ -50,7 +50,7 @@ class Person(ModelIdMixin, NOCModel):
     extra = models.TextField(blank=True, null=True)
     rpsl = GridVCSField("rpsl_person")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f" {self.nic_hdl} ({self.person})"
 
     def get_rpsl(self):

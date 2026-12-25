@@ -59,7 +59,7 @@ class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.zone.name} {' '.join(x for x in (self.name, self.type, self.content) if x)}"
 
     def get_changed_instance(self):

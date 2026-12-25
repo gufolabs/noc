@@ -79,8 +79,8 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
     static_client_groups = ListField(ObjectIdField())
     effective_client_groups = ListField(ObjectIdField())
 
-    def __str__(self):
-        return self.number
+    def __str__(self) -> str:
+        return str(self.number)
 
     def clean(self) -> None:
         super().clean()

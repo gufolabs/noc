@@ -37,5 +37,5 @@ class CustomFieldEnumGroup(ModelIdMixin, NOCModel):
     is_active = models.BooleanField(default=True)
     description = models.TextField(null=True, blank=True)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

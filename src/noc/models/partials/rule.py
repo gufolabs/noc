@@ -22,7 +22,7 @@ class Rule(EmbeddedDocument):
     target_number = StringField()
     target_connection = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.match_type}:{self.match_connection} -({self.scope})-> {self.target_type} {self.target_number}:{self.target_connection}"
 
     def __eq__(self, other):

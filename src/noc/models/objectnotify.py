@@ -48,5 +48,5 @@ class ObjectNotify(ModelIdMixin, NOCModel):
         NotificationGroup, on_delete=models.CASCADE
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"({self.type}, {self.administrative_domain}, {self.notification_group})"

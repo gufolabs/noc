@@ -17,5 +17,5 @@ class PrefixListCachePrefix(EmbeddedDocument):
     min = IntField(required=True)
     max = IntField(required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.prefix

@@ -95,7 +95,7 @@ class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Collectio
 
     _active_transition_cache = cachetools.TTLCache(maxsize=100, ttl=600)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.workflow.name}[{self.label}]: {self.from_state.name!s} -> {self.to_state.name!s}"
 
     @property

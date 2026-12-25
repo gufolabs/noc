@@ -25,7 +25,7 @@ class AlarmRootCauseCondition(EmbeddedDocument):
     condition = StringField(default="True")
     match_condition = DictField(required=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __eq__(self, other):

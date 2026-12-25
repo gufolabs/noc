@@ -32,7 +32,7 @@ class Match(EmbeddedDocument):
     remote_system: RemoteSystem = ReferenceField(RemoteSystem)
     reference_rx = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{', '.join(self.labels)}, {self.alarm_class or ''}/{self.reference_rx}"
 
     def get_labels(self):

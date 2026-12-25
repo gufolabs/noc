@@ -61,8 +61,8 @@ class Pool(
     effective_labels = ListField(StringField())
     reschedule_ts = {}  # pool id -> timestamp
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @classmethod
     def get_default_fm_pool(cls) -> Pool | None:

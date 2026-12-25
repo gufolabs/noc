@@ -92,7 +92,7 @@ class ConnectionType(
 
     OPPOSITE_GENDER = {"s": "s", "m": "f", "f": "m"}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

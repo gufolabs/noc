@@ -60,7 +60,7 @@ class VLANFilter(ModelIdMixin, DocumentByIdMixin, Document):
 
     _match_cache = cachetools.TTLCache(maxsize=50, ttl=120)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def save(self, *args, **kwargs):

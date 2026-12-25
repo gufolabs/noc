@@ -16,5 +16,5 @@ class VertexPosition(EmbeddedDocument):
     x = FloatField()
     y = FloatField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"({self.x}, {self.y})"

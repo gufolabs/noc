@@ -19,7 +19,7 @@ class Context(EmbeddedDocument):
     scope = StringField()
     reset_scopes = ListField(StringField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.type}, {self.scope}"
 
     def __eq__(self, other):

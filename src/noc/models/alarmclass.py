@@ -155,7 +155,7 @@ class AlarmClass(
     _handlers_cache = {}
     _clear_handlers_cache = {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
