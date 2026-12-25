@@ -15,6 +15,9 @@ This module imports Django only, never MongoEngine.
 from contextlib import suppress
 from typing import Self
 
+# Third-party modules
+from django.db.models import Manager
+
 from .base import ByIdMixin
 
 
@@ -25,6 +28,9 @@ class ModelByIdMixin(ByIdMixin):
     When inheriting, the mixin must be listed before the NOCModel base
     class so that its methods take precedence in the method resolution
     order.
+
+    Attributes:
+        objects: The Django manager for the concrete model class
 
     Methods contributed to the class:
         get_by_id: Return object by its id (cached)
@@ -38,6 +44,9 @@ class ModelByIdMixin(ByIdMixin):
         class Project(ModelByIdMixin, NOCModel):
             name = models.CharField(max_length=128)
     """
+
+    # The concrete model class provides the manager instance
+    objects: Manager
 
     @classmethod
     def get_by_id(cls, oid: int) -> Self | None:

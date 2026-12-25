@@ -62,11 +62,6 @@ class ByIdMixin:
             name = StringField(required=True)
     """
 
-    # Provided by the concrete model class (Document or Model)
-    objects: Any
-    # Provided by the store-specific mixin
-    get_by_id_uncached: Any
-
     _id_cache = cachetools.TTLCache(maxsize=ID_CACHE_MAXSIZE, ttl=ID_CACHE_TTL)
     _id_lock = Lock()
     _id_cache_maxsize: ClassVar[int] = ID_CACHE_MAXSIZE
@@ -120,5 +115,5 @@ class ByIdMixin:
                     lock=operator.attrgetter("_id_lock"),
                     ttl=cls._id_l2_ttl,
                     version=cls._id_l2_version,
-                )(cls.get_by_id_uncached.__func__)
+                )(cls.get_by_id_uncached.__func__)  # ty: ignore[missing-attribute]
             )
