@@ -157,7 +157,7 @@ class TTSystem(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document, L
             promote_group_tt=tts.promote_group_tt,
         )
 
-    def is_failed(self):
+    def is_failed(self) -> bool:
         """
         Check TTSystem is in failed state
         """

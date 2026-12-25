@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 # Python modules
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -115,7 +115,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     def allow_subinterface_metrics(self):
         return self.profile.subinterface_apply_policy != "D" and self.profile.metrics
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_managedobject:
             yield "managedobject", self.managed_object.id
         if "ipv4_addresses" in changed_fields or "id" in changed_fields:

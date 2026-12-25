@@ -12,7 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -207,7 +207,7 @@ class Interface(
         if si:
             return si.interface
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         if config.datastream.enable_managedobject:
             yield "managedobject", self.managed_object.id
         yield "cfgmetricstarget", f"sa.ManagedObject::{self.managed_object.bi_id}"

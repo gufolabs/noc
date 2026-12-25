@@ -9,10 +9,11 @@
 
 # Python modules
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any
 
 # Third-party modules
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     EmbeddedDocumentListField,
@@ -84,7 +85,7 @@ class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, 
     def __str__(self) -> str:
         return self.name
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_cfgeventrules:
             yield "cfgeventrules", self.id
 

@@ -144,17 +144,17 @@ class ExtStorage(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document)
         return storage.read_bytes(path)
 
     @property
-    def is_config_mirror(self):
+    def is_config_mirror(self) -> bool:
         return self.type == "config_mirror"
 
     @property
-    def is_beef(self):
+    def is_beef(self) -> bool:
         return self.type == "beef"
 
     @property
-    def is_beef_test(self):
+    def is_beef_test(self) -> bool:
         return self.type == "beef_test"
 
     @property
-    def is_beef_test_config(self):
+    def is_beef_test_config(self) -> bool:
         return self.type == "beef_test_config"

@@ -10,10 +10,11 @@
 # Python modules
 import datetime as dt
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any, Self, cast
 
 # Third-party modules
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.fields import (
     BinaryField,
@@ -189,7 +190,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
         if not hasattr(self, "_changed_fields") or "asset_refs" in self._changed_fields:
             ServiceInstance.refresh_local_network_instances([self])
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_service:
             yield "service", self.service.id
 

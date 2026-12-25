@@ -83,13 +83,13 @@ class AlarmSeverity(
     def __str__(self) -> str:
         return self.name
 
-    def __gt__(self, other):
+    def __gt__(self, other) -> bool:
         return self.severity > other.severity
 
-    def __ge__(self, other):
+    def __ge__(self, other) -> bool:
         return self.severity >= other.severity
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
         return self.severity == other.severity
 
     @classmethod

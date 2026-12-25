@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # Python modules
 import datetime as dt
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, ClassVar, Self, cast
 
 # Third-party modules
@@ -165,7 +165,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     def __str__(self) -> str:
         return f"{self.vrf.name}({self.afi}): {self.address}"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_address:
             yield "address", self.id
         if config.datastream.enable_dnszone:

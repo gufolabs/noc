@@ -9,8 +9,10 @@
 
 # Python modules
 import threading
+from collections.abc import Iterator
 
 # Third-party modules
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -73,7 +75,7 @@ class MessageRoute(ModelIdMixin, DocumentByIdMixin, Document):
     render_template: Template | None = ForeignKeyField(Template)
     headers = EmbeddedDocumentListField(MRAHeader)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_cfgmxroute:
             yield "cfgmxroute", self.id
 

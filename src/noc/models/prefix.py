@@ -9,7 +9,7 @@
 
 # Python modules
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, ClassVar, cast
 
 # Third-party modules
@@ -289,7 +289,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
             msg = "Root prefix cannot have parent"
             raise ValidationError(msg)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_prefix:
             yield "prefix", self.id
 

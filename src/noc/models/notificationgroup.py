@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any
 
 # Third-party modules
@@ -272,7 +272,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         """For cfgMX DataStream add"""
         return self.message_register_policy != "d"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgmxroute:
             yield "cfgmxroute", f"ng:{self.id}"
 

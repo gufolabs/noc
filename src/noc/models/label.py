@@ -11,7 +11,7 @@
 import logging
 import re
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from functools import partial
 from itertools import accumulate
 from pathlib import Path
@@ -267,7 +267,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         return safe_json_path(name)
 
     @property
-    def scope(self):
+    def scope(self) -> str:
         return self.name.rsplit("::", 1)[0] if self.is_scoped else ""
 
     @property
@@ -350,7 +350,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
     #         return self.ENABLE_MODEL_ID_MAP[item] in self.allow_models
     #     raise AttributeError("'{}' object has no attribute '{}'".format(type(self).__name__, item))
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         from .managedobject import ManagedObject
 
         ds_changed = []

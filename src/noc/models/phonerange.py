@@ -10,6 +10,7 @@ from __future__ import annotations
 
 # Python modules
 import logging
+from collections.abc import Iterator
 from threading import Lock
 from typing import cast
 
@@ -195,13 +196,13 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
         return bool(PhoneRange.objects.filter(parent=self.id).first())
 
     @property
-    def total_numbers(self):
+    def total_numbers(self) -> int:
         """
         Total phone numbers in range
         """
         return int(self.to_number) - int(self.from_number) + 1
 
-    def iter_numbers(self):
+    def iter_numbers(self) -> Iterator[str]:
         for n in range(int(self.from_number), int(self.to_number) + 1):
             yield str(n)
 

@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 from collections import defaultdict
+from collections.abc import Iterator
 from typing import Any
 
 # NOC modules
@@ -85,7 +86,7 @@ class MAC(Model):
 
     def mac_filter(
         self, query: dict[str, Any], offset: int = 0, limit: int = 400, convert_mac: bool = False
-    ):
+    ) -> Iterator[dict[str, Any]]:
         """
         Filter interface to MACDB
         Args:

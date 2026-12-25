@@ -10,7 +10,7 @@
 # Python modules
 import operator
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from functools import partial
 from threading import Lock
 from typing import ClassVar
@@ -767,7 +767,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     def __str__(self) -> str:
         return str(self.name)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         from .managedobject import ManagedObject
 
         changed_fields = set(changed_fields or [])
@@ -816,7 +816,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
             ):
                 yield "cfgmetricstarget", f"sa.ManagedObject::{mo_id}"
 
-    def iter_pools(self):
+    def iter_pools(self) -> Iterator[Pool | None]:
         """Iterate all pool instances covered by profile"""
         for mo in self.managedobject_set.order_by("pool").distinct("pool"):
             yield mo.pool
@@ -827,13 +827,13 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
             return bool(depended)
         return self.escalation_policy == "E"
 
-    def can_create_box_alarms(self):
+    def can_create_box_alarms(self) -> bool:
         return self.box_discovery_alarm_policy == "E"
 
-    def can_create_periodic_alarms(self):
+    def can_create_periodic_alarms(self) -> bool:
         return self.periodic_discovery_alarm_policy == "E"
 
-    def can_cli_session(self):
+    def can_cli_session(self) -> bool:
         return self.cli_session_policy == "E"
 
     def is_field_changed(self, fields: list[str]) -> bool:
@@ -1087,7 +1087,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
             )
 
     @classmethod
-    def get_max_metrics_interval(cls, managed_object_profiles=None):
+    def get_max_metrics_interval(cls, managed_object_profiles=None) -> int:
         Q = models.Q
         op_query = Q(enable_metrics=True)
         if managed_object_profiles:
@@ -1218,8 +1218,8 @@ def update_diagnostics_alarms(profile_id, box_alarm: bool, **kwargs) -> None:
     print(f"Run refresh diagnostic alarm: Synced: {synced}")
 
 
-def apply_discovery_jobs(profile_id, box_changed, periodic_changed):
-    def iter_objects():
+def apply_discovery_jobs(profile_id, box_changed, periodic_changed) -> None:
+    def iter_objects() -> Iterator[tuple[int, bool, Pool]]:
         pool_cache = cachetools.LRUCache(maxsize=200)
         pool_cache.__missing__ = lambda x: Pool.objects.get(id=x)
         for o_id, is_managed, pool_id in profile.managedobject_set.values_list(

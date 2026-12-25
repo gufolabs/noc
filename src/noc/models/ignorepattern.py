@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 # Python modules
+from collections.abc import Iterator
 from typing import Any
 
 # Third-party modules
@@ -44,7 +45,7 @@ class IgnorePattern(ModelIdMixin, DocumentByIdMixin, Document):
     def __str__(self) -> str:
         return f"{self.source}: {self.pattern}"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgeventrules:
             yield "cfgeventrules", f"ignore_pattern:{self.id}"
 

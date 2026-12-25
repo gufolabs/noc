@@ -8,6 +8,7 @@
 # Future imports
 
 # Python modules
+from collections.abc import Iterator
 from functools import partial
 from threading import Lock
 from typing import ClassVar, Self, cast
@@ -129,7 +130,7 @@ class SLAProfile(
             r[m.metric_type.name] = cls.config_from_settings(m, spr.metrics_default_interval)
         return r
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         from .slaprobe import SLAProbe
 
         if not config.datastream.enable_cfgmetricstarget:

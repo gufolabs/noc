@@ -9,9 +9,11 @@
 
 # Python modules
 from collections import defaultdict
+from collections.abc import Iterator
 from typing import Any
 
 # Third-party modules
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import (
@@ -317,7 +319,7 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             return None
         return GraphConfig(nodes=list(nodes.values()))
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         from .metricrule import MetricRule
 
         if config.datastream.enable_cfgmetricrules:

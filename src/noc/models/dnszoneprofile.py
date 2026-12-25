@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from collections.abc import Iterator
+
 # Third-party modules
 from django.db import models
 
@@ -75,14 +78,14 @@ class DNSZoneProfile(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel):
     def __str__(self) -> str:
         return str(self.name)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if not config.datastream.enable_dnszone:
             return
         for z in self.dnszone_set.all():
             yield from z.iter_changed_datastream(changed_fields=changed_fields)
 
     @property
-    def authoritative_servers(self):
+    def authoritative_servers(self) -> list[DNSServer]:
         """
         Returns a list of DNSServer instances for all zone's master and
         slave servers

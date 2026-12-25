@@ -9,7 +9,7 @@
 
 # Python modules
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any, ClassVar, cast
 
@@ -229,7 +229,7 @@ class State(
         if (chenged_fields and "labels" in chenged_fields) or (not chenged_fields and self.labels):
             self.sync_referred_labels()
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         from .managedobject import ManagedObject
 
         if not changed_fields or "sa.ManagedObject" not in self.workflow.allowed_models:

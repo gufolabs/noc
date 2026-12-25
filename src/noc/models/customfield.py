@@ -101,7 +101,7 @@ class CustomField(ModelIdMixin, NOCModel):
         return f"{self.table}.{self.name}"
 
     @property
-    def is_table(self):
+    def is_table(self) -> bool:
         return "." not in self.table
 
     @property

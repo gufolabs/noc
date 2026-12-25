@@ -205,7 +205,7 @@ class Platform(
         return p
 
     @property
-    def is_end_of_sale(self):
+    def is_end_of_sale(self) -> bool:
         """
         Check if platform reached end-of-sale mark
         """
@@ -214,7 +214,7 @@ class Platform(
         return dt.date.today() > self.end_of_sale
 
     @property
-    def is_end_of_support(self):
+    def is_end_of_support(self) -> bool:
         """
         Check if platform reached end-of-support mark
         """

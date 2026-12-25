@@ -8,6 +8,9 @@
 # Future imports
 from __future__ import annotations
 
+# Python modules
+from collections.abc import Iterator
+
 # Third-party modules
 from django.db import models
 
@@ -60,7 +63,7 @@ class TimePatternTerm(ModelIdMixin, ModelByIdMixin, NOCModel):
         TimePatternTerm.check_syntax(self.term)
         super().save(*args, **kwargs)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         from .managedobject import ManagedObject
 
         for mo in ManagedObject.objects.filter(time_pattern=self.time_pattern):

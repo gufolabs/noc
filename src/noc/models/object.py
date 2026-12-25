@@ -135,7 +135,7 @@ class Object(
         """
         return " > ".join(self.get_local_name_path(True))
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, Any]]:
         if config.datastream.enable_managedobject:
             if self.data and self.get_data("management", "managed_object"):
                 yield "managedobject", self.get_data("management", "managed_object")

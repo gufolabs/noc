@@ -10,7 +10,7 @@
 # Python modules
 import datetime as dt
 import logging
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, ClassVar
 
 # Third-party modules
@@ -139,7 +139,7 @@ class CPE(
                 return c
         return None
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, str]]:
         if config.datastream.enable_cfgmetricstarget:
             yield "cfgmetricstarget", f"inv.CPE::{self.bi_id}"
 

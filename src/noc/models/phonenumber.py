@@ -101,7 +101,7 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
             self.profile = self.phone_range.profile.default_number_profile
 
     @property
-    def enum(self):
+    def enum(self) -> str:
         return ".".join(reversed(self.number)) + ".e164.arpa"
 
     def get_css_class(self) -> str | None:

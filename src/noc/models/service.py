@@ -11,7 +11,7 @@
 import datetime as dt
 import logging
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import suppress
 from hashlib import sha512
 from threading import Lock
@@ -342,7 +342,7 @@ class Service(
             return self.label
         return str(self.id) if self.id else "new"
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, ObjectId | None]]:
         if config.datastream.enable_service:
             yield "service", self.id
             if self.parent:

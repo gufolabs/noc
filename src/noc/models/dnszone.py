@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from collections.abc import Iterator
 from contextlib import suppress
 from typing import ClassVar
 
@@ -116,7 +117,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
     def __str__(self) -> str:
         return str(self.name)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_dnszone:
             yield "dnszone", self.id
 
@@ -378,13 +379,13 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
         return []
 
     @property
-    def is_forward(self):
+    def is_forward(self) -> bool:
         return self.type == ZONE_FORWARD
 
     @property
-    def is_reverse_ipv4(self):
+    def is_reverse_ipv4(self) -> bool:
         return self.type == ZONE_REVERSE_IPV4
 
     @property
-    def is_reverse_ipv6(self):
+    def is_reverse_ipv6(self) -> bool:
         return self.type == ZONE_REVERSE_IPV6

@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, ClassVar
 
 # Third-party modules
@@ -180,7 +181,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     def name(self) -> str:
         return str(self)
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_peer:
             yield "peer", self.id
 

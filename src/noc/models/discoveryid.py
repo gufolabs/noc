@@ -9,7 +9,7 @@
 
 # Python modules
 import bisect
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from threading import Lock
 
 # Third-party modules
@@ -66,7 +66,7 @@ class DiscoveryID(ModelIdMixin, DocumentByIdMixin, Document):
     def __str__(self) -> str:
         return self.object.name
 
-    def iter_changed_datastream(self, changed_fields=None):
+    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
         if config.datastream.enable_managedobject:
             yield "managedobject", self.object.id
 
