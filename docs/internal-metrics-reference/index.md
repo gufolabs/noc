@@ -317,8 +317,6 @@ For part of the metrics tags are added:
 
 | Metric name                             | Tag value      | A place    | Physical meaning                                                                                                                                      |
 | --------------------------------------- | -------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| fm_events_active_total                  | {{ no }}       | selfmon.fm | The total number of active events (calculated from the fm.events.active collection)                                                                   |
-| fm_events_active_last_lag_seconds       | {{ no }}       | selfmon.fm | The difference (in seconds) between the current time and the time of the last message creation (counted according to the fm.events.active collection) |
 | fm_alarms_active_total                  | {{ no }}       | selfmon.fm | The total number of active alarms (calculated from the fm.alarms.active collection)                                                                   |
 | fm_alarms_archived_total                | {{ no }}       | selfmon.fm | The total number of archived accidents (counted in the fm.alarms.archived collection)                                                                 |
 | fm_alarms_active_last_lag_seconds       | {{ no }}       | selfmon.fm | The difference (in seconds) between the current time and the time of the last crash creation (calculated from the fm.alarms.active collection)        |
