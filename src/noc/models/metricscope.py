@@ -113,7 +113,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             ],
         )
 
-    def iter_metrics_fields(self) -> Iterator[tuple[str, str, str, str]]:
+    def iter_metrics_fields(self) -> Iterator[tuple[str, str, str, str | int | float]]:
         """Yield metric field"""
         from .metrictype import MetricType
 
