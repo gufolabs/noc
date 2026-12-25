@@ -14,7 +14,6 @@ import asyncio
 import datetime as dt
 import operator
 import re
-import sys
 import threading
 from collections import defaultdict, deque
 from collections.abc import Iterable
@@ -33,7 +32,7 @@ from pymongo import UpdateOne
 # NOC modules
 from noc.config import config
 from noc.core.change.policy import change_tracker
-from noc.core.debug import error_report, format_frames, get_traceback_frames
+from noc.core.debug import error_report
 from noc.core.defer import defer
 from noc.core.fm.enum import RCA_DOWNLINK_MERGE, RCA_RULE, RCA_TOPOLOGY, EventSeverity, GroupType
 from noc.core.fm.event import Event
@@ -42,7 +41,6 @@ from noc.core.msgstream.message import Message
 from noc.core.perf import metrics
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.base import BaseService
-from noc.core.version import version
 from noc.core.wf.interaction import Interaction
 from noc.models.activealarm import ActiveAlarm, ComponentHub
 from noc.models.alarmclass import AlarmClass
@@ -299,20 +297,6 @@ class CorrelatorService(BaseService):
             self.alarm_rule_set.add(rule)
             n += 1
         self.logger.info("%d Alam Rules have been loaded", n)
-
-    def mark_as_failed(self, event: Event) -> None:
-        """
-        Write error log and mark event as failed
-        """
-        self.logger.error("Failed to process event %s", event.id)
-        # Prepare traceback
-        t, v, tb = sys.exc_info()
-        now = dt.datetime.now()
-        r = [f"UNHANDLED EXCEPTION ({now!s})"]
-        r += [str(t), str(v)]
-        r.append(format_frames(get_traceback_frames(tb)))
-        r = "\n".join(r)
-        event.mark_as_failed(version=version.version, traceback=r)
 
     def set_root_cause(self, a: ActiveAlarm) -> bool:
         """

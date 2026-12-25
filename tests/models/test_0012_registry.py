@@ -160,7 +160,6 @@ _LEGACY_IDS = frozenset(
         "sa.ServiceSummary",
         "sa.UserAccess",
         "fm.ActiveAlarm",
-        "fm.ActiveEvent",
         "fm.AlarmClass",
         "fm.AlarmClassConfig",
         "fm.AlarmDiagnosticConfig",
