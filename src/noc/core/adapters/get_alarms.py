@@ -28,6 +28,8 @@ class GetAlarms(TypedDict, total=False):
         vendor_code: local alarm class on the device
         message: full alarm message
         attributes: additional structured data
+        slot: convenience copy of path[1] (added by the discovery alarms job)
+        interface: convenience copy of path[2] (added by the discovery alarms job)
     """
 
     ts: Required[Annotated[DateTime, defaults(ts=datetime.now())]]
@@ -36,6 +38,8 @@ class GetAlarms(TypedDict, total=False):
     vendor_code: Required[str]
     message: Required[str]
     attributes: NotRequired[dict[str, Any]]
+    slot: NotRequired[str]
+    interface: NotRequired[str]
 
 
 class IGetAlarms(BaseInterface):

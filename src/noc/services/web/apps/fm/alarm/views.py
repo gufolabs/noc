@@ -40,7 +40,6 @@ from noc.models.alarmclass import AlarmClass
 from noc.models.alarmescalation import AlarmEscalation
 from noc.models.alarmseverity import AlarmSeverity
 from noc.models.archivedalarm import ArchivedAlarm
-from noc.models.archivedevent import ArchivedEvent
 from noc.models.eventclass import EventClass
 from noc.models.favorites import Favorites
 from noc.models.maintenance import Maintenance
@@ -313,10 +312,15 @@ class AlarmApplication(ExtApplication):
 
     def instance_to_dict(self, o, fields=None):
         severity = AlarmSeverity.get_severity(o.severity)
-        n_events = (
-            ActiveEvent.objects.filter(alarms=o.id).count()
-            + ArchivedEvent.objects.filter(alarms=o.id).count()
-        )
+        n_events = connection().execute(
+            f"""
+            SELECT count(DISTINCT event_id)
+            FROM {config.clickhouse.db}.disposelog
+            WHERE alarm_id = %s
+                AND ts >= toDateTime(now() - 30 * 86400)
+            """,
+            args=[str(o.id)],
+        )[0][0]
         location1, location2 = "", ""
         if o.managed_object and o.managed_object.container:
             location1, location2 = self.location(o.managed_object.container)

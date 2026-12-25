@@ -49,7 +49,6 @@ handlers_lock = Lock()
     check=[
         ("fm.EventClassificationRule", "event_class"),
         ("fm.ArchivedEvent", "event_class"),
-        ("fm.ActiveEvent", "event_class"),
     ]
 )
 class EventClass(

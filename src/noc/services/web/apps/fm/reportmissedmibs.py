@@ -9,8 +9,8 @@
 import re
 
 # NOC modules
+from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
-from noc.models.activeevent import ActiveEvent
 from noc.models.eventclass import EventClass
 from noc.models.mib import MIB
 from noc.services.web.base.simplereport import SimpleReport, TableColumn
@@ -23,15 +23,22 @@ class ReportMissedMIBs(SimpleReport):
 
     def get_data(self, **kwargs):
         c = EventClass.objects.filter(name="Unknown | SNMP Trap").first()
-        # Переделать на agregate Функция считает число OID'ов в переменных аварий
-        # и проверяет их на опознанность
-        pipeline = [
-            {"$match": {"event_class": c.id}},
-            {"$project": {"vars": 1}},
-            {"$group": {"_id": "$vars.trap_oid", "count": {"$sum": 1}}},
-        ]
-        oids = ActiveEvent._get_collection().aggregate(pipeline)
-        d = [(e["_id"], MIB.get_name(e["_id"]), e["count"]) for e in oids]
+        d = []
+        if c:
+            ch = connection()
+            for oid, n in ch.execute(
+                f"""
+                SELECT
+                    mapGet(vars, 'trap_oid') AS oid,
+                    count()
+                FROM events
+                WHERE event_class = {c.bi_id}
+                    AND mapContains(vars, 'trap_oid')
+                    AND ts >= toDateTime(now() - 30 * 86400)
+                GROUP BY oid
+                """
+            ):
+                d.append((oid, MIB.get_name(oid), int(n)))
         data = [(o, n, cc) for o, n, cc in d if self.rx_unclassified.search(n)]
         return self.from_dataset(
             title=self.title,
