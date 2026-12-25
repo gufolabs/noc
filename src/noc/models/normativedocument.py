@@ -11,6 +11,7 @@ from mongoengine.fields import DateField, StringField
 
 # NOC modules
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
@@ -19,7 +20,7 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
         ("gis.Change", "document"),
     ],
 )
-class NormativeDocument(ModelIdMixin, Document):
+class NormativeDocument(ModelIdMixin, DocumentByIdMixin, Document):
     meta = {"collection": "normative_documents", "strict": False, "auto_create_index": False}
     _model_id = "gis.NormativeDocument"
     name = StringField()

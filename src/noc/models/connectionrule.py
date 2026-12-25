@@ -15,6 +15,7 @@ from mongoengine.fields import EmbeddedDocumentListField, StringField, UUIDField
 # NOC modules
 from noc.core.collection.config import CollectionConfig
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.collection import CollectionMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.prettyjson import to_json
@@ -24,7 +25,7 @@ from .partials.rule import Rule  # noqa: F401
 
 
 @on_delete_check(check=[("inv.ObjectModel", "connection_rule")])
-class ConnectionRule(ModelIdMixin, CollectionMixin, Document):
+class ConnectionRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     """
     Equipment vendor
     """

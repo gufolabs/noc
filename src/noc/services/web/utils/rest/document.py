@@ -8,7 +8,7 @@
 # Python modules
 from collections.abc import Callable
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 from fastapi import HTTPException
@@ -18,6 +18,7 @@ from mongoengine.queryset import QuerySet
 
 # NOC modules
 from noc.config import config
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.typing import SupportsGetById
 from noc.models import get_model
@@ -142,5 +143,10 @@ class DocumentResourceAPI[T: Document](BaseResourceAPI[T]):
 
         for field in self.model._fields.values():
             match field:
-                case ForeignKeyField() | ReferenceField() | PlainReferenceField():
+                case ForeignKeyField():
                     self.add_ref_cleaner(field.name, ensure_remote(field.document_type))
+                case ReferenceField() | PlainReferenceField():
+                    # document_type property resolves the str/"self" form to a class
+                    self.add_ref_cleaner(
+                        field.name, cast("type[DocumentByIdMixin]", field.document_type)
+                    )
