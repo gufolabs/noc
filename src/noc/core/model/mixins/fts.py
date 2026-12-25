@@ -54,12 +54,10 @@ class FTSMixin:
     """
     Full-text search support.
 
-    Subclasses must implement ``get_index()`` returning
-    ``FTSData | None`` (``None`` disables indexing for the object)
-    and the ``get_search_result_url()`` classmethod (the card URL
-    for search results). Both are declared here as stubs raising
-    ``NotImplementedError``; ``__init_subclass__`` enforces the
-    override at class creation.
+    Subclasses must override the ``get_index()`` and
+    ``get_search_result_url()`` stubs (see their docstrings for
+    the contract); ``__init_subclass__`` enforces the override at
+    class creation.
 
     Both Django models and MongoEngine documents get the
     ``post_save``/``post_delete`` wiring to the ``TextIndex``
