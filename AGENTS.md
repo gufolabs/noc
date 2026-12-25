@@ -32,6 +32,7 @@ The codebase follows a modular architecture similar to Django apps — each "app
 - Run all development tools strictly inside the devcontainer via `./scripts/run-dev`.
 - After changes, run `./scripts/run-dev ruff check` and `./scripts/run-dev ruff format`.
 - Run `./scripts/run-dev ty check <file1> <file2> ...` on changed Python files. New diagnostics must not be introduced in changed code; pre-existing ones are tracked in the local baseline (`.ty/baseline.json`).
+- The baseline assumes `django-stubs` (pinned in the `lint` extra) is installed so ty resolves Django field access. If lint dependencies are updated, regenerate it with `./scripts/run-dev ty check --update-baseline`.
 - Do not consider the work complete until both commands pass.
 
 ## Encoding
