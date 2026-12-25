@@ -70,7 +70,7 @@ class CommandSnippet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     )
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     rx_var = re.compile(r"{{\s*([^|}]+?)\s*(?:\|.+?)?}}", re.MULTILINE)
     rx_vartag = re.compile(

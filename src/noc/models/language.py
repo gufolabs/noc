@@ -43,4 +43,4 @@ class Language(ModelIdMixin, ModelByIdMixin, NOCModel):
     is_active = models.BooleanField(default=False)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name

@@ -46,7 +46,7 @@ class RIR(ModelIdMixin, ModelByIdMixin, NOCModel):
     whois = models.CharField(max_length=64, blank=True, null=True)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def update_rir_db(self, data, maintainer=None):
         """

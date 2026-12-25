@@ -765,7 +765,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     DEFAULT_WORKFLOW_NAME = "ManagedObject Default"
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int | str]]:
         from .managedobject import ManagedObject

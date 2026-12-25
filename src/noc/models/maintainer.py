@@ -49,7 +49,7 @@ class Maintainer(ModelIdMixin, ModelByIdMixin, NOCModel):
     rpsl = GridVCSField("rpsl_maintainer")
 
     def __str__(self) -> str:
-        return str(self.maintainer)
+        return self.maintainer
 
     def get_rpsl(self):
         s = []

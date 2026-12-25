@@ -76,7 +76,7 @@ class Style(ModelIdMixin, ModelByIdMixin, NOCModel):
     description = models.TextField(null=True, blank=True)
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     @property
     def style(self) -> dict[str, str]:

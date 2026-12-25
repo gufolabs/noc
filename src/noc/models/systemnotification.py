@@ -40,7 +40,7 @@ class SystemNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
     )
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     @classmethod
     def get_notification_group(cls, name):

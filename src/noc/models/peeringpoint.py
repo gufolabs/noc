@@ -59,7 +59,7 @@ class PeeringPoint(ModelIdMixin, ModelByIdMixin, NOCModel):
     def __str__(self) -> str:
         if self.location:
             return f" {self.hostname} ({self.location})"
-        return str(self.hostname)
+        return self.hostname
 
     @property
     def generated_prefix_lists(self):
