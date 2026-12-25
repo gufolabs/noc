@@ -8,7 +8,7 @@
 # Python modules
 from collections.abc import Callable
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 from django.core.exceptions import FieldDoesNotExist
@@ -18,6 +18,7 @@ from fastapi import HTTPException
 # NOC modules
 from noc.config import config
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.typing import SupportsGetById
 from noc.models import get_model
 from noc.models.user import User
@@ -141,7 +142,9 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
                 case ForeignKey():
                     self.add_ref_cleaner(field.name, field.remote_field.model)
                 case DocumentReferenceField():
-                    remote = field.document
-                    if isinstance(remote, str):
-                        remote = get_model(remote)
+                    remote: type[DocumentByIdMixin]
+                    if isinstance(field.document, str):
+                        remote = cast("type[DocumentByIdMixin]", get_model(field.document))
+                    else:
+                        remote = field.document
                     self.add_ref_cleaner(field.name, remote)
