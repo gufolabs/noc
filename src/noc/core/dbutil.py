@@ -11,6 +11,7 @@ PostgreSQL utilities shared across NOC.
 
 # Python modules
 import datetime as dt
+import math
 
 __all__ = ["execute_values"]
 
@@ -33,6 +34,9 @@ def _quote(value) -> str:
     if isinstance(value, int):
         return str(value)
     if isinstance(value, float):
+        if not math.isfinite(value):
+            msg = f"Non-finite float for execute_values: {value!r}"
+            raise TypeError(msg)
         return repr(value)
     if isinstance(value, str):
         return "'" + value.replace("'", "''") + "'"
@@ -42,7 +46,9 @@ def _quote(value) -> str:
             s += f".{value.microsecond:06d}"
         if value.tzinfo is not None and value.utcoffset():
             total = int(value.utcoffset().total_seconds())
-            s += f"{total // 3600:+03d}:{abs(total) % 3600 // 60:02d}"
+            sign = "-" if total < 0 else "+"
+            hours, minutes = divmod(abs(total), 3600)
+            s += f"{sign}{hours:02d}:{minutes // 60:02d}"
         return f"'{s}'"
     if isinstance(value, dt.date):
         return "'" + value.strftime("%Y-%m-%d") + "'"

@@ -42,7 +42,9 @@ class DatabaseWrapper(PGDatabaseWrapper):
             if cp and callable(cp):
                 conn_params[name] = cp()
 
-        conn_params.setdefault("cursor_factory", SpanCursor)
+        # Django's get_connection_params() already sets cursor_factory
+        # (psycopg Cursor); force-assign our instrumentation cursor.
+        conn_params["cursor_factory"] = SpanCursor
         conn_params.setdefault("autocommit", True)
         _resolve_deferred("host")
         _resolve_deferred("port")
