@@ -19,7 +19,7 @@ from fastapi import HTTPException
 from noc.config import config
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
-from noc.core.typing import SupportsGetById
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.models import get_model
 from noc.models.user import User
 
@@ -118,7 +118,7 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
             item.delete()
         return bool(item)
 
-    def add_ref_cleaner(self, name: str, remote: SupportsGetById) -> None:
+    def add_ref_cleaner(self, name: str, remote: type[ModelByIdMixin | DocumentByIdMixin]) -> None:
         def inner(value: dict[str, Any] | None) -> Any | None:
             if not value:
                 return None
@@ -131,7 +131,7 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
                 raise ValueError(msg)
             return item
 
-        if not hasattr(remote, "get_by_id"):
+        if not issubclass(remote, (ModelByIdMixin, DocumentByIdMixin)):
             msg = f"{self.model.__class__.__name__}.{name} references to {remote.__class__.__name__} without get_by_id() method"
             raise ValueError(msg)
         self.add_cleaner(name, inner)
@@ -140,11 +140,11 @@ class ModelResourceAPI[T: Model](BaseResourceAPI[T]):
         for field in self.model._meta.local_fields:
             match field:
                 case ForeignKey():
-                    self.add_ref_cleaner(field.name, field.remote_field.model)
+                    self.add_ref_cleaner(
+                        field.name, cast("type[ModelByIdMixin]", field.remote_field.model)
+                    )
                 case DocumentReferenceField():
-                    remote: type[DocumentByIdMixin]
-                    if isinstance(field.document, str):
-                        remote = cast("type[DocumentByIdMixin]", get_model(field.document))
-                    else:
-                        remote = field.document
+                    remote = field.document
+                    if isinstance(remote, str):
+                        remote = cast("type[DocumentByIdMixin]", get_model(remote))
                     self.add_ref_cleaner(field.name, remote)
