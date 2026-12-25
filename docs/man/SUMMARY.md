@@ -43,7 +43,6 @@
 * [notify](notify.md)
 * [nri-link](nri-link.md)
 * [nri](nri.md)
-* [parse-events](parse-events.md)
 * [ping](ping.md)
 * [prefix-list](prefix-list.md)
 * [pretty](pretty.md)

@@ -35,13 +35,10 @@ from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.gis.utils.addr.ru import normalize_division
 from noc.models.activealarm import ActiveAlarm, Effect
-from noc.models.activeevent import ActiveEvent
 from noc.models.alarmclass import AlarmClass
 from noc.models.alarmescalation import AlarmEscalation
 from noc.models.alarmseverity import AlarmSeverity
 from noc.models.archivedalarm import ArchivedAlarm
-from noc.models.archivedevent import ArchivedEvent
-from noc.models.eventclass import EventClass
 from noc.models.favorites import Favorites
 from noc.models.maintenance import Maintenance
 from noc.models.managedobject import ManagedObject
@@ -55,6 +52,7 @@ from noc.models.subscriberprofile import SubscriberProfile
 from noc.models.types.utils import get_alarm
 from noc.models.user import User
 from noc.models.useraccess import UserAccess
+from noc.services.web.apps.fm.eventrecord import EventRecord
 from noc.services.web.base.extapplication import ExtApplication, api, view
 
 SQL_EVENTS = f"""select
@@ -313,10 +311,15 @@ class AlarmApplication(ExtApplication):
 
     def instance_to_dict(self, o, fields=None):
         severity = AlarmSeverity.get_severity(o.severity)
-        n_events = (
-            ActiveEvent.objects.filter(alarms=o.id).count()
-            + ArchivedEvent.objects.filter(alarms=o.id).count()
-        )
+        n_events = connection().execute(
+            f"""
+            SELECT count(DISTINCT event_id)
+            FROM {config.clickhouse.db}.disposelog
+            WHERE alarm_id = %s
+                AND ts >= toDateTime(now() - 30 * 86400)
+            """,
+            args=[str(o.id)],
+        )[0][0]
         location1, location2 = "", ""
         if o.managed_object and o.managed_object.container:
             location1, location2 = self.location(o.managed_object.container)
@@ -504,32 +507,18 @@ class AlarmApplication(ExtApplication):
         res = cursor.execute(SQL_EVENTS, return_raw=True, args=[str(alarm.id)]).decode().split("\n")
         res = [orjson.loads(r) for r in res if r]
         for r in res:
-            event = ActiveEvent(
-                id=r["event_id"],
-                timestamp=r["ts"],
-                managed_object=(
-                    ManagedObject.get_by_bi_id(r["managed_object_bi_id"])
-                    if r.get("managed_object_bi_id")
-                    else None
-                ),
-                event_class=EventClass.get_by_bi_id(r["event_class_bi_id"]),
-                start_timestamp=r["start_ts"],
-                source=r["source"],
-                raw_vars=r["raw_vars"],
-                resolved_vars=r["resolved_vars"],
-                vars=r["vars"],
-            )
+            event = EventRecord.create_from_dict(r)
+            ec = event.event_class
+            mo = event.managed_object
             events.append(
                 {
                     "id": str(event.id),
-                    "event_class": str(event.event_class.id),
-                    "event_class__label": event.event_class.name,
+                    "event_class": str(ec.id) if ec else "",
+                    "event_class__label": ec.name if ec else "",
                     "timestamp": event.timestamp,
                     "status": event.status,
-                    "managed_object": event.managed_object.id if event.managed_object else None,
-                    "managed_object__label": (
-                        event.managed_object.name if event.managed_object else ""
-                    ),
+                    "managed_object": mo.id if mo else None,
+                    "managed_object__label": mo.name if mo else "",
                     "subject": event.subject,
                 }
             )

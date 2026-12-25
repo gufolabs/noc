@@ -53,14 +53,6 @@ class FMObjectCollector(BaseCollector):
     def iter_metrics(self):
         db = get_db()
         now = time.time()
-        yield ("fm_events_active_total",), db["events.active"].estimated_document_count()
-        last_event = db["events.active"].find_one(sort=[("timestamp", -1)])
-        if last_event:
-            # yield ("events_active_first_ts", ), time.mktime(last_event["timestamp"].timetuple())
-            yield (
-                ("fm_events_active_last_lag_seconds",),
-                self.calc_lag(time.mktime(last_event["timestamp"].timetuple()), now),
-            )
         yield ("fm_alarms_active_total",), db["alarms.active"].estimated_document_count()
         yield ("fm_alarms_archived_total",), db["alarms.archived"].estimated_document_count()
         last_alarm = db["alarms.active"].find_one(
