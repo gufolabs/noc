@@ -67,9 +67,6 @@ class Command(BaseCommand):
         #     "-l", "--limit", dest="limit", default=0, type=int, help="Limit action to N records"
         # )
         subparsers = parser.add_subparsers(dest="cmd", required=True)
-        subparsers.add_parser("show")
-        subparsers.add_parser("reclassify")
-        subparsers.add_parser("export")
         inject_event = subparsers.add_parser("inject-event")
         inject_event.add_argument("--syslog")
         inject_event.add_argument("-o", "--object", dest="objects")
@@ -93,16 +90,6 @@ class Command(BaseCommand):
     def handle(self, cmd: str, *args, **options) -> None:
         connect()
         getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
-
-    def handle_reclassify(self, options, events) -> None:
-        limit = int(options["limit"])
-        for e in events:
-            e.mark_as_new("Reclassification requested via CLI")
-            self.print(e.id)
-            if limit:
-                limit -= 1
-                if not limit:
-                    break
 
     def handle_inject_event(
         self,

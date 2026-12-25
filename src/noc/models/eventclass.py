@@ -49,7 +49,6 @@ handlers_lock = Lock()
 @on_delete_check(
     check=[
         ("fm.EventClassificationRule", "event_class"),
-        ("fm.ArchivedEvent", "event_class"),
     ]
 )
 class EventClass(
