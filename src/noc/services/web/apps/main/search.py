@@ -7,9 +7,10 @@
 
 # Third-party modules
 from django.http import HttpRequest
+from pymongo.errors import OperationFailure
 
 # NOC modules
-from noc.core.adapters.base import UnicodeParameter
+from noc.core.adapters.base import IntParameter, UnicodeParameter
 from noc.core.i18n import t
 from noc.models import get_model
 from noc.models.textindex import TextIndex
@@ -25,10 +26,30 @@ class SearchApplication(ExtApplication):
     menu = t("nav-search")
     glyph = "search noc-preview"
 
-    @api.post("^$", access="launch", validate={"query": UnicodeParameter()})
-    def api_search(self, request: HttpRequest, query):
+    @api.post(
+        "^$",
+        access="launch",
+        validate={
+            "query": UnicodeParameter(),
+            "limit": IntParameter(required=False, default=1000, min_value=1, max_value=1000),
+        },
+    )
+    def api_search(self, request: HttpRequest, query, limit):
+        """
+        Full-text search over the indexed models.
+
+        The query is passed to the MongoDB ``$text`` search, so the
+        text search operators (AND, OR, NOT, phrase queries) are
+        supported. A query the search engine rejects (for example a
+        field prefix for a non-indexed field) returns a 400 response.
+        """
+        try:
+            results = TextIndex.search(query, limit=limit)
+        except OperationFailure as e:
+            msg = f"Invalid search query: {e}"
+            return self.response_bad_request(msg)
         r = []
-        for qr in TextIndex.search(query):
+        for qr in results:
             model = get_model(qr["model"])
             if not model:
                 continue  # Invalid model
