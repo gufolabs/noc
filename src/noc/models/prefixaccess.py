@@ -16,6 +16,7 @@ from django.db.models import Q
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import CIDRField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.sql import SQL
 from noc.core.validators import check_ipv4_prefix, check_ipv6_prefix
@@ -25,7 +26,7 @@ from .user import User
 from .vrf import VRF
 
 
-class PrefixAccess(ModelIdMixin, NOCModel):
+class PrefixAccess(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         afi: Address Family

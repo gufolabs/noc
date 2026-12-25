@@ -13,10 +13,11 @@ from django.db import models
 from noc.core.model.base import NOCModel
 from noc.core.model.databasestorage import DatabaseStorage as DBS
 from noc.core.model.fields import BinaryField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
-class DatabaseStorage(ModelIdMixin, NOCModel):
+class DatabaseStorage(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Database Storage
 

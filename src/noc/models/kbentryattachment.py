@@ -10,13 +10,14 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .databasestorage import database_storage
 from .kbentry import KBEntry
 
 
-class KBEntryAttachment(ModelIdMixin, NOCModel):
+class KBEntryAttachment(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attachments
 

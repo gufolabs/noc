@@ -10,12 +10,13 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .customfieldenumgroup import CustomFieldEnumGroup
 
 
-class CustomFieldEnumValue(ModelIdMixin, NOCModel):
+class CustomFieldEnumValue(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Enumeration groups values
 

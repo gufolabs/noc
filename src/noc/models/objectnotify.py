@@ -10,6 +10,7 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .administrativedomain import AdministrativeDomain
@@ -19,7 +20,7 @@ OBJECT_TYPES = ["config", "dns", "prefix-list", "rpsl"]
 OBJECT_TYPE_CHOICES = [(x, x) for x in OBJECT_TYPES if x != "config"]
 
 
-class ObjectNotify(ModelIdMixin, NOCModel):
+class ObjectNotify(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         type: Type

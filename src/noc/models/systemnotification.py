@@ -10,12 +10,13 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .notificationgroup import NotificationGroup
 
 
-class SystemNotification(ModelIdMixin, NOCModel):
+class SystemNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     System Notifications
 

@@ -10,13 +10,14 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .kbentry import KBEntry
 from .user import User
 
 
-class KBEntryPreviewLog(ModelIdMixin, NOCModel):
+class KBEntryPreviewLog(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Preview Log
 

@@ -10,12 +10,13 @@ from django.db import models
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .communitytype import CommunityType
 
 
-class Community(ModelIdMixin, NOCModel):
+class Community(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         community: Community

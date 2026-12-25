@@ -17,6 +17,7 @@ from noc.core.ip import IP
 # NOC Modules
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
@@ -27,7 +28,7 @@ from noc.core.model.mixins.model_id.base import ModelIdMixin
     ],
     clean_lazy_labels="prefixfilter",
 )
-class PrefixTable(ModelIdMixin, NOCModel):
+class PrefixTable(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name

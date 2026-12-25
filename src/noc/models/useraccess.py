@@ -14,6 +14,7 @@ from django.db.models import Q
 
 # NOC modules
 from noc.core.model.base import NOCModel
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .administrativedomain import AdministrativeDomain
@@ -21,7 +22,7 @@ from .groupaccess import GroupAccess
 from .user import User
 
 
-class UserAccess(ModelIdMixin, NOCModel):
+class UserAccess(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         user: User

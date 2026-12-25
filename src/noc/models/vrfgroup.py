@@ -16,12 +16,13 @@ from django.db import models
 from noc.core.i18n import t
 from noc.core.model.base import NOCModel
 from noc.core.model.decorator import on_delete_check
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.label import LabelMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 
 @on_delete_check(check=[("ip.VRF", "vrf_group")])
-class VRFGroup(ModelIdMixin, NOCModel, LabelMixin):
+class VRFGroup(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     """
     Group of VRFs with common properties
 

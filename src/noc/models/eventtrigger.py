@@ -11,6 +11,7 @@ from django.db import models
 # NOC modules
 from noc.core.model.base import NOCModel
 from noc.core.model.fields import DocumentReferenceField
+from noc.core.model.mixins.by_id.model import ModelByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 
 from .notificationgroup import NotificationGroup
@@ -19,7 +20,7 @@ from .template import Template
 from .timepattern import TimePattern
 
 
-class EventTrigger(ModelIdMixin, NOCModel):
+class EventTrigger(ModelIdMixin, ModelByIdMixin, NOCModel):
     """
     Attributes:
         name: Name
