@@ -108,9 +108,10 @@ docs = [
   "cachetools==8.0.5", # For {{ config_param() }}
 ]
 lint = [
+  "django-stubs==6.1.4",
+  "mongo-types==0.15.1",
   "ruff==0.17.7",
   "ty==1.5.0",
-  "mongo-types==0.15.1",
 ]
 supervisor = [
   "supervisor==4.3.0",
