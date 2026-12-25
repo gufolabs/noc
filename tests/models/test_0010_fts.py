@@ -19,6 +19,8 @@ def test_cpe_fts_update_index_none_removes_entry(db_mongo: None, monkeypatch) ->
     global_id = "fts-cpe-none"
     cpe = CPE.objects.create(global_id=global_id, address="192.0.2.78")
     try:
+        # Seed the index entry explicitly (signal wiring is not exercised here)
+        TextIndex.update_index(CPE, cpe)
         assert (
             TextIndex._get_collection().find_one({"model": "inv.CPE", "object": str(cpe.id)})
             is not None
