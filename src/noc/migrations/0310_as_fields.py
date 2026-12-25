@@ -106,7 +106,7 @@ class Migration(BaseMigration):
         )
 
         # Fill out RIR
-        ripe_id = self.db.execute("SELECT id FROM peer_rir WHERE name=%s", ["RIPE NCC"])[0]
+        ripe_id = self.db.execute("SELECT id FROM peer_rir WHERE name=%s", ["RIPE NCC"])[0][0]
         self.db.execute("UPDATE peer_as SET rir_id=%s", [ripe_id])
         # Fill out organisation
         mnt_id = self.db.execute("SELECT id FROM peer_maintainer LIMIT 1")[0][0]
