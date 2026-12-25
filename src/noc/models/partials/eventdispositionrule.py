@@ -80,7 +80,7 @@ class EventDispositionRule(EmbeddedDocument):
     # Stop event disposition if True or continue with next rule
     stop_disposition = BooleanField(required=False, default=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.action}: {self.alarm_class.name}"
 
     def __eq__(self, other):

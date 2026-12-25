@@ -68,7 +68,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
 
     _table_cache = cachetools.TTLCache(maxsize=30, ttl=300)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -169,13 +169,13 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         ]
         return "\n".join(r)
 
-    def get_create_distributed_sql(self):
+    def get_create_distributed_sql(self) -> str:
         """
         Get CREATE TABLE for Distributed engine
         """
         return f"CREATE TABLE IF NOT EXISTS {self._get_distributed_db_table()} AS {self._get_raw_db_table()} ENGINE = Distributed({config.clickhouse.cluster}, {config.clickhouse.db}, {self._get_raw_db_table()})"
 
-    def get_create_view_sql(self):
+    def get_create_view_sql(self) -> str:
         view = self._get_db_table()
         if config.clickhouse.cluster:
             src = self._get_distributed_db_table()
@@ -223,10 +223,10 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     def _get_db_table(self):
         return self.table_name
 
-    def _get_raw_db_table(self):
+    def _get_raw_db_table(self) -> str:
         return f"raw_{self.table_name}"
 
-    def _get_distributed_db_table(self):
+    def _get_distributed_db_table(self) -> str:
         return f"d_{self.table_name}"
 
     def ensure_table(self, connect=None, allow_type: bool = False):

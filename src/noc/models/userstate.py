@@ -25,5 +25,5 @@ class UserState(ModelIdMixin, Document):
     key = StringField()
     value = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user_id}: {self.key}"

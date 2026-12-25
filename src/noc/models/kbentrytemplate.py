@@ -53,8 +53,8 @@ class KBEntryTemplate(ModelIdMixin, NOCModel):
 
     rx_template_var = re.compile("{{([^}]+)}}", re.MULTILINE)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     @property
     def _var_list(self):

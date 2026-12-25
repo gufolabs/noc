@@ -31,8 +31,8 @@ class LabelItem(EmbeddedDocument):
     # Do not set for newly created scopes
     is_path = BooleanField(default=False)
 
-    def __str__(self):
-        return self.label
+    def __str__(self) -> str:
+        return str(self.label)
 
     @property
     def field_name(self):

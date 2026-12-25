@@ -15,5 +15,5 @@ from mongoengine.fields import (
 class AgentIp(EmbeddedDocument):
     ip = StringField()
 
-    def __str__(self):
-        return self.ip
+    def __str__(self) -> str:
+        return str(self.ip)

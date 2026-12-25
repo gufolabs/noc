@@ -19,8 +19,8 @@ class DataSource(EmbeddedDocument):
     datasource = StringField()
     search = DictField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def __eq__(self, other):
         return (

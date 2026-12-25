@@ -35,7 +35,7 @@ class SourceItem(EmbeddedDocument):
     deny_create = BooleanField(default=False)
     is_required = BooleanField(default=False)  # Check if source required for match
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.remote_system:
             return f"{self.source}#{self.remote_system.name}: ULS: {self.update_last_seen};P: {self.sync_policy};R:{self.is_required}"
         return f"{self.source}: ULS: {self.update_last_seen};P: {self.sync_policy};R:{self.is_required}"

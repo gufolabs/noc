@@ -35,7 +35,7 @@ class MRMatch(EmbeddedDocument):
     headers_match = EmbeddedDocumentListField(HeaderMatch)
     remote_system = PlainReferenceField(RemoteSystem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{', '.join(self.labels)}, {self.administrative_domain or ''}"
 
     def get_labels(self):

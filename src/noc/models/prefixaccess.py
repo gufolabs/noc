@@ -51,7 +51,7 @@ class PrefixAccess(ModelIdMixin, NOCModel):
     can_view = models.BooleanField(default=False)
     can_change = models.BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         perms = []
         if self.can_view:
             perms.append("View")

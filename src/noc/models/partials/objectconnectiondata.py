@@ -18,5 +18,5 @@ class ObjectConnectionData(EmbeddedDocument):
     # Bound interface
     interface_name = StringField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

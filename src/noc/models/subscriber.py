@@ -61,8 +61,8 @@ class Subscriber(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
     # Object id in remote system
     remote_id = StringField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def get_css_class(self) -> str | None:
         return self.profile.get_css_class() if self.profile else None

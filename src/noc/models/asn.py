@@ -126,7 +126,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
 
     _asn_cache = cachetools.TTLCache(maxsize=100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"AS{int(self.asn)} ({self.description})"
 
     @classmethod

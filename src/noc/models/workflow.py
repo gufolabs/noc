@@ -106,7 +106,7 @@ class Workflow(
     _wiping_states_cache = cachetools.TTLCache(maxsize=100, ttl=900)
     _productive_states_cache = cachetools.TTLCache(maxsize=100, ttl=300)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

@@ -103,7 +103,7 @@ class Protocol(
     # use_helper
     # helper = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.code
 
     @classmethod

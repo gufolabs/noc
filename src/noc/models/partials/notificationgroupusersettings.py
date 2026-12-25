@@ -61,7 +61,7 @@ class NotificationGroupUserSettings(ModelIdMixin, NOCModel):
     expired_at: dt.datetime | None = DateTimeField(auto_now_add=False)
     suppress = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user.username}@{self.notification_group.name}: {self.time_pattern.name if self.time_pattern else ''}"
 
     @property

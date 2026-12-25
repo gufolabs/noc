@@ -21,7 +21,7 @@ class EventClassificationRuleLabel(EmbeddedDocument):
     # rewrite_label
     set_var = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.is_required:
             return f"{self.wildcard} (required)"
         return self.wildcard

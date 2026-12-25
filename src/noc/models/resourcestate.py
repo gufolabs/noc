@@ -47,8 +47,8 @@ class ResourceState(ModelIdMixin, NOCModel):
         "self", blank=True, null=True, on_delete=models.CASCADE
     )
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def save(self, *args, **kwargs) -> None:
         """

@@ -26,7 +26,7 @@ class CapsSettings(EmbeddedDocument):
     ref_scope = StringField(required=False)
     # ref_remote_system
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.capability.name}: D:{self.default_value}; M: {self.allow_manual}"
 
     def clean(self) -> None:

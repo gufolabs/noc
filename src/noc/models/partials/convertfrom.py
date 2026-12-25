@@ -24,7 +24,7 @@ class ConvertFrom(EmbeddedDocument):
     # Expression to convert from other unit
     expr = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.unit
 
     def clean(self) -> None:

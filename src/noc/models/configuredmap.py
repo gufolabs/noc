@@ -69,8 +69,8 @@ class ConfiguredMap(ModelIdMixin, DocumentByIdMixin, Document):
     links = EmbeddedDocumentListField(LinkItem)
     # lines
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def get_node_by_id(self, nid) -> NodeItem | None:
         for n in self.nodes:

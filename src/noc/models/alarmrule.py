@@ -96,7 +96,7 @@ class AlarmRule(
 
     DEFAULT_AC_NAME = "Group"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_matcher(self) -> Callable:

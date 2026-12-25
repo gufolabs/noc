@@ -92,7 +92,7 @@ class ResourcePool(ModelIdMixin, DocumentByIdMixin, Document):
     # Filled warning Threshold
     warn_threshold = IntField(min_value=0, max_value=100, default=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.type}: {self.name}"
 
     @property
@@ -126,7 +126,7 @@ class ResourcePool(ModelIdMixin, DocumentByIdMixin, Document):
         lock = DistributedLock(DISTRIBUTEDLOCK, owner, ttl=DISTRIBUTEDLOCK_TTL)
         return lock.acquire([p.get_lock_name() for p in pools])
 
-    def get_lock_name(self):
+    def get_lock_name(self) -> str:
         return f"rp:{self.id}"
 
     def get_allocator(self, limit: int = 1, **hints) -> Callable:

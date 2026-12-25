@@ -21,5 +21,5 @@ class PoolItem(EmbeddedDocument):
     description = StringField()
     vlan_filter = ReferenceField(VLANFilter)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.pool}: {self.vlan_filter}"

@@ -38,7 +38,7 @@ class PrefixTablePrefix(ModelIdMixin, NOCModel):
     afi = models.CharField(max_length=1, choices=[("4", t("choice-ipv4")), ("6", t("choice-ipv6"))])
     prefix = CIDRField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.table.name} {self.prefix}"
 
     def save(self, *args, **kwargs):

@@ -59,7 +59,7 @@ class ModelProtectionProfile(ModelIdMixin, Document):
 
     _effective_perm_cache = cachetools.TTLCache(maxsize=100, ttl=3)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def save(self, *args, **kwargs):

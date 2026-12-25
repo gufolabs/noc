@@ -20,5 +20,5 @@ class Entrance(EmbeddedDocument):
     last_home = StringField()
     # @todo: Managing company
 
-    def __str__(self):
-        return self.number
+    def __str__(self) -> str:
+        return str(self.number)

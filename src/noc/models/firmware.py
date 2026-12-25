@@ -74,8 +74,8 @@ class Firmware(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
     _ensure_cache = cachetools.TTLCache(1000, ttl=60)
     _object_settings_cache = cachetools.TTLCache(100, ttl=600)
 
-    def __str__(self):
-        return self.full_name or self.version
+    def __str__(self) -> str:
+        return str(self.full_name or self.version)
 
     def __eq__(self, other: Firmware) -> bool:
         if not other:

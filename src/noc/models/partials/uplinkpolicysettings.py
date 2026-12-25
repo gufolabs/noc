@@ -25,5 +25,5 @@ class UplinkPolicySettings(EmbeddedDocument):
     )
     is_active = BooleanField(default=True)
 
-    def __str__(self):
-        return self.method
+    def __str__(self) -> str:
+        return str(self.method)

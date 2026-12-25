@@ -813,7 +813,7 @@ class ManagedObject(
         "cli_privilege_policy",
     }
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod
@@ -1142,7 +1142,7 @@ class ManagedObject(
         )
 
     @classmethod
-    def get_search_result_url(cls, obj_id):
+    def get_search_result_url(cls, obj_id) -> str:
         return f"/api/card/view/managedobject/{obj_id}/"
 
     @property
@@ -1287,7 +1287,7 @@ class ManagedObject(
             )
         )
 
-    def run_discovery(self, delta=0):
+    def run_discovery(self, delta=0) -> None:
         """
         Schedule box discovery
         """
@@ -1981,7 +1981,7 @@ class ManagedObject(
         return [int(r) for r in ManagedObject.objects.filter(**qs).values_list("bi_id", flat=True)]
 
     @property
-    def metrics(self):
+    def metrics(self) -> tuple[dict[str, dict[str, int]] | None, dt.datetime | None]:
         metric, last = get_objects_metrics([self])
         return metric.get(self), last.get(self)
 
@@ -2485,7 +2485,7 @@ class ManagedObject(
         yield from Sensor.iter_collected_metrics(self, run=run, d_interval=d_interval)
 
     @classmethod
-    def get_metric_config(cls, mo: ManagedObject):
+    def get_metric_config(cls, mo: ManagedObject) -> dict[str, Any]:
         """
         Return MetricConfig for Metrics service
         """

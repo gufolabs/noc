@@ -23,7 +23,7 @@ class CheckItem(EmbeddedDocument):
     port = IntField(default=0)
     arg0 = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.arg0:
             return f"{self.check}:{self.port} -> {self.arg0}"
         return f"{self.check}:{self.port}"

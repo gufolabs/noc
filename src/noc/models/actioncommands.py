@@ -76,7 +76,7 @@ class ActionCommands(ModelIdMixin, CollectionMixin, Document):
     timeout = IntField(default=60)
     test_cases = EmbeddedDocumentListField(ActionCommandsTestCase)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

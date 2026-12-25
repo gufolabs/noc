@@ -51,7 +51,7 @@ class Glyph(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     uuid = UUIDField(unique=True, binary=True)
     code = IntField(unique=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @property

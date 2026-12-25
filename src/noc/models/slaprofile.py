@@ -94,7 +94,7 @@ class SLAProfile(
     DEFAULT_PROFILE_NAME = "default"
     DEFAULT_WORKFLOW_NAME = "SLAProbe Default"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

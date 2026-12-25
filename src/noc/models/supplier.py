@@ -63,8 +63,8 @@ class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, L
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def get_css_class(self) -> str | None:
         return self.profile.get_css_class() if self.profile else None

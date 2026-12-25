@@ -156,7 +156,7 @@ class Interface(
     PROFILE_LINK = "profile"
     _component_cache = cachetools.TTLCache(maxsize=2000, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.name}"
 
     @classmethod

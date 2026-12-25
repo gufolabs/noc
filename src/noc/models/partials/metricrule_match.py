@@ -26,7 +26,7 @@ class Match(EmbeddedDocument):
     exclude_labels = ListField(StringField())
     resource_groups = ListField(ObjectIdField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         r = f"L: [{self.labels}]"
         if self.exclude_labels:
             r += f";EX:{self.exclude_labels}"

@@ -51,7 +51,7 @@ class BioCollisionPolicy(EmbeddedDocument):
     # Target segment profile on calcification
     calcified_profile = PlainReferenceField("inv.NetworkSegmentProfile")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.match_type} {self.match_level} -> {self.policy}"
 
     def check(

@@ -36,5 +36,5 @@ class IgnoreEventRules(ModelIdMixin, NOCModel):
     is_active = models.BooleanField(default=True)
     description = models.TextField(null=True, blank=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.left_re}, {self.right_re})"

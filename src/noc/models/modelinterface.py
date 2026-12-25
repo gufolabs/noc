@@ -80,7 +80,7 @@ class ModelInterface(
 
     _attr_cache = cachetools.TTLCache(1000, 10)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def get_attr(self, name: str) -> ModelInterfaceAttr | None:

@@ -43,7 +43,7 @@ class TimePatternTerm(ModelIdMixin, ModelByIdMixin, NOCModel):
     time_pattern: TimePattern = models.ForeignKey(TimePattern, on_delete=models.CASCADE)
     term = models.CharField(max_length=256)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.time_pattern.name}: {self.term}"
 
     @classmethod

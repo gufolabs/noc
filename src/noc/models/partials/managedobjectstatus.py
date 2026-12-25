@@ -38,7 +38,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
     status = BooleanField(default=False)
     last = DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.managed_object}: {self.status}"
 
     @classmethod

@@ -99,7 +99,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         blank=True,
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.vrf.name} (IPv{self.afi}): {self.from_address} -- {self.to_address}"
 
     def iter_changed_datastream(self, changed_fields=None):

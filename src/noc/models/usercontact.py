@@ -38,5 +38,5 @@ class UserContact(ModelIdMixin, NOCModel):
     notification_method = models.CharField(max_length=16, choices=USER_NOTIFICATION_METHOD_CHOICES)
     params = models.CharField(max_length=256)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user.username} {self.time_pattern.name if self.time_pattern else ''} {self.notification_method}"

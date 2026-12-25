@@ -41,8 +41,8 @@ class MACDB(ModelIdMixin, Document):
     interface: Interface | None = PlainReferenceField(Interface)
     last_changed = DateTimeField()
 
-    def __str__(self):
-        return self.mac
+    def __str__(self) -> str:
+        return str(self.mac)
 
     def save(self, *args, **kwargs):
         self.mac = MAC(self.mac)

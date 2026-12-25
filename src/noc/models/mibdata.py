@@ -36,7 +36,7 @@ class MIBData(ModelIdMixin, Document):
 
     _name_syntax_cache: dict[str, tuple[str, dict[str, Any]]] = {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

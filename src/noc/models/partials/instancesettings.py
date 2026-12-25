@@ -77,7 +77,7 @@ class InstanceSettings(EmbeddedDocument):
     # Update Instance Status from resource
     # update_status = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.refs_caps:
             return f"{self.instance_type} ({self.refs_caps.name}): {self.name}"
         return f"{self.instance_type}: {self.name}"

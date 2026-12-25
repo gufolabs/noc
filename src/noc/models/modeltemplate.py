@@ -106,7 +106,7 @@ class ModelTemplate(
     # instances
     default_state: State = PlainReferenceField(State)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.type})"
 
     @property

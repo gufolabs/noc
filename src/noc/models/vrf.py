@@ -145,10 +145,10 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     IPv4_ROOT = "0.0.0.0/0"
     IPv6_ROOT = "::/0"
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self.rd == self.GLOBAL_RD:
             return "global"
-        return self.name
+        return str(self.name)
 
     _vpn_id_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
@@ -243,7 +243,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
         )
 
     @classmethod
-    def get_search_result_url(cls, obj_id):
+    def get_search_result_url(cls, obj_id) -> str:
         return f"/api/card/view/vrf/{obj_id}/"
 
     def delete(self, *args, **kwargs) -> None:

@@ -51,7 +51,7 @@ class MACBlacklist(ModelIdMixin, CollectionMixin, Document):
 
     _list_cache = cachetools.TTLCache(100, ttl=60)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def clean(self) -> None:

@@ -47,7 +47,7 @@ class ArchivedEvent(ModelIdMixin, Document):
     log = EmbeddedDocumentListField(EventLog)
     alarms = ListField(ObjectIdField())
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.id}"
 
     @property

@@ -143,7 +143,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
     PROFILE_LINK = "rule"
     IGNORED_SYNC_DATA = {"remote_id", "name", "description", "hostname", "address", "pool", "state"}
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.address}({self.pool})"
 
     def clean(self) -> None:

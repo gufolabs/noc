@@ -14,5 +14,5 @@ class ModelMetricConfigItem(BaseModel):
     is_stored: bool = True
     interval: int | None = 0
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.metric_type

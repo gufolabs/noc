@@ -27,7 +27,7 @@ class Scope(EmbeddedDocument):
     enter_scope = BooleanField(default=False)
     exit_command = StringField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.scope} - {self.command}"
 
     @property

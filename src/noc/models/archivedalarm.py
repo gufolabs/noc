@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 from collections.abc import Iterable
+from typing import Any
 
 # Third-party modules
 from jinja2 import Template as Jinja2Template
@@ -135,7 +136,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     if HAS_FGALARMS:
         resource_path = EmbeddedDocumentListField(PathItem)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     @classmethod
@@ -183,7 +184,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         return delta.days * 86400 + delta.seconds
 
     @property
-    def display_duration(self):
+    def display_duration(self) -> str:
         duration = self.clear_timestamp - self.timestamp
         secs = duration.seconds % 60
         mins = (duration.seconds / 60) % 60
@@ -301,7 +302,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
                 {"_id": self.id}, {"$set": {"escalation_close_ctx": current_context}}
             )
 
-    def get_message_ctx(self, include_affected: bool = True):
+    def get_message_ctx(self, include_affected: bool = True) -> dict[str, Any]:
         """
         Get escalation context
         """

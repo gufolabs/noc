@@ -21,5 +21,5 @@ class DSFormat(EmbeddedDocument):
     handler = PlainReferenceField(Handler)
     role = StringField()
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)

@@ -45,7 +45,7 @@ class Uptime(ModelIdMixin, Document):
     WRAP = dt.timedelta(seconds=FWRAP)
     WPREC = 0.1  # Wrap precision
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{int(self.object)}"
 
     @classmethod

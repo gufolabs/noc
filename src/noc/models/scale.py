@@ -64,7 +64,7 @@ class Scale(ModelIdMixin, DocumentByCodeMixin, DocumentByIdMixin, CollectionMixi
 
     DEFAULT_SCALE_NAME = "-"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     @classmethod

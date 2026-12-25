@@ -25,7 +25,7 @@ class EventClassVar(EmbeddedDocument):
     required = BooleanField(required=True)
     match_suppress = BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     def __eq__(self, other):

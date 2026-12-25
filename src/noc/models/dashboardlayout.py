@@ -38,8 +38,8 @@ class DashboardLayout(ModelIdMixin, CollectionMixin, Document):
     # @todo: Add preview
     cells = EmbeddedDocumentListField(DashboardCell)
 
-    def __str__(self):
-        return self.name
+    def __str__(self) -> str:
+        return str(self.name)
 
     def to_json(self) -> str:
         return to_json(

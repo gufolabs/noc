@@ -45,5 +45,5 @@ class SuggestProfile:
         return False
 
     @property
-    def query_key(self):
+    def query_key(self) -> tuple[str, str, int]:
         return self.method, self.param, self.preference
