@@ -7,7 +7,7 @@
 
 # Third-party modules
 import orjson
-import psycopg2
+import psycopg
 from django.db.backends.postgresql.base import DatabaseWrapper as PGDatabaseWrapper
 from django.db.backends.postgresql.operations import DatabaseOperations as PGDatabaseOperations
 from django.db.backends.postgresql.psycopg_any import Jsonb
@@ -25,13 +25,14 @@ class DatabaseOperations(PGDatabaseOperations):
 
 class DatabaseWrapper(PGDatabaseWrapper):
     ops_class = DatabaseOperations
+    Database = psycopg
 
     def _savepoint_allowed(self) -> bool:
         return False
 
     def get_new_connection(self, conn_params):
         """
-        Return raw psycopg connection. Do not mess with django setup phase
+        Return raw psycopg3 connection. Do not mess with django setup phase
         Returns:
             Result of return raw psycopg connection. do not mess with django setup phase.
         """
@@ -41,23 +42,19 @@ class DatabaseWrapper(PGDatabaseWrapper):
             if cp and callable(cp):
                 conn_params[name] = cp()
 
-        conn_params["cursor_factory"] = SpanCursor
+        conn_params.setdefault("cursor_factory", SpanCursor)
+        conn_params.setdefault("autocommit", True)
         _resolve_deferred("host")
         _resolve_deferred("port")
-        connection = psycopg2.connect(**conn_params)
-        # Register dummy loads() to avoid a round trip from psycopg2's decode
-        # to json.dumps() to json.loads(), when using a custom decoder in
-        # JSONField.
-        psycopg2.extras.register_default_jsonb(conn_or_curs=connection, loads=lambda x: x)
-        return connection
+        return super().get_new_connection(conn_params)
 
     def init_connection_state(self) -> None:
         """
+        Enable autocommit mode. Do not mess with django setup phase
         Returns:
             Returned value.
         """
         self.connection.autocommit = True
-        self.connection.set_client_encoding("UTF8")
 
     def _set_isolation_level(self, level) -> None:
         pass

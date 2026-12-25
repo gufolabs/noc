@@ -285,12 +285,21 @@ def json_documents(database: DatabaseInfo, request: pytest.FixtureRequest) -> DB
 def _create_pg_db():
     """Check postgres test database."""
     # Third-party modules
-    import psycopg2
-    from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
+    import psycopg
+    from psycopg import conninfo as pg_conninfo
 
+    args = config.pg_connection_args
     try:
-        connect = psycopg2.connect(**config.pg_connection_args)
-        connect.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
+        connect = psycopg.connect(
+            pg_conninfo.make_conninfo(
+                host=args["host"],
+                port=args["port"],
+                database=args["database"],
+                user=args["user"],
+                password=args["password"],
+            )
+        )
+        connect.autocommit = True
         with connect.cursor() as cursor:
             # Check for database responds
             cursor.execute("SELECT 1")
@@ -300,10 +309,10 @@ def _create_pg_db():
             # Check if database is clean to prevent data destruction
             cursor.execute("SELECT to_regclass('user')")
             row = cursor.fetchone()  # Always returns one row
-            if row[0] is not None:
+            if row and row[0] is not None:
                 msg = "database is not clean"
                 raise RuntimeError(msg)
-    except psycopg2.OperationalError as e:
+    except psycopg.OperationalError as e:
         msg = f"Failed to connect to postgres database: {e}"
         raise RuntimeError(msg) from e
 

@@ -9,14 +9,13 @@
 from pickle import HIGHEST_PROTOCOL, dumps, loads
 
 # Third-party modules
-import psycopg2
+import psycopg
 from bson import ObjectId
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import models
 from django.db.models import CharField
 from django.db.models.fields.related_descriptors import ForwardManyToOneDescriptor
-from psycopg2.extensions import adapt
 from pydantic import RootModel, ValidationError
 
 # NOC modules
@@ -131,7 +130,7 @@ class PickledField(models.Field):
             return value
 
     def get_db_prep_value(self, value, connection, prepared: bool = False):
-        return psycopg2.Binary(dumps(value, HIGHEST_PROTOCOL))
+        return psycopg.Binary(dumps(value, HIGHEST_PROTOCOL))
 
 
 class AutoCompleteTagsField(models.Field):
@@ -174,11 +173,10 @@ class TagsContainsLookup(models.Lookup):
     def as_sql(self, compiler, connection):
         tags = []
         for t in self.rhs:
-            if not t.strip():
+            t = t.strip()
+            if not t:
                 continue
-            t = adapt(t.strip())
-            t.encoding = "utf8"
-            tags.append(smart_text(t).strip())
+            tags.append(f"'{t.replace(chr(39), chr(39) * 2)}'")
         return f"(ARRAY[{','.join(tags)}] <@ {self.lhs.as_sql(compiler, connection)[0]})", []
 
 

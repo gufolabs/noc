@@ -12,7 +12,7 @@ from pickle import HIGHEST_PROTOCOL, dumps, loads
 # Third-party modules
 import bson
 import cachetools
-import psycopg2
+import psycopg
 
 # NOC modules
 from noc.core.comp import smart_bytes
@@ -112,7 +112,7 @@ class Migration(BaseMigration):
                 tp_coll.insert_one(tp)
                 metric["threshold_profile"] = str(tp_id)
             # Store back
-            wb_metrics = psycopg2.Binary(dumps(metrics, HIGHEST_PROTOCOL))
+            wb_metrics = psycopg.Binary(dumps(metrics, HIGHEST_PROTOCOL))
             self.db.execute(
                 "UPDATE sa_managedobjectprofile SET metrics=%s WHERE id=%s", [wb_metrics, p_id]
             )
