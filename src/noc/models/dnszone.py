@@ -363,7 +363,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
             return get_closest(f"{c}.ip6.arpa") or get_closest(f"{c}.ip6.int")
         return get_closest(name)
 
-    def get_notification_groups(self) -> list:
+    def get_notification_groups(self) -> list[NotificationGroup]:
         """
         Get a list of notification groups to notify
         about zone changes

@@ -9,6 +9,7 @@
 import logging
 import threading
 from functools import reduce
+from typing import Any
 
 # Third-party modules
 import mongoengine.signals
@@ -343,7 +344,7 @@ class CustomField(ModelIdMixin, NOCModel):
             m._fields_ordered = (*m._fields_ordered, fn)
 
     @property
-    def ext_model_field(self) -> dict:
+    def ext_model_field(self) -> dict[str, Any]:
         """
         Dict containing ExtJS model field description
         """

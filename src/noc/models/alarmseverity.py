@@ -115,7 +115,7 @@ class AlarmSeverity(
 
     @classmethod
     @cachetools.cached(_weight_cache, lock=id_lock)
-    def get_weights(cls) -> tuple:
+    def get_weights(cls) -> tuple[list[int], list[int], list[float]]:
         """
         Returns list of (weight, alpha)
         """

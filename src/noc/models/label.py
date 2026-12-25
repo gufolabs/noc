@@ -275,7 +275,7 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         return self.name.split("::")[-1]
 
     @property
-    def badges(self) -> list:
+    def badges(self) -> list[str]:
         if self.is_builtin:
             return ["fa-ils"]
         return []

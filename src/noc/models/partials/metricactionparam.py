@@ -28,7 +28,7 @@ class MetricActionParam(EmbeddedDocument):
         return f"{self.name} ({self.type})"
 
     @property
-    def json_data(self) -> dict:
+    def json_data(self) -> dict[str, str | float | None]:
         return {
             "name": self.name,
             "type": self.type,

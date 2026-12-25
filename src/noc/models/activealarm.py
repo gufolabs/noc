@@ -1406,7 +1406,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             r["remote_system"] = str(self.remote_system.id)
         return r
 
-    def get_message_ctx(self, include_affected: bool = True) -> dict:
+    def get_message_ctx(self, include_affected: bool = True) -> dict[str, Any]:
         """
         Get escalation context
         """

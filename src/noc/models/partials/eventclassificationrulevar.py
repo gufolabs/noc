@@ -38,5 +38,5 @@ class EventClassificationRuleVar(EmbeddedDocument):
         return self.name == other.name and self.value == other.value
 
     @property
-    def json_data(self) -> dict:
+    def json_data(self) -> dict[str, str | None]:
         return {"name": self.name, "value": self.value}

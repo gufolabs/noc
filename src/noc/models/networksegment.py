@@ -10,10 +10,11 @@
 # Python modules
 from contextlib import suppress
 from threading import Lock
-from typing import ClassVar
+from typing import ClassVar, cast
 
 # Third-party modules
 import cachetools
+from bson import ObjectId
 from django.db.models.aggregates import Count
 from mongoengine.document import Document
 from mongoengine.fields import (
@@ -164,13 +165,13 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self) -> list:
+    def get_path(self) -> list[ObjectId]:
         """
         Returns list of parent segment ids
         """
         if self.parent:
-            return [*self.parent.get_path(), self.id]
-        return [self.id]
+            return [*self.parent.get_path(), cast("ObjectId", self.id)]
+        return [cast("ObjectId", self.id)]
 
     def clean(self) -> None:
         if self.horizontal_transit_policy == "E":
@@ -266,7 +267,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
             {"_id": self.id}, {"$set": {"lost_redundancy": bool(status)}}
         )
 
-    def get_direct_summary(self) -> tuple:
+    def get_direct_summary(self) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
         objects = {
             d["object_profile"]: d["count"]
             for d in self.managed_objects.values("object_profile")
@@ -492,7 +493,9 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         for link in self.iter_links():
             link.save()
 
-    def get_total_summary(self, ids=None, parent_id=None) -> tuple:
+    def get_total_summary(
+        self, ids=None, parent_id=None
+    ) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
         """
         Args:
             ids: Network segment ID list

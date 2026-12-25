@@ -51,7 +51,7 @@ def render_template(name, context=None):
     return None
 
 
-def render_message(name, context=None) -> tuple:
+def render_message(name, context=None) -> tuple[str | None, str | None]:
     """
     Render template. Treat first Subject: line as a subject.
     Returns subject, body tuple

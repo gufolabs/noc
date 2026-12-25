@@ -15,7 +15,7 @@ from collections.abc import Iterable
 from contextlib import suppress
 from hashlib import sha512
 from threading import Lock
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 # Third-party modules
 import cachetools
@@ -1119,13 +1119,13 @@ class Service(
         self._refresh_managed_object()
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self) -> list:
+    def get_path(self) -> list[ObjectId]:
         """
         Returns list of parent segment ids
         """
         if self.parent:
-            return [*self.parent.get_path(), self.id]
-        return [self.id]
+            return [*self.parent.get_path(), cast("ObjectId", self.id)]
+        return [cast("ObjectId", self.id)]
 
     @classmethod
     def iter_effective_labels(cls, instance: Service) -> Iterable[list[str]]:
@@ -1348,7 +1348,7 @@ class Service(
             "mappings": self.get_mappings(),
         }
 
-    def get_matcher_ctx(self) -> dict:
+    def get_matcher_ctx(self) -> dict[str, Any]:
         """"""
         if not self.state:
             state = self.profile.workflow.get_default_state()

@@ -55,7 +55,7 @@ class APIKey(ModelIdMixin, DocumentByIdMixin, Document):
         return APIKey.objects.filter(key=api_key).first()
 
     @classmethod
-    def get_name_and_access(cls, key, ip=None) -> tuple:
+    def get_name_and_access(cls, key, ip=None) -> tuple[str | None, list[tuple[str | None, str]]]:
         """
         Return access settings for key and key name
         Args:
@@ -114,7 +114,7 @@ class APIKey(ModelIdMixin, DocumentByIdMixin, Document):
         return str(",".join("{}:{}".format(*a) for a in cls.get_name_and_access(key, ip)[1]))
 
     @classmethod
-    def get_name_and_access_str(cls, key, ip=None) -> tuple:
+    def get_name_and_access_str(cls, key, ip=None) -> tuple[str | None, str]:
         """
         Return key name and access settings as string
         Args:

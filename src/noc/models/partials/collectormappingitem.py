@@ -51,7 +51,7 @@ class CollectorMappingItem(EmbeddedDocument):
             r["unit__code"] = self.unit.code
         return r
 
-    def get_config(self) -> dict:
+    def get_config(self) -> dict[str, Any]:
         return {
             "sender": self.sender,
             "collector": self.collector,

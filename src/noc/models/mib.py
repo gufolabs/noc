@@ -13,6 +13,7 @@ import re
 import threading
 from collections.abc import Mapping
 from contextlib import suppress
+from typing import Any
 
 # Third-party modules
 from mongoengine.document import Document
@@ -232,7 +233,7 @@ class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
         return oid
 
     @classmethod
-    def get_name_and_syntax(cls, oid) -> tuple:
+    def get_name_and_syntax(cls, oid) -> tuple[str, dict[str, Any] | None]:
         """
         Resolve oid to name and syntax
         Args:

@@ -349,7 +349,7 @@ class MetricType(
             yield "cfgmetrics", self.id
 
     @classmethod
-    def get_config(cls, metric_type: MetricType) -> dict:
+    def get_config(cls, metric_type: MetricType) -> dict[str, Any]:
         """Create config for Services"""
         rules = []
         for num, cm in enumerate(metric_type.collector_mappings):

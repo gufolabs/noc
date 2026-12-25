@@ -228,7 +228,7 @@ class SLAProbe(
             )
 
     @classmethod
-    def get_metric_config(cls, sla_probe: SLAProbe) -> dict:
+    def get_metric_config(cls, sla_probe: SLAProbe) -> dict[str, Any]:
         """
         Return MetricConfig for Metrics service
         """

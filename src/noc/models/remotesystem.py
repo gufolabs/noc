@@ -501,7 +501,7 @@ class RemoteSystem(
         return self.enable_metrics or self.enable_fmevent
 
     @classmethod
-    def get_metric_config(cls, remote_system: RemoteSystem) -> dict:
+    def get_metric_config(cls, remote_system: RemoteSystem) -> dict[str, Any]:
         """Return MetricConfig for Target service"""
         enable_fmevent = remote_system.enable_fmevent and remote_system.event_sync_mode == "P"
         if not remote_system.enable_metrics and not enable_fmevent:

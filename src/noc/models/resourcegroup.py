@@ -10,7 +10,7 @@
 # Python modules
 import logging
 import threading
-from typing import ClassVar
+from typing import ClassVar, cast
 
 # Third-party modules
 import bson
@@ -150,13 +150,13 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
         cls.invalidate_id_cache(id)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self) -> list:
+    def get_path(self) -> list[bson.ObjectId]:
         """
         Returns list of parent segment ids
         """
         if self.parent:
-            return [*self.parent.get_path(), self.id]
-        return [self.id]
+            return [*self.parent.get_path(), cast("bson.ObjectId", self.id)]
+        return [cast("bson.ObjectId", self.id)]
 
     def iter_changed_datastream(self, changed_fields=None):
         if config.datastream.enable_resourcegroup:

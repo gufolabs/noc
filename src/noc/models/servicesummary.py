@@ -358,7 +358,9 @@ class ServiceSummary(ModelIdMixin, Document):
         return AlarmSeverity.severity_for_weight(cls.get_weight(summary))
 
     @classmethod
-    def get_direct_summary(cls, managed_objects, summary_all: bool = False) -> tuple:
+    def get_direct_summary(
+        cls, managed_objects, summary_all: bool = False
+    ) -> tuple[dict[str, int], dict[str, int]]:
         """
         ! Method works on mongodb version 3.4 and greater
         Calculate direct services and profiles for a list of managed objects

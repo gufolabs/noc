@@ -148,7 +148,7 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
     def get_attr_mappings(self):
         return self.DEFAULT_ATTR_MAPPING[self.type]
 
-    def get_user_search_attributes(self) -> list:
+    def get_user_search_attributes(self) -> list[str]:
         return ["distinguishedName", *list(self.DEFAULT_ATTR_MAPPING[self.type])]
 
     def get_user_search_dn(self):

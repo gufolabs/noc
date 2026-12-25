@@ -41,7 +41,7 @@ class DatabaseStorage(ModelIdMixin, NOCModel):
     # Options for DatabaseStorage
 
     @classmethod
-    def dbs_options(cls) -> dict:
+    def dbs_options(cls) -> dict[str, str]:
         return {
             "db_table": DatabaseStorage._meta.db_table,
             "name_field": "name",

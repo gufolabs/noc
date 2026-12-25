@@ -24,7 +24,7 @@ class EventClassificationPattern(EmbeddedDocument):
         return self.key_re == other.key_re and self.value_re == other.value_re
 
     @property
-    def json_data(self) -> dict:
+    def json_data(self) -> dict[str, str]:
         return {
             "key_re": self.key_re,
             "value_re": self.value_re,

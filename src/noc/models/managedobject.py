@@ -1107,7 +1107,7 @@ class ManagedObject(
         self._reset_caches(self.id, credential=True)
         self.event(self.EV_DELETED)
 
-    def get_index(self) -> dict:
+    def get_index(self) -> dict[str, Any]:
         """
         Get FTS index
         """
@@ -1981,7 +1981,7 @@ class ManagedObject(
         return [int(r) for r in ManagedObject.objects.filter(**qs).values_list("bi_id", flat=True)]
 
     @property
-    def metrics(self) -> tuple:
+    def metrics(self) -> tuple[dict[str, dict[str, int]] | None, dt.datetime | None]:
         metric, last = get_objects_metrics([self])
         return metric.get(self), last.get(self)
 
@@ -2485,7 +2485,7 @@ class ManagedObject(
         yield from Sensor.iter_collected_metrics(self, run=run, d_interval=d_interval)
 
     @classmethod
-    def get_metric_config(cls, mo: ManagedObject) -> dict:
+    def get_metric_config(cls, mo: ManagedObject) -> dict[str, Any]:
         """
         Return MetricConfig for Metrics service
         """

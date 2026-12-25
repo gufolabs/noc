@@ -323,7 +323,7 @@ class CPE(
             )
 
     @classmethod
-    def get_metric_config(cls, cpe: CPE) -> dict:
+    def get_metric_config(cls, cpe: CPE) -> dict[str, Any]:
         """Return MetricConfig for Metrics service"""
         if not cpe.state or not cpe.state.is_productive:
             return {}
@@ -386,7 +386,7 @@ class CPE(
                     )
                 )
 
-    def get_index(self) -> dict:
+    def get_index(self) -> dict[str, Any]:
         """
         Get FTS index
         """

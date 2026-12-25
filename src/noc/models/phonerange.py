@@ -11,9 +11,11 @@ from __future__ import annotations
 # Python modules
 import logging
 from threading import Lock
+from typing import cast
 
 # Third-party modules
 import cachetools
+from bson import ObjectId
 from mongoengine.document import Document
 from mongoengine.errors import ValidationError
 from mongoengine.fields import BooleanField, ListField, ObjectIdField, StringField
@@ -85,13 +87,13 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
         return str(self.name)
 
     @cachetools.cached(_path_cache, key=lambda x: str(x.id), lock=id_lock)
-    def get_path(self) -> list:
+    def get_path(self) -> list[ObjectId]:
         """
         Returns list of parent range ids
         """
         if self.parent:
-            return [*self.parent.get_path(), self.id]
-        return [self.id]
+            return [*self.parent.get_path(), cast("ObjectId", self.id)]
+        return [cast("ObjectId", self.id)]
 
     @classmethod
     def get_closest_range(cls, dialplan, from_number, to_number=None, exclude_range=None):

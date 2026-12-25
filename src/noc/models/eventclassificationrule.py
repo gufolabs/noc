@@ -170,7 +170,7 @@ class EventClassificationRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, 
             )
 
     @classmethod
-    def get_rule_config(cls, rule: EventClassificationRule) -> dict:
+    def get_rule_config(cls, rule: EventClassificationRule) -> dict[str, Any]:
         """Return MetricConfig for Metrics service"""
         rule_profiles = {p.name for p in rule.profiles}
         for x in rule.patterns:

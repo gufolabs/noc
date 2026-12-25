@@ -173,5 +173,5 @@ class MAC(Model):
 
         return neighbors
 
-    def get_mac_history(self, mac) -> list:
+    def get_mac_history(self, mac) -> list[Any]:
         return []

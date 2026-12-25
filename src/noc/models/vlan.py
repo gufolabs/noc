@@ -236,7 +236,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
         """
         yield "vc.L2Domain", str(self.l2_domain.id)
 
-    def get_matcher_ctx(self) -> dict:
+    def get_matcher_ctx(self) -> dict[str, Any]:
         """"""
         if not self.state:
             state = self.profile.workflow.get_default_state()
