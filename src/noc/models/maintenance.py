@@ -36,7 +36,7 @@ from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.mx import MX_TO_STAGE_NAME, MessageType, send_message
-from noc.core.watchers.decorator import watchers
+from noc.core.watchers.decorator import add_watch, stop_watch, watchers
 from noc.core.watchers.types import ObjectEffect
 
 from .administrativedomain import AdministrativeDomain
@@ -71,6 +71,9 @@ SCHEDULER = "scheduler"
 @watchers
 @on_delete
 class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
+    # Provided by @watchers decorator
+    add_watch = add_watch
+    stop_watch = stop_watch
     meta = {
         "collection": "maintenance",
         "strict": False,

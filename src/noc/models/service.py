@@ -58,7 +58,7 @@ from noc.core.mx import MessageMeta, MessageType, get_subscription_id, send_mess
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.service.loader import get_service
 from noc.core.validators import is_objectid
-from noc.core.watchers.decorator import watchers
+from noc.core.watchers.decorator import add_watch, stop_watch, watchers
 from noc.core.watchers.types import ObjectEffect
 from noc.core.wf.decorator import workflow
 
@@ -124,6 +124,9 @@ SVC_AC = "Service | Status | Change"
 class Service(
     ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, DocumentCapsMixin, Document, LabelMixin
 ):
+    # Provided by @watchers decorator
+    add_watch = add_watch
+    stop_watch = stop_watch
     _model_id = "sa.Service"
     enable_setting: ClassVar[str | None] = "enable_service"
     _id_cache_maxsize: ClassVar[int] = 500
