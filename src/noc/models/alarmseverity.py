@@ -70,7 +70,7 @@ class AlarmSeverity(
     description = StringField(required=False)
     severity = IntField(required=True)
     code = StringField(required=False)
-    style: Style | None = ForeignKeyField(Style)
+    style: Style = ForeignKeyField(Style, required=True)
     # Minimal alarm weight to reach severity
     min_weight = IntField(required=False)
     sound = StringField(default="alarm")

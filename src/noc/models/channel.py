@@ -49,7 +49,7 @@ class Channel(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, La
 
     name = StringField(unique=True, required=True)
     parent: Channel | None = PlainReferenceField("self", allow_blank=True)
-    tech_domain: TechDomain | None = PlainReferenceField(TechDomain)
+    tech_domain: TechDomain = PlainReferenceField(TechDomain, required=True)
     description = StringField()
     project: Project | None = ForeignKeyField(Project)
     supplier: Supplier | None = PlainReferenceField(Supplier)

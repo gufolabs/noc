@@ -36,7 +36,7 @@ class MetricStream(ModelIdMixin, Document):
     }
     _model_id = "main.MetricStream"
 
-    scope: MetricScope | None = PlainReferenceField(MetricScope, unique=True)
+    scope: MetricScope = PlainReferenceField(MetricScope, required=True, unique=True)
     is_active = BooleanField(default=True)
     # Metric scope reference
     fields = EmbeddedDocumentListField(StreamField)

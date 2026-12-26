@@ -48,9 +48,9 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
     _model_id = "phone.PhoneNumber"
 
     number = StringField()
-    profile: PhoneNumberProfile | None = PlainReferenceField(PhoneNumberProfile)
+    profile: PhoneNumberProfile = PlainReferenceField(PhoneNumberProfile, required=True)
     state: State | None = PlainReferenceField(State)
-    dialplan: DialPlan | None = PlainReferenceField(DialPlan)
+    dialplan: DialPlan = PlainReferenceField(DialPlan, required=True)
     phone_range: PhoneRange | None = PlainReferenceField(PhoneRange)
     category: NumberCategory | None = PlainReferenceField(NumberCategory)
     description = StringField()

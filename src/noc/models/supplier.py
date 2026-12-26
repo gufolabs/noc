@@ -51,7 +51,7 @@ class Supplier(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, L
     name = StringField()
     description = StringField()
     is_affilated = BooleanField(default=False)
-    profile: SupplierProfile | None = PlainReferenceField(SupplierProfile)
+    profile: SupplierProfile = PlainReferenceField(SupplierProfile, required=True)
     state: State | None = PlainReferenceField(State)
     project: Project | None = ForeignKeyField(Project)
     # Integration with external NRI and TT systems

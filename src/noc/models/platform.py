@@ -76,7 +76,7 @@ class Platform(
         unique_fields=[("vendor", "name")],
     )
 
-    vendor: Vendor | None = PlainReferenceField(Vendor)
+    vendor: Vendor = PlainReferenceField(Vendor, required=True)
     name = StringField(max_length=MAX_PLATFORM_LENGTH)
     description = StringField(required=False)
     # Full name, combined from vendor platform

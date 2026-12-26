@@ -92,8 +92,9 @@ class InterfaceProfile(
     name = StringField(unique=True, required=True)
     description = StringField()
     style: Style | None = ForeignKeyField(Style, required=False)
-    workflow: Workflow | None = PlainReferenceField(
+    workflow: Workflow = PlainReferenceField(
         Workflow,
+        required=True,
         default=partial(Workflow.get_default_workflow, "inv.Interface"),
     )
     # Interface-level events processing

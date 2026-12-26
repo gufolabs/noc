@@ -58,7 +58,7 @@ class L2DomainProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
     name = StringField(unique=True, required=True)
     description = StringField()
     # L2Domain workflow
-    workflow: Workflow | None = PlainReferenceField(Workflow)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
     style: Style | None = ForeignKeyField(Style)
     pools = EmbeddedDocumentListField(PoolItem)
     vlan_template = ReferenceField(VLANTemplate)

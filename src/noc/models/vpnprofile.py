@@ -62,13 +62,13 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
         ],
         default="vrf",
     )
-    workflow: Workflow | None = PlainReferenceField(Workflow)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
     # Template.subject to render VPN/VRF.name
     name_template: Template | None = ForeignKeyField(Template)
     style: Style | None = ForeignKeyField(Style)
     # For vrf type -- default prefix profile
     # Used to create AFI root prefixes
-    default_prefix_profile: PrefixProfile | None = PlainReferenceField("ip.PrefixProfile")
+    default_prefix_profile: PrefixProfile = PlainReferenceField("ip.PrefixProfile", required=True)
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())

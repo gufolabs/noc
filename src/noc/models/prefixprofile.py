@@ -72,8 +72,8 @@ class PrefixProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
     # Enable nested prefix discovery
     enable_prefix_discovery = BooleanField(default=False)
     # Prefix workflow
-    workflow: Workflow | None = PlainReferenceField(
-        Workflow, default=partial(Workflow.get_default_workflow, "ip.PrefixProfile")
+    workflow: Workflow = PlainReferenceField(
+        Workflow, required=True, default=partial(Workflow.get_default_workflow, "ip.PrefixProfile")
     )
     style: Style | None = ForeignKeyField(Style)
     pools = EmbeddedDocumentListField(PoolItem)

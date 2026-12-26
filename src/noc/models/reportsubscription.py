@@ -43,7 +43,7 @@ class ReportSubscription(ModelIdMixin, Document):
     # email subject
     subject = StringField()
     # Run report as user
-    run_as: User | None = ForeignKeyField(User)
+    run_as: User = ForeignKeyField(User, required=True)
     # Send result to notification group
     # If empty, only file will be written
     notification_group: NotificationGroup = ForeignKeyField(NotificationGroup)

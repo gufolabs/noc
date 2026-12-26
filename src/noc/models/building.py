@@ -48,7 +48,7 @@ class Building(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         "indexes": ["adm_division", "data", "sort_order", "remote_id"],
     }
     # Administrative division
-    adm_division: Division | None = PlainReferenceField(Division)
+    adm_division: Division = PlainReferenceField(Division, required=True)
 
     status = StringField(
         choices=[

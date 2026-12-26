@@ -44,7 +44,7 @@ class Subscriber(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
 
     name = StringField()
     description = StringField()
-    profile: SubscriberProfile | None = PlainReferenceField(SubscriberProfile)
+    profile: SubscriberProfile = PlainReferenceField(SubscriberProfile, required=True)
     state: State | None = PlainReferenceField(State)
     # Main address
     address = StringField()

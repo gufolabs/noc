@@ -24,7 +24,7 @@ class AlarmClassConfig(ModelIdMixin, Document):
     meta = {"collection": "alarmclassconfigs", "strict": False, "auto_create_index": False}
     _model_id = "fm.AlarmClassConfig"
 
-    alarm_class: AlarmClass | None = PlainReferenceField(AlarmClass, unique=True)
+    alarm_class: AlarmClass = PlainReferenceField(AlarmClass, required=True, unique=True)
     notification_delay = IntField(required=False)
     control_time0 = IntField(required=False)
     control_time1 = IntField(required=False)
