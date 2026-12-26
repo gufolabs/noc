@@ -466,9 +466,7 @@ class ManagedObject(
         blank=True,
     )
     shape_title_template = CharField(max_length=256, blank=True, null=True)
-    time_pattern: TimePattern | None = ForeignKey(
-        TimePattern, null=True, blank=True, on_delete=SET_NULL
-    )
+    time_pattern = ForeignKey(TimePattern, null=True, blank=True, on_delete=SET_NULL)
     # Config processing handlers
     config_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
     config_diff_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)

@@ -46,7 +46,7 @@ class ASSet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     enable_setting: ClassVar[str | None] = "enable_assetpeer"
 
     name = models.CharField(max_length=32, unique=True)
-    project: Project | None = models.ForeignKey(
+    project = models.ForeignKey(
         Project,
         null=True,
         blank=True,

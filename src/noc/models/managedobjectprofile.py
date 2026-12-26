@@ -193,7 +193,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     name = models.CharField(max_length=64, unique=True)
     description = models.TextField(blank=True, null=True)
     level = models.IntegerField(default=25)
-    style: Style | None = models.ForeignKey(Style, blank=True, null=True, on_delete=models.CASCADE)
+    style = models.ForeignKey(Style, blank=True, null=True, on_delete=models.CASCADE)
     # Workflow
     workflow: Workflow = DocumentReferenceField(
         Workflow,
@@ -569,7 +569,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         AddressProfile, null=True, blank=True
     )
     # BGP Peer discovery profiles
-    bgppeer_profile: PeerProfile | None = models.ForeignKey(
+    bgppeer_profile = models.ForeignKey(
         PeerProfile, blank=True, null=True, on_delete=models.CASCADE
     )
     # Config policy
@@ -586,7 +586,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     config_download_storage: ExtStorage | None = DocumentReferenceField(
         ExtStorage, null=True, blank=True
     )
-    config_download_template: Template | None = models.ForeignKey(
+    config_download_template = models.ForeignKey(
         Template,
         blank=True,
         null=True,
@@ -602,7 +602,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     config_mirror_storage: ExtStorage | None = DocumentReferenceField(
         ExtStorage, null=True, blank=True
     )
-    config_mirror_template: Template | None = models.ForeignKey(
+    config_mirror_template = models.ForeignKey(
         Template,
         blank=True,
         null=True,
@@ -685,7 +685,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     )
     # Beef collection settings
     beef_storage: ExtStorage | None = DocumentReferenceField(ExtStorage, null=True, blank=True)
-    beef_path_template: Template | None = models.ForeignKey(
+    beef_path_template = models.ForeignKey(
         Template,
         blank=True,
         null=True,

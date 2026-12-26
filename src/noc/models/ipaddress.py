@@ -85,7 +85,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     enable_setting: ClassVar[str | None] = "enable_ipaddress"
 
     prefix: Prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
-    vrf: VRF = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
+    vrf = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
     afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
     address: str = INETField()
     profile: AddressProfile = DocumentReferenceField(AddressProfile, null=False, blank=False)
@@ -96,7 +96,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         null=True,
         blank=True,
     )
-    project: Project | None = models.ForeignKey(
+    project = models.ForeignKey(
         Project,
         on_delete=models.SET_NULL,
         null=True,
@@ -105,7 +105,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     )
     mac = MACField(null=True, blank=True)
     auto_update_mac = models.BooleanField(default=False)
-    managed_object: ManagedObject | None = models.ForeignKey(
+    managed_object = models.ForeignKey(
         ManagedObject,
         null=True,
         blank=True,

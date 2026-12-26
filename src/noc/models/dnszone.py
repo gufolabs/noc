@@ -87,7 +87,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
         ],
     )
     description = models.CharField(null=True, blank=True, max_length=64)
-    project: Project | None = models.ForeignKey(
+    project = models.ForeignKey(
         Project,
         null=True,
         blank=True,
@@ -97,8 +97,8 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
     # @todo: Rename to is_provisioned
     is_auto_generated = models.BooleanField(default=False)
     serial = models.IntegerField(default=0)
-    profile: DNSZoneProfile = models.ForeignKey(DNSZoneProfile, on_delete=models.CASCADE)
-    notification_group: NotificationGroup | None = models.ForeignKey(
+    profile = models.ForeignKey(DNSZoneProfile, on_delete=models.CASCADE)
+    notification_group = models.ForeignKey(
         NotificationGroup,
         null=True,
         blank=True,

@@ -90,9 +90,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
 
     name = models.CharField(unique=True, max_length=64)
     profile: VPNProfile = DocumentReferenceField(VPNProfile)
-    vrf_group: VRFGroup | None = models.ForeignKey(
-        VRFGroup, null=True, blank=True, on_delete=models.CASCADE
-    )
+    vrf_group = models.ForeignKey(VRFGroup, null=True, blank=True, on_delete=models.CASCADE)
     rd = models.CharField(
         max_length=21,
         validators=[check_rd],
@@ -103,7 +101,7 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     vpn_id = models.CharField(max_length=15, unique=True)
     afi_ipv4 = models.BooleanField(default=True)
     afi_ipv6 = models.BooleanField(default=False)
-    project: Project | None = models.ForeignKey(
+    project = models.ForeignKey(
         Project,
         null=True,
         blank=True,

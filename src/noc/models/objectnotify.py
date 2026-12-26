@@ -37,7 +37,7 @@ class ObjectNotify(ModelIdMixin, ModelByIdMixin, NOCModel):
     _model_id = "cm.ObjectNotify"
 
     type = models.CharField(max_length=16, choices=OBJECT_TYPE_CHOICES)
-    administrative_domain: AdministrativeDomain | None = models.ForeignKey(
+    administrative_domain = models.ForeignKey(
         AdministrativeDomain,
         blank=True,
         null=True,
@@ -45,9 +45,7 @@ class ObjectNotify(ModelIdMixin, ModelByIdMixin, NOCModel):
     )
     notify_immediately = models.BooleanField(default=False)
     notify_delayed = models.BooleanField(default=False)
-    notification_group: NotificationGroup = models.ForeignKey(
-        NotificationGroup, on_delete=models.CASCADE
-    )
+    notification_group = models.ForeignKey(NotificationGroup, on_delete=models.CASCADE)
 
     def __str__(self) -> str:
         return f"({self.type}, {self.administrative_domain}, {self.notification_group})"

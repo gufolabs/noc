@@ -98,12 +98,12 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     _model_id = "peer.Peer"
     enable_setting: ClassVar[str | None] = "enable_peer"
 
-    profile: PeerProfile = ForeignKey(
+    profile = ForeignKey(
         PeerProfile,
         on_delete=CASCADE,
         default=PeerProfile.get_default_profile,
     )
-    project: Project | None = ForeignKey(
+    project = ForeignKey(
         Project,
         null=True,
         blank=True,
@@ -140,10 +140,8 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     )
     oper_status_change = DateTimeField(null=True, blank=True)
     # RPSL Settings
-    peering_point: PeeringPoint | None = ForeignKey(
-        PeeringPoint, on_delete=CASCADE, null=True, blank=True
-    )
-    local_asn: AS = ForeignKey(AS, on_delete=CASCADE)
+    peering_point = ForeignKey(PeeringPoint, on_delete=CASCADE, null=True, blank=True)
+    local_asn = ForeignKey(AS, on_delete=CASCADE)
     local_ip = INETField(null=True, blank=True)
     local_backup_ip = INETField(null=True, blank=True)
     remote_asn = BigIntegerField(null=True, blank=True)

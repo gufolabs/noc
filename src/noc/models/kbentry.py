@@ -55,7 +55,7 @@ class KBEntry(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
 
     subject = models.CharField(max_length=256)
     body = models.TextField()
-    language: Language = models.ForeignKey(
+    language = models.ForeignKey(
         Language,
         limit_choices_to={"is_active": True},
         on_delete=models.CASCADE,

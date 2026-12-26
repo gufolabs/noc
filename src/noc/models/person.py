@@ -47,7 +47,7 @@ class Person(ModelIdMixin, ModelByIdMixin, NOCModel):
     phone = models.TextField()
     fax_no = models.TextField(blank=True, null=True)
     email = models.TextField()
-    rir: RIR = models.ForeignKey(RIR, on_delete=models.CASCADE)
+    rir = models.ForeignKey(RIR, on_delete=models.CASCADE)
     extra = models.TextField(blank=True, null=True)
     rpsl = GridVCSField("rpsl_person")
 

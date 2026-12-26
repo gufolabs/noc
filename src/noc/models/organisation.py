@@ -45,7 +45,7 @@ class Organisation(ModelIdMixin, ModelByIdMixin, NOCModel):
     # address: will be prepended automatically for each line
     address = models.TextField()
     # mnt-ref
-    mnt_ref: Maintainer = models.ForeignKey(Maintainer, on_delete=models.CASCADE)
+    mnt_ref = models.ForeignKey(Maintainer, on_delete=models.CASCADE)
 
     def __str__(self) -> str:
         return f" {self.organisation} ({self.org_name})"
