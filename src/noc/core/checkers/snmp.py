@@ -159,7 +159,7 @@ class SNMPProtocolChecker(BaseChecker):
     @staticmethod
     def get_snmpv3_user(cred: SNMPv3Credential) -> User:
         """Build SNMPv3 user credential"""
-        if cred.private_proto and cred.private_key:
+        if cred.private_proto and cred.private_key and cred.auth_key:
             return User(
                 name=cred.username,
                 auth_key=AUTH_PROTO_MAP[cred.auth_proto](

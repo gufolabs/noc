@@ -132,6 +132,8 @@ class SLAProbe(
     def get_target(self) -> ManagedObject | None:
         from .subinterface import SubInterface
 
+        if not self.target:
+            return None
         address = self.target
         if ":" in address:
             # port

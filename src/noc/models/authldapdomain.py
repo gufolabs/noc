@@ -169,7 +169,7 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
         if not hasattr(self, "_group_dn"):
             mappings = {}
             for gm in self.groups:
-                if not gm.is_active:
+                if not gm.is_active or not gm.group_dn:
                     continue
                 if gm.group in mappings:
                     mappings[gm.group].add(gm.group_dn.lower())

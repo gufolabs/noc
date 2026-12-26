@@ -54,7 +54,7 @@ class DWDMOdUMapper(BaseMapper):
             for p in ch.params:
                 if p.name == "client_protocol":
                     v = p.value
-                    if v.startswith("TransEth"):
+                    if v and v.startswith("TransEth"):
                         v = v[8:] + "E"
                     return v
             return None

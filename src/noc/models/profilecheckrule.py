@@ -70,7 +70,7 @@ class ProfileCheckRule(ModelIdMixin, CollectionMixin, Document):
 
     def clean(self) -> None:
         super().clean()
-        if "snmp" in self.method and self.param.startswith("."):
+        if "snmp" in self.method and self.param and self.param.startswith("."):
             msg = "SNMP Param must not be started with dot"
             raise ValidationError(msg)
 

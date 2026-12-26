@@ -94,6 +94,9 @@ class ReportSubscription(ModelIdMixin, Document):
         """
         t0 = time.time()
         logger.info("[%s] Building report", self.file_name)
+        if not self.report:
+            logger.error("[%s] Missing report, skipping", self.file_name)
+            return None
         app_id, variant = self.report.split(":")
         if app_id not in site.apps:
             logger.error("[%s] Invalid application %s. Skipping", self.file_name, app_id)

@@ -38,7 +38,7 @@ async def token(
     # NB: Some testing tools are dumb enough to support only application/x-www-form-urlencoded
     # kind of request. So we need this kind of
     # MADNESS BELOW -->
-    content_type = request.headers.get("Content-Type")
+    content_type = request.headers.get("Content-Type") or ""
     try:
         # Content-Type := type "/" subtype *[";" parameter]
         content_type = content_type.split(";")[0]

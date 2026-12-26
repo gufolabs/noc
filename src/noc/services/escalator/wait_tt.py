@@ -27,6 +27,9 @@ def wait_tt(alarm_id) -> None:
     if alarm.status == "C":
         logger.info("[%s] Alarm is closed, skipping", alarm_id)
         return
+    if not alarm.escalation_tt:
+        logger.error("[%s] Missing escalation_tt, skipping", alarm_id)
+        return
     c_tt_name, c_tt_id = alarm.escalation_tt.split(":")
     cts = TTSystem.get_by_name(c_tt_name)
     if not cts:

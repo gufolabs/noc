@@ -51,7 +51,7 @@ class OIDAlias(ModelIdMixin, CollectionMixin, Document):
         """
         if cls.cache is None:
             # Initialize cache
-            cls.cache = {a.rewrite_oid: a.to_oid.split(".") for a in cls.objects.all()}
+            cls.cache = {a.rewrite_oid: a.to_oid.split(".") for a in cls.objects.all() if a.to_oid}
         # Lookup
         l_oid = oid.split(".")
         rest = []
