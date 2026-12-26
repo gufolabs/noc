@@ -100,7 +100,7 @@ def get_jwt_token(user: str, expire: int | None = None, audience: str | None = N
         JWT token as text.
     """
     expire = expire or config.login.session_ttl
-    exp = dt.datetime.utcnow() + dt.timedelta(seconds=expire)
+    exp = dt.datetime.now(dt.UTC) + dt.timedelta(seconds=expire)
     payload = {
         "sub": user,
         "exp": exp,

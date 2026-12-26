@@ -72,7 +72,7 @@ class RCALock:
         while True:
             try:
                 r = coll.insert_one(
-                    {"items": self.items, "expires": dt.datetime.utcnow() + exp_delta}
+                    {"items": self.items, "expires": dt.datetime.now(dt.UTC) + exp_delta}
                 )
                 self.lock_id = r.inserted_id
                 metrics["rca_lock_acquired"] += 1

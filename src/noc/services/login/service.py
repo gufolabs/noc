@@ -23,6 +23,25 @@ from noc.core.service.base import BaseService
 from noc.services.login.auth import get_exp_from_jwt
 
 
+def parse_revoked_expired(value: str) -> dt.datetime:
+    """
+    Parse the ``expired`` field of a revokedtokens message.
+
+    Accepts both the legacy naive format (UTC by construction, treated
+    as such) and the UTC-offset format with a ``+00:00`` suffix.
+
+    Args:
+        value: ISO-8601 timestamp from the message payload.
+
+    Returns:
+        Timezone-aware UTC datetime.
+    """
+    try:
+        return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.UTC)
+
+
 class LoginService(BaseService):
     name = "login"
     process_name = "noc-%(name).10s-%(instance).2s"
@@ -47,10 +66,10 @@ class LoginService(BaseService):
         Returns:
             str
         """
-        ts = dt.datetime.utcnow()
+        ts = dt.datetime.now(dt.UTC)
         if token in self.revoked_tokens:
             return
-        exp = dt.datetime.fromtimestamp(get_exp_from_jwt(token, audience))
+        exp = dt.datetime.fromtimestamp(get_exp_from_jwt(token, audience), dt.UTC)
         msg = {
             "token": token,
             "ts": ts.isoformat(),
@@ -60,7 +79,7 @@ class LoginService(BaseService):
         while token not in self.revoked_tokens:
             async with self.revoked_cond:
                 await self.revoked_cond.wait()
-        e2e = (dt.datetime.utcnow() - ts).total_seconds()
+        e2e = (dt.datetime.now(dt.UTC) - ts).total_seconds()
         timeout = min(max(e2e * 3, 1), 30)
         await asyncio.sleep(timeout)
 
@@ -80,14 +99,14 @@ class LoginService(BaseService):
         heapq.heappush(
             self.revoked_expiry,
             (
-                dt.datetime.strptime(msg_dict["expired"], "%Y-%m-%dT%H:%M:%S"),
+                parse_revoked_expired(msg_dict["expired"]),
                 msg_dict["token"],
             ),
         )
         # Check expired tokens
         heapq.heapify(self.revoked_expiry)
         for r in self.revoked_expiry.copy():
-            if r[0] >= dt.datetime.utcnow():
+            if r[0] >= dt.datetime.now(dt.UTC):
                 break
             self.revoked_tokens.remove(r[1])
             heapq.heappop(self.revoked_expiry)
