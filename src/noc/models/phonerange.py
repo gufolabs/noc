@@ -68,9 +68,9 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
 
     name = StringField()
     description = StringField()
-    profile: PhoneRangeProfile | None = PlainReferenceField(PhoneRangeProfile)
+    profile: PhoneRangeProfile = PlainReferenceField(PhoneRangeProfile, required=True)
     state: State | None = PlainReferenceField(State)
-    dialplan: DialPlan | None = PlainReferenceField(DialPlan)
+    dialplan: DialPlan = PlainReferenceField(DialPlan, required=True)
     parent: PhoneRange | None = PlainReferenceField("self")
     from_number = StringField()
     to_number = StringField()

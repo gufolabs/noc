@@ -41,7 +41,7 @@ class SubscriberProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Do
     name = StringField(unique=True, required=True)
     description = StringField()
     style: Style | None = ForeignKeyField(Style, required=False)
-    workflow: Workflow | None = PlainReferenceField(Workflow)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
     # FontAwesome glyph
     glyph = StringField()
     # Glyph order in summary

@@ -62,7 +62,7 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
         ],
         default="vrf",
     )
-    workflow: Workflow | None = PlainReferenceField(Workflow)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
     # Template.subject to render VPN/VRF.name
     name_template: Template | None = ForeignKeyField(Template)
     style: Style | None = ForeignKeyField(Style)

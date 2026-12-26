@@ -44,7 +44,7 @@ class VPN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelM
     enable_setting: ClassVar[str | None] = "enable_vpn"
 
     name = StringField(unique=True, required=True)
-    profile: VPNProfile | None = PlainReferenceField(VPNProfile)
+    profile: VPNProfile = PlainReferenceField(VPNProfile, required=True)
     description = StringField()
     state: State | None = PlainReferenceField(State)
     # Link to parent overlay

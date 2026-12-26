@@ -75,7 +75,7 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
     vlan = IntField(min_value=1, max_value=4095)
     l2_domain: L2Domain = PlainReferenceField(L2Domain, required=True)
     description = StringField()
-    state: State | None = PlainReferenceField(State)
+    state: State = PlainReferenceField(State, required=True)
     project: Project | None = ForeignKeyField(Project)
     # Labels
     labels = ListField(StringField())

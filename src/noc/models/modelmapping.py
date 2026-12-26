@@ -27,6 +27,6 @@ class ModelMapping(ModelIdMixin, Document):
     # Serial number ranges, if applicable
     from_serial = StringField()
     to_serial = StringField()
-    model: ObjectModel | None = PlainReferenceField(ObjectModel)
+    model: ObjectModel = PlainReferenceField(ObjectModel, required=True)
     is_active = BooleanField(default=True)
     description = StringField(required=False)

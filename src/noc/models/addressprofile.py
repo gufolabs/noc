@@ -57,8 +57,8 @@ class AddressProfile(
     name = StringField(unique=True, required=True)
     description = StringField()
     # Address workflow
-    workflow: Workflow | None = PlainReferenceField(
-        Workflow, default=partial(Workflow.get_default_workflow, "ip.Address")
+    workflow: Workflow = PlainReferenceField(
+        Workflow, required=True, default=partial(Workflow.get_default_workflow, "ip.Address")
     )
     style: Style | None = ForeignKeyField(Style)
     # Template.subject to render Address.name

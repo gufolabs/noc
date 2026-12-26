@@ -36,7 +36,7 @@ class SupplierProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docu
 
     name = StringField(unique=True, required=True)
     description = StringField()
-    workflow: Workflow | None = PlainReferenceField(Workflow)
+    workflow: Workflow = PlainReferenceField(Workflow, required=True)
     style: Style | None = ForeignKeyField(Style, required=False)
     # Labels
     labels = ListField(StringField())
