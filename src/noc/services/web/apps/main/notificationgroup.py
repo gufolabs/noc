@@ -108,7 +108,7 @@ class NotificationGroupApplication(ExtModelApplication):
             "preferred_method": us.method,
             "expired_at": us.expired_at,
             "title_tag": us.title_tag,
-            "message_types": [t["message_type"] for t in o.message_types],
+            "message_types": [t["message_type"] for t in o.message_types or []],
         }
         if us.time_pattern:
             data |= {

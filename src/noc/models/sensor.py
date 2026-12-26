@@ -257,9 +257,9 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
             if mo_id:
                 mo = ManagedObject.get_by_id(mo_id)
                 if mo:
-                    yield list(mo.effective_labels)
+                    yield list(mo.effective_labels or [])
         if instance.managed_object:
-            yield list(instance.managed_object.effective_labels)
+            yield list(instance.managed_object.effective_labels or [])
 
     @classmethod
     def iter_collected_metrics(
@@ -349,7 +349,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
                         "sensor": self.bi_id,
                         "scope": mt.scope.table_name,
                         "labels": Label.build_expose_labels(
-                            self.managed_object.effective_labels,
+                            self.managed_object.effective_labels or [],
                             "expose_metric",
                         ),
                         "_units": {"value": mt.units.code},

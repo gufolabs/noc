@@ -119,7 +119,7 @@ class DiscoverySummaryDS(BaseDataSource):
                 r["discovered_metrics"] += 1
             if mop.enable_metrics:
                 r["discovered_managed_object_metrics"] = mos_count
-                r["discovered_metrics"] = len(mop.metrics) * mos_count
+                r["discovered_metrics"] = len(mop.metrics or []) * mos_count
                 # for mo_id in mos.intersection(set(metrics)):
                 r["discovered_metrics"] = sum(
                     metrics[mo_id] for mo_id in mos.intersection(set(metrics))

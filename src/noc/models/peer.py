@@ -118,7 +118,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         help_text="Set if address belongs to the Managed Object's interface",
     )
     # Workflow
-    state: State = DocumentReferenceField(State, null=True, blank=True)
+    state: State | None = DocumentReferenceField(State, null=True, blank=True)
     # Last state change
     state_changed = DateTimeField(null=True, blank=True)
     # Timestamp expired

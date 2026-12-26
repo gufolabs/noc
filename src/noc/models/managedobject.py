@@ -380,7 +380,7 @@ class ManagedObject(
     auth_profile = CachedForeignKey(AuthProfile, null=True, blank=True, on_delete=CASCADE)
     scheme = IntegerField(choices=SCHEME_CHOICES)
     address = INETField(null=True, blank=True)
-    port: int = IntegerField(blank=True, null=True)
+    port: int | None = IntegerField(blank=True, null=True)
     user = CharField(max_length=32, blank=True, null=True)
     password = CharField(max_length=32, blank=True, null=True)
     super_password = CharField(max_length=32, blank=True, null=True)
@@ -429,7 +429,7 @@ class ManagedObject(
         default="P",
     )
     # IPAM
-    fqdn: str = CharField(max_length=256, null=True, blank=True)
+    fqdn: str | None = CharField(max_length=256, null=True, blank=True)
     address_resolution_policy = CharField(
         choices=[("P", "Profile"), ("D", "Disabled"), ("O", "Once"), ("E", "Enabled")],
         max_length=1,
@@ -445,7 +445,7 @@ class ManagedObject(
     # Reference to CPE
     cpe_id: CPE | None = DocumentReferenceField("inv.CPE", null=True, blank=True)
     # Reference to controller, when object is CPE
-    controller: ManagedObject = ForeignKey("self", blank=True, null=True, on_delete=CASCADE)
+    controller: ManagedObject | None = ForeignKey("self", blank=True, null=True, on_delete=CASCADE)
     # Stencils
     glyph = DocumentReferenceField(Glyph, null=True, blank=True)
     shape_overlay_glyph = DocumentReferenceField(Glyph, null=True, blank=True)
@@ -464,9 +464,13 @@ class ManagedObject(
     shape_title_template = CharField(max_length=256, blank=True, null=True)
     time_pattern = ForeignKey(TimePattern, null=True, blank=True, on_delete=SET_NULL)
     # Config processing handlers
-    config_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
-    config_diff_filter_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
-    config_validation_handler: Handler = DocumentReferenceField(Handler, null=True, blank=True)
+    config_filter_handler: Handler | None = DocumentReferenceField(Handler, null=True, blank=True)
+    config_diff_filter_handler: Handler | None = DocumentReferenceField(
+        Handler, null=True, blank=True
+    )
+    config_validation_handler: Handler | None = DocumentReferenceField(
+        Handler, null=True, blank=True
+    )
     max_scripts = IntegerField(null=True, blank=True, help_text="Concurrent script session limits")
     # Latitude and longitude, copied from container
     x = FloatField(null=True, blank=True)
@@ -484,7 +488,7 @@ class ManagedObject(
         default=list,
     )
     # Object id in remote system
-    remote_id: str = CharField(max_length=64, null=True, blank=True)
+    remote_id: str | None = CharField(max_length=64, null=True, blank=True)
     # Object alarms can be escalated
     escalation_policy = CharField(
         max_length=1,
@@ -542,7 +546,7 @@ class ManagedObject(
     )
     periodic_discovery_telemetry_sample = IntegerField(default=0)
     # TT system for this object
-    tt_system: TTSystem = DocumentReferenceField(TTSystem, null=True, blank=True)
+    tt_system: TTSystem | None = DocumentReferenceField(TTSystem, null=True, blank=True)
     # TT system queue for this object
     tt_queue = CharField(max_length=64, null=True, blank=True)
     # Object id in tt system
@@ -681,11 +685,13 @@ class ManagedObject(
     )
     static_client_groups = ObjectIDArrayField(db_index=True, blank=True, null=True, default=list)
     effective_client_groups = ObjectIDArrayField(db_index=True, blank=True, null=True, default=list)
-    labels: list[str] = ArrayField(CharField(max_length=250), blank=True, null=True, default=list)
-    effective_labels: list[str] = ArrayField(
+    labels: list[str] | None = ArrayField(
         CharField(max_length=250), blank=True, null=True, default=list
     )
-    caps: list[dict[str, Any]] = PydanticField(
+    effective_labels: list[str] | None = ArrayField(
+        CharField(max_length=250), blank=True, null=True, default=list
+    )
+    caps: list[dict[str, Any]] | None = PydanticField(
         schema=CapsItems,
         blank=True,
         null=True,
@@ -715,7 +721,7 @@ class ManagedObject(
         # ? Internal validation not worked with JSON Field
         # validators=[match_rules_validate],
     )
-    diagnostics: dict[str, DiagnosticValue] = PydanticField(
+    diagnostics: dict[str, DiagnosticValue] | None = PydanticField(
         schema=DiagnosticItems,
         blank=True,
         null=True,
@@ -2363,7 +2369,7 @@ class ManagedObject(
                 "name": self.administrative_domain.name,
                 "description": self.administrative_domain.description,
             },
-            "labels": Label.build_expose_labels(self.labels, "expose_datastream"),
+            "labels": Label.build_expose_labels(self.labels or [], "expose_datastream"),
             "profile": {"id": str(self.profile.id), "name": self.profile.name},
             "object_profile": {"id": str(self.object_profile.id), "name": self.object_profile.name},
             "remote_mappings": [],
@@ -2562,8 +2568,8 @@ class ManagedObject(
             "addresses": [mo.address],
             "mapping_refs": refs,
             "fm_pool": mo.get_effective_fm_pool().name,
-            "labels": sorted(mo.effective_labels),
-            "exposed_labels": Label.build_expose_labels(mo.effective_labels, "expose_metric"),
+            "labels": sorted(mo.effective_labels or []),
+            "exposed_labels": Label.build_expose_labels(mo.effective_labels or [], "expose_metric"),
             "discovery_interval": mo.get_metric_discovery_interval(),
             "composed_metrics": [
                 mc.metric_type.field_name
@@ -2699,7 +2705,7 @@ class ManagedObject(
             MessageMeta.ADM_DOMAIN: str(self.administrative_domain.id),
             MessageMeta.PROFILE: get_subscription_id(self.object_profile),
             MessageMeta.GROUPS: list(self.effective_service_groups),
-            MessageMeta.LABELS: list(self.effective_labels),
+            MessageMeta.LABELS: list(self.effective_labels or []),
             MessageMeta.REMOTE_SYSTEMS: [
                 str(m.remote_system.id) for m in self.iter_remote_mappings()
             ],
@@ -2957,7 +2963,7 @@ class ManagedObject(
         r = {
             "name": self.name,
             "description": self.description,
-            "labels": list(self.effective_labels),
+            "labels": list(self.effective_labels or []),
             "service_groups": list(self.effective_service_groups),
             "remote_system": str(self.remote_system.id) if self.remote_system else None,
             "state": str(state.id),

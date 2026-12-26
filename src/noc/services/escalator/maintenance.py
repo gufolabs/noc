@@ -72,8 +72,15 @@ def start_maintenance(maintenance_id) -> None:
         metrics["maintenance_tt_fail"] += 1
     logger.info("[%s] TT %s created", maintenance_id, r.document)
     if r.document and not m.escalation_tt:
-        m.escalation_tt = f"{m.escalate_managed_object.tt_system.name}:{r.document}"
-        m.save()
+        tt_system = m.escalate_managed_object.tt_system
+        if tt_system:
+            m.escalation_tt = f"{tt_system.name}:{r.document}"
+            m.save()
+        else:
+            logger.warning(
+                "[%s] Managed object has no TT system, cannot store escalation TT",
+                maintenance_id,
+            )
     metrics["maintenance_tt_create"] += 1
 
 

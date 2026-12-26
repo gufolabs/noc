@@ -688,7 +688,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     # Limits
     snmp_rate_limit = models.IntegerField(default=0)
     metrics_default_interval = models.IntegerField(default=300, validators=[MinValueValidator(0)])
-    metrics: list[ModelMetricConfigItem] = PydanticField(
+    metrics: list[ModelMetricConfigItem] | None = PydanticField(
         schema=MetricConfigItems,
         blank=True,
         null=True,
@@ -706,7 +706,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         choices=[("D", "Disable"), ("R", "By Rule")],
         default="R",
     )
-    match_rules: list[MatchRule] = PydanticField(
+    match_rules: list[MatchRule] | None = PydanticField(
         schema=MatchRules,
         blank=True,
         null=True,
@@ -1081,7 +1081,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         opr = ManagedObjectProfile.get_by_id(p_id)
         if not opr:
             return r
-        for m in opr.metrics:
+        for m in opr.metrics or []:
             mt_id = m.get("metric_type")
             if not mt_id:
                 continue
@@ -1094,7 +1094,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         return r
 
     def get_metric_discovery_interval(self) -> int:
-        r = [m.get("interval") or self.metrics_default_interval for m in self.metrics]
+        r = [m.get("interval") or self.metrics_default_interval for m in self.metrics or []]
         return min(r) if r else self.metrics_default_interval
 
     @cachetools.cachedmethod(
@@ -1105,7 +1105,7 @@ class ManagedObjectProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     def get_matcher(self) -> Callable:
         """"""
         expr = []
-        for mr in self.match_rules:
+        for mr in self.match_rules or []:
             mr = MatchRule.model_validate(mr)
             expr.append(mr.get_match_expr())
         if len(expr) == 1:

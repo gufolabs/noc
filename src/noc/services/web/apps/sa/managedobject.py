@@ -294,7 +294,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             "row_class": o.object_profile.get_css_class() or "" if o.object_profile else "",
             "link_count": len(o.links),
             "labels": sorted(
-                [self.format_label(ll) for ll in Label.from_names(o.labels)],
+                [self.format_label(ll) for ll in Label.from_names(o.labels or [])],
                 key=lambda x: x["display_order"],
             ),
             # "row_class": ""

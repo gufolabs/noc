@@ -1386,7 +1386,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         yield instance.alarm_class.labels
         if instance.managed_object:
             yield Label.build_expose_labels(
-                instance.managed_object.effective_labels, "expose_alarm"
+                instance.managed_object.effective_labels or [], "expose_alarm"
             )
 
     @classmethod
