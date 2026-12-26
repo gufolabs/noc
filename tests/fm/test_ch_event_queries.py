@@ -19,6 +19,7 @@ from django.http import HttpRequest
 # NOC modules
 from noc.config import config
 from noc.core.clickhouse.connect import ClickhouseClient, connection
+from noc.core.clickhouse.error import ClickhouseError
 from noc.models.eventclass import EventClass
 from noc.models.mib import MIB
 
@@ -132,34 +133,31 @@ def test_report_classification_quality(ch: ClickhouseClient, database: Any, monk
     # NOC modules
     import noc.services.web.apps.fm.reportclassificationquality as rcq
 
-    unknown = EventClass.objects.create(name="Unknown | Test Quality", action="L")
-    try:
-        known = EventClass.objects.exclude(name__startswith="Unknown | ").first()
-        assert known, "No non-unknown event class in test data"
-        now = dt.datetime.now().replace(microsecond=0)
-        outside_window = now - dt.timedelta(days=31)
-        _insert_rows(
-            ch,
-            "raw_events",
-            [
-                # Unknown class — not classified
-                {"ts": _ts(now), "event_class": str(unknown.bi_id)},
-                {"ts": _ts(now), "event_class": str(unknown.bi_id)},
-                # Known class — classified
-                {"ts": _ts(now), "event_class": str(known.bi_id)},
-                {"ts": _ts(now), "event_class": str(known.bi_id)},
-                # Unresolved (0) — counted as classified by the report
-                {"ts": _ts(now), "event_class": "0"},
-                # Outside the 30-day window — not counted at all
-                {"ts": _ts(outside_window), "event_class": str(unknown.bi_id)},
-            ],
-        )
-        monkeypatch.setattr(rcq, "connection", lambda: ch)
-        report = rcq.ReportClassificationQuality(site=SimpleNamespace(reports=[])).get_data(
-            HttpRequest()
-        )
-    finally:
-        unknown.delete()
+    unknown = EventClass.objects.get(name="Unknown | SNMP Trap")
+    known = EventClass.objects.exclude(name__startswith="Unknown | ").first()
+    assert known, "No non-unknown event class in test data"
+    now = dt.datetime.now().replace(microsecond=0)
+    outside_window = now - dt.timedelta(days=31)
+    _insert_rows(
+        ch,
+        "raw_events",
+        [
+            # Unknown class — not classified
+            {"ts": _ts(now), "event_class": str(unknown.bi_id)},
+            {"ts": _ts(now), "event_class": str(unknown.bi_id)},
+            # Known class — classified
+            {"ts": _ts(now), "event_class": str(known.bi_id)},
+            {"ts": _ts(now), "event_class": str(known.bi_id)},
+            # Unresolved (0) — counted as classified by the report
+            {"ts": _ts(now), "event_class": "0"},
+            # Outside the 30-day window — not counted at all
+            {"ts": _ts(outside_window), "event_class": str(unknown.bi_id)},
+        ],
+    )
+    monkeypatch.setattr(rcq, "connection", lambda: ch)
+    report = rcq.ReportClassificationQuality(site=SimpleNamespace(reports=[])).get_data(
+        HttpRequest()
+    )
     row = report.sections[1].data[0]
     assert row[0] == "Events (30 days)"
     assert row[1] == 3  # classified
@@ -175,6 +173,11 @@ def test_report_missed_mibs(ch: ClickhouseClient, database: Any, monkeypatch) ->
     # NOC modules
     import noc.services.web.apps.fm.reportmissedmibs as rmm
 
+    # The report uses mapGet(), which the test ClickHouse may lack
+    try:
+        ch.execute("SELECT mapGet(map('a', 'b'), 'a')")
+    except ClickhouseError:
+        pytest.skip("ClickHouse lacks the mapGet function")
     trap_class = EventClass.objects.get(name="Unknown | SNMP Trap")
     # The MIBs are synced by the database fixture; sysDescr must resolve
     assert MIB.get_name("1.3.6.1.2.1.1") != "1.3.6.1.2.1.1"
