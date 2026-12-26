@@ -31,6 +31,7 @@ from noc.models.useraccess import UserAccess
 
 # from pymongo import ReadPreference
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 
 def get_column_width(name):
@@ -150,8 +151,9 @@ class ReportAlarmCommentsApplication(ExtApplication):
                 administrative_domain = [int(administrative_domain)]
                 ads = AdministrativeDomain.get_nested_ids(administrative_domain[0])
 
-        if not request.user.is_superuser:
-            user_ads = UserAccess.get_domains(request.user)
+        user = logged_user(request)
+        if not user.is_superuser:
+            user_ads = UserAccess.get_domains(user)
             if administrative_domain and ads:
                 if administrative_domain[0] not in user_ads:
                     ads = list(set(ads) & set(user_ads))

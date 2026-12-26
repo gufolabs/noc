@@ -43,6 +43,7 @@ from noc.models.mapsettings import MapSettings
 from noc.models.networksegment import NetworkSegment
 from noc.models.resourcegroup import ResourceGroup
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 tags_lock = threading.RLock()
 
@@ -90,7 +91,7 @@ class MapApplication(ExtApplication):
         data = self.deserialize(request.body)
         data["id"] = gen_id
         data["gen_type"] = gen_type
-        MapSettings.load_json(data, request.user.username)
+        MapSettings.load_json(data, logged_user(request).username)
         return {"status": True}
 
     @api.delete(r"^(?P<gen_type>\w+)/(?P<gen_id>[0-9a-f]{24}|\d+)/data/$", access="write")

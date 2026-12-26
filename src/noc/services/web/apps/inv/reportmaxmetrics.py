@@ -33,6 +33,7 @@ from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
 from noc.services.web.base.reportdatasources.report_container import ReportContainerData
 from noc.services.web.base.reportdatasources.report_metrics import ReportInterfaceMetrics
+from noc.services.web.base.user import logged_user
 
 
 def get_column_width(name):
@@ -249,8 +250,9 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
 
         # Load managed objects
         mos = ManagedObject.objects.filter(is_managed=True)
-        if not request.user.is_superuser:
-            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(request.user))
+        user = logged_user(request)
+        if not user.is_superuser:
+            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(user))
         if resource_group:
             resource_group = ResourceGroup.get_by_id(resource_group)
             mos = mos.filter(

@@ -54,6 +54,7 @@ from noc.models.user import User
 from noc.models.useraccess import UserAccess
 from noc.services.web.apps.fm.eventrecord import EventRecord
 from noc.services.web.base.extapplication import ExtApplication, api, view
+from noc.services.web.base.user import logged_user
 
 SQL_EVENTS = f"""select
     e.event_id, e.ts,
@@ -418,10 +419,11 @@ class AlarmApplication(ExtApplication):
             msg = "Invalid status"
             raise Exception(msg)
         model = self.model_map[status]
-        if request.user.is_superuser:
+        user = logged_user(request)
+        if user.is_superuser:
             return model.objects.filter().read_preference(ReadPreference.SECONDARY_PREFERRED).all()
         return model.objects.filter(
-            adm_path__in=UserAccess.get_domains(request.user),
+            adm_path__in=UserAccess.get_domains(user),
         ).read_preference(ReadPreference.SECONDARY_PREFERRED)
 
     # Both methods are really used
@@ -633,7 +635,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if not alarm:
             self.response_not_found()
-        alarm.log_message(msg, source=request.user.username)
+        alarm.log_message(msg, source=logged_user(request).username)
         return True
 
     @api.post(
@@ -650,7 +652,7 @@ class AlarmApplication(ExtApplication):
         if not alarms:
             self.response_not_found()
         for alarm in alarms:
-            alarm.log_message(msg, source=request.user.username)
+            alarm.log_message(msg, source=logged_user(request).username)
         return True
 
     @api.post(
@@ -737,7 +739,8 @@ class AlarmApplication(ExtApplication):
             return {"status": False, "error": "Deny clear alarm by user"}
         if alarm.status == "A":
             # Send clear signal to the correlator
-            alarm.register_clear(f"Cleared by user: {request.user.username}", user=request.user)
+            user = logged_user(request)
+            alarm.register_clear(f"Cleared by user: {user.username}", user=user)
         return True
 
     @api.post(
@@ -852,6 +855,7 @@ class AlarmApplication(ExtApplication):
         alarms = list(ActiveAlarm.objects.filter(id__in=ids))
         if not alarms:
             return self.response_not_found()
+        user = logged_user(request)
         for alarm in alarms:
             if alarm.alarm_class.is_ephemeral:
                 # Ephemeral alarm has not escalated
@@ -859,17 +863,17 @@ class AlarmApplication(ExtApplication):
             if alarm.escalation_tt:
                 alarm.log_message(
                     f"Already escalated with TT #{alarm.escalation_tt}",
-                    source=request.user.username,
+                    source=user.username,
                 )
             elif alarm.root:
                 alarm.log_message(
                     "Alarm is not root cause, skipping escalation",
-                    source=request.user.username,
+                    source=user.username,
                 )
             else:
                 alarm.log_message(
-                    f"Alarm has been escalated by {request.user.username}",
-                    source=request.user.username,
+                    f"Alarm has been escalated by {user.username}",
+                    source=user.username,
                 )
                 AlarmEscalation.watch_escalations(alarm, force=True)
         return {"status": True}

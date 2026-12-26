@@ -25,6 +25,7 @@ from noc.models.user import User
 from .access import HasPerm, PermitLogged
 from .api import api, view
 from .application import Application
+from .user import logged_user
 
 __all__ = ["ExtApplication", "api", "view"]
 
@@ -323,7 +324,7 @@ class ExtApplication(Application):
         Set/reset favorite app status
         """
         v = action == "set"
-        fv = Favorites.objects.filter(user=request.user.id, app=self.app_id).first()
+        fv = Favorites.objects.filter(user=logged_user(request).id, app=self.app_id).first()
         if fv:
             if fv.favorite_app != v:
                 fv.favorite_app = v
@@ -347,7 +348,7 @@ class ExtApplication(Application):
     @api.get(r"^futures/(?P<f_id>[0-9a-f]{24})/$", access="launch")
     def api_future_status(self, request: HttpRequest, f_id):
         op = self.get_object_or_404(
-            SlowOp, id=f_id, app_id=self.get_app_id(), user=request.user.username
+            SlowOp, id=f_id, app_id=self.get_app_id(), user=logged_user(request).username
         )
         if op.is_ready():
             # Note: the slow operation will be purged by TTL index

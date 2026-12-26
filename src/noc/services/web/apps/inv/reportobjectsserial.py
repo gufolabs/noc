@@ -20,6 +20,7 @@ from noc.models.useraccess import UserAccess
 from noc.models.vendor import Vendor
 from noc.services.web.base.reportdatasources.report_objectattributes import ReportObjectAttributes
 from noc.services.web.base.simplereport import SimpleReport
+from noc.services.web.base.user import logged_user
 
 
 class ReportFilterApplication(SimpleReport):
@@ -38,9 +39,9 @@ class ReportFilterApplication(SimpleReport):
 
     def get_data(self, request: HttpRequest, resource_group=None):
         qs = ManagedObject.objects
-        if not request.user.is_superuser:
+        if not logged_user(request).is_superuser:
             qs = ManagedObject.objects.filter(
-                administrative_domain__in=UserAccess.get_domains(request.user)
+                administrative_domain__in=UserAccess.get_domains(logged_user(request))
             )
 
         # Get all managed objects by Group

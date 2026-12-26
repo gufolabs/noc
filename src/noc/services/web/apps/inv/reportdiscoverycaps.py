@@ -17,6 +17,7 @@ from noc.models.managedobjectprofile import ManagedObjectProfile
 from noc.models.pool import Pool
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SimpleReport
+from noc.services.web.base.user import logged_user
 
 
 class ReportDiscoveryCapsApplication(SimpleReport):
@@ -48,11 +49,11 @@ class ReportDiscoveryCapsApplication(SimpleReport):
             pool = Pool.get_by_name("default")
         # Get all managed objects
         mos = ManagedObject.objects.filter(is_managed=True, pool=pool)
-        if not request.user.is_superuser:
+        if not logged_user(request).is_superuser:
             mos = ManagedObject.objects.filter(
                 is_managed=True,
                 pool=pool,
-                administrative_domain__in=UserAccess.get_domains(request.user),
+                administrative_domain__in=UserAccess.get_domains(logged_user(request)),
             )
         if obj_profile:
             mos = mos.filter(object_profile=obj_profile)

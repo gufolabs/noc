@@ -37,6 +37,7 @@ from noc.models.endpoint import Endpoint as DBEndpoint
 from noc.models.favorites import Favorites
 from noc.models.job import Job
 from noc.models.object import Object
+from noc.services.web.base.user import logged_user
 
 from .base import InvPlugin
 
@@ -134,7 +135,7 @@ class ChannelPlugin(InvPlugin):
             if doc.get("is_root"):
                 root_endpoints.add(doc["resource"])
         # Get favorites
-        f = Favorites.objects.filter(user=request.user.id, app="inv.channel").first()
+        f = Favorites.objects.filter(user=logged_user(request).id, app="inv.channel").first()
         fav_items = set(f.favorites) if f else set()
         # Format result
         r = [q(i) for i in Channel.objects.filter(id__in=items)]

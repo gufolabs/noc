@@ -21,6 +21,7 @@ from noc.models.pool import Pool
 from noc.models.profile import Profile
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import SimpleReport
+from noc.services.web.base.user import logged_user
 
 
 class ReportDiscoveryTopologyProblemApplication(SimpleReport):
@@ -59,8 +60,8 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
         problems = {}  # id -> problem
 
         mos = ManagedObject.objects.filter(is_managed=True, pool=pool)
-        if not request.user.is_superuser:
-            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(request.user))
+        if not logged_user(request).is_superuser:
+            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(logged_user(request)))
         if obj_profile:
             # Get all managed objects
             mos = mos.filter(object_profile=obj_profile)

@@ -20,6 +20,7 @@ from noc.models.archivedalarm import ArchivedAlarm
 from noc.models.managedobject import ManagedObject
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport
+from noc.services.web.base.user import logged_user
 
 
 class ReportForm(forms.Form):
@@ -64,8 +65,9 @@ class ReportEscalationsApplication(SimpleReport):
                 t1 = dt.datetime.strptime(to_date, self.ISO_DATE_MASK) + dt.timedelta(days=1)
             q = {"timestamp": {"$gte": t0, "$lte": t1}}
         q["escalation_tt"] = {"$exists": True}
-        if not request.user.is_superuser:
-            q["adm_path"] = {"$in": UserAccess.get_domains(request.user)}
+        user = logged_user(request)
+        if not user.is_superuser:
+            q["adm_path"] = {"$in": UserAccess.get_domains(user)}
         data = []
         for ac in (ActiveAlarm, ArchivedAlarm):
             for d in ac._get_collection().find(q):

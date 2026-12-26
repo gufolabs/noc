@@ -15,6 +15,7 @@ from noc.models.notificationgroup import USER_NOTIFICATION_METHOD_CHOICES, Notif
 from noc.models.timepattern import TimePattern
 from noc.models.usercontact import UserContact
 from noc.services.web.base.extapplication import ExtApplication, PermitLogged, api
+from noc.services.web.base.user import logged_user
 
 
 class UserProfileApplication(ExtApplication):
@@ -27,7 +28,7 @@ class UserProfileApplication(ExtApplication):
 
     @api.get("^$", access=PermitLogged())
     def api_get(self, request: HttpRequest):
-        user = request.user
+        user = logged_user(request)
         contacts = [
             {
                 "time_pattern": c.time_pattern.id,

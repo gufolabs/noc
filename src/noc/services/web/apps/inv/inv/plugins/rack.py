@@ -13,6 +13,7 @@ from noc.core.adapters.base import IntParameter, ObjectIdParameter
 from noc.core.facade.rack import get_svg_for_rack
 from noc.core.facade.response import svg_response
 from noc.models.object import Object
+from noc.services.web.base.user import logged_user
 
 from .base import InvPlugin
 
@@ -77,13 +78,14 @@ class RackPlugin(InvPlugin):
         co = self.app.get_object_or_404(Object, id=cid)
         if co.parent.id != o.id:
             return self.app.response_not_found()
+        user = logged_user(request)
         if position_front:
             co.set_data("rackmount", "position", position_front)
             co.set_data("rackmount", "side", "f")
             co.save()
             co.log(
                 f"Set rack position to front #{int(position_front)}",
-                user=request.user.username,
+                user=user.username,
                 system="WEB",
                 op="CHANGE",
             )
@@ -93,7 +95,7 @@ class RackPlugin(InvPlugin):
             co.save()
             co.log(
                 f"Set rack position to rear #{int(position_rear)}",
-                user=request.user.username,
+                user=user.username,
                 system="WEB",
                 op="CHANGE",
             )
@@ -101,7 +103,7 @@ class RackPlugin(InvPlugin):
             co.reset_data("rackmount", "position")
             co.reset_data("rackmount", "side")
             co.save()
-            co.log("Reset rack position", user=request.user.username, system="WEB", op="CHANGE")
+            co.log("Reset rack position", user=user.username, system="WEB", op="CHANGE")
         if shift < 0 or shift > 2:
             shift = 0
         if co.get_data("rackmount", "shift") != shift:
@@ -109,7 +111,7 @@ class RackPlugin(InvPlugin):
             co.save()
             co.log(
                 f"Set position shift to {int(shift)} holes",
-                user=request.user.username,
+                user=user.username,
                 system="WEB",
                 op="CHANGE",
             )

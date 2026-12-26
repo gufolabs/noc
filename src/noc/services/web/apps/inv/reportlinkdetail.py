@@ -30,6 +30,7 @@ from noc.models.pool import Pool
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 logger = logging.getLogger(__name__)
 
@@ -233,8 +234,8 @@ class ReportLinkDetailApplication(ExtApplication):
             mos = ManagedObject.objects.filter(is_managed=is_managed)
         if pool:
             mos = mos.filter(pool=pool)
-        if not request.user.is_superuser:
-            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(request.user))
+        if not logged_user(request).is_superuser:
+            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(logged_user(request)))
         if administrative_domain:
             ads = AdministrativeDomain.get_nested_ids(int(administrative_domain))
             mos = mos.filter(administrative_domain__in=ads)

@@ -13,6 +13,7 @@ from noc.core.adapters.base import StringParameter
 from noc.models.apitoken import APIToken
 from noc.services.web.base.access import PermitLogged
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 
 class APITokenApplication(ExtApplication):
@@ -22,7 +23,7 @@ class APITokenApplication(ExtApplication):
 
     @api.get("^(?P<type>[^/]+)/$", access=PermitLogged())
     def api_get_token(self, request: HttpRequest, type):
-        token = APIToken.objects.filter(type=type, user=request.user.id).first()
+        token = APIToken.objects.filter(type=type, user=logged_user(request).id).first()
         if token:
             return {"type": token.type, "token": token.token}
         self.response_not_found()
@@ -30,5 +31,5 @@ class APITokenApplication(ExtApplication):
     @api.post("^(?P<type>[^/]+)/$", access=PermitLogged(), validate={"token": StringParameter()})
     def api_set_token(self, request: HttpRequest, type, token=None) -> None:
         APIToken._get_collection().update_many(
-            {"type": type, "user": request.user.id}, {"$set": {"token": token}}, upsert=True
+            {"type": type, "user": logged_user(request).id}, {"$set": {"token": token}}, upsert=True
         )
