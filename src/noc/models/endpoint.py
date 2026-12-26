@@ -71,18 +71,18 @@ class Endpoint(ModelIdMixin, Document):
         """
         Calculate root_resource field.
         """
-        if document.resource.count(":") == 1:
-            document.root_resource = document.resource
-        else:
-            parts = document.resource.split(":", 2)
-            document.root_resource = f"{parts[0]}:{parts[1]}"
+        if not document.resource:
+            document.root_resource = None
+            return
+        parts = document.resource.split(":", 2)
+        document.root_resource = f"{parts[0]}:{parts[1]}" if len(parts) > 1 else document.resource
 
     def on_delete(self) -> None:
         """Clean up endpoint."""
         # NOC modules
         from noc.core.techdomain.profile.channel import ProfileChannelController
 
-        if not self.channel.controller or not self.resource.startswith("o:"):
+        if not (self.resource or "").startswith("o:") or not self.channel.controller:
             return  # Not managed
         # Resolve object
         obj, _ = from_resource(self.resource)

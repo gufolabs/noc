@@ -179,6 +179,8 @@ class Command(BaseCommand):
         *args,
         **kwargs,
     ) -> None:
+        if not f_input:
+            self.die("--input option is required")
         svc = get_service()
         cdag = self.from_config_paths(config)
         probes = {n.node_id: n for n in cdag.nodes.values() if n.name == "probe"}
