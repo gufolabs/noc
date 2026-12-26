@@ -74,4 +74,5 @@ class DocumentByIdMixin(ByIdMixin):
         Returns:
             Document instance with the given id, or None if not found.
         """
-        return cls.objects.filter(id=oid).first()  # noqa: PGH003
+        # The concrete Document subclass provides the objects manager
+        return cls.objects.filter(id=oid).first()  # noqa: PGH003 # ty: ignore[missing-attribute]
