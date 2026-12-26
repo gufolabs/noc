@@ -25,6 +25,17 @@ _DocT = TypeVar("_DocT")
 _ModelT = TypeVar("_ModelT", bound=models.Model)
 _ValT = TypeVar("_ValT")
 
+#
+# Scalar/array fields (CIDR, INET, MAC, CharField24, InetArray, Tags,
+# ObjectIDArray, Binary, Pickled, AutoCompleteTags) keep the read (get)
+# type non-nullable even when null=True: the null=True overload accepts
+# `| None` on write but omits it on read. This intentionally deviates
+# from django-stubs (`X | None` on read) to avoid exposing `None` at
+# every use site; aligning the read type is a follow-up. The reference
+# fields below (DocumentReferenceField, CachedForeignKey, PydanticField)
+# are null-aware on both positions.
+#
+
 class CIDRField(Field[_FieldST_contra, _FieldGT_co]):
     @overload
     def __init__(
@@ -128,8 +139,7 @@ class TagsField(Field[_FieldST_contra, _FieldGT_co]):
     def from_db_value(self, value: Any, expression: Any, connection: Any) -> Any: ...
     def get_db_prep_value(self, value: Any, connection: Any, prepared: bool = False) -> Any: ...
 
-class TagsContainsLookup(models.Lookup):
-    def as_sql(self, compiler: Any, connection: Any) -> tuple[str, tuple[str | int, ...]]: ...
+class TagsContainsLookup(models.Lookup): ...
 
 class DocumentReferenceDescriptor[DocT]:
     field: Any
