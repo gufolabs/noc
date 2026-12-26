@@ -13,7 +13,6 @@ from typing import Any
 
 # Third-party modules
 import orjson
-from bson import ObjectId
 
 # NOC modules
 from noc.core.fm.enum import EventSource
@@ -30,7 +29,7 @@ def _make_check(alarms: list[dict[str, Any]]) -> tuple[Any, list[bytes]]:
     check: Any = object.__new__(AlarmsCheck)
     published: list[bytes] = []
     mo = SimpleNamespace(
-        id=ObjectId(),
+        id=12345,
         name="device-1",
         address="10.0.0.1",
         pool=SimpleNamespace(name="default"),

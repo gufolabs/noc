@@ -53,7 +53,7 @@ def _ts(value: dt.datetime) -> str:
 
 def _insert_rows(ch: ClickhouseClient, table: str, rows: list[dict[str, str]]) -> None:
     """
-    Insert rows into a CH table.
+    Insert rows into a raw CH table (the plain name is a view over it).
 
     Columns are discovered from system.columns; a column not supplied in
     the row dict is filled with its type zero literal. Values are raw
@@ -79,14 +79,14 @@ def ch(database: Any) -> Iterator[ClickhouseClient]:
     RW ClickHouse client with fresh events/disposelog tables.
 
     This module is the only ClickHouse writer in the test suite, so
-    truncating the tables for the module scope is safe.
+    truncating the raw tables for the module scope is safe.
     """
     client = connection(read_only=False)
     for table in TABLES:
-        client.execute(f"TRUNCATE TABLE {table}")
+        client.execute(f"TRUNCATE TABLE raw_{table}")
     yield client
     for table in TABLES:
-        client.execute(f"TRUNCATE TABLE {table}")
+        client.execute(f"TRUNCATE TABLE raw_{table}")
 
 
 def test_alarm_list_event_count(ch: ClickhouseClient) -> None:
@@ -98,7 +98,7 @@ def test_alarm_list_event_count(ch: ClickhouseClient) -> None:
     outside_window = now - dt.timedelta(days=31)
     _insert_rows(
         ch,
-        "disposelog",
+        "raw_disposelog",
         [
             # Inside the 30-day window
             {"ts": _ts(now), "event_id": "'ev-1'", "alarm_id": "'test-alarm-1'"},
@@ -140,7 +140,7 @@ def test_report_classification_quality(ch: ClickhouseClient, database: Any, monk
         outside_window = now - dt.timedelta(days=31)
         _insert_rows(
             ch,
-            "events",
+            "raw_events",
             [
                 # Unknown class — not classified
                 {"ts": _ts(now), "event_class": str(unknown.bi_id)},
@@ -182,7 +182,7 @@ def test_report_missed_mibs(ch: ClickhouseClient, database: Any, monkeypatch) ->
     outside_window = now - dt.timedelta(days=31)
     _insert_rows(
         ch,
-        "events",
+        "raw_events",
         [
             # Registered MIB node — filtered out by the report
             {
