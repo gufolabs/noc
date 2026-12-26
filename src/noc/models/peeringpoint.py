@@ -43,13 +43,13 @@ class PeeringPoint(ModelIdMixin, ModelByIdMixin, NOCModel):
     # @todo: Replace with managed object
     hostname = models.CharField(max_length=64, unique=True)
     location = models.CharField(max_length=64, blank=True, null=True)
-    local_as: AS = models.ForeignKey(AS, on_delete=models.CASCADE)
+    local_as = models.ForeignKey(AS, on_delete=models.CASCADE)
     router_id = models.GenericIPAddressField(unique=True, protocol="IPv4")
     # @todo: Replace with managed object
     profile: Profile = DocumentReferenceField(Profile, null=False, blank=False)
     communities = models.CharField(max_length=128, blank=True, null=True)
     enable_prefix_list_provisioning = models.BooleanField(default=False)
-    prefix_list_notification_group: NotificationGroup | None = models.ForeignKey(
+    prefix_list_notification_group = models.ForeignKey(
         NotificationGroup,
         null=True,
         blank=True,

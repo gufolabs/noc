@@ -48,7 +48,7 @@ class DNSZoneRecord(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     _model_id = "dns.DNSZoneRecord"
     enable_setting: ClassVar[str | None] = "enable_dnszonerecord"
 
-    zone: DNSZone = models.ForeignKey(DNSZone, on_delete=models.CASCADE)
+    zone = models.ForeignKey(DNSZone, on_delete=models.CASCADE)
     name = models.CharField(max_length=64, blank=True, null=True)
     ttl = models.IntegerField(null=True, blank=True)
     type = models.CharField(max_length=16)

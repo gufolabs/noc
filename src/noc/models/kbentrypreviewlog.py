@@ -33,6 +33,6 @@ class KBEntryPreviewLog(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     _model_id = "kb.KBEntryPreviewLog"
 
-    kb_entry: KBEntry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
+    kb_entry = models.ForeignKey(KBEntry, on_delete=models.CASCADE)
     timestamp = models.DateTimeField(auto_now_add=True)
-    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)

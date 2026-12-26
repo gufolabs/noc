@@ -101,9 +101,7 @@ class ObjectNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
     _model_id = "sa.ObjectNotification"
 
     resource_group: ResourceGroup = DocumentReferenceField(ResourceGroup)
-    notification_group: NotificationGroup = models.ForeignKey(
-        NotificationGroup, on_delete=models.CASCADE
-    )
+    notification_group = models.ForeignKey(NotificationGroup, on_delete=models.CASCADE)
     # Events
     config_changed = models.BooleanField(default=False)
     alarm_risen = models.BooleanField(default=False)

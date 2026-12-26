@@ -73,7 +73,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     profile: ASProfile = DocumentReferenceField(
         ASProfile, null=False, blank=False, default=ASProfile.get_default_profile
     )
-    project: Project | None = models.ForeignKey(
+    project = models.ForeignKey(
         Project,
         null=True,
         blank=True,
@@ -82,9 +82,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     )
     # RPSL descr field
     description = models.TextField(null=True, blank=True)
-    organisation: Organisation | None = models.ForeignKey(
-        Organisation, null=True, blank=True, on_delete=models.CASCADE
-    )
+    organisation = models.ForeignKey(Organisation, null=True, blank=True, on_delete=models.CASCADE)
     administrative_contacts = models.ManyToManyField(
         Person,
         related_name="as_administrative_contacts",
@@ -117,7 +115,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     header_remarks = models.TextField(null=True, blank=True)
     # remarks: will be prepended automatically
     footer_remarks = models.TextField(null=True, blank=True)
-    rir: RIR | None = models.ForeignKey(RIR, null=True, blank=True, on_delete=models.CASCADE)
+    rir = models.ForeignKey(RIR, null=True, blank=True, on_delete=models.CASCADE)
     labels = ArrayField(models.CharField(max_length=250), blank=True, null=True, default=list)
     effective_labels = ArrayField(
         models.CharField(max_length=250), blank=True, null=True, default=list

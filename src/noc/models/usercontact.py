@@ -34,8 +34,8 @@ class UserContact(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     _model_id = "aaa.UserContact"
 
-    user: User = models.ForeignKey(User, on_delete=models.CASCADE)
-    time_pattern: TimePattern = models.ForeignKey(TimePattern, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    time_pattern = models.ForeignKey(TimePattern, on_delete=models.CASCADE)
     notification_method = models.CharField(max_length=16, choices=USER_NOTIFICATION_METHOD_CHOICES)
     params = models.CharField(max_length=256)
 

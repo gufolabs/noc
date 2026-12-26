@@ -43,7 +43,7 @@ class Maintainer(ModelIdMixin, ModelByIdMixin, NOCModel):
     maintainer = models.CharField(max_length=64, unique=True)
     description = models.CharField(max_length=64)
     password = models.CharField(max_length=64, null=True, blank=True)
-    rir: RIR = models.ForeignKey(RIR, on_delete=models.CASCADE)
+    rir = models.ForeignKey(RIR, on_delete=models.CASCADE)
     admins = models.ManyToManyField(Person, db_table="peer_maintainer_admins")
     extra = models.TextField(blank=True, null=True)
     rpsl = GridVCSField("rpsl_maintainer")

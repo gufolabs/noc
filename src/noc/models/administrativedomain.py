@@ -81,7 +81,7 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
     description = models.TextField(null=True, blank=True)
     default_pool: Pool | None = DocumentReferenceField(Pool, null=True, blank=True)
     # Biosegmentation settings
-    bioseg_floating_name_template: Template | None = models.ForeignKey(
+    bioseg_floating_name_template = models.ForeignKey(
         Template, null=True, blank=True, on_delete=models.CASCADE
     )
     bioseg_floating_parent_segment: NetworkSegment | None = DocumentReferenceField(

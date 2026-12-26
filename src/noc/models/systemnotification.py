@@ -32,7 +32,7 @@ class SystemNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
     _model_id = "main.SystemNotification"
 
     name = models.CharField(max_length=64, unique=True)
-    notification_group: NotificationGroup | None = models.ForeignKey(
+    notification_group = models.ForeignKey(
         NotificationGroup,
         null=True,
         blank=True,
