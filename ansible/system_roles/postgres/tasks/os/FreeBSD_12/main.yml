@@ -16,7 +16,6 @@
     state: present
   vars:
     packages:
-      - "py38-psycopg2"
       - 'postgresql{{ postgres_version|replace(".","") }}-contrib'
   tags:
     - requirements

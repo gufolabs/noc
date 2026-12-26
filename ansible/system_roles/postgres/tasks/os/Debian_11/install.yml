@@ -33,7 +33,6 @@
     packages:
       - postgresql-{{ postgres_version }}
       - postgresql-contrib-{{ postgres_version }}
-      # - python3-psycopg2
   environment:
     https_proxy: "{{ http_proxy }}"
     http_proxy: "{{ http_proxy }}"
