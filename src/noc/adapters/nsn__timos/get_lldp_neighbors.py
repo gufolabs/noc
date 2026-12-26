@@ -83,7 +83,7 @@ class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
         else:
-            match_obj = self.rx_remote_info.search(v)
+            match_obj = self.ensure_search(self.rx_remote_info, v)
             pri = match_obj.groupdict()
             pri["remote_capabilities"] = lldp_caps_to_bits(
                 pri["remote_capabilities"].split(),

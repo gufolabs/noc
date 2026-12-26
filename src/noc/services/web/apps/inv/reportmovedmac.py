@@ -27,6 +27,7 @@ from noc.core.adapters.base import BooleanParameter, StringParameter
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
 from noc.core.mac import MAC
+from noc.core.text import ensure_search
 from noc.models.administrativedomain import AdministrativeDomain
 from noc.models.interfaceprofile import InterfaceProfile
 from noc.models.macvendor import MACVendor
@@ -281,7 +282,8 @@ class ReportMovedMacApplication(ExtApplication):
             iface_from, iface_to, migrate = get_interface(ifaces)
             event_type = t("label-migrate")
             if (
-                rx_port_num.search(iface_from).group() == rx_port_num.search(iface_to).group()
+                ensure_search(rx_port_num, iface_from).group()
+                == ensure_search(rx_port_num, iface_to).group()
                 and iface_from != iface_to
             ):
                 event_type = t("label-migrate-device-changed")

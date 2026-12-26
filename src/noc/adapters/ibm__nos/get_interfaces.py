@@ -60,9 +60,9 @@ class Script(BaseGetInterfaces[IBMNOSProfile]):
                     with suppress(self.CLISyntaxError):
                         p = self.cli(f"show interface port {ifname}")
                     if p:
-                        match1 = self.rx_desc.search(p)
-                        match2 = self.rx_vlans.search(p)
-                        match3 = self.rx_a_stat.search(p)
+                        match1 = self.ensure_search(self.rx_desc, p)
+                        match2 = self.ensure_search(self.rx_vlans, p)
+                        match3 = self.ensure_search(self.rx_a_stat, p)
                         desc = match1.group("desc")
                         if tag == "y":
                             vlans2 = match2.group("vlans")

@@ -82,7 +82,7 @@ class Script(BaseGetLACPNeighbors[IskratelESCOMProfile]):
             _, system_id = kv["System ID"].split(None, 1)
             bundle = []
             for port in ports:
-                pi = self.rx_partner_info.search(port).groupdict()
+                pi = self.ensure_search(self.rx_partner_info, port).groupdict()
                 if not pi:
                     continue
                 pi = dict(pi)

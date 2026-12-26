@@ -29,5 +29,5 @@ class Script(BasePing[AlstecMSPUProfile]):
             cmd += " count 5"
         if size is not None:
             cmd += f" size {int(size)}"
-        match = self.rx_line.search(self.cli(cmd))
+        match = self.ensure_search(self.rx_line, self.cli(cmd))
         return match.groupdict()

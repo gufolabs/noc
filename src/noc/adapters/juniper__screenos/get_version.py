@@ -8,6 +8,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import JuniperScreenOSProfile
 
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[JuniperScreenOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("get system")
-        match = rx.search(v)
+        match = ensure_search(rx, v)
         return {
             "vendor": "Juniper",
             "platform": match.group("platform"),

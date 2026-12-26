@@ -20,7 +20,7 @@ class Script(BaseGetVersion[OSFreeBSDProfile]):
     rx_ver = re.compile(r"(?P<version>\S+)\s+(?P<platform>\S+)")
 
     def execute(self) -> GetVersion:
-        match = self.re_search(self.rx_ver, self.cli("uname -m -r"))
+        match = self.ensure_search(self.rx_ver, self.cli("uname -m -r"))
         return {
             "vendor": "FreeBSD",
             "platform": match.group("platform"),

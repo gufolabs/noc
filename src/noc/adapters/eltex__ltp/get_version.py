@@ -31,7 +31,7 @@ class Script(BaseGetVersion[EltexLTPProfile]):
 
     def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.35265.1.22.1.1.6.0")
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         platform = match.group("platform")
         version = match.group("version")
         hardware = self.snmp.get("1.3.6.1.4.1.35265.1.22.1.1.8.0")

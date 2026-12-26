@@ -29,7 +29,7 @@ class Script(BaseGetVersion[AlliedTelesisAT8000SProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         r = {
             "vendor": "Allied Telesis",
             "version": match.group("version"),
@@ -38,7 +38,7 @@ class Script(BaseGetVersion[AlliedTelesisAT8000SProfile]):
         if match.group("hardware"):
             r["attributes"]["HW version"] = match.group("hardware")
         v = self.cli("show system", cached=True)
-        match = self.re_search(self.rx_platform, v)
+        match = self.ensure_search(self.rx_platform, v)
         r["platform"] = match.group("platform")
         v = self.cli("show system id", cached=True)
         match = self.rx_serial.search(v)

@@ -35,7 +35,7 @@ class Script(BaseGetVersion[NAGSNReNOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         vendor = "NAG"
         return {
             "vendor": vendor,

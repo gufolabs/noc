@@ -10,7 +10,11 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
+from noc.core.adapters.get_spanning_tree import (
+    BaseGetSpanningTree,
+    GetSpanningTree,
+    StpMode,
+)
 
 from .profile import AngtelTopazProfile
 
@@ -57,10 +61,10 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
-            return {"mode": "None", "instances": []}
+            return {"mode": StpMode.NONE, "instances": []}
         match = self.rx_mode.search(v)
         if not match:
-            return {"mode": "None", "instances": []}
+            return {"mode": StpMode.NONE, "instances": []}
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         if mode == "MSTP":

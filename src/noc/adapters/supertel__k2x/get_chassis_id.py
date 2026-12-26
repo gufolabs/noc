@@ -25,6 +25,6 @@ class Script(BaseGetChassisID[SupertelK2XProfile]):
 
     def execute_cli(self, **kwargs):
         # Fallback to CLI
-        match = self.rx_mac.search(self.cli("show system", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show system", cached=True))
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

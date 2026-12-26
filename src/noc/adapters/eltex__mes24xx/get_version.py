@@ -50,7 +50,7 @@ class Script(BaseGetVersion[EltexMES24xxProfile]):
 
     def execute_cli(self, **kwargs) -> GetVersion:
         ver = self.cli("show system information", cached=True)
-        match = self.rx_version.search(ver)
+        match = self.ensure_search(self.rx_version, ver)
         return {
             "vendor": "Eltex",
             "platform": match.group("platform"),

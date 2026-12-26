@@ -24,7 +24,7 @@ class Script(BaseGetVersion[ArubaArubaOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Aruba",
             "platform": match.group("platform"),

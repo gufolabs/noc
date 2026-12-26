@@ -88,7 +88,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
         # Detect version
         if not version:
             v = self.cli("show version", cached=True)
-            match = self.re_search(self.rx_ver_35, v)
+            match = self.ensure_search(self.rx_ver_35, v)
             version = match.group("version")
         else:
             v = ""
@@ -169,12 +169,12 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
     def get_version_4xxx(self, v, version):
         if not v:
             v = self.cli("show version 1", cached=True)
-        match_sys = self.re_search(self.rx_sys_4, v)
+        match_sys = self.ensure_search(self.rx_sys_4, v)
         platform = match_sys.group("platform")
         if platform == "Switch":
             platform = "Unknown"
         if not version:
-            match_ver = self.re_search(self.rx_ver_4, v)
+            match_ver = self.ensure_search(self.rx_ver_4, v)
             version = match_ver.group("version")
         r = {"vendor": "EdgeCore", "platform": platform, "version": version, "attributes": {}}
         match = self.rx_boot_4.search(v)

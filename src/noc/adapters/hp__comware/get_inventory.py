@@ -41,8 +41,8 @@ class Script(BaseGetInventory[HPComwareProfile]):
                     type = "MODULE"
                 n = match.group("name")
                 if n.find(" ") != -1:
-                    descr = self.rx_name.search(n).group("name")
-                    part_no = self.rx_name.search(n).group("part_no")
+                    descr = self.ensure_search(self.rx_name, n).group("name")
+                    part_no = self.ensure_search(self.rx_name, n).group("part_no")
                 else:
                     descr = ""
                     part_no = n

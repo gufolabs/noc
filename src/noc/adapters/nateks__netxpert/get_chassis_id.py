@@ -21,5 +21,5 @@ class Script(BaseGetChassisID[NateksNetXpertProfile]):
     rx_mac = re.compile(r"MAC Address:\s*(?P<mac>\S+)", re.MULTILINE)
 
     def execute(self):
-        match = self.re_search(self.rx_mac, self.cli("sh ver\n"))
+        match = self.ensure_search(self.rx_mac, self.cli("sh ver\n"))
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

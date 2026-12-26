@@ -32,7 +32,7 @@ class Script(BasePing[f5BIGIPProfile]):
         cmd.append(address)
         cmd = " ".join(cmd)
         pr = self.cli(cmd)
-        match = self.re_search(self.rx_result, pr)
+        match = self.ensure_search(self.rx_result, pr)
         return {
             "success": match.group("success"),
             "count": match.group("count"),

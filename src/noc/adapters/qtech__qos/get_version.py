@@ -37,7 +37,7 @@ class Script(BaseGetVersion[QtechQOSProfile]):
 
     def execute(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
-        match = self.rx_ver.search(ver)
+        match = self.ensure_search(self.rx_ver, ver)
         return {
             "vendor": "Qtech",
             "platform": match.group("platform"),

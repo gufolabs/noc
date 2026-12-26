@@ -174,7 +174,7 @@ class Script(BaseGetInterfaces[CDataxPONProfile]):
                     ip_address = match.group("ip")
                     ip_mask = match.group("mask")
                     ip_address = f"{ip_address}/{IPv4.netmask_to_len(ip_mask)}"
-                    vlan_id = self.rx_vlanid.search(ifname).group("vlan_id")
+                    vlan_id = self.ensure_search(self.rx_vlanid, ifname).group("vlan_id")
                     iface = {
                         "name": ifname,
                         "type": "SVI",
@@ -196,7 +196,7 @@ class Script(BaseGetInterfaces[CDataxPONProfile]):
                     interfaces.append(iface)
                 for match in self.rx_vlanif2.finditer(v):
                     ifname = match.group("ifname")
-                    vlan_id = self.rx_vlanid.search(ifname).group("vlan_id")
+                    vlan_id = self.ensure_search(self.rx_vlanid, ifname).group("vlan_id")
                     iface = {
                         "name": ifname,
                         "type": "SVI",

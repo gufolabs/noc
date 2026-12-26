@@ -28,7 +28,7 @@ class Script(BaseGetVersion[NateksFlexGainProfile]):
     )
 
     def execute(self) -> GetVersion:
-        match = self.rx_ver.search(self.cli("show version"))
+        match = self.ensure_search(self.rx_ver, self.cli("show version"))
         return {
             "vendor": "Nateks",
             "platform": match.group("platform").strip(),

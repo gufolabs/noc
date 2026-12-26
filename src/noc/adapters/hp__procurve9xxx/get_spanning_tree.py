@@ -32,7 +32,7 @@ class Script(BaseGetSpanningTree[HPProCurve9xxxProfile]):
 
         detail = self.cli("show span detail")
         for E in cli_stp.split(sep)[1:]:
-            match = self.rx_glob_stp.search(E)
+            match = self.ensure_search(self.rx_glob_stp, E)
             interfaces = []
             for line in E.split("\n"):
                 if self.rx_port.match(line):
@@ -45,7 +45,7 @@ class Script(BaseGetSpanningTree[HPProCurve9xxxProfile]):
                     v = detail[pos:].split(dsep)[1]
                     p = v.find(f"Port {interface}")
                     if self.rx_dpi.search(v[p:]):
-                        dpi = self.rx_dpi.search(v[p:]).group("dpi")
+                        dpi = self.ensure_search(self.rx_dpi, v[p:]).group("dpi")
                     else:
                         dpi = 0
                     #                    if not state == "disabled":

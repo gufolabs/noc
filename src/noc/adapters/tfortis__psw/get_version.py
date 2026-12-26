@@ -31,7 +31,7 @@ class Script(BaseGetVersion[TFortisPSWProfile]):
             platform = self.rx_html_platform2.search(v)
         v = self.http.get("/main.shtml", eof_mark=b"</html>")
         v = strip_html_tags(v)
-        match = self.rx_html_ver.search(v)
+        match = self.ensure_search(self.rx_html_ver, v)
         return {
             "vendor": "TFortis",
             "platform": platform.group("platform").strip("\x00"),

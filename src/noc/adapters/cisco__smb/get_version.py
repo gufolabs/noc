@@ -36,7 +36,7 @@ class Script(BaseGetVersion[CiscoSMBProfile]):
 
     def execute_cli(self) -> GetVersion:
         s = self.cli("show system", cached=True)
-        pmatch = self.rx_platform.search(s)
+        pmatch = self.ensure_search(self.rx_platform, s)
         v = self.cli("show version", cached=True)
         vmatch = self.rx_ver.search(v)
         if not vmatch:
@@ -50,7 +50,7 @@ class Script(BaseGetVersion[CiscoSMBProfile]):
                 }
         try:
             i = self.cli("show inventory", cached=True)
-            imatch = self.rx_inventory.search(i)
+            imatch = self.ensure_search(self.rx_inventory, i)
             pid = imatch.group("pid")
             sn = imatch.group("sn")
         except self.CLISyntaxError:

@@ -23,6 +23,6 @@ class Script(BaseGetChassisID[AristaEOSProfile]):
 
     def execute(self):
         v = self.cli("show version")
-        match = self.re_search(self.rx_mac, v)
+        match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

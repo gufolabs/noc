@@ -36,11 +36,11 @@ class Script(BasePing[ZTEZXA10Profile]):
         match = self.rx_success.search(v)
         if match:
             return {
-                "success": match.group("success"),
-                "count": match.group("count"),
-                "min": match.group("min"),
-                "avg": match.group("avg"),
-                "max": match.group("max"),
+                "success": int(match.group("success")),
+                "count": int(match.group("count")),
+                "min": float(match.group("min")),
+                "avg": float(match.group("avg")),
+                "max": float(match.group("max")),
             }
         match = self.rx_fail.search(v)
-        return {"success": match.group("success"), "count": match.group("count")}
+        return {"success": int(match.group("success")), "count": int(match.group("count"))}

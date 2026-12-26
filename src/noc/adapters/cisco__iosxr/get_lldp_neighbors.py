@@ -64,7 +64,7 @@ class Script(BaseGetLLDPNeighbors[CiscoIOSXRProfile]):
                 # Need testing...
                 raise self.NotSupportedError from e
             # Get remote port
-            match = self.re_search(self.rx_remote_port, v)
+            match = self.ensure_search(self.rx_remote_port, v)
             remote_port = match.group("remote_if")
             remote_port_subtype = 128
             if self.rx_mac.match(remote_port):

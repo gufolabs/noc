@@ -64,7 +64,7 @@ class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
             for match in self.rx_port.finditer(v):
                 port = match.group("port")
                 c = self.cli(f"show ports {port} information\n\x1b")
-                match1 = self.rx_port_status.search(c)
+                match1 = self.ensure_search(self.rx_port_status, c)
                 r.append(
                     {
                         "interface": port,

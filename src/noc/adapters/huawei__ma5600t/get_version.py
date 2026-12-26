@@ -59,5 +59,7 @@ class Script(BaseGetVersion[HuaweiMA5600TProfile]):
                     "version": match.group("version"),
                 }
         if self.rx_patch.search(v):
-            r["attributes"] = {"Patch Version": self.rx_patch.search(v).group("patch").strip()}
+            r["attributes"] = {
+                "Patch Version": self.ensure_search(self.rx_patch, v).group("patch").strip()
+            }
         return r

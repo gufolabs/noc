@@ -30,8 +30,8 @@ class Script(BaseGetVersion[LinksysVoIPProfile]):
     def execute(self) -> GetVersion:
         v = self.http.get("/")
         v = strip_html_tags(v)
-        platform = self.rx_platform.search(v)
-        version = self.rx_version.search(v)
+        platform = self.ensure_search(self.rx_platform, v)
+        version = self.ensure_search(self.rx_version, v)
         return {
             "vendor": "Linksys",
             "platform": platform.group("platform"),

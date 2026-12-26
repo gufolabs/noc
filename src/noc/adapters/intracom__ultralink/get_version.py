@@ -24,8 +24,8 @@ class Script(BaseGetVersion[IntracomUltraLinkProfile]):
 
     def execute_cli(self, **kwargs) -> GetVersion:
         cmd = self.cli("get system info")
-        ver = self.rx_ver.search(cmd)
-        plat = self.rx_plat.search(cmd)
+        ver = self.ensure_search(self.rx_ver, cmd)
+        plat = self.ensure_search(self.rx_plat, cmd)
         return {
             "vendor": "Intracom",
             "platform": plat.group("platform"),

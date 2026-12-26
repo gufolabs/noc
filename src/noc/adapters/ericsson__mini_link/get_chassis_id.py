@@ -26,8 +26,8 @@ class Script(BaseGetChassisID[EricssonMINILINKProfile]):
             c = self.cli_clean(f"show board 1/{i}")
             if "No board in slot" in c:
                 continue
-            match1 = self.re_search(self.rx_mac_begin, c)
-            match2 = self.re_search(self.rx_mac_end, c)
+            match1 = self.ensure_search(self.rx_mac_begin, c)
+            match2 = self.ensure_search(self.rx_mac_end, c)
             r.append(
                 {"first_chassis_mac": match1.group("mac"), "last_chassis_mac": match2.group("mac")}
             )

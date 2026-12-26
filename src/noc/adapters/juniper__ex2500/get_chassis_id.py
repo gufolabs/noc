@@ -25,5 +25,5 @@ class Script(BaseGetChassisID[JuniperEX2500Profile]):
 
     def execute(self):
         v = self.cli("show sys-info", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         return {"first_chassis_mac": match.group("mac1"), "last_chassis_mac": match.group("mac2")}

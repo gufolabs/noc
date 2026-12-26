@@ -27,11 +27,11 @@ class Script(BaseGetVersion[DCNDCWSProfile]):
 
     def execute(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_platform, ver)
-        vmatch = self.re_search(self.rx_ver, ver)
-        bmatch = self.re_search(self.rx_bver, ver)
-        hmatch = self.re_search(self.rx_hver, ver)
-        smatch = self.re_search(self.rx_serial, ver)
+        match = self.ensure_search(self.rx_platform, ver)
+        vmatch = self.ensure_search(self.rx_ver, ver)
+        bmatch = self.ensure_search(self.rx_bver, ver)
+        hmatch = self.ensure_search(self.rx_hver, ver)
+        smatch = self.ensure_search(self.rx_serial, ver)
         return {
             "vendor": "DCN",
             "platform": match.group("platform"),

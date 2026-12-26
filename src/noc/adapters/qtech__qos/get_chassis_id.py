@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[QtechQOSProfile]):
 
     def execute(self):
         ver = self.cli("show version", cached=True)
-        match = self.rx_mac.search(ver)
+        match = self.ensure_search(self.rx_mac, ver)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

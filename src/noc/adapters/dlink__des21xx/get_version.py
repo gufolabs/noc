@@ -23,7 +23,7 @@ class Script(BaseGetVersion[DLinkDES21xxProfile]):
     )
 
     def execute(self) -> GetVersion:
-        match = self.re_search(self.rx_ver, self.cli("show switch"))
+        match = self.ensure_search(self.rx_ver, self.cli("show switch"))
         return {
             "vendor": "DLink",
             "platform": match.group("platform"),

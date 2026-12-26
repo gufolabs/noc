@@ -121,7 +121,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
             for l in v:
                 # if "Slot A (SCP)" in l[0]:
                 if "DSL" in l[0]:
-                    slot_no = self.rx_slot.search(l[0]).group(1)
+                    slot_no = self.ensure_search(self.rx_slot, l[0]).group(1)
                     for i in range(1, 64):
                         c = self.cli(f"show interface dsl {slot_no}/{i} configuration")
                         if "You need to enter a valid DSL port ID." not in c:

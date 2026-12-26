@@ -32,7 +32,7 @@ class Script(BaseGetPortchannel[ZTEZXA10Profile]):
         for i in s.split("Smartgroup:"):
             if not self.rx_num.search(i):
                 continue
-            iface = "smartgroup" + self.rx_num.search(i)[0]
+            iface = "smartgroup" + self.ensure_search(self.rx_num, i)[0]
             iface = {"interface": iface, "type": "L", "members": []}
             iface["members"] = self.rx_iface.findall(i)
             r.append(iface)

@@ -24,7 +24,7 @@ class Script(BaseGetVersion[OneAccessTDREProfile]):
 
     def execute(self) -> GetVersion:
         self.cli("SELGRP Status")
-        match = self.rx_ver.search(self.cli("GET /"))
+        match = self.ensure_search(self.rx_ver, self.cli("GET /"))
         return {
             "vendor": "OneAccess",
             "platform": match.group("platform"),

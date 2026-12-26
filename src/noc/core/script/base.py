@@ -29,6 +29,7 @@ from noc.core.matcher import match
 from noc.core.profile.base import BaseProfile
 from noc.core.profile.loader import loader as profile_loader
 from noc.core.span import Span
+from noc.core.text import ensure_match, ensure_search
 from noc.core.validators import is_int
 
 from .context import (
@@ -659,31 +660,55 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             return self._motd
         return self.get_cli_stream().get_motd()
 
-    def re_search(self, rx, s, flags: int = 0):
-        """Match s against regular expression rx using re.search
-        Raise UnexpectedResultError if regular expression is not matched.
-        Returns match object.
-        rx can be string or compiled regular expression
+    @classmethod
+    def ensure_search(cls, rx: str | re.Pattern[str], s: str, flags: int = 0) -> re.Match[str]:
         """
-        if isinstance(rx, str):
-            rx = re.compile(rx, flags)
-        match = rx.search(s)
-        if match is None:
-            raise UnexpectedResultError
-        return match
+        Search for a regular expression in a string, ensuring a match.
 
-    def re_match(self, rx, s, flags: int = 0):
-        """Match s against regular expression rx using re.match
-        Raise UnexpectedResultError if regular expression is not matched.
-        Returns match object.
-        rx can be string or compiled regular expression
+        Wraps :func:`~noc.core.text.ensure_search`, raising
+        :class:`~noc.core.script.error.UnexpectedResultError` if the
+        pattern does not match, so that callers may safely dereference
+        the match object.
+
+        Args:
+            rx: Pattern to search for. A string or a compiled regular expression.
+            s: String to search in.
+            flags: Optional flags to control how the search is performed.
+                Only applied when ``rx`` is a string.
+
+        Returns:
+            The first match object found in ``s``.
+
+        Raises:
+            noc.core.script.error.UnexpectedResultError: If the pattern
+                does not match ``s``.
         """
-        if isinstance(rx, str):
-            rx = re.compile(rx, flags)
-        match = rx.match(s)
-        if match is None:
-            raise UnexpectedResultError
-        return match
+        return ensure_search(rx, s, flags)
+
+    @classmethod
+    def ensure_match(cls, rx: str | re.Pattern[str], s: str, flags: int = 0) -> re.Match[str]:
+        """
+        Match a regular expression at the beginning of a string, ensuring a match.
+
+        Wraps :func:`~noc.core.text.ensure_match`, raising
+        :class:`~noc.core.script.error.UnexpectedResultError` if the
+        pattern does not match, so that callers may safely dereference
+        the match object.
+
+        Args:
+            rx: Pattern to match. A string or a compiled regular expression.
+            s: String to match against.
+            flags: Optional flags to control how the match is performed.
+                Only applied when ``rx`` is a string.
+
+        Returns:
+            The match object at the beginning of ``s``.
+
+        Raises:
+            noc.core.script.error.UnexpectedResultError: If the pattern
+                does not match the beginning of ``s``.
+        """
+        return ensure_match(rx, s, flags)
 
     _match_lines_cache = {}
 

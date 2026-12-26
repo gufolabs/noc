@@ -25,13 +25,13 @@ class Script(BaseGetVersion[DellPowerconnect55xxProfile]):
 
     def execute(self) -> GetVersion:
         s = self.cli("show system unit 1", cached=True)
-        match = self.re_search(self.rx_55xx_hw, s)
+        match = self.ensure_search(self.rx_55xx_hw, s)
         platform = match.group("platform")
         s = self.cli("show bootvar", cached=True)
-        match = self.re_search(self.rx_55xx_fw, s)
+        match = self.ensure_search(self.rx_55xx_fw, s)
         version = match.group("version")
         s = self.cli("show system id", cached=True)
-        match = self.re_search(self.rx_55xx_ser, s)
+        match = self.ensure_search(self.rx_55xx_ser, s)
         serial = match.group("serial")
         return {
             "vendor": "Dell",

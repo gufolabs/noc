@@ -20,7 +20,7 @@ from noc.core.ecma48 import strip_control_sequences
 from noc.core.handler import get_handler
 from noc.core.ip import IPv4
 from noc.core.profile.names import mangle_profile_name
-from noc.core.text import alnum_key
+from noc.core.text import alnum_key, ensure_match, ensure_search
 
 
 class BaseProfileMetaclass(type):
@@ -514,6 +514,16 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
     """
     Filled by metaclass
     """
+
+    @classmethod
+    def ensure_search(cls, pattern: str | re.Pattern[str], s: str) -> re.Match[str]:
+        """Run re.search, raising UnexpectedResultError on no match."""
+        return ensure_search(pattern, s)
+
+    @classmethod
+    def ensure_match(cls, pattern: str | re.Pattern[str], s: str) -> re.Match[str]:
+        """Run re.match, raising UnexpectedResultError on no match."""
+        return ensure_match(pattern, s)
 
     def convert_prefix(self, prefix):
         """

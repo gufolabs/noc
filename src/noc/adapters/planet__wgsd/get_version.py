@@ -59,7 +59,7 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
         if not match:
             plat = self.cli("show system unit 1", cached=True)
             stacked = True
-        match = self.re_search(self.rx_platform, plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         platform = platform.split(".")[8]
         platform = self.platforms.get(platform)
@@ -70,11 +70,11 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
             ver = self.cli("show version", cached=True)
         match = self.rx_version1.search(ver)
         if match:
-            version = self.re_search(self.rx_version1, ver)
-            bootprom = self.re_search(self.rx_bootprom, ver)
-            hardware = self.re_search(self.rx_hardware, ver)
+            version = self.ensure_search(self.rx_version1, ver)
+            bootprom = self.ensure_search(self.rx_bootprom, ver)
+            hardware = self.ensure_search(self.rx_hardware, ver)
         else:
-            version = self.rx_version2.search(ver)
+            version = self.ensure_search(self.rx_version2, ver)
             bootprom = None
             hardware = None
 
@@ -85,10 +85,10 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
         try:
             match = self.rx_serial1.search(ser)
             if match:
-                s = self.re_search(self.rx_serial1, ser)
+                s = self.ensure_search(self.rx_serial1, ser)
                 serial = s.group("serial")
             else:
-                s = self.re_search(self.rx_serial2, ser)
+                s = self.ensure_search(self.rx_serial2, ser)
                 serial = s.group("serial")
         except Exception:
             serial = None

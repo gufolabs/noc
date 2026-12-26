@@ -57,7 +57,7 @@ class Script(BaseGetInventory[AlcatelTIMOSProfile]):
     rx_date = re.compile(r"(?P<m>\d{2})(?P<d>\d{2})(?P<y>\d{4})")
 
     def get_date(self, d):
-        match = self.rx_date.search(d)
+        match = self.ensure_search(self.rx_date, d)
         m = match.group("m")
         d = match.group("d")
         y = match.group("y")

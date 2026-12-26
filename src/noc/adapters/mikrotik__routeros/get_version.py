@@ -32,10 +32,10 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("/system resource print")
-        version = self.rx_ver.search(v).group("version")
+        version = self.ensure_search(self.rx_ver, v).group("version")
         if " " in version:
             version = version.split(" ", 1)[0]
-        platform = self.rx_platform.search(v).group("platform").strip()
+        platform = self.ensure_search(self.rx_platform, v).group("platform").strip()
         match = self.rx_arch.search(v)
         if match:
             arch = match.group("arch").strip()

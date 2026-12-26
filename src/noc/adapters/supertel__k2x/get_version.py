@@ -49,17 +49,17 @@ class Script(BaseGetVersion[SupertelK2XProfile]):
 
         # Fallback to CLI
         plat = self.cli("show system", cached=True)
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         platform = self.profile.platforms[platform.split(".")[8]]
 
         ver = self.cli("show version", cached=True)
-        version = self.rx_version.search(ver)
-        bootprom = self.rx_bootprom.search(ver)
-        hardware = self.rx_hardware.search(ver)
+        version = self.ensure_search(self.rx_version, ver)
+        bootprom = self.ensure_search(self.rx_bootprom, ver)
+        hardware = self.ensure_search(self.rx_hardware, ver)
 
         serial = self.cli("show system id", cached=True)
-        serial = self.rx_serial.search(serial)
+        serial = self.ensure_search(self.rx_serial, serial)
 
         return {
             "vendor": "Supertel",

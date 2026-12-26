@@ -72,10 +72,10 @@ class Script(BaseGetLLDPNeighbors[ZyxelZyNOSProfile]):
                 raise self.NotSupportedError from e
 
             # Get remote port
-            match = self.re_search(self.rx_remote_port, v)
+            match = self.ensure_search(self.rx_remote_port, v)
             remote_port = match.group("remote_if").strip()
 
-            # match = self.re_search(self.rx_remote_port_desc, v)
+            # match = self.ensure_search(self.rx_remote_port_desc, v)
             match = self.rx_remote_port_desc.search(v)
             if match:
                 remote_port_desc = match.group("remote_if_desc").strip()

@@ -48,6 +48,6 @@ class Script(BaseGetVlans[HP1910Profile]):
                 i += 1
                 while not self.rx_name.search(vlans[i]):
                     i += 1
-                match_n = self.rx_name.search(vlans[i])
+                match_n = self.ensure_search(self.rx_name, vlans[i])
                 r.append({"vlan_id": int(match_v.group("vlan")), "name": match_n.group("name")})
         return r

@@ -67,7 +67,7 @@ class Script(BaseGetLLDPNeighbors[AngtelTopazProfile]):
             except ValueError:
                 continue
             v = self.cli(f"show lldp neighbors {ifname}")
-            match = self.rx_neighbor.search(v)
+            match = self.ensure_search(self.rx_neighbor, v)
             chassis_id = match.group("chassis_id").strip()
             if is_ipv4(chassis_id) or is_ipv6(chassis_id):
                 chassis_id_subtype = LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS

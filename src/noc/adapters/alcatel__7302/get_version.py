@@ -41,11 +41,11 @@ class Script(BaseGetVersion[Alcatel7302Profile]):
         except self.CLIOperationError as e:
             msg = "Internal processing error"
             raise NotImplementedError(msg) from e
-        slots = self.rx_slots.search(v)
+        slots = self.ensure_search(self.rx_slots, v)
         platform = self.port_map[int(slots.group("slot_count"))]
         try:
             v = self.cli("show software-mngt oswp")
-            version = self.rx_ver.search(v).group("version")
+            version = self.ensure_search(self.rx_ver, v).group("version")
         except self.CLISyntaxError:
             version = "Unknown"
         try:

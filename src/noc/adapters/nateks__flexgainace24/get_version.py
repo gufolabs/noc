@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import NateksFlexGainACE24Profile
 
@@ -50,13 +51,13 @@ class Script(BaseGetVersion[NateksFlexGainACE24Profile]):
 
         rx = self.find_re([self.rx_ver, self.rx_ver1], v)
 
-        match = rx.search(v)
+        match = ensure_search(rx, v)
 
         version1 = match.group("version")
 
         # FIX: N.1.1.401.38 has no serial and there is no way to get it?
         # v2 = self.cli("get sys eeprom256", cached=True)
-        # matcheeprom = self.re_search(self.rx_eeprom, v2)
+        # matcheeprom = self.ensure_search(self.rx_eeprom, v2)
         # platform  = version1.split(".")[3]
 
         return {

@@ -48,16 +48,16 @@ class Script(BaseGetInventory[SupertelK2XProfile]):
 
         # Fallback to CLI
         plat = self.cli("show system", cached=True)
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         platform = self.profile.platforms[platform.split(".")[8]]
-        description = self.rx_description.search(plat)
+        description = self.ensure_search(self.rx_description, plat)
 
         ver = self.cli("show version", cached=True)
-        hardware = self.rx_hardware.search(ver)
+        hardware = self.ensure_search(self.rx_hardware, ver)
 
         serial = self.cli("show system id", cached=True)
-        serial = self.rx_serial.search(serial)
+        serial = self.ensure_search(self.rx_serial, serial)
 
         return [
             {

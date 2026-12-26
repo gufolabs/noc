@@ -28,8 +28,8 @@ class Script(BaseGetVersion[PolygonIOSProfile]):
 
     def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
-        match1 = self.re_search(self.rx_bootrom, v)
+        match = self.ensure_search(self.rx_ver, v)
+        match1 = self.ensure_search(self.rx_bootrom, v)
         platform = match.group("platform")
         bootrom = match1.group("bootrom")
         s = ""

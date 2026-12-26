@@ -58,9 +58,9 @@ class Script(BaseGetInterfaces[HPComwareProfile]):
     def parse_interface_block(self, block):
         r = parse_kv(self.interface_map, block)
         if "mtu" not in r and self.rx_mtu.search(block):
-            r["mtu"] = self.rx_mtu.search(block).group(1)
+            r["mtu"] = self.ensure_search(self.rx_mtu, block).group(1)
         if self.rx_mac.search(block):
-            r["mac"] = self.rx_mac.search(block).group(1)
+            r["mac"] = self.ensure_search(self.rx_mac, block).group(1)
         ip_match = self.rx_ip.search(block)
         if ip_match:
             r["ip"] = ip_match.group(1)
@@ -73,7 +73,9 @@ class Script(BaseGetInterfaces[HPComwareProfile]):
         if "untagged_vlan" not in r and "pvid" in r:
             r["untagged_vlan"] = r["pvid"]
         if "untagged_vlan" in r:
-            r["untagged_vlan"] = self.rx_parse_interface_vlan.match(r["untagged_vlan"]).group(1)
+            r["untagged_vlan"] = self.ensure_match(
+                self.rx_parse_interface_vlan, r["untagged_vlan"]
+            ).group(1)
         return r
 
     def iter_block(self, v):
@@ -156,7 +158,7 @@ class Script(BaseGetInterfaces[HPComwareProfile]):
                     interfaces[ifname]["aggregated_interface"] = ai
                     interfaces[ifname]["enabled_protocols"].append("LACP")
                 if self.rx_vlan_name.match(ifname):
-                    vlan_ids = self.rx_vlan_name.match(name).group(1)
+                    vlan_ids = self.ensure_match(self.rx_vlan_name, name).group(1)
 
             sub = {
                 "name": name,

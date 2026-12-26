@@ -67,7 +67,7 @@ class Alstec24xxProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         if self.rx_ip_interface.match(s):
-            return self.rx_ip_interface.match(s).group(1)
+            return self.ensure_match(self.rx_ip_interface, s).group(1)
         return s
 
     @staticmethod
@@ -91,5 +91,5 @@ class Alstec24xxProfile(BaseProfile):
             Alstec24xxProfile().normalize_platform("ALS24110LVT") -> 'ALS-24110LVT'
         """
         if self.rx_bad_platform.match(name):
-            name = "{}-{}".format(*self.rx_bad_platform.match(name).groups())
+            name = "{}-{}".format(*self.ensure_match(self.rx_bad_platform, name).groups())
         return name

@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[MellanoxOnyxProfile]):
 
     def execute_cli(self):
         c = self.cli("show lldp local", cached=True)
-        mac = self.rx_mac.search(c).group(1)
+        mac = self.ensure_search(self.rx_mac, c).group(1)
         return [{"first_chassis_mac": mac, "last_chassis_mac": mac}]

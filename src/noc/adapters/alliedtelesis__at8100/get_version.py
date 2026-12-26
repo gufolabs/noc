@@ -27,9 +27,9 @@ class Script(BaseGetVersion[AlliedTelesisAT8100Profile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show system")
-        match1 = self.rx_plat.search(v)
-        match2 = self.rx_boot.search(v)
-        match3 = self.rx_version.search(v)
+        match1 = self.ensure_search(self.rx_plat, v)
+        match2 = self.ensure_search(self.rx_boot, v)
+        match3 = self.ensure_search(self.rx_version, v)
 
         return {
             "vendor": "Allied Telesis",

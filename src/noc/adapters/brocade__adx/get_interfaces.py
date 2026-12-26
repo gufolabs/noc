@@ -71,7 +71,7 @@ class Script(BaseGetInterfaces[BrocadeADXProfile]):
         shint = self.cli("sh int br | excl Port")
         for v in shint.split("\n"):
             try:
-                match = self.re_search(self.rx_sh_int, v)
+                match = self.ensure_search(self.rx_sh_int, v)
             except Exception:
                 continue
             port = match.group("interface")

@@ -26,13 +26,13 @@ class Script(BaseGetVersion[_3Com4500Profile]):
 
     def execute_cli(self) -> GetVersion:
         plat = self.cli("display version", cached=True)
-        version = self.rx_version_3Com.search(plat)
-        platform = self.rx_platform.search(plat)
-        bootprom = self.rx_bootprom.search(plat)
-        hardware = self.rx_hardware.search(plat)
+        version = self.ensure_search(self.rx_version_3Com, plat)
+        platform = self.ensure_search(self.rx_platform, plat)
+        bootprom = self.ensure_search(self.rx_bootprom, plat)
+        hardware = self.ensure_search(self.rx_hardware, plat)
 
         serial = self.cli("display device manuinfo", cached=True)
-        serial = self.rx_serial.search(serial)
+        serial = self.ensure_search(self.rx_serial, serial)
 
         return {
             "vendor": "3Com",

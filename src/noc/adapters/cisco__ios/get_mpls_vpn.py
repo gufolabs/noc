@@ -157,7 +157,10 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
                             ":".join(lll.split(":")[1:])
                             for lll in vrf_block["import vpn route-target communities"]
                         ]
-                vrf, rd = self.rx_vrf.match(line).group("vrf"), self.rx_vrf.match(line).group("rd")
+                vrf, rd = (
+                    self.ensure_match(self.rx_vrf, line).group("vrf"),
+                    self.ensure_match(self.rx_vrf, line).group("rd"),
+                )
                 # interfaces, vrf_export, vrf_import
                 vrf_block = {
                     "interfaces:": [],

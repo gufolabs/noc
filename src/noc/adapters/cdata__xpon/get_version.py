@@ -34,7 +34,7 @@ class Script(BaseGetVersion[CDataxPONProfile]):
         p = self.cli("show device", cached=True)
         match = self.rx_platf.search(p)
         v = self.cli("show version", cached=True)
-        match1 = self.rx_ver.search(v)
+        match1 = self.ensure_search(self.rx_ver, v)
         if match:
             return {
                 "vendor": "CData",

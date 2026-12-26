@@ -118,7 +118,7 @@ class Script(BaseGetLLDPNeighbors[EdgeCoreESProfile]):
             if i["local_interface"] in local_port_ids:
                 i["local_interface_id"] = local_port_ids[i["local_interface"]]
             v = self.cli(f"show lldp info remote detail {i['local_interface']}")
-            match = self.re_search(self.rx_detail, v)
+            match = self.ensure_search(self.rx_detail, v)
             n = {"remote_chassis_id_subtype": LLDP_CHASSIS_SUBTYPE_MAC}
             if match:
                 n["remote_port_subtype"] = {

@@ -20,7 +20,7 @@ class Script(BaseGetChassisID[HuaweiVRP3Profile]):
 
     def execute_cli(self, **kwargs):
         try:
-            match = self.re_search(self.rx_mac, self.cli("show atmlan mac-address"))
+            match = self.ensure_search(self.rx_mac, self.cli("show atmlan mac-address"))
         except self.CLISyntaxError as e:
             raise NotImplementedError from e
         mac = match.group("mac")

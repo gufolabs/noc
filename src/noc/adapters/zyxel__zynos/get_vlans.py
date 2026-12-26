@@ -39,7 +39,7 @@ class Script(BaseGetVlans[ZyxelZyNOSProfile]):
         for match in self.rx_vlan.finditer(vlans):
             vid = int(match.group("vlan_id"))
             vn = self.cli(f"show vlan {int(vid)}")
-            match_name = self.re_search(self.rx_vlan_name, vn)
+            match_name = self.ensure_search(self.rx_vlan_name, vn)
             name = match_name.group("name")
             if name != "":
                 r.append({"vlan_id": vid, "name": name})

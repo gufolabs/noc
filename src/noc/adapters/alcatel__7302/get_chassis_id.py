@@ -28,7 +28,7 @@ class Script(BaseGetChassisID[Alcatel7302Profile]):
     def execute_cli(self, **kwargs):
         r = []
         v = self.cli("show system shub entry misc")
-        match = self.rx_id.search(v)
+        match = self.ensure_search(self.rx_id, v)
         basemac = match.group("basemac")
         sysmac = match.group("sysmac")
         r.append({"first_chassis_mac": basemac, "last_chassis_mac": basemac})

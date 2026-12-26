@@ -35,7 +35,7 @@ class Script(BasePing[CiscoSMBProfile]):
             # no such option in CLI:
             raise self.NotSupportedError
         pr = self.cli(cmd)
-        match = self.rx_result.search(pr)
+        match = self.ensure_search(self.rx_result, pr)
         return {
             "success": match.group("success"),
             "count": match.group("count"),

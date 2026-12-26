@@ -26,7 +26,7 @@ class Script(BasePing[PolygonIOSProfile]):
     def execute_cli(self, address) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd)
-        match = self.rx_result.search(pr)
+        match = self.ensure_search(self.rx_result, pr)
         min = match.group("min")
         avg = match.group("avg")
         max = match.group("max")

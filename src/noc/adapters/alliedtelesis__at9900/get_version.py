@@ -29,7 +29,7 @@ class Script(BaseGetVersion[AlliedTelesisAT9900Profile]):
 
     def execute_snmp(self) -> GetVersion:
         v = self.snmp.get("1.3.6.1.2.1.1.1.0")
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
         for board_num, board_name, board_hw, board_serial in self.snmp.get_tables(
             [
@@ -59,10 +59,10 @@ class Script(BaseGetVersion[AlliedTelesisAT9900Profile]):
                         "version": ver.lstrip("v"),
                     }
         v = self.cli("show system")
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         platform = match.group("platform")
         version = match.group("version")
-        match = self.re_search(self.rx_serial, v)
+        match = self.ensure_search(self.rx_serial, v)
         hardware = match.group("hardware")
         serial = match.group("serial")
         return {

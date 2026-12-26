@@ -23,6 +23,6 @@ class Script(BaseGetChassisID[HPComwareProfile]):
     rx_id = re.compile(r"^\s*MAC_ADDRESS\s+:\s+(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
     def execute_cli(self, **kwargs):
-        match = self.re_search(self.rx_id, self.cli("display device manuinfo", cached=True))
+        match = self.ensure_search(self.rx_id, self.cli("display device manuinfo", cached=True))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

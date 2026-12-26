@@ -73,7 +73,7 @@ class Script(BaseGetVersion[AngtelTopazProfile]):
         if match.group("hardware"):
             r["attributes"]["HW version"] = match.group("hardware")
         v = self.cli("show system id", cached=True)
-        match = self.re_search(self.rx_serial, v)
+        match = self.ensure_search(self.rx_serial, v)
         if match.group("serial"):
             r["attributes"]["Serial Number"] = match.group("serial")
         return r

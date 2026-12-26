@@ -26,8 +26,8 @@ class Script(BaseGetVersion[SymbolAPProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_ver.search(v)
-        match1 = self.rx_serial.search(v)
+        match = self.ensure_search(self.rx_ver, v)
+        match1 = self.ensure_search(self.rx_serial, v)
         return {
             "vendor": "Symbol",
             "platform": match.group("platform"),

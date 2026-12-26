@@ -42,7 +42,7 @@ class Script(BaseGetVersion[JuniperJUNOSeProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version")
-        match = self.re_search(self.rx_ver, v.replace(":", ""))
+        match = self.ensure_search(self.rx_ver, v.replace(":", ""))
         return {
             "vendor": "Juniper",
             "platform": match.group("platform"),

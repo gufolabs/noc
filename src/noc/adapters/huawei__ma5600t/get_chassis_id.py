@@ -21,6 +21,6 @@ class Script(BaseGetChassisID[HuaweiMA5600TProfile]):
     )
 
     def execute_cli(self, **kwargs):
-        match = self.re_search(self.rx_mac, self.cli("display sysman mac-address"))
+        match = self.ensure_search(self.rx_mac, self.cli("display sysman mac-address"))
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

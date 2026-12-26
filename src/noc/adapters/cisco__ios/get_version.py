@@ -80,7 +80,7 @@ class Script(BaseGetVersion[CiscoIOSProfile]):
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         if v:
             s = ""
-            match = self.rx_snmp_ver.search(v)
+            match = self.ensure_search(self.rx_snmp_ver, v)
             platform = match.group("platform")
             # inventory
             # p = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.2.1001")

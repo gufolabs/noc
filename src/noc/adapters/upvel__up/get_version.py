@@ -29,8 +29,8 @@ class Script(BaseGetVersion[UpvelUPProfile]):
         v = self.cli("show version", cached=True)
         r = {
             "vendor": "Upvel",
-            "platform": self.rx_platform.search(v).group("platform"),
-            "version": self.rx_version.search(v).group("version"),
+            "platform": self.ensure_search(self.rx_platform, v).group("platform"),
+            "version": self.ensure_search(self.rx_version, v).group("version"),
         }
         match = self.rx_image.search(v)
         if match:

@@ -27,7 +27,7 @@ class Script(BaseGetChassisID[ZTEZXA10Profile]):
     def execute_cli(self):
         macs = []
         v = self.cli("show mac system", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         macs = sorted([match.group("inmac"), match.group("outmac")])
         return [
             {"first_chassis_mac": f, "last_chassis_mac": t} for f, t in self.macs_to_ranges(macs)

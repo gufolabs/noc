@@ -8,6 +8,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import ProteiMediaGatewayProfile
 
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[ProteiMediaGatewayProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("_version full")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {
             "vendor": "Protei",
             "platform": match.group("platform"),

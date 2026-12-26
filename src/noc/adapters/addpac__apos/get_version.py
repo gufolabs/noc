@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import AddPacAPOSProfile
 
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[AddPacAPOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {
             "vendor": "AddPac",
             "platform": match.group("platform"),

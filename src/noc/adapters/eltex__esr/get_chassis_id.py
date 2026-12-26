@@ -25,5 +25,5 @@ class Script(BaseGetChassisID[EltexESRProfile]):
 
     def execute_cli(self):
         c = self.scripts.get_system()
-        match = self.rx_mac.search(c)
+        match = self.ensure_search(self.rx_mac, c)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

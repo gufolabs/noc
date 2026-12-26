@@ -78,7 +78,7 @@ class Script(BaseGetInterfaces[Force10FTOSProfile]):
             s = s.strip()
             if not s:
                 continue
-            match = self.re_match(self.rx_sh_int, s)
+            match = self.ensure_match(self.rx_sh_int, s)
             ifname = self.profile.convert_interface_name(match.group("interface"))
             try:
                 ift = self.types[ifname.lower()[:2]]

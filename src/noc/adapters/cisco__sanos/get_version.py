@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import CiscoSANOSProfile
 
@@ -30,9 +31,9 @@ class Script(BaseGetVersion[CiscoSANOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show hardware")
-        platform = rx_platform.search(v).group("platform")
-        version = rx_version.search(v).group("version")
-        image = rx_image.search(v).group("image")
+        platform = ensure_search(rx_platform, v).group("platform")
+        version = ensure_search(rx_version, v).group("version")
+        image = ensure_search(rx_image, v).group("image")
         return {
             "vendor": "Cisco",
             "platform": platform,

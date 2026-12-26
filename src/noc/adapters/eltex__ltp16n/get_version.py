@@ -36,7 +36,7 @@ class Script(BaseGetVersion[EltexLTP16NProfile]):
         oids = self.profile.get_platform(oids)
 
         v = self.snmp.get(oids["SW"])
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         platform = match.group("platform")
         version = match.group("version")
         hardware = self.snmp.get(oids["HW"])

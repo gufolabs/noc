@@ -79,7 +79,7 @@ class Script(BaseGetBFDSessions[CiscoIOSProfile]):
         for ss in splitter.split(s)[1:]:
             if not ss:
                 continue
-            match = self.re_search(matcher, ss)
+            match = self.ensure_search(matcher, ss)
             r.append(
                 {
                     "remote_address": match.group("remote_address"),

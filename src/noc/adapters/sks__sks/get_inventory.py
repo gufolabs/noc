@@ -43,8 +43,8 @@ class Script(BaseGetInventory[SKSSKSProfile]):
                 else:
                     # If no module data
                     return []
-                serial = self.rx_e1_serial.search(v).group("serial")
-                revision = self.rx_e1_revision.search(v).group("revision")
+                serial = self.ensure_search(self.rx_e1_serial, v).group("serial")
+                revision = self.ensure_search(self.rx_e1_revision, v).group("revision")
                 return [
                     {
                         "type": "MODULE",

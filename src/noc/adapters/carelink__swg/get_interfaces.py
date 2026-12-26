@@ -80,7 +80,7 @@ class Script(BaseGetInterfaces[CarelinkSWGProfile]):
                     else:
                         i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
-        match = self.rx_ipif.search(self.cli("show ip interface"))
+        match = self.ensure_search(self.rx_ipif, self.cli("show ip interface"))
         ip = match.group("ip")
         mask = match.group("mask")
         ip_address = f"{ip}/{IPv4.netmask_to_len(mask)}"

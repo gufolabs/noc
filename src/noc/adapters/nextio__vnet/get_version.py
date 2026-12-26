@@ -25,7 +25,7 @@ class Script(BaseGetVersion[NextIOvNetProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show versions")
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "NextIO",
             "platform": match.group("platform"),

@@ -26,7 +26,7 @@ class Script(BaseGetCapabilities[IBMNOSProfile]):
         Check box has lldp enabled
         """
         r = self.cli("show lldp | include setting")
-        match = self.rx_lldp.search(r)
+        match = self.ensure_search(self.rx_lldp, r)
         return match.group("lldp") == "On"
 
     @false_on_cli_error

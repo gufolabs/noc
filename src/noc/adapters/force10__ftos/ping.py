@@ -24,7 +24,7 @@ class Script(BasePing[Force10FTOSProfile]):
     def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd)
-        match = self.re_search(self.rx_result, pr)
+        match = self.ensure_search(self.rx_result, pr)
         return {
             "success": match.group("success"),
             "count": match.group("count"),

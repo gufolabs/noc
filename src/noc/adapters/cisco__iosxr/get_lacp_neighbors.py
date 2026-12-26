@@ -33,7 +33,7 @@ class Script(BaseGetLACPNeighbors[CiscoIOSXRProfile]):
     def execute_cli(self) -> list[GetLACPNeighbors]:
         r = []
         v = self.cli("show lacp system-id")
-        sys_id = self.rx_sys_id.search(v)
+        sys_id = self.ensure_search(self.rx_sys_id, v)
         sys_id = sys_id.group("sys_id")
 
         try:

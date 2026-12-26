@@ -30,7 +30,7 @@ class Script(BaseGetVersion[ZyxelDSLAMProfile]):
     )
 
     def execute(self) -> GetVersion:
-        match = self.rx_ver.search(self.cli("sys info show"))
+        match = self.ensure_search(self.rx_ver, self.cli("sys info show"))
         return {
             "vendor": "ZyXEL",
             "platform": match.group("platform"),

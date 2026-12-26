@@ -41,7 +41,7 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
         r = []
         v = self.cli("show interfaces diagnostics optics")
         for I in self.rx_phy_split.split(v)[1:]:
-            name = self.rx_phy_name.search(I).group("ifname")
+            name = self.ensure_search(self.rx_phy_name, I).group("ifname")
             match = self.rx_temp.search(I)
             if match:
                 temp_c = match.group("temp")
@@ -52,11 +52,11 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
                 voltage_v = match.group("volt")
             else:
                 voltage_v = 0
-            current_ma = self.rx_bias.search(I).group("bias")
-            optical_tx_dbm = self.rx_tx_dbm.search(I).group("tx_dbm")
+            current_ma = self.ensure_search(self.rx_bias, I).group("bias")
+            optical_tx_dbm = self.ensure_search(self.rx_tx_dbm, I).group("tx_dbm")
             if optical_tx_dbm == "- Inf":
                 optical_tx_dbm = None
-            optical_rx_dbm = self.rx_rx_dbm.search(I).group("rx_dbm")
+            optical_rx_dbm = self.ensure_search(self.rx_rx_dbm, I).group("rx_dbm")
             if optical_rx_dbm == "- Inf":
                 optical_rx_dbm = None
             r.append(

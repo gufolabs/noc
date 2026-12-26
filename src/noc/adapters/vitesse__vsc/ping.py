@@ -31,5 +31,5 @@ class Script(BasePing[VitesseVSCProfile]):
         if size:
             cmd += f" size {int(size)}"
         s = self.cli(cmd)
-        match = self.rx_result.search(s)
+        match = self.ensure_search(self.rx_result, s)
         return match.groupdict()

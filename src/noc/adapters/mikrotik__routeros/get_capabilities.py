@@ -37,7 +37,7 @@ class Script(BaseGetCapabilities[MikroTikRouterOSProfile]):
         Check box has cdp enabled
         """
         c = self.cli("/ip neighbor discovery-settings print without-paging", cached=True)
-        if self.rx_discover_interfaces.search(c)["list"] != "none":
+        if self.ensure_search(self.rx_discover_interfaces, c)["list"] != "none":
             return self.rx_cdp.search(c) is not None
         return False
 
@@ -46,7 +46,7 @@ class Script(BaseGetCapabilities[MikroTikRouterOSProfile]):
         Check box has lldp enabled
         """
         c = self.cli("/ip neighbor discovery-settings print without-paging", cached=True)
-        if self.rx_discover_interfaces.search(c)["list"] != "none":
+        if self.ensure_search(self.rx_discover_interfaces, c)["list"] != "none":
             return self.rx_lldp.search(c) is not None
         return False
 

@@ -26,7 +26,7 @@ class Script(BaseGetVlans[HuaweiMA5300Profile]):
 
     def execute(self) -> list[GetVlansItem]:
         r = []
-        match = self.rx_vlan.search(self.cli("show vlan\n\n", cached=True))
+        match = self.ensure_search(self.rx_vlan, self.cli("show vlan\n\n", cached=True))
         vlans = match.group("vlans").strip().replace("(default)", "")
         r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(vlans))
         return r
