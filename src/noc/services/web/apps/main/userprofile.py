@@ -49,7 +49,7 @@ class UserProfileApplication(ExtApplication):
                 "preferred_method": None,
                 "expired_at": None,
                 "title_tag": None,
-                "message_types": [t["message_type"] for t in g.message_types],
+                "message_types": [t["message_type"] for t in g.message_types or []],
             }
             uc = NotificationGroup.get_user_settings(g, user)
             if not uc:

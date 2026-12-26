@@ -154,7 +154,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         null=False,
         blank=False,
     )
-    message_types: list[MessageTypeItem] = PydanticField(
+    message_types: list[MessageTypeItem] | None = PydanticField(
         schema=MessageTypes,
         blank=True,
         null=True,
@@ -772,7 +772,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
             "uuid": self.uuid,
             "description": self.description,
             "message_register_policy": self.message_register_policy,
-            "message_types": [t.model_dump() for t in self.message_types],
+            "message_types": [t.model_dump() for t in self.message_types or []],
         }
 
     def to_json(self) -> str:

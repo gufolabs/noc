@@ -63,7 +63,7 @@ class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
         default=partial(Workflow.get_default_workflow, "peer.Peer"),
     )
     max_prefixes = IntegerField(default=100)
-    data: list[dict[str, str]] = PydanticField(
+    data: list[dict[str, str]] | None = PydanticField(
         schema=DataItems,
         blank=True,
         null=True,
@@ -127,11 +127,11 @@ class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
 
     def get_effective_data(self) -> dict[str, Any]:
         r = {}
-        for d in self.data:
+        for d in self.data or []:
             r[d["name"]] = d["value"]
         return r
 
     def get_data(self, name: str) -> Any | None:
-        for d in self.data:
+        for d in self.data or []:
             if d["name"] == name:
                 return d["value"]

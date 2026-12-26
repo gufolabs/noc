@@ -430,6 +430,10 @@ class EscalationSequence(BaseSequence):
         Create trouble ticket for alarm
         """
         mo = self.alarm.managed_object
+        if not mo.tt_system:
+            self.log_alarm("TT system is not set")
+            metrics["escalation_tt_fail"] += 1
+            return
         pre_reason = self.escalation.get_pre_reason(mo.tt_system)
         if pre_reason is None:
             self.log_alarm("Cannot find pre reason")
@@ -1051,7 +1055,7 @@ class CloseCheckSequence(BaseSequence):
             return
         for i in self.escalation_doc.items:
             alarm = active_alarms.get(i.alarm)
-            if not alarm:
+            if not alarm or not alarm.managed_object.tt_system:
                 continue
             if alarm.managed_object.tt_system.alarm_consequence_policy == "D":
                 continue

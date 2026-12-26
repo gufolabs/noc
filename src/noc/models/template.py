@@ -95,7 +95,7 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, 
     language = models.CharField(
         max_length=16, null=True, blank=True, default="en", choices=LANGUAGES
     )
-    context_data: str = models.TextField(blank=True, null=True)
+    context_data: str | None = models.TextField(blank=True, null=True)
     # ? RU
     _message_type_cache = cachetools.TTLCache(maxsize=10, ttl=300)
 
