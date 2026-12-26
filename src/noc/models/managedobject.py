@@ -343,13 +343,11 @@ class ManagedObject(
     enable_setting: ClassVar[str | None] = "enable_managedobject"
 
     name = CharField(max_length=64, unique=True)
-    container: Object | None = DocumentReferenceField(Object, null=True, blank=True)
-    administrative_domain: AdministrativeDomain = CachedForeignKey(
-        AdministrativeDomain, on_delete=CASCADE
-    )
-    segment: NetworkSegment = DocumentReferenceField(NetworkSegment, null=False, blank=False)
-    pool: Pool = DocumentReferenceField(Pool, null=False, blank=False)
-    project: Project | None = CachedForeignKey(Project, on_delete=CASCADE, null=True, blank=True)
+    container = DocumentReferenceField(Object, null=True, blank=True)
+    administrative_domain = CachedForeignKey(AdministrativeDomain, on_delete=CASCADE)
+    segment = DocumentReferenceField(NetworkSegment, null=False, blank=False)
+    pool = DocumentReferenceField(Pool, null=False, blank=False)
+    project = CachedForeignKey(Project, on_delete=CASCADE, null=True, blank=True)
     # Workflow
     state: State = DocumentReferenceField(State, null=True, blank=True)
     # Last state change
@@ -363,27 +361,25 @@ class ManagedObject(
     # Last state change
     watcher_wait_ts = DateTimeField(null=True, blank=True)
     # Optional pool to route FM events
-    fm_pool: Pool | None = DocumentReferenceField(Pool, null=True, blank=True)
-    profile: Profile = DocumentReferenceField(
+    fm_pool = DocumentReferenceField(Pool, null=True, blank=True)
+    profile = DocumentReferenceField(
         Profile,
         null=False,
         blank=False,
         default=Profile.get_default_profile,
     )
-    vendor: Vendor | None = DocumentReferenceField(Vendor, null=True, blank=True)
-    platform: Platform | None = DocumentReferenceField(Platform, null=True, blank=True)
-    version: Firmware | None = DocumentReferenceField(Firmware, null=True, blank=True)
+    vendor = DocumentReferenceField(Vendor, null=True, blank=True)
+    platform = DocumentReferenceField(Platform, null=True, blank=True)
+    version = DocumentReferenceField(Firmware, null=True, blank=True)
     # Firmware version to upgrade
     # Empty, when upgrade not scheduled
-    next_version: Firmware | None = DocumentReferenceField(Firmware, null=True, blank=True)
-    object_profile: ManagedObjectProfile = CachedForeignKey(ManagedObjectProfile, on_delete=CASCADE)
+    next_version = DocumentReferenceField(Firmware, null=True, blank=True)
+    object_profile = CachedForeignKey(ManagedObjectProfile, on_delete=CASCADE)
     description = CharField(max_length=256, null=True, blank=True)
     # Access
-    auth_profile: AuthProfile | None = CachedForeignKey(
-        AuthProfile, null=True, blank=True, on_delete=CASCADE
-    )
+    auth_profile = CachedForeignKey(AuthProfile, null=True, blank=True, on_delete=CASCADE)
     scheme = IntegerField(choices=SCHEME_CHOICES)
-    address: str = INETField(null=True, blank=True)
+    address = INETField(null=True, blank=True)
     port: int = IntegerField(blank=True, null=True)
     user = CharField(max_length=32, blank=True, null=True)
     password = CharField(max_length=32, blank=True, null=True)
@@ -441,7 +437,7 @@ class ManagedObject(
         blank=False,
         default="P",
     )
-    l2_domain: L2Domain | None = DocumentReferenceField(L2Domain, null=True, blank=True)
+    l2_domain = DocumentReferenceField(L2Domain, null=True, blank=True)
     # CM
     config = GridVCSField("config")
     # Default VRF
@@ -451,8 +447,8 @@ class ManagedObject(
     # Reference to controller, when object is CPE
     controller: ManagedObject = ForeignKey("self", blank=True, null=True, on_delete=CASCADE)
     # Stencils
-    glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
-    shape_overlay_glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
+    glyph = DocumentReferenceField(Glyph, null=True, blank=True)
+    shape_overlay_glyph = DocumentReferenceField(Glyph, null=True, blank=True)
     shape_overlay_position = CharField(
         max_length=2,
         choices=[(x.value, x.value) for x in ShapeOverlayPosition],
@@ -480,8 +476,8 @@ class ManagedObject(
     software_image = CharField(max_length=255, null=True, blank=True)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
-    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
-    mappings: list[MappingItem] | None = PydanticField(
+    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    mappings = PydanticField(
         schema=MappingItems,
         blank=True,
         null=True,
@@ -679,18 +675,12 @@ class ManagedObject(
         default="P",
     )
     # Resource groups
-    static_service_groups: list[str] = ObjectIDArrayField(
+    static_service_groups = ObjectIDArrayField(db_index=True, blank=True, null=True, default=list)
+    effective_service_groups = ObjectIDArrayField(
         db_index=True, blank=True, null=True, default=list
     )
-    effective_service_groups: list[str] = ObjectIDArrayField(
-        db_index=True, blank=True, null=True, default=list
-    )
-    static_client_groups: list[str] = ObjectIDArrayField(
-        db_index=True, blank=True, null=True, default=list
-    )
-    effective_client_groups: list[str] = ObjectIDArrayField(
-        db_index=True, blank=True, null=True, default=list
-    )
+    static_client_groups = ObjectIDArrayField(db_index=True, blank=True, null=True, default=list)
+    effective_client_groups = ObjectIDArrayField(db_index=True, blank=True, null=True, default=list)
     labels: list[str] = ArrayField(CharField(max_length=250), blank=True, null=True, default=list)
     effective_labels: list[str] = ArrayField(
         CharField(max_length=250), blank=True, null=True, default=list

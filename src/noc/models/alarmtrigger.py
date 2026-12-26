@@ -46,9 +46,7 @@ class AlarmTrigger(ModelIdMixin, ModelByIdMixin, NOCModel):
     alarm_class_re = models.CharField(max_length=256)
     condition = models.CharField(max_length=256, default="True")
     time_pattern = models.ForeignKey(TimePattern, null=True, blank=True, on_delete=models.CASCADE)
-    resource_group: ResourceGroup | None = DocumentReferenceField(
-        ResourceGroup, null=True, blank=True
-    )
+    resource_group = DocumentReferenceField(ResourceGroup, null=True, blank=True)
     notification_group = models.ForeignKey(
         NotificationGroup,
         null=True,

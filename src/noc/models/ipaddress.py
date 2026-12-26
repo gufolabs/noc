@@ -87,8 +87,8 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     prefix: Prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
     vrf = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
     afi = models.CharField(max_length=1, choices=AFI_CHOICES)
-    address: str = INETField()
-    profile: AddressProfile = DocumentReferenceField(AddressProfile, null=False, blank=False)
+    address = INETField()
+    profile = DocumentReferenceField(AddressProfile, null=False, blank=False)
     name = models.CharField(max_length=255, null=False, blank=False)
     fqdn: str = models.CharField(
         max_length=255,
@@ -120,7 +120,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         models.CharField(max_length=250), blank=True, null=True, default=list
     )
     tt = models.IntegerField(blank=True, null=True)
-    state: State | None = DocumentReferenceField(State, null=True, blank=True)
+    state = DocumentReferenceField(State, null=True, blank=True)
     allocated_till = models.DateField(
         null=True,
         blank=True,
@@ -159,7 +159,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     # Timestamp of first discovery
     first_discovered = models.DateTimeField(null=True, blank=True)
     # Reference to remote system object has been imported from
-    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 
