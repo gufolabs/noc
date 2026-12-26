@@ -31,6 +31,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 logger = logging.getLogger(__name__)
 
@@ -199,15 +200,16 @@ class ReportInterfaceStatusApplication(ExtApplication):
         for ifp in InterfaceProfile.objects.filter():
             if_p[ifp.id] = {"name": ifp.name}
         mos = ManagedObject.objects.filter(is_managed=True)
+        user = logged_user(request)
         if (
-            request.user.is_superuser
+            user.is_superuser
             and not administrative_domain
             and not resource_group
             and not interface_profile
         ):
             mos = ManagedObject.objects.filter(is_managed=True)
-        if not request.user.is_superuser:
-            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(request.user))
+        if not user.is_superuser:
+            mos = mos.filter(administrative_domain__in=UserAccess.get_domains(user))
         if administrative_domain:
             ads = AdministrativeDomain.get_nested_ids(int(administrative_domain))
             mos = mos.filter(administrative_domain__in=ads)

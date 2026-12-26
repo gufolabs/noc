@@ -19,6 +19,7 @@ from noc.core.csvutils import IR_FAIL, IR_SKIP, IR_UPDATE, csv_export, csv_impor
 from noc.core.i18n import t
 from noc.models import get_model, load_models
 from noc.services.web.base.application import Application, view
+from noc.services.web.base.user import logged_user
 
 
 class CSVApplication(Application):
@@ -135,7 +136,7 @@ class CSVApplication(Application):
                 return new_csv_file, check_msg
 
             if form.is_valid():
-                if request.user.is_superuser:
+                if logged_user(request).is_superuser:
                     csv_file = StringIO(request.FILES["file"].read().decode())
                     resp_msg = ""
                 else:

@@ -63,6 +63,7 @@ from noc.models.object import Object
 from noc.models.objectmodel import ObjectModel
 from noc.models.sensor import Sensor
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 from .pbuilder import CrossingProposalsBuilder
 
@@ -362,7 +363,7 @@ class InvApplication(ExtApplication):
         if serial and m.get_data("asset", "part_no0"):
             o.set_data("asset", "serial", serial)
         o.save()
-        o.log("Created", user=request.user.username, system="WEB", op="CREATE")
+        o.log("Created", user=logged_user(request).username, system="WEB", op="CREATE")
         return str(o.id)
 
     @api.post(
@@ -393,7 +394,7 @@ class InvApplication(ExtApplication):
             if serial and model.get_data("asset", "part_no0"):
                 obj.set_data("asset", "serial", serial)
             obj.save()
-            obj.log("Created", user=request.user.username, system="WEB", op="CREATE")
+            obj.log("Created", user=logged_user(request).username, system="WEB", op="CREATE")
         return {"status": True}
 
     @api.delete(

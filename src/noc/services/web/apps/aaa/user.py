@@ -19,6 +19,7 @@ from noc.models.permission import Permission
 from noc.models.user import User
 from noc.services.web.base.extmodelapplication import ExtModelApplication, api
 from noc.services.web.base.site import site
+from noc.services.web.base.user import logged_user
 
 
 class UsernameParameter(StringParameter):
@@ -150,7 +151,7 @@ class UserApplication(ExtModelApplication):
         """
         Change user's password
         """
-        if not request.user.is_superuser:
+        if not logged_user(request).is_superuser:
             return self.response_forbidden("Permission denied")
         assert self.model is not None
         user = cast("Any", self.get_object_or_404(self.model, pk=object_id))

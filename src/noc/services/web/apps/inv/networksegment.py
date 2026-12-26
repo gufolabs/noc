@@ -17,6 +17,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.networksegment import NetworkSegment
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.user import logged_user
 
 
 class NetworkSegmentApplication(ExtDocApplication):
@@ -41,8 +42,9 @@ class NetworkSegmentApplication(ExtDocApplication):
 
     def queryset(self, request: HttpRequest, query=None):
         qs = super().queryset(request, query)
-        if not request.user.is_superuser:
-            qs = qs.filter(adm_domains__in=UserAccess.get_domains(request.user))
+        user = logged_user(request)
+        if not user.is_superuser:
+            qs = qs.filter(adm_domains__in=UserAccess.get_domains(user))
         return qs
 
     def instance_to_lookup(self, o, fields=None):

@@ -24,6 +24,7 @@ from noc.models.prefix import Prefix
 from noc.models.prefixbookmark import PrefixBookmark
 from noc.models.vrf import VRF
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 
 class IPAMApplication(ExtApplication):
@@ -136,7 +137,7 @@ class IPAMApplication(ExtApplication):
         # Free prefixes
         free_prefixes = list(IP.prefix(prefix.prefix).iter_free([pp.prefix for pp in prefixes]))
         # Get permissions
-        user = request.user
+        user = logged_user(request)
         can_view = prefix.can_view(user)
         can_change = prefix.can_change(user)
         can_bind_vc = can_change and Permission.has_perm(user, "ip:ipam:bind_vc")

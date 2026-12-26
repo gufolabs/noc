@@ -20,6 +20,7 @@ from noc.models.platform import Platform
 from noc.models.profile import Profile
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
+from noc.services.web.base.user import logged_user
 
 report_types = [
     ("profile", t("choice-by-profile")),
@@ -80,8 +81,8 @@ class ReportObjectsSummary(SimpleReport):
             for p in Profile.objects.all().as_pymongo().scalar("id", "name")
         }
 
-        if not request.user.is_superuser:
-            ad = tuple(UserAccess.get_domains(request.user))
+        if not logged_user(request).is_superuser:
+            ad = tuple(UserAccess.get_domains(logged_user(request)))
             wr = ("WHERE administrative_domain_id in ", ad)
             # wr_and = ("AND sam.administrative_domain_id in ", ad)
             wr_and2 = ("AND administrative_domain_id in ", ad)

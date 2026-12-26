@@ -25,6 +25,7 @@ from noc.models.user import User
 from .access import HasPerm, PermitLogged
 from .api import api, view
 from .application import Application
+from .user import logged_user
 
 __all__ = ["ExtApplication", "api", "view"]
 
@@ -323,13 +324,14 @@ class ExtApplication(Application):
         Set/reset favorite app status
         """
         v = action == "set"
-        fv = Favorites.objects.filter(user=request.user.id, app=self.app_id).first()
+        user = logged_user(request)
+        fv = Favorites.objects.filter(user=user.id, app=self.app_id).first()
         if fv:
             if fv.favorite_app != v:
                 fv.favorite_app = v
                 fv.save()
         elif v:
-            Favorites(user=request.user, app=self.app_id, favorite_app=v).save()
+            Favorites(user=user, app=self.app_id, favorite_app=v).save()
         return True
 
     @api.post(r"^favorites/item/(?P<item>[0-9a-f]+)/(?P<action>set|reset)/$", access=PermitLogged())
@@ -338,16 +340,17 @@ class ExtApplication(Application):
         Set/reset favorite items
         """
         item = self.fav_convert(item)
+        user = logged_user(request)
         if action == "set":
-            Favorites.add_item(request.user, self.app_id, item)
+            Favorites.add_item(user, self.app_id, item)
         else:
-            Favorites.remove_item(request.user, self.app_id, item)
+            Favorites.remove_item(user, self.app_id, item)
         return True
 
     @api.get(r"^futures/(?P<f_id>[0-9a-f]{24})/$", access="launch")
     def api_future_status(self, request: HttpRequest, f_id):
         op = self.get_object_or_404(
-            SlowOp, id=f_id, app_id=self.get_app_id(), user=request.user.username
+            SlowOp, id=f_id, app_id=self.get_app_id(), user=logged_user(request).username
         )
         if op.is_ready():
             # Note: the slow operation will be purged by TTL index

@@ -20,6 +20,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.outage import Outage
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
+from noc.services.web.base.user import logged_user
 
 
 class ReportForm(forms.Form):
@@ -78,9 +79,10 @@ class ReportOutagesApplication(SimpleReport):
             outages[o.object].append(o)
             otime[o.object] += (stop - start).total_seconds()
         td = d.total_seconds()
-        if not request.user.is_superuser:
+        user = logged_user(request)
+        if not user.is_superuser:
             for mo in ManagedObject.objects.exclude(
-                administrative_domain__in=UserAccess.get_domains(request.user)
+                administrative_domain__in=UserAccess.get_domains(user)
             ):
                 if mo.id in otime:
                     otime.pop(mo.id)

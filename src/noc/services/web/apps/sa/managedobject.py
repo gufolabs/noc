@@ -72,6 +72,7 @@ from noc.services.web.base.mixins.caps import CapsApiMixin
 from noc.services.web.base.mixins.state import StateMixin
 from noc.services.web.base.modelinline import ModelInline
 from noc.services.web.base.repoinline import RepoInline
+from noc.services.web.base.user import logged_user
 
 JP_CLAUSE_PATTERN = """jsonb_path_exists(caps, '$[*] ? (@.capability == "{}") ? (@.value {} {})')"""
 
@@ -427,8 +428,9 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
 
     def queryset(self, request: HttpRequest, query=None):
         qs = super().queryset(request, query)
-        if not request.user.is_superuser:
-            qs = qs.filter(UserAccess.Q(request.user))
+        user = logged_user(request)
+        if not user.is_superuser:
+            qs = qs.filter(UserAccess.Q(user))
         cq, _ = self.get_caps_Q(self.parse_request_query(request))
         if cq:
             qs = qs.filter(cq)

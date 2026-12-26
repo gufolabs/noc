@@ -23,6 +23,7 @@ from noc.models.style import Style
 from noc.models.userstate import UserState
 from noc.services.web.base.access import PermitLogged
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 from noc.support.cp import CPClient
 
 
@@ -151,7 +152,7 @@ class DesktopApplication(ExtApplication):
         """
         Get user settings
         """
-        user = request.user
+        user = logged_user(request)
         return {
             "username": user.username,
             "email": user.email,
@@ -229,7 +230,7 @@ class DesktopApplication(ExtApplication):
         """
         Get user state
         """
-        uid = request.user.id
+        uid = logged_user(request).id
         return {r.key: r.value for r in UserState.objects.filter(user_id=uid)}
 
     @api.get("^state/(?P<name>.+)/$", access=PermitLogged())
@@ -237,7 +238,7 @@ class DesktopApplication(ExtApplication):
         """
         Get user state
         """
-        uid = request.user.id
+        uid = logged_user(request).id
         return {r.key: r.value for r in UserState.objects.filter(user_id=uid, key=name)}
 
     @api.delete("^state/(?P<name>.+)/$", access=PermitLogged())
@@ -245,7 +246,7 @@ class DesktopApplication(ExtApplication):
         """
         Clear user state
         """
-        uid = request.user.id
+        uid = logged_user(request).id
         UserState.objects.filter(user_id=uid, key=name).delete()
         return True
 
@@ -254,7 +255,7 @@ class DesktopApplication(ExtApplication):
         """
         Clear user state
         """
-        uid = request.user.id
+        uid = logged_user(request).id
         if isinstance(request.body, bytes):
             value = request.body.decode()
         else:
@@ -276,7 +277,9 @@ class DesktopApplication(ExtApplication):
     def api_favapps(self, request: HttpRequest):
         favapps = [
             f.app
-            for f in Favorites.objects.filter(user=request.user.id, favorite_app=True).only("app")
+            for f in Favorites.objects.filter(user=logged_user(request).id, favorite_app=True).only(
+                "app"
+            )
         ]
         return [
             {

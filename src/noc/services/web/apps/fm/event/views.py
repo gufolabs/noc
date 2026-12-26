@@ -26,6 +26,7 @@ from noc.models.networksegment import NetworkSegment
 from noc.models.remotesystem import RemoteSystem
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 EVENTS_DEFAULT_WINDOW = config.web.events_windows
 
@@ -55,16 +56,17 @@ class EventApplication(ExtApplication):
                 {"success": False, "message": f"Invalid {self.start_param} param"},
                 status=self.BAD_REQUEST,
             )
-        if q.get("administrative_domain") and not request.user.is_superuser:
-            if int(q["administrative_domain"]) not in UserAccess.get_domains(request.user):
+        user = logged_user(request)
+        if q.get("administrative_domain") and not user.is_superuser:
+            if int(q["administrative_domain"]) not in UserAccess.get_domains(user):
                 return self.response(
                     {"success": False, "message": "Requested Adm Domain not permissions"},
                     status=self.BAD_REQUEST,
                 )
         if q.get("administrative_domain"):
             ads = [int(q["administrative_domain"])]
-        elif not request.user.is_superuser:
-            ads = UserAccess.get_domains(request.user)
+        elif not user.is_superuser:
+            ads = UserAccess.get_domains(user)
         else:
             ads = None
         if q.get("resource_group"):

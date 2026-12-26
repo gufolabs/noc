@@ -23,6 +23,7 @@ from noc.core.i18n import t
 from noc.models.administrativedomain import AdministrativeDomain
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 
 def get_column_width(name):
@@ -145,8 +146,8 @@ class ReportAlarmDetailApplication(ExtApplication):
         if administrative_domain:
             ads = AdministrativeDomain.get_nested_ids(administrative_domain)
 
-        if not request.user.is_superuser:
-            user_ads = UserAccess.get_domains(request.user)
+        if not logged_user(request).is_superuser:
+            user_ads = UserAccess.get_domains(logged_user(request))
             if administrative_domain and ads:
                 if administrative_domain not in user_ads:
                     ads = list(set(ads) & set(user_ads))

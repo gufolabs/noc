@@ -17,6 +17,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.resourcegroup import ResourceGroup
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extapplication import ExtApplication, api
+from noc.services.web.base.user import logged_user
 
 JP_CLAUSE_PATTERN = "jsonb_path_exists(caps, '$[*] ? (@.capability == \"{}\") ? (@.value {} {})')"
 
@@ -39,8 +40,8 @@ class ObjectListApplication(ExtApplication):
             q = d_Q(is_managed=True)
         else:
             q = d_Q()
-        if not request.user.is_superuser:
-            q &= UserAccess.Q(request.user)
+        if not logged_user(request).is_superuser:
+            q &= UserAccess.Q(logged_user(request))
         if query:
             sq = ManagedObject.get_search_Q(query)
             if sq:

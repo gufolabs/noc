@@ -22,6 +22,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.profile import Profile
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.extdocapplication import ExtDocApplication, api
+from noc.services.web.base.user import logged_user
 
 
 class MaintenanceApplication(ExtDocApplication):
@@ -40,8 +41,9 @@ class MaintenanceApplication(ExtDocApplication):
         Filter records for lookup
         """
         qs = super().queryset(request)
-        if not request.user.is_superuser:
-            user_ads = UserAccess.get_domains(request.user)
+        user = logged_user(request)
+        if not user.is_superuser:
+            user_ads = UserAccess.get_domains(user)
             qs = qs.filter(Q(administrative_domain=[]) | Q(administrative_domain__in=user_ads))
         if query and self.query_fields:
             q = qs.filter(self.get_Q(request, query))

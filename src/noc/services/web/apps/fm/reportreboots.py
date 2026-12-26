@@ -19,6 +19,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.reboot import Reboot
 from noc.models.useraccess import UserAccess
 from noc.services.web.base.simplereport import PredefinedReport, SimpleReport, TableColumn
+from noc.services.web.base.user import logged_user
 
 
 class ReportForm(forms.Form):
@@ -69,11 +70,12 @@ class ReportRebootsApplication(SimpleReport):
         ]
         data = list(Reboot._get_collection().aggregate(pipeline))
         # Get managed objects
-        if not request.user.is_superuser:
+        user = logged_user(request)
+        if not user.is_superuser:
             id_perm = [
                 mo.id
                 for mo in ManagedObject.objects.filter(
-                    administrative_domain__in=UserAccess.get_domains(request.user)
+                    administrative_domain__in=UserAccess.get_domains(user)
                 )
             ]
             ids = [x["_id"] for x in data if x["_id"] in id_perm]
@@ -91,7 +93,7 @@ class ReportRebootsApplication(SimpleReport):
                 WHERE id IN ({})""".format(", ".join(chunk))
             )
             mo_names.update({c[0]: c[1:3] for c in cursor})
-        if not request.user.is_superuser:
+        if not user.is_superuser:
             data = [
                 (mo_names.get(x["_id"], "---")[1], mo_names.get(x["_id"], "---")[0], x["count"])
                 for x in data
