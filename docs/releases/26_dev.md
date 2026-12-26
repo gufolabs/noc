@@ -32,6 +32,10 @@ The legacy NATS and Liftbridge stack has been fully retired. NOC 26 uses Kafka a
 
 NOC 26 advances the database platform to MongoDB 9, modernizing the data storage layer and aligning the platform with the latest MongoDB generation. The upgrade is accompanied by updated database drivers, compatibility improvements, and migration support to ensure a smooth transition from earlier MongoDB versions.
 
+### Flattened Model Architecture
+
+NOC 26 consolidates the model layer into a single flat package. Every model class now lives in its own module under `noc.models` instead of in the per-application `models/` directories and is imported directly, for example `from noc.models.managedobject import ManagedObject`. The hand-maintained model registry is replaced by a loader that discovers and registers the models, each of which declares an explicit, stable model identifier. The per-application prefixes in database table names are removed at the same time, and an upgrade migration renames the tables in place. The applications themselves are unchanged and keep their non-model components.
+
 ### Expanded Operating System Support [Draft]
 
 NOC 26 expands operating system support to include Debian 13, Ubuntu 26.04 LTS, and AlmaLinux 9, providing more deployment options across modern Linux environments, from traditional servers to cloud infrastructure.
@@ -39,6 +43,8 @@ NOC 26 expands operating system support to include Debian 13, Ubuntu 26.04 LTS, 
 ### Fault Management and Alarm Processing
 
 Alarm handling gains escalation profiles, alarm watching, alarm-action APIs, service diagnostics, and additional ETL mappings. These improvements extend the tools available for managing alarms and analyzing service health.
+
+The legacy MongoDB event models are retired. Event data is served from ClickHouse: the event views, reports, and alarm event counts query ClickHouse directly, and the `./noc events show`, `./noc events reclassify`, and `./noc events export` subcommands, which read the legacy MongoDB collections, are removed. No migration is required.
 
 ### Expanded Network Device and Vendor Support
 
@@ -135,4 +141,10 @@ The legacy `sa/profiles/<vendor>/<software>/` layout is no longer supported for 
 ```
 
 The fix moves each profile to `<custom root>/adapters/<flat name>/`, adds the required `name` attribute to profile classes, and rewrites legacy `noc.sa.profiles.` imports of the moved profiles (and of `Generic`/`Generic.Host`) to the flat `noc.adapters.<flat name>` module paths, as well as legacy `noc.core.adapters.i*` interface module names to their current names. References to other built-in profiles or to unmapped interface modules are not rewritten automatically — they are left in place and reported with a warning, so fix them manually with the help of `./noc adapter mangle`. It is idempotent and safe to rerun after an interrupted conversion.
+
+## Removed
+
+### convert_fm_events Fix
+
+The `convert_fm_events` data fix, recommended by the NOC 23.1 release notes, is removed. FM event data is served from ClickHouse, and the legacy MongoDB event models no longer exist, so the one-time conversion no longer applies. No action is required.
 
