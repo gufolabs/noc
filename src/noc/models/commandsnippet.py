@@ -55,7 +55,7 @@ class CommandSnippet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     description = models.TextField()
     snippet = models.TextField()
     change_configuration = models.BooleanField(default=False)
-    resource_group: ResourceGroup = DocumentReferenceField(ResourceGroup)
+    resource_group = DocumentReferenceField(ResourceGroup)
     is_enabled = models.BooleanField(default=True)
     timeout = models.IntegerField(default=60)
     require_confirmation = models.BooleanField(default=False)

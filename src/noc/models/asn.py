@@ -70,7 +70,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     asn = models.BigIntegerField(unique=True)
     # as-name RPSL Field
     as_name = models.CharField(max_length=64, null=True, blank=True)
-    profile: ASProfile = DocumentReferenceField(
+    profile = DocumentReferenceField(
         ASProfile, null=False, blank=False, default=ASProfile.get_default_profile
     )
     project = models.ForeignKey(

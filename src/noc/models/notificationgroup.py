@@ -160,13 +160,13 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         null=True,
         default=list,
     )
-    static_members: list[StaticMember] | None = PydanticField(
+    static_members = PydanticField(
         schema=StaticMembers,
         blank=True,
         null=True,
         default=list,
     )
-    subscription_settings: list[SubscriptionSettingItem] | None = PydanticField(
+    subscription_settings = PydanticField(
         schema=SubscriptionSettings,
         blank=True,
         null=True,
@@ -174,7 +174,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
     )
     # subscribed = ArrayField(CharField(max_length=100))
     subscription_to: list[str] = ArrayField(CharField(max_length=100), blank=True, null=True)
-    conditions: list[SubscriptionConditionItem] | None = PydanticField(
+    conditions = PydanticField(
         schema=SubscriptionConditions,
         blank=True,
         null=True,

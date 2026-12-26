@@ -66,7 +66,7 @@ class Project(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     code = models.CharField(max_length=256, unique=True)
     name = models.CharField(max_length=256)
     description = models.TextField(null=True, blank=True)
-    shape_overlay_glyph: Glyph | None = DocumentReferenceField(Glyph, null=True, blank=True)
+    shape_overlay_glyph = DocumentReferenceField(Glyph, null=True, blank=True)
     shape_overlay_position = models.CharField(
         max_length=2,
         choices=[(x.value, x.value) for x in ShapeOverlayPosition],
@@ -81,7 +81,7 @@ class Project(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel):
     )
     # Integration with external NRI systems
     # Reference to remote system object has been imported from
-    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

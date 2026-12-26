@@ -101,11 +101,11 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         blank=True,
         on_delete=models.CASCADE,
     )
-    vrf: VRF = CachedForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
+    vrf = CachedForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
     afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
-    prefix: str = CIDRField()
+    prefix = CIDRField()
     name: str = models.CharField(max_length=255, null=True, blank=True)
-    profile: PrefixProfile = DocumentReferenceField(PrefixProfile, null=False, blank=False)
+    profile = DocumentReferenceField(PrefixProfile, null=False, blank=False)
     asn: AS = CachedForeignKey(
         AS,
         null=True,
@@ -123,7 +123,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
     vlan: VLAN = DocumentReferenceField(VLAN, null=True, blank=True)
     description: str = models.TextField(blank=True, null=True)
     # Pools
-    pools: list[PoolItem] | None = PydanticField(
+    pools = PydanticField(
         schema=PoolItems,
         blank=True,
         null=True,
@@ -162,9 +162,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         blank=False,
         null=False,
     )
-    default_address_profile: AddressProfile | None = DocumentReferenceField(
-        AddressProfile, null=True, blank=True
-    )
+    default_address_profile = DocumentReferenceField(AddressProfile, null=True, blank=True)
     source = models.CharField(
         max_length=1,
         choices=[
@@ -187,7 +185,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
     # Timestamp of first discovery
     first_discovered = models.DateTimeField(null=True, blank=True)
     # Reference to remote system object has been imported from
-    remote_system: RemoteSystem | None = DocumentReferenceField(RemoteSystem, null=True, blank=True)
+    remote_system = DocumentReferenceField(RemoteSystem, null=True, blank=True)
     # Object id in remote system
     remote_id = models.CharField(max_length=64, null=True, blank=True)
 

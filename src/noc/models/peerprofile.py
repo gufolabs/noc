@@ -56,7 +56,7 @@ class PeerProfile(ModelIdMixin, ModelByIdMixin, NOCModel):
     name = CharField(max_length=32, unique=True)
     description = CharField(max_length=64)
     # Allow Type ?
-    workflow: Workflow = DocumentReferenceField(
+    workflow = DocumentReferenceField(
         Workflow,
         null=False,
         blank=False,
