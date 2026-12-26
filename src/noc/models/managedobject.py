@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -34,6 +35,7 @@ from django.db.models import (
     ForeignKey,
     IntegerField,
     Min,
+    QuerySet,
 )
 from django.db.models.query_utils import Q
 from pydantic import BaseModel, RootModel
@@ -857,7 +859,7 @@ class ManagedObject(
         return list(ManagedObject.objects.filter(q).values_list("id", flat=True))
 
     @classmethod
-    def get_by_l2_domains(cls, domains: Iterable[str]):
+    def get_by_l2_domains(cls, domains: Iterable[str]) -> QuerySet[ManagedObject]:
         """Getting object by L2 Domains"""
         q = Q(l2_domain__in=[str(x) for x in domains])
         ns = list(NetworkSegment.objects.filter(l2_domain__in=domains).scalar("id"))
@@ -1331,7 +1333,7 @@ class ManagedObject(
         if event_id in (self.EV_CONFIG_CHANGED, self.EV_VERSION_CHANGED):
             TextIndex.update_index(ManagedObject, self)
 
-    def save_config(self, data, validate: bool = True):
+    def save_config(self, data, validate: bool = True) -> bool:
         """
         Save new configuration to GridVCS
         Args:
@@ -1956,7 +1958,7 @@ class ManagedObject(
             return None
 
     @classmethod
-    def get_bi_selector(cls, cfg):
+    def get_bi_selector(cls, cfg) -> list[int]:
         qs = {}
         if "administrative_domain" in cfg:
             d = AdministrativeDomain.get_by_id(cfg["administrative_domain"])

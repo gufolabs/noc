@@ -117,7 +117,7 @@ class Firmware(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
             return False
         return r <= 0
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(f"{self.profile.id}{self.vendor.id}{self.version}")
 
     def clean(self) -> None:

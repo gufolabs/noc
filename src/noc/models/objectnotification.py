@@ -121,7 +121,7 @@ class ObjectNotification(ModelIdMixin, ModelByIdMixin, NOCModel):
         return f"{self.resource_group}, {self.notification_group}"
 
     @classmethod
-    def render_message(cls, event_id, context):
+    def render_message(cls, event_id, context) -> tuple[str | None, str | None]:
         """
         Render template for event
         Returns:

@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import datetime as dt
@@ -254,7 +255,7 @@ class Service(
 
     @classmethod
     @cachetools.cached(_id_bi_id_map_cache)
-    def get_bi_id_by_id(cls, sid):
+    def get_bi_id_by_id(cls, sid) -> Service | None:
         return Service.objects.filter(id=sid).scalar("bi_id").first()
 
     @classmethod

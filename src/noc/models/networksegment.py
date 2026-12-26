@@ -244,7 +244,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
                 o.run_discovery()
 
     @property
-    def has_children(self):
+    def has_children(self) -> bool:
         return bool(NetworkSegment.objects.filter(parent=self.id).only("id").first())
 
     def set_redundancy(self, status) -> None:

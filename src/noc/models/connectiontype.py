@@ -209,7 +209,7 @@ class ConnectionType(
         """
         return {m.scope for m in self.matchers if m.protocol in protocols}
 
-    def is_matched_scope(self, scope, protocols):
+    def is_matched_scope(self, scope, protocols) -> bool:
         """
         Check if connection type matches scope against list of protocols
         """

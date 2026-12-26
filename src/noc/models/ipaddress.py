@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import datetime as dt
 from collections.abc import Iterable, Iterator
-from typing import Any, ClassVar, Self, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -40,6 +40,9 @@ from .remotesystem import RemoteSystem
 from .state import State
 from .types.afi import AFI_CHOICES
 from .vrf import VRF
+
+if TYPE_CHECKING:  # for annotations
+    from .prefix import Prefix
 
 FREE_ADDRESS_STATE = "Free"
 
@@ -291,11 +294,11 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
         return self.afi == "6"
 
     @property
-    def resource_key(self):
+    def resource_key(self) -> str:
         return self.address
 
     @property
-    def resource_domain(self):
+    def resource_domain(self) -> Prefix:
         return self.prefix
 
     def reserve(

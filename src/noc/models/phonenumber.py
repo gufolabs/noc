@@ -98,7 +98,11 @@ class PhoneNumber(ModelIdMixin, DocumentByIdMixin, Document):
             if not self.phone_range:
                 msg = "Either range or profile must be set"
                 raise ValidationError(msg)
-            self.profile = self.phone_range.profile.default_number_profile
+            profile = self.phone_range.profile
+            if not profile:
+                msg = "Phone range has no profile"
+                raise ValidationError(msg)
+            self.profile = profile.default_number_profile
 
     @property
     def enum(self) -> str:

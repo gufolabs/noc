@@ -112,11 +112,11 @@ class VLAN(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Label
             return VLAN.get_by_vlan_num(domain, vlan=int(vlan)).first()
 
     @property
-    def resource_key(self):
+    def resource_key(self) -> int | None:
         return self.vlan
 
     @property
-    def resource_domain(self):
+    def resource_domain(self) -> L2Domain:
         return self.l2_domain
 
     @classmethod

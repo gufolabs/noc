@@ -19,7 +19,7 @@ class WhoisCache:
     """
 
     @classmethod
-    def has_asset_members(cls):
+    def has_asset_members(cls) -> bool:
         """
         Returns True if cache contains asset.members
         """
@@ -28,7 +28,7 @@ class WhoisCache:
         return bool(collection.count_documents({}))
 
     @classmethod
-    def has_origin_routes(cls):
+    def has_origin_routes(cls) -> bool:
         """
         Returns True if cache contains origin.routes
         """
@@ -37,7 +37,7 @@ class WhoisCache:
         return bool(collection.count_documents({}))
 
     @classmethod
-    def has_asset(cls, as_set):
+    def has_asset(cls, as_set) -> bool:
         """
         Returns true if as-set has members in cache
         """
@@ -118,7 +118,7 @@ class WhoisCache:
         ]
 
     @classmethod
-    def cone_power(cls, as_set, mask):
+    def cone_power(cls, as_set, mask) -> int:
         """
         Returns amount of prefixes of size _mask_ needed to cover as_set
         """

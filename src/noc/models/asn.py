@@ -131,7 +131,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
 
     @classmethod
     @cachetools.cached(_asn_cache, lock=id_lock)
-    def get_by_asn(cls, asn):
+    def get_by_asn(cls, asn) -> AS | None:
         return AS.objects.filter(asn=asn).first()
 
     def clean(self) -> None:
@@ -250,7 +250,7 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
             self.touch_rpsl()
 
     @property
-    def dot(self):
+    def dot(self) -> str:
         from .peer import Peer
 
         s = ["graph {"]

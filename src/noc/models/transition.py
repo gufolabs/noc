@@ -148,7 +148,7 @@ class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Collectio
         )
 
     @property
-    def json_name(self):
+    def json_name(self) -> str:
         return str(self)
 
     def clean(self) -> None:

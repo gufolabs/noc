@@ -868,7 +868,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
                 break
         return ac or self.alarm_class
 
-    def has_merged_downlinks(self):
+    def has_merged_downlinks(self) -> bool:
         """
         Check if alarm has merged downlinks
         """

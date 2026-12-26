@@ -16,6 +16,7 @@ from collections.abc import Iterator
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, IntField, ListField, ObjectIdField, StringField
+from mongoengine.queryset import QuerySet
 
 # NOC modules
 from noc.config import config
@@ -179,11 +180,11 @@ class Link(ModelIdMixin, DocumentByIdMixin, Document):
         # self.save()
 
     @classmethod
-    def object_links(cls, object):
+    def object_links(cls, object) -> QuerySet[Link]:
         return Link.objects.filter(linked_objects=object.id)
 
     @classmethod
-    def object_links_count(cls, object):
+    def object_links_count(cls, object) -> int:
         return Link.objects.filter(linked_objects=object.id).count()
 
     def on_save(self) -> None:

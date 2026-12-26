@@ -74,7 +74,7 @@ class PrefixAccess(ModelIdMixin, ModelByIdMixin, NOCModel):
             check_ipv6_prefix(self.prefix)
 
     @classmethod
-    def user_can_view(cls, user, vrf, afi, prefix):
+    def user_can_view(cls, user, vrf, afi, prefix) -> bool:
         """
         Check user has read access to prefix
         """
@@ -96,7 +96,7 @@ class PrefixAccess(ModelIdMixin, ModelByIdMixin, NOCModel):
         )
 
     @classmethod
-    def user_can_change(cls, user, vrf, afi, prefix):
+    def user_can_change(cls, user, vrf, afi, prefix) -> bool:
         """
         Check user has write access to prefix
         """

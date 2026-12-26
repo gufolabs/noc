@@ -101,7 +101,7 @@ class CommandSnippet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
                         vars[name][k] = v
         return vars
 
-    def expand(self, data):
+    def expand(self, data) -> str:
         """
         Expand snippet with variables
         """

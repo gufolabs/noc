@@ -285,7 +285,7 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
         now = dt.datetime.now()
         return [c for c in self.contacts if c.time_pattern.match(now)]
 
-    def get_full_name(self):
+    def get_full_name(self) -> str:
         """
         Returns the first_name plus the last_name, with a space in between.
         """

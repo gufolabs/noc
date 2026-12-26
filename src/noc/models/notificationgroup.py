@@ -560,7 +560,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         n.save()
         return n
 
-    def subscribe_object(self, o: Any, user: User):
+    def subscribe_object(self, o: Any, user: User) -> NotificationGroupSubscription:
         """Subscribe User to Group"""
         from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
@@ -585,7 +585,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         us.save()
         return us
 
-    def unsubscribe_object(self, o: Any, user: User):
+    def unsubscribe_object(self, o: Any, user: User) -> NotificationGroupSubscription | None:
         """Unsubscribe User"""
         from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
@@ -599,7 +599,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
             )
         return us
 
-    def supress_object(self, o: Any, user: User):
+    def supress_object(self, o: Any, user: User) -> NotificationGroupSubscription | None:
         """Supress Notification for subscription"""
         from .partials.notificationgroupsubscription import NotificationGroupSubscription
 

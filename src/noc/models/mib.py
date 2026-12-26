@@ -18,6 +18,7 @@ from typing import Any
 # Third-party modules
 from mongoengine.document import Document
 from mongoengine.fields import DateTimeField, DictField, IntField, ListField, StringField
+from mongoengine.queryset import QuerySet
 from pymongo import InsertOne
 
 # NOC modules
@@ -272,7 +273,7 @@ class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
         return None
 
     @property
-    def depended_by(self):
+    def depended_by(self) -> QuerySet[MIB]:
         return MIB.objects.filter(depends_on=self.name)
 
     def clean(self) -> None:

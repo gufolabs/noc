@@ -248,7 +248,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         return self.get_overlapping_ranges(self.vrf, self.afi, self.from_address, self.to_address)
 
     @classmethod
-    def address_is_locked(cls, vrf, afi, address):
+    def address_is_locked(cls, vrf, afi, address) -> bool:
         """
         Check wrether address is locked by any range
         """
