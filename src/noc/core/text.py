@@ -13,6 +13,9 @@ from contextlib import suppress
 from itertools import pairwise, zip_longest
 from typing import Any, overload
 
+# NOC modules
+from noc.core.script.error import UnexpectedResultError
+
 rx_header_start = re.compile(r"^\s*[-=]+[\s\+]+[-=]+")
 rx_col = re.compile(r"^([\s\+]*)([\-]+|[=]+)")
 rx_xml_item = re.compile(r"<([^\]+])>(.*?)</\1>", re.DOTALL | re.IGNORECASE)
@@ -1012,3 +1015,59 @@ def find_balanced(s: str, /, start: int = 0, closing: str = ")") -> int:
             case _:
                 pass
     return -1
+
+
+def ensure_search(rx: str | re.Pattern[str], s: str, flags: int = 0) -> re.Match[str]:
+    """
+    Search for a regular expression in a string, ensuring a match.
+
+    Wraps :func:`re.search`, raising an error if the pattern does not
+    match, so that callers may safely dereference the match object.
+
+    Args:
+        rx: Pattern to search for. A string or a compiled regular expression.
+        s: String to search in.
+        flags: Optional flags to control how the search is performed.
+            Only applied when ``rx`` is a string.
+
+    Returns:
+        The first match object found in ``s``.
+
+    Raises:
+        noc.core.script.error.UnexpectedResultError: If the pattern
+            does not match ``s``.
+    """
+    if isinstance(rx, str):
+        rx = re.compile(rx, flags)
+    match = rx.search(s)
+    if match is None:
+        raise UnexpectedResultError
+    return match
+
+
+def ensure_match(rx: str | re.Pattern[str], s: str, flags: int = 0) -> re.Match[str]:
+    """
+    Match a regular expression at the beginning of a string, ensuring a match.
+
+    Wraps :func:`re.match`, raising an error if the pattern does not
+    match, so that callers may safely dereference the match object.
+
+    Args:
+        rx: Pattern to match. A string or a compiled regular expression.
+        s: String to match against.
+        flags: Optional flags to control how the match is performed.
+            Only applied when ``rx`` is a string.
+
+    Returns:
+        The match object at the beginning of ``s``.
+
+    Raises:
+        noc.core.script.error.UnexpectedResultError: If the pattern
+            does not match the beginning of ``s``.
+    """
+    if isinstance(rx, str):
+        rx = re.compile(rx, flags)
+    match = rx.match(s)
+    if match is None:
+        raise UnexpectedResultError
+    return match

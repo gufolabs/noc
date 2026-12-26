@@ -30,8 +30,8 @@ class Script(BaseGetVersion[AlcatelAOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show ni")
-        match_sys = self.rx_sys.search(v)
-        match_serial = self.rx_ser.search(v)
+        match_sys = self.ensure_search(self.rx_sys, v)
+        match_serial = self.ensure_search(self.rx_ser, v)
         v = self.cli("show system")
         match = self.rx_ver.search(v)
         version = match.group("version")

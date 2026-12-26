@@ -7,6 +7,7 @@
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
+from noc.core.text import ensure_search
 
 from .profile import QtechQSW2500Profile
 
@@ -17,5 +18,5 @@ class Script(BaseGetChassisID[QtechQSW2500Profile]):
 
     def execute_cli(self):
         ver = self.cli("show version", cached=True)
-        match = self.profile.rx_ver.search(ver)
+        match = ensure_search(self.profile.rx_ver, ver)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

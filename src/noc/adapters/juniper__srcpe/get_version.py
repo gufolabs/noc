@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import JuniperSRCPEProfile
 
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[JuniperSRCPEProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version information")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {
             "vendor": "Juniper",
             "platform": match.group("platform"),

@@ -26,7 +26,7 @@ class Script(BaseGetVersion[FortinetFortigateProfile]):
         with suppress(TimeoutError):
             serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.1", cached=True)
             v = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True)
-            match = self.re_search(self.rx_snmp_ver, v)
+            match = self.ensure_search(self.rx_snmp_ver, v)
             return {
                 "vendor": "Fortinet",
                 "platform": match.group("platform"),
@@ -36,7 +36,7 @@ class Script(BaseGetVersion[FortinetFortigateProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("get system status")
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Fortinet",
             "platform": match.group("platform"),

@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[OneAccessTDREProfile]):
 
     def execute(self):
         self.cli("SELGRP Status")
-        match = self.rx_mac.search(self.cli("GET bridge/bridgeGroup/macAddress"))
+        match = self.ensure_search(self.rx_mac, self.cli("GET bridge/bridgeGroup/macAddress"))
         return [{"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}]

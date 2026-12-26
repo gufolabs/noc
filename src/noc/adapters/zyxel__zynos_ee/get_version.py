@@ -24,7 +24,7 @@ class Script(BaseGetVersion[ZyxelZyNOSEEProfile]):
 
     def execute(self) -> GetVersion:
         ver = self.cli("sys mrd atsh")
-        match = self.re_search(self.rx_ver, ver)
+        match = self.ensure_search(self.rx_ver, ver)
         return {
             "vendor": "Zyxel",
             "platform": match.group("platform") + "EE",

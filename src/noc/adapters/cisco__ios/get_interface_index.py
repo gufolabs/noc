@@ -24,7 +24,7 @@ class Script(BaseGetIfIndex[CiscoIOSProfile]):
         except self.CLISyntaxError:
             return None
 
-        match = self.re_search(self.rx_line, c)
+        match = self.ensure_search(self.rx_line, c)
         if match:
             return int(match.group("index"))
         return None

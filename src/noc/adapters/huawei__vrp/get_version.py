@@ -181,7 +181,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
         platform = None
         if self.rx_quidwai_metro_platform.search(v):
             # Fix CX300 platform
-            platform = self.rx_quidwai_metro_platform.search(v).group("platform")
+            platform = self.ensure_search(self.rx_quidwai_metro_platform, v).group("platform")
         if "NetEngine" in v or "MultiserviceEngine" in v or "HUAWEINE" in v or "HUAWEI NE" in v:
             # Use specified regex for this platform
             match_re_list.insert(0, self.rx_ver_snmp4_ne_me)

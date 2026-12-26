@@ -45,7 +45,7 @@ class Script(BaseGetVersion[EltexTAUProfile]):
     def execute_snmp(self) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.4.1.35265.4.14.0", cached=True)
         v = self.snmp.get("1.3.6.1.4.1.35265.4.5.0", cached=True)
-        match = self.rx_snmp_version.search(v)
+        match = self.ensure_search(self.rx_snmp_version, v)
         version = match.group("version")
         serial = self.snmp.get("1.3.6.1.4.1.35265.4.3.0", cached=True)
         hardware = self.snmp.get("1.3.6.1.4.1.35265.4.12.0", cached=True)

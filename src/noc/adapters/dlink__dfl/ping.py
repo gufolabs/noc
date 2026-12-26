@@ -33,5 +33,5 @@ class Script(BasePing[DLinkDFLProfile]):
             cmd += f" -length={size}"
 
         result = self.cli(cmd)
-        match = self.rx_result.search(result)
+        match = self.ensure_search(self.rx_result, result)
         return match.groupdict()

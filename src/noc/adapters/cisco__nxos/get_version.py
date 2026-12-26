@@ -35,7 +35,7 @@ class Script(BaseGetVersion[CiscoNXOSProfile]):
         r = {"vendor": "Cisco", "version": "Unsupported", "platform": "Unsupported"}
         try:
             v = self.snmp.get("1.3.6.1.2.1.1.1.0")  # sysDescr.0
-            match = self.rx_snmp_ver.search(v)
+            match = self.ensure_search(self.rx_snmp_ver, v)
             r["version"] = match.group("version")
             # Get platform via ENTITY-MIB
             # ENTITY-MIB::entPhysicalName

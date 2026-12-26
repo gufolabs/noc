@@ -21,4 +21,4 @@ class Script(BaseGetFQDN[DLinkDxSProfile]):
 
     def execute_cli(self) -> str:
         v = self.scripts.get_switch()
-        return self.rx_name.search(v).group("name").strip()
+        return self.ensure_search(self.rx_name, v).group("name").strip()

@@ -43,8 +43,7 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
             if platform:
                 _, platform = platform[0]
             version = self.snmp.getnext("1.2.840.10036.3.1.2.1.4", only_first=True)
-            if version:
-                _, version = version[0]
+            version = version[0][1] if version else ""
             serial = self.snmp.getnext(
                 "1.2.840.10036.2.1.1.1",
                 only_first=True,
@@ -55,7 +54,7 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
         except TimeoutError as e:
             raise self.UnexpectedResultError from e
 
-        v_match = self.rx_version.search(version)
+        v_match = self.ensure_search(self.rx_version, version)
         version = v_match.group("prefix") + "." + v_match.group("version")
         serial = MACAddressParameter().clean(serial).replace(":", "").upper()
         return {

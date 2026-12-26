@@ -34,7 +34,7 @@ class Script(BaseGetChassisID[DLinkDxSProfile]):
     SNMP_GETNEXT_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress"]]}
 
     def execute_cli(self):
-        match = self.rx_mac.search(self.scripts.get_switch())
+        match = self.ensure_search(self.rx_mac, self.scripts.get_switch())
         mac = match.group("id")
         # Found on DES-1210-10/ME/B2 version 10.05.B030
         # Need testing

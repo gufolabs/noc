@@ -35,7 +35,7 @@ class Script(BaseGetLocalUsers[EltexMESProfile]):
                     privilege = name.group("privilege")
                 else:
                     i = i + 1
-                    priv = self.rx_priv.match(data[i].strip())
+                    priv = self.ensure_match(self.rx_priv, data[i].strip())
                     privilege = priv.group("privilege")
                 if privilege == "15":
                     user_class = "superuser"

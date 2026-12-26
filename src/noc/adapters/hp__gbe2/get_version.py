@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import HPGbE2Profile
 
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[HPGbE2Profile]):
     def execute(self) -> GetVersion:
         v = self.cli("/info/sys/general")
         self.cli("/")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {
             "vendor": "HP",
             "platform": match.group("platform"),

@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import RaritanDominionSXProfile
 
@@ -22,5 +23,5 @@ class Script(BaseGetVersion[RaritanDominionSXProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {"vendor": "Raritan", "platform": "SX", "version": match.group("version")}

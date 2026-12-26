@@ -25,7 +25,7 @@ class Script(BaseGetVersion[ExtremeISWProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        platform = self.rx_platform.search(v).group("platform")
-        version = self.rx_version.search(v).group("version")
-        image = self.rx_image.search(v).group("image")
+        platform = self.ensure_search(self.rx_platform, v).group("platform")
+        version = self.ensure_search(self.rx_version, v).group("version")
+        image = self.ensure_search(self.rx_image, v).group("image")
         return {"vendor": "Extreme", "platform": platform, "version": version, "image": image}

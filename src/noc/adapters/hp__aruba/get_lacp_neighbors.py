@@ -28,9 +28,9 @@ class Script(BaseGetLACPNeighbors[HPArubaProfile]):
 
     def execute_cli(self, **kwargs) -> list[GetLACPNeighbors]:
         v = self.cli("show lacp configuration")
-        sid = self.rx_system_id.search(v).group("system_id")
+        sid = self.ensure_search(self.rx_system_id, v).group("system_id")
         v = self.cli("show lacp interfaces")
-        a_match = self.rx_actor_detail.search(v)
+        a_match = self.ensure_search(self.rx_actor_detail, v)
         p_match = self.rx_partner_detail.search(v)
         if not p_match:
             # Neighbors not found

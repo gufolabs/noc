@@ -205,14 +205,15 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
                 if slot_id in boards_status and not boards_status[slot_id]:
                     self.logger.debug("Board is not enabled. Skipping...")
                     continue
-            iftype = self.types.get(self.rx_type.search(p).group("type"))
+            iftype = self.types.get(self.ensure_search(self.rx_type, p).group("type"))
             if not iftype or iftype == "other":
                 continue
             interfaces[port_id] = {
                 "name": port_id,
-                "snmp_ifindex": self.rx_ifindex.search(p).group("ifindex"),
-                "oper_status": self.rx_oper_status.search(p).group("oper_status") == "up",
-                "admin_status": self.rx_admin_status.search(p).group("admin_status")
+                "snmp_ifindex": self.ensure_search(self.rx_ifindex, p).group("ifindex"),
+                "oper_status": self.ensure_search(self.rx_oper_status, p).group("oper_status")
+                == "up",
+                "admin_status": self.ensure_search(self.rx_admin_status, p).group("admin_status")
                 in ["up", "admin-up"],
                 "enabled_protocols": [],
                 "subinterfaces": [],
@@ -224,9 +225,12 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
             if ifname.startswith("ethernet") and port_id not in subifaces:
                 sub = {
                     "name": port_id,
-                    "snmp_ifindex": self.rx_ifindex.search(p).group("ifindex"),
-                    "oper_status": self.rx_oper_status.search(p).group("oper_status") == "up",
-                    "admin_status": self.rx_admin_status.search(p).group("admin_status")
+                    "snmp_ifindex": self.ensure_search(self.rx_ifindex, p).group("ifindex"),
+                    "oper_status": self.ensure_search(self.rx_oper_status, p).group("oper_status")
+                    == "up",
+                    "admin_status": self.ensure_search(self.rx_admin_status, p).group(
+                        "admin_status"
+                    )
                     in ["up", "admin-up"],
                     "enabled_afi": ["BRIDGE"],
                 }

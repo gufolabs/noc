@@ -24,6 +24,6 @@ class Script(BaseGetChassisID[LinksysVoIPProfile]):
     def execute(self):
         mac = self.http.get("/")
         mac = strip_html_tags(mac)
-        mac = self.rx_mac.search(mac)
+        mac = self.ensure_search(self.rx_mac, mac)
         mac = mac.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

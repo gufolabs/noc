@@ -574,7 +574,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                 r = self.cli(
                     f'show service id {fi["forwarding_instance"]} base | match invert-match "sap:"'
                 )
-                mo2 = self.re_rd.search(r)
+                mo2 = self.ensure_search(self.re_rd, r)
                 fi["rd"] = mo2.group("rd")
                 if fi["rd"] == "None":
                     fi.pop("rd")

@@ -45,9 +45,9 @@ class Script(BasePing[MikroTikRouterOSProfile]):
             return {
                 "success": match.group("received"),
                 "count": match.group("sent"),
-                "min": match.group("min"),
-                "avg": match.group("avg"),
-                "max": match.group("max"),
+                "min": float(match.group("min")),
+                "avg": float(match.group("avg")),
+                "max": float(match.group("max")),
             }
         match = self.rx_result1.search(c)
-        return {"success": match.group("received"), "count": match.group("sent")}
+        return {"success": int(match.group("received")), "count": int(match.group("sent"))}

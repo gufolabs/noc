@@ -140,7 +140,7 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         unique_fields=["name"],
     )
 
-    name: str = CharField(max_length=64, unique=True)
+    name = CharField(max_length=64, unique=True)
     uuid = UUIDField()
     description = TextField(null=True, blank=True)
     message_register_policy = CharField(

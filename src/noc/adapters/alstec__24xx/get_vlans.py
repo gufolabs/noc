@@ -27,6 +27,6 @@ class Script(BaseGetVlans[Alstec24xxProfile]):
 
     def execute(self) -> list[GetVlansItem]:
         r = []
-        match = self.rx_vlan.search(self.scripts.get_config())
+        match = self.ensure_search(self.rx_vlan, self.scripts.get_config())
         r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(match.group("vlans")))
         return r

@@ -81,7 +81,7 @@ class AuthProfile(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCModel, Labe
     snmp_ro = models.CharField(blank=True, null=True, max_length=64)
     snmp_rw = models.CharField(blank=True, null=True, max_length=64)
     # Allow to suggest credential by credential rules
-    enable_suggest_by_rule: bool = models.BooleanField(default=True)
+    enable_suggest_by_rule = models.BooleanField(default=True)
     # Auth Profile credential preferred on local
     preferred_profile_credential = models.BooleanField(default=True)
     # Integration with external NRI systems

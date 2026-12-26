@@ -36,7 +36,7 @@ class Script(BasePing[_3Com4500Profile]):
             cmd += f" -a {source_address}"
         cmd += f" {address}"
         ping = self.cli(cmd)
-        result = self.rx_result.search(ping)
+        result = self.ensure_search(self.rx_result, ping)
         return {
             "success": result.group("success"),
             "count": result.group("count"),

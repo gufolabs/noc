@@ -26,7 +26,7 @@ class Script(BasePing[QtechQSW2800Profile]):
         cmd = "ping"
         cmd += f" {address}"
         ping = self.cli(cmd)
-        result = self.rx_stat.search(ping)
+        result = self.ensure_search(self.rx_stat, ping)
         return {
             "success": result.group("success"),
             "count": result.group("count"),

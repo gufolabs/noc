@@ -145,9 +145,9 @@ class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
                     iface = {"name": ifname, "type": "physical", "subinterfaces": [sub]}
                     interfaces.append(iface)
 
-        match = self.re_search(self.rx_mac, self.cli("show atmlan mac-address"))
+        match = self.ensure_search(self.rx_mac, self.cli("show atmlan mac-address"))
         mac = match.group("mac")
-        match = self.re_search(self.rx_ip, self.cli("show atmlan ip-address"))
+        match = self.ensure_search(self.rx_ip, self.cli("show atmlan ip-address"))
         addr = match.group("ip")
         mask = match.group("mask")
         ip_address = f"{addr}/{IPv4.netmask_to_len(mask)}"

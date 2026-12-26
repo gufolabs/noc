@@ -47,8 +47,8 @@ class Script(BaseGetVersion[AlcatelTIMOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show system information")
-        match_sys = self.re_search(self.rx_sys, v)
-        match_ver = self.re_search(self.rx_ver, v)
+        match_sys = self.ensure_search(self.rx_sys, v)
+        match_ver = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Alcatel",
             "platform": match_sys.group("platform"),

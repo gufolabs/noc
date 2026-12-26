@@ -36,7 +36,7 @@ class Script(BaseGetIfIndex[HP1910Profile]):
              c = self.cli("show snmp mib ifmib ifindex %s" % interface)
          except self.CLISyntaxError:
              return None
-         match = self.re_search(self.rx_line, c)
+         match = self.ensure_search(self.rx_line, c)
          if match:
              iface_index = int(match.group("index"))
         return iface_index

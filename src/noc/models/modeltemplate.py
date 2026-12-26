@@ -100,7 +100,7 @@ class ModelTemplate(
     params = EmbeddedDocumentListField(Param)
     params_form = EmbeddedDocumentListField(ParamFormItem)
     allow_manual = BooleanField(default=False)  # Allow set by User
-    sticky: bool = BooleanField(default=False)  # If used, set to resource as template
+    sticky = BooleanField(default=False)  # If used, set to resource as template
     groups = EmbeddedDocumentListField(GroupItem)
     labels: list[str] = ListField(StringField())  # Manual Set
     # instances

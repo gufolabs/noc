@@ -22,6 +22,6 @@ class Script(BaseGetChassisID[CarelinkSWGProfile]):
 
     def execute(self):
         v = self.cli("show system", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

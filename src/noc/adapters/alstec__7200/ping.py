@@ -34,5 +34,5 @@ class Script(BasePing[Alstec7200Profile]):
             cmd += f" count {int(count)}"
         else:
             cmd += " count 5"
-        match = self.rx_line.search(self.cli(cmd))
+        match = self.ensure_search(self.rx_line, self.cli(cmd))
         return match.groupdict()

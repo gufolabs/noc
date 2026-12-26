@@ -93,7 +93,7 @@ class OrionNOSProfile(BaseProfile):
 
     def convert_interface_name(self, s):
         if self.rx_interface_name.match(s):
-            return self.rx_interface_name.match(s).group("re_port")
+            return self.ensure_match(self.rx_interface_name, s).group("re_port")
         return s
 
     INTERFACE_TYPES = {

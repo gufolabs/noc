@@ -25,7 +25,7 @@ class Script(BaseGetInventory[Alcatel7324RUProfile]):
 
     def execute(self) -> list[GetInventory]:
         s = self.cli("sys info show", cached=True)
-        match = self.rx_info.search(s)
+        match = self.ensure_search(self.rx_info, s)
         return [
             {
                 "type": "CHASSIS",

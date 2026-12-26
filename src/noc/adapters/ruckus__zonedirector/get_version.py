@@ -24,9 +24,9 @@ class Script(BaseGetVersion[RuckusZoneDirectorProfile]):
     def execute(self) -> GetVersion:
         ver = self.cli("show sysinfo", cached=True)
         # print (ver)
-        match = self.re_search(self.rx_ver, ver)
-        pmatch = self.re_search(self.rx_platform, ver)
-        smatch = self.re_search(self.rx_serial, ver)
+        match = self.ensure_search(self.rx_ver, ver)
+        pmatch = self.ensure_search(self.rx_platform, ver)
+        smatch = self.ensure_search(self.rx_serial, ver)
         return {
             "vendor": "Ruckus",
             "platform": pmatch.group("platform"),

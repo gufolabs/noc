@@ -37,7 +37,7 @@ class Script(BasePing[EltexMESProfile]):
         # if df:
         #    cmd+=" df-bit"
         ping = self.cli(cmd)
-        result = self.rx_result.search(ping)
+        result = self.ensure_search(self.rx_result, ping)
         r = {"success": result.group("success"), "count": result.group("count")}
         stat = self.rx_stat.search(ping)
         if stat:

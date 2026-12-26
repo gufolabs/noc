@@ -145,7 +145,7 @@ class Script(BaseGetInventory[BrocadeIronWareProfile]):
                         }
                     )
         elif "SX" in match.group("platform"):
-            chserial = self.rx_chserial.search(v)
+            chserial = self.ensure_search(self.rx_chserial, v)
             objects[0].update({"serial": chserial.group("serial")})
             power = self.cli("show chassis", cached=True)
             for line in self.sx_power.findall(power):

@@ -29,12 +29,12 @@ class Script(BaseGetVersion[VyattaVyattaProfile]):
             with suppress(TimeoutError):
                 # Fallback to CLI
                 v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
-                match = self.re_match(self.rx_snmp_ver, v)
+                match = self.ensure_match(self.rx_snmp_ver, v)
                 version = match.group("version")
 
         if not version:
             v = self.cli("show version")
-            match = self.re_search(self.rx_ver, v)
+            match = self.ensure_search(self.rx_ver, v)
             version = match.group("version")
 
         if "VyOS" in version:

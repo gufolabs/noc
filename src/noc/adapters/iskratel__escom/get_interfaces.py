@@ -149,9 +149,9 @@ class Script(BaseGetInterfaces[IskratelESCOMProfile]):
                 )
             if iface.group("mac"):
                 if self.rx_split_mac.match(iface.group("mac")):
-                    interfaces[ifname]["mac"] = self.rx_split_mac.match(iface.group("mac")).group(
-                        "mac"
-                    )
+                    interfaces[ifname]["mac"] = self.ensure_match(
+                        self.rx_split_mac, iface.group("mac")
+                    ).group("mac")
                 else:
                     interfaces[ifname]["mac"] = iface.group("mac")
             # Portchannel member

@@ -121,7 +121,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                     inst = match.groupdict()
                     inst["interfaces"] = []
                     for port in instanses.split("\n\n"):
-                        match = self.rx_port.search(port)
+                        match = self.rx_port1.search(port)
                         if match:
                             iface = match.groupdict()
                             iface["point_to_point"] = "Type: P2P" in port

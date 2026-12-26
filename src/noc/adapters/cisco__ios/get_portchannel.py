@@ -21,7 +21,7 @@ class Script(BaseGetPortchannel[CiscoIOSProfile]):
     rx_iface = re.compile(r"^(\S+)\(", re.MULTILINE)
 
     def extract_iface(self, i):
-        match = self.rx_iface.search(i)
+        match = self.ensure_search(self.rx_iface, i)
         return match.group(1)
 
     def execute_cli(self) -> list[GetPortchannelItem]:

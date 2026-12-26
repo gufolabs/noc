@@ -30,7 +30,7 @@ class Script(BaseGetVersion[AudiocodesMediant2000Profile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show info")
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Audiocodes",
             "platform": match.group("platform"),
@@ -40,7 +40,7 @@ class Script(BaseGetVersion[AudiocodesMediant2000Profile]):
     def execute_http(self) -> GetVersion:
         v = self.http.get("/SoftwareVersion")
         v = strip_html_tags(v)
-        match = self.rx_html_ver.search(v)
+        match = self.ensure_search(self.rx_html_ver, v)
         return {
             "vendor": "Audiocodes",
             "platform": "Mediant2000",

@@ -26,7 +26,7 @@ class Script(BaseGetVersion[f5BIGIPProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show /sys version")
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         return {
             "vendor": "f5",
             "platform": match.group("platform"),

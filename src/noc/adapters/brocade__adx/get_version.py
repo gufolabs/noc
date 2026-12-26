@@ -36,7 +36,7 @@ class Script(BaseGetVersion[BrocadeADXProfile]):
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 if v:
-                    match = self.re_search(self.rx_snmp_ver, v)
+                    match = self.ensure_search(self.rx_snmp_ver, v)
                     platform = match.group("platform")
                     return {
                         "vendor": "Brocade",
@@ -44,6 +44,6 @@ class Script(BaseGetVersion[BrocadeADXProfile]):
                         "version": match.group("version"),
                     }
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         platform = match.group("platform")
         return {"vendor": "Brocade", "platform": platform, "version": match.group("version")}

@@ -20,6 +20,6 @@ class Script(BaseGetChassisID[DellPowerconnect62xxProfile]):
     rx_mac = re.compile(r"Burned In MAC Address\.+ (?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
     def execute(self):
-        match = self.re_search(self.rx_mac, self.cli("show tech-support", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show tech-support", cached=True))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

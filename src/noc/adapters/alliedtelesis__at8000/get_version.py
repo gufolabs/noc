@@ -32,13 +32,13 @@ class Script(BaseGetVersion[AlliedTelesisAT8000Profile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show system")
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         return {
             "vendor": "Allied Telesis",
             "platform": match.group("platform"),
-            "version": self.rx_ver.search(v).group("version"),
+            "version": self.ensure_search(self.rx_ver, v).group("version"),
             "attributes": {
-                "Boot PROM": self.rx_bootprom.search(v).group("bootprom"),
+                "Boot PROM": self.ensure_search(self.rx_bootprom, v).group("bootprom"),
                 "Serial Number": match.group("serial"),
             },
         }

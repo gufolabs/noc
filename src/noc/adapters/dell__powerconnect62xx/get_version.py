@@ -26,7 +26,7 @@ class Script(BaseGetVersion[DellPowerconnect62xxProfile]):
 
     def execute(self) -> GetVersion:
         s = self.cli("show tech-support", cached=True)
-        match = self.re_search(self.rx_ver, s)
+        match = self.ensure_search(self.rx_ver, s)
         return {
             "vendor": "Dell",
             "platform": match.group("platform"),

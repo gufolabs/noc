@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[VitesseVSCProfile]):
 
     def execute(self):
         v = self.cli("show spanning-tree", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

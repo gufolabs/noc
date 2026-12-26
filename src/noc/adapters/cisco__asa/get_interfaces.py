@@ -157,7 +157,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                 for i in t:
                     if t[i].startswith("ControlEthernet"):
                         continue
-                    intf = self.rx_int_snmp.match(t[i])
+                    intf = self.ensure_match(self.rx_int_snmp, t[i])
                     intf.group("interface")
                     m[intf.group("interface")] = i
         return m

@@ -26,7 +26,7 @@ class Script(BaseGetChassisID[NSNTIMOSProfile]):
     def execute_cli(self):
         r = []
         v = self.cli("show chassis")
-        match = self.re_search(self.rx_id, v)
+        match = self.ensure_search(self.rx_id, v)
         r.append({"first_chassis_mac": match.group("id"), "last_chassis_mac": match.group("id")})
         with suppress(self.CLISyntaxError):
             v = self.cli("show card detail")

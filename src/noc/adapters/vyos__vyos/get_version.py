@@ -25,7 +25,7 @@ class Script(BaseGetVersion[VyOSVyOSProfile]):
 
     def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
-        match = self.rx_snmp_ver.search(v)
+        match = self.ensure_search(self.rx_snmp_ver, v)
         version = match.group("version")
         # Temporary hardcode `platform`
         return {"vendor": "VyOS", "platform": "x86_64", "version": version}

@@ -9,7 +9,7 @@
 import weakref
 from collections.abc import Callable
 from contextlib import suppress
-from typing import Any
+from typing import Any, overload
 
 # Third-party modules
 from gufo.snmp import (
@@ -213,6 +213,30 @@ class SNMP:
             return str(self.script.credentials["snmp_ro"]), version
         msg = "Native SNMP backend is not supported v3"
         raise NotImplementedError(msg)
+
+    @overload
+    def get(
+        self,
+        oids: str,
+        cached: bool = False,
+        version: int | None = None,
+        timeout: int = 10,
+        raw_varbinds: bool = False,
+        display_hints: dict[str, Callable] | None = None,
+        strict_value: bool = False,
+    ) -> Any: ...
+
+    @overload
+    def get(
+        self,
+        oids: dict[str, str],
+        cached: bool = False,
+        version: int | None = None,
+        timeout: int = 10,
+        raw_varbinds: bool = False,
+        display_hints: dict[str, Callable] | None = None,
+        strict_value: bool = False,
+    ) -> dict[str, Any]: ...
 
     def get(
         self,

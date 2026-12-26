@@ -25,7 +25,7 @@ class Script(BaseGetInventory[CiscoSMBProfile]):
     )
 
     def execute_cli(self) -> list[GetInventory]:
-        match = self.rx_item.search(self.cli("show inventory"))
+        match = self.ensure_search(self.rx_item, self.cli("show inventory"))
         return [
             {
                 "type": "CHASSIS",

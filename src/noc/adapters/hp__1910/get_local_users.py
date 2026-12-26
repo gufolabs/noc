@@ -31,7 +31,7 @@ class Script(BaseGetLocalUsers[HP1910Profile]):
                 i = i + 1
                 self.rx_status.search(data[i])
                 i = i + 6
-                priv = self.rx_priv.search(data[i])
+                priv = self.ensure_search(self.rx_priv, data[i])
                 privilege = priv.group("privilege")
                 if privilege == "3":
                     user_class = "superuser"

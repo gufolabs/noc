@@ -43,7 +43,7 @@ class Script(BaseGetLLDPNeighbors[BDCOMIOSProfile]):
         for match in self.rx_local_port.finditer(v):
             local_interface = match.group("port")
             c = self.cli(f"show lldp neighbors interface {local_interface}")
-            match1 = self.rx_remote.search(c)
+            match1 = self.ensure_search(self.rx_remote, c)
             chassis_id = match1.group("chassis_id")
             if is_ipv4(chassis_id) or is_ipv6(chassis_id):
                 chassis_id_subtype = LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS

@@ -29,7 +29,7 @@ class Script(BaseGetLocalUsers[_3Com4500Profile]):
             name = self.rx_name.search(data[i])
             if name:
                 i = i + 1
-                stat = self.rx_status.search(data[i])
+                stat = self.ensure_search(self.rx_status, data[i])
                 status = bool(stat.group("status") == "Active")
                 i = i + 10
                 priv = self.rx_priv.search(data[i])

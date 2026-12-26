@@ -211,7 +211,7 @@ class ServiceProfile(
     diagnostic_status = EmbeddedDocumentListField(DiagnosticSettings)
     # Capabilities
     caps_profile: CapsProfile | None = ReferenceField(CapsProfile, required=False)
-    caps_exposed: bool = BooleanField(default=False)
+    caps_exposed = BooleanField(default=False)
     # Integration with external NRI and TT systems
     # Reference to remote system object has been imported from
     remote_system = ReferenceField(RemoteSystem)

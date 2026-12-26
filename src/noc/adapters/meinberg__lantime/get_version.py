@@ -33,7 +33,7 @@ class Script(BaseGetVersion[MeinbergLANTIMEProfile]):
 
         r = self.cli("cat /proc/version", cached=True)
         if "No such file or directory" not in r:
-            match = self.rx_ver.search(r)
+            match = self.ensure_search(self.rx_ver, r)
             version = match.group("version")
             codename = match.group("codename")
             distr = match.group("distr")

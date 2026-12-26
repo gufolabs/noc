@@ -31,7 +31,7 @@ class Script(BaseGetChassisID[Force10FTOSProfile]):
         S-series
         """
         v = self.cli("show system brief")
-        match = self.re_search(self.rx_system_id, v)
+        match = self.ensure_search(self.rx_system_id, v)
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 
@@ -43,6 +43,6 @@ class Script(BaseGetChassisID[Force10FTOSProfile]):
         C/E-series
         """
         v = self.cli("show chassis brief")
-        match = self.re_search(self.rx_chassis_id, v)
+        match = self.ensure_search(self.rx_chassis_id, v)
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

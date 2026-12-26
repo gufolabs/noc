@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import CiscoCatOSProfile
 
@@ -28,6 +29,6 @@ class Script(BaseGetVersion[CiscoCatOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version")
-        platform = rx_platform.search(v).group("platform")
-        version = rx_version.search(v).group("version")
+        platform = ensure_search(rx_platform, v).group("platform")
+        version = ensure_search(rx_version, v).group("version")
         return {"vendor": "Cisco", "platform": platform, "version": version}

@@ -21,5 +21,5 @@ class Script(BaseGetVersion[IskratelVOIPProfile]):
     rx_ver = re.compile(r"^\s*MAIN: (?P<version>\S+)\s*\n", re.MULTILINE)
 
     def execute(self) -> GetVersion:
-        match = self.rx_ver.search(self.cli("show version"))
+        match = self.ensure_search(self.rx_ver, self.cli("show version"))
         return {"vendor": "Iskratel", "platform": "VOIP", "version": match.group("version")}

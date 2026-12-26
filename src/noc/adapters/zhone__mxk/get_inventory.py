@@ -49,7 +49,7 @@ class Script(BaseGetInventory[ZhoneMXKProfile]):
             slot_no = match.group("slot_no")
             descr = match.group("descr")
             c = self.cli(f"eeshow card {slot_no}", cached=True)
-            match1 = self.rx_card.search(c)
+            match1 = self.ensure_search(self.rx_card, c)
             r.append(
                 {
                     "type": "LINECARD",

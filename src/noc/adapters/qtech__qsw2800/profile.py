@@ -14,6 +14,7 @@ from dateutil.parser import ParserError, parse
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
+from noc.core.text import ensure_match
 
 
 class QtechQSW2800Profile(BaseProfile):
@@ -79,12 +80,12 @@ class QtechQSW2800Profile(BaseProfile):
         On Qtech.QSW2800
         """
         if not cls.rx_path_version.match(v1) and cls.rx_date_format.match(v1):
-            v_part, d_part = cls.rx_date_format.match(v1).groups()
+            v_part, d_part = cls.ensure_match(cls.rx_date_format, v1).groups()
             with suppress(ParserError):
                 d_part = parse(d_part)
                 v1 = f"{v_part} {d_part.isoformat()}"
         if not cls.rx_path_version.match(v2) and cls.rx_date_format.match(v2):
-            v_part, d_part = cls.rx_date_format.match(v2).groups()
+            v_part, d_part = cls.ensure_match(cls.rx_date_format, v2).groups()
             with suppress(ParserError):
                 d_part = parse(d_part)
                 v2 = f"{v_part} {d_part.isoformat()}"
@@ -104,7 +105,7 @@ class QtechQSW2800Profile(BaseProfile):
         if match:
             return f"Ethernet1/{int(match.group('number'))}"
         if self.rx_split_ifname.match(s):
-            return f"Ethernet{self.rx_split_ifname.match(s).group(2)}"
+            return f"Ethernet{self.ensure_match(self.rx_split_ifname, s).group(2)}"
         return s
 
     _IF_TYPES = {
@@ -157,7 +158,7 @@ class QtechQSW2800Profile(BaseProfile):
                 row = []
             if QtechQSW2800Profile.rx_part_splitter.match(line) and not is_part:
                 is_part = True
-                part_name = QtechQSW2800Profile.rx_part_splitter.match(line).group(1)
+                part_name = ensure_match(QtechQSW2800Profile.rx_part_splitter, line).group(1)
                 # print("Part start: %s" % part_name)
                 continue
             if not line.strip():

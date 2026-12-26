@@ -23,8 +23,8 @@ class Script(BaseGetVersion[_3ComSuperStackProfile]):
 
     def execute(self) -> GetVersion:
         p = self.motd
-        platform = self.rx_platform.search(p).group("platform")
+        platform = self.ensure_search(self.rx_platform, p).group("platform")
         v = self.cli("system display")
         v = v.replace(":", "")
-        version = self.rx_version.search(v).group("version")
+        version = self.ensure_search(self.rx_version, v).group("version")
         return {"vendor": "3Com", "platform": platform, "version": version}

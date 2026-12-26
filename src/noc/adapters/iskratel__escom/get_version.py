@@ -54,7 +54,7 @@ class Script(BaseGetVersion[IskratelESCOMProfile]):
         else:
             raise NotImplementedError
         if platform == "ESCOM L":
-            hw_match = self.rx_hw_escom_l.search(v)
+            hw_match = self.ensure_search(self.rx_hw_escom_l, v)
             return {
                 "vendor": "Iskratel",
                 "version": match.group("version"),

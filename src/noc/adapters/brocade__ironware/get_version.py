@@ -26,7 +26,7 @@ class Script(BaseGetVersion[BrocadeIronWareProfile]):
 
     def execute_snmp(self) -> GetVersion:
         v = self.snmp.get("1.3.6.1.2.1.1.1.0")  # sysDescr.0
-        match = self.rx_snmp_ver.search(v)
+        match = self.ensure_search(self.rx_snmp_ver, v)
         return {
             "vendor": "Brocade",
             "platform": match.group("platform"),
@@ -35,8 +35,8 @@ class Script(BaseGetVersion[BrocadeIronWareProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match1 = self.rx_sw_ver.search(v)
-        match2 = self.rx_hw_ver.search(v)
+        match1 = self.ensure_search(self.rx_sw_ver, v)
+        match2 = self.ensure_search(self.rx_hw_ver, v)
         return {
             "vendor": "Brocade",
             "platform": match2.group("version"),

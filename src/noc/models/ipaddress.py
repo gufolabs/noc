@@ -86,10 +86,10 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
 
     prefix: Prefix = models.ForeignKey("ip.Prefix", on_delete=models.CASCADE)
     vrf = models.ForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
-    afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
+    afi = models.CharField(max_length=1, choices=AFI_CHOICES)
     address = INETField()
     profile = DocumentReferenceField(AddressProfile, null=False, blank=False)
-    name: str = models.CharField(max_length=255, null=False, blank=False)
+    name = models.CharField(max_length=255, null=False, blank=False)
     fqdn: str = models.CharField(
         max_length=255,
         validators=[check_fqdn],

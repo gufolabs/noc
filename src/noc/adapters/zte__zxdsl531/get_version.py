@@ -10,7 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
-from noc.core.text import strip_html_tags
+from noc.core.text import ensure_search, strip_html_tags
 
 from .profile import ZTEZXDSL531Profile
 
@@ -28,7 +28,7 @@ class Script(BaseGetVersion[ZTEZXDSL531Profile]):
         elif self.access_profile.scheme == self.HTTP:
             v = self.http.get("/info.html")
             v = strip_html_tags(v)
-            match = rx_html_ver.search(v)
+            match = ensure_search(rx_html_ver, v)
             version = match.group("version")
         else:
             msg = "Unsupported access scheme"

@@ -24,7 +24,7 @@ class Script(BaseGetVersion[EricssonMINILINKProfile]):
 
     def execute(self) -> GetVersion:
         ver = self.cli_clean("show version", cached=True)
-        match = self.rx_ver.search(ver)
+        match = self.ensure_search(self.rx_ver, ver)
         return {
             "vendor": "Ericsson",
             "platform": match.group("platform"),

@@ -46,7 +46,7 @@ class Script(BaseGetVersion[NSNTIMOSProfile]):
         except (TimeoutError, SNMPError) as e:
             raise NotImplementedError from e
         if "TiMOS" in v:
-            match = self.re_search(self.rx_ver_snmp, v)
+            match = self.ensure_search(self.rx_ver_snmp, v)
             version = match.group("version")
         for oid, v in self.snmp.getnext("1.3.6.1.4.1.6527.3.1.2.2.1.3.1.4", cached=True):
             platform = self.CHASSIS_TYPES[v]
@@ -58,8 +58,8 @@ class Script(BaseGetVersion[NSNTIMOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show system information")
-        match_sys = self.re_search(self.rx_sys, v)
-        match_ver = self.re_search(self.rx_ver, v)
+        match_sys = self.ensure_search(self.rx_sys, v)
+        match_ver = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "NSN",
             "platform": match_sys.group("platform"),

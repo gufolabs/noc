@@ -28,7 +28,7 @@ class Script(BaseGetVersion[ExtremeSummit200Profile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version detail")
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         return {
             "vendor": "Extreme",
             "platform": match.group("platform"),

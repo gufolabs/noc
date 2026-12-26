@@ -51,7 +51,7 @@ class Script(BaseGetMACAddressTable[NSNhiX56xxProfile]):
                     f"show port statistics interface {ifname}",
                     cached=True,  # used in get_interfaces
                 )
-                match1 = self.rx_port_name.search(v1)
+                match1 = self.ensure_search(self.rx_port_name, v1)
                 port_map[ifname] = match1.group("ifname")
             reset = f" port {ports[0]}-{ports[-1]}"
         cmd = cmd + reset

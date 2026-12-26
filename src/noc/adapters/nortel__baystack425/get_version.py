@@ -23,6 +23,6 @@ class Script(BaseGetVersion[NortelBayStack425Profile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show sys-info")
-        platform = self.re_search(self.rx_platform, v).group("platform")
-        version = self.re_search(self.rx_version, v).group("version")
+        platform = self.ensure_search(self.rx_platform, v).group("platform")
+        version = self.ensure_search(self.rx_version, v).group("version")
         return {"vendor": "Nortel", "platform": platform, "version": version}

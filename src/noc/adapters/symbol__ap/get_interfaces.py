@@ -81,7 +81,7 @@ class Script(BaseGetInterfaces[SymbolAPProfile]):
                         iface["subinterfaces"][0]["untagged_vlan"] = int(vlans)
                     else:
                         if "*" in vlans:
-                            untagged = int(self.rx_native.search(vlans).group(1))
+                            untagged = int(self.ensure_search(self.rx_native, vlans).group(1))
                             iface["subinterfaces"][0]["untagged_vlan"] = untagged
                             vlans = vlans.replace("*", "")
                             tagged = self.expand_rangelist(vlans)

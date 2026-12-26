@@ -23,7 +23,7 @@ class Script(BaseGetInventory[DLinkDES21xxProfile]):
     )
 
     def execute(self) -> list[GetInventory]:
-        match = self.re_search(self.rx_ver, self.cli("show switch"))
+        match = self.ensure_search(self.rx_ver, self.cli("show switch"))
         return [
             {
                 "type": "CHASSIS",

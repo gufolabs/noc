@@ -161,7 +161,7 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
             if not block:
                 continue
             if self.rx_vlan_match.match(block):
-                vid = int(self.rx_vlan_match.match(block).group("vid"))
+                vid = int(self.ensure_match(self.rx_vlan_match, block).group("vid"))
                 continue
             if vid is None:
                 continue

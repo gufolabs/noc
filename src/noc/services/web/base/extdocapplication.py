@@ -52,6 +52,7 @@ from noc.core.mongo.fields import (
     PlainReferenceListField,
 )
 from noc.core.protocols.get_css_class import GetCssClass
+from noc.core.text import ensure_match
 from noc.core.validators import is_int, is_uuid
 from noc.models.label import Label
 from noc.models.modelprotectionprofile import ModelProtectionProfile
@@ -375,7 +376,7 @@ class ExtDocApplication(ExtApplication):
         # extjs not working with same parameter name in query
         for p in list(q.keys()):
             if p.endswith("__in") and self.rx_oper_splitter.match(p):
-                field = self.rx_oper_splitter.match(p).group("field") + "__in"
+                field = ensure_match(self.rx_oper_splitter, p).group("field") + "__in"
                 if field not in q:
                     q[field] = [q[p]]
                 else:

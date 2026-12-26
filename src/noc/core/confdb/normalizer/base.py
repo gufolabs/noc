@@ -7,12 +7,14 @@
 
 # Python modules
 import itertools
+import re
 from collections import defaultdict
 from functools import partial
 from typing import Any, cast
 
 # NOC modules
 from noc.core.ip import IP, IPv4, IPv6
+from noc.core.text import ensure_match, ensure_search
 from noc.core.validators import ValidationError
 
 from ..syntax.base import SYNTAX
@@ -195,6 +197,16 @@ class BaseNormalizerMetaclass(type):
 class BaseNormalizer(metaclass=BaseNormalizerMetaclass):
     # Custom syntax to enrich ConfDB
     SYNTAX = []
+
+    @classmethod
+    def ensure_search(cls, pattern: str | re.Pattern[str], s: str) -> re.Match[str]:
+        """Run re.search, raising UnexpectedResultError on no match."""
+        return ensure_search(pattern, s)
+
+    @classmethod
+    def ensure_match(cls, pattern: str | re.Pattern[str], s: str) -> re.Match[str]:
+        """Run re.match, raising UnexpectedResultError on no match."""
+        return ensure_match(pattern, s)
 
     def __init__(self, object, tokenizer, errors_policy: str = "strict") -> None:
         self.object = object

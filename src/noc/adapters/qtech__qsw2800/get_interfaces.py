@@ -164,7 +164,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
                 if "ipv4 addresses" not in sub:
                     sub["enabled_afi"].append("IPv4")
                     sub["ipv4_addresses"] = []
-                    vid = self.rx_vid.search(ifname)
+                    vid = self.ensure_search(self.rx_vid, ifname)
                     sub["vlan_ids"] = [int(vid.group("vid"))]
                 ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
                 sub["ipv4_addresses"].append(ip)

@@ -31,6 +31,6 @@ class Script(BaseGetChassisID[ZyxelZyNOSEEProfile]):
                 return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 
         # Fallback to CLI
-        match = self.rx_ver.search(self.cli("sys mrd atsh", cached=True))
+        match = self.ensure_search(self.rx_ver, self.cli("sys mrd atsh", cached=True))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

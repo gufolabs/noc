@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
+from noc.core.text import ensure_search
 
 from .profile import DLinkDxSProfile
 
@@ -43,5 +44,5 @@ class Script(BasePing[DLinkDxSProfile]):
         #    cmd+=" df-bit"
         r = self.cli(cmd)
         rx = self.find_re([self.rx_result, self.rx_result_des1210], r)
-        match = rx.search(r)
+        match = ensure_search(rx, r)
         return {"success": int(match.group("success")), "count": int(match.group("count"))}

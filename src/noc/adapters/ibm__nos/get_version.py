@@ -30,7 +30,7 @@ class Script(BaseGetVersion[IBMNOSProfile]):
     def execute_snmp(self) -> GetVersion:
         with suppress(TimeoutError):
             p = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
-            match = self.rx_pla.search(p)
+            match = self.ensure_search(self.rx_pla, p)
             platform = match.group("platform")
             version = self.snmp.get(
                 "1.3.6.1.2.1.47.1.1.1.1.10.1", cached=True
@@ -49,9 +49,9 @@ class Script(BaseGetVersion[IBMNOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version | exclude Temp", cached=True)
-        match1 = self.rx_pla.search(v)
-        match2 = self.rx_ver.search(v)
-        match3 = self.rx_ser.search(v)
+        match1 = self.ensure_search(self.rx_pla, v)
+        match2 = self.ensure_search(self.rx_ver, v)
+        match3 = self.ensure_search(self.rx_ser, v)
 
         platform = match1.group("platform")
         version = match2.group("version")

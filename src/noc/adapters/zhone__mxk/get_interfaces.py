@@ -73,7 +73,7 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
         ifcount = 0
         v = self.cli("showlinestatus 1 a")
         for match in self.rx_ether_status.finditer(v):
-            ifname = self.rx_ifbase1.search(match.group("ifname")).group(1)
+            ifname = self.ensure_search(self.rx_ifbase1, match.group("ifname")).group(1)
             mac = MAC(int(MAC(start_mac)) + ifcount)
             ifcount = ifcount + 1
             admin_status = match.group("status") != "ADMIN DOWN (3)"
@@ -99,7 +99,7 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
             interfaces.append(iface)
         v = self.cli("interface show")
         for match in self.rx_ip.finditer(v):
-            ifname = self.rx_ifbase1.search(match.group("name")).group(1)
+            ifname = self.ensure_search(self.rx_ifbase1, match.group("name")).group(1)
             for i in interfaces:
                 if i["name"] == ifname:
                     sub = {
@@ -127,7 +127,9 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
                 c = self.cli(f"showlinestatus {slot_no} {port}")
                 if port_type == "GPON":
                     for match1 in self.rx_olt_status.finditer(c):
-                        ifname = self.rx_ifbase1.search(match1.group("ifname")).group(1)
+                        ifname = self.ensure_search(self.rx_ifbase1, match1.group("ifname")).group(
+                            1
+                        )
                         admin_status = match1.group("status") != "ADMIN DOWN (3)"
                         oper_status = match1.group("status") == "ACTIVE (1)"
                         iface = {

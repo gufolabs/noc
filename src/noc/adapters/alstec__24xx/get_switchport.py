@@ -36,7 +36,9 @@ class Script(BaseGetSwitchport[Alstec24xxProfile]):
             iface, body = ne[n : n + 2]
             r.append({"interface": iface, "tagged": [], "members": []})
             if self.rx_pvid.search(body):
-                r[-1]["untagged"] = self.rx_pvid.search(body).group("pvid")
+                r[-1]["untagged"] = self.ensure_search(self.rx_pvid, body).group("pvid")
             if self.rx_tagged.search(body):
-                r[-1]["tagged"] = self.expand_rangelist(self.rx_tagged.search(body).group("tagged"))
+                r[-1]["tagged"] = self.expand_rangelist(
+                    self.ensure_search(self.rx_tagged, body).group("tagged")
+                )
         return r

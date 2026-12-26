@@ -34,8 +34,8 @@ class Script(BasePing[HuaweiVRPProfile]):
             cmd += f" -a {source_address}"
         cmd += f" {address}"
         pr = self.cli(cmd)
-        m1 = self.re_search(self.rx_count, pr)
-        m2 = self.re_search(self.rx_rtt, pr)
+        m1 = self.ensure_search(self.rx_count, pr)
+        m2 = self.ensure_search(self.rx_rtt, pr)
         return {
             "success": m1.group("success"),
             "count": m1.group("count"),

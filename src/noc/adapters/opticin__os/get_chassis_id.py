@@ -25,6 +25,6 @@ class Script(BaseGetChassisID[OpticinOSProfile]):
     def execute_cli(self, **kwargs):
         # Fallback to CLI
         v = self.cli("show system")
-        match = self.re_search(self.rx_mac, v)
+        match = self.ensure_search(self.rx_mac, v)
         mac = MACAddressParameter().clean(match.group("id"))
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

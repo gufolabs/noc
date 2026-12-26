@@ -12,6 +12,7 @@ import re
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
 from noc.core.confdb.syntax.defs import DEF
 from noc.core.confdb.syntax.patterns import BOOL, IF_NAME
+from noc.core.text import ensure_match
 from noc.core.validators import is_ipv4
 
 rx_vlan_if = re.compile(r"Vlan(?:if|If|)(\d+)")
@@ -115,7 +116,9 @@ class VRPNormalizer(BaseNormalizer):
         yield self.make_unit_description(interface=if_name, unit=unit_name, description="")
         if rx_vlan_if.match(if_name):
             yield self.make_unit_vlan_id(
-                interface=if_name, unit=unit_name, vlan_id=int(rx_vlan_if.match(if_name).group(1))
+                interface=if_name,
+                unit=unit_name,
+                vlan_id=int(ensure_match(rx_vlan_if, if_name).group(1)),
             )
 
     @match("interface", ANY, "mpls")

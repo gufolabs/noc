@@ -54,7 +54,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
         Returns admin status of the interface
         """
         s = self.cli(f"show interface config {iface}")
-        match = self.rx_admin_status.search(s)
+        match = self.ensure_search(self.rx_admin_status, s)
         return match.group("admin").lower() == "yes"
 
     def get_ospf_addresses(self):

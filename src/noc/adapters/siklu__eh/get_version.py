@@ -23,10 +23,10 @@ class Script(BaseGetVersion[SikluEHProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show sw")
-        match_ver = self.re_search(self.rx_ver, v)
+        match_ver = self.ensure_search(self.rx_ver, v)
 
         v = self.cli("show system description")
-        match_sys = self.re_search(self.rx_sys, v)
+        match_sys = self.ensure_search(self.rx_sys, v)
         return {
             "vendor": "Siklu",
             "platform": match_sys.group("platform"),

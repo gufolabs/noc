@@ -24,7 +24,7 @@ class Script(BaseGetChassisID[H3CVRPProfile]):
 
     def execute_old(self):
         v = self.cli("display stp")
-        match = self.rx_mac_old.search(v)
+        match = self.ensure_search(self.rx_mac_old, v)
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 

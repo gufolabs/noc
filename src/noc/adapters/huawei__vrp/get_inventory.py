@@ -189,10 +189,10 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                 pass
             elif self.is_cloud_engine and self.sfp_number.match(name):
                 # Port_10GE1/0/48, Port_10GE2/0/48
-                num = "{}{}".format(*self.sfp_number.match(name).groups())
+                num = "{}{}".format(*self.ensure_match(self.sfp_number, name).groups())
             elif self.sfp_number.match(name):
                 # Port_GigabitEthernet2/0/19 format
-                num = self.sfp_number.match(name).group("num")
+                num = self.ensure_match(self.sfp_number, name).group("num")
             elif "_" in name:
                 num = name.split("_")[-1]
             return "XCVR", num, part_no
@@ -246,12 +246,12 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
             # PAC-350WB-L
             if name and self.rx_slot_num.match(name):
                 # PWR1, PWR2
-                slot = self.rx_slot_num.match(name).group("num")
+                slot = self.ensure_match(self.rx_slot_num, name).group("num")
             return "PWR", slot, part_no
         if part_no and part_no.startswith("FAN"):
             if name and self.rx_slot_num.match(name):
                 # FAN1, FAN2
-                slot = self.rx_slot_num.match(name).group("num")
+                slot = self.ensure_match(self.rx_slot_num, name).group("num")
             return "FAN", slot, part_no
         if not name and part_no.endswith("FANA"):
             # 5XXX FAN card
@@ -312,7 +312,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                 slot = name
             elif name and self.rx_slot_num.match(name):
                 # PWR1, PWR2
-                slot = self.rx_slot_num.match(name).group("num")
+                slot = self.ensure_match(self.rx_slot_num, name).group("num")
             return "PWR", slot, part_no
         self.logger.info("Not response number place")
         return None, None, None
@@ -356,7 +356,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                 i_slot = i["Slot #"]
             if i_slot and self.rx_slot_num.match(i_slot):
                 # For FAN1, PWR2
-                i_type, i_slot = self.rx_slot_num.match(i_slot).groups()
+                i_type, i_slot = self.ensure_match(self.rx_slot_num, i_slot).groups()
             try:
                 slot = int(i_slot)
                 slot_num += 1
@@ -381,7 +381,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                 i_sub = None
             if i_sub and self.rx_slot_num.match(i_sub):
                 # For FAN1, PWR2
-                i_type, i_sub = self.rx_slot_num.match(i_sub).groups()
+                i_type, i_sub = self.ensure_match(self.rx_slot_num, i_sub).groups()
             if i_sub:
                 try:
                     i_sub = int(i_sub)

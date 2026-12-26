@@ -26,22 +26,22 @@ class Script(GetMetricsScript):
             int(x)
             for x in self.capabilities["SNMP | HOST-RESOURCES-MIB | CPU Cores | Idx"].split(" | ")
         ]
-        oids = {}
+        oids: dict[str, str] = {}
         for x in idx:
             oids[f"name.{x}"] = mib["HOST-RESOURCES-MIB::hrProcessorFrwID", x]
-            oids[x] = mib["HOST-RESOURCES-MIB::hrProcessorLoad", x]
+            oids[str(x)] = mib["HOST-RESOURCES-MIB::hrProcessorLoad", x]
         if not oids:
             return
         result = self.snmp.get(oids)
         ts = self.get_ts()
         for x in idx:
-            if x not in result:
+            if str(x) not in result:
                 continue
             slot = result[f"name.{x}"]
             self.set_metric(
                 id=x,
                 metric="CPU | Usage",
-                value=float(result[x]),
+                value=float(result[str(x)]),
                 ts=ts,
                 labels=[f"noc::cpu::{slot}.{x}"],
                 units="%",

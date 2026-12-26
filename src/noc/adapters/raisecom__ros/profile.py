@@ -63,12 +63,12 @@ class RaisecomROSProfile(BaseProfile):
         On Qtech.QSW2800
         """
         if not cls.rx_path_version.match(v1) and cls.rx_date_format.match(v1):
-            v_part, d_part = cls.rx_date_format.match(v1).groups()
+            v_part, d_part = cls.ensure_match(cls.rx_date_format, v1).groups()
             with suppress(ParserError):
                 d_part = parse(d_part)
                 v1 = f"{v_part} {d_part.isoformat()}"
         if not cls.rx_path_version.match(v2) and cls.rx_date_format.match(v2):
-            v_part, d_part = cls.rx_date_format.match(v2).groups()
+            v_part, d_part = cls.ensure_match(cls.rx_date_format, v2).groups()
             with suppress(ParserError):
                 d_part = parse(d_part)
                 v2 = f"{v_part} {d_part.isoformat()}"

@@ -104,7 +104,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
     state: State = PlainReferenceField(State)
     # profile = Predefined Profile
     # Flags
-    is_dirty: bool = BooleanField(default=True)
+    is_dirty = BooleanField(default=True)
     origin: DiscoveredObject | None = ReferenceField("self", required=False)
     # is_conflicted
     label = StringField()

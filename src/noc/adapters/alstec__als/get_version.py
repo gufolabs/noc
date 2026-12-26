@@ -29,7 +29,7 @@ class Script(BaseGetVersion[AlstecALSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         r = {
             "vendor": "Alstec",
             "version": match.group("version"),
@@ -38,7 +38,7 @@ class Script(BaseGetVersion[AlstecALSProfile]):
         if match.group("hardware"):
             r["attributes"]["HW version"] = match.group("hardware")
         v = self.cli("show system", cached=True)
-        match = self.re_search(self.rx_platform, v)
+        match = self.ensure_search(self.rx_platform, v)
         platform = match.group("platform")
         if platform == "24-port 10/100 Ethernet Switch":
             platform = "ALS-62000 L2"

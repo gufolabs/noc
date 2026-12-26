@@ -30,6 +30,6 @@ class Script(BaseGetVersion[ExtremeXOSProfile]):
             match = self.rx_active_slot.search(v)
             slot = match.group(1) if match else 1
             v = self.cli(f"debug hal show version slot {slot}")
-        platform = self.rx_platform.search(v).group("platform")
-        version = self.rx_version.search(v).group("version")
+        platform = self.ensure_search(self.rx_platform, v).group("platform")
+        version = self.ensure_search(self.rx_version, v).group("version")
         return {"vendor": "Extreme", "platform": platform, "version": version}

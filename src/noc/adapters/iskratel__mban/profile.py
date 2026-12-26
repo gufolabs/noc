@@ -39,7 +39,7 @@ class IskratelMBANProfile(BaseProfile):
     def convert_interface_name(self, s, board: int = 0):
         if board and self.rx_iface_match.match(s):
             # appen boarn number to ifName
-            return f"{self.rx_iface_match.match(s).group(1)}{board or ''}/{self.rx_iface_match.match(s).group(2)}"
+            return f"{self.ensure_match(self.rx_iface_match, s).group(1)}{board or ''}/{self.ensure_match(self.rx_iface_match, s).group(2)}"
         if s.startswith("ISKRATEL:"):
             # for SNMP ifDescr (ISKRATEL: atm 5/1, ISKRATEL: ethernet 5/1)
             _, s = s.split(":")
@@ -50,7 +50,7 @@ class IskratelMBANProfile(BaseProfile):
                 s = "dsl" + s.split("/")[-1]
         elif s.startswith("port"):
             # SNMP ifName (port1, port2)
-            s = "dsl" + self.rx_iface_match.match(s).group(2)
+            s = "dsl" + self.ensure_match(self.rx_iface_match, s).group(2)
         elif s.startswith("internal MN port"):
             s = "mng0"
         return s

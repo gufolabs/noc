@@ -25,10 +25,10 @@ class Script(BaseGetVersion[ProscendSHDSLProfile]):
 
     def execute(self) -> GetVersion:
         ver = self.cli("show system", cached=True)
-        match = self.re_search(self.rx_platform, ver)
-        vmatch = self.re_search(self.rx_ver, ver)
-        hmatch = self.re_search(self.rx_hver, ver)
-        smatch = self.re_search(self.rx_serial, ver)
+        match = self.ensure_search(self.rx_platform, ver)
+        vmatch = self.ensure_search(self.rx_ver, ver)
+        hmatch = self.ensure_search(self.rx_hver, ver)
+        smatch = self.ensure_search(self.rx_serial, ver)
         return {
             "vendor": "Proscend",
             "platform": match.group("platform"),

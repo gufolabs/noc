@@ -35,7 +35,7 @@ class Script(BaseGetInterfaces[EltexESRProfile]):
         c = self.cli("show vrrp", cached=True)
         for router, v_ip, pri, pre, state in parse_table(c, allow_wrap=True):
             v = self.cli(f"show vrrp {router}")
-            match = self.rx_iface.search(v)
+            match = self.ensure_search(self.rx_iface, v)
             vrrp.append(match.group("iface"))
         c = self.cli("show interfaces description", cached=True)
         descriptions = {

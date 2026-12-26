@@ -24,7 +24,7 @@ class Script(BaseGetChassisID[DLinkDxSCiscoCLIProfile]):
 
     def execute(self):
         macs = []
-        match = self.re_search(self.rx_mac, self.cli("show lldp local-information global"))
+        match = self.ensure_search(self.rx_mac, self.cli("show lldp local-information global"))
         macs = [match.group("mac")]
         try:
             v = self.cli("show ip interface brief")
@@ -33,7 +33,7 @@ class Script(BaseGetChassisID[DLinkDxSCiscoCLIProfile]):
         for match in self.rx_vlan_int.finditer(v):
             vlan_id = match.group("vlan_id")
             c = f"show interface vlan {vlan_id} | include Hardware"
-            match2 = self.re_search(self.rx_ver, self.cli(c))
+            match2 = self.ensure_search(self.rx_ver, self.cli(c))
             m = match2.group("id")
             if m not in macs:
                 macs.append(m)

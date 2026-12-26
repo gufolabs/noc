@@ -21,5 +21,5 @@ class Script(BaseGetChassisID[Alstec7200Profile]):
     rx_mac = re.compile(r"^Burned In MAC Address\.+ (?P<mac>\S+)", re.MULTILINE)
 
     def execute(self):
-        match = self.rx_mac.search(self.cli("show version", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show version", cached=True))
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

@@ -23,6 +23,6 @@ class Script(BaseGetVersion[TerayonBWProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        platform = self.rx_platform.search(v).group("platform")
-        version = self.rx_version.search(v).group("version")
+        platform = self.ensure_search(self.rx_platform, v).group("platform")
+        version = self.ensure_search(self.rx_version, v).group("version")
         return {"vendor": "Terayon", "platform": platform, "version": version}

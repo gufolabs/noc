@@ -40,7 +40,7 @@ class Script(BaseGetVersion[IskratelMBANProfile]):
         match = self.rx_ver.search(c)
         version = match.group("version")
         if self.rx_steer_ver.search(c):
-            version = self.rx_steer_ver.search(c).group("version")
+            version = self.ensure_search(self.rx_steer_ver, c).group("version")
         r = {
             "vendor": "Iskratel",
             "platform": match.group("platform"),

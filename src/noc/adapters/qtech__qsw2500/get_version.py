@@ -7,6 +7,7 @@
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import QtechQSW2500Profile
 
@@ -17,7 +18,7 @@ class Script(BaseGetVersion[QtechQSW2500Profile]):
 
     def execute_cli(self) -> GetVersion:
         ver = self.cli("show version", cached=True)
-        match = self.profile.rx_ver.search(ver)
+        match = ensure_search(self.profile.rx_ver, ver)
         return {
             "vendor": "Qtech",
             "platform": match.group("platform"),

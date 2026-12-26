@@ -23,7 +23,7 @@ class Script(BaseGetVersion[EnterasysEOSProfile]):
 
     def execute_snmp(self) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         r = {
             "vendor": "Enterasys",
             "platform": match.group("platform"),
