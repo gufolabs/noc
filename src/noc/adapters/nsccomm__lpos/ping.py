@@ -20,7 +20,7 @@ class Script(BasePing[NSCCommLPOSProfile]):
     rx_result = re.compile(
         r"^\s*Packets: Sent (?P<count>\d+), Received (?P<success>\d+), Lost.+\n"
         r"^Approximate round trip times:\s*\n"
-        r"^\s*Minimum (?P<min>\S+)ms, Maximum (?P<max>\S+)ms, Average (?P<avg>\S+)ms",
+        r"^\s*Minimum (?P<min>\d+(?:\.\d+)?)ms, Maximum (?P<max>\d+(?:\.\d+)?)ms, Average (?P<avg>\d+(?:\.\d+)?)ms",
         re.MULTILINE,
     )
     rx_result1 = re.compile(
@@ -43,5 +43,5 @@ class Script(BasePing[NSCCommLPOSProfile]):
                 "avg": float(match.group("avg")),
                 "max": float(match.group("max")),
             }
-        match = self.rx_result1.search(c)
+        match = self.ensure_search(self.rx_result1, c)
         return {"success": int(match.group("success")), "count": int(match.group("count"))}
