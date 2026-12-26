@@ -54,10 +54,14 @@ class ForwardingInstance(ModelIdMixin, DocumentByIdMixin, Document):
     rt_import = ListField(StringField(required=False))
 
     def __str__(self) -> str:
-        return f"{self.managed_object.name}: {self.name or 'default'}"
+        return (
+            f"{self.managed_object.name}: {self.name or 'default'}"
+            if self.managed_object
+            else (f"{self.name or 'default'}")
+        )
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
-        if config.datastream.enable_managedobject:
+        if config.datastream.enable_managedobject and self.managed_object is not None:
             yield "managedobject", self.managed_object.id
 
     def delete(self, *args, **kwargs) -> None:

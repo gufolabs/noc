@@ -76,7 +76,8 @@ class MACApplication(ExtApplication):
             r.append(mac_query)
         if managed_object:
             mo = ManagedObject.get_by_id(managed_object)
-            r.append(f"managed_object = {mo.bi_id}")
+            if mo is not None:
+                r.append(f"managed_object = {mo.bi_id}")
         if segment:
             r.append(f"segment = {segment}")
         if interface_profile:

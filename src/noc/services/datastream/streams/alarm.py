@@ -37,8 +37,12 @@ class AlarmDataStream(DataStream):
         r = {
             "id": str(alarm.id),
             "$version": 1,
-            cls.F_LABELS_META: alarm.managed_object.effective_labels,
-            cls.F_ADM_DOMAIN_META: alarm.managed_object.administrative_domain.id,
+            cls.F_LABELS_META: (
+                alarm.managed_object.effective_labels if alarm.managed_object else []
+            ),
+            cls.F_ADM_DOMAIN_META: (
+                alarm.managed_object.administrative_domain.id if alarm.managed_object else None
+            ),
             "timestamp": cls.qs(alarm.timestamp),
             "severity": alarm.severity,
             "reopens": alarm.reopens,
@@ -158,7 +162,7 @@ class AlarmDataStream(DataStream):
 
     @classmethod
     def filter_alarmclass(cls, *args):
-        ids = [str(AlarmClass.get_by_name(a).id) for a in args if AlarmClass.get_by_name(a)]
+        ids = [str(ac.id) for a in args if (ac := AlarmClass.get_by_name(a)) is not None]
         if len(ids) == 1:
             return {f"{cls.F_META}.alarmclass": ids[0]}
         return {f"{cls.F_META}.alarmclass": {"$in": ids}}

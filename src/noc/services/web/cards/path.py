@@ -43,11 +43,13 @@ class PathCard(BaseCard):
 
     def get_data(self):
         mo1, mo2 = self.id.split("-")
-        print(self.id)
         mo1 = ManagedObject.get_by_id(int(mo1)) if mo1 else None
         mo2 = ManagedObject.get_by_id(int(mo2)) if mo2 else None
-        s_path = [mo1]
-        if mo1 and mo2:
+        if mo1 is None:
+            s_path: list[ManagedObject] = []
+        elif mo2 is None:
+            s_path = [mo1]
+        else:
             try:
                 s_path = get_shortest_path(mo1, mo2)
             except ValueError:

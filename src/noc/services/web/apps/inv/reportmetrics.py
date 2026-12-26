@@ -173,12 +173,13 @@ class ReportMetricsDetailApplication(ExtApplication):
         for row in mos.values_list(
             "bi_id", "name", "address", "platform", "administrative_domain__name", "segment", "id"
         ):
+            ns = NetworkSegment.get_by_id(row[5]) if row[5] else None
             object_data[row[0]] = {
                 "object_name": row[1],
                 "object_address": row[2],
                 "object_platform": Platform.get_by_id(row[3]).full_name if row[3] else "",
                 "object_adm_domain": row[4],
-                "object_segment": NetworkSegment.get_by_id(row[5]).name if row[5] else "",
+                "object_segment": ns.name if ns else "",
                 # "object_segment": "",
                 "object_container": (
                     containers_address.get(row[6], "") if containers_address and row[6] else ""

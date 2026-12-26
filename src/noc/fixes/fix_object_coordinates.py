@@ -14,4 +14,6 @@ def fix() -> None:
         {"data": {"$elemMatch": {"interface": "geopoint", "attr": "x"}}}, {"_id": 1}
     ):
         o = Object.get_by_id(d["_id"])
+        if o is None:
+            continue
         o.save()

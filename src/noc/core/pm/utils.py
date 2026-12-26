@@ -574,6 +574,8 @@ class MetricProxy:
                 continue
             for mt in op.metrics:
                 mt = MetricType.get_by_id(mt["metric_type"])
+                if mt is None:
+                    continue
                 if mt.scope.table_name not in self._scopes:
                     msp = MetricScopeProxy(mt.scope)
                     self._scopes[mt.scope.table_name] = msp

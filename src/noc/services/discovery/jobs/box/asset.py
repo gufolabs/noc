@@ -624,6 +624,8 @@ class AssetCheck(DiscoveryCheck):
             if not cn:
                 free_connections.append(n)
                 continue
+            if o is None:
+                continue
             if o.id == o2.id and c == c2:
                 # Already connected
                 return
@@ -955,11 +957,11 @@ class AssetCheck(DiscoveryCheck):
         c, object, c_name = t_object.get_p2p_connection(t_c)
         self.logger.debug("[%s] Resolve Object. Check already exists: %s", t_c, c)
         if c is not None:
-            if c_name == m_c and object.get_data("asset", "serial") == serial:
-                # Object with same serial number exists
-                return object
-            # Serial number/connection mismatch
-            return None
+            if object is None or c_name != m_c or object.get_data("asset", "serial") != serial:
+                # Object missing, or serial number/connection mismatch
+                return None
+            # Object with same serial number exists
+            return object
         # Check connection type
         c = t_object.model.get_model_connection(t_c)
         if c is None:
@@ -1087,6 +1089,8 @@ class AssetCheck(DiscoveryCheck):
             missing = [p for p in path if p not in self._lost_and_found]
             if missing:
                 for lf in Object.objects.filter(model__in=model_ids, parent__in=missing):
+                    if lf.parent is None:
+                        continue
                     self._lost_and_found.setdefault(lf.parent.id, lf)
                 for p in missing:
                     self._lost_and_found.setdefault(p, None)

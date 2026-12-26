@@ -180,7 +180,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
                 row(
                     [
                         smart_text(aa["_id"]),
-                        AlarmClass.get_by_id(aa["alarm_class"]).name,
+                        (ac.name if (ac := AlarmClass.get_by_id(aa["alarm_class"])) else ""),
                         aa["timestamp"],
                         "",
                         aa.get("escalation_tt", ""),
@@ -220,7 +220,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
                 row(
                     [
                         smart_text(aa["_id"]),
-                        AlarmClass.get_by_id(aa["alarm_class"]).name,
+                        (ac.name if (ac := AlarmClass.get_by_id(aa["alarm_class"])) else ""),
                         aa["timestamp"],
                         aa["clear_timestamp"],
                         aa.get("escalation_tt", ""),

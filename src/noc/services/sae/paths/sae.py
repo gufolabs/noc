@@ -337,14 +337,17 @@ class SAEAPI(JSONRPCAPI):
                 credentials["beef_path"] = beef_path
         # Controller processing
         if controller and "Controller | LocalId" in capabilities:
-            controller = ManagedObject.get_by_id(controller)
+            c = ManagedObject.get_by_id(controller)
+            if c is None:
+                msg = f"ManagedObject {controller} not found"
+                raise APIError(msg)
             controller = {
                 "local_id": capabilities["Controller | LocalId"],
                 "global_id": capabilities.get("Controller | GlobalId"),
-                "address": controller.address,
-                "port": controller.port,
-                "user": controller.credentials.user,
-                "password": controller.credentials.password,
+                "address": c.address,
+                "port": c.port,
+                "user": c.credentials.user,
+                "password": c.credentials.password,
             }
         else:
             controller = None

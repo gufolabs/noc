@@ -111,6 +111,8 @@ class PendingLinksDS(BaseDataSource):
                     continue
                 mo_id = discovery["_id"].split("-")[2]
                 mo = ManagedObject.get_by_id(mo_id)
+                if mo is None:
+                    continue
                 # Get ignored interfaces
                 ignored_ifaces = []
                 if ignore_profiles:
@@ -210,6 +212,8 @@ class PendingLinksDS(BaseDataSource):
         row_num = 0
         for mo_id in problems:
             mo = ManagedObject.get_by_id(mo_id)
+            if mo is None:
+                continue
             for iface in problems[mo_id]:
                 row_num += 1
                 yield row_num, "managed_object", mo.name

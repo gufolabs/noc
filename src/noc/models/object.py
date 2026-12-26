@@ -672,7 +672,7 @@ class Object(
             move_to_container(o)
         elif mc.is_same_level:
             c, o, _ = self.get_p2p_connection(name)
-            if not c:
+            if not c or o is None:
                 return
             self.log(f"'{name}' disconnected", system="CORE", op="DISCONNECT")
             if o.is_wire:
@@ -722,7 +722,7 @@ class Object(
             # Check existing connections
             if lc.type.genders in ("s", "m", "f", "mf"):
                 ec, r_object, r_name = self.get_p2p_connection(name)
-                if ec is not None:
+                if ec is not None and r_object is not None:
                     # Connection exists
                     if reconnect:
                         if r_object.id == remote_object.id and r_name == remote_name:

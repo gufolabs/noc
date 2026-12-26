@@ -322,8 +322,8 @@ class ClassifierService(BaseService):
         await self.send_message(
             message_type=MessageType.EVENT,
             data=orjson.dumps(msg),
-            sharding_key=int(mo.id),
-            headers=mo.get_mx_message_headers(),
+            sharding_key=int(mo.id) if mo else 0,
+            headers=mo.get_mx_message_headers() if mo else {},
         )
 
     def register_log(

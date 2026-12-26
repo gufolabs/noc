@@ -62,7 +62,8 @@ class ObjectContainerApplication(ExtApplication):
     @api.get("^(?P<oid>[0-9a-f]{24})/get_path/$", access="read")
     def api_get_path(self, request: HttpRequest, oid):
         o = self.get_object_or_404(Object, id=oid)
-        path = [Object.get_by_id(ns) for ns in o.get_path()]
+        data = [Object.get_by_id(ns) for ns in o.get_path()]
+        path = [ns for ns in data if ns is not None]
         return {
             "data": [
                 {"level": level + 1, "id": str(p.id), "label": p.name}

@@ -169,6 +169,8 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
 
     @property
     def subject(self) -> str:
+        if self.alarm_class is None:
+            return ""
         s = Jinja2Template(self.alarm_class.subject_template).render(self.get_template_vars())
         if len(s) >= 255:
             s = s[:125] + " ... " + s[-125:]
@@ -176,6 +178,8 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
 
     @property
     def body(self) -> str:
+        if self.alarm_class is None:
+            return ""
         return Jinja2Template(self.alarm_class.body_template).render(self.get_template_vars())
 
     @property

@@ -314,6 +314,9 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         """
         if not hasattr(network_segment, "id"):
             network_segment = NetworkSegment.get_by_id(network_segment)
+        if network_segment is None:
+            msg = "NetworkSegment not found"
+            raise ValueError(msg)
         path = network_segment.get_path()
         # Update upwards
         path.reverse()

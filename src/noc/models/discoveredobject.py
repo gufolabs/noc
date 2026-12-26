@@ -1021,9 +1021,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         if not mo:
             return
         if mo.id != self.managed_object_id:
-            logger.info(
-                "[%s] Update managed_object field to: %s", managed_object.name, managed_object.id
-            )
+            logger.info("[%s] Update managed_object field to: %s", mo.name, mo.id)
         changed = False
         if mo.address != self.address:
             logger.info("Sync address to Discovered Object: %s -> %s", mo.address, self.address)

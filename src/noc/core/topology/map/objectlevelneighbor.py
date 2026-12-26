@@ -34,8 +34,12 @@ class ObjectLevelNeighborTopology(TopologyBase):
     PARAMS = {"mo_id"}
 
     def __init__(self, mo_id, **settings) -> None:
-        self.mo = ManagedObject.get_by_id(mo_id)
-        self.logger = PrefixLoggerAdapter(logger, self.mo.name)
+        mo = ManagedObject.get_by_id(mo_id)
+        if mo is None:
+            msg = f"ManagedObject {mo_id} not found"
+            raise ValueError(msg)
+        self.mo: ManagedObject = mo
+        self.logger = PrefixLoggerAdapter(logger, mo.name)
         super().__init__(**settings)
 
     def gen_id(self) -> str | None:

@@ -101,7 +101,8 @@ class EventApplication(ExtApplication):
         r = []
         if managed_object:
             mo = ManagedObject.get_by_id(managed_object)
-            r.append(f"managed_object_bi_id = {mo.bi_id}")
+            if mo is not None:
+                r.append(f"managed_object_bi_id = {mo.bi_id}")
         elif groups:
             r.append(
                 f"has({list(ManagedObject.objects.filter(effective_service_groups__overlap=groups).values_list('bi_id', flat=True))}, managed_object_bi_id)"
@@ -225,7 +226,7 @@ class EventApplication(ExtApplication):
                     "managed_object_id": mo_id,
                     "object": {"name": mo_name, "address": address},
                     "administrative_domain": ad_name,
-                    "segment": seg.name,
+                    "segment": seg.name if seg else "",
                 }
             if d["remote_system"]:
                 rs = RemoteSystem.objects.filter(bi_id=d["remote_system"]).first()
@@ -241,11 +242,11 @@ class EventApplication(ExtApplication):
     @api.post(r"^(?P<id>[a-z0-9]{24})/reclassify/$", access="reclassify")
     def api_reclassify(self, request: HttpRequest, id):
         q = self.parse_request_query(request)
+        s, p = "events.default", 0
         if q.get("managed_object_id"):
             mo = ManagedObject.get_by_id(q["managed_object_id"])
-            s, p = mo.events_stream_and_partition
-        else:
-            s, p = "events.default", 0
+            if mo is not None:
+                s, p = mo.events_stream_and_partition
         remote_system = None
         if q.get("remote_system"):
             remote_system = RemoteSystem.get_by_name(q["remote_system"])

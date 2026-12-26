@@ -77,7 +77,7 @@ class MACDB(ModelIdMixin, Document):
                     mac=mac,
                     vc_domain_name=vc_domain.name if vc_domain else None,
                     vlan=m.vlan,
-                    managed_object_name=m.managed_object.name,
+                    managed_object_name=m.managed_object.name if m.managed_object else None,
                     interface_name=m.interface.name,
                 ).save()
                 m.vlan = vlan

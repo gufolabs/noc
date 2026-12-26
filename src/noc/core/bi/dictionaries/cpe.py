@@ -39,7 +39,7 @@ class CPEAttributes(DictionaryModel):
     @classmethod
     def extract(cls, item: CPEStatus):
         return {
-            "bi_id": item.managed_object.bi_id,
+            "bi_id": item.managed_object.bi_id if item.managed_object else None,
             "cpe_id": item.global_id,
             "interface": item.interface,
             "local_id": ch_escape(item.local_id),

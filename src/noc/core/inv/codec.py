@@ -151,7 +151,7 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
             "id": str(object.id),
             "name": object.name,
             "model": o_model,
-            "parent": None if is_root else str(object.parent.id),
+            "parent": None if is_root else (str(object.parent.id) if object.parent else None),
             "parent_connection": object.parent_connection,
             "mode": getattr(object, "mode", None),
             "data": o_data,

@@ -374,7 +374,7 @@ class ReportDsAlarms(ReportDataSource):
                 "object_platform": platform,
                 "object_version": version,
                 "object_project": project,
-                "alarm_class": AlarmClass.get_by_id(aa["alarm_class"]).name,
+                "alarm_class": (ac.name if (ac := AlarmClass.get_by_id(aa["alarm_class"])) else ""),
                 "alarm_subject": "",
                 "objects": aa["total_objects_sum"]["sum"],
                 "subscribers": aa["total_subscribers_sum"]["sum"],

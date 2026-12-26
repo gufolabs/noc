@@ -99,6 +99,8 @@ class ReportPendingLinks:
                     continue
                 mo_id = discovery["_id"].split("-")[2]
                 mo = ManagedObject.get_by_id(mo_id)
+                if mo is None:
+                    continue
                 # log.debug("%s", discovery["problems"]["lldp"])
                 # print(discovery["problems"]["lldp"])
                 if ignore_profiles:

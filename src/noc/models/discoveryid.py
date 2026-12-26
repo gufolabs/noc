@@ -64,10 +64,10 @@ class DiscoveryID(ModelIdMixin, DocumentByIdMixin, Document):
     _udld_cache = cachetools.TTLCache(maxsize=1000, ttl=60)
 
     def __str__(self) -> str:
-        return self.object.name
+        return self.object.name if self.object else str(self.id)
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
-        if config.datastream.enable_managedobject:
+        if config.datastream.enable_managedobject and self.object is not None:
             yield "managedobject", self.object.id
 
     @staticmethod

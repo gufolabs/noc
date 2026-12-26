@@ -222,22 +222,22 @@ class JsonDSAPI:
         targets: dict[tuple[str, str], list[QueryConfig]] = defaultdict(list)
         # Merge targets to Metric Scope and Filter
         for target in req.targets:
-            if target.target in self.query_config:
-                query_config = self.query_config[target.target]
+            query_config = self.query_config.get(target.target)
+            if query_config is not None:
                 metric_type = MetricType.get_by_name(query_config.metric_type)
             elif target.payload and "metric" in target.payload:
+                query_config = None
                 metric_type = MetricType.get_by_id(target.payload["metric"])
-                query_config = QueryConfig(
-                    metric_type=metric_type.name, query_expression=metric_type.field_name
-                )
             else:
+                query_config = None
                 metric_type = MetricType.get_by_id(target.target)
-                query_config = QueryConfig(
-                    metric_type=metric_type.name, query_expression=metric_type.field_name
-                )
-            if not metric_type:
+            if metric_type is None:
                 self.logger.error("[%s] Unknown MetricType: %s", target.target, query_config)
                 raise HTTPException(status_code=500, detail="Unknown MetricType in QueryConfig")
+            if query_config is None:
+                query_config = QueryConfig(
+                    metric_type=metric_type.name, query_expression=metric_type.field_name
+                )
             # Target Filter
             # {"managed_object": "3780187837837487731"}
             query_mt_condition = self.get_query_metric_type_condition(
@@ -438,7 +438,7 @@ class JsonDSAPI:
     def get_query_metric_type_condition(
         self,
         payload: dict[str, str | list[str]],
-        metric_type: MetricType | None = None,
+        metric_type: MetricType,
         user: User = None,
     ) -> str:
         """
