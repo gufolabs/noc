@@ -55,7 +55,7 @@ class RIR(ModelIdMixin, ModelByIdMixin, NOCModel):
         rir = "RIPE" if self.name == "RIPE NCC" else self.name
         return getattr(self, f"update_rir_db_{rir}")(data, maintainer)
 
-    def update_rir_db_RIPE(self, data, maintainer) -> str:
+    def update_rir_db_RIPE(self, data, maintainer) -> str | bytes:
         """
         RIPE NCC Update API
         """

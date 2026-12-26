@@ -255,7 +255,7 @@ class Service(
 
     @classmethod
     @cachetools.cached(_id_bi_id_map_cache)
-    def get_bi_id_by_id(cls, sid) -> Service | None:
+    def get_bi_id_by_id(cls, sid) -> int | None:
         return Service.objects.filter(id=sid).scalar("bi_id").first()
 
     @classmethod
