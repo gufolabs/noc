@@ -15,6 +15,7 @@ from typing import Any
 # Third-party modules
 import pytest
 from django.http import HttpRequest
+from mongoengine import Q
 
 # NOC modules
 from noc.config import config
@@ -134,7 +135,7 @@ def test_report_classification_quality(ch: ClickhouseClient, database: Any, monk
     import noc.services.web.apps.fm.reportclassificationquality as rcq
 
     unknown = EventClass.objects.get(name="Unknown | SNMP Trap")
-    known = EventClass.objects.exclude(name__startswith="Unknown | ").first()
+    known = EventClass.objects.filter(~Q(name__startswith="Unknown | ")).first()
     assert known, "No non-unknown event class in test data"
     now = dt.datetime.now().replace(microsecond=0)
     outside_window = now - dt.timedelta(days=31)
