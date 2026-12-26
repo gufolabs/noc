@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import StringField
@@ -22,7 +25,7 @@ class ConfDBQueryParam(EmbeddedDocument):
     def __str__(self) -> str:
         return str(self.name)
 
-    def to_json(self):
+    def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "type": self.type,

@@ -48,7 +48,7 @@ class DashboardLayout(ModelIdMixin, CollectionMixin, Document):
                 "$collection": self._json_collection.name,
                 "uuid": self.uuid,
                 "description": self.description,
-                "cells": [s.to_json() for s in self.cells],
+                "cells": [s.to_dict() for s in self.cells],
             },
             order=["name", "uuid", "description", "cells"],
         )

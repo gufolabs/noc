@@ -94,7 +94,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             "uuid": self.uuid,
             "table_name": self.table_name,
             "description": self.description,
-            "key_fields": [kf.to_json() for kf in self.key_fields],
+            "key_fields": [kf.to_dict() for kf in self.key_fields],
             "labels": [p.to_json() for p in self.labels],
             "enable_timedelta": self.enable_timedelta,
         }

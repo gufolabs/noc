@@ -97,7 +97,7 @@ class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             "$collection": self._json_collection.name,
             "uuid": self.uuid,
             "source": self.source,
-            "params": [p.to_json() for p in self.params],
+            "params": [p.to_dict() for p in self.params],
             "allow_object_filter": self.allow_object_filter,
             "allow_interface_filter": self.allow_interface_filter,
             "allow_object_validation": self.allow_object_validation,
