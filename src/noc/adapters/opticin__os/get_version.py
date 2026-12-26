@@ -40,7 +40,7 @@ class Script(BaseGetVersion[OpticinOSProfile]):
         # Detect version & platform
         if not version:
             v = self.cli("show version", cached=True)
-            match = self.re_search(self.rx_ver, v)
+            match = self.ensure_search(self.rx_ver, v)
             version = match.group("version")
             platform = match.group("platform")
         else:

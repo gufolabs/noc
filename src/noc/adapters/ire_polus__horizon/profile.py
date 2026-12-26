@@ -13,6 +13,7 @@ from typing import Self
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
+from noc.core.text import ensure_match
 
 # Modules:
 # Amp1OSC - Канала служебной связи
@@ -166,7 +167,7 @@ class PolusParam:
         Return if Channel Param
         """
         if self.prefix and rx_channel.match(self.prefix):
-            return rx_channel.match(self.prefix).groups()[0]
+            return ensure_match(rx_channel, self.prefix).groups()[0]
         return None
 
     @property
@@ -334,7 +335,7 @@ class Component:
         if not p.value or p.value in ["Заблокирован", "Blocked"]:
             return
         # xc_index, xc_type = p.name.rsplit("_", 1)
-        cross = rx_cross_dst.match(p.value).groupdict()
+        cross = ensure_match(rx_cross_dst, p.value).groupdict()
         d_port = cross["port"]
         d_odu = cross.get("odu")
         d_desc = cross.get("desc")

@@ -89,8 +89,8 @@ class Script(BaseGetVersion[NAGSNRProfile]):
         match = self.rx_platform_ioss_v2.search(v)
         if match:
             platform = match.group("platform")
-            match = self.rx_ver_snmp_ioss_v2.search(v)
-            match_serial = self.rx_serial_snmp_ioss_v2.search(v)
+            match = self.ensure_search(self.rx_ver_snmp_ioss_v2, v)
+            match_serial = self.ensure_search(self.rx_serial_snmp_ioss_v2, v)
             return {
                 "vendor": "NAG",
                 "platform": platform,

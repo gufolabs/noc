@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import ZyxelZyNOSv2Profile
 
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[ZyxelZyNOSv2Profile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("version")
-        match = rx_ver.search(v)
+        match = ensure_search(rx_ver, v)
         return {
             "vendor": "Zyxel",
             "platform": match.group("platform"),

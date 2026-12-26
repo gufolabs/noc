@@ -33,9 +33,9 @@ class Script(BaseGetVersion[CiscoASAProfile]):
                 self.cli("changeto system")
 
         v = self.cli("show version")
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         try:
-            image = self.re_search(self.rx_image, v).group("image")
+            image = self.ensure_search(self.rx_image, v).group("image")
         except self.UnexpectedResultError:
             image = ""
         return {

@@ -33,7 +33,7 @@ class Script(BaseGetVersion[EltexESRProfile]):
 
     def execute_cli(self) -> GetVersion:
         c = self.scripts.get_system()
-        match = self.rx_ver.search(c)
+        match = self.ensure_search(self.rx_ver, c)
         return {
             "vendor": "Eltex",
             "platform": match.group("platform"),
@@ -47,7 +47,7 @@ class Script(BaseGetVersion[EltexESRProfile]):
     def execute_snmp(self) -> GetVersion:
         hw = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 680000])
         version = self.snmp.get(mib["ENTITY-MIB::entPhysicalFirmwareRev", 680000])
-        match = self.rx_ver_snmp.search(version)
+        match = self.ensure_search(self.rx_ver_snmp, version)
         sn = self.snmp.get(mib["ENTITY-MIB::entPhysicalSerialNum", 680000])
         platform = self.snmp.get(mib["ENTITY-MIB::entPhysicalModelName", 680000])
         return {

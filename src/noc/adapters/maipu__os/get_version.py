@@ -47,7 +47,7 @@ class Script(BaseGetVersion[MaipuOSProfile]):
         v = self.cli("show version", cached=True)
         regexp = self.find_re([self.rx_ver1, self.rx_ver2], v)
 
-        match = self.re_search(regexp, v)
+        match = self.ensure_search(regexp, v)
 
         res = {
             "vendor": "Maipu",

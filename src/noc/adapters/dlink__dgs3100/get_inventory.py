@@ -30,11 +30,11 @@ class Script(BaseGetInventory[DLinkDGS3100Profile]):
 
     def execute(self) -> list[GetInventory]:
         s = self.cli("show switch", cached=True)
-        match = self.rx_dev.search(s)
+        match = self.ensure_search(self.rx_dev, s)
         part_no = match.group("part_no")
         revision = match.group("revision")
-        serial = self.rx_ser.search(s).group("serial")
-        description = self.rx_des.search(s).group("descr")
+        serial = self.ensure_search(self.rx_ser, s).group("serial")
+        description = self.ensure_search(self.rx_des, s).group("descr")
 
         return [
             {

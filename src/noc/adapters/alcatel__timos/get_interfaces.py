@@ -466,7 +466,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                     r = self.cli(
                         f'show service id {fi["forwarding_instance"]} base | match invert-match "sap:"'
                     )
-                    mo2 = self.re_rd.search(r)
+                    mo2 = self.ensure_search(self.re_rd, r)
                     fi["rd"] = mo2.group("rd")
                     if fi["rd"] == "None":
                         fi.pop("rd")
@@ -510,7 +510,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
             match = self.re_port_info.search(line)
             if match:
                 port_detail = self.cli(f"show port {match.group('name')} detail")
-                match_detail = self.re_port_detail_info.search(port_detail)
+                match_detail = self.ensure_search(self.re_port_detail_info, port_detail)
                 my_dict = match.groupdict()
                 my_dict.update(match_detail.groupdict())
                 if "aggregated_interface" in my_dict:

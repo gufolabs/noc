@@ -35,7 +35,7 @@ class Script(BaseGetLACPNeighbors[ExtremeXOSProfile]):
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
 
-        system_mac = self.system_id.search(v).group(1)
+        system_mac = self.ensure_search(self.system_id, v).group(1)
         lags_table = self.profile.parse_table_struct(
             v, header_start="Lag", table_start="-------", table_end="======="
         )

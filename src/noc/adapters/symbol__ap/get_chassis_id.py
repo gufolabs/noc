@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[SymbolAPProfile]):
 
     def execute_cli(self):
         c = self.cli("show version", cached=True)
-        mac = self.rx_mac.search(c).group("mac")
+        mac = self.ensure_search(self.rx_mac, c).group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

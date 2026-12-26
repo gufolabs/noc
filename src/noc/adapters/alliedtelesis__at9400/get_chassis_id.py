@@ -20,6 +20,6 @@ class Script(BaseGetChassisID[AlliedTelesisAT9400Profile]):
     rx_ver = re.compile(r"^MAC Address \.+ (?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
     def execute(self):
-        match = self.re_search(self.rx_ver, self.cli("show system", cached=True))
+        match = self.ensure_search(self.rx_ver, self.cli("show system", cached=True))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

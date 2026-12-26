@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # TPLink.T2600G config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ import re
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
 from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
-from noc.core.text import ranges_to_list
+from noc.core.text import ensure_match, ranges_to_list
 
 tz_offset_match = re.compile(r"(?P<tz>\S+)(?P<offset>[+-]\d{2}:\d{2})")
 
@@ -107,7 +107,7 @@ class TPLinkT2600GNormalizer(BaseNormalizer):
 
     @match("system-time", "ntp", ANY, IP_ADDRESS, IP_ADDRESS, INTEGER)
     def normalize_tzoffset(self, tokens):
-        v = tz_offset_match.match(tokens[2]).groupdict()
+        v = ensure_match(tz_offset_match, tokens[2]).groupdict()
         tz_name = v.get("tz")
         tz_offset = v.get("offset")
         if tz_name is not None and tz_offset is not None:

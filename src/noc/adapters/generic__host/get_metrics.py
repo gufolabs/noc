@@ -800,7 +800,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
                 # Not collected hints
                 continue
             try:
-                value = self.snmp.get(hints["oid"])
+                value = self.snmp.get(str(hints["oid"]))
                 self.set_metric(
                     id=sensor.sensor,
                     metric="Sensor | Value",

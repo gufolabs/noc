@@ -31,7 +31,7 @@ class Script(BaseGetChassisID[RotekBTProfile]):
             mac = v["macaddr"]
         elif self.is_6037_v1:
             v = self.http.get("/", cached=True, eof_mark=b"</html>")
-            match = self.rx_mac.search(v)
+            match = self.ensure_search(self.rx_mac, v)
             mac = match.group("mac")
         if not mac:
             raise NotImplementedError

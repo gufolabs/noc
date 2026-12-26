@@ -367,7 +367,7 @@ class Script(BaseGetInventory[CiscoIOSProfile]):
             if self.rx_stack_switch.match(name):
                 # NAME: "Switch 1", DESCR: "WS-C3850-24XS-S"
                 # PID: WS-C3850-24XS-S   , VID: V02
-                return "CHASSIS", int(self.rx_stack_switch.match(name).group(1)), pid
+                return "CHASSIS", int(self.ensure_match(self.rx_stack_switch, name).group(1)), pid
             if pid == "MIDPLANE" and name == "Switch System":
                 match = self.rx_c4900m.search(descr)
                 if match:

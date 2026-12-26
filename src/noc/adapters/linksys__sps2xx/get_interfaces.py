@@ -146,7 +146,7 @@ class Script(BaseGetInterfaces[LinksysSPS2xxProfile]):
                     sub["tagged_vlans"].append(int(vlan_id))
             iface["subinterfaces"].append(sub)
             interfaces.append(iface)
-        match = self.re_search(self.rx_mac, self.cli("show system"))
+        match = self.ensure_search(self.rx_mac, self.cli("show system"))
         mac = match.group("mac")
         for l in self.cli("show ip interface").split("\n"):
             match = self.rx_vlan_ipif.match(l.strip())

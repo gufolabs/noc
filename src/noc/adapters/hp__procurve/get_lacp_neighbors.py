@@ -27,7 +27,7 @@ class Script(BaseGetLACPNeighbors[HPProCurveProfile]):
             p_map[r[0]] = {"key": r[-1], "aggregate": r[2]}
         m = {}
         v = self.cli("show lacp peer")
-        sid = self.rx_system_id.search(v).group("system_id")
+        sid = self.ensure_search(self.rx_system_id, v).group("system_id")
         for r in parse_table(v):
             lag = self.profile.convert_interface_name(r[1])
             if lag not in m:

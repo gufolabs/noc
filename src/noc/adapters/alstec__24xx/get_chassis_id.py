@@ -31,5 +31,5 @@ class Script(BaseGetChassisID[Alstec24xxProfile]):
             raise NotImplementedError from e
 
     def execute_cli(self, **kwargs):
-        match = self.rx_mac.search(self.cli("show network", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show network", cached=True))
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

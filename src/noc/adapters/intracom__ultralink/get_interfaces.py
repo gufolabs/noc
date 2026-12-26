@@ -85,7 +85,7 @@ class Script(BaseGetInterfaces[IntracomUltraLinkProfile]):
         # @todo: LAG ports
         # Modem port
         cli = self.cli("get modem remoteinfo")
-        modem_link = self.rx_modem_link.search(cli).group("status")
+        modem_link = self.ensure_search(self.rx_modem_link, cli).group("status")
         ifc = {
             "name": "modem",
             "admin_status": True,

@@ -26,7 +26,7 @@ class Script(BaseGetInventory[ZyxelDSLAMProfile]):
     )
 
     def execute(self) -> list[GetInventory]:
-        match = self.rx_hw.search(self.cli("sys info show"))
+        match = self.ensure_search(self.rx_hw, self.cli("sys info show"))
         return [
             {
                 "type": "CHASSIS",

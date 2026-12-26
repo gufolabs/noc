@@ -24,7 +24,7 @@ class Script(BaseGetChassisID[UTSTONUProfile]):
     def execute(self):
         if self.is_platform_onu208:
             cmd = self.cli("show mac")
-            match = self.rx_mac1.search(cmd)
+            match = self.ensure_search(self.rx_mac1, cmd)
             fmac = match.group("mac")
             lmac = match.group("mac")
             return [{"first_chassis_mac": fmac, "last_chassis_mac": lmac}]

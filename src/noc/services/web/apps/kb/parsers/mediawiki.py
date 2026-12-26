@@ -19,6 +19,9 @@ from mwlib import siteinfo
 from mwlib.uparser import parseString
 from mwlib.xhtmlwriter import MWXHTMLWriter, preprocess
 
+# NOC modules
+from noc.core.text import ensure_search
+
 from .base import BaseParser
 
 
@@ -34,7 +37,7 @@ class MediaWikiParser(BaseParser):
 
         def getURL(self, title, revision=None):
             url = BaseParser.convert_link(self.kb_entry, title)
-            return self.rx_link.search(url).group(1)
+            return ensure_search(self.rx_link, url).group(1)
 
         def get_siteinfo(self):
             return siteinfo.get_siteinfo("en")

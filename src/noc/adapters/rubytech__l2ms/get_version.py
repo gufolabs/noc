@@ -57,7 +57,7 @@ class Script(BaseGetVersion[Rubytechl2msProfile]):
         self.cli("system", cached=True)
 
         ver = self.cli("show", cached=True)
-        match = self.re_search(self.rx_ver, ver)
+        match = self.ensure_search(self.rx_ver, ver)
         return {
             "vendor": "Rubytech",
             "platform": match.group("platform"),

@@ -91,7 +91,7 @@ class Script(BaseGetVersion[QtechQSWProfile]):
             if not match:
                 match = self.rx_plat2.search(ver)
             platform = match.group("platform")
-            version = self.rx_soft1.search(ver).group("version")
+            version = self.ensure_search(self.rx_soft1, ver).group("version")
             bootprom = self.rx_bootprom1.search(ver)
             hardware = self.rx_hardware1.search(ver)
             serial = self.rx_serial1.search(ver)

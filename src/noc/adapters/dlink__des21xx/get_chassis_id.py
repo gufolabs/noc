@@ -20,6 +20,6 @@ class Script(BaseGetChassisID[DLinkDES21xxProfile]):
     rx_ver = re.compile(r"^MAC address:(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
     def execute(self):
-        match = self.re_search(self.rx_ver, self.cli("show switch"))
+        match = self.ensure_search(self.rx_ver, self.cli("show switch"))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

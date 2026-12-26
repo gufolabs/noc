@@ -23,8 +23,8 @@ class Script(BaseGetChassisID[DCNDCWSProfile]):
 
     def execute(self):
         ver = self.cli("show version", cached=True)
-        fmatch = self.re_search(self.rx_first, ver)
-        lmatch = self.re_search(self.rx_last, ver)
+        fmatch = self.ensure_search(self.rx_first, ver)
+        lmatch = self.ensure_search(self.rx_last, ver)
         return [
             {"first_chassis_mac": fmatch.group("fmac"), "last_chassis_mac": lmatch.group("lmac")}
         ]

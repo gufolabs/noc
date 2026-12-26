@@ -78,7 +78,7 @@ class Script(BaseGetVersion[DLinkDASProfile]):
 
     def get_conexant_platform(self):
         v = self.cli("get system manuf info", cached=True)
-        port_num = self.rx_port.search(v).group("port_num")
+        port_num = self.ensure_search(self.rx_port, v).group("port_num")
         return "DAS-3224" if int(port_num) == 24 else "DAS-3248"
 
     def execute_cli(self, **kwargs) -> GetVersion:
@@ -110,8 +110,8 @@ class Script(BaseGetVersion[DLinkDASProfile]):
         with suppress(self.CLISyntaxError):
             v = self.cli("get sys eeprom256")
             r["attributes"] = {
-                "Serial Number": self.rx_serial.search(v).group("serial"),
-                "HW version": self.rx_hardware.search(v).group("hardware"),
+                "Serial Number": self.ensure_search(self.rx_serial, v).group("serial"),
+                "HW version": self.ensure_search(self.rx_hardware, v).group("hardware"),
             }
         if "HW version" not in r["attributes"] and match.group("hardware").strip():
             r["attributes"]["HW version"] = match.group("hardware").strip()

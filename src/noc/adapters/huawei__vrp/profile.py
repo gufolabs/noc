@@ -15,6 +15,7 @@ import numpy as np
 
 # NOC modules
 from noc.core.profile.base import BaseProfile
+from noc.core.text import ensure_match
 
 
 class HuaweiVRPProfile(BaseProfile):
@@ -150,7 +151,10 @@ class HuaweiVRPProfile(BaseProfile):
             -> -1
             HuaweiVRPProfile().cmp_version("100", "5.30 (V100R005C02B236)") -> None
         """
-        a, b = self.rx_ver.search(str(x)).groups()[1:], self.rx_ver.search(str(y)).groups()[1:]
+        a, b = (
+            self.ensure_search(self.rx_ver, str(x)).groups()[1:],
+            self.ensure_search(self.rx_ver, str(y)).groups()[1:],
+        )
         # if set(self.rx_ver.search(x).groups()) and self.rx_ver.search(y):
         if any(a) and any(b):
             r = list(
@@ -211,7 +215,7 @@ class HuaweiVRPProfile(BaseProfile):
     @classmethod
     def get_interface_type(cls, name):
         if cls.rx_iftype.match(name):
-            return cls.INTERFACE_TYPES.get(cls.rx_iftype.match(name).group(1))
+            return cls.INTERFACE_TYPES.get(cls.ensure_match(cls.rx_iftype, name).group(1))
         return cls.INTERFACE_TYPES.get(name)
 
     def generate_prefix_list(self, name, pl, strict: bool = True):
@@ -314,7 +318,7 @@ class HuaweiVRPProfile(BaseProfile):
                 row = []
             if HuaweiVRPProfile.rx_part_splitter.match(line) and not is_part:
                 is_part = True
-                part_name = HuaweiVRPProfile.rx_part_splitter.match(line).group(1)
+                part_name = ensure_match(HuaweiVRPProfile.rx_part_splitter, line).group(1)
                 # print("Part start: %s" % part_name)
                 continue
             if not line.strip():

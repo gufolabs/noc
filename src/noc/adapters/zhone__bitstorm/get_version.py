@@ -60,10 +60,10 @@ class Script(BaseGetVersion[ZhoneBitstormProfile]):
                 if "SCP" in l[0] or "MCP" in l[0]:
                     version = l[1]
         else:
-            match = self.re_search(self.rx_ver, v)
+            match = self.ensure_search(self.rx_ver, v)
             version = match.group("version")
             # v = self.cli("slots", cached=True)
-            # match = self.re_search(self.rx_platform, v)
+            # match = self.ensure_search(self.rx_platform, v)
             platform = match.group("platform")
         r = {"vendor": "Zhone", "version": version, "platform": platform}
         if "serial" in match.groupdict():

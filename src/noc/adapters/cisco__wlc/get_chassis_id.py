@@ -25,7 +25,7 @@ class Script(BaseGetChassisID[CiscoWLCProfile]):
         Cisco WLC 5508
         """
         v = self.cli("show sysinfo")
-        match = self.re_search(self.rx_wlc5508, v)
+        match = self.ensure_search(self.rx_wlc5508, v)
         base = match.group("id")
         return [{"first_chassis_mac": base, "last_chassis_mac": base}]
 

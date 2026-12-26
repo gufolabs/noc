@@ -23,6 +23,6 @@ class Script(BaseGetFQDN[HuaweiMA5300Profile]):
 
     def execute_cli(self) -> str:
         v = self.cli("show all-config | include hostname")
-        match = self.re_search(self.rx_hostname, v)
+        match = self.ensure_search(self.rx_hostname, v)
         if match:
             return match.group("hostname")

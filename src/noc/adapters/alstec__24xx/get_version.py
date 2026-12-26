@@ -79,9 +79,9 @@ class Script(BaseGetVersion[Alstec24xxProfile]):
             r = {
                 "vendor": "Alstec",
                 "platform": self.profile.normalize_platform(
-                    self.rx_platform.search(v).group("platform")
+                    self.ensure_search(self.rx_platform, v).group("platform")
                 ),
-                "version": self.rx_version.search(v).group("version"),
+                "version": self.ensure_search(self.rx_version, v).group("version"),
             }
             match = self.rx_serial.search(v)
             if match:

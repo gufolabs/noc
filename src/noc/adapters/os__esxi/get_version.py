@@ -22,7 +22,7 @@ class Script(BaseGetVersion[OSESXiProfile]):
     rx_ver_snmp = re.compile(r"VMware (?P<platform>\S+)\s+(?P<version>.*) V")
 
     def execute_cli(self) -> GetVersion:
-        match = self.re_search(self.rx_ver, self.cli("uname -m -r"))
+        match = self.ensure_search(self.rx_ver, self.cli("uname -m -r"))
         return {
             "vendor": "VmWare",
             "platform": match.group("platform"),
@@ -31,7 +31,7 @@ class Script(BaseGetVersion[OSESXiProfile]):
 
     def execute_snmp(self, **kwargs) -> GetVersion:
         platform = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
-        match = self.re_search(self.rx_ver_snmp, platform)
+        match = self.ensure_search(self.rx_ver_snmp, platform)
         return {
             "vendor": "VmWare",
             "platform": match.group("platform"),

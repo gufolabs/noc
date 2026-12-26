@@ -98,7 +98,7 @@ class Script(BaseGetLLDPNeighbors[AlcatelTIMOSProfile]):
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
         else:
-            match_obj = self.rx_remote_info.search(v)
+            match_obj = self.ensure_search(self.rx_remote_info, v)
             pri = match_obj.groupdict()
             pri["remote_capabilities"] = self.fixcaps(pri["remote_capabilities"])
             pri["remote_port"] = self.fixport(pri["remote_port"], pri["remote_port_subtype"])

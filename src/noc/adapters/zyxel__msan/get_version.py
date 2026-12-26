@@ -67,7 +67,7 @@ class Script(BaseGetVersion[ZyxelMSANProfile]):
         else:
             match = self.rx_ver4.search(self.cli("sys info show", cached=True))
             if match:
-                match1 = self.rx_chips.search(self.cli("chips info", cached=True))
+                match1 = self.ensure_search(self.rx_chips, self.cli("chips info", cached=True))
                 r = {
                     "vendor": "ZyXEL",
                     "platform": match1.group("platform"),

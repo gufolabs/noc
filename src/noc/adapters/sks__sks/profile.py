@@ -81,7 +81,7 @@ class SKSSKSProfile(BaseProfile):
         """
         if not self.rx_iface_format.match(interface):
             return interface
-        iftype, ifnum = self.rx_iface_format.match(interface).groups()
+        iftype, ifnum = self.ensure_match(self.rx_iface_format, interface).groups()
         if not iftype:
             # VLAN on SNMP
             ifname = f"Vlan{ifnum}"

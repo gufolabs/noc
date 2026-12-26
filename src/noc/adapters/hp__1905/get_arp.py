@@ -10,6 +10,7 @@ from contextlib import suppress
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
+from noc.core.adapters.types import MAC, IPv4
 
 from .profile import HP1905Profile
 
@@ -34,7 +35,7 @@ class Script(BaseGetARP[HP1905Profile]):
                     mac = ":".join(f"{ord(c):02x}" for c in v[2])
                     ip = [f"{ord(c):02x}" for c in v[3]]
                     ip = ".".join(str(int(c, 16)) for c in ip)
-                    r.append({"ip": ip, "mac": mac, "interface": iface})
+                    r.append({"ip": IPv4(ip), "mac": MAC(mac), "interface": iface})
                 return r
 
         # Fallback to CLI

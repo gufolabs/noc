@@ -42,7 +42,7 @@ class Script(BaseGetVersion[NSCCommLPOSProfile]):
             v = self.cli("stats", cached=True)
         except self.CLISyntaxError as e:
             raise NotImplementedError from e
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "NSCComm",
             "platform": match.group("platform"),

@@ -148,7 +148,7 @@ class Script(GetMetricsScript):
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue
-            (group_num,) = self.rx_group.match(metric.labels[0]).groups()
+            (group_num,) = self.ensure_match(self.rx_group, metric.labels[0]).groups()
             # len needed for group num more than 10
             channel, index = (
                 int(str(metric.ifindex)[: len(group_num)]),
@@ -189,7 +189,7 @@ class Script(GetMetricsScript):
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue
-            (group_num,) = self.rx_group.match(metric.labels[0]).groups()
+            (group_num,) = self.ensure_match(self.rx_group, metric.labels[0]).groups()
             # len needed for group num more than 10
             channel, index = (
                 int(str(metric.ifindex)[: len(group_num)]),
@@ -223,7 +223,7 @@ class Script(GetMetricsScript):
         for metric in metrics:
             if metric.labels and not self.rx_group.match(metric.labels[0]):
                 continue
-            (group_num,) = self.rx_group.match(metric.labels[0]).groups()
+            (group_num,) = self.ensure_match(self.rx_group, metric.labels[0]).groups()
             # len needed for group num more than 10
             channel, index = (
                 int(str(metric.ifindex)[: len(group_num)]),

@@ -26,5 +26,5 @@ class Script(BaseGetCapabilities[InfiNetWANFlexXProfile]):
         Check box has LLDP enabled
         """
         cmd = self.cli("lldp report")
-        match = self.rx_lldp.search(cmd)
+        match = self.ensure_search(self.rx_lldp, cmd)
         return match.group("mode") != "disabled"

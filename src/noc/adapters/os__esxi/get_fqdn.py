@@ -19,5 +19,5 @@ class Script(BaseGetFQDN[OSESXiProfile]):
     rx_hostname = re.compile(r"^(?P<hostname>\S+)")
 
     def execute(self) -> str:
-        match = self.rx_hostname.search(self.cli("hostname"))
+        match = self.ensure_search(self.rx_hostname, self.cli("hostname"))
         return match.group("hostname")

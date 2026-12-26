@@ -6,16 +6,20 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+import re
 from typing import Any
 
 # Third-party modules
 import pytest
 
 # NOC modules
+from noc.core.script.error import UnexpectedResultError
 from noc.core.text import (
     alnum_key,
     ch_escape,
     clean_number,
+    ensure_match,
+    ensure_search,
     find_balanced,
     find_indented,
     format_table,
@@ -570,3 +574,47 @@ def test_str_distance(s1: str, s2: str, expected: int) -> None:
 def test_find_balanced(s: str, conf: dict[str, Any], expected: int) -> None:
     r = find_balanced(s, **conf)
     assert r == expected
+
+
+@pytest.mark.parametrize(
+    ("rx", "s", "flags", "expected"),
+    [
+        (r"a(?P<x>\d+)b", "a42b", 0, "42"),
+        (r"(?P<x>\d+)", "x42", re.IGNORECASE, "42"),
+        (re.compile(r"a(?P<x>\d+)b"), "a42b", 0, "42"),
+    ],
+)
+def test_ensure_search_found(rx: str | re.Pattern[str], s: str, flags: int, expected: str) -> None:
+    m = ensure_search(rx, s, flags=flags)
+    assert m.group("x") == expected
+
+
+@pytest.mark.parametrize(
+    ("rx", "s", "func"),
+    [
+        (r"z", "abc", ensure_search),
+        (re.compile(r"z"), "abc", ensure_search),
+        (r"z", "abc", ensure_match),
+    ],
+)
+def test_ensure_search_no_match(rx: str | re.Pattern[str], s: str, func) -> None:
+    with pytest.raises(UnexpectedResultError):
+        func(rx, s)
+
+
+@pytest.mark.parametrize(
+    ("rx", "s", "flags"),
+    [
+        (r"b", "abc", 0),
+        (r"B", "abc", re.IGNORECASE),
+        (re.compile(r"b"), "abc", 0),
+    ],
+)
+def test_ensure_match_start_anchored(rx: str | re.Pattern[str], s: str, flags: int) -> None:
+    with pytest.raises(UnexpectedResultError):
+        ensure_match(rx, s, flags=flags)
+
+
+def test_ensure_match_found() -> None:
+    m = ensure_match(r"^\s*(?P<x>\d+)", "   42")
+    assert m.group("x") == "42"

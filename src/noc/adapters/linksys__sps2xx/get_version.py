@@ -61,15 +61,15 @@ class Script(BaseGetVersion[LinksysSPS2xxProfile]):
     def execute_cli(self, **kwargs) -> GetVersion:
         # Fallback to CLI
         plat = self.cli("show system", cached=True)
-        match = self.re_search(self.rx_platform, plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform").split(".")
         N = len(platform)
         platform = platform[N - 3] + "." + platform[N - 2] + "." + platform[N - 1]
         platform = self.platforms.get(platform.split(")")[0], "????")
 
         ver = self.cli("show version", cached=True)
-        version = self.re_search(self.rx_version, ver)
-        bootprom = self.re_search(self.rx_bootprom, ver)
+        version = self.ensure_search(self.rx_version, ver)
+        bootprom = self.ensure_search(self.rx_bootprom, ver)
         r = {
             "vendor": "Linksys",
             "platform": platform,

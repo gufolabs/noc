@@ -40,10 +40,10 @@ class Script(BaseGetVersion[AlcatelOS62xxProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show system", cached=True)
-        match_sys = self.rx_sys.search(v)
+        match_sys = self.ensure_search(self.rx_sys, v)
         match_ser = self.rx_ser.search(v)
         v = self.cli("show version")
-        match_ver = self.rx_ver.search(v)
+        match_ver = self.ensure_search(self.rx_ver, v)
         r = {
             "vendor": "Alcatel",
             "platform": match_sys.group("platform"),

@@ -50,7 +50,7 @@ class Script(BasePing[RotekRTBSv1Profile]):
         #    cmd+=" df-bit"
         if "Network is unreachable" in ping:
             return {"success": 0, "count": count or 5}
-        result = self.rx_result.search(ping)
+        result = self.ensure_search(self.rx_result, ping)
         r = {"success": result.group("success"), "count": result.group("count")}
         stat = self.rx_stat.search(ping)
         if stat:

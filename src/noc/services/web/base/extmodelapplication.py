@@ -48,6 +48,7 @@ from noc.core.model.base import NOCModel
 from noc.core.model.mixins.model_id.base import ModelIdMixin
 from noc.core.model.util import is_related_field
 from noc.core.protocols.get_css_class import GetCssClass
+from noc.core.text import ensure_match
 from noc.core.validators import is_int
 from noc.models import is_document
 from noc.models.label import Label
@@ -306,7 +307,7 @@ class ExtModelApplication(ExtApplication):
             if p.endswith(self.in_param):
                 match = self.rx_oper_splitter.match(p)
                 if match:
-                    field = self.rx_oper_splitter.match(p).group("field") + self.in_param
+                    field = ensure_match(self.rx_oper_splitter, p).group("field") + self.in_param
                     if field not in q:
                         q[field] = f"{q[p]}"
                     else:

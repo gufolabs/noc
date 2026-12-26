@@ -22,6 +22,6 @@ class Script(BaseGetChassisID[ZyxelZyNOSProfile]):
 
     def execute(self):
         v = self.cli("show system-information")
-        match = self.rx_chassis_id.search(v)
+        match = self.ensure_search(self.rx_chassis_id, v)
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

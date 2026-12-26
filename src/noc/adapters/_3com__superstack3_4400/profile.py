@@ -55,4 +55,4 @@ class _3ComSuperStack34400Profile(BaseProfile):
 
     def get_hardware(self, script):
         c = script.cli("system summary", cached=True)
-        return self.rx_hw.search(c).groupdict()
+        return self.ensure_search(self.rx_hw, c).groupdict()

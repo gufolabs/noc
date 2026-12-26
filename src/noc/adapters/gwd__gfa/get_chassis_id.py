@@ -22,6 +22,6 @@ class Script(BaseGetChassisID[GWDGFAProfile]):
 
     def execute_cli(self):
         v = self.cli("show version", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

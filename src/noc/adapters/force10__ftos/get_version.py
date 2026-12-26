@@ -57,7 +57,7 @@ class Script(BaseGetVersion[Force10FTOSProfile]):
         if self.has_snmp():
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
-                match = self.re_search(self.rx_snmp_ver, v)
+                match = self.ensure_search(self.rx_snmp_ver, v)
                 version = match.group("version")
                 platform = match.group("platform")
                 if not platform:
@@ -70,7 +70,7 @@ class Script(BaseGetVersion[Force10FTOSProfile]):
                 return {"vendor": "Force10", "platform": platform, "version": version}
 
         v = self.cli("show version", cached=True)
-        match = self.re_search(self.rx_ver, v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Force10",
             "platform": match.group("platform"),

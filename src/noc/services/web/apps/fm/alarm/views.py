@@ -33,6 +33,7 @@ from noc.core.adapters.base import (
 )
 from noc.core.clickhouse.connect import connection
 from noc.core.i18n import t
+from noc.core.text import ensure_match
 from noc.gis.utils.addr.ru import normalize_division
 from noc.models.activealarm import ActiveAlarm, Effect
 from noc.models.alarmclass import AlarmClass
@@ -141,7 +142,7 @@ class AlarmApplication(ExtApplication):
         # extjs not working with same parameter name in query
         for p in list(q):
             if p.endswith("__in") and self.rx_oper_splitter.match(p):
-                field = self.rx_oper_splitter.match(p).group("field") + "__in"
+                field = ensure_match(self.rx_oper_splitter, p).group("field") + "__in"
                 if field not in q:
                     q[field] = [q[p]]
                 else:

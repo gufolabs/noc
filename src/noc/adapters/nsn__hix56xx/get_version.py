@@ -22,7 +22,7 @@ class Script(BaseGetVersion[NSNhiX56xxProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show system-version", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "NSN",
             "platform": match.group("platform"),

@@ -43,7 +43,7 @@ class Script(BaseGetVersion[ZTEZXR10Profile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version software")
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         platform = match.group("platform")
         if platform.startswith("ZXR10 ") or platform.startswith("ZXPON "):
             platform = platform[6:]

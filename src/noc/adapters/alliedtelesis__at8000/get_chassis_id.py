@@ -22,5 +22,5 @@ class Script(BaseGetChassisID[AlliedTelesisAT8000Profile]):
 
     def execute_cli(self):
         v = self.cli("show switch", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

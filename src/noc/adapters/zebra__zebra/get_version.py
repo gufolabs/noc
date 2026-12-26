@@ -22,7 +22,7 @@ class Script(BaseGetVersion[ZebraZebraProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Zebra",
             "platform": match.group("platfrom"),

@@ -72,11 +72,11 @@ class Script(BaseGetVersion[HP1910Profile]):
             vendor = "HP"
             version = self.rx_version_HP.search(plat)
         platform = match.group("platform")
-        bootprom = self.rx_bootprom.search(plat)
-        hardware = self.rx_hardware.search(plat)
+        bootprom = self.ensure_search(self.rx_bootprom, plat)
+        hardware = self.ensure_search(self.rx_hardware, plat)
 
         serial = self.cli("display device manuinfo", cached=True)
-        serial = self.rx_serial.search(serial)
+        serial = self.ensure_search(self.rx_serial, serial)
 
         return {
             "vendor": vendor,

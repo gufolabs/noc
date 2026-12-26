@@ -21,7 +21,7 @@ class Script(BaseGetVersion[CarelinkSWGProfile]):
     rx_ver = re.compile(r"Software Version: (?P<platform>\S+) Ver:(?P<version>\S+)")
 
     def execute(self) -> GetVersion:
-        match = self.rx_ver.search(self.cli("show system", cached=True))
+        match = self.ensure_search(self.rx_ver, self.cli("show system", cached=True))
         return {
             "vendor": "Carelink",
             "platform": match.group("platform"),

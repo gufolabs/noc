@@ -23,7 +23,7 @@ class Script(BaseGetVersion[InfiNetWANFlexXProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("system version", cached=True)
-        v_match = self.rx_ver.search(v)
+        v_match = self.ensure_search(self.rx_ver, v)
         version = v_match.group("version")
         sn = v_match.group("sn")
         p_match = self.rx_platform.search(v)

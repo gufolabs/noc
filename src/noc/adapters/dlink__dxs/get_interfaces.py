@@ -665,7 +665,7 @@ class Script(BaseGetInterfaces[DLinkDxSProfile]):
                 v = self.cli("show management vlan")
                 match = self.rx_mgmt_vlan.search(v)
                 i["subinterfaces"][0]["vlan_ids"] = [match.group("vlan_id")]
-                mac_address = self.rx_mac.search(c).group("mac")
+                mac_address = self.ensure_search(self.rx_mac, c).group("mac")
                 i["mac"] = mac_address
                 i["subinterfaces"][0]["mac"] = mac_address
                 interfaces.append(i)

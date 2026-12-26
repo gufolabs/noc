@@ -46,7 +46,7 @@ class Script(BaseGetVersion[DLinkDxSCiscoCLIProfile]):
                 else None
             )
             if snmp_sn is not None:
-                snmp_sn = self.rx_snmp.search(snmp_sn).group(0)
+                snmp_sn = self.ensure_search(self.rx_snmp, snmp_sn).group(0)
             return {
                 "vendor": "DLink",
                 "platform": match.group("platform"),
@@ -55,7 +55,7 @@ class Script(BaseGetVersion[DLinkDxSCiscoCLIProfile]):
             }
         match = self.rx_ver1.search(c)
         if match:
-            match1 = self.rx_ver2.search(c)
+            match1 = self.ensure_search(self.rx_ver2, c)
             return {
                 "vendor": "DLink",
                 "platform": match.group("platform"),

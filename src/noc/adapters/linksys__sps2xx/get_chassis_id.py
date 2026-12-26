@@ -30,6 +30,6 @@ class Script(BaseGetChassisID[LinksysSPS2xxProfile]):
                 return {"first_chassis_mac": mac, "last_chassis_mac": mac}
 
         # Fallback to CLI
-        match = self.re_search(self.rx_mac, self.cli("show system", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show system", cached=True))
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

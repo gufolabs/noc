@@ -30,7 +30,7 @@ class Script(BaseGetLicense[MikroTikRouterOSProfile]):
 
     def execute_cli(self) -> dict[str, Any]:
         v = self.cli("system license print")
-        match = self.re_search(self.rx_lic, v)
+        match = self.ensure_search(self.rx_lic, v)
         if match.group("nlevel"):
             level = int(match.group("nlevel"))
         if match.group("level"):

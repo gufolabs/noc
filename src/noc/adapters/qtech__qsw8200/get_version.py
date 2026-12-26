@@ -68,7 +68,7 @@ class Script(BaseGetVersion[QtechQSW8200Profile]):
 
     def execute_cli(self, **kwargs) -> GetVersion:
         ver = self.cli("show version", cached=True)
-        match = self.rx_ver.search(ver)
+        match = self.ensure_search(self.rx_ver, ver)
         platform = match.group("platform")
         version = match.group("version")
         bootprom = match.group("bootprom")

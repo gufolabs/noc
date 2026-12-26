@@ -24,7 +24,7 @@ class Script(BaseGetVersion[ECISANIProfile]):
     )
 
     def execute(self) -> GetVersion:
-        match = self.rx_ver.search(self.cli("ver"))
+        match = self.ensure_search(self.rx_ver, self.cli("ver"))
         return {
             "vendor": "ECI",
             "platform": match.group("platform"),

@@ -26,11 +26,11 @@ class Script(BaseGetVersion[HuaweiVRP3Profile]):
     def execute(self) -> GetVersion:
         v = self.cli("show version")
         try:
-            match = self.re_search(self.rx_ver, v)
+            match = self.ensure_search(self.rx_ver, v)
             platform = match.group("platform")
             version = match.group("version")
         except self.UnexpectedResultError:
-            match = self.rx_5103_old.search(v)
+            match = self.ensure_search(self.rx_5103_old, v)
             version = match.group("version")
             platform = "MA5103"
         r = {

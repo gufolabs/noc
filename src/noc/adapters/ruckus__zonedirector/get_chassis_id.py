@@ -22,6 +22,6 @@ class Script(BaseGetChassisID[RuckusZoneDirectorProfile]):
 
     def execute(self):
         v = self.cli("show sysinfo")
-        match = self.re_search(self.rx_mac, v)
+        match = self.ensure_search(self.rx_mac, v)
         base = match.group("id")
         return [{"first_chassis_mac": base, "last_chassis_mac": base}]

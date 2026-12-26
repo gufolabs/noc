@@ -62,21 +62,37 @@ class Script(BaseGetLLDPNeighbors[InfiNetWANFlexXProfile]):
                                 "network address": LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS,
                                 "interface name": LLDP_CHASSIS_SUBTYPE_INTERFACE_NAME,
                                 "local": LLDP_CHASSIS_SUBTYPE_LOCAL,
-                            }[self.rx_ChassisID.search(lldp).group("chassis_sub").lower()],
-                            "remote_chassis_id": self.rx_ChassisID.search(lldp).group("chassis_id"),
+                            }[
+                                self.ensure_search(self.rx_ChassisID, lldp)
+                                .group("chassis_sub")
+                                .lower()
+                            ],
+                            "remote_chassis_id": self.ensure_search(self.rx_ChassisID, lldp).group(
+                                "chassis_id"
+                            ),
                             "remote_port_subtype": {
                                 "interface alias": LLDP_PORT_SUBTYPE_ALIAS,
                                 "port component": LLDP_PORT_SUBTYPE_COMPONENT,
                                 "mac": LLDP_PORT_SUBTYPE_MAC,
                                 "ifname": LLDP_PORT_SUBTYPE_NAME,
                                 "local": LLDP_PORT_SUBTYPE_LOCAL,
-                            }[self.rx_PortID.search(lldp).group("port_subtype").lower()],
-                            "remote_port": self.rx_PortID.search(lldp).group("port_id"),
-                            "remote_port_description": self.rx_PortDescr.search(lldp)
+                            }[
+                                self.ensure_search(self.rx_PortID, lldp)
+                                .group("port_subtype")
+                                .lower()
+                            ],
+                            "remote_port": self.ensure_search(self.rx_PortID, lldp).group(
+                                "port_id"
+                            ),
+                            "remote_port_description": self.ensure_search(self.rx_PortDescr, lldp)
                             .group("port_descr")
                             .strip(),
                             "remote_capabilities": lldp_caps_to_bits(
-                                self.rx_Caps.search(lldp).group("caps").strip().lower().split(", "),
+                                self.ensure_search(self.rx_Caps, lldp)
+                                .group("caps")
+                                .strip()
+                                .lower()
+                                .split(", "),
                                 {
                                     "repeater*": LLDP_CAP_REPEATER,
                                     "bridge*": LLDP_CAP_BRIDGE,

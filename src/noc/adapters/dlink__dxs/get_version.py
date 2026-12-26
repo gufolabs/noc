@@ -74,7 +74,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
             bootprom = self.snmp.get("1.3.6.1.4.1.171.15.3.1.3.0", cached=True)
             serial = self.snmp.get("1.3.6.1.4.1.171.15.3.1.6.0", cached=True)
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
-            match = self.rx_platform.search(v)
+            match = self.ensure_search(self.rx_platform, v)
             platform = match.group("platform")
             if not version:
                 version = match.group("version")
@@ -127,7 +127,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
         else:
             match = self.rx_ver_old.search(s)
             v = self.cli("show lldp", cached=True)
-            platform = self.rx_platform_lldp.search(v).group("platform")
+            platform = self.ensure_search(self.rx_platform_lldp, v).group("platform")
         r = {
             "vendor": "DLink",
             "platform": get_platform(platform, match.group("hardware")),

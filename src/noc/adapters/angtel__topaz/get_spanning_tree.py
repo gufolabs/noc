@@ -10,7 +10,10 @@ import re
 from contextlib import suppress
 
 # NOC modules
-from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
+from noc.core.adapters.get_spanning_tree import (
+    BaseGetSpanningTree,
+    GetSpanningTree,
+)
 
 from .profile import AngtelTopazProfile
 

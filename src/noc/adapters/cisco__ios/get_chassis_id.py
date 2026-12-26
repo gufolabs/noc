@@ -32,7 +32,7 @@ class Script(BaseGetChassisID[CiscoIOSProfile]):
         Single chassis mac
         """
         v = self.cli("show version")
-        match = self.re_search(self.rx_small_cat, v)
+        match = self.ensure_search(self.rx_small_cat, v)
         base = match.group("id")
         return [{"first_chassis_mac": base, "last_chassis_mac": base}]
 
@@ -48,7 +48,7 @@ class Script(BaseGetChassisID[CiscoIOSProfile]):
             v = self.cli("show idprom chassis")
         except self.CLISyntaxError:
             v = self.cli("show idprom supervisor")
-        match = self.re_search(self.rx_cat4000, v)
+        match = self.ensure_search(self.rx_cat4000, v)
         base = match.group("id")
         count = int(match.group("count"))
         return [{"first_chassis_mac": base, "last_chassis_mac": MAC(base).shift(count - 1)}]
@@ -62,7 +62,7 @@ class Script(BaseGetChassisID[CiscoIOSProfile]):
         Cisco Catalyst 6500 Series or Cisco router 7600 Series
         """
         v = self.cli("show catalyst6000 chassis-mac-addresses")
-        match = self.re_search(self.rx_cat6000, v)
+        match = self.ensure_search(self.rx_cat6000, v)
         return [
             {"first_chassis_mac": match.group("from_id"), "last_chassis_mac": match.group("to_id")}
         ]

@@ -21,5 +21,5 @@ class Script(BaseGetChassisID[TPLinkT2600GProfile]):
 
     def execute_cli(self):
         v = self.cli("show system-info", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

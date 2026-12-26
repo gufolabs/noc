@@ -31,7 +31,7 @@ class Script(BaseGetVersion[AlliedTelesisAT8500Profile]):
                 ver = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.5.1")
                 return {"vendor": "Allied Telesis", "platform": pl, "version": ver.lstrip("v")}
         v = self.cli("show system")
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         return {
             "vendor": "Allied Telesis",
             "platform": match.group("platform"),

@@ -154,7 +154,7 @@ class Script(BaseGetVersion[QtechQSW2800Profile]):
             r["platform"] = self.get_platform_by_sysoid(oid)
         r["platform"] = self.fix_platform(r["platform"])
         if "version" not in r and sys_descr:
-            r["version"] = self.rx_version.search(sys_descr).group("version")
+            r["version"] = self.ensure_search(self.rx_version, sys_descr).group("version")
         if match and "bootprom" in match:
             r["attributes"]["Boot PROM"] = match["bootprom"]
         hw_ver, serial = self.fix_hw_serial()

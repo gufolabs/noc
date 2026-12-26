@@ -10,6 +10,7 @@ import re
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
+from noc.core.text import ensure_search
 
 from .profile import BrocadeFabricOSProfile
 
@@ -23,9 +24,9 @@ class Script(BaseGetVersion[BrocadeFabricOSProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("version")
-        vm = rx_version.search(v)
+        vm = ensure_search(rx_version, v)
         v = self.cli("chassisshow")
-        cm = rx_platform.search(v)
+        cm = ensure_search(rx_platform, v)
         return {
             "vendor": "Brocade",
             "platform": cm.group("platform"),

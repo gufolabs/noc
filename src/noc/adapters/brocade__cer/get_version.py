@@ -31,7 +31,7 @@ class Script(BaseGetVersion[BrocadeCERProfile]):
         if self.has_snmp():
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0")
-                match = self.re_search(self.rx_snmp_ver, v)
+                match = self.ensure_search(self.rx_snmp_ver, v)
                 return {
                     "vendor": "Brocade",
                     "platform": match.group("platform"),
@@ -39,8 +39,8 @@ class Script(BaseGetVersion[BrocadeCERProfile]):
                 }
 
         v = self.cli("show version")
-        match1 = self.re_search(self.rx_sw_ver, v)
-        match2 = self.re_search(self.rx_hw_ver, v)
+        match1 = self.ensure_search(self.rx_sw_ver, v)
+        match2 = self.ensure_search(self.rx_hw_ver, v)
         return {
             "vendor": "Brocade",
             "platform": match2.group("version"),

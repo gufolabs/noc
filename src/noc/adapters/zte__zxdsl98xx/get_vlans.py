@@ -22,7 +22,7 @@ class Script(BaseGetVlans[ZTEZXDSL98xxProfile]):
     def execute_cli(self) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan")
-        match = self.rx_vlan.search(v)
+        match = self.ensure_search(self.rx_vlan, v)
         vlans = self.expand_rangelist(match.group("vlans"))
         r.extend({"vlan_id": int(i)} for i in vlans)
         return r

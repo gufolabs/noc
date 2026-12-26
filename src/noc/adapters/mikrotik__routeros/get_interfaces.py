@@ -491,7 +491,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
         has_cdp = self.has_capability("Network | CDP")
         if has_lldp or has_cdp:
             c = self.cli("/ip neighbor discovery-settings print without-paging", cached=True)
-            discover_list = self.rx_discover_interfaces.search(c)["list"]
+            discover_list = self.ensure_search(self.rx_discover_interfaces, c)["list"]
             if discover_list != "all":
                 cli_result = self.cli_detail("/interface list member print detail without-paging")
                 for n, f, r in cli_result:

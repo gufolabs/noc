@@ -21,6 +21,6 @@ class Script(BaseGetChassisID[DLinkDGS3100Profile]):
 
     def execute(self):
         v = self.cli("show switch", cached=True)
-        match = self.re_search(self.rx_mac, v)
+        match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}
