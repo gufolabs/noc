@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from mongoengine.document import EmbeddedDocument
 from mongoengine.fields import StringField
@@ -19,7 +22,7 @@ class KeyField(EmbeddedDocument):
     def __str__(self) -> str:
         return str(self.field_name)
 
-    def to_json(self):
+    def to_dict(self) -> dict[str, Any]:
         return {"field_name": self.field_name, "model": self.model}
 
     @property
