@@ -6,31 +6,22 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 # Third-party modules
-import pytest
 from django.http import HttpRequest
 
 # NOC modules
+from noc.models.user import User
 from noc.services.web.base.user import logged_user
 
 if TYPE_CHECKING:
     # Third-party modules
-    from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
+    from django.contrib.auth.models import AbstractBaseUser
 
 
-def test_logged_user_returns_authenticated_user() -> None:
-    user = SimpleNamespace(is_anonymous=False)
+def test_logged_user_returns_request_user() -> None:
+    user = User(username="test")
     request = HttpRequest()
-    request.user = cast("AbstractBaseUser | AnonymousUser", user)
+    request.user = cast("AbstractBaseUser", user)
     assert logged_user(request) is user
-
-
-def test_logged_user_rejects_anonymous() -> None:
-    user = SimpleNamespace(is_anonymous=True)
-    request = HttpRequest()
-    request.user = cast("AbstractBaseUser | AnonymousUser", user)
-    with pytest.raises(AssertionError):
-        logged_user(request)

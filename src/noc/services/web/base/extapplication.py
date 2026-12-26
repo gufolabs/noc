@@ -324,13 +324,14 @@ class ExtApplication(Application):
         Set/reset favorite app status
         """
         v = action == "set"
-        fv = Favorites.objects.filter(user=logged_user(request).id, app=self.app_id).first()
+        user = logged_user(request)
+        fv = Favorites.objects.filter(user=user.id, app=self.app_id).first()
         if fv:
             if fv.favorite_app != v:
                 fv.favorite_app = v
                 fv.save()
         elif v:
-            Favorites(user=request.user, app=self.app_id, favorite_app=v).save()
+            Favorites(user=user, app=self.app_id, favorite_app=v).save()
         return True
 
     @api.post(r"^favorites/item/(?P<item>[0-9a-f]+)/(?P<action>set|reset)/$", access=PermitLogged())
@@ -339,10 +340,11 @@ class ExtApplication(Application):
         Set/reset favorite items
         """
         item = self.fav_convert(item)
+        user = logged_user(request)
         if action == "set":
-            Favorites.add_item(request.user, self.app_id, item)
+            Favorites.add_item(user, self.app_id, item)
         else:
-            Favorites.remove_item(request.user, self.app_id, item)
+            Favorites.remove_item(user, self.app_id, item)
         return True
 
     @api.get(r"^futures/(?P<f_id>[0-9a-f]{24})/$", access="launch")

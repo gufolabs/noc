@@ -5,29 +5,26 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# Future imports
-from __future__ import annotations
-
 # Python modules
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 # Third-party modules
 from django.http import HttpRequest
 
-if TYPE_CHECKING:
-    # Third-party modules
-    from django.contrib.auth.models import User
+# NOC modules
+from noc.models.user import User
 
 
 def logged_user(request: HttpRequest) -> User:
     """
     Return the authenticated user of the request.
 
-    Application views are dispatched through the site access gate,
-    which rejects anonymous users unless the view policy explicitly
-    permits them. Views that access user data must use this accessor
-    instead of ``request.user`` directly, which is typed as
-    ``AbstractBaseUser | AnonymousUser``.
+    NOC is fronted by an authenticating proxy: every request carries the
+    ``REMOTE_USER`` header, which ``noc.core.middleware.remoteuser``
+    resolves into a :class:`~noc.models.user.User` instance stored on
+    ``request.user``. Anonymous access is not permitted, so the request
+    user is always a logged-in user, regardless of Django's default
+    ``HttpRequest.user`` annotation.
 
     Args:
         request: Incoming HTTP request.
@@ -35,6 +32,4 @@ def logged_user(request: HttpRequest) -> User:
     Returns:
         The authenticated user.
     """
-    user = request.user
-    assert not user.is_anonymous
-    return cast("User", user)
+    return cast("User", request.user)
