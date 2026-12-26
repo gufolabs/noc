@@ -127,7 +127,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     last_seen = DateTimeField(null=True, blank=True)
     # Timestamp of first discovery
     first_discovered = DateTimeField(null=True, blank=True)
-    oper_status: int | None = IntegerField(
+    oper_status = IntegerField(
         choices=[
             (1, "idle"),
             (2, "connect"),
@@ -149,11 +149,11 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     remote_backup_ip = INETField(null=True, blank=True)
     import_filter = CharField(max_length=64, default="any")
     # Override PeerProfile.local_pref
-    local_pref: int | None = IntegerField(null=True, blank=True)
+    local_pref = IntegerField(null=True, blank=True)
     # Override PeerProfile.import_med
-    import_med: int | None = IntegerField(blank=True, null=True)
+    import_med = IntegerField(blank=True, null=True)
     # Override PeerGroup.export_med
-    export_med: int | None = IntegerField(blank=True, null=True)
+    export_med = IntegerField(blank=True, null=True)
     export_filter = CharField(max_length=64, default="any")
     description = TextField(null=True, blank=True)
     # Peer remark to be shown in RPSL
@@ -163,8 +163,8 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     # and PeeringProfile.communities
     communities = CharField(max_length=128, blank=True, null=True)
     max_prefixes = IntegerField(default=100)
-    import_filter_name: str | None = CharField(max_length=64, blank=True, null=True)
-    export_filter_name: str | None = CharField(max_length=64, blank=True, null=True)
+    import_filter_name = CharField(max_length=64, blank=True, null=True)
+    export_filter_name = CharField(max_length=64, blank=True, null=True)
     labels = ArrayField(CharField(max_length=250), blank=True, null=True, default=list)
     effective_labels = ArrayField(CharField(max_length=250), blank=True, null=True, default=list)
 

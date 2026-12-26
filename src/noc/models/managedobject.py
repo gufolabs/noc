@@ -342,7 +342,7 @@ class ManagedObject(
     _model_id = "sa.ManagedObject"
     enable_setting: ClassVar[str | None] = "enable_managedobject"
 
-    name: str = CharField(max_length=64, unique=True)
+    name = CharField(max_length=64, unique=True)
     container: Object | None = DocumentReferenceField(Object, null=True, blank=True)
     administrative_domain: AdministrativeDomain = CachedForeignKey(
         AdministrativeDomain, on_delete=CASCADE
@@ -385,9 +385,9 @@ class ManagedObject(
     scheme = IntegerField(choices=SCHEME_CHOICES)
     address: str = INETField(null=True, blank=True)
     port: int = IntegerField(blank=True, null=True)
-    user: str | None = CharField(max_length=32, blank=True, null=True)
-    password: str | None = CharField(max_length=32, blank=True, null=True)
-    super_password: str | None = CharField(max_length=32, blank=True, null=True)
+    user = CharField(max_length=32, blank=True, null=True)
+    password = CharField(max_length=32, blank=True, null=True)
+    super_password = CharField(max_length=32, blank=True, null=True)
     remote_path = CharField(max_length=256, blank=True, null=True)
     trap_source_type = CharField(
         max_length=1,
@@ -418,9 +418,9 @@ class ManagedObject(
     )
     syslog_source_ip = INETField(null=True, blank=True, default=None)
     trap_community = CharField(blank=True, null=True, max_length=64)
-    snmp_ro: str | None = CharField(blank=True, null=True, max_length=64)
-    snmp_rw: str | None = CharField(blank=True, null=True, max_length=64)
-    snmp_rate_limit: int = IntegerField(default=0)
+    snmp_ro = CharField(blank=True, null=True, max_length=64)
+    snmp_rw = CharField(blank=True, null=True, max_length=64)
+    snmp_rate_limit = IntegerField(default=0)
     access_preference = CharField(
         max_length=8,
         choices=[
@@ -490,7 +490,7 @@ class ManagedObject(
     # Object id in remote system
     remote_id: str = CharField(max_length=64, null=True, blank=True)
     # Object alarms can be escalated
-    escalation_policy: str = CharField(
+    escalation_policy = CharField(
         max_length=1,
         choices=[
             ("E", "Enable"),
@@ -501,7 +501,7 @@ class ManagedObject(
         default="P",
     )
     # Discovery running policy
-    box_discovery_running_policy: str = CharField(
+    box_discovery_running_policy = CharField(
         choices=[
             ("P", "From Profile"),
             ("R", "Require Up"),
@@ -734,7 +734,7 @@ class ManagedObject(
     # Interval
     effective_metric_discovery_interval = IntegerField(default=0, validators=[MinValueValidator(0)])
 
-    snmp_security_level: str = CharField(
+    snmp_security_level = CharField(
         max_length=12,
         choices=[
             ("Community", "Community"),
@@ -744,20 +744,20 @@ class ManagedObject(
         ],
         default="Community",
     )
-    snmp_username: str | None = CharField(max_length=32, null=True, blank=True)
-    snmp_auth_proto: str = CharField(
+    snmp_username = CharField(max_length=32, null=True, blank=True)
+    snmp_auth_proto = CharField(
         max_length=3,
         choices=[("MD5", "MD5"), ("SHA", "SHA")],
         default="MD5",
     )
-    snmp_auth_key: str | None = CharField(max_length=32, null=True, blank=True)
-    snmp_priv_proto: str = CharField(
+    snmp_auth_key = CharField(max_length=32, null=True, blank=True)
+    snmp_priv_proto = CharField(
         max_length=3,
         choices=[("DES", "DES"), ("AES", "AES")],
         default="DES",
     )
-    snmp_priv_key: str | None = CharField(max_length=32, null=True, blank=True)
-    snmp_ctx_name: str | None = CharField(max_length=32, null=True, blank=True)
+    snmp_priv_key = CharField(max_length=32, null=True, blank=True)
+    snmp_ctx_name = CharField(max_length=32, null=True, blank=True)
 
     # Overridden objects manager
     objects = ManagedObjectManager()

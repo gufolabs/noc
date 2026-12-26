@@ -88,7 +88,7 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, 
     subject = models.TextField(validators=[template_validator])
     body = models.TextField(validators=[template_validator], null=True, blank=True)
     uuid = models.UUIDField()
-    is_system: bool = models.BooleanField(default=False)
+    is_system = models.BooleanField(default=False)
     message_type = models.TextField(
         choices=[(m.value, m.name) for m in MessageType], null=True, blank=True
     )
