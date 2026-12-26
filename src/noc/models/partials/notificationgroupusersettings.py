@@ -58,7 +58,7 @@ class NotificationGroupUserSettings(ModelIdMixin, NOCModel):
         blank=False,
     )
     title_tag: str = CharField(max_length=30, blank=True)
-    expired_at: dt.datetime = DateTimeField(auto_now_add=False)
+    expired_at: dt.datetime | None = DateTimeField(auto_now_add=False)
     suppress = BooleanField(default=False)
 
     def __str__(self) -> str:

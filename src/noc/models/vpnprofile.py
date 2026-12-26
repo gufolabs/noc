@@ -68,7 +68,7 @@ class VPNProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document,
     style: Style | None = ForeignKeyField(Style)
     # For vrf type -- default prefix profile
     # Used to create AFI root prefixes
-    default_prefix_profile: PrefixProfile = PlainReferenceField("ip.PrefixProfile", required=True)
+    default_prefix_profile: PrefixProfile | None = PlainReferenceField("ip.PrefixProfile")
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
