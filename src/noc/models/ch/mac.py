@@ -173,6 +173,3 @@ class MAC(Model):
                 neighbors[agg][r["interface"]] = [int(r["mac"])]
 
         return neighbors
-
-    def get_mac_history(self, mac) -> list[Any]:
-        return []
