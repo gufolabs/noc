@@ -43,10 +43,10 @@ class ModelInterfaceAttr(EmbeddedDocument):
     def clean_str(self, value):
         return value
 
-    def clean_int(self, value):
+    def clean_int(self, value) -> int:
         return int(value)
 
-    def clean_float(self, value):
+    def clean_float(self, value) -> float:
         if isinstance(value, str):
             return float(value.replace(",", "."))
         return float(value)

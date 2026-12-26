@@ -165,7 +165,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
             yield "resourcegroup", self.id
 
     @property
-    def has_children(self):
+    def has_children(self) -> bool:
         return bool(ResourceGroup.objects.filter(parent=self.id).only("id").first())
 
     @classmethod

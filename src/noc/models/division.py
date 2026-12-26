@@ -22,6 +22,7 @@ from mongoengine.fields import (
     ReferenceField,
     StringField,
 )
+from mongoengine.queryset import QuerySet
 
 # NOC modules
 from noc.core.comp import smart_text
@@ -76,11 +77,11 @@ class Division(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
             return self.short_name
         return str(self.name)
 
-    def get_children(self):
+    def get_children(self) -> QuerySet[Division]:
         return Division.objects.filter(parent=self.id)
 
     @classmethod
-    def get_top(cls, type: str = "A"):
+    def get_top(cls, type: str = "A") -> QuerySet[Division]:
         return Division.objects.filter(parent__exists=False, type=type)
 
     def get_buildings(self):
@@ -105,7 +106,7 @@ class Division(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
             _update(d, 0)
 
     @property
-    def full_path(self):
+    def full_path(self) -> str:
         r = [smart_text(self)]
         p = self.parent
         while p:

@@ -34,7 +34,7 @@ class ProtocolVariantItem(EmbeddedDocument):
     def __str__(self) -> str:
         return self.code
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(self.code)
 
     @property

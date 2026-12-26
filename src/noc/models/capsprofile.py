@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import threading
@@ -219,7 +220,7 @@ class CapsProfile(ModelIdMixin, DocumentByIdMixin, Document):
 
     @classmethod
     @cachetools.cached(_default_cache, lock=id_lock)
-    def get_default_profile(cls):
+    def get_default_profile(cls) -> CapsProfile | None:
         return CapsProfile.objects.filter(name=cls.DEFAULT_PROFILE_NAME).first()
 
     # ensure_profile

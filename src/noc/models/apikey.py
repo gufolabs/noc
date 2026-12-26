@@ -102,7 +102,7 @@ class APIKey(ModelIdMixin, DocumentByIdMixin, Document):
         return cls.get_name_and_access(key, ip)[1]
 
     @classmethod
-    def get_access_str(cls, key, ip=None):
+    def get_access_str(cls, key, ip=None) -> str:
         """
         Return access settings as string
         Args:

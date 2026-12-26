@@ -151,14 +151,14 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
     def get_user_search_attributes(self) -> list[str]:
         return ["distinguishedName", *list(self.DEFAULT_ATTR_MAPPING[self.type])]
 
-    def get_user_search_dn(self):
+    def get_user_search_dn(self) -> str | None:
         if self.user_search_dn:
             user_search_dn = self.user_search_dn
         else:
             user_search_dn = self.root
         return user_search_dn
 
-    def get_group_search_dn(self):
+    def get_group_search_dn(self) -> str | None:
         if self.group_search_dn:
             group_search_dn = self.group_search_dn
         else:

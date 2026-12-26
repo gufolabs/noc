@@ -52,5 +52,5 @@ class Param(EmbeddedDocument):
             r["default_expression"] = self.default_expression
         return r
 
-    def render_default(self, **kwargs):
+    def render_default(self, **kwargs) -> str:
         return Jinja2Template(self.default_expression).render(kwargs)

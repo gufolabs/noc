@@ -451,7 +451,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
         session: str | None = None,
         pool: Pool | None = None,
         ts: dt.datetime | None = None,
-    ):
+    ) -> bool:
         """
         Add endpoint address to instance
         Args:

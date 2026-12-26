@@ -60,7 +60,7 @@ class CronTab(ModelIdMixin, Document):
             raise ValidationError(msg)
 
     @property
-    def crontab_expression(self):
+    def crontab_expression(self) -> str:
         """
         Returns crontab expression
         """

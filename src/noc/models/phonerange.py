@@ -97,7 +97,9 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
         return [cast("ObjectId", self.id)]
 
     @classmethod
-    def get_closest_range(cls, dialplan, from_number, to_number=None, exclude_range=None):
+    def get_closest_range(
+        cls, dialplan, from_number, to_number=None, exclude_range=None
+    ) -> PhoneRange | None:
         """
         Find closest range enclosing given range
         Returns:
@@ -192,7 +194,7 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
             r.save()
 
     @property
-    def has_children(self):
+    def has_children(self) -> bool:
         return bool(PhoneRange.objects.filter(parent=self.id).first())
 
     @property

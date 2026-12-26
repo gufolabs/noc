@@ -69,11 +69,11 @@ class NodeItem(EmbeddedDocument):
     def __str__(self) -> str:
         return f"{self.node_type}:{self.object_filter}"
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(self.node_id)
 
     @property
-    def id(self):
+    def id(self) -> str:
         if self.node_type == "managedobject":
             return str(self.object.id)
         return str(self.node_id)

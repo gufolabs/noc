@@ -29,7 +29,7 @@ class RequiredRule(EmbeddedDocument):
             "exclude_labels": list(self.exclude_labels),
         }
 
-    def is_match(self, labels: list[str]):
+    def is_match(self, labels: list[str]) -> bool:
         if self.exclude_labels and not set(self.exclude_labels) - set(labels):
             return False
         return bool(not set(self.labels) - set(labels))

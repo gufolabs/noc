@@ -56,7 +56,7 @@ class ProtocolVariant:
             return False
         return self.discriminator == item.discriminator
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(self.code)
 
     @property

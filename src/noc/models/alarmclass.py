@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 import re
@@ -313,7 +314,7 @@ class AlarmClass(
         )
 
     @property
-    def config(self):
+    def config(self) -> AlarmClassConfig | None:
         if not hasattr(self, "_config"):
             self._config = AlarmClassConfig.objects.filter(alarm_class=self.id).first()
         return self._config
@@ -336,7 +337,7 @@ class AlarmClass(
             return self.config.control_timeN or None
         return self.control_timeN or None
 
-    def get_labels_map(self):
+    def get_labels_map(self) -> dict[str, str]:
         """
         Convert vars with default_labels to Map Label Scope -> Var Name
         """

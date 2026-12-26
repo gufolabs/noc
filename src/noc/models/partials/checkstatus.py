@@ -23,7 +23,7 @@ class CheckStatus(EmbeddedDocument):
     # data: Dict[str, str] # (for rules check)
     error: str | None = StringField(required=False)  # Description if Fail
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash((self.name, self.port or 0, self.arg0 or "", self.status))
 
     def check_condition(self) -> None:

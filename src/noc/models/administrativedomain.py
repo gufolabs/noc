@@ -157,7 +157,7 @@ class AdministrativeDomain(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, NOCMo
         return [r[0] for r in cursor]
 
     @property
-    def has_children(self):
+    def has_children(self) -> bool:
         return bool(AdministrativeDomain.objects.filter(parent=self.id))
 
     def get_bioseg_floating_name(self, object) -> str | None:

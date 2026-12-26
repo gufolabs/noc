@@ -66,7 +66,7 @@ class Street(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document):
         return str(self.name)
 
     @property
-    def full_path(self):
+    def full_path(self) -> str:
         if not self.parent:
             return ""
         r = [self.parent.full_path, smart_text(self)]

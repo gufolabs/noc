@@ -144,7 +144,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
                 )
         yield from self.iter_metrics_fields()
 
-    def get_create_sql(self):
+    def get_create_sql(self) -> str:
         """
         Get CREATE TABLE SQL statement
         """
@@ -220,7 +220,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             f"CREATE OR REPLACE VIEW {view} AS SELECT {v_path}{vc_expr}{f_expr or '*'} FROM {src}"
         )
 
-    def _get_db_table(self):
+    def _get_db_table(self) -> str | None:
         return self.table_name
 
     def _get_raw_db_table(self) -> str:
@@ -229,7 +229,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
     def _get_distributed_db_table(self) -> str:
         return f"d_{self.table_name}"
 
-    def ensure_table(self, connect=None, allow_type: bool = False):
+    def ensure_table(self, connect=None, allow_type: bool = False) -> bool:
         """
         Ensure table is exists
         Returns:
@@ -238,7 +238,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         # NOC modules
         from noc.core.clickhouse.connect import connection
 
-        def ensure_column(table_name, column):
+        def ensure_column(table_name, column) -> bool:
             """
             If path not exists on column - new schema
             """
@@ -256,7 +256,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
                 )
             )
 
-        def ensure_columns(table_name):
+        def ensure_columns(table_name) -> bool:
             c = False
             # Alter when necessary
             existing = {}
@@ -319,7 +319,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         raw_table = self._get_raw_db_table()
         dist_table = self._get_distributed_db_table()
         # Legacy migration
-        if ch.has_table(table) and not ch.has_table(raw_table):
+        if table and ch.has_table(table) and not ch.has_table(raw_table):
             # Legacy scheme, data for non-clustered installations has been written
             # to table itself. Move to raw_*
             ch.rename_table(table, raw_table)

@@ -296,7 +296,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
         managed_object: Any | None = None,
         ignore_scope: bool = False,
         **kwargs,
-    ):
+    ) -> list[str]:
         return self.render_action_commands(
             profile,
             match_ctx=match_ctx,

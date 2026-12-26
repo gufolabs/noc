@@ -48,9 +48,9 @@ class DataItem(EmbeddedDocument):
             return False
         return self.data == other.data
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         if self.remote_system:
-            hash(
+            return hash(
                 (
                     self.source,
                     str(self.remote_system.id),

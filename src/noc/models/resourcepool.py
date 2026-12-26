@@ -41,7 +41,7 @@ TYPE_RESOURCE_MAP = {"vlan": "vc.VLAN", "ip": "ip.Address"}
 logger = logging.getLogger(__name__)
 
 
-def get_api_code_default():
+def get_api_code_default() -> str:
     chars = string.ascii_uppercase + string.digits
     return "".join(random.choice(chars) for _ in range(20))
 

@@ -28,6 +28,7 @@ from mongoengine.fields import (
     ObjectIdField,
     StringField,
 )
+from mongoengine.queryset import QuerySet
 from mongoengine.queryset.visitor import Q
 from pymongo import ReadPreference
 
@@ -258,7 +259,7 @@ class Interface(
         return Link.objects.filter(**q).first()
 
     @property
-    def is_linked(self):
+    def is_linked(self) -> bool:
         """
         Check interface is linked
         Returns:
@@ -391,7 +392,7 @@ class Interface(
         raise ValueError(msg)
 
     @classmethod
-    def get_interface(cls, s):
+    def get_interface(cls, s) -> Interface | None:
         """
         Parse <managed object>@<interface> string
         and return interface instance or None
@@ -418,20 +419,20 @@ class Interface(
         return SubInterface.objects.filter(interface=self.id)
 
     @property
-    def lag_members(self):
+    def lag_members(self) -> QuerySet[Interface]:
         if self.type != "aggregated":
             msg = "Cannot net LAG members for not-aggregated interface"
             raise ValueError(msg)
         return Interface.objects.filter(aggregated_interface=self.id)
 
     @property
-    def status(self):
+    def status(self) -> str:
         """
         Returns interface status in form of
         Up/100/Full
         """
 
-        def humanize_speed(speed):
+        def humanize_speed(speed) -> str:
             if not speed:
                 return "-"
             for t, n in [(1000000, "G"), (1000, "M"), (1, "k")]:

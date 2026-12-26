@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Future imports
+from __future__ import annotations
 
 # Python modules
 from collections import defaultdict
@@ -15,6 +16,7 @@ from typing import Any, ClassVar, cast
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
 from django.db import connection, models
+from django.db.models import QuerySet
 from django.db.models.query_utils import Q
 from pydantic import RootModel
 
@@ -588,7 +590,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         return Prefix.objects.get(pk=self.pk)  # Updated object
 
     @property
-    def nested_prefix_set(self):
+    def nested_prefix_set(self) -> QuerySet[Prefix]:
         """
         Queryset returning all nested prefixes inside the prefix
         """

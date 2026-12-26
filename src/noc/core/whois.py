@@ -253,10 +253,14 @@ class WhoisCacheLoader:
             delay = 0
             for a in as_routes:
                 logger.info("[%s] Sending %d prefixes to AS discovery", a, len(as_routes[a]))
+                as_obj = AS.get_by_asn(int(a[2:]))
+                if as_obj is None:
+                    logger.warning("AS object not found for %s, skipping", a)
+                    continue
                 Job.submit(
                     "scheduler",
                     self.JCLS_WHOIS_PREFIX,
-                    key=AS.get_by_asn(int(a[2:])).id,
+                    key=as_obj.id,
                     delta=delay,
                     data={"whois_route": as_routes[a]},
                 )
