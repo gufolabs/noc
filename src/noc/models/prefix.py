@@ -102,7 +102,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         on_delete=models.CASCADE,
     )
     vrf: VRF = CachedForeignKey(VRF, default=VRF.get_global, on_delete=models.CASCADE)
-    afi: str = models.CharField(max_length=1, choices=AFI_CHOICES)
+    afi = models.CharField(max_length=1, choices=AFI_CHOICES)
     prefix: str = CIDRField()
     name: str = models.CharField(max_length=255, null=True, blank=True)
     profile: PrefixProfile = DocumentReferenceField(PrefixProfile, null=False, blank=False)
@@ -148,14 +148,14 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         limit_choices_to={"afi": "6"},
         on_delete=models.SET_NULL,
     )
-    prefix_discovery_policy: str = models.CharField(
+    prefix_discovery_policy = models.CharField(
         max_length=1,
         choices=[("P", "Profile"), ("E", "Enable"), ("D", "Disable")],
         default="P",
         blank=False,
         null=False,
     )
-    address_discovery_policy: str = models.CharField(
+    address_discovery_policy = models.CharField(
         max_length=1,
         choices=[("P", "Profile"), ("E", "Enable"), ("D", "Disable")],
         default="P",

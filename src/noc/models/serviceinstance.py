@@ -128,7 +128,7 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
     # Service Dependencies
     dependencies: list[str] = ListField(ObjectIdField(required=True))
     # Operation Attributes
-    oper_status: bool = BooleanField()
+    oper_status = BooleanField()
     oper_status_change = DateTimeField()
     # Timestamp of last confirmation
     last_seen = DateTimeField()
