@@ -69,7 +69,7 @@ class LoginService(BaseService):
         ts = dt.datetime.now(dt.UTC)
         if token in self.revoked_tokens:
             return
-        exp = dt.datetime.fromtimestamp(get_exp_from_jwt(token, audience))
+        exp = dt.datetime.fromtimestamp(get_exp_from_jwt(token, audience), dt.UTC)
         msg = {
             "token": token,
             "ts": ts.isoformat(),
