@@ -126,7 +126,13 @@ from noc.core.topology.types import (
     TopologyNodeType,
 )
 from noc.core.validators import is_ipv4, is_ipv4_prefix
-from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
+from noc.core.watchers.decorator import (
+    WATCHER_JCLS,
+    add_watch,
+    get_next_ts,
+    stop_watch,
+    watchers,
+)
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 from noc.core.wf.interaction import Interaction
@@ -324,6 +330,10 @@ class ManagedObject(
         vrf: VRF
         controller: Controller
     """
+
+    # Provided by @watchers decorator
+    add_watch = add_watch
+    stop_watch = stop_watch
 
     class Meta:
         db_table = "managedobject"

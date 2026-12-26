@@ -42,7 +42,13 @@ from noc.core.models.sensorprotos import SensorProtocol
 from noc.core.mongo.fields import ForeignKeyField, PlainReferenceField
 from noc.core.scheduler.scheduler import Scheduler
 from noc.core.service.loader import get_service
-from noc.core.watchers.decorator import WATCHER_JCLS, get_next_ts, watchers
+from noc.core.watchers.decorator import (
+    WATCHER_JCLS,
+    add_watch,
+    get_next_ts,
+    stop_watch,
+    watchers,
+)
 from noc.core.watchers.types import ObjectEffect, WatchItem
 from noc.core.wf.decorator import workflow
 
@@ -75,6 +81,9 @@ NS = 1_000_000_000
 @watchers
 @workflow
 class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, LabelMixin):
+    # Provided by @watchers decorator
+    add_watch = add_watch
+    stop_watch = stop_watch
     meta = {
         "collection": "sensors",
         "strict": False,

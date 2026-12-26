@@ -306,7 +306,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         if self.peering_point:
             self.touch_rpsl()
 
-    def get_partner_object(self):
+    def get_partner_object(self) -> ManagedObject | None:
         """Search ManagedObject by Remote asn"""
         from .managedobject import ManagedObject
         from .subinterface import SubInterface
@@ -314,9 +314,10 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         mo = ManagedObject.objects.filter(address=self.remote_ip).first()
         if mo:
             return mo
-        si = SubInterface.objects.filter(ipv4_addresses=re.compile(str(self.remote_ip)))
+        si = SubInterface.objects.filter(ipv4_addresses=re.compile(str(self.remote_ip))).first()
         if si:
             return si.managed_object
+        return None
 
     def set_oper_status(self, status: BGPState, timestamp: dt.datetime | None = None) -> None:
         """
