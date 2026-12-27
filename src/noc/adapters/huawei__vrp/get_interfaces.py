@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from itertools import chain, compress
+from typing import TypedDict
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -18,6 +19,16 @@ from noc.core.text import ranges_to_list
 from noc.core.validators import is_vlan
 
 from .profile import HuaweiVRPProfile
+
+
+class _SwitchportCliVlans(TypedDict):
+    untagged: int | None
+    tagged: list[int | str]
+
+
+class _SwitchportVlans(TypedDict):
+    tagged_vlans: list[int]
+    untagged_vlan: int | None
 
 
 class Script(BaseGetInterfaces[HuaweiVRPProfile]):
@@ -125,8 +136,8 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                 continue
             yield iface, ranges_to_list(vlan, None)
 
-    def get_switchport_cli(self) -> defaultdict[str, dict[str, int | list | None]]:
-        result = defaultdict(lambda: {"untagged": None, "tagged": []})
+    def get_switchport_cli(self) -> defaultdict[str, _SwitchportCliVlans]:
+        result = defaultdict[str, _SwitchportCliVlans](lambda: {"untagged": None, "tagged": []})
         try:
             if self.is_cloud_engine_switch or self.is_quidway_S9xxx or self.is_quidway_S5xxx:
                 v = self.cli("display vlan", cached=True, allow_empty_response=False)
@@ -143,9 +154,9 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                 if not match:
                     continue
                 for iface in match.group("tagged_ports").split():
-                    result[iface]["tagged"].append(match.group("vlan_id"))
+                    result[iface]["tagged"].append(int(match.group("vlan_id")))
                 for iface in match.group("untagged_ports").split():
-                    result[iface]["untagged"] = match.group("vlan_id")
+                    result[iface]["untagged"] = int(match.group("vlan_id"))
             return result
         rr = v.split("\n\n")
         switchports = ""
@@ -180,9 +191,9 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                     #     r[match.group("iface")][key] = []
                     ifname = self.profile.convert_interface_name(match.group("ifname"))
                     if key == "untagged":
-                        result[ifname][key] = vid
+                        result[ifname]["untagged"] = vid
                     else:
-                        result[ifname][key].append(vid)
+                        result[ifname]["tagged"].append(vid)
         if not result and self.is_quidway_S5xxx:
             self.logger.debug("Empty result. Use display port vlan")
             for iface, vlans in self.parse_displ_port_vlan():
@@ -193,8 +204,10 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                 result[self.profile.convert_interface_name(iface)]["tagged"] += vlans
         return result
 
-    def get_switchport(self) -> defaultdict[int, dict[str, int | list | None]]:
-        result = defaultdict(lambda: {"tagged_vlans": [], "untagged_vlan": None})
+    def get_switchport(self) -> defaultdict[int, _SwitchportVlans]:
+        result = defaultdict[int, _SwitchportVlans](
+            lambda: {"tagged_vlans": [], "untagged_vlan": None}
+        )
         pid_ifindex_mappings = {}
         for port_num, ifindex, port_type, pvid in self.snmp.get_tables(
             [

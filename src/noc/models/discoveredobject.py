@@ -208,7 +208,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         self.is_dirty |= True
 
     def is_ttl(self, ts: dt.datetime | None = None) -> bool:
-        if not self.rule.expired_ttl:
+        if not self.rule or not self.rule.expired_ttl:
             return False
         now = dt.date.today()
         ts = ts or self.last_seen
@@ -262,6 +262,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         for d in data:
             if d.source == ETL_SOURCE and d.remote_system:
                 rs = RemoteSystem.get_by_name(d.remote_system)
+                if rs is None:
+                    continue
                 q |= m_q(data__match={"remote_system": rs.id, "remote_id": d.data["remote_id"]})
         return list(DiscoveredObject.objects.filter(q))
 
@@ -354,6 +356,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 continue
             # set for moved
             for (rs, rid), ts in origin_rids.items():
+                if rs is None:
+                    continue
                 d = do.get_data(ETL_SOURCE, remote_system=rs)
                 if not d:
                     continue
@@ -467,7 +471,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         data, mappings, caps, event = [], {}, [], None
         s_groups = set()
         for d in self.data:
-            s = self.rule.get_sync_settings(d.source, d.remote_system)
+            s = self.rule.get_sync_settings(d.source, d.remote_system) if self.rule else None
             if s is None:
                 continue
             if d.is_delete and s.remove_policy == "D":
@@ -549,7 +553,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         """
         origin = DiscoveredObject.get_origin([self, *list(duplicates)])
         origin_ctx = self.get_ctx(is_new=is_new)
-        priority = [str(s.remote_system.id) for s in self.rule.sources if s.remote_system]
+        rule_sources = self.rule.sources if self.rule else []
+        priority = [str(s.remote_system.id) for s in rule_sources if s.remote_system]
         for d in duplicates:
             if ETL_SOURCE not in d.sources:
                 continue
@@ -585,7 +590,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
 
     def get_pool(self) -> Pool:
         """Return Address Pool"""
-        pool = self.rule.get_pool(self.address)
+        pool = self.rule.get_pool(self.address) if self.rule else None
         if not pool:
             pool = Pool.get_by_name("default")
         return pool
@@ -633,7 +638,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         if ETL_SOURCE not in do.sources:
             return len(self.sources) >= len(do.sources)
         # On Same Rule
-        if self.rule == do.rule:
+        if self.rule is not None and self.rule == do.rule:
             for s in self.rule.sources:
                 if not s.remote_system:
                     continue
@@ -646,8 +651,10 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 ):
                     return False
         # Inter different rule
-        if self.rule.preference != do.rule.preference:
-            return self.rule.preference > do.rule.preference
+        self_pref = self.rule.preference if self.rule else 0
+        do_pref = do.rule.preference if do.rule else 0
+        if self_pref != do_pref:
+            return self_pref > do_pref
         if len(self.sources) != len(do.sources):
             return len(self.sources) > len(do.sources)
         logger.info("[%s] Rule and Source priority is same. Use address", self.address)
@@ -745,7 +752,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
 
         logger.debug("[%s] Sync Object", self)
         force = bool(template)
-        template = template or self.rule.default_template
+        if not template and self.rule:
+            template = self.rule.default_template
         if not template:
             logger.warning("[%s] Unknown Template for sync: %s", self, template)
             return None
@@ -1031,7 +1039,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             logger.info("Sync Name to Discovered Object: %s -> %s", mo.name, self.hostname)
             mo.name = self.hostname or f"{mo.address}#not_name"
             changed |= True
-        if ctx.data and self.rule.default_template:
+        if ctx.data and self.rule and self.rule.default_template:
             changed |= self.rule.default_template.update_instance_data(mo, ctx, dry_run=True)
             if changed:
                 logger.info("[%s] Update existing ManagedObject from data: %s", mo.name, ctx)
@@ -1079,7 +1087,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             )
             DiscoveredObject.objects.filter(id=self.id).update(unset__managed_object_id=1)
             self.fire_event("revoke")
-            o.save()
+            return None
         return o
 
     @classmethod

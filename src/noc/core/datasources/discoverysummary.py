@@ -95,6 +95,8 @@ class DiscoverySummaryDS(BaseDataSource):
             start=1,
         ):
             mop = ManagedObjectProfile.get_by_id(row["object_profile"])
+            if mop is None:
+                continue
             processed.add(mop.id)
             mos_count = row["dcount"]
             mos = set(row["mos"])

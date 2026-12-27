@@ -100,9 +100,7 @@ class Script(BaseGetCPE[BDCOMxPONProfile]):
     }
 
     def get_onu_model(self, vendor, model):
-        if vendor in self.ONU_MAP:
-            return self.ONU_MAP.get(vendor).get(model, model)
-        return model
+        return self.ONU_MAP.get(vendor, {}).get(model, model)
 
     def execute_cli(self, **kwargs) -> list[GetCPE]:
         r = {}

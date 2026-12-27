@@ -114,6 +114,9 @@ class OTNOTUController(BaseController):
         # Here we have either another transceiver or channel
         nep = self.pass_channel(ep)
         if nep:
+            if nep.channel is None:
+                msg = f"Endpoint {nep} passed through has no channel"
+                raise ValueError(msg)
             # Channel
             self.logger.info("Passing through channel %s to %s", nep.channel.name, nep)
             path.append(

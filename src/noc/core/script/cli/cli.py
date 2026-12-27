@@ -56,11 +56,11 @@ class CLI(BaseCLI):
     def __init__(self, script, tos=None) -> None:
         super().__init__(script, tos)
         self.motd = ""
-        self.command = None
+        self.command: str | None = None
         self.prompt_stack = []
         self.patterns = self.profile.patterns.copy()
         self.buffer: bytes = b""
-        self.pattern_table = None
+        self.pattern_table: dict[re.Pattern, Any] = {}
         self.collected_data = []
         self.setup_complete = False
         self.to_raise_privileges = script.credentials.get("raise_privileges", True)
@@ -129,21 +129,25 @@ class CLI(BaseCLI):
             except CLIAuthFailed:
                 self.logger.info("CLI Authentication failed")
                 raise
+        command = self.command
+        if command is None:
+            msg = "Command is not set"
+            raise RuntimeError(msg)
         metrics["cli_commands", ("proto", self.name)] += 1
         # Send command
         # @todo: encode to object's encoding
-        if self.profile.batch_send_multiline or self.profile.command_submit not in self.command:
-            await self.send(self.command)
+        if self.profile.batch_send_multiline or self.profile.command_submit not in command:
+            await self.send(command)
         else:
             # Send multiline commands line-by-line
-            for cmd in self.command.split(self.profile.command_submit):
+            for cmd in command.split(self.profile.command_submit):
                 # Send line
                 await self.send(cmd + self.profile.command_submit)
                 # Await response
-                await self.stream.wait_for_read()
+                await self._require_stream().wait_for_read()
         parser = parser or self.read_until_prompt
         r = await parser()
-        self.logger.debug("Command: %s\n%s", self.command.strip(), smart_text(r, errors="replace"))
+        self.logger.debug("Command: %s\n%s", command.strip(), smart_text(r, errors="replace"))
         if (
             self.profile.rx_pattern_syntax_error
             and not self.ignore_errors
@@ -175,7 +179,7 @@ class CLI(BaseCLI):
     async def send(self, cmd: bytes, shadow: bool = False) -> None:
         # cmd = str(cmd)
         self.logger.debug("Send: %r", cmd if not shadow else "*******")
-        await self.stream.write(cmd)
+        await self._require_stream().write(cmd)
 
     async def read_until_prompt(self):
         cleaned_chunks: list[bytes] = []  # Already processed chunks
@@ -183,7 +187,7 @@ class CLI(BaseCLI):
         while True:
             try:
                 metrics["cli_reads", ("proto", self.name)] += 1
-                r = await self.stream.read(self.BUFFER_SIZE)
+                r = await self._require_stream().read(self.BUFFER_SIZE)
             except TimeoutError as e:
                 self.logger.warning("Timeout error")
                 metrics["cli_timeouts", ("proto", self.name)] += 1
@@ -263,7 +267,7 @@ class CLI(BaseCLI):
         stop_sent = False
         done = False
         while not done:
-            r = await self.stream.read(self.BUFFER_SIZE)
+            r = await self._require_stream().read(self.BUFFER_SIZE)
             if self.script.to_track:
                 self.script.push_cli_tracking(r, self.state)
             self.logger.debug("Received: %r", r)
@@ -486,8 +490,9 @@ class CLI(BaseCLI):
         self.set_state("prompt")
         if not self.allow_empty_response:
             s_data = data.strip()
+            command = self.command
             # Endswith for example 'command: ' output
-            if not s_data or s_data.endswith(self.command.strip()):
+            if not s_data or (command is not None and s_data.endswith(command.strip())):
                 return None
         if not self.is_started:
             self.resolve_pattern_prompt(match)
@@ -558,8 +563,8 @@ class CLI(BaseCLI):
             await self.send(cmd)
             # Waiting for response and drop it
             if i < lseq - 1:
-                with self.stream.timeout(30.0):
-                    resp = self.stream.read(4096)
+                with self._require_stream().timeout(30.0):
+                    resp = self._require_stream().read(4096)
                 if self.script.to_track:
                     self.script.push_cli_tracking(resp, self.state)
                 self.logger.debug("Receiving: %r", resp)
@@ -637,11 +642,11 @@ class CLI(BaseCLI):
             self.logger.debug("Recovering sequece must byte type")
         elif isinstance(seq, bytes):
             self.logger.debug("Recovering from error. Sending %r", seq)
-            await self.stream.write(seq)
+            await self._require_stream().write(seq)
         elif callable(seq):
             if asyncio.iscoroutinefunction(seq):
                 # Await coroutine
                 await seq(self, command, error_text)
             else:
                 seq = seq(self, command, error_text)
-                await self.stream.write(seq)
+                await self._require_stream().write(seq)

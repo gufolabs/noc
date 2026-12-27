@@ -7,6 +7,13 @@
 
 # Python modules
 import re
+from typing import TypedDict
+
+
+class _HPPortVlans(TypedDict):
+    untagged_vlan: int | None
+    tagged_vlans: list[int]
+
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -62,7 +69,7 @@ class Script(BaseGetInterfaces[HPProCurveProfile]):
                 param = p1.strip()
                 params[param] = [p2[0].strip()]
             vlans.append(params)
-        r = {}
+        r: dict[str, _HPPortVlans] = {}
         vlan_address = {}
         for vlan in vlans:
             if "IP Address" in vlan:
@@ -83,9 +90,9 @@ class Script(BaseGetInterfaces[HPProCurveProfile]):
                         r[iface] = {"untagged_vlan": None, "tagged_vlans": []}
                     try:
                         if p2 == "tagged_vlans":
-                            r[iface][p2].append(int(vlan["VLAN ID"][0]))
+                            r[iface]["tagged_vlans"].append(int(vlan["VLAN ID"][0]))
                         else:
-                            r[iface][p2] = int(vlan["VLAN ID"][0])
+                            r[iface]["untagged_vlan"] = int(vlan["VLAN ID"][0])
                     except ValueError:
                         continue
         return r, vlan_address

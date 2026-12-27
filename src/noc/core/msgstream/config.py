@@ -40,7 +40,7 @@ class StreamItem:
     config: StreamConfig | None = None
 
     def get_partitions(self) -> int:
-        if self.config.partitions is not None:
+        if self.config and self.config.partitions is not None:
             return self.config.partitions
         # Slot-based streams
         slot = self.slot or self.name

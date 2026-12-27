@@ -46,6 +46,8 @@ class InterfaceDiscoveryApplicator(BaseApplicator):
         # Get all subinterfaces
         confdb_units = {ctx["unit"]: ctx for ctx in self.confdb.query(self.UNIT_QUERY)}
         for sub in SubInterface.objects.filter(managed_object=self.object.id):
+            if sub.interface is None:
+                continue
             # Check all subinterfaces
             if sub.name not in confdb_units:
                 fi = sub.forwarding_instance.name if sub.forwarding_instance else "default"

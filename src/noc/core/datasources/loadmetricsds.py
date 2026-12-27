@@ -185,6 +185,10 @@ class LoadMetricsDS(BaseDataSource):
         *args,
         **kwargs,
     ) -> AsyncIterable[tuple[str, str]]:
+        if start is None or end is None:
+            msg = "Start and end are required"
+            raise ValueError(msg)
+
         def get_interface_load_url(mo_bi_id):
             path = "/ui/grafana/dashboard/script/report.js"
             params = {
@@ -257,11 +261,12 @@ class LoadMetricsDS(BaseDataSource):
         mac_counters = {}
         if reporttype == "load_interfaces" and (not fields or "mac_counter" in fields):
             mac_ds = data_source_loader.get("interfacemacsstatds")
-            data = mac_ds.query_sync(resolve_managedobject_id=False, start=start, end=end)
-            mac_counters = {
-                (r["managed_object_id"], r["interface_name"]): r["mac_count"]
-                for r in data.to_dicts()
-            }
+            if mac_ds is not None:
+                data = mac_ds.query_sync(resolve_managedobject_id=False, start=start, end=end)
+                mac_counters = {
+                    (r["managed_object_id"], r["interface_name"]): r["mac_count"]
+                    for r in data.to_dicts()
+                }
         # Prepare query from ClickHouse
         query = query_map[reporttype]
         ifp_filter = ""
@@ -291,9 +296,10 @@ class LoadMetricsDS(BaseDataSource):
                 yield num, "managed_object_bi_id", mo_bi_id
                 for c in columns:
                     value = row.get(c)
-                    if cls.field_by_name(c).type == FieldType.FLOAT:
+                    fi = cls.field_by_name(c)
+                    if fi is not None and fi.type == FieldType.FLOAT:
                         yield num, c, value_to_float(value)
-                    elif cls.field_by_name(c).type in (FieldType.UINT, FieldType.UINT64):
+                    elif fi is not None and fi.type in (FieldType.UINT, FieldType.UINT64):
                         yield num, c, value_to_int(value)
                     else:
                         yield num, c, str(row.get(c, ""))

@@ -37,15 +37,19 @@ class Script(BaseGetVersion[HikvisionDSKV8Profile]):
             ns["ns"] = ns["isapi"]
         root = ET.fromstring(v)
 
+        def _text(tag: str) -> str | None:
+            el = root.find(tag, ns)
+            return el.text if el is not None else None
+
         return {
             "vendor": "Hikvision",
-            "platform": root.find("isapi:model", ns).text,
-            "version": root.find("isapi:firmwareVersion", ns).text,
+            "platform": _text("isapi:model"),
+            "version": _text("isapi:firmwareVersion"),
             "attributes": {
                 # "Boot PROM": match.group("bootprom"),
-                "Build Date": root.find("isapi:firmwareReleasedDate", ns).text,
-                "HW version": root.find("isapi:firmwareVersion", ns).text,
-                "Serial Number": root.find("isapi:serialNumber", ns).text,
+                "Build Date": _text("isapi:firmwareReleasedDate"),
+                "HW version": _text("isapi:firmwareVersion"),
+                "Serial Number": _text("isapi:serialNumber"),
                 # "Firmware Type":
             },
         }

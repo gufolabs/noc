@@ -209,7 +209,8 @@ class Script(GetMetricsScript):
             metric_index = self.DOM_METRIC_INDEX[metric]
             mertic_oid = f"{self.DOM_OID_3510}.{metric_index}.{ifindex}"
             v = self.snmp.get(mertic_oid)
-            metric_unit = self.CPE_METRICS_CONFIG.get(metric).units
+            metric_config = self.CPE_METRICS_CONFIG.get(metric)
+            metric_unit = metric_config.units if metric_config else None
             if v:
                 self.set_metric(
                     id=(metric, ilabels),
@@ -218,5 +219,5 @@ class Script(GetMetricsScript):
                     labels=ilabels,
                     multi=True,
                     type="gauge",
-                    units=metric_unit,
+                    units=metric_unit or "1",
                 )

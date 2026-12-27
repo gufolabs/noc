@@ -123,8 +123,11 @@ class BaseStream:
             n
         """
         await self.wait_for_read()
+        sock = self.socket
+        if sock is None:
+            return b""
         try:
-            return self.socket.recv(n)
+            return sock.recv(n)
         except ConnectionResetError as e:
             self.logger.debug("Connection reset")
             raise TimeoutError from e
@@ -137,8 +140,12 @@ class BaseStream:
         """
         while data:
             await self.wait_for_write()
+            sock = self.socket
+            if sock is None:
+                msg = "Socket is not connected"
+                raise TimeoutError(msg)
             try:
-                sent = self.socket.send(data)
+                sent = sock.send(data)
             except OSError as e:
                 self.logger.debug("Failed to write: %s", e)
                 raise TimeoutError from e

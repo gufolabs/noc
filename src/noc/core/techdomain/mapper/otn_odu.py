@@ -65,6 +65,9 @@ class DWDMOdUMapper(BaseMapper):
             return v
 
         db_ep = DBEndpoint.objects.filter(channel=self.channel.id).first()
+        if db_ep is None:
+            msg = f"DBEndpoint for channel {self.channel.id} not found"
+            raise ValueError(msg)
         controller = OTNODUController()
         path = list(controller.iter_path(Endpoint.from_resource(db_ep.resource)))
         # Client protocol
@@ -107,12 +110,13 @@ class DWDMOdUMapper(BaseMapper):
                 ],
             }
         )
-        if path[0].channel.discriminator:
-            otu = path[0].channel.discriminator.split("::")[-1]
+        start_channel = path[0].channel
+        if start_channel is not None and start_channel.discriminator:
+            otu = start_channel.discriminator.split("::")[-1]
             if client_protocol == "10GE" and otu == "OTU2":
                 otu = "OTU2e"
         # Channel node
-        self.add_channel("otu", channel=path[0].channel)
+        self.add_channel("otu", channel=start_channel)
         self.add_edge(
             start="start_odu",
             end="start_otu",

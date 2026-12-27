@@ -74,6 +74,8 @@ class CfgTrapDataStream(DataStream):
         ) = mo[0]
         # Process event policy
         state = State.get_by_id(state)
+        if state is None:
+            raise KeyError
         if (
             not state.is_enabled_interaction("ALARM")
             or (str(event_processing_policy) == "P" and str(mop_event_processing_policy) != "E")
@@ -83,11 +85,15 @@ class CfgTrapDataStream(DataStream):
             msg = "Disabled by trap source ManagedObject"
             raise KeyError(msg)
         # Process trap sources
-        pool = str(Pool.get_by_id(pool).name)
+        p = Pool.get_by_id(pool)
+        if p is None:
+            raise KeyError
+        pool = str(p.name)
+        fm_p = Pool.get_by_id(fm_pool) if fm_pool else None
         r = {
             "id": str(mo_id),
             "pool": pool,
-            "fm_pool": str(Pool.get_by_id(fm_pool).name) if fm_pool else pool,
+            "fm_pool": str(fm_p.name) if fm_p else pool,
             "addresses": [],
             "trap_community": trap_community,
             "managed_object": {
@@ -110,10 +116,14 @@ class CfgTrapDataStream(DataStream):
         }
         if remote_system:
             rs = RemoteSystem.get_by_id(remote_system)
+            if rs is None:
+                raise KeyError
             r["managed_object"]["remote_system"] = {"id": str(rs.id), "name": rs.name}
             r["managed_object"]["remote_id"] = remote_id
         if adm_domain_remote_system:
             rs = RemoteSystem.get_by_id(adm_domain_remote_system)
+            if rs is None:
+                raise KeyError
             r["managed_object"]["administrative_domain"]["remote_system"] = {
                 "id": str(rs.id),
                 "name": rs.name,

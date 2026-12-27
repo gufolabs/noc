@@ -396,6 +396,8 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
                 continue
             caps = Capability.get_by_id(c_id)
             self.logger.info("[%s] Caps: %s", c, caps)
+            if caps is None:
+                continue
             if "~" in c_query:
                 l, r = c_query.split("~")
                 if not l:
@@ -932,6 +934,8 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             c = request.GET["cleanup"].strip().lower()
             cleanup = c not in ("no", "false", "0")
         cdb = o.get_confdb(cleanup=cleanup)
+        if cdb is None:
+            return self.response_not_found("ConfigDB is not available")
         return self.render_plain_text(cdb.dump("json"), content_type="text/json")
 
     @api.post(
@@ -950,6 +954,8 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         if not o.has_access(request.user):
             return self.response_forbidden("Access denied")
         cdb = o.get_confdb(cleanup=cleanup)
+        if cdb is None:
+            return {"status": False, "message": "ConfigDB is not available"}
         try:
             r = list(cdb.query(query))
             result = {"status": True, "result": r}

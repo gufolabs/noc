@@ -170,8 +170,17 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
             return
 
         for el in env_info.iterfind("environment-item"):
-            item_name = el.find("name").text
-            item_status = el.find("status").text
+            name_el = el.find("name")
+            status_el = el.find("status")
+            if (
+                name_el is None
+                or status_el is None
+                or name_el.text is None
+                or status_el.text is None
+            ):
+                continue
+            item_name = name_el.text
+            item_status = status_el.text
             class_el = el.find("class")
             if class_el is None:
                 # Some sensors does not have class

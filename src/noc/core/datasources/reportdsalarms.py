@@ -398,11 +398,14 @@ class ReportDsAlarms(BaseDataSource):
                 loc = cls.get_object_location(aa["container_path"][-1])
             platform, version, project = None, None, None
             if mo["platform"]:
-                platform = Platform.get_by_id(mo["platform"]).name
+                p = Platform.get_by_id(mo["platform"])
+                platform = p.name if p else None
             if mo["project"]:
-                project = Project.get_by_id(mo["project"]).name
+                pr = Project.get_by_id(mo["project"])
+                project = pr.name if pr else None
             if mo["version"]:
-                version = Firmware.get_by_id(mo["version"]).version
+                fw = Firmware.get_by_id(mo["version"])
+                version = fw.version if fw else None
 
             yield row_num, "alarm_id", str(aa["_id"])
             yield row_num, "root_id", str(aa["root"]) if aa.get("root") else ""
@@ -420,7 +423,8 @@ class ReportDsAlarms(BaseDataSource):
             yield row_num, "object_name", mo["name"]
             yield row_num, "object_address", mo["address"]
             yield row_num, "object_hostname", mo_hostname.get(aa["managed_object"], "")
-            yield row_num, "object_profile", Profile.get_by_id(mo["profile"]).name
+            p = Profile.get_by_id(mo["profile"]) if mo["profile"] else None
+            yield row_num, "object_profile", p.name if p else ""
             yield row_num, "object_object_profile", mo["object_profile__name"]
             yield row_num, "object_admdomain", mo["administrative_domain__name"]
             yield row_num, "object_platform", platform

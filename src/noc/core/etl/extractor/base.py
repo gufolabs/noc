@@ -255,6 +255,8 @@ class BaseExtractor:
                 yield d  # Already fetched
                 yield from iter_d  # Left
                 return
+            assert c is not None
+            assert d is not None
             if c.id < d.id:
                 # Less than next delta, yield current
                 yield c

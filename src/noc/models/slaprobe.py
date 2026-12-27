@@ -105,7 +105,7 @@ class SLAProbe(
     # Labels
     labels = ListField(StringField())
     effective_labels = ListField(StringField())
-    extra_labels = DictField()
+    extra_labels: dict[str, list[str]] = DictField()  # ty: ignore[invalid-assignment]
 
     def __str__(self) -> str:
         return f"{self.managed_object.name}: {self.name}"

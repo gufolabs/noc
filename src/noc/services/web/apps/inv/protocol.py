@@ -44,6 +44,8 @@ class ProtocolApplication(ExtDocApplication):
             discriminators.popitem()
         )
         mi = ModelInterface.get_by_name(r["discriminator_interface"])
+        if mi is None:
+            return r
         r["discriminator_interface"] = str(mi.id)
         r["discriminator_interface__label"] = mi.name
         return r
@@ -57,7 +59,9 @@ class ProtocolApplication(ExtDocApplication):
             data.pop("discriminator_attr", None),
         )
         mi = ModelInterface.get_by_id(interface)
-        attr = mi.get_attr(attr)
+        attr = mi.get_attr(attr) if mi else None
+        if attr is None:
+            return super().clean(data)
         data["discriminators"] = []
         for d in discriminators:
             value = attr._clean(d["value"])

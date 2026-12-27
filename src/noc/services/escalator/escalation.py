@@ -726,6 +726,8 @@ class EscalationSequence(BaseSequence):
             return
         for m_id in mnt_ids:
             maintenance = Maintenance.get_by_id(m_id)
+            if maintenance is None:
+                continue
             if maintenance.escalation_policy == "E":
                 self.logger.info("Escalation allowed by maintenance policy")
                 return
@@ -855,9 +857,13 @@ class DeescalationSequence(BaseSequence):
 
     # TT System API
     def get_tt_system_context(self) -> TTSystemCtx:
+        tt_system = self.tts.get_system()
+        if tt_system is None:
+            msg = "TT system is not available"
+            raise ValueError(msg)
         return TTSystemCtx(
             id=self.tt_id,
-            tt_system=self.tts.get_system(),
+            tt_system=tt_system,
             queue=self.queue,
             reason=self.subject,
             login=self.login,

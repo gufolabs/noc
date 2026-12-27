@@ -43,6 +43,9 @@ def fix() -> None:
 def ensure_format(path: str | Path) -> None:
     path = str(Path(path))
     dst_comp = compressor_loader.get(config.etl.compression)
+    if dst_comp is None:
+        print(f"[{path}] Compression format not found. Skipping")
+        return  # Format not found
     if path.endswith(dst_comp.ext) and (path.endswith(".csv") and not dst_comp.ext):
         print(f"[{path}] Already compressed")
         return  # Already compressed
@@ -55,7 +58,7 @@ def ensure_format(path: str | Path) -> None:
         print(f"[{path}] Already compressed. Skipping")
         return
     src_comp = ext_map[src_ext]
-    dst_path = path[: -len(src_ext) if src_ext else None] + dst_comp.ext
+    dst_path = path[: -len(src_ext) if src_ext else None] + (dst_comp.ext or "")
     print(f"Repacking {path} -> {dst_path}")
     with src_comp(path, "r") as src, dst_comp(dst_path, "w") as dst:
         dst.write(src.read())

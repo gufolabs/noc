@@ -147,9 +147,10 @@ class Script(BaseGetMPLSVPN[HuaweiVRPProfile]):
                     }
                 )
             elif vpns:
-                if block and line.startswith("    ") and line_format.match(line):
-                    vpns[-1][block] += line.strip(" ,\n").split(block_splitter)
-                    continue
+                if block and line_format is not None:
+                    if line.startswith("    ") and line_format.match(line):
+                        vpns[-1][block] += line.strip(" ,\n").split(block_splitter)
+                        continue
                 block = None
                 block_splitter = None
                 line_format = None

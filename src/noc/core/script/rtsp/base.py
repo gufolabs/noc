@@ -82,7 +82,7 @@ class RTSPBase(BaseCLI):
             smart_bytes(body),
         )
         self.logger.debug("Send: %r", req)
-        await self.stream.write(req)
+        await self._require_stream().write(req)
         self.cseq += 1
 
     async def submit(self):
@@ -184,7 +184,7 @@ class RTSPBase(BaseCLI):
         while True:
             try:
                 metrics["cli_reads", ("proto", self.name)] += 1
-                r = await self.stream.read(self.BUFFER_SIZE)
+                r = await self._require_stream().read(self.BUFFER_SIZE)
                 if r == self.SYNTAX_ERROR_CODE:
                     metrics["cli_syntax_errors", ("proto", self.name)] += 1
                     return self.SYNTAX_ERROR_CODE

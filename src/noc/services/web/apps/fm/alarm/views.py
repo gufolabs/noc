@@ -8,7 +8,6 @@
 # Python modules
 import datetime as dt
 import operator
-from contextlib import suppress
 from typing import Any
 
 # Third-party modules
@@ -333,7 +332,7 @@ class AlarmApplication(ExtApplication):
             "administrative_domain": None,
             "administrative_domain__label": "",
             "severity": o.severity,
-            "severity__label": severity.name,
+            "severity__label": severity.name if severity else "",
             "alarm_class": str(o.alarm_class.id),
             "alarm_class__label": o.alarm_class.name,
             "timestamp": self.to_json(o.timestamp),
@@ -341,7 +340,7 @@ class AlarmApplication(ExtApplication):
             "events": n_events,
             "duration": o.duration,
             "clear_timestamp": self.to_json(o.clear_timestamp) if o.status == "C" else None,
-            "row_class": severity.get_css_class() or "",
+            "row_class": (severity.get_css_class() or "") if severity else "",
             "segment__label": "",
             "segment": None,
             "location_1": location1,
@@ -576,8 +575,8 @@ class AlarmApplication(ExtApplication):
         for w in alarm.watchers:
             if w.effect != Effect.SUBSCRIPTION:
                 continue
-            with suppress(User.DoesNotExist):
-                u = User.get_by_id(int(w.key))
+            u = User.get_by_id(int(w.key))
+            if u is not None:
                 subscribers.append({"id": u.id, "name": u.get_full_name(), "login": u.username})
         return subscribers
 
@@ -622,7 +621,7 @@ class AlarmApplication(ExtApplication):
                             else ""
                         ),
                         "iconCls": "icon_error",
-                        "row_class": s.style.css_class_name,
+                        "row_class": s.style.get_css_class() if s and s.style else "",
                     }
                     nc = self.get_nested_alarms(a, include_groups=False)
                     if nc:

@@ -125,7 +125,7 @@ class KSPFinder:
                         yield n_mo
 
         def is_allowed_link(current_mo: ManagedObject, link: Link) -> bool:
-            if not self.constraint.is_valid_link(link):
+            if self.constraint is None or not self.constraint.is_valid_link(link):
                 return False
             allow_egress = False
             allow_ingress = False

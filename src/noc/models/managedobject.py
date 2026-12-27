@@ -995,9 +995,13 @@ class ManagedObject(
             self.event(self.EV_NEW)
         # Remove discovery jobs from old pool
         if "pool" in self.changed_fields and self.initial_data["id"]:
-            pool_name = Pool.get_by_id(self.initial_data["pool"].id).name
-            Job.remove("discovery", self.BOX_DISCOVERY_JOB, key=self.id, pool=pool_name)
-            Job.remove("discovery", self.PERIODIC_DISCOVERY_JOB, key=self.id, pool=pool_name)
+            pool = Pool.get_by_id(self.initial_data["pool"].id)
+            if pool is None:
+                logger.warning("[%s] Old pool not found. Skipping job removal", self.name)
+            else:
+                pool_name = pool.name
+                Job.remove("discovery", self.BOX_DISCOVERY_JOB, key=self.id, pool=pool_name)
+                Job.remove("discovery", self.PERIODIC_DISCOVERY_JOB, key=self.id, pool=pool_name)
         # Reset matchers
         if (
             "vendor" in self.changed_fields
@@ -1481,16 +1485,14 @@ class ManagedObject(
             logger.debug("[%s] Path template is not configured. Skipping", self.name)
             return
         # Render path
-        path = self.object_profile.config_mirror_template.render_subject(
-            object=self, datetime=dt
-        ).strip()
+        path = template.render_subject(object=self, datetime=dt).strip()
         if not path:
             logger.debug("[%s] Empty mirror path. Skipping", self.name)
             return
         logger.debug(
             "[%s] Mirroring to %s:%s",
             self.name,
-            self.object_profile.config_mirror_storage.name,
+            storage.name,
             path,
         )
         try:
@@ -2512,7 +2514,7 @@ class ManagedObject(
             {"managed_object": mo.id}, {"name", "effective_labels", "profile"}
         ).sort([("name", ASCENDING)]):
             ip = InterfaceProfile.get_by_id(iface["profile"])
-            if not ip.metrics:
+            if not ip or not ip.metrics:
                 continue
             rules = MetricRule.get_affected_rules(
                 {

@@ -20,6 +20,7 @@ from noc.models.user import User
 from ..auth import authenticate, register_last_login, set_jwt_cookie
 from ..models.login import LoginRequest
 from ..models.status import StatusResponse
+from .auth import _client_host
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -42,7 +43,11 @@ async def login(request: Request, creds: LoginRequest):
                     status=False,
                     message=f"User is blocked for {delta}s",
                 )
-    auth_req = {"user": creds.user, "password": creds.password, "ip": request.client.host}
+    auth_req = {
+        "user": creds.user,
+        "password": creds.password,
+        "ip": _client_host(request),
+    }
     user_name = authenticate(auth_req)
     if not user_name:
         # Failed

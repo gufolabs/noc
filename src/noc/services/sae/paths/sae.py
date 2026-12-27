@@ -231,7 +231,7 @@ class SAEAPI(JSONRPCAPI):
         ) = data[0]
         # Check object is managed
         state = State.get_by_id(state)
-        if not state.is_enabled_interaction(Interaction.ServiceActivation):
+        if state is None or not state.is_enabled_interaction(Interaction.ServiceActivation):
             metrics["error", ("type", "object_not_managed")] += 1
             msg = "Object is not managed"
             raise APIError(msg)
@@ -310,29 +310,39 @@ class SAEAPI(JSONRPCAPI):
         # Build version
         if vendor and platform and version:
             vendor = Vendor.get_by_id(vendor)
+            platform_model = Platform.get_by_id(platform)
             firmware = Firmware.get_by_id(version)
-            version = {
-                "vendor": vendor.code[0] if vendor.code else vendor.name,
-                "platform": Platform.get_by_id(platform).name,
-                "version": firmware.version,
-            }
-            if sw_image:
-                version["image"] = sw_image
-            # Apply firmware policy discovery settings
-            fws = firmware.get_effective_object_settings()
-            if o_access_preference == "P" and "access_preference" in fws:
-                credentials["access_preference"] = fws["access_preference"]
-            if o_access_preference == "P" and "snmp_rate_limit" in fws:
-                credentials["snmp_rate_limit"] = fws["snmp_rate_limit"]
+            if vendor is None or platform_model is None or firmware is None:
+                version = None
+            else:
+                version = {
+                    "vendor": vendor.code[0] if vendor.code else vendor.name,
+                    "platform": platform_model.name,
+                    "version": firmware.version,
+                }
+                if sw_image:
+                    version["image"] = sw_image
+                # Apply firmware policy discovery settings
+                fws = firmware.get_effective_object_settings()
+                if o_access_preference == "P" and "access_preference" in fws:
+                    credentials["access_preference"] = fws["access_preference"]
+                if o_access_preference == "P" and "snmp_rate_limit" in fws:
+                    credentials["snmp_rate_limit"] = fws["snmp_rate_limit"]
         else:
             version = None
         # Beef processing
         if scheme == BEEF and beef_storage_id and beef_path_template_id:
             mo = ManagedObject.get_by_id(object_id)
             tpl = Template.get_by_id(beef_path_template_id)
+            if tpl is None:
+                msg = f"Template {beef_path_template_id} not found"
+                raise APIError(msg)
             beef_path = tpl.render_subject(object=mo)
             if beef_path:
                 storage = ExtStorage.get_by_id(beef_storage_id)
+                if storage is None:
+                    msg = f"ExtStorage {beef_storage_id} not found"
+                    raise APIError(msg)
                 credentials["beef_storage_url"] = storage.url
                 credentials["beef_path"] = beef_path
         # Controller processing
@@ -351,8 +361,12 @@ class SAEAPI(JSONRPCAPI):
             }
         else:
             controller = None
+        profile_obj = Profile.get_by_id(profile)
+        if profile_obj is None:
+            msg = f"Profile {profile} not found"
+            raise APIError(msg)
         return {
-            "profile": Profile.get_by_id(profile).name,
+            "profile": profile_obj.name,
             "pool_id": pool_id,
             "credentials": credentials,
             "capabilities": capabilities,

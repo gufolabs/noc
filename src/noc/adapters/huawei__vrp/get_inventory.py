@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 # Third-party modules
 from dateutil.parser import parse as parse_date
@@ -162,7 +162,15 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
 
     sfp_number = re.compile(r"^(?:Port_|port_|)(?P<type>\w+)\d+\/\d+\/(?P<num>\d+)")
 
-    def get_type(self, slot, sub=None, name=None, part_no=None, descr: str = "", slot_hints=None):
+    def get_type(
+        self,
+        slot: int | str | None,
+        sub: int | str | None = None,
+        name: str | None = None,
+        part_no: str | None = None,
+        descr: str = "",
+        slot_hints: dict[str, Any] | None = None,
+    ) -> tuple[str | None, Any, str | None]:
         """
         Resolve inventory type
         Returns:
@@ -176,6 +184,8 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
             part_no,
             slot_hints,
         )
+        if part_no is None:
+            return None, slot, None
         if part_no.startswith("LSB"):
             # Huawei S8500
             self.logger.debug("IS Huawei S8500 linecard")
@@ -514,7 +524,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                 # Hack for S53XX, no number for PWR
                 board_hints = device_slots[parent_num]
             else:
-                board_hints = []
+                board_hints = None
             i_type, slot_, _ = self.get_type(
                 num,
                 name=item.name,

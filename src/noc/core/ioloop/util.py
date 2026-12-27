@@ -30,6 +30,8 @@ class IOLoopContext:
 
     def drop_context(self) -> None:
         loop = self.new_loop
+        if loop is None:
+            return
         try:
             # Cancel all tasks
             to_cancel = asyncio.all_tasks(loop)

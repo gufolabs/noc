@@ -53,6 +53,12 @@ class BaseCLI:
     def is_closed(self):
         return not self.stream
 
+    def _require_stream(self) -> BaseStream:
+        if self.stream is None:
+            msg = "CLI stream is not started"
+            raise RuntimeError(msg)
+        return self.stream
+
     def set_script(self, script) -> None:
         self.script = script
         self.logger = PrefixLoggerAdapter(self.script.logger, self.name)
@@ -67,11 +73,11 @@ class BaseCLI:
             error = error or CLIConnectionReset
             self.logger.debug("Setting timeout: %ss, error=%s", timeout, error.__name__)
             self.timeout_exception_cls = error
-            self.stream.set_timeout(timeout)
+            self._require_stream().set_timeout(timeout)
         else:
             self.logger.debug("Resetting timeouts")
             self.timeout_exception_cls = CLIConnectionReset
-            self.stream.set_timeout(None)
+            self._require_stream().set_timeout(None)
 
     def get_stream(self) -> BaseStream:
         """Stream factory. Must be overriden in subclasses."""

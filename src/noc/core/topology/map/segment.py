@@ -213,6 +213,8 @@ class SegmentTopology(TopologyBase):
             n = mo.get_topology_node()
             role = self.get_role(mo)
             if role == "uplink":
+                if self.parent_segment is None:
+                    continue
                 n.portal = Portal(generator="segment", id=str(self.parent_segment.id))
             elif role == "downlink":
                 n.portal = Portal(generator="segment", id=str(mo.segment.id))

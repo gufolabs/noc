@@ -85,6 +85,8 @@ class ObjectListApplication(ExtApplication):
                 c_id, c_query = c.split(":", 1)
             caps = Capability.get_by_id(c_id)
             self.logger.info("[%s] Caps: %s", c, caps)
+            if caps is None:
+                continue
 
             if "~" in c_query:
                 l, r = c_query.split("~")

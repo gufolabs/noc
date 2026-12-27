@@ -126,19 +126,20 @@ class NotificationGroupApplication(ExtModelApplication):
             x = ss.model_dump()
             if ss.user:
                 u = User.get_by_id(ss.user)
-                x["user__label"] = u.username
+                x["user__label"] = u.username if u else ""
             if ss.group:
                 g = Group.get_by_id(ss.group)
-                x["group__label"] = g.name
+                x["group__label"] = g.name if g else ""
             r["subscription_settings"].append(x)
         for ss in r.get("message_types", []):
             ss["message_type__label"] = ss["message_type"]
             if ss.get("template"):
                 t = Template.get_by_id(int(ss["template"]))
-                ss["template__label"] = t.name
+                ss["template__label"] = t.name if t else ""
         for sm in r.get("static_members", []):
             if sm.get("time_pattern"):
-                sm["time_pattern__label"] = TimePattern.get_by_id(sm["time_pattern"]).name
+                tp = TimePattern.get_by_id(sm["time_pattern"])
+                sm["time_pattern__label"] = tp.name if tp else ""
             if sm["notification_method"] in self.NOTIFICATION_LABEL:
                 sm["notification_method__label"] = self.NOTIFICATION_LABEL[
                     sm["notification_method"]

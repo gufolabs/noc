@@ -253,7 +253,7 @@ def list_to_ranges(s: Iterable[int]) -> str:
 rx_range = re.compile(r"^(\d+)\s*-\s*(\d+)$")
 
 
-def ranges_to_list(s: str, splitter: str = ",") -> list[int]:
+def ranges_to_list(s: str, splitter: str | None = ",") -> list[int]:
     """
     Convert a string of integer ranges to a sorted list of integers.
 
@@ -262,8 +262,8 @@ def ranges_to_list(s: str, splitter: str = ",") -> list[int]:
 
     Args:
         s: Comma-separated string containing integer values and ranges.
-        splitter: Separator between items. Defaults to ``,``
-            .
+        splitter: Separator between items. Defaults to ``,``.
+            When None, items are separated by whitespace.
 
     Returns:
         A sorted list of integers.

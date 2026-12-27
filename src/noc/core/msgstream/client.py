@@ -188,7 +188,8 @@ class MessageStreamClient:
         meta = await self.fetch_metadata(name)
         rf = self.client.get_replication_factor(meta)
         # Apply replication factor from config
-        rf = min(rf, stream.config.replication_factor or rf)
+        if stream.config and stream.config.replication_factor:
+            rf = min(rf, stream.config.replication_factor)
         stream_meta = meta.metadata.get(name, None)
         if stream_meta and len(stream_meta) == partitions:
             return False

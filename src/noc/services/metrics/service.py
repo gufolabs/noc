@@ -150,8 +150,9 @@ class MetricsService(BaseService):
     async def on_deactivate(self) -> None:
         if self.change_log:
             await self.change_log.flush()
-            async with self.sync_cursor_condition:
-                self.sync_cursor_condition.notify_all()
+            if self.sync_cursor_condition:
+                async with self.sync_cursor_condition:
+                    self.sync_cursor_condition.notify_all()
             self.change_log = None
 
     async def log_runner(self) -> None:
@@ -284,7 +285,7 @@ class MetricsService(BaseService):
                 item["labels"] = labels + list(card.config.exposed_labels)
             state.update(self.activate_card(card, si, mk, item))
         # Save state change
-        if state:
+        if state and self.change_log:
             await self.change_log.feed(state)
 
     def load_scopes(self) -> None:
@@ -474,7 +475,10 @@ class MetricsService(BaseService):
         Activate card and return changed state
         """
         units: dict[str, str] = data.get("_units") or {}
-        tx = self.graph.begin()
+        graph = self.graph
+        if graph is None:
+            return {}
+        tx = graph.begin()
         ts = data["ts"]
         time_delta = None
         for n in data:
@@ -646,8 +650,9 @@ class MetricsService(BaseService):
                 self.logger.info("Invalidate alarm nodes: %s", deleted)
                 c.affected_rules = set()
                 # c.affected_rules -= rules
-                for node_id in deleted:
-                    await self.change_log.feed({node_id: None})
+                if self.change_log:
+                    for node_id in deleted:
+                        await self.change_log.feed({node_id: None})
                 num += 1
         self.logger.info("Invalidate %s cards", num)
 
