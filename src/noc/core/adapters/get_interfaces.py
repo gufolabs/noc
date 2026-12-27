@@ -740,7 +740,15 @@ class BaseGetInterfaces[Q: BaseProfile = BaseProfile](BaseScript[list[GetInterfa
     instances and interface labels from the result.
     """
 
-    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces] | None:
         return super().execute(**kwargs)
+
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces] | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces] | None:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     interface = IGetInterfaces

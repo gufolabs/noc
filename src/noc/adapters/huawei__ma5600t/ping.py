@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -31,7 +32,9 @@ class Script(BasePing[HuaweiMA5600TProfile]):
         re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, **kwargs: Any
+    ) -> Ping:
         cmd = "ping"
         if count:
             cmd += f" -c {int(count)}"

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -26,7 +27,7 @@ class Script(BaseGetLACPNeighbors[ExtremeXOSProfile]):
             return int("{}0{}".format(*tuple(port_name.split(":"))))
         return int(port_name)
 
-    def execute(self) -> list[GetLACPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         r = []
         bundle = []
 

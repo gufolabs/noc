@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -23,7 +24,7 @@ class Script(BaseGetInterfaceStatus[IskratelMBANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "show interface"
         if interface is not None:

@@ -276,7 +276,7 @@ class Script(BaseGetSpanningTree[HPProCurveProfile]):
         r["instances"] = [instance]
         return r
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree | None:
         stp_version = self.mib_get("hpicfBridgeRstpForceVersion")
         if stp_version == "1":
             # STP

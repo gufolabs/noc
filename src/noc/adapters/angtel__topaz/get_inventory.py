@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -25,7 +26,7 @@ class Script(BaseGetInventory[AngtelTopazProfile]):
     rx_sfp_vendor = re.compile(r"SFP vendor name:(?P<vendor>\S+)")
     rx_sfp_serial = re.compile(r"SFP serial number:(?P<serial>\S+)")
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         c = {"type": "CHASSIS", "vendor": "ANGTEL", "part_no": v["platform"]}
         serial = self.capabilities.get("Chassis | Serial Number")

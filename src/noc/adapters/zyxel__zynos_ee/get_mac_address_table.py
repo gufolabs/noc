@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -21,7 +22,9 @@ class Script(BaseGetMACAddressTable[ZyxelZyNOSEEProfile]):
         r"^\S+\s+(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+\d+\s+\d+\s+(?P<interfaces>\d+)\s+\d+\s+(?P<type>\d+)"
     )
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         if interface is not None:
             cmd = f"sys sw mac list {interface}"
         elif mac and vlan is not None:

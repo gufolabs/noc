@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[ECISANIProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         match = self.ensure_search(self.rx_ver, self.cli("ver"))
         return {
             "vendor": "ECI",

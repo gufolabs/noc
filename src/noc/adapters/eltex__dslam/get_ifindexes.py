@@ -5,6 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+
 # NOC modules
 from noc.core.adapters.get_ifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
@@ -16,7 +18,7 @@ class Script(BaseGetIfindexes[EltexDSLAMProfile]):
     name = "Eltex.DSLAM.get_ifindexes"
     cache = True
 
-    def execute_snmp(self) -> dict[str, Any]:
+    def execute_snmp(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         if self.is_platform_MXA24:
             o = "1.3.6.1.4.1.34300.1.6"

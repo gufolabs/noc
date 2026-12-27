@@ -6,6 +6,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -256,7 +257,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
             r["attributes"] = attributes.copy()
         return r
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = ""
         if v in self.BAD_PLATFORM:
             # Trying CLI

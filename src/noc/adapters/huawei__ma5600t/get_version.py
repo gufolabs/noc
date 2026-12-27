@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -34,7 +35,7 @@ class Script(BaseGetVersion[HuaweiMA5600TProfile]):
     )
     rx_patch = re.compile(r"\s*PATCH\s*:\s*(?P<patch>.+)$", re.MULTILINE)
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("display version")
         match = self.rx_ver1.search(v)
         if match:

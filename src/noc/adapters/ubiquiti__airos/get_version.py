@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
 
     rx_version = re.compile(r"^(?P<prefix>\S+)\.\S+?\.(?P<version>(v\d+\.\d+.\d+))[\.\-]\S+$")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         version = self.cli("cat /etc/version").strip()
         board = self.cli("grep board.name /etc/board.info").strip()
         board = board.split("=", 1)[1].strip()
@@ -37,7 +38,7 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         try:
             platform = self.snmp.getnext("1.2.840.10036.3.1.2.1.3", only_first=True)
             if platform:

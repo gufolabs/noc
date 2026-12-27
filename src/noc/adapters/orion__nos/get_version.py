@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -15,7 +18,7 @@ class Script(BaseGetVersion[OrionNOSProfile]):
     name = "Orion.NOS.get_version"
     cache = True
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.profile.get_version(self)
         return {
             "vendor": "Orion",

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,7 +22,7 @@ class Script(BaseGetARP[ZTEZXDSL98xxProfile]):
         r"^\s*(?P<ip>\d+\S+\d+)\s+(?P<mac>([0-9A-F]{2}-){5}[0-9A-F]{2})\s+", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None) -> list[GetARPItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         v = self.cli("show arp")
         r.extend(

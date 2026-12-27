@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -32,7 +33,7 @@ class Script(BaseGetVersion[IskratelMSANProfile]):
             # "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show hardware", cached=True)
         match = self.rx_platform.search(v)
         if match:

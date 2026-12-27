@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -33,7 +34,7 @@ class Script(BaseGetVlans[GWDGFAProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         vlans = self.cli("show vlan", cached=True)
         r.extend(match.groupdict() for match in self.rx_vlan.finditer(vlans))

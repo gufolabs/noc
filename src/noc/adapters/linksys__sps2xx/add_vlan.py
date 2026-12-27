@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.add_vlan import BaseAddVlan
 
@@ -14,7 +17,7 @@ from .profile import LinksysSPS2xxProfile
 class Script(BaseAddVlan[LinksysSPS2xxProfile]):
     name = "Linksys.SPS2xx.add_vlan"
 
-    def execute(self, vlan_id, name, tagged_ports) -> bool:
+    def execute(self, vlan_id, name, tagged_ports=None, **kwargs: Any) -> bool:
         a = ""
         if not self.scripts.has_vlan(vlan_id=vlan_id):
             a = 1

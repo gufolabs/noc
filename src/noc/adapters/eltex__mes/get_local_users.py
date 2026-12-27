@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -23,7 +24,7 @@ class Script(BaseGetLocalUsers[EltexMESProfile]):
     )
     rx_priv = re.compile(r"^(\S+\s|\s+\S+\s|\S+\s+\S+\s)+(?P<privilege>\d+)")
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.scripts.get_config()
         r = []
         data = data.split("\n")

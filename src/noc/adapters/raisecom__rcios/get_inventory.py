@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 from noc.core.text import parse_kv
@@ -25,7 +28,7 @@ class Script(BaseGetInventory[RaisecomRCIOSProfile]):
         "mainboard": "prod_version",
     }
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.cli("show version", cached=True)
         r = parse_kv(self.kv_map, v, sep=":")
         if "prod_version" in r:

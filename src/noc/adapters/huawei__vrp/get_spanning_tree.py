@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -209,7 +210,7 @@ class Script(BaseGetSpanningTree[HuaweiVRPProfile]):
             st["interfaces"] = interfaces[st["id"]]
         return r
 
-    def execute_cli(self) -> GetSpanningTree:
+    def execute_cli(self, **kwargs: Any) -> GetSpanningTree:
         # Save port attributes
         # cli_stp = self.cli("display stp brief", cached=True)
         ports = self.get_ports_attrs()

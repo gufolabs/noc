@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -28,7 +29,7 @@ class Script(BaseGetLLDPNeighbors[CarelinkSWGProfile]):
         r"System Capabilities\s+:(?P<caps>.+)\n"
     )
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp info")

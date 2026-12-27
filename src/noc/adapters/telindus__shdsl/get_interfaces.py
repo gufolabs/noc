@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.interface.parameter import (
@@ -33,7 +36,7 @@ class Script(BaseGetInterfaces[TelindusSHDSLProfile]):
     def get_interface_type(cls, name):
         return cls.INTERFACE_TYPES.get(name[:3])
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         for oid, i in self.snmp.getnext("1.3.6.1.2.1.2.2.1.1", cached=True):
             name = self.snmp.get(mib["IF-MIB::ifDescr", i])

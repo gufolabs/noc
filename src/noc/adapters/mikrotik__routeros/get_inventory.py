@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -34,7 +35,7 @@ class Script(BaseGetInventory[MikroTikRouterOSProfile]):
     def convert_speed(self, rate: str) -> str:
         return {"1Gbps": "1000", "10Gbps": "10000"}.get(rate, "0")
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         i = []
         v = self.scripts.get_version()
         platform = v["platform"].strip()

@@ -98,7 +98,7 @@ class Script(BaseGetLLDPNeighbors[EdgeCoreESProfile]):
             raise NotImplementedError
         return r
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         # No lldp on 46xx
         if self.is_platform_46:
             raise self.NotSupportedError

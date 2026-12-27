@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -32,7 +33,7 @@ class Script(BaseGetDOMStatus[SKSSKSProfile]):
             v = round(mw2dbm(v), 2)
         return v
 
-    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver detailed"
         if interface is not None:
             cmd += f" interface {interface}"

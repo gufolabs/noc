@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -17,7 +18,7 @@ from .profile import MikroTikRouterOSProfile
 class Script(BaseGetVlans[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_vlans"
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         try:
             v = self.cli_detail(
                 "/interface ethernet switch vlan print detail without-paging", cached=True

@@ -64,4 +64,14 @@ class BaseGetDOMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetDOMStatu
     def execute(self, *, interface: str | None = None, **kwargs: Any) -> list[GetDOMStatusItem]:
         return super().execute(interface=interface, **kwargs)
 
+    def execute_cli(self, *, interface: str | None = None, **kwargs: Any) -> list[GetDOMStatusItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(
+        self, *, interface: str | None = None, **kwargs: Any
+    ) -> list[GetDOMStatusItem]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetDOMStatus

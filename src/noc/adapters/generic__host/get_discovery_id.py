@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_discovery_id import BaseGetDiscoveryID, GetDiscoveryID
 from noc.core.snmp.error import SNMPError
@@ -20,7 +23,7 @@ class Script(BaseGetDiscoveryID[GenericHostProfile]):
     name = "Generic.Host.get_discovery_id"
     requires = []
 
-    def execute(self) -> GetDiscoveryID:
+    def execute(self, **kwargs: Any) -> GetDiscoveryID:
         data = {}
         with self.cached():
             x_list = (

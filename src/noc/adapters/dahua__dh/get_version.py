@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -43,7 +46,7 @@ class Script(BaseGetVersion[DahuaDHProfile]):
                     return sm["SoftwareVersion"]
         return None
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         system_info = self.http.get("/cgi-bin/magicBox.cgi?action=getSystemInfo")
         system_info = self.profile.parse_equal_output(system_info)
         software_version = self.http.get("/cgi-bin/magicBox.cgi?action=getSoftwareVersion")

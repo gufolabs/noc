@@ -37,7 +37,7 @@ class Script(BaseGetInventory[CiscoNXOSProfile]):
     # set of pids GEM modules w/o transceivers
     gem_w_o_sfp = {"N55-M160L3", "N55-M160L3-V2"}
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         objects: list[dict[str, Any]] = []
         trans: list[dict[str, Any]] = []
         v = self.cli("show inventory | no-more")

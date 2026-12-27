@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -19,7 +20,7 @@ class Script(BaseGetChassisID[AlliedTelesisAT9900Profile]):
     cache = True
     rx_ver = re.compile(r" Switch Address \.+ (?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         match = self.ensure_search(self.rx_ver, self.cli("show switch", cached=True))
         first_mac = match.group("id")
         last_mac = first_mac

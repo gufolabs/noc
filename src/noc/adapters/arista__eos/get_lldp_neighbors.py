@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -30,7 +31,7 @@ class Script(BaseGetLLDPNeighbors[AristaEOSProfile]):
 
     rx_caps = re.compile(r"^\s+Enabled Capabilities:\s+(?P<caps>[^\n]+)", re.MULTILINE)
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         def unq(s):
             if s and s.startswith('"') and s.endswith('"'):
                 return s[1:-1]

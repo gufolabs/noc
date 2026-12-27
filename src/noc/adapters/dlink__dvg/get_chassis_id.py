@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -25,7 +26,7 @@ class Script(BaseGetChassisID[DLinkDVGProfile]):
     rx_mac2 = re.compile(r"Link encap:Ethernet\s+HWaddr (?P<mac>\S+)")
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 2]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         r = self.cli("GET STATUS WAN", cached=True)
         match = self.rx_mac1.search(r)
         if match:

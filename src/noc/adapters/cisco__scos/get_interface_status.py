@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -24,7 +25,7 @@ class Script(BaseGetInterfaceStatus[CiscoSCOSProfile]):
 
     name = "Cisco.SCOS.get_interface_status"
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus

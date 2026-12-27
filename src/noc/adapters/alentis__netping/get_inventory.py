@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -25,7 +26,7 @@ class Script(BaseGetInventory[AlentisNetPingProfile]):
 
     rx_rev = re.compile(r"^var hwmodel=\d+;var hwver=(?P<revision>\d+);", re.MULTILINE)
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

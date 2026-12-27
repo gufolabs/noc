@@ -28,7 +28,7 @@ class Script(BaseGetSwitchport[SupertelK2XProfile]):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TODO
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []

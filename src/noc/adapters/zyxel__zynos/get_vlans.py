@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -21,7 +22,7 @@ class Script(BaseGetVlans[ZyxelZyNOSProfile]):
     rx_vlan = re.compile(r"^\s*\d+\s+(?P<vlan_id>\d+)\s+", re.MULTILINE)
     rx_vlan_name = re.compile(r"^\s+Name\s+:(?P<name>.*)$", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         if self.has_snmp():
             with suppress(TimeoutError):
                 r = []

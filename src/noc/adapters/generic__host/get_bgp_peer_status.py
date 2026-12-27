@@ -23,12 +23,12 @@ class Script(BaseGetBGPPeerStatus[GenericHostProfile]):
         mib["BGP4-MIB::bgpPeerLastError"]: "last_error",
     }
 
-    def execute_snmp(self, peers, **kwargs) -> list[GetBGPPeerStatus]:
+    def execute_snmp(self, peers=None, **kwargs) -> list[GetBGPPeerStatus]:
         oids = []
         if not self.has_capability("SNMP | MIB | BGP4-MIB"):
             msg = "BGP-MIB not supported on Device Capabilities"
             raise NotImplementedError(msg)
-        for p in peers:
+        for p in peers or ():
             oids += [
                 mib["BGP4-MIB::bgpPeerState", p["peer"]],
                 mib["BGP4-MIB::bgpPeerAdminStatus", p["peer"]],

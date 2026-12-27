@@ -7,6 +7,7 @@
 
 # Python modules
 import codecs
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaceStatusEx[DCNDCWLProfile]):
                 "name": value["beacon-interface"],
             }
 
-    def execute(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         r = {}
         wres = self.get_radio_status()
         c = self.cli("get interface all detail")

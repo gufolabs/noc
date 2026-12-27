@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
@@ -20,7 +23,7 @@ class Script(BaseGetInterfaces[SumavisionIPQAMProfile]):
     def status(self, index):
         return self.snmp.get(f"1.3.6.1.4.1.51315.1.{index}.0", cached=True)
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
 
         v = {v[0]: v[1] for v in self.snmp.get_tables(["1.3.6.1.4.1.32285.2.2.10.3008.4.2"])}

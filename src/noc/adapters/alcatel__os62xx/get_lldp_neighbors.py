@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -23,7 +24,7 @@ class Script(BaseGetLLDPNeighbors[AlcatelOS62xxProfile]):
     rx_sysdescr = re.compile(r"^System description: (?P<descr>.+)\n", re.MULTILINE)
     rx_portdescr = re.compile(r"^Port description: (?P<descr>.+)\n", re.MULTILINE)
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

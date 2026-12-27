@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -18,7 +19,7 @@ class Script(BaseGetVlans[SikluEHProfile]):
     name = "Siklu.EH.get_vlans"
     rx_vlan = re.compile(r"^\s*\S+\s+(?P<vlanid>\d+)\s+\d+\s+\S+\s+\S+\s+\S+\s*\n", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan\n")
         for match in self.rx_vlan.finditer(c):

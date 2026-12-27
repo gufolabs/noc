@@ -8,6 +8,7 @@
 # Python module
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -33,7 +34,7 @@ class Script(BaseGetCDPNeighbors[ExtremeXOSProfile]):
             return "{}:{}".format(*self.ensure_match(self.rx_ex_stack_port1, port).groups())
         return port.strip()
 
-    def execute(self) -> GetCDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         match = self.ensure_search(self.rx_dev_id, self.cli("show cdp"))
         device_id = match.group("device_id")
         if device_id == "System":  # DeviceID is System MAC

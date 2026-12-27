@@ -79,4 +79,26 @@ class BaseGetMACAddressTable[Q: BaseProfile = BaseProfile](
     ) -> list[GetMACAddressTableItem]:
         return super().execute(interface=interface, vlan=vlan, mac=mac, **kwargs)
 
+    def execute_cli(
+        self,
+        *,
+        interface: str | None = None,
+        vlan: int | None = None,
+        mac: str | None = None,
+        **kwargs: Any,
+    ) -> list[GetMACAddressTableItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(
+        self,
+        *,
+        interface: str | None = None,
+        vlan: int | None = None,
+        mac: str | None = None,
+        **kwargs: Any,
+    ) -> list[GetMACAddressTableItem]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetMACAddressTable

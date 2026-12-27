@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -15,7 +18,7 @@ class Script(BaseGetVersion[BewardBDProfile]):
     name = "Beward.BD.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         res = self.http.get(
             "/cgi-bin/admin/param.cgi?action=list", json=False, cached=True, use_basic=True
         )

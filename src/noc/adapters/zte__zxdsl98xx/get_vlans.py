@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -19,7 +20,7 @@ class Script(BaseGetVlans[ZTEZXDSL98xxProfile]):
 
     rx_vlan = re.compile(r"^\s+(?P<vlans>\d+\S*\d*)\s*\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan")
         match = self.ensure_search(self.rx_vlan, v)

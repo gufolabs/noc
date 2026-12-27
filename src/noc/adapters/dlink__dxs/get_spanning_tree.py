@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -190,7 +191,7 @@ class Script(BaseGetSpanningTree[DLinkDxSProfile]):
             return key, iface, s[match.end() :]
         return None
 
-    def execute_cli(self) -> GetSpanningTree:
+    def execute_cli(self, **kwargs: Any) -> GetSpanningTree:
         try:
             c = self.cli("show stp", cached=True)
         except self.CLISyntaxError:

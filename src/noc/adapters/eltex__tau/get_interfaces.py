@@ -29,7 +29,7 @@ class Script(BaseGetInterfaces[EltexTAUProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("ifconfig", cached=True)
         for line in v.split("\n\n"):

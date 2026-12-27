@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -24,7 +25,7 @@ class Script(BaseGetVlans[BrocadeCERProfile]):
         "^\\S+\\s(?P<vlan_id>\\d+)\\,\\sName\\s(?P<name>[A-Za-z0-9\\-\\_]+?),.+$"
     )
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for l in vlans.splitlines():

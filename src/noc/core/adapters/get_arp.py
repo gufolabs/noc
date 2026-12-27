@@ -49,7 +49,19 @@ class BaseGetARP[Q: BaseProfile = BaseProfile](BaseScript[list[GetARPItem], Q]):
 
     def execute(
         self, *, vrf: str | None = None, interface: str | None = None, **kwargs: Any
-    ) -> list[GetARPItem]:
+    ) -> list[GetARPItem] | None:
         return super().execute(vrf=vrf, interface=interface, **kwargs)
+
+    def execute_cli(
+        self, *, vrf: str | None = None, interface: str | None = None, **kwargs: Any
+    ) -> list[GetARPItem] | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(
+        self, *, vrf: str | None = None, interface: str | None = None, **kwargs: Any
+    ) -> list[GetARPItem] | None:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     interface = IGetARP

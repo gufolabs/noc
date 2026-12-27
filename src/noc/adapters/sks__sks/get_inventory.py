@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -56,7 +57,7 @@ class Script(BaseGetInventory[SKSSKSProfile]):
                 ]
         return []
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.cli("show version", cached=True)
         if "Unit" in v:
             stack = {}

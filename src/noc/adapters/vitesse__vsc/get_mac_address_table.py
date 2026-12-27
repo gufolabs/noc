@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -33,7 +34,9 @@ Static  35   ff:ff:ff:ff:ff:ff  GigabitEthernet 1/1-8 2.5GigabitEthernet 1/1-2 1
 
     """
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         cmd = "show mac address-table"
         if mac is not None:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -18,7 +19,7 @@ class Script(BaseGetCDPNeighbors[CiscoIOSXRProfile]):
     name = "Cisco.IOSXR.get_cdp_neighbors"
     rx_split = re.compile("^--------+\n", re.MULTILINE)
 
-    def execute(self) -> GetCDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         s = self.cli("show cdp neighbors detail")
         r = []

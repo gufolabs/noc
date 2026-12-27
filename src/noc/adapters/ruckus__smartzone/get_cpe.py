@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
@@ -22,7 +23,7 @@ class Script(BaseGetCPE[RuckusSmartZoneProfile]):
 
     type_map = {"Disconnect": "inactive", "Connect": "active"}
 
-    def execute(self, mac=None) -> list[GetCPE]:
+    def execute(self, mac=None, **kwargs: Any) -> list[GetCPE] | None:
         r = []
         if self.has_snmp():
             with suppress(TimeoutError):

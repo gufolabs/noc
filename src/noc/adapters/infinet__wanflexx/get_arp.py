@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -20,7 +21,7 @@ class Script(BaseGetARP[InfiNetWANFlexXProfile]):
         r"^(?P<ip>\S+)\s+at\s+(?P<mac>[0-9a-fA-F]+)\s+via\s+(?P<interface>\S+)$", re.MULTILINE
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         arp = self.cli("arp view")
         return [
             {

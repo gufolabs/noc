@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -24,7 +25,7 @@ class Script(BaseGetDOMStatus[CiscoNXOSProfile]):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         cmd = "show interface transceiver details | no-more"
         if interface is not None:
             cmd = f"show interface {interface} transceiver details"

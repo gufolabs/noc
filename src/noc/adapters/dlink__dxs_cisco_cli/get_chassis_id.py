@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -22,7 +23,7 @@ class Script(BaseGetChassisID[DLinkDxSCiscoCLIProfile]):
     rx_mac = re.compile(r"^\s+Chassis\s+ID\s+:\s+(?P<mac>\S+)", re.IGNORECASE | re.MULTILINE)
     rx_vlan_int = re.compile(r"^VLAN (?P<vlan_id>\d+)\s+", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         macs = []
         match = self.ensure_search(self.rx_mac, self.cli("show lldp local-information global"))
         macs = [match.group("mac")]

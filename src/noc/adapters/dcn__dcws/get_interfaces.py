@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -28,7 +29,7 @@ class Script(BaseGetInterfaces[DCNDCWSProfile]):
     rx_alias = re.compile(r"\s+alias\s+name is (?P<alias>\S+)\s", re.MULTILINE | re.IGNORECASE)
     rx_index = re.compile(r"\s*index is (?P<ifindex>\S+)", re.MULTILINE | re.IGNORECASE)
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface", cached=True)
         for match in self.rx_sh_int.finditer(v):

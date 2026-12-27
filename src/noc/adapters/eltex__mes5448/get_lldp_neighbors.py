@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -34,7 +35,7 @@ class Script(BaseGetLLDPNeighbors[EltexMES5448Profile]):
     CHASSIS_SUBTYPE = {"MAC Address": 4}
     PORT_SUBTYPE = {"Interface Alias": 1, "MAC Address": 3, "Interface Name": 5, "Local": 7}
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         for i in parse_table(self.cli("show lldp remote-device all")):
             if not i[1]:

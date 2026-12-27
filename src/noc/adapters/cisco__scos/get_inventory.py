@@ -25,7 +25,7 @@ class Script(BaseGetInventory[CiscoSCOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects: list[dict[str, Any]] = []
         v = self.cli("show inventory raw")
         for match in self.rx_item.finditer(v):

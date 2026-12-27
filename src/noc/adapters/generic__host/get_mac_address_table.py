@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mib import mib
@@ -47,7 +50,9 @@ class Script(BaseGetMACAddressTable[GenericHostProfile]):
             r[i["ifindex"]] = i["interface"]
         return r
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_snmp(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         iface_map = self.get_iface_mapping()
         self.logger.debug("Interface map: %s", iface_map)

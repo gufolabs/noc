@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces, MACAddressParameter
@@ -36,7 +37,7 @@ class Script(BaseGetInterfaces[CiscoSCOSProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces = {}
         # Get interfaces from mibs
         try:

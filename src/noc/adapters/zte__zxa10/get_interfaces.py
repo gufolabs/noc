@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -93,7 +94,7 @@ class Script(BaseGetInterfaces[ZTEZXA10Profile]):
     rx_mac2 = re.compile(r"^\s+Hardware address is (?P<mac>\S+)\s*\n", re.MULTILINE)
     rx_range = re.compile(r"^\s+<(?P<range>\d+(?:\-\d+)?)>", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ports = self.profile.fill_ports(self)
         # Get portchannels

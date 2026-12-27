@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -26,7 +27,9 @@ class Script(BaseGetMACAddressTable[OSLinuxProfile]):
         r"^\s*(?P<port>\d+)\s+(?P<mac>\S+)\s+(no|yes)\s+(?P<type>\S+)$", re.MULTILINE
     )
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         vlans = {}
         for vl in self.rx_vlan.finditer(self.cli("cat /proc/net/vlan/config")):
             vlan_id = vl.group("vlan")

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -25,7 +26,7 @@ class Script(BaseGetChassisID[_3ComSuperStack34500Profile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         macs = []
         with suppress(self.CLISyntaxError):
             v = self.cli("display device manuinfo", cached=True)

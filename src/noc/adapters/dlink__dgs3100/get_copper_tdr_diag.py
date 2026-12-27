@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
@@ -64,7 +65,7 @@ class Script(BaseGetCopperTDRDiag[DLinkDGS3100Profile]):
             }
         return {"pair": pair, "status": st, "distance_cm": 0}
 
-    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         if self.match_version(DGS3100, version__lte="3.60.28"):
             raise self.NotSupportedError

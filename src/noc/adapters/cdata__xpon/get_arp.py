@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -26,7 +27,7 @@ class Script(BaseGetARP[CDataxPONProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         with self.configure():
             try:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[EltexMA4000Profile]):
     )
     rx_iface = re.compile(r"^\s*Port\s*(?P<ifname>.+):", re.MULTILINE)
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         for cg in range(1, 9):
             c = self.cli(f"show channel-group summary {cg}")

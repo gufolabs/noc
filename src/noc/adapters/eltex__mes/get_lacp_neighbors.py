@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -51,7 +52,7 @@ class Script(BaseGetLACPNeighbors[EltexMESProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetLACPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         r = []
         d = {}
         bundle = []

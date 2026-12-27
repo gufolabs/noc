@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[DLinkDxSIndustrialCLIProfile]):
 
     rx_mac = re.compile(r"^System MAC Address: (?P<mac>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show version", cached=True)
         match = self.ensure_search(self.rx_mac, v)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -23,7 +24,7 @@ class Script(BaseGetInterfaceStatus[DLinkDES21xxProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         """
         if self.has_snmp():
             try:

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -47,7 +48,7 @@ class Script(BaseGetVersion[ZyxelZyNOSProfile]):
     rx_prom = re.compile(r"^Bootbase Version\s+:\s+V?(?P<bootprom>\S+).+$", re.MULTILINE)
     rx_serial = re.compile(r"^Serial Number\s+:\s+V?(?P<serial>\S+).+$", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         r = {"vendor": "Zyxel", "version": "Unsupported", "platform": "Unsupported"}
         attributes = {}
         cmd = self.cli("show system-information", cached=True)

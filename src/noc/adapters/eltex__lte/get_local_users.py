@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -19,7 +20,7 @@ class Script(BaseGetLocalUsers[EltexLTEProfile]):
 
     rx_name = re.compile(r"^(?P<username>\S+)\s+\((?P<privilege>\S+)\)$")
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("user list")
         r = []
         data = data.split("\n")

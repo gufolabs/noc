@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -25,7 +26,7 @@ class Script(BaseGetChassisID[RotekRTBSv1Profile]):
 
     SNMP_GETNEXT_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress"]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         try:
             c = self.cli("show interface list")
         except self.CLISyntaxError as e:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -19,7 +20,9 @@ class Script(BaseGetMACAddressTable[QtechQSW2500Profile]):
 
     rx_line = re.compile(r"^(?P<mac>\S+)\s+(?P<iface>\d+)\s+(?P<vlan_id>\d+)\s*\S+", re.MULTILINE)
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         cmd = "show mac-address-table l2-address"
         if interface is not None:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -28,7 +29,7 @@ class Script(BaseGetSwitchport[Alstec24xxProfile]):
     rx_pvid = re.compile(r"vlan pvid (?P<pvid>\d+)\s*")
     rx_tagged = re.compile(r"vlan tagging (?P<tagged>\S+)\s*")
 
-    def execute_cli(self) -> list[GetSwitchportItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         c = self.scripts.get_config()
         ne = self.rx_split.split(c)

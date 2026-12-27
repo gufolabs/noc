@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -42,7 +43,7 @@ class Script(BaseGetVersion[EltexTAUProfile]):
     rx_snmp_version = re.compile(r"^#(?P<version>\S+)$")
 
     # Working only on TAU-36 and above
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.4.1.35265.4.14.0", cached=True)
         v = self.snmp.get("1.3.6.1.4.1.35265.4.5.0", cached=True)
         match = self.ensure_search(self.rx_snmp_version, v)
@@ -56,7 +57,7 @@ class Script(BaseGetVersion[EltexTAUProfile]):
             "attributes": {"FW version": hardware, "Serial Number": serial},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("cat /version", cached=True)
         match = self.ensure_search(self.rx_shell_version, v)
         version = match.group("version")

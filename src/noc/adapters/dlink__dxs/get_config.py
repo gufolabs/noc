@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
@@ -27,7 +28,7 @@ class Script(BaseGetConfig[DLinkDxSProfile]):
     rx_not_supported2 = re.compile(r"DES-32(26|50)")
     rx_not_supported3 = re.compile(r"DES-33(26|50|52)")
 
-    def execute_cli(self, policy="r") -> list[GetConfigItem] | str:
+    def execute_cli(self, policy="r", **kwargs: Any) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
 
         platform = self.scripts.get_version()["platform"]

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -24,7 +25,7 @@ class Script(BaseGetCDPNeighbors[CiscoSANOSProfile]):
     )
     oid_cdp = "1.3.6.1.4.1.9.9.23.1.2.1.1"
 
-    def execute(self) -> GetCDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

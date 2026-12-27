@@ -27,7 +27,7 @@ class Script(BaseGetSwitchport[EltexMESProfile]):
     )
     rx_vlan_stack = re.compile(r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE)  # TODO
 
-    def execute_snmp(self) -> list[GetSwitchportItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []
@@ -139,7 +139,7 @@ class Script(BaseGetSwitchport[EltexMESProfile]):
                 write = False
         return r
 
-    def execute_cli(self) -> list[GetSwitchportItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Model 3124/3124F high CPU utilization if use CLI
         if self.is_3124 and self.has_snmp():
             return self.execute_snmp()

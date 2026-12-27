@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -27,7 +28,7 @@ class Script(BaseGetPortchannel[QtechQSW8200Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         cmd = self.cli("show port-channel", cached=True)
         for match in self.rx_item.finditer(cmd):

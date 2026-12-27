@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
     name = "EdgeCore.ES.get_version"
     cache = True
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         s = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         oid = self.snmp.get(mib["SNMPv2-MIB::sysObjectID.0"], cached=True)
         if oid == "":
@@ -49,7 +50,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
     #
     # Main dispatcher
     #
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         try:
             s = self.cli("show system", cached=True)
         except self.CLISyntaxError:

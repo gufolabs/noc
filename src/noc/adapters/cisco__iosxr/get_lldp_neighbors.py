@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -32,7 +33,7 @@ class Script(BaseGetLLDPNeighbors[CiscoIOSXRProfile]):
     rx_system = re.compile(r"^System Name:\s*(?P<name>\S+)", re.MULTILINE | re.IGNORECASE)
     rx_mac = re.compile(r"^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$")
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -43,7 +44,7 @@ class Script(BaseGetInterfaces[_3Com4500Profile]):
     def get_ripint(self):
         return []
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         mac = ""
         # Get portchannels

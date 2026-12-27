@@ -30,7 +30,7 @@ class Script(BaseGetInterfaces[EricssonMINILINKProfile]):
     )
     rx_ipv4_address = re.compile(r"^\s+inet (?P<ip_address>\d+\S+/\d+)", re.MULTILINE)
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli_clean("show interface")
         for p in self.rx_port.finditer(v):

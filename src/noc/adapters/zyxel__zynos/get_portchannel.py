@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -57,7 +58,7 @@ class Script(BaseGetPortchannel[ZyxelZyNOSProfile]):
             for match in self.rx_trunk.finditer(self.cli("show trunk"))
         ]
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         if self.match_version(version__startswith="3.70"):
             return self.execute_370()
         return self.execute_other()

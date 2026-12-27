@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -21,7 +22,7 @@ class Script(BaseGetPortchannel[BrocadeIronWareProfile]):
         r"Trunk\sID\:\s(\d+)\nType:\s(\S+)\n.*\n.*\n.*\nPorts((\s+\d\/\d)+)", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         # Get trunks
         st = self.cli("show trunk")

@@ -28,7 +28,7 @@ class Script(BaseGetLicense[MikroTikRouterOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self) -> dict[str, Any]:
+    def execute_cli(self, **kwargs: Any) -> dict[str, Any]:
         v = self.cli("system license print")
         match = self.ensure_search(self.rx_lic, v)
         if match.group("nlevel"):

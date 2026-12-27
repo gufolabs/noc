@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -85,7 +86,7 @@ class Script(BaseGetInventory[ZTEZXDSL98xxProfile]):
                 r.append(metrics)
         return r
 
-    def execute_snmp(self) -> list[GetInventory]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInventory]:
         r = self.get_inv_from_version()
         sensors = self.get_chassis_sensors()
         if sensors:
@@ -101,7 +102,7 @@ class Script(BaseGetInventory[ZTEZXDSL98xxProfile]):
                 r.append(match.groupdict())
         return r
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = self.get_inv_from_version()
         ports = self.fill_ports()
         for p in ports:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -79,7 +80,7 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8000SProfile]):
             return []
         return []
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         descr = []
         adm_status = []

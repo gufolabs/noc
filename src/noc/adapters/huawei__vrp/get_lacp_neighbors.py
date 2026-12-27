@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -27,7 +28,7 @@ class Script(BaseGetLACPNeighbors[HuaweiVRPProfile]):
     rx_split_section = re.compile(r"(?:Local\:|Partner\:)")
     rx_table_header = re.compile(r"--------------+")
 
-    def execute_cli(self) -> list[GetLACPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         """
 
         # Exmple output:

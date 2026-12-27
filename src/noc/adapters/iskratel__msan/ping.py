@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -29,7 +30,7 @@ class Script(BasePing[IskratelMSANProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self, address) -> Ping:
+    def execute(self, address, **kwargs: Any) -> Ping:
         cmd = f"ping {address}"
         s = self.cli(cmd)
         match = self.rx_result.search(s)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -19,7 +20,9 @@ class Script(BaseGetMACAddressTable[DLinkDES21xxProfile]):
     rx_line = re.compile(r"^\d+\s+(?P<interfaces>\S+)\s+(?P<vlan_id>\d+)\s+(?P<mac>\S+)$")
     rx_line1 = re.compile(r"^\d+\s+(?P<interfaces>\d+)\s+(?P<mac>\S+)$")
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show fdb port "
         if interface is not None:
             cmd += f"{interface}"

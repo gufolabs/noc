@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
@@ -24,7 +27,7 @@ class Script(BaseGetVersion[HPArubaProfile]):
         "chassis serial nbr": "serial",
     }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show system", cached=True)
         v = parse_kv(self.parse_kv_map, v)
         r = {

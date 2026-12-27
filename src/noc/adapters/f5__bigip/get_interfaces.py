@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -31,7 +32,7 @@ class Script(BaseGetInterfaces[f5BIGIPProfile]):
             r[k.strip()] = v
         return r
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get self ip
         addresses = defaultdict(list)
         v = self.cli("list /net self")

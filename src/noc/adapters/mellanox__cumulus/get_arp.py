@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,7 +22,7 @@ class Script(BaseGetARP[MellanoxCumulusProfile]):
         r"^(?P<ip>\S+)\s+ether\s+(?P<mac>\S+)\s+\S+\s+(?P<interface>\S+)\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         v = self.cli("arp -n")
         r.extend(match.groupdict() for match in self.rx_line.finditer(v))

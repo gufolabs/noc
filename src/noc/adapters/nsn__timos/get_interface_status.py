@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -26,7 +27,7 @@ class Script(BaseGetInterfaceStatus[NSNTIMOSProfile]):
         r"^(?P<number>\d+)\s+(?:up|down)\s+(?P<oper_status>up|down)\s+", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "show port"
         if interface:

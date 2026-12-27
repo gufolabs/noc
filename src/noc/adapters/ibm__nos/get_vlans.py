@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -27,6 +28,6 @@ class Script(BaseGetVlans[IBMNOSProfile]):
             for match in self.rx_vlan_line.finditer(data)
         ]
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return self.extract_vlans(vlans)

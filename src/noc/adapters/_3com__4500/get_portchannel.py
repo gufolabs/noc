@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[_3Com4500Profile]):
 
     rx_iface = re.compile(r"^\s+(?P<interface>\S+)\s+\S\s+\d+\s+\d\s+\S+$", re.MULTILINE)
 
-    def execute_snmp(self) -> list[GetPortchannelItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         for v in self.snmp.get_tables(
             [
@@ -52,7 +53,7 @@ class Script(BaseGetPortchannel[_3Com4500Profile]):
             )
         return r
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("display link-aggregation verbose").split("\n")
         L = len(data) - 1

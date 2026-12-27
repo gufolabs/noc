@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -38,7 +39,7 @@ class Script(BaseGetVersion[AngtelTopazProfile]):
         (2, 0, 8): "2X-8E",
     }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         o = 0
         E = 0
         X = 0

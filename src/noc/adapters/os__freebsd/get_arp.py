@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,7 +22,7 @@ class Script(BaseGetARP[OSFreeBSDProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         s = self.cli("arp -an")
         return [
             {

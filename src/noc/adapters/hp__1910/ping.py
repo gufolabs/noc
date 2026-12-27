@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -23,7 +24,9 @@ class Script(BasePing[HP1910Profile]):
         re.DOTALL | re.MULTILINE,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, **kwargs: Any
+    ) -> Ping:
         cmd = "ping -q"
         if df:
             cmd += " -f"

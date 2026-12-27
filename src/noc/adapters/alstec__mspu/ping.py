@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -20,7 +21,7 @@ class Script(BasePing[AlstecMSPUProfile]):
     rx_line = re.compile(r"(?P<count>\d+) packets transmitted, (?P<success>\d+) received,")
 
     def execute(
-        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None, **kwargs: Any
     ) -> Ping:
         cmd = f"ping {address}"
         if count is not None:

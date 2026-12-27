@@ -5,6 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+
 # NOC modules
 from noc.core.adapters.get_ifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
@@ -26,7 +28,7 @@ class Script(BaseGetIfindexes[EltexMESProfile]):
     def get_getnext_retires(self):
         return self.MAX_GETNEXT_RETIRES
 
-    def execute_snmp(self, name_oid=None) -> dict[str, Any]:
+    def execute_snmp(self, name_oid=None, **kwargs: Any) -> dict[str, Any]:
         if not name_oid:
             name_oid = self.get_interface_name_oid()
         r = {}

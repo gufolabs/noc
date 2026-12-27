@@ -8,6 +8,7 @@
 # Python modules
 from collections import defaultdict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -104,7 +105,7 @@ class Script(BaseGetInterfaces[NateksNetXpertProfile]):
             r[ip] = (ip_iface[ip], ip_mask[ip_iface[ip]])
         return r
 
-    def execute_snmp(self, interface=None, last_ifname=None) -> list[GetInterfaces]:
+    def execute_snmp(self, interface=None, last_ifname=None, **kwargs: Any) -> list[GetInterfaces]:
         last_ifname = self.collect_ifnames()
         # v = self.scripts.get_interface_status_ex()
         index = self.scripts.get_ifindexes()

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -34,7 +35,7 @@ class Script(BaseGetInventory[CiscoIOSXRProfile]):
 
     rx_trans = re.compile(r"((?:100|1000|10G)BASE\S+)")
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         v = self.cli("admin show inventory")
         if self.rx_item.search(v):

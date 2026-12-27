@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -21,7 +22,7 @@ class Script(BaseGetVlans[Alstec7200Profile]):
         r"^(?P<vlan_id>\d+)\s*(?P<name>\S+)?\s*(Static|Dynamic)\s*\n", re.MULTILINE
     )
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):
             if match.group("name"):

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -46,7 +47,7 @@ class Script(BaseGetDOMStatus[ExtremeXOSProfile]):
             val = float(val) / 1000.0
         return val
 
-    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         # @todo without stack slot (Members | Ids)
         # show ports transceiver information
         r = []

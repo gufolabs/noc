@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -37,7 +38,7 @@ rx_remote_capabilities = re.compile(
 class Script(BaseGetLLDPNeighbors[Force10FTOSProfile]):
     name = "Force10.FTOS.get_lldp_neighbors"
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors detail")

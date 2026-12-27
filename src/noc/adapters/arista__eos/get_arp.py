@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -18,7 +19,7 @@ class Script(BaseGetARP[AristaEOSProfile]):
     name = "Arista.EOS.get_arp"
     rx_line = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+\d+\s+(?P<mac>\S+)\s+(?P<interfaces>.+)$")
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         s = self.cli("show arp")
         r = []
         for l in s.splitlines():

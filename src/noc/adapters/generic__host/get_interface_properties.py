@@ -8,6 +8,7 @@
 # Python modules
 from collections.abc import Callable, Iterable
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_properties import (
@@ -44,10 +45,11 @@ class Script(BaseGetInterfaceProperties[GenericHostProfile]):
     def execute_snmp(
         self,
         interface=None,
-        enable_ifindex: bool = False,
-        enable_interface_mac: bool = False,
-        enable_admin_status: bool = False,
-        enable_oper_status: bool = False,
+        enable_ifindex: bool | None = False,
+        enable_interface_mac: bool | None = False,
+        enable_admin_status: bool | None = False,
+        enable_oper_status: bool | None = False,
+        **kwargs: Any,
     ) -> list[GetInterfaceProperties]:
         iter_tables = []
         ifindex = None

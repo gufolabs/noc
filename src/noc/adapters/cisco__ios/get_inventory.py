@@ -9,6 +9,7 @@
 import re
 from contextlib import suppress
 from itertools import groupby
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -555,7 +556,7 @@ class Script(BaseGetInventory[CiscoIOSProfile]):
         objects += self.get_transceivers("show int status")
         return objects
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         if self.is_c2960:
             return self.execute_2960()
         return self.get_inv()

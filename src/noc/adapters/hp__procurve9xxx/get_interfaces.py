@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -32,7 +33,7 @@ class Script(BaseGetInterfaces[HPProCurve9xxxProfile]):
         r"untagged|(?P<from>\w+\s[0-9\.\/]+)(?P<to>\sto\s[0-9\.\/]+)?", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         portchannel_members = {}  # member -> (portchannel, type)
         for pc in self.scripts.get_portchannel():
             i = pc["interface"]

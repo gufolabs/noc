@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -31,7 +32,7 @@ class Script(BaseGetVersion[EltexESRProfile]):
 
     rx_ver_snmp = re.compile(r"^(?P<version>.*) \((date|\d+-\d+-\d+)")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         c = self.scripts.get_system()
         match = self.ensure_search(self.rx_ver, c)
         return {
@@ -44,7 +45,7 @@ class Script(BaseGetVersion[EltexESRProfile]):
             },
         }
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         hw = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 680000])
         version = self.snmp.get(mib["ENTITY-MIB::entPhysicalFirmwareRev", 680000])
         match = self.ensure_search(self.rx_ver_snmp, version)

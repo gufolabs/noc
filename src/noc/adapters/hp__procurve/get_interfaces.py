@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import TypedDict
+from typing import Any, TypedDict
 
 
 class _HPPortVlans(TypedDict):
@@ -97,7 +97,7 @@ class Script(BaseGetInterfaces[HPProCurveProfile]):
                         continue
         return r, vlan_address
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         if self.is_old_cli:
             msg = "Old CLI with SNMP only access"
             raise NotImplementedError(msg)

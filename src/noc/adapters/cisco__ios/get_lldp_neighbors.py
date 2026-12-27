@@ -51,7 +51,7 @@ class Script(BaseGetLLDPNeighbors[CiscoIOSProfile]):
     rx_system = re.compile(r"^System Name:\s*(?P<name>\S+)", re.MULTILINE | re.IGNORECASE)
     rx_descr = re.compile(r"^Port Description:\s*(?P<descr>.+)$", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r: list[dict[str, Any]] = []
         v = self.cli("show lldp neighbors")
         v = self.rx_summary_split.split(v)[1]

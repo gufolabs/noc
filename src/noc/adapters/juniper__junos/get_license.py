@@ -19,7 +19,7 @@ class Script(BaseGetLicense[JuniperJUNOSProfile]):
 
     rx_line = re.compile(r"^  (?P<name>\S+)\s+\d+\s+(?P<inst>[1-9]\d*)\s+\d+\s+\S+", re.MULTILINE)
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         for match in self.rx_line.finditer(self.cli("show system license")):
             r[match.group("name")] = int(match.group("inst"))

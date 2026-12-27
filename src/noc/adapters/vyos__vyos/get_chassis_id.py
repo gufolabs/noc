@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[VyOSVyOSProfile]):
 
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 1]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         c = self.cli("show interfaces detail", cached=True)
         macs = sorted(self.rx_mac.findall(c))
         return [

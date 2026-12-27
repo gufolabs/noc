@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -33,7 +34,7 @@ class Script(BaseGetVersion[TPLinkT2600GProfile]):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         ver = self.cli("show system-info", cached=True)
         match = self.ensure_search(rx_platform, ver)
         platform = match.group("platform")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[NSNhiX56xxProfile]):
 
     rx_mac = re.compile(r"^\s+[0-9a-f]+\.(?P<mac>[0-9a-f]{12})", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show stp")
         match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")

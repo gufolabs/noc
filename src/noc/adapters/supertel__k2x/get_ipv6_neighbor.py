@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
@@ -32,7 +33,7 @@ class Script(BaseGetIPv6Neighbor[SupertelK2XProfile]):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         # Get states
         r = []
         for cmd in ["show ipv6 neighbors static", "show ipv6 neighbors dynamic"]:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -47,7 +48,7 @@ class Script(BaseGetLLDPNeighbors[EltexMA4000Profile]):
     )
     rx_caps = re.compile(r"^Capabilities:(?P<caps>.+)\n\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         t = parse_table(self.cli("show lldp neighbor"), allow_wrap=True)
         for i in t:

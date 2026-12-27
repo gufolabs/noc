@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[ZTEZXDSL531Profile]):
     name = "ZTE.ZXDSL531.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.access_profile.scheme == self.TELNET:
             v = self.cli("swversion show")
             _platform, version = v.split()

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -25,7 +26,7 @@ class Script(BaseGetVlans[ZyxelMSANProfile]):
     rx_vlan2 = re.compile(r"^\s*(?P<vlan_id>\d+)\s+(?P<name>.+)\s*$", re.MULTILINE)
     rx_vlan3 = re.compile(r"^\s*(?P<vlan_id>\d+)\s+V\s*$", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         with suppress(self.CLISyntaxError):
             v = self.cli("vlan show", cached=True)

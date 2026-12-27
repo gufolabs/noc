@@ -49,4 +49,8 @@ class BaseGetDHCPBinding[Q: BaseProfile = BaseProfile](BaseScript[list[GetDHCPBi
     def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetDHCPBinding

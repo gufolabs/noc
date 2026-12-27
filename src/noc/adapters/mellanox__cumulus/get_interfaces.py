@@ -53,7 +53,7 @@ class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
         "802.3ad": "aggregated",
     }
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         vrfs: list[dict[str, Any]] = [
             {
                 "forwarding_instance": "default",

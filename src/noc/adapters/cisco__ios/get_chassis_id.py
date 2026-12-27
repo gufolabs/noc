@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -125,7 +126,7 @@ class Script(BaseGetChassisID[CiscoIOSProfile]):
                 macs.append([f, t])
         return [{"first_chassis_mac": f, "last_chassis_mac": t} for f, t in macs]
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         if self.is_platform_7200:
             return self.execute_7200()
         if self.is_isr_router:

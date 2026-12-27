@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -33,7 +34,7 @@ class Script(BaseGetInventory[GWDGFAProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         p = self.cli("show sfp-online pon")
         u = self.cli("show sfp-online uplink")
         sfp = f"{u}{p}"

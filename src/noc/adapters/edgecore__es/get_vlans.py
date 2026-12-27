@@ -8,6 +8,7 @@
 # Python modules
 import operator
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -32,7 +33,7 @@ class Script(BaseGetVlans[EdgeCoreESProfile]):
         re.MULTILINE,
     )
 
-    def execute_snmp(self) -> list[GetVlansItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetVlansItem]:
         # Get VLAN names
         result = []
         for oid, v in self.snmp.getnext(
@@ -42,7 +43,7 @@ class Script(BaseGetVlans[EdgeCoreESProfile]):
             result.append({"vlan_id": int(o), "name": v.strip().rstrip("\x00")})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         vlans = self.cli("show vlan")
         # ES4626 = Cisco Style

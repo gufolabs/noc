@@ -22,7 +22,7 @@ class Script(BaseGetIPDiscovery[GenericHostProfile]):
     name = "Generic.Host.get_ip_discovery"
     requires = ["get_arp"]
 
-    def execute(self) -> list[GetIPDiscoveryItem]:
+    def execute(self, **kwargs: Any) -> list[GetIPDiscoveryItem]:
         # Prepare VRFs
         vrfs: dict[str, Any] = {"default": {"name": "default", "addresses": []}}
         vrf_iface_map = {}

@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
@@ -17,7 +20,7 @@ from .profile import EltexESRProfile
 class Script(BaseGetARP[EltexESRProfile]):
     name = "Eltex.ESR.get_arp"
 
-    def execute_cli(self, interface=None) -> list[GetARPItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         c = self.cli("show arp")
         for iface, ip, mac, state, age in parse_table(c):

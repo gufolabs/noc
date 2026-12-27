@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 
@@ -15,7 +18,7 @@ class Script(BaseGetInterfaceStatusEx[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_interface_status_ex"
     requires = []
 
-    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute_snmp(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         return [
             {
                 "interface": "eth0",

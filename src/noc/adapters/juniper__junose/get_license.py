@@ -20,7 +20,7 @@ class Script(BaseGetLicense[JuniperJUNOSeProfile]):
     rx_line = re.compile(r"^(?P<name>.+)\s+license\s+(?P<inst>.+)\n", re.MULTILINE)
     rx_count = re.compile(r"(?P<count>\d+)\s+\S+$")
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         for match in self.rx_line.finditer(self.cli("show license")):
             inst = match.group("inst").strip()

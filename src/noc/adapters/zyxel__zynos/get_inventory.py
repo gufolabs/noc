@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -40,7 +41,7 @@ class Script(BaseGetInventory[ZyxelZyNOSProfile]):
     def remove_non_ascii(self, s, sub: str = "?"):
         return "".join(i if ord(i) < 128 else sub for i in s)
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         v = self.scripts.get_version()
         part_no = v["platform"]

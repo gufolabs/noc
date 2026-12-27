@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -28,7 +29,9 @@ class Script(BaseGetMACAddressTable[ZTEZXDSL98xxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         if self.is_9806h:
             v = self.cli("show mac-address-table")
             rx_line = self.rx_line_9806h

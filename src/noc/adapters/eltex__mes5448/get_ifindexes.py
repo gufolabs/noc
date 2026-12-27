@@ -19,7 +19,7 @@ class Script(BaseGetIfindexes[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_ifindexes"
     requires = []
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         unknown_interfaces = []
         if self.has_snmp():

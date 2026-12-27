@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -20,7 +21,7 @@ class Script(BaseGetFQDN[NateksNetXpertProfile]):
 
     rx_hostname = re.compile(r"(?P<hostname>\S+) uptime is", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show version")
         match = self.rx_hostname.search(v)
         if match:

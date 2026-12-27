@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[RuckusZoneDirectorProfile]):
     rx_platform = re.compile(r"^\s*Model=\s+(?P<platform>\S+)\s*\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial Number=\s+(?P<serial>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         ver = self.cli("show sysinfo", cached=True)
         # print (ver)
         match = self.ensure_search(self.rx_ver, ver)

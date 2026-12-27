@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -45,7 +46,7 @@ class Script(BaseGetVersion[NateksFlexGainACE24Profile]):
     #  r".*SN                 : S/N: (?P<sn>[^ ,]+)\n"
     #  , re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = ""
         v = self.cli("get system info", cached=True)
 

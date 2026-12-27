@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -44,7 +45,7 @@ class Script(BaseGetInventory[JuniperJUNOSeProfile]):
         r"(?P<assembly_rev>\S{3})\s+(?P<revision>\d+\.\d+)\s*$"
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         v = self.cli("show hardware")
         for l in v.split("\n"):

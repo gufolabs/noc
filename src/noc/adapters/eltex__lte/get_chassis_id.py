@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -22,7 +23,7 @@ class Script(BaseGetChassisID[EltexLTEProfile]):
     rx_mac1 = re.compile(r"MAC address:\s*\n^\s+(?P<mac>\S+)", re.MULTILINE)
     rx_mac2 = re.compile(r"^Port \d+ MAC address: (?P<mac>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         macs = []
         with self.profile.switch(self), suppress(self.CLISyntaxError):
             cmd = self.cli("show version")

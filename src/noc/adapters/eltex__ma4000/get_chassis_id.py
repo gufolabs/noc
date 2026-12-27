@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[EltexMA4000Profile]):
 
     rx_mac = re.compile(r"^\s+MAC address:\s+(?P<mac>\S+)\s*$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         r = []
         for i in ["1", "2"]:
             c = self.cli(f"show system information {i}", cached=True)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -110,7 +111,7 @@ class Script(BaseGetSpanningTree[Force10FTOSProfile]):
             r["instances"].append(ri)
         return r
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         # Check if is MSTP
         v = self.cli("show spanning-tree mst configuration")
         if v and not v.startswith("%"):

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -29,7 +30,7 @@ class Script(BaseGetVersion[CiscoSCOSProfile]):
         r"SCE8000 Chassis\n(.+\n)serial-num\s+:\s+(?P<chass_sn>\S+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_version.search(v)
         if match:

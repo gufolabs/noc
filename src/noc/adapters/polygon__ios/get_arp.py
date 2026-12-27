@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -20,7 +21,7 @@ class Script(BaseGetARP[PolygonIOSProfile]):
 
     rx_line = re.compile(r"^(?P<ip>\d\S+)\s+(?:\S+)\s+(?P<mac>\S+)\s(?P<interface>\S+)")
 
-    def execute_cli(self, vrf=None) -> list[GetARPItem]:
+    def execute_cli(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show ip arp vrf {vrf}")
         else:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
@@ -20,7 +21,7 @@ class Script(BaseGetConfig[LinksysVoIPProfile]):
 
     rx_line = re.compile(r"^(Current Time:|Broadcast Bytes|{|}|table|\.|function|var|onLoad|\s+|$)")
 
-    def execute(self) -> list[GetConfigItem] | str:
+    def execute(self, **kwargs: Any) -> list[GetConfigItem] | str:
         conf = self.http.get("/")
         conf = strip_html_tags(conf)
         conf = self.cleaned_config(conf)

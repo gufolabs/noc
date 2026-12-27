@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -39,7 +40,7 @@ class Script(BaseGetInterfaces[IBMNOSProfile]):
             return []
         return [match.group("port") for match in self.rx_o_stat.finditer(v)]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         oper_up = self.get_interfaces_up()
         try:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -60,7 +61,7 @@ class Script(BaseGetInventory[ZhoneBitstormProfile]):
         "4239-A3-532": "24p ADSL2+ Annex B, GigE Uplink, w/Internal ISDN Splitters",
     }
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = {"type": "CHASSIS", "vendor": "ZHONE", "part_no": [v["platform"]]}
         serial = self.capabilities.get("Chassis | Serial Number")

@@ -11,6 +11,7 @@ import datetime as dt
 import uuid
 from collections import OrderedDict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_beef import BaseGetBeef, GetBeef
@@ -32,7 +33,7 @@ class Script(BaseGetBeef[GenericHostProfile]):
     CLI_ENCODING = "quopri"
     MIB_ENCODING = "base64"
 
-    def execute(self, spec) -> GetBeef:
+    def execute(self, spec, **kwargs: Any) -> GetBeef:
         result = {
             "version": self.BEEF_FORMAT,
             "uuid": str(uuid.uuid4()),

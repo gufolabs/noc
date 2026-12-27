@@ -5,6 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+
 # NOC modules
 from noc.core.adapters.get_ifindexes import Any, BaseGetIfindexes
 from noc.core.mib import mib
@@ -22,7 +24,7 @@ class Script(BaseGetIfindexes[EricssonSEOSProfile]):
     def get_getnext_retires(self):
         return self.MAX_GETNEXT_RETIRES
 
-    def execute_snmp(self) -> dict[str, Any]:
+    def execute_snmp(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         unknown_interfaces = []
         d = {}

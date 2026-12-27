@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
@@ -41,7 +44,7 @@ class Script(BaseGetLLDPNeighbors[UbiquitiAirOSProfile]):
 
         return result
 
-    def execute_snmp(self) -> list[GetLLDPNeighbors]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result, neighbors = (
             {
                 "local_interface": "ath0",

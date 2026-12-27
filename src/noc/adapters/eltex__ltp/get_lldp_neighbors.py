@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -47,7 +48,7 @@ class Script(BaseGetLLDPNeighbors[EltexLTPProfile]):
 
     rx_detail = re.compile(r"^Port description:(?P<port_descr>.*)\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         with self.profile.switch(self):
             lldp = self.cli("show lldp neighbors")

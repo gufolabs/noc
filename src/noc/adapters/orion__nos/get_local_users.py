@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -19,7 +20,7 @@ class Script(BaseGetLocalUsers[OrionNOSProfile]):
 
     rx_line = re.compile(r"^\s*(?P<username>\S+)\s+(?P<privilege>\d+)\s+Local\s*$", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLocalUsersItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show user")):
             if match.group("privilege") == "15":

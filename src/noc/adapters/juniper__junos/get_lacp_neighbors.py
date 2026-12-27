@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -34,7 +35,7 @@ class Script(BaseGetLACPNeighbors[JuniperJUNOSProfile]):
         "partner_sysid": mib["IEEE8023-LAG-MIB::dot3adAggPortPartnerOperSystemID"],
     }
 
-    def execute_cli(self) -> list[GetLACPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         try:
             v = self.cli("show lacp interfaces")
         except self.CLISyntaxError as e:
@@ -88,7 +89,7 @@ class Script(BaseGetLACPNeighbors[JuniperJUNOSProfile]):
             )
         return res
 
-    def execute_snmp(self) -> list[GetLACPNeighbors]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         res = []
         port_actor_admin_keys = self.get_port_actor_admin_keys()
 

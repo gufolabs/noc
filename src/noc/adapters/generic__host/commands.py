@@ -8,6 +8,7 @@
 # Python modules
 import re
 from threading import Lock
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.commands import BaseCommands, Commands
@@ -30,10 +31,11 @@ class Script(BaseCommands[GenericHostProfile]):
     def execute(
         self,
         commands: list[str],
-        ignore_cli_errors: bool = False,
-        include_commands: bool = False,
-        config_mode: bool = False,
-        dry_run: bool = False,
+        ignore_cli_errors: bool | None = False,
+        include_commands: bool | None = False,
+        config_mode: bool | None = False,
+        dry_run: bool | None = False,
+        **kwargs: Any,
     ) -> Commands:
         if dry_run:
             self.logger.info("[%s][DRY_RUN] Execute commands: %s", config_mode, commands)
@@ -58,9 +60,9 @@ class Script(BaseCommands[GenericHostProfile]):
     def execute_commands(
         self,
         commands: list[str],
-        ignore_cli_errors: bool = False,
-        include_commands: bool = False,
-        dry_run: bool = False,
+        ignore_cli_errors: bool | None = False,
+        include_commands: bool | None = False,
+        dry_run: bool | None = False,
     ):
         """"""
         r = {"errors": False, "output": [], "details": []}

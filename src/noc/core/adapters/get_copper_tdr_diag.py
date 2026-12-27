@@ -110,4 +110,10 @@ class BaseGetCopperTDRDiag[Q: BaseProfile = BaseProfile](BaseScript[list[GetCopp
     def execute(self, *, interface: str | None = None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         return super().execute(interface=interface, **kwargs)
 
+    def execute_cli(
+        self, *, interface: str | None = None, **kwargs: Any
+    ) -> list[GetCopperTDRDiagItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetCopperTDRDiag

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -28,7 +29,7 @@ class Script(BaseGetVersion[DLinkDGS3100Profile]):
         r"Serial Number\s+:\s+(?P<serial>.+)\nSystem Name", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         s = self.cli("show switch", cached=True)
         match = self.ensure_search(self.rx_ver, s)
         r = {

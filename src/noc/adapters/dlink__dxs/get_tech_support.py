@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_tech_support import BaseGetTechSupport
 from noc.core.comp import smart_text
@@ -15,7 +18,7 @@ from .profile import DLinkDxSProfile
 class Script(BaseGetTechSupport[DLinkDxSProfile]):
     name = "DLink.DxS.get_tech_support"
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         try:
             c = self.cli("show tech_support")
         except self.CLISyntaxError as e:

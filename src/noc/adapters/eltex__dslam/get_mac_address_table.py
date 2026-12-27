@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -19,7 +20,9 @@ class Script(BaseGetMACAddressTable[EltexDSLAMProfile]):
 
     rx_mac = re.compile(r"(?P<mac>\S{17}) \[(?P<interface>.{4})\]")
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         try:
             cmd = self.cli("switch show mac table all")

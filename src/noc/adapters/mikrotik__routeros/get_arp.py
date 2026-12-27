@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 
@@ -17,7 +20,7 @@ class Script(BaseGetARP[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_arp"
     always_prefer = "S"
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         arp = []
         for n, f, r in self.cli_detail("/ip arp print detail without-paging"):
             if "mac-address" in r:

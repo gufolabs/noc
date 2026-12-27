@@ -8,6 +8,7 @@
 # python modules
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -21,7 +22,7 @@ class Script(BaseGetChassisID[AristaEOSProfile]):
 
     rx_mac = re.compile(r"System MAC address:\s+(?P<mac>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show version")
         match = self.ensure_search(self.rx_mac, v)
         mac = match.group("mac")

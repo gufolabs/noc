@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.login import BaseLogin, Login
 
@@ -19,7 +22,7 @@ class Script(BaseLogin[DLinkDIRProfile]):
     name = "DLink.DIR.login"
     requires = []
 
-    def execute(self) -> Login:
+    def execute(self, **kwargs: Any) -> Login:
         try:
             self.http.get("/")
             return {"result": True, "message": ""}

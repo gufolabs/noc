@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_sla_probes import BaseGetSLAProbes, GetSLAProbes
@@ -40,7 +41,7 @@ class Script(BaseGetSLAProbes[OneAccessTDREProfile]):
         "twampLightPort": "twamp",
     }
 
-    def execute(self) -> list[GetSLAProbes]:
+    def execute(self, **kwargs: Any) -> list[GetSLAProbes]:
         r = []
         self.cli('SELGRP "Edit Configuration"')
         c = self.cli("GET ip/router/qualityMonitor/destinations[]/", cached=True)

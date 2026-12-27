@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -25,7 +26,7 @@ class Script(BaseGetInventory[ZyxelDSLAMProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         match = self.ensure_search(self.rx_hw, self.cli("sys info show"))
         return [
             {

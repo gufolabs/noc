@@ -7,6 +7,9 @@
 
 # Python modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.snmp.render import render_bin
@@ -18,7 +21,7 @@ class Script(BaseGetPortchannel[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_portchannel"
     cache = True
 
-    def execute_snmp(self) -> list[GetPortchannelItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
 
         def hex2bin(ports):

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -259,7 +260,7 @@ class Script(BaseGetInterfaces[SKSSKSProfile]):
             interfaces.append(iface)
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         if self.is_sks_achtung:
             return self.get_sks_achtung()
         return self.get_sks()

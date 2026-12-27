@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.commands import BaseCommands, Commands
 
@@ -20,7 +23,7 @@ class Script(BaseCommands[GenericHostProfile]):
     name = "Generic.Host.configure"
     requires = []
 
-    def execute(self, commands, ignore_cli_errors=False) -> Commands:
+    def execute(self, commands, ignore_cli_errors=False, **kwargs: Any) -> Commands:
         def safe_cli(c):
             try:
                 return self.cli(c)

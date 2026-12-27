@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
@@ -16,7 +19,7 @@ from .profile import BewardBDProfile
 class Script(BaseGetInterfaces[BewardBDProfile]):
     name = "Beward.BD.get_interfaces"
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         res = self.http.get(
             "/cgi-bin/admin/param.cgi?action=list", json=False, cached=True, use_basic=True
         )

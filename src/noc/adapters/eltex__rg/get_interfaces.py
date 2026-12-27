@@ -8,6 +8,7 @@
 # Python modules
 from collections import defaultdict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -68,7 +69,7 @@ class Script(BaseGetInterfaces[EltexRGProfile]):
             if s:
                 s[name] = f(v)
 
-    def execute(self, interface=None) -> list[GetInterfaces]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         # v = self.scripts.get_interface_status_ex()
         index = self.scripts.get_ifindexes()
         # index = self.get_ifindexes()

@@ -8,6 +8,7 @@
 # Python modules
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[BDCOMxPONProfile]):
         "management": "management",
     }
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces = []
         v = self.cli("show interface")
         for match in self.rx_int.finditer(v):

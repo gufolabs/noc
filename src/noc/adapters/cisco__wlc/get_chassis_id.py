@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -29,7 +30,7 @@ class Script(BaseGetChassisID[CiscoWLCProfile]):
         base = match.group("id")
         return [{"first_chassis_mac": base, "last_chassis_mac": base}]
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         if self.is_platform_5508:
             return self.execute_wlc5508()
         raise self.NotSupportedError

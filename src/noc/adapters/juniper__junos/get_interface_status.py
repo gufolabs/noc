@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -21,7 +22,7 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSProfile]):
         r"^Physical interface: (?P<interface>\S+)\s*,\s+.+Physical link is\s+(?P<oper>Up|Down)"
     )
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
@@ -36,7 +37,7 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSProfile]):
             return r
         return []
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "show interfaces media | match interface:"
         for l in self.cli(cmd).splitlines():

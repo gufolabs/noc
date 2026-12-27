@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[HPProCurveProfile]):
 
     rx_mac = re.compile(r"([0-9a-f]{6}-[0-9a-f]{6})", re.IGNORECASE | re.MULTILINE | re.DOTALL)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("show management")
         match = self.ensure_search(self.rx_mac, v)
         mac = match.group(1)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -19,7 +20,7 @@ rx_line = re.compile(r"^username\s+(?P<username>\S+)(?:\s+.*privilege\s+(?P<priv
 class Script(BaseGetLocalUsers[Force10FTOSProfile]):
     name = "Force10.FTOS.get_local_users"
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show running-config | grep ^username")
         r = []
         for l in data.split("\n"):

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 
@@ -14,7 +17,7 @@ from .profile import SikluEHProfile
 class Script(BaseGetARP[SikluEHProfile]):
     name = "Siklu.EH.get_arp"
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         v = self.cli("show arp")
         r = []
         for l in v.splitlines():

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -19,7 +20,7 @@ class Script(BaseGetFQDN[ZyxelZyNOSProfile]):
 
     rx_hostname = re.compile(r"^System Name\s+:\s+(?P<hostname>\S+)$", re.MULTILINE)
 
-    def execute(self) -> str:
+    def execute(self, **kwargs: Any) -> str:
         fqdn = ""
         v = self.cli("show system-information")
         match = self.rx_hostname.search(v)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[ECISAMProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         match = self.rx_ver.search(self.cli("ver"))
         if not match:
             version = "None"

@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -17,7 +18,7 @@ from .profile import HP1905Profile
 class Script(BaseGetPortchannel[HP1905Profile]):
     name = "HP.1905.get_portchannel"
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

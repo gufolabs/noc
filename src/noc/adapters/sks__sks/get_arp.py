@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -27,7 +28,7 @@ class Script(BaseGetARP[SKSSKSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetARPItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         c = self.cli("show arp")
         for match in self.rx_line1.finditer(c):

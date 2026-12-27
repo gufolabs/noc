@@ -32,7 +32,7 @@ class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
         r"^(?P<interface>\S+)\s+(?P<role>\S+)\s*$", re.IGNORECASE | re.MULTILINE
     )  # TODO
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannels = self.scripts.get_portchannel()
         portchannel_members = []

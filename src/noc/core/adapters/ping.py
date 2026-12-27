@@ -98,4 +98,18 @@ class BasePing[Q: BaseProfile = BaseProfile](BaseScript[Ping, Q]):
             **kwargs,
         )
 
+    def execute_cli(
+        self,
+        *,
+        address: str | None = None,
+        count: int | None = None,
+        source_address: str | None = None,
+        size: int | None = None,
+        df: bool | None = None,
+        vrf: str | None = None,
+        **kwargs: Any,
+    ) -> Ping:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IPing

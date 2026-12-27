@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -24,7 +25,9 @@ class Script(BaseGetMACAddressTable[Alstec7200Profile]):
     rx_iface = re.compile(r"^(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+(?P<type>\S+)\s*\n", re.MULTILINE)
     rx_vlan = re.compile(r"^(?P<mac>\S+)\s+(?P<interface>\S+)\s+(?P<type>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac-addr-table"
         rx_line = self.rx_all
         if interface is not None:

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -85,7 +86,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
             if match.group("direction").lower() != "none"
         }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ospf_addresses = self.get_ospf_addresses()
         rip_addresses = self.get_rip_addresses()

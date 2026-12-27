@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
@@ -15,7 +18,7 @@ from .profile import DLinkDxSIndustrialCLIProfile
 class Script(BaseGetARP[DLinkDxSIndustrialCLIProfile]):
     name = "DLink.DxS_Industrial_CLI.get_arp"
 
-    def execute(self, interface=None) -> list[GetARPItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         cmd = "show arp"
         if interface is not None:
             cmd += f" interface {interface}"

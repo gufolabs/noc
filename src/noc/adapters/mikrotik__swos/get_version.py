@@ -7,6 +7,7 @@
 
 # Python modules
 import codecs
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -18,7 +19,7 @@ class Script(BaseGetVersion[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         sys_info = self.profile.parseBrokenJson(self.http.get("/sys.b", cached=True, eof_mark=b"}"))
         return {
             "vendor": "MikroTik",

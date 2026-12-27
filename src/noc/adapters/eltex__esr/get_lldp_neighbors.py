@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -53,7 +54,7 @@ class Script(BaseGetLLDPNeighbors[EltexESRProfile]):
         "local": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:  # 'Network | LLDP' always 'True'
             v = self.cli("show lldp neighbor")

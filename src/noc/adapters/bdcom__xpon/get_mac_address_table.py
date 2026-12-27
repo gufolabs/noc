@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mac import MAC
@@ -16,7 +19,9 @@ from .profile import BDCOMxPONProfile
 class Script(BaseGetMACAddressTable[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_mac_address_table"
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac address-table"
         if interface is not None:
             cmd += f" interface {interface}"

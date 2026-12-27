@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -20,7 +21,7 @@ class Script(BaseGetInterfaceStatus[_3ComSuperStack3Profile]):
 
     rx_line = re.compile(r"^(?P<interface>\d+\:\d+)\s+(?P<status>Active|Inactive)", re.MULTILINE)
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(TimeoutError):
                 r = []

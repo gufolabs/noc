@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -31,7 +32,7 @@ class Script(BaseGetInterfaces[RotekRTBSProfile]):
     rx_status = re.compile(r"(?P<status>UP|DOWN)", re.MULTILINE)
     rx_ra = re.compile(r"(?P<ra>ra\d)", re.MULTILINE)
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ss = {}
         # SNMP
@@ -125,7 +126,7 @@ class Script(BaseGetInterfaces[RotekRTBSProfile]):
                     interfaces.append(iface)
         return [{"interfaces": interfaces}]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ssid = {}
         # GO CLI

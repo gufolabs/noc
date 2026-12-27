@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[SupertelK2XProfile]):
     rx_serial = re.compile(r"^Serial number\s*:\s*(?P<serial>\S+)$", re.MULTILINE)
     rx_platform = re.compile(r"^System Object ID:\s+(?P<platform>\S+)$", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

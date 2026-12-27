@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -33,7 +34,7 @@ class Script(BaseGetInterfaces[_3ComSuperStack34500Profile]):
     rx_tagged2 = re.compile(r"^\s*Tagged(?:\s+VLAN ID ): (?P<tagged>.+)\s*\n", re.MULTILINE)
     rx_ip = re.compile(r"^\s*Internet Address is (?P<ip>\S+) Primary\s*\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ifaces = self.cli("display interface", cached=True)
         for i in ifaces.split("\n\n"):

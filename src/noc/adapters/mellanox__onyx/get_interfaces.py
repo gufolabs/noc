@@ -74,7 +74,7 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         vrfs: list[dict[str, Any]] = [
             {
                 "forwarding_instance": "default",

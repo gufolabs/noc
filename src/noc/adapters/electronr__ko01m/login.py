@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.login import BaseLogin, Login
 
@@ -19,5 +22,5 @@ class Script(BaseLogin[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.login"
     requires = []
 
-    def execute(self) -> Login:
+    def execute(self, **kwargs: Any) -> Login:
         return {"result": True, "message": ""}

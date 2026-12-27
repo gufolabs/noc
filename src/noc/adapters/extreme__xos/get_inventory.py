@@ -9,6 +9,7 @@
 import datetime as dt
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -188,7 +189,7 @@ class Script(BaseGetInventory[ExtremeXOSProfile]):
             return "PSU"
         return r
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         v = self.cli("show version", cached=True)
         slots = self.get_slot()

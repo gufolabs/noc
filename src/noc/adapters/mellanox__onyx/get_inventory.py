@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -30,7 +31,7 @@ class Script(BaseGetInventory[MellanoxOnyxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [
             {

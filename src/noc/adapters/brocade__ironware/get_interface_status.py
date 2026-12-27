@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -18,7 +19,7 @@ class Script(BaseGetInterfaceStatus[BrocadeIronWareProfile]):
     name = "Brocade.IronWare.get_interface_status"
     rx_interface_status = re.compile(r"^(?P<interface>\S+)\s+(?P<status>\S+).+$", re.IGNORECASE)
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
         for i, n, s in self.snmp.join(["1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"]):
@@ -26,7 +27,7 @@ class Script(BaseGetInterfaceStatus[BrocadeIronWareProfile]):
             r.append({"interface": n, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         if interface:
             cmd = f"show interface brief | include ^{interface}"

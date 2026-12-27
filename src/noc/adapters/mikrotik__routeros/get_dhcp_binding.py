@@ -7,6 +7,7 @@
 
 # Python modules
 import datetime as dt
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -17,7 +18,7 @@ from .profile import MikroTikRouterOSProfile
 class Script(BaseGetDHCPBinding[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_dhcp_binding"
 
-    def execute(self) -> list[GetDHCPBindingItem]:
+    def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         r = []
         now = dt.datetime.now()
         for n, f, v in self.cli_detail("/ip dhcp-server lease print detail without-paging"):

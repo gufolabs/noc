@@ -71,4 +71,16 @@ class BaseGetInterfaceStatusEx[Q: BaseProfile = BaseProfile](
     ) -> list[GetInterfaceStatusEx]:
         return super().execute(interfaces=interfaces, **kwargs)
 
+    def execute_cli(
+        self, *, interfaces: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetInterfaceStatusEx]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(
+        self, *, interfaces: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetInterfaceStatusEx]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetInterfaceStatusEx

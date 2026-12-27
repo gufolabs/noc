@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -21,7 +22,7 @@ class Script(BaseGetFQDN[ExtremeXOSProfile]):
 
     always_prefer = "S"
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show switch | include SysName")
         fqdn = []
         match = self.rx_hostname.search(v)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -21,7 +22,7 @@ class Script(BaseGetChassisID[DCNDCWSProfile]):
     rx_first = re.compile(r"^\s*CPU\s+MAC\s+(?P<fmac>\S+)\n", re.MULTILINE)
     rx_last = re.compile(r"^\s*VLAN\s+MAC\s+(?P<lmac>\S+)\n", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         ver = self.cli("show version", cached=True)
         fmatch = self.ensure_search(self.rx_first, ver)
         lmatch = self.ensure_search(self.rx_last, ver)

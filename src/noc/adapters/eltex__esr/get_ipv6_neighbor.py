@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
 from noc.core.text import parse_table
@@ -24,7 +27,7 @@ class Script(BaseGetIPv6Neighbor[EltexESRProfile]):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         r = []
         c = self.cli("show ipv6 neighbors", cached=True)
         for ifname, ip, mac, state, age in parse_table(c):

@@ -53,4 +53,12 @@ class BaseGetSwitchport[Q: BaseProfile = BaseProfile](BaseScript[list[GetSwitchp
     def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetSwitchportItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetSwitchportItem]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetSwitchport

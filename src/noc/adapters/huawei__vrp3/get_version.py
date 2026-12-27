@@ -24,7 +24,7 @@ class Script(BaseGetVersion[HuaweiVRP3Profile]):
     rx_5103_old = re.compile(r"\s+MA5100(?P<version>\S+)\sRELEASE SOFTWARE")
     rx_bios = re.compile(r"\s+BIOS Version is\s+(?P<bios>\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version")
         try:
             match = self.ensure_search(self.rx_ver, v)

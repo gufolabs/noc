@@ -9,6 +9,7 @@
 import re
 from contextlib import suppress
 from datetime import datetime
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -98,7 +99,7 @@ class Script(BaseGetInventory[EdgeCoreESProfile]):
                 )
         return r
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         # Chassis info
         p = self.scripts.get_version()

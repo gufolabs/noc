@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -24,7 +25,7 @@ class Script(BaseGetChassisID[Alstec5440Profile]):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("brctl showmacs br0", cached=True)
         macs = sorted(self.rx_mac.findall(v))
         return [

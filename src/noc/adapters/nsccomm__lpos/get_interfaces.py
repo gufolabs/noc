@@ -42,7 +42,7 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         if self.is_sprinter:
             raise NotImplementedError

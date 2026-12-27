@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -171,7 +172,7 @@ class Script(BaseGetVersion[RaisecomROSProfile]):
         return match.groupdict()
 
     # NPK Rotek some Chinese vendor
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         vendor = "Raisecom"
         if self.rx_ver_rotek.search(v):

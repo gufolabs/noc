@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -266,7 +267,7 @@ class Script(BaseGetSpanningTree[SupertelK2XProfile]):
             I["interfaces"] = interfaces[I["id"]]
         return r
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         v = self.cli("show spanning-tree")
         if "Spanning tree enabled mode STP" in v:
             return self.process_pvst(v, proto="STP", sep="###### STP ")

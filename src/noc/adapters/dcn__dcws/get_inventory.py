@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
@@ -14,7 +17,7 @@ from .profile import DCNDCWSProfile
 class Script(BaseGetInventory[DCNDCWSProfile]):
     name = "DCN.DCWS.get_inventory"
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         return [
             {

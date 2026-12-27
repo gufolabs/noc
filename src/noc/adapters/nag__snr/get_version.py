@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -47,7 +48,7 @@ class Script(BaseGetVersion[NAGSNRProfile]):
     rx_ver_snmp_ioss_v2 = re.compile(r"Version (?P<version>\S+)\s+Build(?P<build>\d+)")
     rx_serial_snmp_ioss_v2 = re.compile(r"Serial num:(?P<serial>\S+)\s*,\s*ID num:\d+")
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         match = self.rx_ver_snmp.search(v)
         if match:
@@ -108,7 +109,7 @@ class Script(BaseGetVersion[NAGSNRProfile]):
         #         "version": "unknown",  # I do not know right OID
         #     }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if not match:

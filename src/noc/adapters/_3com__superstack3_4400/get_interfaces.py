@@ -32,7 +32,7 @@ class Script(BaseGetInterfaces[_3ComSuperStack34400Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ports = []
         gstp = self.has_capability("Network | STP")

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -100,7 +101,7 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show ip subnet")
         match = self.rx_ip.search(v)

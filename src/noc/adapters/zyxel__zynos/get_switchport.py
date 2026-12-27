@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -34,7 +35,7 @@ class Script(BaseGetSwitchport[ZyxelZyNOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         portchannels = self.scripts.get_portchannel()

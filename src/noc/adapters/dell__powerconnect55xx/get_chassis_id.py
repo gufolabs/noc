@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -19,7 +20,7 @@ class Script(BaseGetChassisID[DellPowerconnect55xxProfile]):
     cache = True
     rx_mac = re.compile(r"System MAC Address:\s+(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         match = self.ensure_search(self.rx_mac, self.cli("show system unit 1", cached=True))
         mac = match.group("id")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

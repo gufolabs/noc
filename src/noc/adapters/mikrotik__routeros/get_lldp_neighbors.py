@@ -8,6 +8,9 @@
 # NOC Modules
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
@@ -39,7 +42,7 @@ class Script(BaseGetLLDPNeighbors[MikroTikRouterOSProfile]):
             r[port] = li
         return r
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         res = []
         interfaces = []
         for n, f, r in self.cli_detail('/interface print detail without-paging where type="ether"'):

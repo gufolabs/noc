@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dot11_associations import (
@@ -25,7 +26,7 @@ rx_mac = re.compile(
 class Script(BaseGetDot11Associations[ZTEZXDSL531Profile]):
     name = "ZTE.ZXDSL531.get_dot11_associations"
 
-    def execute(self) -> list[GetDot11AssociationsItem]:
+    def execute(self, **kwargs: Any) -> list[GetDot11AssociationsItem]:
         if self.access_profile.scheme == self.TELNET:
             v = self.cli("wlctl authe_sta_list")
         elif self.access_profile.scheme == self.HTTP:

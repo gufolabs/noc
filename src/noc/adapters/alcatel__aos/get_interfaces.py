@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -97,7 +98,7 @@ class Script(BaseGetInterfaces[AlcatelAOSProfile]):
     )
     rx_udld = re.compile(r"\n\s+(?P<port>.\S+\d+)\s+enabled\s+\S+", re.IGNORECASE)
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         try:
             c = self.cli("show ip protocols")
         except self.CLISyntaxError:

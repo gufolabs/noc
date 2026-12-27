@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,7 +21,7 @@ class Script(BaseGetVlans[IskratelMBANProfile]):
 
     rx_vlan = re.compile(r"^\s+(?P<id>\d+)\s+(?P<name>.+)?\s+\d+\s*\n", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan", cached=True)
         for match in self.rx_vlan.finditer(c):

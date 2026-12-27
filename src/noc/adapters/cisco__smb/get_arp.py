@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -26,7 +27,7 @@ class Script(BaseGetARP[CiscoSMBProfile]):
         r"(?P<mac>\S+)\s+(?P<status>\S+)\s*$"
     )
 
-    def execute_cli(self, vrf=None) -> list[GetARPItem]:
+    def execute_cli(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         if vrf:
             # only one vrf supported
             raise self.NotSupportedError

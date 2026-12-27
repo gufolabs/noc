@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -19,7 +20,7 @@ rx_portchannel_member = re.compile(r"^(\S+\s+\S+)\s+\((Port-channel\s+\d+)\)")
 class Script(BaseGetSwitchport[Force10FTOSProfile]):
     name = "Force10.FTOS.get_switchport"
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         port_channel_members = {}  # portchannel -> [interfaces]
         interface_status = {}  # Interface -> stauts

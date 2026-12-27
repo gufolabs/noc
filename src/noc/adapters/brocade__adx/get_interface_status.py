@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -20,7 +21,7 @@ class Script(BaseGetInterfaceStatus[BrocadeADXProfile]):
 
     rx_interface_status = re.compile(r"^(?P<interface>\S+)\s+(?P<status>\S+).+$")
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         if self.snmp and self.access_profile.snmp_ro:
             with suppress(TimeoutError):
                 r = []

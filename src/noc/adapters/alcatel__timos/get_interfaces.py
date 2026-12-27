@@ -571,7 +571,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
 
         return fi
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         fi = self.get_forwarding_instance()
         result = list(fi)
         fi = self.get_managment_router()

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -31,7 +32,7 @@ class Script(BaseGetInterfaces[ArubaArubaOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, interface=None) -> list[GetInterfaces]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         v = self.cli("show interface")

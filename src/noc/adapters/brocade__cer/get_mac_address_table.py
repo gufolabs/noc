@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -33,7 +34,9 @@ class Script(BaseGetMACAddressTable[BrocadeCERProfile]):
                 r.append([ln[0], ln[1], ln[3]])
         return r
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         if vlan:
             vlans = [vlan]
         else:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -19,7 +20,7 @@ class Script(BaseGetVersion[SumavisionEMRProfile]):
 
     rx_ver = re.compile(r"VID_WEB_VER = \"(?P<ver>.*?)\"", re.DOTALL | re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         data = self.http.get("/en/version_info.asp", use_basic=True)
         match = self.rx_ver.search(data)
         if not match:

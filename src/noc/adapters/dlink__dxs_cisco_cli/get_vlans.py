@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -18,7 +19,7 @@ class Script(BaseGetVlans[DLinkDxSCiscoCLIProfile]):
     name = "DLink.DxS_Cisco_CLI.get_vlans"
     rx_vlan_line = re.compile(r"^(?P<vlan_id>\s{1,3}\d{1,4})\s+(?P<name>\S+)\s", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan_line.finditer(self.cli("show vlan")):
             vlanid = int(match.group("vlan_id"))

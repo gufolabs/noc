@@ -56,7 +56,7 @@ class Script(BaseGetInterfaces[GWDGFAProfile]):
         r"^\*(?P<mac>\S+)\s+(?P<vlan>\S+)\s+(?P<port>CPU)\s+Static\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface ethernet")
         for match in self.rx_iface.finditer(v):

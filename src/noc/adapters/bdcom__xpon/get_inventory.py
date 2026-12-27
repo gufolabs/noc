@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -50,7 +51,7 @@ class Script(BaseGetInventory[BDCOMxPONProfile]):
             "10000BASE-FX-LR": "10000",
         }.get(rate, "0")
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         # Chassis info
         p = self.scripts.get_version()

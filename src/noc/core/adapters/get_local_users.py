@@ -48,4 +48,8 @@ class BaseGetLocalUsers[Q: BaseProfile = BaseProfile](BaseScript[list[GetLocalUs
     def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetLocalUsersItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetLocalUsers

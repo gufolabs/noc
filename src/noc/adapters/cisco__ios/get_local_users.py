@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -18,7 +19,7 @@ class Script(BaseGetLocalUsers[CiscoIOSProfile]):
     name = "Cisco.IOS.get_local_users"
     rx_line = re.compile(r"^username\s+(?P<username>\S+)(?:\s+.*privilege\s+(?P<privilege>\d+))?")
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show running-config | include ^username")
         r = []
         for l in data.split("\n"):

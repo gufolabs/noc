@@ -8,6 +8,7 @@
 # Python modules
 import codecs
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -103,7 +104,7 @@ class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
                 del pri["remote_system_name"]
             return pri
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show system lldp neighbor")
@@ -172,7 +173,7 @@ class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
             raise NotImplementedError
         return r
 
-    def execute_snmp(self) -> list[GetLLDPNeighbors]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         neighb = (
             "remote_chassis_id_subtype",
             "remote_chassis_id",

@@ -27,7 +27,7 @@ class Script(BaseGetInterfaces[Alstec5440Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         for match in self.rx_iface.finditer(self.cli("ifconfig")):
             ifname = match.group("ifname")

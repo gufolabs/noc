@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[_3Com4500Profile]):
     rx_platform = re.compile(r"^Switch (?P<platform>\S+ \S+) Software Version", re.MULTILINE)
     rx_serial = re.compile(r"^.*Product serial number:\s+(?P<serial>\S+)$", re.MULTILINE)
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         plat = self.cli("display version", cached=True)
         version = self.ensure_search(self.rx_version_3Com, plat)
         platform = self.ensure_search(self.rx_platform, plat)

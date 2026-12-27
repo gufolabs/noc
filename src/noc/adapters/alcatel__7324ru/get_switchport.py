@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -27,7 +28,7 @@ class Script(BaseGetSwitchport[Alcatel7324RUProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         tagged = defaultdict(list)
         # untagged = defaultdict(list)
         va = self.cli("adsl pvc show")

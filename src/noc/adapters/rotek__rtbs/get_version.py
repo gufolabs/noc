@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -20,7 +21,7 @@ class Script(BaseGetVersion[RotekRTBSProfile]):
     reuse_cli_session = False
     keep_cli_session = False
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

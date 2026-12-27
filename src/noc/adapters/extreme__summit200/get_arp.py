@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,5 +22,5 @@ class Script(BaseGetARP[ExtremeSummit200Profile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         return self.cli("show iparp", list_re=self.rx_line)

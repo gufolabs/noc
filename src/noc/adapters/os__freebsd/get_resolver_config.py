@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_resolver_config import BaseGetResolverConfig, GetResolverConfig
@@ -20,7 +21,7 @@ class Script(BaseGetResolverConfig[OSFreeBSDProfile]):
     rx_search = re.compile(r"^\s*search\s+(?P<search>.+)")
     rx_nameserver = re.compile(r"^\s*nameserver\s+(?P<server>\S+)")
 
-    def execute(self) -> GetResolverConfig:
+    def execute(self, **kwargs: Any) -> GetResolverConfig:
         try:
             s = self.cli("cat /etc/resolv.conf")
         except self.CLISyntaxError as e:

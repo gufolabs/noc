@@ -48,7 +48,7 @@ class Script(BaseGetInterfaces[BDCOMIOSProfile]):
         "PortAggregator": "aggregated",
     }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         c = self.cli("show interface")
         for match in self.rx_iface.finditer(c):

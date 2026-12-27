@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -198,7 +199,7 @@ class Script(BaseGetSpanningTree[ZyxelZyNOSProfile]):
             ],
         }
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         cmd = self.cli("show mstp", cached=True)
         if "MSTP Disabled" not in cmd:
             r = self.process_mstp()

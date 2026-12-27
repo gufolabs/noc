@@ -58,4 +58,16 @@ class BaseGetCPEStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPEStatu
     ) -> list[GetCPEStatus]:
         return super().execute(cpes=cpes, **kwargs)
 
+    def execute_cli(
+        self, *, cpes: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetCPEStatus]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(
+        self, *, cpes: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetCPEStatus]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetCPEStatus

@@ -37,7 +37,7 @@ class Script(BaseGetInterfaces[SikluEHProfile]):
             r[match.group("key")] = match.group("value").strip()
         return name, r
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         v = self.cli("show eth all")
         ifaces: list[dict[str, Any]] = []
         for section in v.split("\n\n"):

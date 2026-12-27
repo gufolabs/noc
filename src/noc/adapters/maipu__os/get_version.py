@@ -12,6 +12,7 @@ Maipu NSS3530-30TXF(V1)
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -43,7 +44,7 @@ class Script(BaseGetVersion[MaipuOSProfile]):
         re.IGNORECASE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         regexp = self.find_re([self.rx_ver1, self.rx_ver2], v)
 

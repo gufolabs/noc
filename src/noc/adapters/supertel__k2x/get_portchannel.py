@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -28,7 +29,7 @@ class Script(BaseGetPortchannel[SupertelK2XProfile]):
 
     rx_lacp = re.compile(r"^\s+MAC Address:", re.MULTILINE)
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         """
         # Try SNMP first

@@ -8,6 +8,7 @@
 # python module
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -48,7 +49,7 @@ class Script(BaseGetInterfaces[ECISAMProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         self.cli("IFSHOW ?")
         cmd = self.cli("IFSHOW")
         interfaces = []

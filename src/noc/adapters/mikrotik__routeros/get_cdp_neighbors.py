@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
 
@@ -14,7 +17,7 @@ from .profile import MikroTikRouterOSProfile
 class Script(BaseGetCDPNeighbors[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_cdp_neighbors"
 
-    def execute(self) -> GetCDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         interfaces = []
         for n, f, r in self.cli_detail('/interface print detail without-paging where type="ether"'):

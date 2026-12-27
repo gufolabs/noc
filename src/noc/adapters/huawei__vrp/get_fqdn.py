@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -24,7 +25,7 @@ class Script(BaseGetFQDN[HuaweiVRPProfile]):
     rx_hostname_lldp = re.compile(r"^\s*System name\s+:\s*(?P<hostname>\S+)", re.MULTILINE)
     rx_domain_name = re.compile(r"^ip domain[ \-]name\s+(?P<domain>\S+)", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         if self.has_capability("Network | LLDP"):
             with suppress(self.CLISyntaxError):
                 v2 = self.cli("display lldp local | include System name")

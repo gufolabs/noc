@@ -29,4 +29,12 @@ class BaseGetFQDN[Q: BaseProfile = BaseProfile](BaseScript[str, Q]):
     def execute(self, **kwargs: Any) -> str:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> str:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> str:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetFQDN

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_uptime import BaseGetUptime
@@ -21,7 +22,7 @@ class Script(BaseGetUptime[OSFreeBSDProfile]):
     rx_uptime2 = re.compile(r"up (?P<m>\d+) mins, \d+ user")
     rx_uptime3 = re.compile(r"up (?P<d>\d+) days, (?P<h>\d+):(?P<m>\d+), \d+ user")
 
-    def execute_cli(self) -> float | None:
+    def execute_cli(self, **kwargs: Any) -> float | None:
         secs = mins = hours = days = 0
         c = self.cli("uptime")
         match = self.rx_uptime1.search(c)

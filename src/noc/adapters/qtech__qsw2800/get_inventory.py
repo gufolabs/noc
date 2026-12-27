@@ -9,6 +9,7 @@
 import re
 from contextlib import suppress
 from datetime import datetime
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -65,7 +66,7 @@ class Script(BaseGetInventory[QtechQSW2800Profile]):
                 trans_data.append(data)
         return trans_data
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = {"type": "CHASSIS", "number": "1", "vendor": "QTECH"}
         v = self.scripts.get_version()
         if "platform" not in v:

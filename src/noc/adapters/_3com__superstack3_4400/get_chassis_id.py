@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,6 +18,6 @@ class Script(BaseGetChassisID[_3ComSuperStack34400Profile]):
     name = "3Com.SuperStack3_4400.get_chassis_id"
     cache = True
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.profile.get_hardware(self)
         return {"first_chassis_mac": v["mac"], "last_chassis_mac": v["mac"]}

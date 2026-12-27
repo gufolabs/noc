@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -22,7 +23,7 @@ class Script(BaseGetChassisID[QtechQSW2800Profile]):
     rx_mac = re.compile(r"^\s*\S+\s+MAC\s+(?P<mac>\S+)$", re.MULTILINE | re.IGNORECASE)
     rx_mac_old = re.compile(r"^\d+\s+(?P<mac>\S+)\s+\S+\s+\S+\s+CPU$", re.MULTILINE | re.IGNORECASE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         macs = []
         if self.is_support_mac_version:
             cmd = self.cli("show version", cached=True)

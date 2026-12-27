@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -34,7 +35,7 @@ class Script(BaseGetVersion[CiscoSMBProfile]):
         r"^PID:\s*(?P<pid>\S+)\s+VID:\s*\S+\s+SN:\s*(?P<sn>\S+)\s*$", re.MULTILINE
     )
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         s = self.cli("show system", cached=True)
         pmatch = self.ensure_search(self.rx_platform, s)
         v = self.cli("show version", cached=True)

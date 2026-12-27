@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -21,7 +22,7 @@ class Script(BaseGetLocalUsers[_3Com4500Profile]):
     rx_status = re.compile(r"^\s+State:\s+(?P<status>\S+)")
     rx_priv = re.compile(r"^\s+User Privilege:\s+(?P<privilege>\d+)$")
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("display local-user")
         r = []
         data = data.split("\n")

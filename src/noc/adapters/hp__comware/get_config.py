@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 
@@ -19,7 +22,7 @@ class Script(BaseGetConfig[HPComwareProfile]):
             return False
         return self.reuse_cli_session
 
-    def execute_cli(self, policy="r") -> list[GetConfigItem] | str:
+    def execute_cli(self, policy="r", **kwargs: Any) -> list[GetConfigItem] | str:
         assert policy in ("r", "s")
         self.cli("undo terminal monitor")
         config = self.cli("display current-configuration")

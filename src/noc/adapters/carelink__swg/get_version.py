@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -20,7 +21,7 @@ class Script(BaseGetVersion[CarelinkSWGProfile]):
 
     rx_ver = re.compile(r"Software Version: (?P<platform>\S+) Ver:(?P<version>\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         match = self.ensure_search(self.rx_ver, self.cli("show system", cached=True))
         return {
             "vendor": "Carelink",

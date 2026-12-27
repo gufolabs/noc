@@ -124,7 +124,7 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
     def fixtag(self, ns, tag, nsmap):
         return "{" + nsmap[ns] + "}" + tag
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         switchports = {}  # interface -> (untagged, tagged)
         vlans = None

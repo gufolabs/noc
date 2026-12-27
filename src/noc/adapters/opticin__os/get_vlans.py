@@ -8,6 +8,7 @@
 # Python modules
 import operator
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -25,7 +26,7 @@ class Script(BaseGetVlans[OpticinOSProfile]):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_snmp(self) -> list[GetVlansItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetVlansItem]:
         oids = {}
         # Get OID -> VLAN ID mapping
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.2.1.3", bulk=True):  # dot1qVlanFdbId
@@ -39,7 +40,7 @@ class Script(BaseGetVlans[OpticinOSProfile]):
             result.append({"vlan_id": int(oids[o]), "name": v.strip().rstrip("\x00")})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         return [
             {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}

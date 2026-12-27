@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
@@ -33,7 +36,7 @@ class Script(BaseGetInterfaces[RotekBTProfile]):
             ]
         raise NotImplementedError
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         try:
             ifindex = self.snmp.get("1.3.6.1.2.1.2.2.1.1.1")
             name = self.snmp.get(mib["IF-MIB::ifDescr", ifindex])

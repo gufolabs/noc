@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
 
@@ -23,7 +26,7 @@ class Script(BaseGetIPv6Neighbor[MikroTikRouterOSProfile]):
         "probe": "probe",
     }
 
-    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         try:
             v = self.cli_detail("/ipv6 neighbor print detail without-paging")
         except self.CLISyntaxError:

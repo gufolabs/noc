@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
 from noc.core.comp import smart_text
@@ -15,7 +18,7 @@ from .profile import Alstec24xxProfile
 class Script(BaseGetFQDN[Alstec24xxProfile]):
     name = "Alstec.24xx.get_fqdn"
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         # Getting pattern prompt
         self.cli("")
         v = self.get_cli_stream()

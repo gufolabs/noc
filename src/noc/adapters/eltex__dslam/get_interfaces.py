@@ -37,7 +37,7 @@ class Script(BaseGetInterfaces[EltexDSLAMProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         try:
             cmd = self.cli("switch show port state")

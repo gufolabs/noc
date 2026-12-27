@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
@@ -16,7 +19,7 @@ class Script(BaseGetInterfaces[DahuaDHProfile]):
     name = "Dahua.DH.get_interfaces"
     cache = True
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         res = self.http.get("/cgi-bin/configManager.cgi?action=getConfig&name=Network")
         # "getInterfaces"
         r = []

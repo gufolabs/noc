@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -45,7 +46,7 @@ class Script(BaseGetInterfaces[ExtremeXOSProfile]):
         r"^Secondary\s+IPs(\s+)?:\s+(?P<address>.+?)IPv6", re.MULTILINE | re.DOTALL
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
         portchannel_members = {}  # member -> (portchannel, type)
         portchan_masters = {}

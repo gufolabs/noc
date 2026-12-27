@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[AlcatelTIMOSProfile]):
 
     rx_id = re.compile(r"^\s*Base MAC address\s*:\s*(?P<id>\S+)\n", re.IGNORECASE | re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         r = []
         v = self.cli("show chassis")
         match = self.ensure_search(self.rx_id, v)

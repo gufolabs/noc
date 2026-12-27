@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -24,7 +25,7 @@ class Script(BaseGetVlans[HuaweiMA5300Profile]):
         r"Now, the following vlan exist\(s\):\s*\n\s*(?P<vlans>.+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         match = self.ensure_search(self.rx_vlan, self.cli("show vlan\n\n", cached=True))
         vlans = match.group("vlans").strip().replace("(default)", "")

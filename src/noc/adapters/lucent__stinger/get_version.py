@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[LucentStingerProfile]):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         r = {}
         v = self.cli("version")
         match = self.rx_ver.match(v)

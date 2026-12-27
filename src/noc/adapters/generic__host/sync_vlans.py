@@ -3,6 +3,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.sync_vlans import BaseSyncVlans, SyncVlans
 
@@ -13,7 +16,7 @@ class Script(BaseSyncVlans[GenericHostProfile]):
     name = "Generic.Host.sync_vlans"
     requires = ["get_vlans", "add_vlan", "remove_vlan"]
 
-    def execute(self, vlans, tagged_ports) -> SyncVlans:
+    def execute(self, vlans, tagged_ports=None, **kwargs: Any) -> SyncVlans:
         v_map = {}
         for v in vlans:
             v_map[v["vlan_id"]] = v["name"]

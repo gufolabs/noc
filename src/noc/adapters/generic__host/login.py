@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.login import BaseLogin, Login
 from noc.core.error import NOCError
@@ -20,7 +23,7 @@ class Script(BaseLogin[GenericHostProfile]):
     name = "Generic.Host.login"
     requires = []
 
-    def execute(self) -> Login:
+    def execute(self, **kwargs: Any) -> Login:
         try:
             self.cli("")
             return {"result": True, "message": ""}

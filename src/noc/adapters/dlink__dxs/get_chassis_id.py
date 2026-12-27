@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -33,7 +34,7 @@ class Script(BaseGetChassisID[DLinkDxSProfile]):
 
     SNMP_GETNEXT_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress"]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         match = self.ensure_search(self.rx_mac, self.scripts.get_switch())
         mac = match.group("id")
         # Found on DES-1210-10/ME/B2 version 10.05.B030

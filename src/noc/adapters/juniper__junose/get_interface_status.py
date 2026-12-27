@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -19,7 +20,7 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
 
     rx_interface_status = re.compile(r"(?P<interface>\S+)\s+is\s+(?P<status>Up|Down)")
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus
@@ -34,7 +35,7 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
             return r
         return []
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         v = self.profile.get_interfaces_list(self)
         if interface:

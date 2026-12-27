@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[ZTEZXA10Profile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         try:
             s = self.cli("show lacp internal")

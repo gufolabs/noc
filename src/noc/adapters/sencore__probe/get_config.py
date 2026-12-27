@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 
@@ -16,7 +19,7 @@ class Script(BaseGetConfig[SencoreProbeProfile]):
 
     suffixes = ["/probe/status", "/probe/generaldata?&&", "/probe/etrdata?&&"]
 
-    def execute(self) -> list[GetConfigItem] | str:
+    def execute(self, **kwargs: Any) -> list[GetConfigItem] | str:
         result = ['<?xml version="1.0"?>\n<Root>']
 
         for suffix in self.suffixes:

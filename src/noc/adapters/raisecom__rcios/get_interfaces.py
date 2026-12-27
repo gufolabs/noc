@@ -40,7 +40,7 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
     )
     rx_trunk = re.compile(r"switchport trunk permit vlan (?P<vlan_id>\d+)")
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         conf_interfaces = {}
         interfaces = []
         v = self.cli("show running-config interface", cached=True)

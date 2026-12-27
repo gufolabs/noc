@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_uptime import BaseGetUptime
 
@@ -19,7 +22,7 @@ class Script(BaseGetUptime[IREPolusHorizonProfile]):
     name = "IRE-Polus.Horizon.get_uptime"
     requires = []
 
-    def execute(self) -> float | None:
+    def execute(self, **kwargs: Any) -> float | None:
         crate, cu_slot = self.profile.get_cu_slot(self)
         v = self.http.get(
             f"/api/devices/params?crateId={crate}&slotNumber={cu_slot}&names=Time&fields=name,value,description",

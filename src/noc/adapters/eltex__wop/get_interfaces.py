@@ -226,8 +226,10 @@ class Script(BaseGetInterfaces[EltexWOPProfile]):
             }
         return list(interfaces.values())
 
-    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces] | None:
         r = super().execute_snmp()
+        if r is None:
+            return r
         ri = self.get_radio_config_snmp()
         r[0]["interfaces"] += ri
 

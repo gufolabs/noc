@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[MellanoxOnyxProfile]):
     )
     rx_version = re.compile(r"^Product release:\s+(?P<version>\S+)", re.MULTILINE)
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show inventory", cached=True)
         match = self.ensure_search(self.rx_platform, v)
         r = {

@@ -242,7 +242,7 @@ class Script(BaseGetInterfaces[DLinkDxSProfile]):
             return key, obj, s[match.end() :]
         return None
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         if self.is_dgs_1100:
             print("This platform has ugly CLI support, passing")
             return []

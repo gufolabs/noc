@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -32,7 +33,7 @@ class Script(BaseGetLACPNeighbors[EltexMA4000Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetLACPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         r = []
         for cg in range(1, 9):
             c = self.cli(f"show channel-group lacp {cg}")

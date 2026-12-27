@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -29,7 +30,7 @@ class Script(BaseGetInterfaces[HP1905Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)

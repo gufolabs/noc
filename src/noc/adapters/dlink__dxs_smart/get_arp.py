@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,7 +30,7 @@ class Script(BaseGetARP[DLinkDxSSmartProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         if self.has_snmp():
             with suppress(TimeoutError):

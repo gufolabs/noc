@@ -62,4 +62,8 @@ class BaseGetHuaweiNDPNeighbors[Q: BaseProfile = BaseProfile](
     def execute(self, **kwargs: Any) -> list[GetHuaweiNDPNeighbors]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetHuaweiNDPNeighbors]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetHuaweiNDPNeighbors

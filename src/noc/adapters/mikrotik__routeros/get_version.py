@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -30,7 +31,7 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
     rx_boot = re.compile(r"^\s+current-firmware: (?P<q>\"?)(?P<boot>\S+?)(?P=q)\s*\n", re.MULTILINE)
     rx_platform_snmp = re.compile(r"RouterOS\s+(?P<platform>.*)")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("/system resource print")
         version = self.ensure_search(self.rx_ver, v).group("version")
         if " " in version:
@@ -55,7 +56,7 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
                 r["attributes"]["Arch"] = arch
         return r
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         try:
             p = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         except (TimeoutError, SNMPError) as e:

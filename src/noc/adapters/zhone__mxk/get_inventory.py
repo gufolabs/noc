@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -28,7 +29,7 @@ class Script(BaseGetInventory[ZhoneMXKProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         r = [{"type": "CHASSIS", "vendor": "ZHONE", "part_no": v["platform"]}]
         for i in ["SHELFME", "BACKPLANE", "FANTRAY"]:

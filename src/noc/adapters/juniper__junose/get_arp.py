@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,5 +24,5 @@ class Script(BaseGetARP[JuniperJUNOSeProfile]):
         r"(?P<interface>\S+)"
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         return self.cli("show arp", list_re=self.rx_line)

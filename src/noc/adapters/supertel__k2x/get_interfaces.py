@@ -44,7 +44,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
         "v": "SVI",  # Vlan interface
     }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         switchports = {}  # interface -> (untagged, tagged)
         for sp in self.scripts.get_switchport():

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -30,7 +31,7 @@ class Script(BaseGetVersion[CDataxPONProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         p = self.cli("show device", cached=True)
         match = self.rx_platf.search(p)
         v = self.cli("show version", cached=True)

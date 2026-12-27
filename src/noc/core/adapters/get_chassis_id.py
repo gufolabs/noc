@@ -52,4 +52,12 @@ class BaseGetChassisID[Q: BaseProfile = BaseProfile](BaseScript[list[GetChassisI
     def execute(self, **kwargs: Any) -> list[GetChassisID]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetChassisID]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetChassisID]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetChassisID

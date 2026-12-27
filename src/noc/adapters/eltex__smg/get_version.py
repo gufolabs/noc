@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -15,7 +18,7 @@ class Script(BaseGetVersion[EltexSMGProfile]):
     name = "Eltex.SMG.get_version"
     cache = True
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get("1.3.6.1.4.1.35265.1.29.3.0", cached=True)
         if v:
             # Example of received version info:
@@ -26,7 +29,7 @@ class Script(BaseGetVersion[EltexSMGProfile]):
             return {"vendor": "Eltex", "platform": platform, "version": version}
         raise self.NotSupportedError
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         self.cli("sh")
         version = self.cli("cat /usr/local/version")
         # platform = self.cli("cat /usr/share/mibs/eltex/eltex-smg.mib")

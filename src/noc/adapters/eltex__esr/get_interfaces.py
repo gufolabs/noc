@@ -25,7 +25,7 @@ class Script(BaseGetInterfaces[EltexESRProfile]):
 
     types = {"gi": "physical", "te": "physical", "po": "aggregated", "br": "SVI"}
 
-    def execute_cli(self, interface=None) -> list[GetInterfaces]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         stp = []
         c = self.cli("show spanning-tree active", cached=True)
         for ifname, state, prio, cost, status, role, portfast, ptype in parse_table(

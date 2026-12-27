@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -80,7 +81,7 @@ class Script(BaseGetInterfaces[Alstec24xxProfile]):
             if "mac" in r:
                 interfaces[ifname]["mac"] = r["mac"].strip(". ")
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         sw = {
             sp["interface"]: {"tagged": sp["tagged"], "untagged": sp.get("untagged")}
             for sp in self.scripts.get_switchport()

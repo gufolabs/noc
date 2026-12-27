@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -19,7 +20,7 @@ class Script(BaseGetLocalUsers[SikluEHProfile]):
 
     rx_line = re.compile(r"^\s*(?P<username>\S+)\s+(?P<privilege>\S+)\s*$", re.MULTILINE)
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show user")):
             username = match.group("username")

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 from noc.core.text import parse_table
@@ -15,7 +18,7 @@ from .profile import EltexMES5448Profile
 class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_lacp_neighbors"
 
-    def execute(self) -> list[GetLACPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         p = self.scripts.get_portchannel()
         if not p:
             return []

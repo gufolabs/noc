@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -25,7 +26,7 @@ class Script(BaseGetChassisID[ECISAMProfile]):
     )
     rx_mac2 = re.compile(r"^\s*(?:[\S ]+)\s+\s(?P<mac>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         cmd = self.cli("MACREAD")
         match = self.rx_mac1.search(cmd)
         if match:

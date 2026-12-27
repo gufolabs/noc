@@ -19,7 +19,7 @@ from .profile import HP1905Profile
 class Script(BaseGetSwitchport[HP1905Profile]):
     name = "HP.1905.get_switchport"
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannels
         portchannel_members = []
         with suppress(Exception):

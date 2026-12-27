@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -29,7 +30,7 @@ class Script(BaseGetVersion[DLinkDxSSmartProfile]):
     )
     rx_snmp_ver = re.compile(r"^(?:WS6-)?(?P<platform>\S+)\s*")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         r = {"vendor": "DLink"}
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)

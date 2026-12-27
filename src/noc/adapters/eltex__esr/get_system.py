@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 
@@ -15,5 +18,5 @@ class Script(BaseGetConfig[EltexESRProfile]):
     name = "Eltex.ESR.get_system"
     cache = True
 
-    def execute(self) -> list[GetConfigItem] | str:
+    def execute(self, **kwargs: Any) -> list[GetConfigItem] | str:
         return self.cli("show system", cached=True)

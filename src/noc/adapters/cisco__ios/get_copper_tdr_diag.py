@@ -8,6 +8,7 @@
 # Python modules
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -49,7 +50,7 @@ class Script(BaseGetCopperTDRDiag[CiscoIOSProfile]):
             }
         return {"pair": p, "status": st, "distance_cm": int(distance) * 100}
 
-    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         if interface is None:
             raise self.NotSupportedError

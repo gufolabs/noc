@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel
@@ -33,7 +34,7 @@ class Script(BaseGetPortchannel[CiscoSMBProfile]):
             for i in range(int(parts[-1]), int(last) + 1):
                 yield "".join(str(x) for x in [*prefix, i])
 
-    def execute_cli(self):  # TODO: test with real port-channels - (test pass @fx00f)
+    def execute_cli(self, **kwargs: Any):  # TODO: test with real port-channels - (test pass @fx00f)
         r = []
         s = self.cli("show interfaces Port-Channel", cached=True)
         for l in s.split("\n"):

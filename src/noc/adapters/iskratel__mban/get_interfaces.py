@@ -38,7 +38,7 @@ class Script(BaseGetInterfaces[IskratelMBANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface")
         iface_procc = set()

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -19,7 +20,7 @@ class Script(BaseGetARP[QtechQSW8200Profile]):
 
     rx_line = re.compile(r"^(?P<ip>[0-9\.]+)\s+(?P<mac>[0-9A-F\.]+)\s+(?P<iface>\S+)", re.MULTILINE)
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         cmd = self.cli("show arp")
         r.extend(

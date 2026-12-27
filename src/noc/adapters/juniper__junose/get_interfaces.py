@@ -187,7 +187,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSeProfile]):
             return ifaces
         return []
 
-    def execute_cli(self, interface=None) -> list[GetInterfaces]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         v = self.cli("show running-configuration | include interface")
         for link in v.split("\n"):
             match = self.rx_conf_iface.match(link)

@@ -46,7 +46,15 @@ class BaseGetVersion[Q: BaseProfile = BaseProfile](BaseScript[GetVersion, Q]):
     firmware policy from the result.
     """
 
-    def execute(self, **kwargs: Any) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion | None:
         return super().execute(**kwargs)
+
+    def execute_cli(self, **kwargs: Any) -> GetVersion | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> GetVersion | None:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     interface = IGetVersion

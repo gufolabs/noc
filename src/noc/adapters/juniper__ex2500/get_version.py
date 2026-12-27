@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[JuniperEX2500Profile]):
     rx_serial = re.compile(r"Serial Number:\s+(?P<serial>\S+)")
     rx_hardware = re.compile(r"Hardware Revision:\s+(?P<hardware>\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show sys-info", cached=True)
         match = self.ensure_search(self.rx_platform, v)
         platform = match.group("platform")

@@ -33,7 +33,7 @@ class Script(BaseGetInterfaces[TerayonBWProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show interfaces", cached=True)
         for match in self.rx_sh_int.finditer(v):

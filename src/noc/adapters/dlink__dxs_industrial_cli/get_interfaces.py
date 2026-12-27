@@ -44,7 +44,7 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
     rx_ip_mtu = re.compile(r"^\s*IP MTU is (?P<mtu>\d+) bytes\s*\n", re.MULTILINE)
     rx_ip_with_prefix = re.compile(r"\d+\.\d+\.\d+.\d+/\d+\.\d+\.\d+.\d+")
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show interfaces")
         has_if_range = False

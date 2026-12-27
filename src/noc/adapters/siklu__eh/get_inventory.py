@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -33,7 +34,7 @@ class Script(BaseGetInventory[SikluEHProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         v = self.cli("show inventory")
         for match in self.rx_component.finditer(v):

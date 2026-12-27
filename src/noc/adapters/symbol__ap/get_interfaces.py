@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -40,7 +41,7 @@ class Script(BaseGetInterfaces[SymbolAPProfile]):
     )
     rx_native = re.compile(r"(\d+)\*")
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         c = self.cli("show interface")
         for match in self.rx_iface.finditer(c):

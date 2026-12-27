@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[ZyxelDSLAMProfile]):
     rx_mac1 = re.compile(r"^\s*\S+ mac\s*: (?P<mac>\S+)\s*\n", re.MULTILINE)
     rx_mac2 = re.compile(r"^\s*mac address\s*: (?P<mac>\S+)\s*\n", re.MULTILINE | re.IGNORECASE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         r = []
         for i in range(1, 19):
             try:

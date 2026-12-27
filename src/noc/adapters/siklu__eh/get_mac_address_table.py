@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 
@@ -14,7 +17,7 @@ from .profile import SikluEHProfile
 class Script(BaseGetMACAddressTable[SikluEHProfile]):
     name = "Siklu.EH.get_mac_address_table"
 
-    def execute(self) -> list[GetMACAddressTableItem]:
+    def execute(self, **kwargs: Any) -> list[GetMACAddressTableItem]:
         v = self.cli("show fdb-table all")
         r = []
         for l in v.splitlines():

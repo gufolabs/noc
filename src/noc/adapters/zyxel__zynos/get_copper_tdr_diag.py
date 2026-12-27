@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -34,7 +35,7 @@ class Script(BaseGetCopperTDRDiag[ZyxelZyNOSProfile]):
     def convert_status(self, zstatus):
         return {"Ok": "T", "Open": "O", "Short": "S"}[zstatus]
 
-    def execute(self, interface) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         s = self.cli(f"cable-diagnostics {interface}")
         r.extend(

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -24,7 +25,7 @@ class Script(BaseGetInterfaceStatus[AngtelTopazProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         v = self.cli("show interfaces status", cached=True)
         for match in self.rx_port.finditer(v):

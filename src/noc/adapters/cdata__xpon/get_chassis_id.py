@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[CDataxPONProfile]):
 
     rx_mac = re.compile(r"^\s+Device MAC address\s+: (?P<mac>\S+)\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("show device", cached=True)
         match = self.rx_mac.search(v)
         if match:

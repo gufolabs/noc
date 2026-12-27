@@ -64,4 +64,8 @@ class BaseGetOAMStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetOAMStatu
     def execute(self, **kwargs: Any) -> list[GetOAMStatusItem]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetOAMStatusItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetOAMStatus

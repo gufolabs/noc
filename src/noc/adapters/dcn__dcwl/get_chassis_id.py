@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,7 +18,7 @@ class Script(BaseGetChassisID[DCNDCWLProfile]):
     name = "DCN.DCWL.get_chassis_id"
     cache = True
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         r = []
         d = self.cli("get system detail", cached=True)
         for line in d.splitlines():

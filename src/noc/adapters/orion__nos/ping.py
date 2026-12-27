@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -25,7 +26,14 @@ class Script(BasePing[OrionNOSProfile]):
     )
 
     def execute_cli(
-        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+        self,
+        address=None,
+        count=None,
+        source_address=None,
+        size=None,
+        df=None,
+        vrf=None,
+        **kwargs: Any,
     ) -> Ping:
         cmd = f"ping {address}"
         if count:

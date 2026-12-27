@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -58,7 +59,7 @@ class Script(BaseGetSwitchport[CiscoNXOSProfile]):
             )
         return r
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         try:
             v = self.cli("show interface switchport")

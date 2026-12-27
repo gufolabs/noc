@@ -37,7 +37,7 @@ class Script(BaseGetInterfaces[VyOSVyOSProfile]):
             for match in self.rx_ifindex.finditer(out)
         }
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         def update_ifindex(x: dict[str, Any]) -> None:
             name = x.get("name")
             if not name:

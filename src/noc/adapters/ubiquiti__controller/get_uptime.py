@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_uptime import BaseGetUptime
 
@@ -15,7 +18,7 @@ class Script(BaseGetUptime[UbiquitiControllerProfile]):
     name = "Ubiquiti.Controller.get_uptime"
     cache = True
 
-    def execute(self) -> float | None:
+    def execute(self, **kwargs: Any) -> float | None:
         v = self.http.get("/v2/api/info", json=True)
         # uptime
         return float(v["system"]["uptime"])

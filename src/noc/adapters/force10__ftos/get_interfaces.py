@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -56,7 +57,7 @@ class Script(BaseGetInterfaces[Force10FTOSProfile]):
         r"^Interface index is (?P<ifindex>\d+)", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)
         for pc in self.scripts.get_portchannel():

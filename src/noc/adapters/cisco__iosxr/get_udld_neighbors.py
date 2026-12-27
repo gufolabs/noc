@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_udld_neighbors import BaseGetUDLDNeighbors, GetUDLDNeighbors
@@ -29,7 +30,7 @@ class Script(BaseGetUDLDNeighbors[CiscoIOSXRProfile]):
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetUDLDNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetUDLDNeighbors]:
         r = []
         try:
             s = self.cli("show ethernet udld interfaces")

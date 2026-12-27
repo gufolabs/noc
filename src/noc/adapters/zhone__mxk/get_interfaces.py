@@ -60,7 +60,7 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
     )
     rx_vlan_ipobridge = re.compile(r"^ipobridge-(?P<vlan_id>\d+)", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         mac = ""
         v = self.cli("eeshow card a", cached=True)

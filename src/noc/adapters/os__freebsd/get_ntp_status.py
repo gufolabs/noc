@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
@@ -24,7 +25,7 @@ class Script(BaseGetNTPStatus[OSFreeBSDProfile]):
     )
     status_map = client_map = {" ": "unknown", "-": "sane", "+": "selected", "*": "master"}
 
-    def execute(self) -> list[GetNTPStatus]:
+    def execute(self, **kwargs: Any) -> list[GetNTPStatus]:
         s = self.cli("ntpq --command=peers -n")
         return [
             {

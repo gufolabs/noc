@@ -28,7 +28,7 @@ class Script(BaseDiagnosticCheck[GenericHostProfile]):
             return IPing.check_script
         return None
 
-    def execute(self, checks: list[dict[str, Any]]) -> list[DiagnosticCheck]:
+    def execute(self, checks: list[dict[str, Any]], **kwargs: Any) -> list[DiagnosticCheck]:
         r = []
         for c in checks:
             if not is_ipv4(c["address"]):

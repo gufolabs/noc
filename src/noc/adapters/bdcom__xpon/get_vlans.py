@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
@@ -16,7 +19,7 @@ class Script(BaseGetVlans[BDCOMxPONProfile]):
     name = "BDCOM.xPON.get_vlans"
     cache = True
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         c = self.cli("show vlan", cached=True)
         r.extend(

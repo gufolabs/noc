@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -20,7 +21,7 @@ class Script(BaseGetPortchannel[CiscoNXOSProfile]):
     # Member 0 : GigabitEthernet0/2 , Full-duplex, 1000Mb/s
     rx_po2_members = re.compile(r"^\s+Member\s+\d+\s+:\s+(?P<interface>.+?)\s+")
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         try:
             s = self.cli("show interface status | i ^Po[0-9]+")

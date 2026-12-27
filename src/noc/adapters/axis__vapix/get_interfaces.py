@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
@@ -18,7 +21,7 @@ from .profile import AxisVAPIXProfile
 class Script(BaseGetInterfaces[AxisVAPIXProfile]):
     name = "Axis.VAPIX.get_interfaces"
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         c = self.profile.get_dict(self)
         for i in range(4):  # for future models

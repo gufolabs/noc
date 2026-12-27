@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.add_vlan import BaseAddVlan
 
@@ -14,7 +17,7 @@ from .profile import DLinkDES21xxProfile
 class Script(BaseAddVlan[DLinkDES21xxProfile]):
     name = "DLink.DES21xx.add_vlan"
 
-    def execute(self, vlan_id, name, tagged_ports) -> bool:
+    def execute(self, vlan_id, name, tagged_ports=None, **kwargs: Any) -> bool:
         v = self.scripts.get_version()
         cmd = f"create vlan tag {int(vlan_id)}"
         if v["version"][0] >= "5":  # sofrware version 5.0.0 or above

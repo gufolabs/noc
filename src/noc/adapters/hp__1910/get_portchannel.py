@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -22,7 +23,7 @@ class Script(BaseGetPortchannel[HP1910Profile]):
     rx_type = re.compile(r"^Aggregation Mode: (?P<type>\S+)$", re.MULTILINE)
     rx_iface = re.compile(r"^\s+(?P<interface>\S+)\s+(S|U)\s+\d+\s+\d", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("display link-aggregation verbose").split("\n")
         L = len(data) - 1
@@ -68,7 +69,7 @@ class Script(BaseGetPortchannel[HP1910Profile]):
 
         return r
 
-    def execute_snmp(self) -> list[GetPortchannelItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetPortchannelItem] | None:
         r = []
         if self.has_snmp():
             with suppress(TimeoutError):

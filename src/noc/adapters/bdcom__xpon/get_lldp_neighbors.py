@@ -48,7 +48,7 @@ class Script(BaseGetLLDPNeighbors[BDCOMxPONProfile]):
     )
     rx_sys_descr = re.compile(r"^system description: (?P<sys_descr>.+)\s*\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r: list[dict[str, Any]] = []
         v = self.cli("show lldp neighbors")
         for match in self.rx_local_port.finditer(v):

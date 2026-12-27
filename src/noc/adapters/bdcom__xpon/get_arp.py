@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -22,7 +23,7 @@ class Script(BaseGetARP[BDCOMxPONProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, vrf=None) -> list[GetARPItem]:
+    def execute_cli(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show arp")):
             if "(" in match.group("interface"):

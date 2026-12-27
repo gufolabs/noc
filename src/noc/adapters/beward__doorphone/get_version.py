@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
@@ -31,7 +34,7 @@ class Script(BaseGetVersion[BewardDoorphoneProfile]):
         b = b.split("_")[1]
         return a.strip(), b.strip(), c.strip()
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion | None:
         responce = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         if responce:
             platform, version, image = self.normalize(responce)

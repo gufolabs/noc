@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -21,7 +22,7 @@ class Script(BaseGetPortchannel[DLinkDxSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         try:
             t = self.cli("show link_aggregation")
         except self.CLISyntaxError as e:

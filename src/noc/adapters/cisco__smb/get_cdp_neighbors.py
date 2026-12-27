@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -24,7 +25,7 @@ class Script(BaseGetCDPNeighbors[CiscoSMBProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute_cli(self) -> GetCDPNeighbors:
+    def execute_cli(self, **kwargs: Any) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

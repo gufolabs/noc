@@ -7,6 +7,7 @@
 
 # Python modules
 from copy import copy
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -32,7 +33,7 @@ class Script(BaseGetLocalUsers[HikvisionDSKV8Profile]):
             d[t].append(self.xml_2_dict(x, False))
         return d
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         r = []
         v = self.http.get("/ISAPI/Security/users", json=False, cached=True, use_basic=True)
         root = ET.fromstring(v)

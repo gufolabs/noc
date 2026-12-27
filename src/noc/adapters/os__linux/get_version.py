@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.text import parse_kv
@@ -24,7 +27,7 @@ class Script(BaseGetVersion[OSLinuxProfile]):
         "version_codename": "codename",
     }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         version = None
         codename = ""
         distr = ""

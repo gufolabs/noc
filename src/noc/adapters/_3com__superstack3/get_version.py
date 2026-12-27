@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -15,7 +18,7 @@ class Script(BaseGetVersion[_3ComSuperStack3Profile]):
     name = "3Com.SuperStack3.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.profile.get_hardware(self)
         return {
             "vendor": "3Com",

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 
@@ -14,7 +17,7 @@ from .profile import DLinkDxSProfile
 class Script(BaseGetVlans[DLinkDxSProfile]):
     name = "DLink.DxS.get_vlans"
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         vlans = self.profile.get_vlans(self)
         for v in vlans:

@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -17,7 +18,7 @@ from .profile import RotekRTBSv1Profile
 class Script(BaseGetInterfaceStatus[RotekRTBSv1Profile]):
     name = "Rotek.RTBSv1.get_interface_status"
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem] | None:
         r = []
         # Try SNMP first
         if self.has_snmp():

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -62,7 +63,9 @@ class Script(BaseGetMACAddressTable[EdgeCoreESProfile]):
         "cpu": "S",
     }
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac-address-table"
         if mac is not None:
             cmd += f" address {self.profile.convert_mac(mac)}"

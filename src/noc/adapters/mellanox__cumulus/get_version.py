@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.text import parse_table
@@ -16,7 +19,7 @@ class Script(BaseGetVersion[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_version"
     cache = True
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("decode-syseeprom", cached=True)
         for i in parse_table(v, max_width=250):
             if i[0] == "Part Number":

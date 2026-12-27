@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 from noc.core.text import parse_table
@@ -15,7 +18,7 @@ from .profile import EltexMES24xxProfile
 class Script(BaseGetARP[EltexMES24xxProfile]):
     name = "Eltex.MES24xx.get_arp"
 
-    def execute(self, interface=None) -> list[GetARPItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for i in parse_table(self.cli("show ip arp"), expand_columns=True):
             if interface is not None and interface != i[3]:

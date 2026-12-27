@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -21,7 +22,7 @@ class Script(BaseGetChassisID[LinksysSPS2xxProfile]):
 
     rx_mac = re.compile(r"^System MAC Address:\s+(?P<mac>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         # BUG http://bt.nocproject.org/browse/NOC-36
         # Try snmp first
         if self.has_snmp():

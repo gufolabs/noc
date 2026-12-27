@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -23,7 +24,9 @@ class Script(BaseGetMACAddressTable[NortelBayStack425Profile]):
     rx_static = re.compile(r"^(?P<port>\d+)\s+(?P<mac>\S+)")
     rx_pvids = re.compile(r"^(?P<port>\S+)\s+(?P<vid>\d+)\s+")
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         # Read PVID table
         cmd = "show vlan interface vids"
         v = self.cli(cmd)

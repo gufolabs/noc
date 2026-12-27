@@ -53,7 +53,7 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
 
     IF_TYPES = {"softwareLoopback": "loopback", "ethernet-csmacd": "SVI"}
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         self.cli("SELGRP Status")
         for etherswitch in ["1", "2"]:

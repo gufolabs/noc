@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
@@ -62,7 +63,7 @@ class Script(BaseGetBFDSessions[CiscoIOSProfile]):
 
     client_ignored = ["CEF"]
 
-    def execute(self) -> list[GetBFDSessions]:
+    def execute(self, **kwargs: Any) -> list[GetBFDSessions]:
         r = []
         try:
             s = self.cli("show bfd neighbors details")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -50,7 +51,7 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
     rx_agg_member = re.compile(r"Type :Aggregation member")
     rx_trunk = re.compile(r"Trunk allowed Vlan: (?P<tagged>[^\n]+?)(\n|$)")
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         # Get portchannels
         portchannel_members = {}  # member -> (portchannel, type)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -24,7 +25,7 @@ class Script(BaseGetFQDN[BrocadeCERADVProfile]):
     rx_hostname = re.compile("^hostname\\s+(?P<hostname>\\S+)", re.MULTILINE)
     rx_domain_name = re.compile("^ip domain-name\\s+(?P<domain>\\S+)", re.MULTILINE)
 
-    def execute(self) -> str:
+    def execute(self, **kwargs: Any) -> str:
         v = self.cli("show running-config | include ^(hostname|ip domain-name)")
         fqdn = []
         match = self.rx_hostname.search(v)

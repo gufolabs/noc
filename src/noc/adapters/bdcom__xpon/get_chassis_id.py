@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[BDCOMxPONProfile]):
 
     rx_mac = re.compile(r"^Base ethernet MAC Address:\s+(?P<mac>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("show version", cached=True)
         match = self.rx_mac.search(v)
         if match:

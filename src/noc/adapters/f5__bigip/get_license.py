@@ -22,7 +22,7 @@ class Script(BaseGetLicense[f5BIGIPProfile]):
 
     rx_lic = re.compile(r"^(.+?)\s+(\d+)$")
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         v = self.cli("b version")
         _, v = v.split("Enabled Features:\n")
         r = {}

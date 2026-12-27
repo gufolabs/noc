@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -56,7 +57,7 @@ class Script(BaseGetVersion[DLinkDVGProfile]):
             version = version.split()[2]
         return {"vendor": "DLink", "platform": platform, "version": version}
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

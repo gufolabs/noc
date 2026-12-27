@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[BDCOMIOSProfile]):
 
     rx_mac = re.compile(r"Base ethernet MAC Address: (?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         match = self.ensure_search(self.rx_mac, self.cli("show version", cached=True))
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

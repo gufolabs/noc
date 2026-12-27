@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -27,7 +28,7 @@ class Script(BaseGetInventory[EricssonSEOSProfile]):
         re.DOTALL | re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("show hardware")

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.snmp.error import SNMPError
@@ -24,7 +27,7 @@ class Script(BaseGetInterfaceStatusEx[SumavisionIPQAMProfile]):
         "10M Half": 10000,
     }
 
-    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute_snmp(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         result = []
 
         for moid, mindex in self.snmp.getnext("1.3.6.1.4.1.32285.2.2.10.3008.5.6.1.4"):

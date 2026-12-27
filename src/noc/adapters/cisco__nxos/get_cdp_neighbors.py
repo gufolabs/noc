@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -23,7 +24,7 @@ class Script(BaseGetCDPNeighbors[CiscoNXOSProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self) -> GetCDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         device_id_own = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = []

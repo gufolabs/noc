@@ -9,6 +9,7 @@
 # Python standard modules
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -41,7 +42,7 @@ class Script(BaseGetLLDPNeighbors[ZyxelZyNOSProfile]):
         r"^\s*System Description:\s*(?P<desc>.*)", re.MULTILINE | re.IGNORECASE
     )
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("sh lldp info remote")

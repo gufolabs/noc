@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -31,7 +32,7 @@ class Script(BaseGetSpanningTree[QtechQSW2800Profile]):
     rx_p2p = re.compile(r"^Link type\s+: (?P<p2p>.+)$", re.MULTILINE)
     rx_mst_conf = re.compile(r"Name\s+(?P<name>\S+)\nRevision\s+(?P<rev>\d+)")
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         def q_port(s):
             if "." in s:
                 x, y = [int(k) for k in s.split(".")]

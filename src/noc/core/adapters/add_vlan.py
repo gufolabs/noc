@@ -30,4 +30,15 @@ class BaseAddVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     ) -> bool:
         return super().execute(vlan_id=vlan_id, name=name, tagged_ports=tagged_ports, **kwargs)
 
+    def execute_cli(
+        self,
+        *,
+        vlan_id: int | None = None,
+        name: str | None = None,
+        tagged_ports: list[str] | None = None,
+        **kwargs: Any,
+    ) -> bool:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IAddVlan

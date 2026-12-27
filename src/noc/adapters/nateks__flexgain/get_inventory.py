@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -44,7 +45,7 @@ class Script(BaseGetInventory[NateksFlexGainProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         v = self.cli("show system inventory")
         match = self.ensure_search(self.rx_chassis, v)

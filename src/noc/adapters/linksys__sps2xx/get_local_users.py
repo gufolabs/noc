@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -21,7 +22,7 @@ class Script(BaseGetLocalUsers[LinksysSPS2xxProfile]):
         r"^username\s+(?P<username>\S+)\s+password .* level (?P<privilege>\d+) encrypted$"
     )
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show running-config")
         r = []
         data = data.split("\n")

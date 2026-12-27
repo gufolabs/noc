@@ -78,7 +78,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
             return "physical"
         return self.profile.get_interface_type(ifname)
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         untagged = {}
         tagged = {}
         l3_ids = {}

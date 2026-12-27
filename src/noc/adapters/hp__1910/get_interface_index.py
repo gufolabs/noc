@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_index import BaseGetIfIndex
@@ -19,7 +20,7 @@ class Script(BaseGetIfIndex[HP1910Profile]):
     name = "HP.1910.get_interface_index"
     rx_line = re.compile(r"Interface = \S+, Ifindex = (?P<index>\d+)")
 
-    def execute(self, interface):
+    def execute(self, interface, **kwargs: Any):
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

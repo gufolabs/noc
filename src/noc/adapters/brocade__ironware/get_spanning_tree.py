@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -75,6 +76,6 @@ class Script(BaseGetSpanningTree[BrocadeIronWareProfile]):
             )
         return r
 
-    def execute_cli(self) -> GetSpanningTree:
+    def execute_cli(self, **kwargs: Any) -> GetSpanningTree:
         v = self.cli("show span")
         return self.process_pvst(v, proto="PVST+")

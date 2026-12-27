@@ -94,7 +94,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
             iface["subinterfaces"].append(sub)
         return iface
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface ethernet all configuration")
         for match in self.rx_eth.finditer(v):

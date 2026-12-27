@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -38,7 +39,7 @@ class Script(BaseGetInterfaces[BrocadeADXProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         shrunvlan = self.cli("sh running-config vlan | excl tag-type")
         tagged = {}

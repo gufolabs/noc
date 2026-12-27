@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -29,7 +30,7 @@ class Script(BaseGetInterfaces[OSLinuxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetInterfaces]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         # Ethernet ports
         ifaces = self.cli("ls -A1 /sys/class/net", cached=True)

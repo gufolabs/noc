@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[ZyxelZyNOSEEProfile]):
         r"^\sMAC Address\s:\s+(?P<id>\S+).", re.IGNORECASE | re.MULTILINE | re.DOTALL
     )
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

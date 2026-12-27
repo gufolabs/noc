@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -23,7 +24,7 @@ class Script(BaseGetInterfaceStatus[PlanetWGSDProfile]):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]):
             if n[:2] == "fa" or n[:2] == "gi" or n[:2] == "te":
@@ -34,7 +35,7 @@ class Script(BaseGetInterfaceStatus[PlanetWGSDProfile]):
                     r.append({"interface": n, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         if interface:
             cmd = f"show interfaces status {interface}"

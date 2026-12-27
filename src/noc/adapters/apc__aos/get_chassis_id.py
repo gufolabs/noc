@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 from noc.core.mac import MAC
@@ -21,7 +24,7 @@ class Script(BaseGetChassisID[APCAOSProfile]):
 
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 2]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("about", cached=True)
 
         s = parse_kv({"mac address": "mac"}, v)

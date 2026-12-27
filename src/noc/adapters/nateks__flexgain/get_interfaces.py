@@ -36,7 +36,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
     rx_ip = re.compile(r"Management Port IP Address\s*:\s*(?P<ip>\S+)\s*/\s*(?P<mask>\S+)")
     rx_mgmt_vlan = re.compile(r"management allow VLAN ID\s*:\s*(?P<vlan_id>\d+)")
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         ifmacs = {}
         for l in self.cli("show system information", cached=True).split("\n"):
             match = self.rx_mac.search(l)

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
@@ -14,7 +17,7 @@ from .profile import NSNhiX56xxProfile
 class Script(BaseGetInventory[NSNhiX56xxProfile]):
     name = "NSN.hiX56xx.get_inventory"
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")
         revision = self.capabilities.get("Chassis | HW Version")
