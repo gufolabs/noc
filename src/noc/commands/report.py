@@ -94,6 +94,8 @@ class Command(BaseCommand):
     ) -> None:
         args = self.get_report_args(arguments)
         ds = data_source_loader.get(datasource)
+        if ds is None:
+            self.die(f"DataSource not found: {datasource}")
         self.print(f"Running DataSource with arguments: {args}")
         r = ds.query_sync(**args)
         self.print(r.sql(query[0]))

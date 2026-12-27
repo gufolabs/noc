@@ -518,7 +518,7 @@ class Command(BaseCommand):
                         else:
                             zone = f"{z}.{zone}"
                     yield RR(
-                        zone=zone.strip("."),
+                        zone=zone.strip(".") if zone is not None else "",
                         name="",
                         type="SOA",
                         rdata=" ".join(match.groups()[-7:]),
@@ -590,7 +590,7 @@ class Command(BaseCommand):
             if mult is None:
                 v += t
                 break
-            m = cls.TIMES.get(mult.lower())
+            m = cls.TIMES.get(str(mult).lower())
             if not m:
                 msg = "Invalid TTL"
                 raise ValueError(msg)

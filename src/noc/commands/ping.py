@@ -60,9 +60,9 @@ class Command(BaseCommand):
         lock: asyncio.Lock | None = None
         ping = Ping(tos=config.ping.tos, timeout=1.0)
         asyncio.run(runner())
-        self.stdout.write(
-            f"Stat: down - {metrics.get('address_down').value}; up - {metrics.get('address_up').value}"
-        )
+        down = metrics.get("address_down")
+        up = metrics.get("address_up")
+        self.stdout.write(f"Stat: down - {down.value if down else 0}; up - {up.value if up else 0}")
 
     def get_addresses(self, addresses: Iterable[str], input: Iterable[str] | None) -> list[str]:
         addresses = {a for a in addresses if is_ipv4(a)}

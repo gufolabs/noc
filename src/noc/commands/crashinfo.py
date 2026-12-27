@@ -73,7 +73,7 @@ class Command(BaseCommand):
                 fl.append(
                     {
                         "uuid": path.name[:-5],
-                        "time": t,
+                        "time": t.isoformat(),
                         "status": "*" if uts and ts > uts else " ",
                         "service": service,
                         "exception": x.decode(),
@@ -87,7 +87,7 @@ class Command(BaseCommand):
                 % (
                     line["status"],
                     line["uuid"],
-                    line["time"].isoformat(),
+                    line["time"],
                     line["service"],
                     line["exception"],
                 )

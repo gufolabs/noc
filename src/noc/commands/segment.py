@@ -123,7 +123,9 @@ class Command(BaseCommand):
             t0 = t0.replace(microsecond=0)
             sql = self.GET_MACS_SQL % (
                 mo.bi_id,
-                ", ".join("'{}'".format(iface.name.replace("'", "''")) for iface in bulling_ifaces),
+                ", ".join(
+                    "'{}'".format((iface.name or "").replace("'", "''")) for iface in bulling_ifaces
+                ),
                 t0.date().isoformat(),
                 t0.isoformat(sep=" "),
             )
@@ -217,6 +219,9 @@ class Command(BaseCommand):
         connect()
         for id in ids:
             trial = BioSegTrial.objects.filter(id=id).first()
+            if trial is None:
+                self.print(f"Trial not found: {id}")
+                continue
             trial.retry()
 
     def handle_show_floating(self, *args, **options) -> None:

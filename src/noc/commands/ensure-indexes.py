@@ -98,6 +98,8 @@ class Command(BaseCommand):
             if not getattr(config.datastream, f"enable_{name}", False):
                 continue
             ds = data_stream_loader.get(name)
+            if ds is None:
+                self.die(f"Datastream not found: {name}")
             self.print(f"[{ds.name}] Indexing datastream")
             ds.ensure_collection()
 

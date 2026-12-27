@@ -425,6 +425,8 @@ class Command(BaseCommand):
             if not email:
                 email = []
             g = NotificationGroup.get_by_name(mail)
+            if g is None:
+                self.die(f"Unknown notification group: {mail}")
             for method, params, lang in g.active_members:
                 if "mail" in method:
                     email.append(params)

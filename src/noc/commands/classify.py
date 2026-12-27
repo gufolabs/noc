@@ -254,6 +254,8 @@ class Command(BaseCommand):
         for d_event in data["data"]:
             event = Event(target=self.DEFAULT_TARGET, **d_event["event"])
             rule, r_vars = ruleset.find_rule(event, {})
+            if rule is None:
+                continue
             if not rule.name.startswith("Unknown |"):  # EventClass
                 cls_cnt += 1
             d_event["event_class"] = {"name": rule.event_class_name}

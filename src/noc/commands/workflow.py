@@ -8,9 +8,11 @@
 # Python modules
 import argparse
 import datetime as dt
+from typing import cast
 
 # NOC modules
 from noc.core.management.base import BaseCommand
+from noc.core.model.base import NOCModel
 from noc.core.mongo.connection import connect
 from noc.models import get_model
 from noc.models.wfmigration import WFMigration
@@ -84,12 +86,13 @@ class Command(BaseCommand):
             )
         wfm = WFMigration.objects.filter(name=migration).first()
         if not wfm:
-            self.die(f"Invalid migration {wfm.name}")
-        pmodel = get_model(profile)
+            self.die(f"Invalid migration {migration}")
+        # All profile models in PROFILE_MAP are Django models
+        pmodel = cast("type[NOCModel]", get_model(profile))
         models = self.PROFILE_MAP[profile]
         if isinstance(models, str):
             models = [models]
-        imodels = [get_model(model) for model in models]
+        imodels = [cast("type[NOCModel]", get_model(model)) for model in models]
         for pid in profiles or []:
             p = pmodel.get_by_id(pid)
             if not p:
@@ -117,7 +120,7 @@ class Command(BaseCommand):
         model = model or self.EXPIRE_MODELS
         now = dt.datetime.now()
         for m in model:
-            c = get_model(m)
+            c = cast("type[NOCModel]", get_model(m))
             if not c:
                 self.die(f"Invalid model: {m}")
             if not getattr(c, "_has_expired", False):

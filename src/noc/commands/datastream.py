@@ -135,17 +135,9 @@ class Command(BaseCommand):
         return model
 
     def handle_rebuild(self, datastream, jobs: int = 0, *args, **kwargs) -> None:
-        def update_object(obj_id):
-            ds.update_object(obj_id)
-            return obj_id
-
         def grouper(iterable, n):
             args = [iter(iterable)] * n
             return itertools.zip_longest(*args)
-
-        def do_update(bulk):
-            ds.bulk_update(bulk)
-            yield from range(len(bulk))
 
         if not datastream:
             self.die(f"--datastream is not set. Set one from list: {', '.join(self.MODELS)}")
@@ -156,6 +148,11 @@ class Command(BaseCommand):
         ds = data_stream_loader.get(datastream)
         if not ds:
             self.die("Cannot initialize datastream")
+
+        def update_object(obj_id):
+            ds.update_object(obj_id)
+            return obj_id
+
         total = self.get_total(model)
         STEP = 100
         BATCH = 100
@@ -217,6 +214,8 @@ class Command(BaseCommand):
         if ttl:
             start_date = dt.datetime.now() - dt.timedelta(seconds=ttl)
             ds = data_stream_loader.get(datastream)
+            if ds is None:
+                self.die(f"Data stream {datastream} not found")
             collection = ds.get_collection()
             collection.delete_many({"_id": {"$lte": ObjectId.from_datetime(start_date)}})
         self.print("Done")

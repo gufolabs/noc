@@ -454,6 +454,8 @@ class Command(BaseCommand):
         """
         Get beef storage by name
         """
+        if storage is None:
+            self.die("Storage is not specified")
         test_config = {}
         with suppress(ValueError):
             uuids = [str(uuid.UUID(path))]

@@ -160,11 +160,12 @@ class Command(BaseCommand):
             spans = get_spans()
             self.print("Spans:")
             self.print("\n".join(str(s) for s in spans))
-        if scheduler.service.metrics:
+        service = scheduler.service
+        if service is not None and service.metrics:
             self.print("Collected CH data:")
-            for t in scheduler.service.metrics:
+            for t in service.metrics:
                 self.print(f"Table: {t}")
-                self.print("\n".join(str(x) for x in scheduler.service.metrics[t]))
+                self.print("\n".join(str(x) for x in service.metrics[t]))
         # job.update_alarms()
         if job.context_version and job.context:
             self.print(f"Saving job context to {ctx_key}")

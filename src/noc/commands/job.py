@@ -316,6 +316,8 @@ class Command(BaseCommand):
             cursor.execute(SQL % (s, s, s))
             for c in cursor.fetchall():
                 p = Pool.get_by_id(c[0])
+                if p is None:
+                    continue
                 r[p][c[1]] = c[2]
                 if "sum_task_per_seconds" not in r[p]:
                     r[p]["sum_task_per_seconds"] = 0.0
@@ -384,7 +386,7 @@ class Command(BaseCommand):
             job_avg = self.get_job_avg()
 
         for pool in task_count:
-            if pool == "all" or not task_count[pool]:
+            if pool is None or pool == "all" or isinstance(pool, str) or not task_count[pool]:
                 continue
             job_count = task_count[pool]["box_task_per_seconds"] * job_avg[pool].get(
                 "box", 0
@@ -416,6 +418,9 @@ class Command(BaseCommand):
             self.print("Unknown scheduler name or it has not slots")
             return
         pool = Pool.get_by_name(scheduler.pool)
+        if pool is None:
+            self.print("Unknown pool")
+            return
         self.print(f"Max Slots is {max_slots}")
         query = f"""
         SELECT mod(mo.id, {max_slots}) as slot, profile, count(*) as number

@@ -157,14 +157,17 @@ class Command(BaseCommand):
                         v = f"Already Set: {i.profile.name}"
                     elif pn:
                         p = pcache.get(pn)
-                        if not p:
+                        if p is None:
                             p = InterfaceProfile.get_by_id(pn)
                             pcache[pn] = p
-                        i.profile = p
-                        if kwargs.get("unlock_profile"):
-                            i.profile_locked = False
-                        i.save()
-                        v = f"Set {p.name}"
+                        if p is None:
+                            v = f"Not Found: {pn}"
+                        else:
+                            i.profile = p
+                            if kwargs.get("unlock_profile"):
+                                i.profile_locked = False
+                            i.save()
+                            v = f"Set {p.name}"
                     else:
                         v = "Not matched"
                         if kwargs.get("reset_default") and i.profile != default_profile:

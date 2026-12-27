@@ -43,11 +43,13 @@ def get_hg_revisions(path):
 
 def get_hg_revision(path, revision):
     p = subprocess.Popen([HG, "cat", "-r", revision, path], stdout=subprocess.PIPE, cwd=REPO)
+    assert p.stdout is not None
     return p.stdout.read()
 
 
 def get_hg_files():
     p = subprocess.Popen([HG, "locate"], stdout=subprocess.PIPE, cwd=REPO)
+    assert p.stdout is not None
     return [l.strip() for l in p.stdout.readlines()]
 
 
