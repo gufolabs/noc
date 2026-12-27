@@ -27,7 +27,7 @@ class InterfaceDescription(DictionaryModel):
     @classmethod
     def extract(cls, item: SubInterface):
         return {
-            "bi_id": item.managed_object.bi_id if item.managed_object else None,
+            "bi_id": item.managed_object.bi_id if item.managed_object else 0,
             "name": item.name,
             "description": ch_escape(item.description or ""),
             "service": item.service.bi_id if item.service else 0,

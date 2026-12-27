@@ -78,6 +78,9 @@ class MACApplication(ExtApplication):
             mo = ManagedObject.get_by_id(managed_object)
             if mo is not None:
                 r.append(f"managed_object = {mo.bi_id}")
+            else:
+                # Requested managed object no longer exists - return an empty set
+                r.append("1 = 0")
         if segment:
             r.append(f"segment = {segment}")
         if interface_profile:

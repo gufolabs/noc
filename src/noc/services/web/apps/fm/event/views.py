@@ -103,6 +103,9 @@ class EventApplication(ExtApplication):
             mo = ManagedObject.get_by_id(managed_object)
             if mo is not None:
                 r.append(f"managed_object_bi_id = {mo.bi_id}")
+            else:
+                # Requested managed object no longer exists - return an empty set
+                r.append("1 = 0")
         elif groups:
             r.append(
                 f"has({list(ManagedObject.objects.filter(effective_service_groups__overlap=groups).values_list('bi_id', flat=True))}, managed_object_bi_id)"
