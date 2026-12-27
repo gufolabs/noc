@@ -143,9 +143,10 @@ class NRIServiceCheck(DiscoveryCheck):
                 addr = IP.prefix(addr)
                 if addr.address not in addresses:
                     continue
+                if si.interface is None:
+                    continue
                 if (
-                    si.interface is None
-                    or si.name == si.interface.name
+                    si.name == si.interface.name
                     or si.name in self.object.get_profile().get_interface_names(si.name)
                 ):
                     resources[addresses[addr.address]].append(si.interface)
