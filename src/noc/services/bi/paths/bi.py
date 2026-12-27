@@ -16,7 +16,7 @@ from collections import defaultdict
 import bson
 import cachetools
 import orjson
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from mongoengine.queryset import Q
 
 # NOC modules
@@ -72,6 +72,17 @@ class BIAPI(JSONRPCAPI):
     _model_cache = cachetools.TTLCache(maxsize=1000, ttl=300)
 
     ref_dict = {"sa.ManagedObject": "managedobject"}
+
+    @property
+    def _user(self) -> User:
+        """
+        Require a logged-in user (auth_required service)
+        """
+        user = self.current_user
+        if user is None:
+            msg = "Not authorized"
+            raise HTTPException(403, msg)
+        return user
 
     @classmethod
     def get_pm_datasources(cls):
@@ -242,7 +253,7 @@ class BIAPI(JSONRPCAPI):
             metrics["error", ("type", "query_invalid_datasource")] += 1
             msg = "Invalid datasource"
             raise APIError(msg)
-        return model.query(query, self.current_user)
+        return model.query(query, self._user)
 
     @executor("query")
     @api
@@ -257,7 +268,7 @@ class BIAPI(JSONRPCAPI):
         * created
         * changed
         """
-        user = self.current_user
+        user = self._user
         groups = user.groups.values_list("id", flat=True)
         aq = (
             Q(owner=user.id) | Q(owner=None) | Q(access__user=user.id) | Q(access__group__in=groups)
@@ -286,7 +297,7 @@ class BIAPI(JSONRPCAPI):
         """
         Returns dashboard or None
         """
-        user = self.current_user
+        user = self._user
         groups = user.groups.values_list("id", flat=True)
         d = Dashboard.objects.filter(id=id).first()
         if not d:
@@ -342,7 +353,7 @@ class BIAPI(JSONRPCAPI):
                 metrics["error", ("type", "bad_dashboard_name")] += 1
                 msg = "Dashboard name exists"
                 raise APIError(msg)
-            d = Dashboard(id=str(bson.ObjectId()), owner=self.current_user)
+            d = Dashboard(id=str(bson.ObjectId()), owner=self._user)
         d.format = config.get("format", 1)
         config["id"] = str(d.id)
         d.config = zlib.compress(orjson.dumps(config))
@@ -434,7 +445,7 @@ class BIAPI(JSONRPCAPI):
                 ]
             }
 
-        result = model.query(query, self.current_user)
+        result = model.query(query, self._user)
         tree = {}
         for row in result["result"]:
             names = reversed([x[1:-1] for x in row[0][1:-1].split(",")])
@@ -509,9 +520,9 @@ class BIAPI(JSONRPCAPI):
         d = self._get_dashboard(id["id"])
         if not d:
             return None
-        if self.current_user.is_superuser:
+        if self._user.is_superuser:
             return DAL_ADMIN
-        return d.get_user_access(self.current_user)
+        return d.get_user_access(self._user)
 
     def _set_dashboard_access(self, id, items, acc_limit: str = "") -> bool:
         """
@@ -527,8 +538,8 @@ class BIAPI(JSONRPCAPI):
             metrics["error", ("type", "dashboard_not_found")] += 1
             msg = "Dashboard not found"
             raise APIError(msg)
-        if d.get_user_access(self.current_user) < DAL_ADMIN:
-            self.logger.error("Access for user Dashboards %s", self.current_user)
+        if d.get_user_access(self._user) < DAL_ADMIN:
+            self.logger.error("Access for user Dashboards %s", self._user)
             metrics["error", ("type", "no_permissions_to_set_permissions")] += 1
             msg = "User have no permission to set permissions"
             raise APIError(msg)

@@ -33,8 +33,12 @@ class ObjectGroupTopology(TopologyBase):
     PARAMS = {"resource_group"}
 
     def __init__(self, resource_group, **settings) -> None:
-        self.rg = ResourceGroup.get_by_id(resource_group)
-        self.logger = PrefixLoggerAdapter(logger, self.rg.name)
+        rg = ResourceGroup.get_by_id(resource_group)
+        if rg is None:
+            msg = f"ResourceGroup {resource_group} not found"
+            raise ValueError(msg)
+        self.rg: ResourceGroup = rg
+        self.logger = PrefixLoggerAdapter(logger, rg.name)
         super().__init__(**settings)
 
     def gen_id(self) -> str | None:
@@ -120,4 +124,6 @@ class ObjectGroupTopology(TopologyBase):
             return
         for level, ns_id in enumerate(o.get_path(), start=1):
             ns = ResourceGroup.get_by_id(ns_id)
+            if ns is None:
+                continue
             yield PathItem(title=str(ns.name), id=str(ns.id), level=level)

@@ -111,6 +111,8 @@ class MOSMGDashboard(MODashboard):
         voip_submodules_sensors_map = {}
         o = Object.get_managed(self.object.id) or []
         for s in Sensor.objects.filter(m_q(managed_object=self.object) | m_q(object__in=o)):
+            if not s.local_id:
+                continue
             s_type = s.profile.name
             if not s.state.is_productive:
                 s_type = "missed"
@@ -164,6 +166,8 @@ class MOSMGDashboard(MODashboard):
         # Trunk groups (only groups with a complete sensor set)
         trunk_groups = []
         for s_name, s in trunk_group_sensors.items():
+            if s_name is None:
+                continue
             t_g, _ = s_name.rsplit(".", 1)
             if t_g not in trunk_groups:
                 trunk_groups.append(t_g)

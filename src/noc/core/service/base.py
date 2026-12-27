@@ -309,9 +309,9 @@ class BaseService:
             # Initialize DCS
             self.dcs = dcs
             # Activate service
-            self.loop.create_task(self.activate())
+            self._require_loop().create_task(self.activate())
             self.logger.warning("Starting IOLoop")
-            self.loop.run_forever()
+            self._require_loop().run_forever()
         except KeyboardInterrupt:
             self.logger.warning("Interrupted by Ctrl+C")
         except self.RegistrationError:
@@ -324,7 +324,67 @@ class BaseService:
         self.logger.warning("Service %s has been terminated", self.name)
 
     def get_event_loop(self) -> asyncio.BaseEventLoop:
+        return self._require_loop()
+
+    def _require_loop(self) -> asyncio.BaseEventLoop:
+        """Return the service event loop.
+
+        Raises:
+            RuntimeError: If the service has not been started.
+        """
+        if self.loop is None:
+            msg = "Service event loop is not started"
+            raise RuntimeError(msg)
         return self.loop
+
+    def _require_publish_queue(self) -> MessageStreamQueue:
+        """Return the publish queue, initializing the publisher if needed."""
+        if self.publish_queue is None:
+            self._init_publisher()
+        if self.publish_queue is None:
+            msg = "Publish queue is not initialized"
+            raise RuntimeError(msg)
+        return self.publish_queue
+
+    def _require_metrics_queue(self) -> QBuffer:
+        """Return the metrics queue, initializing the publisher if needed."""
+        if self.metrics_queue is None:
+            self._init_publisher()
+        if self.metrics_queue is None:
+            msg = "Metrics queue is not initialized"
+            raise RuntimeError(msg)
+        return self.metrics_queue
+
+    def _require_mx_queue(self) -> MBuffer:
+        """Return the MX queue, initializing the publisher if needed."""
+        if self.mx_queue is None:
+            self._init_publisher()
+        if self.mx_queue is None:
+            msg = "MX queue is not initialized"
+            raise RuntimeError(msg)
+        return self.mx_queue
+
+    def _require_router(self) -> Router:
+        """Return the message router.
+
+        Raises:
+            RuntimeError: If the router has not been initialized.
+        """
+        if self.router is None:
+            msg = "Message router is not initialized"
+            raise RuntimeError(msg)
+        return self.router
+
+    def _require_watchdog_waiter(self) -> asyncio.Event:
+        """Return the watchdog waiter.
+
+        Raises:
+            RuntimeError: If the watchdog has not been started.
+        """
+        if self.watchdog_waiter is None:
+            msg = "Watchdog waiter is not initialized"
+            raise RuntimeError(msg)
+        return self.watchdog_waiter
 
     def on_start(self) -> None:
         """Reload config"""
@@ -333,7 +393,7 @@ class BaseService:
 
     def stop(self) -> None:
         self.logger.warning("Stopping")
-        self.loop.create_task(self.deactivate())
+        self._require_loop().create_task(self.deactivate())
 
     def on_SIGHUP(self, signo, frame) -> None:
         # self.logger.warning("SIGHUP caught, rereading config")
@@ -569,7 +629,7 @@ class BaseService:
             self.mx_partitions = await self.get_stream_partitions("message")
         if self.use_telemetry or self.use_router:
             self.start_telemetry_callback()
-        self.loop.create_task(self.on_register())
+        self._require_loop().create_task(self.on_register())
 
     async def deactivate(self) -> None:
         if not self.is_active:
@@ -602,7 +662,7 @@ class BaseService:
         # Finally stop ioloop
         self.dcs = None
         self.logger.info("Stopping EventLoop")
-        self.loop.stop()
+        self._require_loop().stop()
         m = {}
         apply_metrics(m)
         apply_hists(m)
@@ -633,7 +693,7 @@ class BaseService:
                 # Run Watchdog, ignore service with slot
                 self.logger.info("Start Watchdog")
                 self.watchdog_waiter = asyncio.Event()
-                self.loop.create_task(self.watchdog())
+                self._require_loop().create_task(self.watchdog())
         else:
             raise self.RegistrationError
 
@@ -799,12 +859,12 @@ class BaseService:
         with self.publisher_start_lock:
             if self.publish_queue:
                 return  # Created in concurrent thread
-            self.publish_queue = MessageStreamQueue(self.loop)
+            self.publish_queue = MessageStreamQueue(self._require_loop())
             self.metrics_queue = QBuffer(max_size=int(config.msgstream.max_message_size * 99 / 100))
             self.mx_queue = MBuffer()
-            self.loop.create_task(self.publisher())
-            self.loop.create_task(self.publish_metrics(self.metrics_queue))
-            self.loop.create_task(self.message_route())
+            self._require_loop().create_task(self.publisher())
+            self._require_loop().create_task(self.publish_metrics(self.metrics_queue))
+            self._require_loop().create_task(self.message_route())
 
     def publish(
         self,
@@ -815,17 +875,16 @@ class BaseService:
         headers: dict[str, bytes] | None = None,
     ) -> None:
         """Schedule publish request"""
-        if not self.publish_queue:
-            self._init_publisher()
         req = MessageStreamClient.get_publish_request(
             data=value, stream=stream, partition=partition, sharding_key=key, headers=headers
         )
-        self.publish_queue.put(req)
+        self._require_publish_queue().put(req)
 
     async def publisher(self) -> None:
+        queue = self._require_publish_queue()
         async with MessageStreamClient() as client:
-            while not self.publish_queue.to_shutdown:
-                req = await self.publish_queue.get(timeout=1)
+            while not queue.to_shutdown:
+                req = await queue.get(timeout=1)
                 if not req:
                     continue  # Timeout or shutdown
                 try:
@@ -834,7 +893,7 @@ class BaseService:
                     self.logger.error("Failed to publish message: %s", e)
                     self.logger.error("Retry message")
                     await asyncio.sleep(1)
-                    self.publish_queue.put(req, fifo=False)
+                    queue.put(req, fifo=False)
 
     async def shutdown_executors(self) -> None:
         if self.executors:
@@ -888,12 +947,15 @@ class BaseService:
     async def message_route(self) -> None:
         """Route messages from mx_queue"""
         self.logger.info("Starting Message Routing")
-        while not (self.publish_queue.to_shutdown and self.mx_queue.is_empty()):
+        queue = self._require_publish_queue()
+        mx_queue = self._require_mx_queue()
+        router = self._require_router()
+        while not (queue.to_shutdown and mx_queue.is_empty()):
             t0 = perf_counter()
-            for msg in self.mx_queue.iter_slice():
+            for msg in mx_queue.iter_slice():
                 # self.publish(chunk, stream=stream, partition=partition, headers=headers)
-                await self.router.route_message(msg)
-            if not self.publish_queue.to_shutdown:
+                await router.route_message(msg)
+            if not queue.to_shutdown:
                 to_sleep = config.msgstream.metrics_send_delay - (perf_counter() - t0)
                 if to_sleep > 0:
                     await asyncio.sleep(to_sleep)
@@ -907,11 +969,12 @@ class BaseService:
             queue: Metrics Queue
             headers: Message Headers
         """
-        while not (self.publish_queue.to_shutdown and queue.is_empty()):
+        publish_queue = self._require_publish_queue()
+        while not (publish_queue.to_shutdown and queue.is_empty()):
             t0 = perf_counter()
             for stream, partition, chunk in queue.iter_slice():
                 self.publish(chunk, stream=stream, partition=partition, headers=headers)
-            if not self.publish_queue.to_shutdown:
+            if not publish_queue.to_shutdown:
                 to_sleep = config.msgstream.metrics_send_delay - (perf_counter() - t0)
                 if to_sleep > 0:
                     await asyncio.sleep(to_sleep)
@@ -930,9 +993,7 @@ class BaseService:
             with self.metrics_key_lock:
                 key = self.metrics_key_seq
                 self.metrics_key_seq += 1
-        if not self.publish_queue:
-            self._init_publisher()
-        self.metrics_queue.put(
+        self._require_metrics_queue().put(
             stream=f"ch.{table}", partition=key % self.n_metrics_partitions, data=metrics
         )
 
@@ -960,10 +1021,10 @@ class BaseService:
                 await asyncio.sleep(1)
 
     async def update_route(self, data: dict[str, Any]) -> None:
-        self.router.change_route(data)
+        self._require_router().change_route(data)
 
     async def delete_route(self, r_id: str) -> None:
-        self.router.delete_route(r_id)
+        self._require_router().delete_route(r_id)
 
     async def send_message(
         self,
@@ -996,9 +1057,9 @@ class BaseService:
             self.logger.warning("Not MX service for forwarding message. Skipping...")
             return
         if store:
-            self.mx_queue.put(msg)
+            self._require_mx_queue().put(msg)
         else:
-            await self.router.route_message(msg)
+            await self._require_router().route_message(msg)
 
     def register_message(
         self,
@@ -1023,7 +1084,7 @@ class BaseService:
             sharding_key,
             raw_value=bool(group_key),
         )
-        self.mx_queue.put(msg, group_key)
+        self._require_mx_queue().put(msg, group_key)
 
     def get_leader_lock_name(self) -> str | None:
         if self.leader_lock_name:
@@ -1088,14 +1149,15 @@ class BaseService:
         If not set event - force reboot process
         """
         failed, delay, deviation = 0, config.watchdog.check_interval, 0.5
+        waiter = self._require_watchdog_waiter()
         while True:
             await asyncio.sleep(delay - deviation + 2 * deviation * random.random())
             self.logger.debug("WatchDog loop")
-            if not self.watchdog_waiter.is_set() and failed > config.watchdog.failed_count:
+            if not waiter.is_set() and failed > config.watchdog.failed_count:
                 self.logger.warning("WatchDog is more %s failed. Deactivate process", failed)
                 self.stop()
-            elif not self.watchdog_waiter.is_set():
+            elif not waiter.is_set():
                 failed += 1
                 continue
-            self.watchdog_waiter.clear()
+            waiter.clear()
             failed = 0

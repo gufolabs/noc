@@ -13,7 +13,14 @@ from contextlib import suppress
 from itertools import chain
 from typing import (
     Any,
+    TypedDict,
 )
+
+
+class _GenericPortVlans(TypedDict):
+    tagged_vlans: list[int]
+    untagged_vlan: int | None
+
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -76,7 +83,7 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
             )
         return mib["Q-BRIDGE-MIB::dot1qPvid"], mib["Q-BRIDGE-MIB::dot1qVlanCurrentEgressPorts"]
 
-    def get_switchport(self) -> defaultdict[int, dict[str, int | list | None]]:
+    def get_switchport(self) -> defaultdict[int, _GenericPortVlans]:
         # noc::interface::bridge_mode:: access/trunk/hybrid
         result = defaultdict(lambda: {"tagged_vlans": [], "untagged_vlan": None})
         pid_ifindex_mappings = self.get_bridge_ifindex_mappings()

@@ -22,6 +22,7 @@ from noc.core.service.deps.service import get_service
 from ..auth import authenticate, get_jwt_token, get_user_from_jwt, register_last_login
 from ..models.token import TokenRequest, TokenResponse
 from ..service import LoginService
+from .auth import _client_host
 
 router = APIRouter()
 ta_TokenRequest = TypeAdapter(TokenRequest)
@@ -84,7 +85,7 @@ async def token(
         return get_token_response(user)
     if req.grant_type == "password":
         # ROPCGrantRequest
-        auth_req = {"user": req.username, "password": req.password, "ip": request.client.host}
+        auth_req = {"user": req.username, "password": req.password, "ip": _client_host(request)}
     elif req.grant_type == "client_credentials" and authorization:
         # CCGrantRequest + Basic auth header
         schema, data = authorization.split(" ", 1)
@@ -106,7 +107,7 @@ async def token(
                 status_code=HTTPStatus.BAD_REQUEST,
             )
         user, password = auth_data.split(":", 1)
-        auth_req = {"user": user, "password": password, "ip": request.client.host}
+        auth_req = {"user": user, "password": password, "ip": _client_host(request)}
     else:
         return JSONResponse(
             content={"error": "unsupported_grant_type", "error_description": "Invalid grant type"},

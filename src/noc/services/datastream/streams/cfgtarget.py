@@ -92,6 +92,8 @@ class Target(NamedTuple):
             )
         if self.remote_system:
             rs = RemoteSystem.get_by_id(self.remote_system)
+            if rs is None:
+                raise KeyError
             r["remote_system"] = {"id": str(rs.id), "name": rs.name}
             r["remote_id"] = self.remote_id
             r["mappings"].append(
@@ -99,6 +101,8 @@ class Target(NamedTuple):
             )
         if self.adm_domain_remote_system:
             rs = RemoteSystem.get_by_id(self.adm_domain_remote_system)
+            if rs is None:
+                raise KeyError
             r["administrative_domain"]["remote_system"] = {
                 "id": str(rs.id),
                 "name": rs.name,
@@ -273,17 +277,23 @@ class CfgTrapDataStream(DataStream):
             raise KeyError(msg)
         # Process event policy
         state = State.get_by_id(state)
+        if state is None:
+            raise KeyError
         # Check if object capable to receive syslog events
         if not state.is_enabled_interaction("EVENT"):
             msg = "Disabled by processed event by State"
             raise KeyError(msg)
         target = Target(*mo[0])
         # Process sources
-        pool = str(Pool.get_by_id(pool).name)
+        p = Pool.get_by_id(pool)
+        if p is None:
+            raise KeyError
+        pool = str(p.name)
+        fm_p = Pool.get_by_id(fm_pool) if fm_pool else None
         r = {
             "id": str(mo_id),
             "pool": pool,
-            "fm_pool": str(Pool.get_by_id(fm_pool).name) if fm_pool else pool,
+            "fm_pool": str(fm_p.name) if fm_p else pool,
             "name": name,
             "bi_id": bi_id,
             "process_events": target.is_process_event,

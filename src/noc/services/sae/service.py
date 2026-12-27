@@ -71,10 +71,14 @@ class SAEService(BaseService):
     @contextlib.contextmanager
     def get_pg_connect(self):
         self.pg_pool_ready.wait()
-        connect = self.pg_pool.getconn()
+        pool = self.pg_pool
+        if pool is None:
+            msg = "PG pool is not initialized"
+            raise RuntimeError(msg)
+        connect = pool.getconn()
         if not connect.autocommit:
             connect.autocommit = True
         try:
             yield connect
         finally:
-            self.pg_pool.putconn(connect)
+            pool.putconn(connect)

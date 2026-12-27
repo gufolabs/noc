@@ -302,17 +302,15 @@ class CPE(
             if not metrics:
                 logger.debug("CPE metrics are not configured. Skipping")
                 continue
-            labels, hints = (
-                [f"noc::chassis::{cpe.global_id}"],
-                [
-                    f"cpe_type::{cpe.type}",
-                    f"local_id::{cpe.controller.local_id}",
-                ],
-            )
-            if cpe.controller.interface:
-                iface = cpe.get_cpe_interface()
-                if iface and iface.ifindex:
-                    hints.append(f"ifindex::{iface.ifindex}")
+            controller = cpe.controller
+            labels = [f"noc::chassis::{cpe.global_id}"]
+            hints = [f"cpe_type::{cpe.type}"]
+            if controller:
+                hints.append(f"local_id::{controller.local_id}")
+                if controller.interface:
+                    iface = cpe.get_cpe_interface()
+                    if iface and iface.ifindex:
+                        hints.append(f"ifindex::{iface.ifindex}")
             yield MetricCollectorConfig(
                 collector="cpe",
                 metrics=tuple(metrics),
@@ -327,14 +325,18 @@ class CPE(
         """Return MetricConfig for Metrics service"""
         if not cpe.state or not cpe.state.is_productive:
             return {}
+        controller = cpe.controller
+        if not controller:
+            return {}
+        mo = controller.managed_object
         return {
             "type": "cpe",
             "bi_id": cpe.bi_id,
-            "fm_pool": cpe.controller.managed_object.get_effective_fm_pool().name,
+            "fm_pool": mo.get_effective_fm_pool().name,
             "exposed_labels": Label.build_expose_labels(cpe.effective_labels, "expose_metric"),
             "labels": [],
             "rules": list(MetricRule.get_affected_rules(cpe.get_matcher_ctx())),
-            "sharding_key": cpe.controller.managed_object.bi_id if cpe.controller else None,
+            "sharding_key": mo.bi_id,
             "items": [],
         }
 
@@ -348,6 +350,8 @@ class CPE(
         return bool(self.profile.get_metric_discovery_interval())
 
     def get_cpe_interface(self):
+        if self.controller is None:
+            return None
         return self.controller.get_interface()
 
     def get_dynamic_classification_policy(self):

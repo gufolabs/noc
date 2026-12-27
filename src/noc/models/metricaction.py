@@ -161,6 +161,8 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         # Configs
         node_configs = defaultdict(dict)
         for p in self.params:
+            if not p.name:
+                continue
             value = kwargs.get(p.name, p.default)
             if not value:
                 continue
@@ -300,13 +302,18 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
             if thresholds:
                 nodes["alarm"].config["thresholds"] = thresholds
             if dkey_input:
+                if nodes["alarm"].inputs is None:
+                    nodes["alarm"].inputs = []
                 nodes["alarm"].inputs.append(
                     InputItem(name=dkey_input.name, node=dkey_input.node, dynamic=True)
                 )
         # Apply param to Node config
         for node_id in node_configs:
             if node_id in nodes:
-                nodes[node_id].config.update(node_configs[node_id])
+                node = nodes[node_id]
+                if node.config is None:
+                    node.config = {}
+                node.config.update(node_configs[node_id])
         if enable_dump:
             nodes["dump"] = NodeItem(
                 name=f"{prefix}dump",
@@ -314,6 +321,8 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
                 inputs=[*inputs[:], key_input or g_input],
             )
             if dkey_input:
+                if nodes["dump"].inputs is None:
+                    nodes["dump"].inputs = []
                 nodes["dump"].inputs.append(dkey_input)
         if not nodes:
             return None

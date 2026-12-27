@@ -465,9 +465,14 @@ class ClassifierService(BaseService):
         )
         # Calculate partition
         if mo:
-            fm_pool = mo.get_effective_fm_pool().name
+            fp = mo.get_effective_fm_pool()
+            fm_pool = fp.name if fp else None
         else:
-            fm_pool = Pool.get_default_fm_pool().name
+            d_pool = Pool.get_default_fm_pool()
+            fm_pool = d_pool.name if d_pool else None
+        if fm_pool is None:
+            msg = f"FM pool not found for event {event.id}"
+            raise ValueError(msg)
         stream = f"dispose.{fm_pool}"
         num_partitions = self.pool_partitions.get(fm_pool)
         if not num_partitions:
@@ -495,7 +500,11 @@ class ClassifierService(BaseService):
             event.target.address,
         )
         # Calculate partition
-        fm_pool = Pool.get_default_fm_pool().name
+        d_pool = Pool.get_default_fm_pool()
+        if d_pool is None:
+            msg = "Default FM pool not found"
+            raise ValueError(msg)
+        fm_pool = d_pool.name
         stream = f"dispose.{fm_pool}"
         num_partitions = self.pool_partitions.get(fm_pool)
         if not num_partitions:
@@ -677,6 +686,7 @@ class ClassifierService(BaseService):
             self.logger.info("[%s|%s|%s] Managed object found", event.id, mo.name, mo.address)
         # Process event
         resolved_vars = self.resolve_vars(event)
+        resolved_vars = resolved_vars or {}
         try:
             e_action, e_cfg, resolved_vars = await self.classify_event(event, resolved_vars)
         except Exception as e:
@@ -698,6 +708,9 @@ class ClassifierService(BaseService):
                 event.target.name,
                 event.target.address,
             )
+            return
+        if e_cfg is None:
+            self.logger.warning("[%s] No event config. Dropping event", event.id)
             return
         event.type.event_class = e_cfg.event_class
         # Deduplication
@@ -847,7 +860,7 @@ class ClassifierService(BaseService):
             "error_message": error or "",
             "raw_vars": {d.name: str(d.value) for d in event.data if d.name not in resolved_vars},
             "resolved_vars": {k: str(v) for k, v in resolved_vars.items()},
-            "vars": {k: str(v) for k, v in event.vars.items()} if event_config else {},
+            "vars": {k: str(v) for k, v in event.vars.items()} if event.vars else {},
             "snmp_trap_oid": event.type.id if event.type.source == EventSource.SNMP_TRAP else "",
             "target": event.target.model_dump(exclude={"is_agent"}, exclude_none=True),
             "target_reference": event.target.reference,
@@ -881,11 +894,13 @@ class ClassifierService(BaseService):
             )
         elif not mo and event.target.pool:
             p = Pool.get_by_name(event.target.pool)
-            data["pool"] = p.bi_id
+            if p is not None:
+                data["pool"] = p.bi_id
         if event.remote_system:
             rs = RemoteSystem.get_by_name(event.remote_system)
-            data["remote_system"] = rs.bi_id
-            data["remote_id"] = event.remote_id
+            if rs is not None:
+                data["remote_system"] = rs.bi_id
+                data["remote_id"] = event.remote_id
         self.register_metrics("events", [data])
 
     async def on_event_rules_ready(self) -> None:

@@ -44,7 +44,7 @@ class MMLBase(BaseCLI):
         # @todo: Apply encoding
         cmd = smart_bytes(cmd)
         self.logger.debug("Send: %r", cmd)
-        await self.stream.write(cmd)
+        await self._require_stream().write(cmd)
 
     async def submit(self):
         if not self.stream:
@@ -121,7 +121,7 @@ class MMLBase(BaseCLI):
         while True:
             try:
                 metrics["mml_reads", ("proto", self.name)] += 1
-                r = await self.stream.read(self.BUFFER_SIZE)
+                r = await self._require_stream().read(self.BUFFER_SIZE)
                 if r == self.SYNTAX_ERROR_CODE:
                     metrics["mml_syntax_errors", ("proto", self.name)] += 1
                     return self.SYNTAX_ERROR_CODE

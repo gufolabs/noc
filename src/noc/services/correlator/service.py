@@ -119,8 +119,9 @@ class CorrelatorService(BaseService):
     async def on_activate(self) -> None:
         self.slot_number, self.total_slots = await self.acquire_slot()
         self.is_distributed = self.total_slots > 1
+        d_pool = Pool.get_default_fm_pool()
         self.is_default_scheduler = (
-            self.slot_number == 0 and config.pool == Pool.get_default_fm_pool().name
+            self.slot_number == 0 and d_pool is not None and config.pool == d_pool.name
         )
         # Prepare scheduler
         if self.is_distributed:
@@ -156,7 +157,7 @@ class CorrelatorService(BaseService):
             )
         )
         # Subscribe stream, move to separate task to let the on_activate to terminate
-        self.dispose_stream_task = self.loop.create_task(
+        self.dispose_stream_task = self._require_loop().create_task(
             self.subscribe_stream(
                 f"dispose.{config.pool}",
                 self.slot_number,
@@ -739,7 +740,8 @@ class CorrelatorService(BaseService):
         if a.wait_ts and self.is_default_scheduler:
             mv = ActiveAlarm.get_min_wait_ts()
             if not mv or mv > a.wait_ts:
-                self.scheduler.submit(jcls=ALARM_WATCHER_JCLS, key="", keep_ts=False)
+                if self.scheduler is not None:
+                    self.scheduler.submit(jcls=ALARM_WATCHER_JCLS, key="", keep_ts=False)
         # if a.wait_ts:
         #     ts = a.wait_ts - datetime.datetime.now().replace(microsecond=0)
         #     call_later(
@@ -902,6 +904,7 @@ class CorrelatorService(BaseService):
             delayed_event
             for ts, delayed_event in history
             if ws < ts <= event.timestamp
+            and rule.event_class is not None
             and delayed_event.type.event_class == rule.event_class.name
         )
         if not de:
@@ -1536,7 +1539,7 @@ class CorrelatorService(BaseService):
                 "managed_object": managed_object.bi_id if managed_object else 0,
                 "target_reference": e.target.reference,
                 "target": e.target.model_dump(exclude={"is_agent"}, exclude_none=True),
-                "event_class": event_class.bi_id,
+                "event_class": event_class.bi_id if event_class else 0,
                 "alarm_class": a.alarm_class.bi_id if a else None,
                 "reopens": a.reopens if a else 0,
             }
@@ -1549,7 +1552,7 @@ class CorrelatorService(BaseService):
             self.logger.info(
                 "[%s] No Managed Object for event %s, Try raise reference",
                 event_id,
-                event_class.name,
+                event_class.name if event_class else "unknown",
             )
             return
         managed_object = ManagedObject.get_by_id(int(e.target.id))
@@ -1592,7 +1595,7 @@ class CorrelatorService(BaseService):
             if rule.stop_disposition:
                 break
         # Process delayed combo conditions on the event which completes the combo.
-        for rule in self.back_rules.get(event_class.id, []):
+        for rule in self.back_rules.get(event_class.id, []) if event_class else []:
             if not managed_object:
                 continue
             a_vars = rule.get_vars(e.vars)
@@ -1618,7 +1621,9 @@ class CorrelatorService(BaseService):
                 save_to_disposelog("clear", alarm)
         if not processed:
             self.logger.info(
-                "[%s] No disposition rules for class %s, skipping", event_id, event_class.name
+                "[%s] No disposition rules for class %s, skipping",
+                event_id,
+                event_class.name if event_class else "unknown",
             )
             return
         self.logger.info("[%s] Disposition complete", event_id)

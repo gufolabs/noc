@@ -126,6 +126,9 @@ class Command(BaseCommand):
         elif source.startswith("sla://"):
             source = source[6:]
             sla = SLAProbe.get_by_id(source)
+            if sla is None:
+                self.die(f"Unknown source {source}")
+                return
             # source = self.get_source(source)
             query = SQL_SLA % (
                 ",".join(metrics),
@@ -162,6 +165,8 @@ class Command(BaseCommand):
     def iter_metrics(
         self, f_input: str | None, metrics: list[str] | None = None
     ) -> Iterable[dict[str, float | str]]:
+        if not f_input:
+            return
         if (
             f_input.startswith("cpu://")
             or f_input.startswith("iface://")

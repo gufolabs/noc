@@ -87,6 +87,9 @@ class ConfiguredTopology(TopologyBase):
     @classmethod
     def iter_path(cls, gen_id: str) -> Iterable[PathItem]:
         cfg = ConfiguredMap.get_by_id(gen_id)
+        if cfg is None:
+            msg = f"ConfiguredMap {gen_id} not found"
+            raise ValueError(msg)
         yield PathItem(title=str(cfg.name), id=str(cfg.id), level=1)
 
     def add_objects_links(self, object_ids: list[int]) -> None:

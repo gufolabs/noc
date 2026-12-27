@@ -49,6 +49,8 @@ def iter_cleaned(g):
 def ensure_format(path) -> None:
     path = str(Path(path))
     comp = compressor_loader.get(config.etl.compression)
+    if comp is None:
+        return  # Compression format not found
     if comp.ext:
         if not path.endswith(comp.ext):
             return
@@ -63,6 +65,8 @@ def ensure_format(path) -> None:
     else:
         name = parts[-1]
     model = etl_model_loader.get(name)
+    if model is None:
+        return  # Model not found
     new_path = comp.get_path(f"{s_path[:-4]}.jsonl")
     with comp(path).open() as f:
         reader = csv.reader(iter_cleaned(f))

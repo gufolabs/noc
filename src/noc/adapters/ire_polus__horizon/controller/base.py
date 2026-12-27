@@ -208,6 +208,8 @@ class ChannelMixin(HorizonMixin, metaclass=ChannelMetaclass):
     def setup(self, ep: Endpoint, dry_run: bool = False, **kwargs) -> JobRequest | None:
         self.logger.info("Endpoint setup: %s", ep)
         # Get object
+        if not ep.resource:
+            return None
         obj = self.get_object(ep.resource)
         if not obj:
             self.logger.info("Object is not found: %s", ep.resource)
@@ -230,6 +232,8 @@ class ChannelMixin(HorizonMixin, metaclass=ChannelMetaclass):
     def cleanup(self, ep: Endpoint) -> JobRequest | None:
         self.logger.info("Endpoint cleanup: %s", ep)
         # Get object
+        if not ep.resource:
+            return None
         obj = self.get_object(ep.resource)
         if not obj:
             self.logger.info("Object is not found: %s", ep.resource)

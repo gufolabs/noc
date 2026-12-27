@@ -543,7 +543,7 @@ class Object(
         for model_id, c_name in self.model.iter_connection_proposals(name):
             if use_cable:
                 model = ObjectModel.get_by_id(model_id)
-                if bool(model.get_data("length", "length")):
+                if model and bool(model.get_data("length", "length")):
                     # Wired, Multiple Cable?
                     yield model, c_name
             elif remote_name and c_name != remote_name:
@@ -601,14 +601,16 @@ class Object(
                 )
                 child = Object.objects.filter(parent=self.id, parent_connection=name).first()
                 if child:
-                    o_name = child.model.get_outer().name
-                    c = ObjectConnection(
-                        connection=[
-                            ObjectConnectionItem(object=self, name=name),
-                            ObjectConnectionItem(object=child, name=o_name),
-                        ]
-                    )
-                    return c, child, o_name
+                    outer = child.model.get_outer() if child.model else None
+                    if outer:
+                        o_name = outer.name
+                        c = ObjectConnection(
+                            connection=[
+                                ObjectConnectionItem(object=self, name=name),
+                                ObjectConnectionItem(object=child, name=o_name),
+                            ]
+                        )
+                        return c, child, o_name
         # Strange things happen
         return None, None, None
 
@@ -1319,6 +1321,7 @@ class Object(
     def set_internal_connection(
         self, input: str, output: str, data: dict[str, str] | None = None
     ) -> None:
+        data = data or {}
         input = self.model.get_model_connection(input)
         if not input:
             msg = f"Not found connection: {input}"

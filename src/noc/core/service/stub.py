@@ -46,7 +46,23 @@ class ServiceStub:
         # Wait for IOLoop is ready
         self.is_ready.wait()
 
+    def _require_loop(self) -> asyncio.BaseEventLoop:
+        if self.loop is None:
+            msg = "Stub service event loop is not started"
+            raise RuntimeError(msg)
+        return self.loop
+
+    def _require_publish_queue(self) -> MessageStreamQueue:
+        if self.publish_queue is None:
+            self.init_publisher()
+        if self.publish_queue is None:
+            msg = "Publish queue is not initialized"
+            raise RuntimeError(msg)
+        return self.publish_queue
+
     def stop_publisher(self) -> None:
+        if self.publish_queue is None:
+            return
         self.logger.debug("Shutting down publisher")
         self.publish_queue.shutdown()
         self.logger.debug("Waiting for publisher to stop")
@@ -54,17 +70,18 @@ class ServiceStub:
         self.logger.debug("Publisher is stopped")
 
     def _start(self) -> None:
-        self.loop = get_loop()
+        loop = get_loop()
+        self.loop = loop
         # Initialize DCS
         self.dcs = dcs
         # Activate service
         self.logger.warning("Activating stub service")
         self.logger.warning("Starting IOLoop")
-        self.loop.call_soon(self.is_ready.set)
-        self.loop.run_forever()
+        loop.call_soon(self.is_ready.set)
+        loop.run_forever()
 
     def get_event_loop(self) -> asyncio.BaseEventLoop:
-        return self.loop
+        return self._require_loop()
 
     def open_rpc(self, name, pool=None, sync: bool = False, hints=None):
         """
@@ -97,9 +114,10 @@ class ServiceStub:
         async def inner() -> None:
             self.logger.debug("Running publisher coroutine")
             ev.set()
+            queue = self._require_publish_queue()
             async with MessageStreamClient() as client:
-                while not self.publish_queue.to_shutdown:
-                    req = await self.publish_queue.get(timeout=1)
+                while not queue.to_shutdown:
+                    req = await queue.get(timeout=1)
                     if not req:
                         continue  # Timeout or shutdown
                     try:
@@ -108,7 +126,7 @@ class ServiceStub:
                         self.logger.error("Failed to publish message: %s", e)
                         self.logger.error("Retry message")
                         await asyncio.sleep(1)
-                        self.publish_queue.put(req, fifo=False)
+                        queue.put(req, fifo=False)
             self.logger.debug("Stopping producer coroutine")
             self.is_publisher_stopped.set()
 
@@ -124,12 +142,10 @@ class ServiceStub:
         key: bytes | None = None,
         headers: dict[str, bytes] | None = None,
     ) -> None:
-        if not self.publish_queue:
-            self.init_publisher()
         req = MessageStreamClient.get_publish_request(
             data=value, stream=stream, partition=partition, sharding_key=key, headers=headers
         )
-        self.publish_queue.put(req)
+        self._require_publish_queue().put(req)
 
     async def send_message(
         self,

@@ -31,8 +31,12 @@ class L2DomainTopology(TopologyBase):
     header = t("title-l2-domains")
 
     def __init__(self, l2domain, **settings) -> None:
-        self.l2domain = L2Domain.get_by_id(l2domain)
-        self.logger = PrefixLoggerAdapter(logger, self.l2domain.name)
+        ld = L2Domain.get_by_id(l2domain)
+        if ld is None:
+            msg = f"L2Domain {l2domain} not found"
+            raise ValueError(msg)
+        self.l2domain: L2Domain = ld
+        self.logger = PrefixLoggerAdapter(logger, ld.name)
         super().__init__(**settings)
 
     def gen_id(self) -> str | None:

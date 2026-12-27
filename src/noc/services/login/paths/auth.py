@@ -33,6 +33,15 @@ from ..auth import (
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
+
+def _client_host(request: Request) -> str:
+    """
+    Return client host or 'unknown' if not available
+    """
+    client = request.client
+    return client.host if client else "unknown"
+
+
 PINHOLE_PATHS = {
     "/",
     "/api/login/login",
@@ -94,7 +103,7 @@ async def auth(
         return await auth_authorization(
             request=request, authorization=authorization, svc=svc, pinned_user=cert_user
         )
-    logger.error("[%s] Denied: Unsupported authentication method", request.client.host)
+    logger.error("[%s] Denied: Unsupported authentication method", _client_host(request))
     return JSONResponse({"status": False}, status_code=401)
 
 
@@ -113,7 +122,9 @@ async def auth_cookie(
             {"status": True}, status_code=200, headers={"Remote-User": encode_user(user)}
         )
     except ValueError as e:
-        logger.error("[Cookie][%s] Denied: %s", request.client.host, str(e) or "Unspecified reason")
+        logger.error(
+            "[Cookie][%s] Denied: %s", _client_host(request), str(e) or "Unspecified reason"
+        )
         return JSONResponse({"status": False}, status_code=401)
 
 
@@ -124,7 +135,7 @@ async def auth_private_token(
     Authenticate against Private-Token header
     """
     reason = None
-    remote_ip = request.client.host
+    remote_ip = _client_host(request)
     user, access = get_api_access(private_token, remote_ip)
     if user and access and (not pinned_user or user == pinned_user):
         return JSONResponse(
@@ -183,13 +194,13 @@ async def auth_authorization(
             )
         logger.error(
             "[Authorization][%s] Denied: Unsupported authorization schema '%s'",
-            request.client.host,
+            _client_host(request),
             schema,
         )
     else:
         logger.error(
             "[Authorization][%s] Denied: Unsupported authorization header",
-            request.client.host,
+            _client_host(request),
         )
     return JSONResponse({"status": False}, status_code=401)
 
@@ -200,7 +211,7 @@ async def auth_authorization_basic(
     """
     HTTP Basic authorization handler
     """
-    remote_ip = request.client.host
+    remote_ip = _client_host(request)
     auth_data = codecs.decode(data.encode(), "base64").decode()
     if ":" not in auth_data:
         logger.error("[Authorization|Basic][%s] Denied: Malformed data", remote_ip)
@@ -237,7 +248,7 @@ async def auth_authorization_bearer(
             raise ValueError(msg)
     except ValueError:
         logger.error(
-            "[Authorization|Bearer][%s] Denied: Authentication failed", request.client.host
+            "[Authorization|Bearer][%s] Denied: Authentication failed", _client_host(request)
         )
         return JSONResponse({"status": False}, status_code=401)
     return JSONResponse(

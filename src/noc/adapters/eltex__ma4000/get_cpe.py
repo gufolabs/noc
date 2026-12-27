@@ -67,7 +67,11 @@ class Script(BaseGetCPE[EltexMA4000Profile]):
                             "model": data.get("equipment_id"),
                             "serial": data.get("serial_number"),
                             "version": data.get("software_version"),
-                            "distance": float(data.get("ont_distance").split()[0]) * 1000,
+                            "distance": (
+                                float(data["ont_distance"].split()[0]) * 1000
+                                if data.get("ont_distance")
+                                else None
+                            ),
                         }
                     )
         return r

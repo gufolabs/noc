@@ -186,6 +186,7 @@ class Command(BaseCommand):
                     self.print(
                         f"[{event_class_rule.name}] Testing with result: Cannot find matching rule"
                     )
+                    continue
                 self.print(
                     f"[{event_class_rule.name}] Testing with result: {rule.name}: '{rule.event_class_name}': {e_vars}"
                 )

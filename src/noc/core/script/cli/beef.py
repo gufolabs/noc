@@ -9,7 +9,6 @@
 import asyncio
 
 from .cli import CLI
-from .stream import BaseStream
 from .telnet import TelnetStream
 
 
@@ -66,15 +65,22 @@ class BeefCLI(CLI):
         self.state = "notconnected"
         self.state_tasks: set[asyncio.Task[None]] = set()
 
-    def get_stream(self) -> BaseStream:
+    def get_stream(self) -> BeefStream:
         return BeefStream(self)
+
+    def _require_stream(self) -> BeefStream:
+        stream = self.stream
+        if not isinstance(stream, BeefStream):
+            msg = "CLI stream is not a BeefStream"
+            raise RuntimeError(msg)
+        return stream
 
     def set_state(self, state) -> None:
         changed = self.state != state
         super().set_state(state)
         # Force state enter reply
         if changed:
-            task = asyncio.get_running_loop().create_task(self.stream.enter_state(state))
+            task = asyncio.get_running_loop().create_task(self._require_stream().enter_state(state))
             self.state_tasks.add(task)
             task.add_done_callback(self.state_tasks.discard)
 
@@ -82,13 +88,13 @@ class BeefCLI(CLI):
         self.logger.debug("Replying '%s' state", state)
         beef = self.script.request_beef()
         for reply in beef.iter_fsm_state_reply(state):
-            await self.stream.write(reply)
+            await self._require_stream().write(reply)
 
     async def send(self, cmd: bytes) -> None:
         self.logger.debug("Send: %r", cmd)
         if self.state != "prompt":
             return  # Will be replied via reply_state
-        await self.stream.write(cmd[: -len(self.profile.command_submit)])
+        await self._require_stream().write(cmd[: -len(self.profile.command_submit)])
 
     def is_beef(self) -> bool:
         return True

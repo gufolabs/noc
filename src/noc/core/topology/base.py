@@ -64,7 +64,7 @@ class TopologyBase(ABC):
 
     def __init__(self, **kwargs) -> None:
         # Hints
-        self.node_hints: dict[str, Any] | None = kwargs.get("node_hints") or {}
+        self.node_hints: dict[str, Any] = kwargs.get("node_hints") or {}
         self.link_hints: dict[str, Any] | None = kwargs.get("link_hints") or {}
         self.pn = 0
         # Caches

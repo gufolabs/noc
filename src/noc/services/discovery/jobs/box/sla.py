@@ -92,6 +92,8 @@ class SLACheck(DiscoveryCheck):
         for group, name in new_probes:
             self.logger.info("[%s|%s] Creating probe", group, name)
             new_data = new_probes.get((group, name))
+            if new_data is None:
+                continue
             probe = SLAProbe(
                 managed_object=self.object,
                 name=name,

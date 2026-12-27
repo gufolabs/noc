@@ -258,19 +258,21 @@ class KafkaClient:
         if name.startswith("__"):
             return {}
         cfg = get_stream(name)
+        s_cfg = cfg.config
         # Replica not more 3
-        isr = min(cfg.config.replication_factor or 3, replication_factor or 1) - 1
+        isr = min((s_cfg.replication_factor if s_cfg else None) or 3, replication_factor or 1) - 1
         r = {
             "min.insync.replicas": max(isr, 1),
         }
-        if cfg.config.retention_bytes:
-            r["retention.bytes"] = str(cfg.config.retention_bytes)
-        if cfg.config.retention_ages:
-            r["retention.ms"] = str(cfg.config.retention_ages * 1000)
-        if cfg.config.segment_bytes:
-            r["segment.bytes"] = str(cfg.config.segment_bytes)
-        if cfg.config.segment_ages:
-            r["segment.ms"] = str(cfg.config.segment_ages * 1000)
+        if s_cfg:
+            if s_cfg.retention_bytes:
+                r["retention.bytes"] = str(s_cfg.retention_bytes)
+            if s_cfg.retention_ages:
+                r["retention.ms"] = str(s_cfg.retention_ages * 1000)
+            if s_cfg.segment_bytes:
+                r["segment.bytes"] = str(s_cfg.segment_bytes)
+            if s_cfg.segment_ages:
+                r["segment.ms"] = str(s_cfg.segment_ages * 1000)
         return r or None
 
     async def create_stream(

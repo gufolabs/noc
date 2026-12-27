@@ -667,6 +667,9 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         else:
             fm_pool = Pool.get_default_fm_pool()
             partition = 0
+        if fm_pool is None:
+            msg = "FM Pool not found"
+            raise ValueError(msg)
         stream = f"dispose.{fm_pool.name}"
         service = get_service()
         num_partitions = asyncio.run(service.get_stream_partitions(stream))
@@ -813,6 +816,9 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
                 # stop
                 self.stop_watch(w.effect, w.key)
         pool = Pool.get_default_fm_pool()
+        if pool is None:
+            msg = "Default FM Pool not found"
+            raise ValueError(msg)
         for job in jobs:
             self.refresh_job(job, is_clear=is_clear, is_update=is_update, pool=pool.name)
 
@@ -837,7 +843,11 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     def effective_style(self) -> Style:
         if self.custom_style:
             return self.custom_style
-        return AlarmSeverity.get_severity(self.severity).style
+        s = AlarmSeverity.get_severity(self.severity)
+        if s is None:
+            msg = f"AlarmSeverity for severity {self.severity} not found"
+            raise ValueError(msg)
+        return s.style
 
     def rewrite_alarm_class(self, alarm_class: AlarmClass, dry_run: bool = False) -> None:
         """Replace Alarm Class on Active Alarm"""
@@ -1491,6 +1501,9 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             job_id = str(job.id)
         # Run Scheduler
         pool = Pool.get_default_fm_pool()
+        if pool is None:
+            msg = "Default FM Pool not found"
+            raise ValueError(msg)
         self.refresh_job(job_id, is_update=is_update, pool=pool.name)
 
     def refresh_job(

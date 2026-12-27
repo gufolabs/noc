@@ -318,7 +318,7 @@ class ManagedObjectDS(BaseDataSource):
         requested_caps:
         """
         caps = {c["capability"]: c["value"] for c in caps}
-        for cid, fields in requested_caps.items():
+        for cid, fields in (requested_caps or {}).items():
             for f_name, f_default in fields:
                 yield f_name, caps.get(cid, f_default)
 
@@ -327,7 +327,7 @@ class ManagedObjectDS(BaseDataSource):
         cls, mappings: list[dict[str, Any]], requested_mappings: dict[str, str] | None = None
     ) -> AsyncIterable[tuple[str, Any]]:
         mappings = {c["remote_system"]: c["remote_id"] for c in mappings}
-        for rid, r_name in requested_mappings.items():
+        for rid, r_name in (requested_mappings or {}).items():
             yield r_name, mappings.get(rid, "")
 
     @staticmethod
@@ -589,23 +589,23 @@ class ManagedObjectDS(BaseDataSource):
             if "links" in mo:
                 yield num, "link_count", len(mo["links"])
             if "profile" in mo:
-                yield (
-                    num,
-                    "profile",
-                    (Profile.get_by_id(mo["profile"]).name if mo["profile"] else None),
-                )
+                p = Profile.get_by_id(mo["profile"]) if mo["profile"] else None
+                yield num, "profile", p.name if p else None
             if "pool" in mo:
-                yield num, "pool", Pool.get_by_id(mo["pool"]).name if mo["pool"] else None
+                p = Pool.get_by_id(mo["pool"]) if mo["pool"] else None
+                yield num, "pool", p.name if p else None
             if "platform" in mo:
                 platform = mo["platform"]
-                yield num, "model", Platform.get_by_id(platform).name if platform else None
+                pm = Platform.get_by_id(platform) if platform else None
+                yield num, "model", pm.name if pm else None
             if "version" in mo:
                 version_id = mo["version"]
                 fw = Firmware.get_by_id(version_id) if version_id else None
                 yield num, "sw_version", fw.version if fw else None
                 yield num, "sw_version_full", fw.full_name if fw else None
             if "vendor" in mo:
-                yield num, "vendor", Vendor.get_by_id(mo["vendor"]).name if mo["vendor"] else None
+                v = Vendor.get_by_id(mo["vendor"]) if mo["vendor"] else None
+                yield num, "vendor", v.name if v else None
             if hostname_map:
                 yield num, "hostname", hostname_map.get(mo["id"])
             if mac_map:
@@ -615,25 +615,15 @@ class ManagedObjectDS(BaseDataSource):
             if "avail_status" in mo:
                 yield num, "avail", {None: "--", True: "yes", False: "no"}[mo["avail_status"]]
             if "auth_profile" in mo:
-                yield (
-                    num,
-                    "auth_profile",
-                    (
-                        AuthProfile.get_by_id(mo["auth_profile"]).name
-                        if mo["auth_profile"]
-                        else None
-                    ),
-                )
+                ap = AuthProfile.get_by_id(mo["auth_profile"]) if mo["auth_profile"] else None
+                yield num, "auth_profile", ap.name if ap else None
             if "administrative_domain__name" in mo:
                 yield num, "administrativedomain", mo["administrative_domain__name"]
             if "object_profile__name" in mo:
                 yield num, "object_profile", mo["object_profile__name"]
             if "project" in mo:
-                yield (
-                    num,
-                    "project",
-                    (Project.get_by_id(mo["project"]).name if mo["project"] else None),
-                )
+                pr = Project.get_by_id(mo["project"]) if mo["project"] else None
+                yield num, "project", pr.name if pr else None
             if "labels" in mo:
                 yield num, "object_labels", mo["labels"]
             if "container_path" in mo:

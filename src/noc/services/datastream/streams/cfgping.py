@@ -60,6 +60,8 @@ class CfgPingDataStream(DataStream):
             report_ping_attempts,
         ) = mo[0]
         state = State.get_by_id(state)
+        if state is None:
+            raise KeyError
         if (
             not state.is_enabled_interaction("ALARM")
             or not address
@@ -68,11 +70,15 @@ class CfgPingDataStream(DataStream):
             or ping_interval < 0
         ):
             raise KeyError
-        pool = str(Pool.get_by_id(pool).name)
+        p = Pool.get_by_id(pool)
+        if p is None:
+            raise KeyError
+        pool = str(p.name)
+        fm_p = Pool.get_by_id(fm_pool) if fm_pool else None
         r = {
             "id": str(mo_id),
             "pool": pool,
-            "fm_pool": str(Pool.get_by_id(fm_pool).name) if fm_pool else pool,
+            "fm_pool": str(fm_p.name) if fm_p else pool,
             "address": str(address),
             "interval": ping_interval,
             "policy": ping_policy,

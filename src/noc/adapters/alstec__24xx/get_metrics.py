@@ -54,9 +54,11 @@ class Script(GetMetricsScript):
             if column:
                 k, v = line.split(":")
                 r[column + k.strip().lower()] = v.strip()
-        if r.get("ram:total") and r.get("ram:used"):
-            used = int(r.get("ram:used").split(" ")[0])
-            total = int(r.get("ram:total").split(" ")[0])
+        ram_used = r.get("ram:used")
+        ram_total = r.get("ram:total")
+        if ram_total and ram_used:
+            used = int(ram_used.split(" ")[0])
+            total = int(ram_total.split(" ")[0])
             self.set_metric(id=("Memory | Load | 1min", None), value=round(used * 100.0 / total))
 
     @metrics(

@@ -38,6 +38,18 @@ class SVG:
         self._tree: ET.ElementTree
         self._defs: dict[str, ET.Element] = {}
 
+    def _require_root(self) -> ET.Element:
+        """Return the root element.
+
+        Raises:
+            ValueError: If the tree has no root element.
+        """
+        root = self._tree.getroot()
+        if root is None:
+            msg = "SVG tree has no root element"
+            raise ValueError(msg)
+        return root
+
     @classmethod
     def init(cls: type[Self]) -> Self:
         """
@@ -216,7 +228,7 @@ class SVG:
         if defs is None:
             # Create defs element
             defs = ET.Element(self.DEFS)
-            self._tree.getroot().insert(0, defs)
+            self._require_root().insert(0, defs)
         else:
             if not self._defs:
                 # Index existing defs
@@ -262,7 +274,7 @@ class SVG:
             for c in src_defs:
                 self.append_def(c)
             # Remove defs from source
-            source._tree.getroot().remove(src_defs)
+            source._require_root().remove(src_defs)
         # Get transform attributes
         attrs = {"transform": self.get_transform(el)}
         # Remove additional slots
@@ -315,7 +327,7 @@ class SVG:
             for c in src_defs:
                 self.append_def(c)
             # Remove defs from source
-            source._tree.getroot().remove(src_defs)
+            source._require_root().remove(src_defs)
         # Group element
         attrs = {"transform": f"translate({x}, {y})"}
         if kwargs:
@@ -445,7 +457,7 @@ class SVG:
         Returns:
             SVG width in mm.
         """
-        el = self._tree.getroot()
+        el = self._require_root()
         w = el.get("width")
         if w is not None:
             return self._get_size(w)
@@ -460,7 +472,7 @@ class SVG:
         """
         Set width
         """
-        el = self._tree.getroot()
+        el = self._require_root()
         if el.get("width") is not None:
             el.set("width", str(value))
             return
@@ -480,7 +492,7 @@ class SVG:
         Returns:
             SVG height in mm.
         """
-        el = self._tree.getroot()
+        el = self._require_root()
         h = el.get("height")
         if h is not None:
             return self._get_size(h)
@@ -495,7 +507,7 @@ class SVG:
         """
         Set height
         """
-        el = self._tree.getroot()
+        el = self._require_root()
         if el.get("height") is not None:
             el.set("height", str(value))
             return
@@ -512,7 +524,7 @@ class SVG:
         """
         Get root element.
         """
-        return self._tree.getroot()
+        return self._require_root()
 
     def iter_id(self) -> Iterable[str]:
         """
@@ -532,7 +544,7 @@ class SVG:
         s.extend(f"  {k}: {v};" for k, v in self.HIGHLIGHT_STYLE.items())
         s.append("}")
         style = ET.Element(self.STYLE)
-        self._tree.getroot().insert(0, style)
+        self._require_root().insert(0, style)
         style.text = "\n".join(s)
 
     def _get_element_by_id(self, element_id: str) -> ET.Element | None:

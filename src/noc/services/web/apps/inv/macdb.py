@@ -85,6 +85,9 @@ class MACApplication(ExtApplication):
             r.append(f"segment = {segment}")
         if interface_profile:
             p = InterfaceProfile.get_by_id(interface_profile)
+            if p is None:
+                r.append("1 = 0")
+                return r
             r.append(f"interface_profile = {p.bi_id}")
         return r
 
@@ -146,8 +149,8 @@ class MACApplication(ExtApplication):
                     "managed_object__label": str(mo_name),
                     "interface": str(d["interface"]),
                     "description": d["description"],
-                    "pool": str(pool),
-                    "pool__label": pool.name,
+                    "pool": str(pool) if pool else "",
+                    "pool__label": pool.name if pool else "",
                     "object_profile": str(op),
                     "object_profile__label": op_name or "",
                 }
@@ -182,8 +185,8 @@ class MACApplication(ExtApplication):
                     "managed_object__label": str(mo_name),
                     "interface": str(d["interface"]),
                     "description": d["description"],
-                    "pool": str(pool),
-                    "pool__label": pool.name,
+                    "pool": str(pool) if pool else "",
+                    "pool__label": pool.name if pool else "",
                     "object_profile": str(op),
                     "object_profile__label": op_name or "",
                 }
@@ -288,7 +291,7 @@ class MACApplication(ExtApplication):
                     "managed_object_name": mo_name,
                     "interface_name": d["interface"],
                     "description": d["description"],
-                    "pool": pool.name,
+                    "pool": pool.name if pool else "",
                     "object_profile": op_name,
                 }
             )

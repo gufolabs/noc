@@ -30,6 +30,9 @@ class OtnOscMapper(BaseMapper):
             return f"{o_name}\\n{model}"
 
         db_ep = DBEndpoint.objects.filter(channel=self.channel.id, is_root=True).first()
+        if db_ep is None:
+            msg = f"DBEndpoint for channel {self.channel.id} not found"
+            raise ValueError(msg)
         controller = OTNOSCController()
         path = list(controller.iter_path(Endpoint.from_resource(db_ep.resource)))
         self.add_subgraph(

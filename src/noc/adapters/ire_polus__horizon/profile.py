@@ -132,7 +132,7 @@ class PolusParam:
         """
         Check param is_info
         """
-        return self.code.lower() in INFO_PARAMS
+        return self.code is not None and self.code.lower() in INFO_PARAMS
 
     @property
     def port(self) -> str | None:

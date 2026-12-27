@@ -653,6 +653,9 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
             components = Component.get_components(params=params)
             common = components["common"]
             c_fru = self.get_fru(common)
+            if c_fru is None:
+                self.logger.warning("[%s] FRU is not found. Skipping card", num)
+                continue
             sensors = self.get_sensors(common, slot)
             card = {
                 "type": "LINECARD",

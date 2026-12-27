@@ -136,4 +136,4 @@ class LoginService(BaseService):
         )
 
     async def on_activate(self) -> None:
-        self.loop.create_task(self.subscribe_streams())
+        self._require_loop().create_task(self.subscribe_streams())

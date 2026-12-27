@@ -45,14 +45,18 @@ class UDPSocket:
         self, data: bytes, address: tuple[str, int]
     ) -> tuple[bytes, tuple[str, int]]:
         loop = asyncio.get_running_loop()
-        fileno = self.socket.fileno()
+        sock = self.socket
+        if sock is None:
+            msg = "UDP socket is closed"
+            raise RuntimeError(msg)
+        fileno = sock.fileno()
         write_ev = asyncio.Event()
         loop.add_writer(fileno, write_ev.set)
         try:
             await write_ev.wait()
         finally:
             loop.remove_writer(fileno)
-        self.socket.sendto(data, address)
+        sock.sendto(data, address)
         while True:
             read_ev = asyncio.Event()
             loop.add_reader(fileno, read_ev.set)
@@ -61,7 +65,7 @@ class UDPSocket:
             finally:
                 loop.remove_reader(fileno)
             try:
-                return self.socket.recvfrom(65536)
+                return sock.recvfrom(65536)
             except OSError as e:
                 if e.errno in _ERRNO_WOULDBLOCK:
                     continue
@@ -81,6 +85,6 @@ class UDPSocketContext:
         return self.sock
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
-        if self.to_close:
+        if self.to_close and self.sock is not None:
             self.sock.close()
             self.sock = None
