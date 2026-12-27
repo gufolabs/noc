@@ -35,7 +35,9 @@ class OSMXMLParser(GeocodingParser):
             self.current["nodes"].append(attrs["ref"])
 
     def xml_stop_element(self, name) -> None:
-        assert self.current is not None
+        # End tags of other elements (bounds, relation, ...) arrive too
+        if self.current is None:
+            return
         if name == "node":
             a = self.current["attrs"]
             self.nodes[a["id"]] = (a["lon"], a["lat"], self.current["tags"])

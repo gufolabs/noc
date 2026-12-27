@@ -125,7 +125,7 @@ class SubgraphNode(BaseCDAGNode):
         if cfg.output:
             self.measure_node = self.cdag.add_node(f"__measure_{id(self)}", "none")
             out_node = self.cdag.get_node(cfg.output)
-            if out_node and self.measure_node:
+            if out_node:
                 out_node.subscribe(self.measure_node, "x")
         # Construct all the rest
         super().__init__(

@@ -103,7 +103,6 @@ def csv_export(model, queryset=None, first_row_only=False):
             v = getattr(r, f)
             if v is None:
                 v = ""
-            code = getattr(v, "code")  # noqa: B009
             if f in {
                 "tags",
                 "labels",
@@ -113,8 +112,8 @@ def csv_export(model, queryset=None, first_row_only=False):
                 "effective_client_groups",
             }:
                 row.append(",".join(v))
-            elif f == "vendor" and code:
-                row.append(code)
+            elif f == "vendor" and getattr(v, "code", None):
+                row.append(getattr(v, "code", None))
             elif rel is None or not v:
                 row.append(v)
             else:
