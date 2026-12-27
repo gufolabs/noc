@@ -534,7 +534,7 @@ class AlarmApplication(ExtApplication):
         if children:
             d["alarms"] = {"expanded": True, "children": children}
         # Subscribers
-        if alarm.status == "A":
+        if alarm.status == "A" and isinstance(alarm, ActiveAlarm):
             d["subscribers"] = self.get_alarm_subscribers(alarm)
             d["is_subscribed"] = alarm.is_subscribed(user)
         # Groups
@@ -684,7 +684,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
-        if alarm.status != "A":
+        if alarm.status != "A" or not isinstance(alarm, ActiveAlarm):
             return self.response_not_found()
         if alarm.ack_ts:
             return {"status": False, "message": f"Already acknowledged by {alarm.ack_user}"}
@@ -702,7 +702,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
-        if alarm.status != "A":
+        if alarm.status != "A" or not isinstance(alarm, ActiveAlarm):
             return self.response_not_found()
         if not alarm.ack_ts:
             return {"status": False, "message": "Already unacknowledged"}
@@ -714,7 +714,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
-        if alarm.status == "A":
+        if alarm.status == "A" and isinstance(alarm, ActiveAlarm):
             alarm.subscribe(request.user)
             return self.get_alarm_subscribers(alarm)
         return []
@@ -724,7 +724,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if not alarm:
             return self.response_not_found()
-        if alarm.status == "A":
+        if alarm.status == "A" and isinstance(alarm, ActiveAlarm):
             alarm.unsubscribe(request.user)
             return self.get_alarm_subscribers(alarm)
         return []
@@ -740,7 +740,7 @@ class AlarmApplication(ExtApplication):
         alarm = get_alarm(id)
         if alarm.alarm_class is None or not alarm.alarm_class.user_clearable:
             return {"status": False, "error": "Deny clear alarm by user"}
-        if alarm.status == "A":
+        if alarm.status == "A" and isinstance(alarm, ActiveAlarm):
             # Send clear signal to the correlator
             user = logged_user(request)
             alarm.register_clear(f"Cleared by user: {user.username}", user=user)
@@ -763,6 +763,7 @@ class AlarmApplication(ExtApplication):
                 alarm.alarm_class is None
                 or not alarm.alarm_class.user_clearable
                 or alarm.status != "A"
+                or not isinstance(alarm, ActiveAlarm)
             ):
                 failed += 1
                 continue

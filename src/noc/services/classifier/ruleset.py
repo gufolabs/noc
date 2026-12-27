@@ -9,7 +9,7 @@
 import logging
 from collections import defaultdict
 from itertools import chain
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.config import config
@@ -26,7 +26,7 @@ from noc.core.fm.enum import EventSource
 from noc.core.fm.event import Event
 from noc.core.perf import metrics
 from noc.core.profile.loader import loader as profile_loader
-from noc.models import get_model
+from noc.models import NOCModel, get_model
 from noc.models.enumeration import Enumeration
 from noc.models.eventclassificationrule import EventClassificationRule
 from noc.models.profile import GENERIC_PROFILE
@@ -184,7 +184,7 @@ class RuleSet:
     @classmethod
     def resolve_resource(cls, v: VarItem, vv: dict[str, Any], managed_object: Any):
         """"""
-        m = get_model(v.resource_model)
+        m = cast("type[NOCModel]", get_model(v.resource_model))
         x = m.get_component(managed_object=managed_object, **vv)
         if x:
             vv[v.name] = x.name

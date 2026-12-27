@@ -156,9 +156,10 @@ class PathAPI(NBIAPI):
                     404, {"status": False, "error": f"Failed to find end of path: {e}"}
                 ) from e
         # Trace the path
-        if hasattr(req, "config"):
-            max_depth = req.config.max_depth
-            n_shortest = req.config.n_shortest
+        config = req.config
+        if config is not None:
+            max_depth = config.max_depth
+            n_shortest = config.n_shortest
         else:
             max_depth = MAX_DEPTH_DEFAULT
             n_shortest = N_SHORTEST_DEFAULT
@@ -221,7 +222,7 @@ class PathAPI(NBIAPI):
             if not mo:
                 msg = "Object not found"
                 raise ValueError(msg)
-            if interface:
+            if interface and hasattr(interface, "name"):
                 # Additional interface restriction
                 iface = mo.get_interface(interface.name)
                 if iface is None:
@@ -230,7 +231,7 @@ class PathAPI(NBIAPI):
                 return mo, iface
             # No interface restriction
             return mo, None
-        if interface:
+        if interface and hasattr(interface, "id"):
             iface = Interface.objects.filter(id=interface.id).first()
             if not iface:
                 msg = "Interface not found"

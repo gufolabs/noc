@@ -76,6 +76,7 @@ class RepoInline:
         return int(v)
 
     def get_parent(self, user, parent):
+        assert self.app is not None
         o = self.app.get_object_or_404(self.parent_model, id=self.clean_parent(parent))
         if self.check_access and not self.check_access(user, o):
             msg = "Not found"

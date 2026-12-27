@@ -106,6 +106,9 @@ class DatastreamAPI:
         # Get one datastream collection
         dsn = next(iter(data_stream_loader.keys()))
         ds = data_stream_loader.get(dsn)
+        if ds is None:
+            logger.error("Data stream %s not found", dsn)
+            return False
         coll = ds.get_collection()
         # Check pymongo has .watch
         if not hasattr(coll, "watch"):

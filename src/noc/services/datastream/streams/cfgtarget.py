@@ -12,7 +12,7 @@ from typing import Any, NamedTuple
 # NOC modules
 from noc.core.datastream.base import DataStream
 from noc.core.diagnostic.hub import SNMPTRAP_DIAG
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.models.label import Label
 from noc.models.managedobject import ManagedObject
 from noc.models.pool import Pool
@@ -366,12 +366,15 @@ class CfgTrapDataStream(DataStream):
         if not addresses:
             msg = f"Unsupported Trap Source Type: {trap_source_type}"
             raise KeyError(msg)
+        mapping_refs = [f"name:{name.lower()}"]
         r |= {
             "addresses": list(addresses.values()),
-            "mapping_refs": [f"name:{name.lower()}"],
+            "mapping_refs": mapping_refs,
         }
-        for m in r["opaque_data"]["mappings"]:
-            r["mapping_refs"].append(f"rs:{m['remote_system']['name']}:{m['remote_id']}")
+        mapping_refs.extend(
+            f"rs:{m['remote_system']['name']}:{m['remote_id']}"
+            for m in r["opaque_data"]["mappings"]
+        )
         svcs = Service.get_by_managed_object_id(mo_id)
         if svcs:
             r["services"] = [{"id": str(svc.id), "bi_id": str(svc.bi_id)} for svc in svcs]
@@ -399,6 +402,8 @@ class CfgTrapDataStream(DataStream):
         ):
             for a in d.get("ipv4_addresses", []):
                 ip = IP.prefix(a)
+                if not isinstance(ip, IPv4):
+                    continue
                 if ip.is_loopback:
                     continue
                 if_name, if_type = if_ids.get(str(d["interface"]), (None, None))

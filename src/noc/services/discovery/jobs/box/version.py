@@ -74,7 +74,9 @@ class VersionCheck(DiscoveryCheck):
             self.object.diagnostic.reset_diagnostics([SNMPTRAP_DIAG, SYSLOG_DIAG])
         # Sync version
         version = Firmware.ensure_firmware(self.object.profile, vendor, result["version"])
-        if not self.object.version or version.id != self.object.version.id:
+        if version is not None and (
+            not self.object.version or version.id != self.object.version.id
+        ):
             if self.object.version:
                 self.logger.info(
                     "Version changed: %s -> %s", self.object.version.version, version.version

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import orjson
 
@@ -55,7 +58,7 @@ class PathCard(BaseCard):
             except ValueError:
                 s_path = [mo1, mo2]
 
-        path = []
+        path: list[dict[str, Any]] = []
         for mo in s_path:
             if not mo.x or not mo.y:
                 continue

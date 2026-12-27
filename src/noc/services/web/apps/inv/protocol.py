@@ -59,6 +59,7 @@ class ProtocolApplication(ExtDocApplication):
             data.pop("discriminator_attr", None),
         )
         mi = ModelInterface.get_by_id(interface)
+        mi_name = mi.name if mi is not None else ""
         attr = mi.get_attr(attr) if mi else None
         if attr is None:
             return super().clean(data)
@@ -67,7 +68,7 @@ class ProtocolApplication(ExtDocApplication):
             value = attr._clean(d["value"])
             data["discriminators"].append(
                 {
-                    "data": [{"interface": mi.name, "attr": attr.name, "value": value}],
+                    "data": [{"interface": mi_name, "attr": attr.name, "value": value}],
                     "code": d["code"],
                 }
             )

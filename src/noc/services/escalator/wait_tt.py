@@ -12,6 +12,7 @@ import logging
 # NOC modules
 from noc.config import config
 from noc.core.scheduler.job import Job
+from noc.models.activealarm import ActiveAlarm
 from noc.models.ttsystem import TTSystem
 from noc.models.types.utils import get_alarm
 
@@ -42,6 +43,9 @@ def wait_tt(alarm_id) -> None:
     except tts.TTError as e:
         logger.error("Cannot get TT info: %s", e)
     if ti and ti["resolved"]:
+        if not isinstance(alarm, ActiveAlarm):
+            logger.info("[%s] Alarm is archived, skipping close", alarm_id)
+            return
         # Close alarm
         alarm.clear_alarm(
             f"Closed by TT {alarm.escalation_tt}",

@@ -716,7 +716,7 @@ class ClassifierService(BaseService):
         # Deduplication
         if self.deduplicate_event(event, e_cfg, resolved_vars):
             return
-        duplicate_vars = resolved_vars.copy()
+        duplicate_vars = (resolved_vars or {}).copy()
         # Fill deduplication filter
         self.dedup_filter.register(event, e_cfg, duplicate_vars)
         # Calculate rule variables

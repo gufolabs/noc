@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Third-party modules
-from django.http import HttpRequest
+from django.http import Http404, HttpRequest
 
 # NOC modules
 from noc.config import config
@@ -187,6 +187,8 @@ class MapPlugin(InvPlugin):
         return get_menu_item(d)
 
     def api_create(self, request: HttpRequest, model=None, name=None, x=None, y=None):
+        if model is None:
+            raise Http404
         # Find suitable container
         to_pop = model.name == "Ducts | Cable Entry"
         p = (x, y)

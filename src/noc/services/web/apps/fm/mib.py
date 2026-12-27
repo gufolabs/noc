@@ -10,6 +10,7 @@ from contextlib import suppress
 
 # Third-party modules
 import networkx as nx
+from django.core.files.uploadedfile import UploadedFile
 from django.http import HttpRequest
 
 # NOC modules
@@ -167,8 +168,11 @@ class MIBApplication(ExtDocApplication):
             n = len(left)
             for name in list(left.keys()):
                 try:
+                    f = left[name]
+                    if not isinstance(f, UploadedFile):
+                        continue
                     svc = open_sync_rpc("mib")
-                    r = svc.compile(MIB.guess_encoding(left[name].read()))
+                    r = svc.compile(MIB.guess_encoding(f.read()))
                     if r.get("status"):
                         del left[name]
                         errors.pop(name, None)

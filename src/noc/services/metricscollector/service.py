@@ -95,7 +95,7 @@ class MetricsCollectorService(BaseService):
         self.id_mappings: dict[str, list[CfgItem]] = {}
         self.n_parts: int = 0
         self.add_sources = 0
-        self.ready_event: asyncio.Event | None = asyncio.Event()
+        self.ready_event = asyncio.Event()
         self.event_source_ready = asyncio.Event()
         self.no_data_checker = NoDataChecker(
             nodata_record_ttl=config.metricscollector.nodata_record_ttl,

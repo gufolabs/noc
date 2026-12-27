@@ -11,7 +11,7 @@ from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.models.customfield import CustomField
 from noc.models.prefix import Prefix
 from noc.models.vrfgroup import VRFGroup
@@ -234,6 +234,8 @@ class PrefixNode(Node):
         if self.prefix.afi != "4":
             return
         p = IP.prefix(self.prefix.prefix)
+        if not isinstance(p, IPv4):
+            return
         ps = p.size
         if ps < 2:
             return

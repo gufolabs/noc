@@ -33,7 +33,7 @@ class SequenceJob(Job):
             ts = dt.datetime.now() + dt.timedelta(seconds=60)
             self.scheduler.postpone_job(self.attrs[self.ATTR_ID])
         else:
-            ts = self.object.get_next()
+            ts = self.object.get_next() if self.object is not None else None
         # Error
         if not ts:
             # Remove disabled job

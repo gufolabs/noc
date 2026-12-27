@@ -15,7 +15,7 @@ from django import forms
 # NOC modules
 # Django Modules
 from noc.core.i18n import t
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.validators import ValidationError, check_ipv4_prefix, check_ipv6_prefix
 from noc.models.prefix import Prefix
 from noc.models.vrf import VRF
@@ -51,12 +51,16 @@ class ReportSummary(SimpleReport):
         p = IP.prefix(prefix.prefix)
         allocated = [IP.prefix(a.prefix) for a in prefix.children_set.all()]
         if afi == "4":
-            allocated_30 = [a for a in allocated if a.mask == 30]
+            if not isinstance(p, IPv4):
+                return None
+            allocated = [a for a in allocated if isinstance(a, IPv4)]
         free = list(p.iter_free(allocated))
-        if afi == "4":
-            allocated_size = sum([a.size for a in allocated])
-            allocated_30_size = sum([a.size for a in allocated_30])
-            free_size = sum([a.size for a in free])
+        if afi == "4" and isinstance(p, IPv4):
+            allocated_4 = [a for a in allocated if isinstance(a, IPv4)]
+            allocated_30_4 = [a for a in allocated_4 if a.mask == 30]
+            allocated_size = sum([a.size for a in allocated_4])
+            allocated_30_size = sum([a.size for a in allocated_30_4])
+            free_size = sum([a.size for a in free if isinstance(a, IPv4)])
             total = p.size
             data = [
                 ("Allocated addresses", allocated_size, float(allocated_size) * 100 / float(total)),

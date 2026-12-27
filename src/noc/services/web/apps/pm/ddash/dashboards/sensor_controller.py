@@ -28,10 +28,12 @@ class SensorControllerDashboard(MODashboard):
             """
             Check interface profile has metrics
             """
-            ifaces = {}
-            sensors = {}
+            ifaces: dict[str, dict[str, object]] = {}
+            sensors: dict[str, dict[str, object]] = {}
             sensors_status = []
             for iface in Interface.objects.filter(managed_object=object, type="physical"):
+                if iface.name is None:
+                    continue
                 if iface.name in ["eth0", "st"]:
                     ifaces[iface.name] = {
                         "type": iface.profile.id,

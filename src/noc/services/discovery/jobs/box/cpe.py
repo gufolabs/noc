@@ -155,6 +155,9 @@ class CPECheck(DiscoveryCheck):
         elif mo:
             mo.fire_event("seen")
             return
+        if cpe.controller is None:
+            self.logger.info("[%s] CPE without controller. Skipping", cpe.global_id)
+            return
         # Create ManagedObject
         self.logger.info("[%s] Created ManagedObject %s", cpe.global_id, name)
         mo = ManagedObject(

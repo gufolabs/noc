@@ -24,6 +24,16 @@ class MOCardDashboard(MODashboard):
     template = "dash_mo_card.j2"
 
     def resolve_object_data(self, object):
+        if self.extra_template is None:
+            return {
+                "object_metrics": [],
+                "port_types": [],
+                "subifaces": [],
+                "radio_types": [],
+                "sfp_types": [],
+                "extra_vars": None,
+            }
+
         def interface_profile_has_metrics(profile) -> bool:
             """
             Check interface profile has metrics
@@ -144,9 +154,9 @@ class MOCardDashboard(MODashboard):
                     "asset", "part_no", scope="discovery"
                 ) or o.model.get_data("asset", "part_no")
                 for c in o.model.connections:
-                    if c.direction == "s" and c.name.lower() == "rx":
+                    if c.name is not None and c.direction == "s" and c.name.lower() == "rx":
                         data["rx"] = ", ".join(str(p) for p in c.protocols)
-                    if c.direction == "s" and c.name.lower() == "tx":
+                    if c.name is not None and c.direction == "s" and c.name.lower() == "tx":
                         data["tx"] = ", ".join(str(p) for p in c.protocols)
 
         return {

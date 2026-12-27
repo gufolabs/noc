@@ -243,7 +243,7 @@ class AssetCheck(DiscoveryCheck):
         if not o_type:
             self.logger.info(
                 "Cannot resolve type for: vendor=%s, part_no=%s (%s). Skipping...",
-                vnd.name,
+                vnd.name if vnd is not None else vendor,
                 description,
                 part_no,
             )

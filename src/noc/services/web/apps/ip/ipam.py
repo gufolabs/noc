@@ -8,8 +8,10 @@
 # Python modules
 from operator import itemgetter
 
-# Third-party modules
 # Third-party modules modules
+from typing import cast
+
+# Third-party modules
 import orjson
 from django.http import HttpRequest
 
@@ -124,6 +126,8 @@ class IPAMApplication(ExtApplication):
                 return self.response_bad_request("Invalid address")
             # Find prefix
             prefix = Prefix.get_parent(vrf, afi, prefix)
+            if prefix is None:
+                return self.response_bad_request("Invalid address")
             return {"id": prefix.id}
         return self.response_redirect_to_referrer(request)
 
@@ -235,7 +239,7 @@ class IPAMApplication(ExtApplication):
             spot = []
             for a in self.get_prefix_spot(prefix, extra=r_spots):
                 if cr and a is not None and a == cr[0]:
-                    c = [None if cc is None else cc.id for cc in cr[2]]
+                    c = [None if cc is None else cc.id for cc in cast("list[Prefix | None]", cr[2])]
                     if rrs:
                         cr = rrs.pop(0)
                 spot.append((None if a is None else a.address, c))

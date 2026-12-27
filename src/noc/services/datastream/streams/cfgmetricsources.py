@@ -6,12 +6,18 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, Protocol, cast
 
 # NOC modules
 from noc.core.datastream.base import DataStream
 from noc.models import get_model
 from noc.models.managedobject import ManagedObject
+
+
+class _MetricSource(Protocol):
+    def has_configured_metrics(self) -> bool: ...
+
+    def get_metric_config(self, source: Any) -> dict[str, Any]: ...
 
 
 class CfgMetricSourcesDataStream(DataStream):
@@ -26,7 +32,7 @@ class CfgMetricSourcesDataStream(DataStream):
         if not model:
             msg = f"Unknown metric source: {source_type}"
             raise KeyError(msg)
-        source = model.objects.filter(bi_id=sid).first()
+        source = cast("_MetricSource", model.objects.filter(bi_id=sid).first())
         if not source:
             msg = f"Source {source_type} with id {sid} not found"
             raise KeyError(msg)

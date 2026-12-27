@@ -129,7 +129,7 @@ class AlarmSeverity(
         return severities, weights, alpha
 
     @classmethod
-    def get_severity(cls, severity) -> AlarmSeverity | None:
+    def get_severity(cls, severity) -> AlarmSeverity:
         """
         Returns Alarm Severity instance corresponding to numeric value
         """

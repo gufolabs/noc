@@ -80,6 +80,8 @@ class RunnerService(BaseService):
             self.logger.info("Recovering from error")
 
     async def on_msg_submit(self, req: JobRequest) -> None:
+        if self.runner is None:
+            return
         try:
             metrics["submits"] += 1
             self.runner.submit(req)

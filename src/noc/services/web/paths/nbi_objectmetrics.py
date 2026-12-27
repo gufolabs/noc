@@ -101,13 +101,16 @@ class ObjectMetricsAPI(NBIAPI):
             id__in=list(objects)
         ).values_list("id", "bi_id", "profile"):
             id_to_bi[str(mo_id)] = bi_id
-            profiles[str(mo_id)] = Profile.get_by_id(profile_id).get_profile()
+            prof = Profile.get_by_id(profile_id)
+            profiles[str(mo_id)] = prof.get_profile() if prof is not None else None
         if not id_to_bi:
             raise HTTPException(404, f"Object(s) id not found: {','.join(str(o) for o in objects)}")
         # Prepare queries
         scopes = {}  # table_name -> ([fields, ..], [where, ..])
         for mc in req.metrics:
             profile = profiles[mc.object]
+            if profile is None:
+                raise HTTPException(404, f"Profile not found for object {mc.object}")
             try:
                 ifaces = tuple(
                     sorted(profile.convert_interface_name(i) for i in getattr(mc, "interfaces", []))

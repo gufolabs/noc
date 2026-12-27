@@ -14,9 +14,11 @@ class CronJob(PeriodicJob):
     model = CronTab
 
     def handler(self, **kwargs) -> None:
+        assert self.object is not None
         self.object.run()
 
     def schedule_next(self, status) -> None:
+        assert self.object is not None
         # Get next run
         ts = self.object.get_next()
         if not ts:

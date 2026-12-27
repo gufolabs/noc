@@ -59,6 +59,7 @@ class EscalationJob(SequenceJob):
         """
         Return True if alarm can be escalated.
         """
+        assert self.object is not None
         if self.object.forced:
             return True
         # return self.object.managed_object.can_escalate()
@@ -68,6 +69,7 @@ class EscalationJob(SequenceJob):
         """
         Stop sequence
         """
+        assert self.object is not None
         self.logger.info("Escalation sequence is completed")
         if (
             self.object.profile.repeat_escalations == "D"
@@ -88,6 +90,7 @@ class EscalationJob(SequenceJob):
         """
         Processed end escalation handlers
         """
+        assert self.object is not None
         self.check_closed()
         if not self.object.end_timestamp:
             self.object.end_timestamp = dt.datetime.now().replace(microsecond=0)
@@ -96,6 +99,7 @@ class EscalationJob(SequenceJob):
             self.remove_job()
 
     def handler(self, **kwargs) -> None:
+        assert self.object is not None
         self.logger.info("Performing escalations")
         changes = self.object.is_dirty
         if self.object.is_dirty:
@@ -193,6 +197,7 @@ class EscalationJob(SequenceJob):
         Iterate over chain action with current step
         """
 
+        assert self.object is not None
         ts = self.object.timestamp
         now = dt.datetime.now().replace(microsecond=0)
         self.logger.info("Start escalation sequence from: %s", self.object.sequence_num)
@@ -247,6 +252,7 @@ class EscalationJob(SequenceJob):
             e_ctx: Escalation Context
             changed: Was Changed
         """
+        assert self.object is not None
         # NOC modules
         from noc.models.template import Template
 
@@ -290,6 +296,7 @@ class EscalationJob(SequenceJob):
         """
         Close escalations
         """
+        assert self.object is not None
         self.logger.info("Escalation ended and will by closed. Try to deescalate")
         ctx = self.object.get_ctx()
         for item in self.object.escalations:
@@ -308,6 +315,8 @@ class EscalationJob(SequenceJob):
                 r = self.close_tt(tt, item.document_id)
             elif item.member == EscalationMember.NOTIFICATION_GROUP:
                 ng = NotificationGroup.get_by_id(int(item.key))
+                if ng is None:
+                    continue
                 cfg_item = self.object.get_item_by_key(str(ng.id))
                 if cfg_item and cfg_item.close_template:
                     subject = cfg_item.close_template.render_subject(**ctx)
@@ -330,6 +339,7 @@ class EscalationJob(SequenceJob):
         Args:
             tt_system: TTSystem Instance
         """
+        assert self.object is not None
         if tt_system:
             return tt_system.telemetry_sample
         return self.object.profile.telemetry_sample
@@ -341,6 +351,7 @@ class EscalationJob(SequenceJob):
         Args:
             message: message for add to log
         """
+        assert self.object is not None
         msg = message % args
         self.logger.info("[%s] Log alarm: %s", self.object.alarm, msg)
         if self.object.alarm.status == "C":
@@ -357,6 +368,7 @@ class EscalationJob(SequenceJob):
             tt_system: TTSystem for checked item
 
         """
+        assert self.object is not None
         r = []
         for item in self.object.items:
             if item.is_already_escalated:
@@ -377,6 +389,7 @@ class EscalationJob(SequenceJob):
 
     def get_action_context(self) -> list[TTActionContext]:
         """Return Available Action Context for escalation"""
+        assert self.object is not None
         r = []
         for action in self.object.profile.get_actions():
             if action == TTAction.ACK and self.object.alarm.ack_user:
@@ -399,6 +412,7 @@ class EscalationJob(SequenceJob):
             tt_id: Document ID
 
         """
+        assert self.object is not None
         cfg = self.object.profile.get_tt_system_config(tt_system)
         actions = self.get_action_context()
         return TTSystemCtx(
@@ -418,6 +432,7 @@ class EscalationJob(SequenceJob):
         Process escalation doc and fill already escalated alarms.
         Note: Must be called under the lock
         """
+        assert self.object is not None
         alarms = [item.alarm for item in self.object.items]
         esc_status: dict[ObjectId, ObjectId] = {}
         esc_tt: dict[ObjectId, str] = {}
@@ -509,6 +524,7 @@ class EscalationJob(SequenceJob):
                 self.log_alarm(f"Failed to append {item.id}: {item._message} ({e_status})")
                 e_status = "fail"
             ctx_map[item.id] = e_status
+        assert self.object is not None
         for item in self.object.items:
             if item.managed_object.id not in ctx_map:
                 continue

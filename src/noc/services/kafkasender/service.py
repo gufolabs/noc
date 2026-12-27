@@ -86,7 +86,7 @@ class KafkaSenderService(BaseService):
             # Internal error
             metrics["messages_sent_error", ("topic", topic)] += 1
             self.logger.error("Fatal error when send message: %s", e)
-            await self.producer.stop()
+            await producer.stop()
             self.producer = None
         except KafkaTimeoutError:
             metrics["messages_kafka_timeout_error", ("topic", topic)] += 1

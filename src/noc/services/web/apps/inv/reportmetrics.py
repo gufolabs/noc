@@ -163,7 +163,7 @@ class ReportMetricsDetailApplication(ExtApplication):
         }
 
         url = self.report_map[reporttype]["url"]
-        columns = columns.split(",")
+        columns = (columns or "").split(",")
         containers_address = {}
         if "object_container" in columns:
             containers_address = ReportContainerData(set(mos.values_list("id", flat=True)))
@@ -174,10 +174,11 @@ class ReportMetricsDetailApplication(ExtApplication):
             "bi_id", "name", "address", "platform", "administrative_domain__name", "segment", "id"
         ):
             ns = NetworkSegment.get_by_id(row[5]) if row[5] else None
+            platform_obj = Platform.get_by_id(row[3]) if row[3] else None
             object_data[row[0]] = {
                 "object_name": row[1],
                 "object_address": row[2],
-                "object_platform": Platform.get_by_id(row[3]).full_name if row[3] else "",
+                "object_platform": platform_obj.full_name if platform_obj else "",
                 "object_adm_domain": row[4],
                 "object_segment": ns.name if ns else "",
                 # "object_segment": "",
@@ -188,6 +189,7 @@ class ReportMetricsDetailApplication(ExtApplication):
             }
         datasource = self.report_map[reporttype]["datasource"]
         report = report_data_source_loader.get(datasource)
+        assert report is not None
 
         if (
             use_aggregated_source
@@ -198,6 +200,7 @@ class ReportMetricsDetailApplication(ExtApplication):
             columns = [agg_map.get(c, c) for c in columns]
             datasource = "reportinterfacemetricsagg"
             report = report_data_source_loader.get(datasource)
+            assert report is not None
 
         fields = ["managed_object"]
         group = ["managed_object"]
@@ -220,6 +223,7 @@ class ReportMetricsDetailApplication(ExtApplication):
         mac_counters = {}
         if "mac_counter" in columns_filter:
             mac_ds = data_source_loader.get("interfacemacsstatds")
+            assert mac_ds is not None
             data = mac_ds.query_sync(resolve_managedobject_id=False, start=from_date, end=to_date)
             mac_counters = {
                 (r["managed_object_id"], r["interface_name"]): r["mac_count"]

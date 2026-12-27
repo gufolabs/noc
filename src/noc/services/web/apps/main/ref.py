@@ -250,7 +250,7 @@ class RefAppplication(ExtApplication):
         if "id" in q:
             data = [x for x in self.refs[ref] if str(x["id"]) == q["id"]]
         elif query:
-            ql = query.lower()
+            ql = (query if isinstance(query, str) else ",".join(query)).lower()
             data = [x for x in self.refs[ref] if ql in x["label"].lower()]
         else:
             data = list(self.refs[ref])

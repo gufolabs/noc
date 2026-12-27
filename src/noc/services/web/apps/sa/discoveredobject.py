@@ -16,7 +16,7 @@ from noc.core.adapters.base import (
     StringParameter,
 )
 from noc.core.i18n import t
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.validators import is_ipv4_prefix
 from noc.models.discoveredobject import CheckStatus, DataItem, DiscoveredObject
 from noc.models.modeltemplate import ModelTemplate
@@ -103,7 +103,8 @@ class DiscoveredObjectApplication(StateMixin, ExtDocApplication):
         query = query.strip()
         if query and is_ipv4_prefix(query):
             prefix = IP.prefix(query)
-            q |= Q(address_bin__gte=int(prefix.first.d), address_bin__lte=int(prefix.last.d))
+            if isinstance(prefix, IPv4):
+                q |= Q(address_bin__gte=int(prefix.first.d), address_bin__lte=int(prefix.last.d))
         return q
 
     @api.post(r"actions/sync_records/$", access="action")
@@ -117,6 +118,8 @@ class DiscoveredObjectApplication(StateMixin, ExtDocApplication):
         for do in DiscoveredObject.objects.filter(id__in=req["ids"]):
             do.fire_event("approve")  # ?set state
             do.sync(force=True, template=template)
+            if do.rule is None:
+                continue
             if not template and not do.rule.default_template:
                 continue
             synced += 1

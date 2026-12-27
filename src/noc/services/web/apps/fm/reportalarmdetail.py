@@ -140,7 +140,7 @@ class ReportAlarmDetailApplication(ExtApplication):
         # if cc == "alarm_id":
         #     # out_columns.append("alarm_id")
         #     continue
-        out_columns = list(columns.split(","))
+        out_columns = list((columns or "").split(","))
 
         ads = []
         if administrative_domain:

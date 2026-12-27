@@ -619,6 +619,7 @@ class InterfaceCheck(PolicyDiscoveryCheck):
         return self.object.scripts.get_interfaces()
 
     def get_data_from_confdb(self) -> list[dict[str, Any]]:
+        assert self.confdb is not None
         self.is_confdb_source = True
         # Get interfaces and parse result
         interfaces = {d["if_name"]: d for d in self.confdb.query(self.IF_QUERY)}

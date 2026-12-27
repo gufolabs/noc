@@ -33,6 +33,8 @@ class DVBCDashboard(MODashboard):
             channels = []
             groups = []
             for iface in Interface.objects.filter(managed_object=object, type="physical"):
+                if iface.name is None:
+                    continue
                 if "gbe" in iface.name.lower():
                     ifaces[iface.name] = {
                         "type": iface.profile.id,

@@ -583,7 +583,7 @@ class AlarmJob:
             alarm = get_alarm(req.item.alarm)
         if not alarm:
             msg = "Not Found alarm by id: %s"
-            raise ValueError(msg, req.item.alarm)
+            raise ValueError(msg, req.item.alarm if req.item else None)
         leader, groups = cls.get_leader(req.item_policy, alarm)
         start = req.start_at or dt.datetime.now()
         return cls(

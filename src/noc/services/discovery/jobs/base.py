@@ -122,6 +122,7 @@ class MODiscoveryJob(PeriodicJob):
         raise NotImplementedError
 
     def can_run(self) -> bool:
+        assert self.object is not None
         # Check object is managed
         if (
             Interaction.BoxDiscovery not in self.object.interactions
@@ -194,20 +195,24 @@ class MODiscoveryJob(PeriodicJob):
         """
         Return object's capabilities
         """
+        assert self.object is not None
         if self.caps is None:
             self.caps = self.object.get_caps()
         return self.caps
 
     def update_caps(self, caps, source, scope: str | None = None) -> None:
+        assert self.object is not None
         self.caps = self.object.update_caps(caps, source=source, scope=scope, logger=self.logger)
 
     def allow_sessions(self):
+        assert self.object is not None
         r = self.object.can_cli_session()
         if r:
             self.object.get_profile().allow_cli_session(None, None)
         return r
 
     def load_diagnostic(self, is_box: bool = False, is_periodic: bool = False):
+        assert self.object is not None
         r = set()
         for dc in self.object.iter_diagnostic_configs():
             if (is_box and not dc.discovery_box) or (is_periodic and not dc.discovery_periodic):
@@ -267,6 +272,7 @@ class MODiscoveryJob(PeriodicJob):
             group_cls: Group Alarm Class
             group_reference: Group Reference
         """
+        assert self.object is not None
         # NOC modules
         from noc.models.alarmclass import AlarmClass
 

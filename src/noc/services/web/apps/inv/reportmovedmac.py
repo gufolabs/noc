@@ -129,6 +129,7 @@ class ReportMovedMacApplication(ExtApplication):
     def get_report_object(
         self, user=None, is_managed=None, adm=None, resource_group=None, pool=None, segment=None
     ):
+        assert user is not None
         mos = ManagedObject.objects.filter()
         if user.is_superuser and not adm and not resource_group and not segment:
             mos = ManagedObject.objects.filter()

@@ -58,7 +58,7 @@ class VLANCheck(PolicyDiscoveryCheck):
         if object_l2domain.get_vlan_discovery_policy() == "D":
             self.logger.info(
                 "VLAN discovery is disabled for l2domain '%s'. Skipping...",
-                self.object.l2_domain.name,
+                self.object.l2_domain.name if self.object.l2_domain else "None",
             )
             return
         # Get list of VLANs from equipment
@@ -257,6 +257,7 @@ class VLANCheck(PolicyDiscoveryCheck):
         return self.object.scripts.get_vlans()
 
     def get_data_from_confdb(self):
+        assert self.confdb is not None
         r = [
             {"vlan_id": d["vlan"], "name": d.get("name", f"VLAN {d['vlan']}")}
             for d in self.confdb.query(self.VLAN_QUERY)

@@ -52,5 +52,6 @@ class CreoleParser(BaseParser):
                 cls.macro_wrapper = MacroWrapper()
                 for mn in kb_macro_loader:
                     mc = kb_macro_loader.get(mn)
-                    setattr(cls.macro_wrapper, mn, mc.expand)
+                    if mc is not None:
+                        setattr(cls.macro_wrapper, mn, mc.expand)
             return cls.macro_wrapper

@@ -85,6 +85,11 @@ class MaintenanceApplication(ExtDocApplication):
             o.save()
         return self.response({"result": "Add object"}, status=self.OK)
 
+    @staticmethod
+    def _profile_name(profile) -> str:
+        p = Profile.get_by_id(profile)
+        return p.name if p is not None else ""
+
     @api.get("(?P<id>[0-9a-f]{24})/objects/", access="read")
     def api_test(self, request: HttpRequest, id):
         r = [
@@ -92,7 +97,7 @@ class MaintenanceApplication(ExtDocApplication):
                 "id": mo["id"],
                 "name": mo["name"],
                 "is_managed": mo["is_managed"],
-                "profile": Profile.get_by_id(mo["profile"]).name,
+                "profile": self._profile_name(mo["profile"]),
                 "address": mo["address"],
                 "description": mo["description"],
                 "labels": [

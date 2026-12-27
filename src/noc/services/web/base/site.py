@@ -16,6 +16,7 @@ import types
 from collections import defaultdict
 from dataclasses import dataclass
 from threading import Lock
+from typing import Any
 from urllib.parse import urlencode
 
 # Third-party modules
@@ -310,7 +311,7 @@ class Site:
         if callable(menu):
             menu = menu(app)
         # Split to parts
-        root = self.menu_roots[app.module]
+        root: dict[str, Any] = self.menu_roots[app.module]
         path = [app.module]
         if isinstance(menu, str):
             parts = menu.split("|")
@@ -325,7 +326,7 @@ class Site:
             if new_root:
                 root = new_root[0]
             else:
-                r = {"id": self.get_menu_id(path), "title": p, "children": []}
+                r: dict[str, Any] = {"id": self.get_menu_id(path), "title": p, "children": []}
                 if p in self.folder_glyps:
                     r["iconCls"] = f"fa fa-{self.folder_glyps[p]}"
                 root["children"].append(r)

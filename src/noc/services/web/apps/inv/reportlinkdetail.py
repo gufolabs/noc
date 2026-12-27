@@ -144,6 +144,8 @@ class ReportLinkDetailApplication(ExtApplication):
         ids=None,
         enable_autowidth: bool = False,
     ):
+        columns = columns or ""
+
         def row(row):
             def qe(v):
                 match v:

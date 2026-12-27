@@ -138,9 +138,13 @@ class SyslogCollectorService(BaseService):
         """
         Spool message to be sent
         """
-        if cfg.storm_policy != "D" and severity >= config.syslogcollector.storm_min_severity:
-            need_block = self.storm_protection.process_message(source_address, cfg)
-            if need_block:
+        storm = self.storm_protection
+        if (
+            storm is not None
+            and cfg.storm_policy != "D"
+            and severity >= config.syslogcollector.storm_min_severity
+        ):
+            if storm.process_message(source_address, cfg):
                 return
         message_id = None
         if config.fm.generate_message_id:

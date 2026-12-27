@@ -7,7 +7,7 @@
 
 # NOC modules
 from noc.core.i18n import t
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.services.web.base.simplereport import SectionRow, SimpleReport, TableColumn
 
 
@@ -33,7 +33,7 @@ class ReportIPUsageApplication(SimpleReport):
                 data.append(SectionRow(f"{vrf} ({rd})"))
                 last_vrf = vrf
             p = IP.prefix(prefix)
-            if afi == "4":
+            if afi == "4" and isinstance(p, IPv4):
                 total = p.size
                 if p.mask < 31 and total - used >= 2:
                     # Exclude network and broadcast

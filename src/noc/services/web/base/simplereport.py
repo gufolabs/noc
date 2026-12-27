@@ -444,12 +444,13 @@ class TableSection(ReportSection):
         """
 
         def render_subtotals():
-            if not current_section.data:
+            if current_section is None or not current_section.data:
                 return []
+            data = current_section.data
             s = ["<tr style='font-style:italic;background-color:#C0C0C0'>"]
             if self.enumerate:
                 s.append("<td></td>")
-            s += [c.format_html_subtotal(current_section.data[c]) for c in self.columns]
+            s += [c.format_html_subtotal(data[c]) for c in self.columns]
             s.append("</tr>")
             return s
 

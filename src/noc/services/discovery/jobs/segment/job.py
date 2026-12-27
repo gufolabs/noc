@@ -28,6 +28,8 @@ class SegmentDiscoveryJob(MODiscoveryJob):
             return self.object.profile.discovery_interval
 
     def get_failed_interval(self):
+        if not self.object:
+            return None
         return self.object.object_profile.discovery_interval
 
     def update_alarms(self):

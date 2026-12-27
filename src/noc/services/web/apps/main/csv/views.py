@@ -12,12 +12,14 @@ from io import StringIO
 # Third-party modules
 from django import forms
 from django.apps import apps as d_apps
+from django.core.files.uploadedfile import UploadedFile
 from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.csvutils import IR_FAIL, IR_SKIP, IR_UPDATE, csv_export, csv_import, get_model_fields
 from noc.core.i18n import t
 from noc.models import get_model, load_models
+from noc.models.vrf import VRF
 from noc.services.web.base.application import Application, view
 from noc.services.web.base.user import logged_user
 
@@ -95,6 +97,9 @@ class CSVApplication(Application):
             return self.response_not_found("Invalid model")
         if request.POST:
             form = self.ImportForm(request.POST, request.FILES)
+            f = request.FILES.get("file")
+            if not isinstance(f, UploadedFile):
+                return self.response_not_found("No file")
 
             def import_check_perms():
                 accepted_row = []
@@ -113,7 +118,7 @@ class CSVApplication(Application):
                         for prefix in accepted_prefixes:
                             if (
                                 self.address_in_network(row["address"], prefix[0])
-                                and get_model("ip.VRF").objects.get(id=prefix[1]).name == row["vrf"]
+                                and VRF.objects.get(id=prefix[1]).name == row["vrf"]
                             ):
                                 accepted_row.append(row)
                                 if row["address"] in forbidden_row:
@@ -131,13 +136,16 @@ class CSVApplication(Application):
                         f"{'\n'.join(forbidden_ip)}"
                     )
                 else:
-                    new_csv_file = StringIO(request.FILES["file"].read().decode())
+                    f = request.FILES["file"]
+                    content = f.read().decode() if isinstance(f, UploadedFile) else ""
+                    new_csv_file = StringIO(content)
                     check_msg = ""
                 return new_csv_file, check_msg
 
             if form.is_valid():
                 if logged_user(request).is_superuser:
-                    csv_file = StringIO(request.FILES["file"].read().decode())
+                    f = request.FILES["file"]
+                    csv_file = StringIO(f.read().decode() if isinstance(f, UploadedFile) else "")
                     resp_msg = ""
                 else:
                     csv_file, resp_msg = import_check_perms()

@@ -12,7 +12,7 @@ from pymongo.errors import OperationFailure
 # NOC modules
 from noc.core.adapters.base import IntParameter, UnicodeParameter
 from noc.core.i18n import t
-from noc.models import get_model
+from noc.models import NOCModel, get_model
 from noc.models.textindex import TextIndex
 from noc.services.web.base.extapplication import ExtApplication, api
 
@@ -51,8 +51,8 @@ class SearchApplication(ExtApplication):
         r = []
         for qr in results:
             model = get_model(qr["model"])
-            if not model:
-                continue  # Invalid model
+            if not model or not isinstance(model, type) or not issubclass(model, NOCModel):
+                continue  # Invalid or non-Django model
             url = model.get_search_result_url(qr["object"])
             r.append(
                 {
