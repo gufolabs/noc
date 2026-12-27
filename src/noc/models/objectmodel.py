@@ -190,7 +190,8 @@ class ObjectModel(
         return True
 
     def has_connection_cross(self, name: str) -> bool:
-        if self.get_model_connection(name).cross_direction:
+        c = self.get_model_connection(name)
+        if c and c.cross_direction:
             return True
         return any(name in (c.input, c.output) for c in self.cross)
 
@@ -382,7 +383,8 @@ class ObjectModel(
             vendor = self.vendor
             if isinstance(vendor, str):
                 vendor = Vendor.get_by_id(vendor)
-            UnknownModel.clear_unknown(vendor.code, part_no)
+            if vendor:
+                UnknownModel.clear_unknown(vendor.code, part_no)
 
     @classmethod
     def iter_effective_labels(cls, instance: ObjectModel) -> Iterable[list[str]]:

@@ -33,7 +33,9 @@ class PrefixListCache(ModelIdMixin, Document):
     pushed = DateTimeField()
 
     def __str__(self) -> str:
-        return f" {self.peering_point.hostname}/{self.name}"
+        if self.peering_point:
+            return f" {self.peering_point.hostname}/{self.name}"
+        return f" {self.name}"
 
     def cmp_prefixes(self, prefixes) -> bool:
         """

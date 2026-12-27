@@ -121,7 +121,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
             )
             for o, status, last, pool in cursor:
                 pool = Pool.get_by_id(pool)
-                cs[o] = {"status": status, "last": last, "pool": pool.name}
+                cs[o] = {"status": status, "last": last, "pool": pool.name if pool else None}
         # Processed new statuses
         suspended_jobs = defaultdict(list)  # Pool - ids
         for oid, status, ts in statuses:

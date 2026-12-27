@@ -112,6 +112,7 @@ class SSHStream(BaseStream):
             raise CLISSHProtocolError(msg) from e
 
     async def read(self, n: int) -> bytes:
+        assert self.channel is not None
         while True:
             try:
                 code, data = self.channel.read(n)
@@ -140,6 +141,7 @@ class SSHStream(BaseStream):
                 raise CLISSHProtocolError(msg) from e
 
     async def write(self, data: bytes) -> None:
+        assert self.channel is not None
         metrics["ssh_writes"] += 1
         while data:
             await self.wait_for_write()
@@ -202,6 +204,7 @@ class SSHStream(BaseStream):
             self.logger.debug("No keys for pool. Skipping")
             return False
         user = self.get_user()
+        assert self.session is not None
         try:
             self.session.userauth_publickey_frommemory(user, priv_key, "", pub_key)
             return True
@@ -228,6 +231,7 @@ class SSHStream(BaseStream):
     def auth_password(self) -> bool:
         """Password authentication. Send username and password"""
         self.logger.debug("Trying password authentication")
+        assert self.session is not None
         try:
             self.session.userauth_password(self.get_user(), self.get_password())
             self.logger.debug("Success")

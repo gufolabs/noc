@@ -210,6 +210,9 @@ class BERDecoder:
         Returns:
             Returned value.
         """
+        if self.last_oid is None:
+            err = "Compressed OID without last OID"
+            raise ValueError(err)
         pos = msg[0] - 1
         parts = self.last_oid.split(".")[:pos] + [str(d) for d in msg[1:]]
         self.last_oid = ".".join(parts)

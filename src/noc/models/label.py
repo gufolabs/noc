@@ -1025,8 +1025,8 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
         for profile in match_profiles:
             if profile.get("handler"):
                 handler = Handler.get_by_id(profile["handler"])
-                handler = handler.get_handler()
-                if handler(labels):
+                handler = handler.get_handler() if handler else None
+                if handler and handler(labels):
                     return profile["_id"]
             if not set(profile["labels"]) - sef:
                 return profile["_id"]
@@ -1074,7 +1074,9 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
                 profile_model, Label.merge_labels(instance.iter_effective_labels(instance))
             )
             if profile_id and instance.profile.id != profile_id:
-                profile = profile_model.get_by_id(profile_id)
+                profile = profile_model.get_by_id(  # ty: ignore[missing-union-attribute, not-callable]
+                    profile_id
+                )
                 setattr(instance, profile_field, profile)
 
         def on_profile_post_save(
@@ -1091,7 +1093,11 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
                 changed_fields = getattr(document, "_changed_fields", None)
             else:
                 changed_fields = getattr(instance, "changed_fields", None)
-            if (not changed_fields or "labels" in changed_fields) and instance.labels:
+            if (
+                instance is not None
+                and (not changed_fields or "labels" in changed_fields)
+                and instance.labels
+            ):
                 Label.add_model_labels(
                     instance_model_id,
                     labels=instance.labels,
@@ -1207,12 +1213,12 @@ class Label(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMixi
 
     @classmethod
     @cachetools.cached(_rx_labels_cache, lock=rx_labels_lock)
-    def get_regex_labels(cls, scope: str) -> tuple[re.Pattern, str]:
+    def get_regex_labels(cls, scope: str) -> tuple[tuple[re.Pattern, str], ...]:
         """
         Args:
             scope: check `enable_<scope>` for filter enable regex
         """
-        rxs = []
+        rxs: list[tuple[re.Pattern, str]] = []
         for ll in Label.objects.filter(
             __raw__={"is_matching": True, "match_regex": {"$elemMatch": {"scope": scope}}}
         ):

@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+from typing import Any
 from xml.parsers.expat import ParserCreate
 
 from .base import GeocodingParser
@@ -19,7 +20,7 @@ class OSMXMLParser(GeocodingParser):
         self.xml_parser = ParserCreate()
         self.xml_parser.StartElementHandler = self.xml_start_element
         self.xml_parser.EndElementHandler = self.xml_stop_element
-        self.current = None
+        self.current: dict[str, Any] | None = None
         self.nodes = {}  # id -> (lon, lat, tags)
         self.buildings = []  # {points: ...}
 
@@ -27,11 +28,14 @@ class OSMXMLParser(GeocodingParser):
         if name in ("node", "way"):
             self.current = {"name": name, "attrs": attrs, "tags": {}, "nodes": []}
         elif name == "tag":
+            assert self.current is not None
             self.current["tags"][attrs["k"]] = attrs["v"]
         elif name == "nd":
+            assert self.current is not None
             self.current["nodes"].append(attrs["ref"])
 
     def xml_stop_element(self, name) -> None:
+        assert self.current is not None
         if name == "node":
             a = self.current["attrs"]
             self.nodes[a["id"]] = (a["lon"], a["lat"], self.current["tags"])

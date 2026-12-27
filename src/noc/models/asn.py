@@ -282,6 +282,8 @@ class AS(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         return "\n".join(s)
 
     def update_rir_db(self):
+        if self.rir is None:
+            return None
         return self.rir.update_rir_db(self.rpsl, self.maintainers.all()[0])
 
     def get_message_context(self) -> dict[str, Any]:

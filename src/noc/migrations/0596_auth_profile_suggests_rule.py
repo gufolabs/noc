@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import bson
 from django.db import models
@@ -26,7 +29,7 @@ class Migration(BaseMigration):
     def migrate(self) -> None:
         coll = self.mongo_db["noc.credentialcheckrules"]
         # Migrate suggests profiles
-        credentials = {}
+        credentials: dict[Any, dict[str, Any]] = {}
         for ap_id, au_name, au_descr in self.db.execute(
             """
                 SELECT id, name, description FROM sa_authprofile WHERE type = 'S'

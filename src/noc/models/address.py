@@ -157,7 +157,7 @@ class Address(ModelIdMixin, DocumentBiSyncMixin, Document):
         if levels or to_level is not None:
             if to_level is not None:
                 levels = 10
-            p = self.building.adm_division
+            p = self.building.adm_division if self.building else None
             while p and levels:
                 if to_level is not None and p.level == to_level:
                     break

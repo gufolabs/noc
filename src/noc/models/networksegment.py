@@ -339,6 +339,8 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         p = set()
         for a in adm_domains:
             a = AdministrativeDomain.get_by_id(a)
+            if a is None:
+                continue
             p |= set(a.get_path())
         adm_domains |= p
         # Merge with children's administrative domains

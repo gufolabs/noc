@@ -168,7 +168,10 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
     def __str__(self) -> str:
         return f"{self.vrf.name}({self.afi}): {self.address}"
 
-    def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
+    def iter_changed_datastream(
+        self, changed_fields: dict[str, Any] | None = None
+    ) -> Iterator[tuple[str, int]]:
+        changed_fields = changed_fields or {}
         if config.datastream.enable_address:
             yield "address", self.id
         if config.datastream.enable_dnszone:

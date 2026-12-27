@@ -142,7 +142,8 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     def get_profile(self):
         if self.profile:
             return self.profile
-        return self.interface.profile
+        interface = self.interface
+        return interface.profile if interface else None
 
     @classmethod
     def iter_effective_labels(cls, instance: SubInterface) -> Iterable[list[str]]:

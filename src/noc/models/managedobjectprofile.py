@@ -1189,6 +1189,13 @@ def update_diagnostics_alarms(profile_id, box_alarm: bool, **kwargs) -> None:
 
 
 def apply_discovery_jobs(profile_id, box_changed, periodic_changed) -> None:
+    # No delete, fixed 'ManagedObjectProfile' object has no attribute 'managedobject_set'
+    from .managedobject import ManagedObject  # noqa: F401
+
+    profile = ManagedObjectProfile.objects.filter(id=profile_id).first()
+    if not profile:
+        return
+
     def iter_objects() -> Iterator[tuple[int, bool, Pool]]:
         pool_cache = cachetools.LRUCache(maxsize=200)
         pool_cache.__missing__ = lambda x: Pool.objects.get(id=x)
@@ -1197,12 +1204,6 @@ def apply_discovery_jobs(profile_id, box_changed, periodic_changed) -> None:
         ):
             yield o_id, is_managed, pool_cache[pool_id]
 
-    # No delete, fixed 'ManagedObjectProfile' object has no attribute 'managedobject_set'
-    from .managedobject import ManagedObject  # noqa: F401
-
-    profile = ManagedObjectProfile.objects.filter(id=profile_id).first()
-    if not profile:
-        return
     for mo_id, is_managed, pool in iter_objects():
         shard, d_slots = None, config.get_slot_limits(f"discovery-{pool}")
         if d_slots:

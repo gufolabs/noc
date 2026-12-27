@@ -27,6 +27,8 @@ class LoggingMiddleware:
         self.collect_req_api_metric = collect_req_api_metric
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        assert self.logger is not None
+
         def to_suppress_logging():
             return (method == "GET") and (
                 ((status in (200, 429)) and path in ("/health/", "/health"))

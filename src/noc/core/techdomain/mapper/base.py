@@ -180,7 +180,7 @@ class BaseMapper:
         **kwargs,
     ) -> None:
         # Note the edge starts from tail and goes to the head
-        r = {
+        r: dict[str, Any] = {
             "head": end,
             "tail": start,
         }

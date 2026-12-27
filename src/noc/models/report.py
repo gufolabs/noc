@@ -260,6 +260,8 @@ class Report(
 
     def _get_bandformat_by_condition(self, condition_value: str) -> BandFormat | None:
         band = self._get_band_by_condition(condition_value)
+        if band is None:
+            return None
         return next(
             (bf for bf in self.bands_format if bf.name == band.name),
             None,
@@ -285,6 +287,8 @@ class Report(
                 if not q.datasource:
                     continue
                 ds = data_source_loader.get(q.datasource)
+                if ds is None:
+                    continue
                 r[q.datasource] = [f.name for f in ds.iter_ds_fields()]
                 if num == 0:
                     # default

@@ -11,6 +11,7 @@ from __future__ import annotations
 # Python modules
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 from threading import Lock
 
 # Third-party modules
@@ -112,7 +113,7 @@ class VLANFilter(ModelIdMixin, DocumentByIdMixin, Document):
         return r
 
     @classmethod
-    def iter_match_vlanfilter(cls, vlan_list: int | list[int]) -> tuple[VLANFilter, str]:
+    def iter_match_vlanfilter(cls, vlan_list: int | list[int]) -> Iterator[tuple[VLANFilter, str]]:
         if isinstance(vlan_list, int):
             vlan_list = [vlan_list]
         match_expressions = cls.get_matcher()

@@ -25,6 +25,8 @@ def fix() -> None:
     for p in pset - range_id:
         for pr in parents[p]:
             r = PhoneRange.get_by_id(pr)
+            if r is None:
+                continue
             r.save()
     # Fix phone numbers with broken parents
     nparents = defaultdict(list)
@@ -36,4 +38,6 @@ def fix() -> None:
     for p in pset - range_id:
         for pn in nparents[p]:
             n = PhoneNumber.get_by_id(pn)
+            if n is None:
+                continue
             n.save()

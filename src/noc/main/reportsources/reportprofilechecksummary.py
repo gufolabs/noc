@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+from typing import Literal
 
 # Third-party modules
 import polars as pl
@@ -87,6 +88,9 @@ class ReportProfileCheckSummary(ReportSource):
     def get_data(self, request=None, **kwargs) -> list[Band]:
         data = []
         ds = data_source_loader.get("managedobjectds")
+        if ds is None:
+            msg = "managedobjectds data source is not available"
+            raise ValueError(msg)
         sql = pl.SQLContext()
         r = ds.query_sync(
             fields=[
@@ -113,7 +117,10 @@ class ReportProfileCheckSummary(ReportSource):
             title_map[key] = title
             condition_map[key] = condition
         condition = ",".join(f"sum({c}) as '{a}'" for a, c in condition_map.items())
-        pools = [*Pool.objects.filter().order_by("name"), "Summary"]
+        pools: list[Pool | Literal["Summary"]] = [
+            *Pool.objects.filter().order_by("name"),
+            "Summary",
+        ]
         # Main Loop
         for pool in pools:
             if pool != "Summary":

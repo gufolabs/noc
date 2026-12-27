@@ -126,8 +126,11 @@ class SessionContext:
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
-        session = self.cv_sessions_smap.get().pop(self._object_id)
+        smap = self.cv_sessions_smap.get()
+        if smap is None:
+            return
+        session = smap.pop(self._object_id)
         if self._prev_context:
             # Restore previous context
-            self.cv_sessions_smap.get()[self._object_id] = self._prev_context
+            smap[self._object_id] = self._prev_context
         session.close()

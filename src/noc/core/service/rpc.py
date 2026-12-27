@@ -91,6 +91,9 @@ class RPCProxy:
                             msg_0 = "Redirects limit exceeded"
                             raise RPCException(msg_0)
                         url = headers.get("location")
+                        if url is None:
+                            msg_1 = "Redirect without location header"
+                            raise RPCException(msg_1)
                         self._logger.debug("Redirecting to %s", url)
                         return await make_call(url.decode(), data, limit - 1)
                     if code in (598, 599):

@@ -108,7 +108,7 @@ class ResourcePool(ModelIdMixin, DocumentByIdMixin, Document):
         else:
             msg = "IP Allocation is not Implemented yet"
             raise NotImplementedError(msg)
-        return model.get_by_resource_pool(self)
+        return model.get_by_resource_pool(self)  # ty: ignore[missing-union-attribute]
 
     @classmethod
     def acquire(cls, pools: list[ResourcePool], owner: str | None = None):

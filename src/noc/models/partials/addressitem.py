@@ -16,7 +16,7 @@ from mongoengine.fields import (
 )
 
 # NOC modules
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.models.inputsources import InputSource
 from noc.core.mongo.fields import PlainReferenceField
 
@@ -32,4 +32,5 @@ class AddressItem(EmbeddedDocument):
     # session
 
     def clean(self) -> None:
-        self.address_bin = IP.prefix(self.address).d
+        p = IP.prefix(self.address)
+        self.address_bin = p.d if isinstance(p, IPv4) else None

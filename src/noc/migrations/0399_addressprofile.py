@@ -14,6 +14,8 @@ from noc.core.migration.base import BaseMigration
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.base import bi_hash
 
+Int64 = bson.int64.Int64
+
 
 class Migration(BaseMigration):
     """Migrate address styles to address profiles.
@@ -34,7 +36,7 @@ class Migration(BaseMigration):
                 "name": "default",
                 "description": "Default address profile",
                 "workflow": wf,
-                "bi_id": bson.int64.Int64(bi_hash(default_id)),
+                "bi_id": Int64(bi_hash(default_id)),
             }
         ]
         # Convert styles
@@ -50,7 +52,7 @@ class Migration(BaseMigration):
                 "description": f"Auto-converted for style {style_id}",
                 "workflow": wf,
                 "style": style_id,
-                "bi_id": bson.int64.Int64(bi_hash(p_id)),
+                "bi_id": Int64(bi_hash(p_id)),
             }
             style_profiles[style_id] = p_id
             profiles.append(p)

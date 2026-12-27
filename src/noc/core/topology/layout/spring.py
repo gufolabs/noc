@@ -118,6 +118,7 @@ def fruchterman_reingold_layout(
     if lg == 1:
         return {nx.utils.arbitrary_element(G.nodes()): center}
 
+    assert seed is not None
     nfixed = dict(zip(G, range(len(G))))
     if fixed is not None:
         fixed = np.asarray([nfixed[v] for v in fixed])
@@ -165,6 +166,7 @@ def _fruchterman_reingold(
     """
     Position nodes in adjacency matrix A using Fruchterman-Reingold
     """
+    assert seed is not None
     try:
         nnodes, _ = A.shape
     except AttributeError as e:

@@ -196,6 +196,8 @@ class ReactionRule(
         # Getting rule
         for rule_id in ReactionRule.iter_rules(item.model_id, item.op, ctx):
             rule = ReactionRule.get_by_id(rule_id)
+            if rule is None:
+                continue
             rule.run(o, domains=item.domains, dry_run=dry_run)
 
     @classmethod
@@ -277,7 +279,7 @@ class ReactionRule(
         # self ?
         for model_id, oid in domains or []:
             m = get_model(model_id)
-            o = m.get_by_id(oid)
+            o = m.get_by_id(oid)  # ty: ignore[missing-union-attribute]
             m_ctx = o.get_matcher_ctx()
             # yield ctx
             for a_rule in self.affected_rules:

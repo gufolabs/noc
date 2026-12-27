@@ -1371,10 +1371,10 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         Generator yielding all affected managed objects
         """
         if self.managed_object:
-            seen = {self.managed_object}
+            seen: set[ManagedObject] = {self.managed_object}
             yield self.managed_object
         else:
-            seen = {}
+            seen = set()
         for a in self.iter_consequences():
             if not a.managed_object:
                 continue

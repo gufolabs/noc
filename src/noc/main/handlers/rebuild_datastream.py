@@ -23,6 +23,6 @@ def generate_changes(model_id) -> None:
             model_id,
             str(r.id),
             fields=[],
-            datastreams=list(r.iter_changed_datastream()),
+            datastreams=list(r.iter_changed_datastream()),  # ty: ignore[missing-union-attribute]
             audit=True,
         )

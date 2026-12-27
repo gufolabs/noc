@@ -14,6 +14,8 @@ from noc.core.migration.base import BaseMigration
 from noc.core.model.fields import DocumentReferenceField
 from noc.core.model.mixins.bi.base import bi_hash
 
+Int64 = bson.int64.Int64
+
 
 class Migration(BaseMigration):
     """Migrate VRF styles to VRF profiles.
@@ -41,7 +43,7 @@ class Migration(BaseMigration):
                 "description": "Default VRF profile",
                 "workflow": wf,
                 "default_prefix_profile": default_prefix_profile,
-                "bi_id": bson.int64.Int64(bi_hash(default_id)),
+                "bi_id": Int64(bi_hash(default_id)),
             }
         ]
         # Convert styles
@@ -58,7 +60,7 @@ class Migration(BaseMigration):
                 "workflow": wf,
                 "style": style_id,
                 "default_prefix_profile": default_prefix_profile,
-                "bi_id": bson.int64.Int64(bi_hash(p_id)),
+                "bi_id": Int64(bi_hash(p_id)),
             }
             style_profiles[style_id] = p_id
             profiles.append(p)

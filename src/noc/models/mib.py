@@ -318,7 +318,7 @@ class MIB(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document):
         """
         Resolve FM key -> value dict according to MIBs
         """
-        r = {}
+        r: dict[str, Any] = {}
         if include_raw:
             r["raw"] = []
         for k in vars:

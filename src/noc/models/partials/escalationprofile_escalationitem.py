@@ -93,7 +93,7 @@ class EscalationItem(EmbeddedDocument):
 
     def get_key(self, tt_system: str | None = None) -> str:
         if self.member == EscalationMember.TT_SYSTEM:
-            tt_system = tt_system or self.tt_system.id
+            tt_system = tt_system or (str(self.tt_system.id) if self.tt_system else None)
             return str(tt_system)
         if self.member == EscalationMember.NOTIFICATION_GROUP:
             return str(self.notification_group.id)

@@ -109,7 +109,8 @@ class CLISuggestsDiagnostic:
         raise_privilege, port = False, None
         for c in self.config.checks or []:
             if c.credential:
-                raise_privilege |= c.credential.raise_privilege
+                if hasattr(c.credential, "raise_privilege"):
+                    raise_privilege |= bool(c.credential.raise_privilege)
             port = c.port
             r.append(
                 Check(

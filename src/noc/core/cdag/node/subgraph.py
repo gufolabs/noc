@@ -109,7 +109,8 @@ class SubgraphNode(BaseCDAGNode):
         factory = SubgraphCDAGFactory(self.cdag, config=graph_cfg)
         if cfg.config:
             for m in cfg.config:
-                factory.set_node_config(m.node, m.param, config.get(m.name))
+                param = config.get(m.name) if config else None
+                factory.set_node_config(m.node, m.param, param)
         factory.construct()
         # Build input mappings
         self.input_mappings: dict[str, InputItem] = {}
@@ -123,7 +124,9 @@ class SubgraphNode(BaseCDAGNode):
         self.measure_node = None
         if cfg.output:
             self.measure_node = self.cdag.add_node(f"__measure_{id(self)}", "none")
-            self.cdag.get_node(cfg.output).subscribe(self.measure_node, "x")
+            out_node = self.cdag.get_node(cfg.output)
+            if out_node and self.measure_node:
+                out_node.subscribe(self.measure_node, "x")
         # Construct all the rest
         super().__init__(
             node_id=node_id,

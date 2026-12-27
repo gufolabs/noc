@@ -302,6 +302,8 @@ class OTNOTUController(BaseController):
         # Run provisioning
         jobs = []
         for db_ep, ep in zip(dbe, [start, end]):
+            if not isinstance(db_ep, DBEndpoint):
+                continue
             self.logger.info("Getting profile controller for %s", ep.object)
             ctl = ProfileChannelController.get_controller_for_object(ep.object, self.name)
             if not ctl:

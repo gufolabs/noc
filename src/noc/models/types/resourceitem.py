@@ -77,6 +77,8 @@ class ResourceItem(BaseModel):
 
     def merge_caps(self, caps: list[CapsItem]) -> None:
         """Merge Capabilities"""
+        if not self.caps:
+            self.caps = []
         rs_ids = {c.remote_system for c in self.caps if c.remote_system}
         for c in caps:
             if c.remote_system in c.remote_system in rs_ids:

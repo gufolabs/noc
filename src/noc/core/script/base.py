@@ -161,9 +161,10 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         self.parent = parent
         self._motd = None
         name = name or self.name
-        assert self.name is not None
+        assert name is not None
         self.logger = PrefixLoggerAdapter(
-            self.base_logger, f"{self.name}] [{credentials.get('address', '-')}"
+            self.base_logger,
+            f"{self.name}] [{(credentials or {}).get('address', '-') if isinstance(credentials, dict) else '-'}",
         )
         if self.parent:
             profile = self.parent.profile
@@ -226,7 +227,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             self.capabilities = self.scripts.get_capabilities()
             self.logger.info("Filling capabilities with %s", self.capabilities)
         # Fill matchers
-        if not self.name.endswith(".get_version"):
+        if not name.endswith(".get_version"):
             self.apply_matchers()
         if self.profile.setup_script:
             self.profile.setup_script(self)
