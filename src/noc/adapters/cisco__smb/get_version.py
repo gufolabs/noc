@@ -41,13 +41,12 @@ class Script(BaseGetVersion[CiscoSMBProfile]):
         vmatch = self.rx_ver.search(v)
         if not vmatch:
             vmatch = self.ensure_search(self.rx_ver2, v)
-            if vmatch:
-                return {
-                    "vendor": "Cisco",
-                    "platform": pmatch.group("platform"),
-                    "version": vmatch.group("version"),
-                    "attributes": {"image": vmatch.group("image")},
-                }
+            return {
+                "vendor": "Cisco",
+                "platform": pmatch.group("platform"),
+                "version": vmatch.group("version"),
+                "attributes": {"image": vmatch.group("image")},
+            }
         try:
             i = self.cli("show inventory", cached=True)
             imatch = self.ensure_search(self.rx_inventory, i)

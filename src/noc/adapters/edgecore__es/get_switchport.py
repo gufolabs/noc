@@ -109,7 +109,7 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
                     r.append(swport)
                     continue
                 match = self.ensure_search(self.rx_interface_swport_3526, block)
-                if match and match.group("mode").lower() in ["hybrid", "trunk"]:
+                if match.group("mode").lower() in ["hybrid", "trunk"]:
                     swport["802.1Q Enabled"] = "True"
                 # QinQ
                 mqinq = self.rx_interface_qinq_3526.search(block)

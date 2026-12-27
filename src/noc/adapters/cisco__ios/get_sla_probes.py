@@ -76,8 +76,6 @@ class Script(BaseGetSLAProbes[CiscoIOSProfile]):
             match = self.rx_target.search(config)
             if not match:
                 match = self.ensure_search(self.rx_target1, config)
-                if not match:
-                    self.logger.error("Cannot find target for IP SLA probe %s. Ignoring", name)
             if type not in self.TEST_TYPES:
                 self.logger.error("Unknown test type %s for IP SLA probe %s. Ignoring", type, name)
             type = self.TEST_TYPES[type]

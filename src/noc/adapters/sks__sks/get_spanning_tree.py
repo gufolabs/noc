@@ -182,9 +182,9 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                     iface["edge"] = False
                     inst["interfaces"].append(iface)
                 else:
-                    match = self.ensure_search(self.rx_port2, port)
                     if not port.strip().startswith("Port"):
                         continue
+                    match = self.ensure_search(self.rx_port2, port)
                     iface = match.groupdict()
                     iface["point_to_point"] = "auto ptop" in port
                     # iface["priority"] = \
