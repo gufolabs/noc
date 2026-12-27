@@ -37589,18 +37589,6 @@
     ],
     "src/noc/commands/alarm.py": [
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 50,
-        "endColumn": 57,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 46,
-        "endColumn": 53,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-argument-type",
         "startColumn": 73,
         "endColumn": 79,
@@ -37647,12 +37635,6 @@
         "startColumn": 28,
         "endColumn": 33,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 43,
-        "endColumn": 55,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/beef.py": [
@@ -37672,18 +37654,6 @@
         "rule": "no-matching-overload",
         "startColumn": 29,
         "endColumn": 86,
-        "lineCount": 1
-      },
-      {
-        "rule": "invalid-argument-type",
-        "startColumn": 48,
-        "endColumn": 55,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 13,
-        "endColumn": 32,
         "lineCount": 1
       }
     ],
@@ -37714,14 +37684,8 @@
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 30,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 37,
-        "endColumn": 47,
+        "startColumn": 53,
+        "endColumn": 72,
         "lineCount": 1
       },
       {
@@ -37757,33 +37721,9 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 21,
-        "endColumn": 30,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 28,
-        "endColumn": 41,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-argument-type",
         "startColumn": 46,
         "endColumn": 70,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 29,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 29,
         "lineCount": 1
       },
       {
@@ -37867,18 +37807,6 @@
         "startColumn": 12,
         "endColumn": 41,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 19,
-        "endColumn": 28,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 46,
-        "endColumn": 67,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/clean-label.py": [
@@ -37892,20 +37820,6 @@
         "rule": "not-callable",
         "startColumn": 19,
         "endColumn": 46,
-        "lineCount": 1
-      }
-    ],
-    "src/noc/commands/collection.py": [
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 39,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 54,
-        "endColumn": 60,
         "lineCount": 1
       }
     ],
@@ -37931,57 +37845,11 @@
         "lineCount": 1
       }
     ],
-    "src/noc/commands/crashinfo.py": [
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 42,
-        "lineCount": 1
-      }
-    ],
     "src/noc/commands/datastream.py": [
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 28,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 26,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 25,
-        "endColumn": 42,
-        "lineCount": 1
-      },
       {
         "rule": "missing-attribute",
         "startColumn": 52,
         "endColumn": 74,
-        "lineCount": 1
-      }
-    ],
-    "src/noc/commands/discovery.py": [
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 11,
-        "endColumn": 36,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 21,
-        "endColumn": 46,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 53,
-        "endColumn": 78,
         "lineCount": 1
       }
     ],
@@ -38047,12 +37915,6 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 29,
-        "endColumn": 39,
-        "lineCount": 1
-      },
-      {
         "rule": "unsupported-operator",
         "startColumn": 27,
         "endColumn": 44,
@@ -38062,12 +37924,6 @@
         "rule": "unsupported-operator",
         "startColumn": 16,
         "endColumn": 22,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 30,
-        "endColumn": 40,
         "lineCount": 1
       },
       {
@@ -38093,18 +37949,6 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 27,
-        "endColumn": 34,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 32,
-        "lineCount": 1
-      },
-      {
         "rule": "not-callable",
         "startColumn": 8,
         "endColumn": 30,
@@ -38116,12 +37960,6 @@
         "rule": "not-iterable",
         "startColumn": 22,
         "endColumn": 58,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 18,
-        "endColumn": 36,
         "lineCount": 1
       },
       {
@@ -38137,27 +37975,9 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 24,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-attribute",
         "startColumn": 20,
         "endColumn": 26,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 32,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 32,
         "lineCount": 1
       }
     ],
@@ -38263,12 +38083,6 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 38,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-attribute",
         "startColumn": 21,
         "endColumn": 48,
@@ -38303,18 +38117,6 @@
         "startColumn": 36,
         "endColumn": 42,
         "lineCount": 1
-      },
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 24,
-        "endColumn": 33,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 35,
-        "endColumn": 41,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/job.py": [
@@ -38331,21 +38133,9 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 26,
-        "endColumn": 35,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-argument-type",
         "startColumn": 32,
         "endColumn": 46,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 22,
-        "endColumn": 29,
         "lineCount": 1
       }
     ],
@@ -38457,33 +38247,9 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 21,
-        "endColumn": 30,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 28,
-        "endColumn": 41,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-argument-type",
         "startColumn": 46,
         "endColumn": 70,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 29,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 29,
         "lineCount": 1
       },
       {
@@ -38587,18 +38353,6 @@
         "startColumn": 34,
         "endColumn": 37,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 11,
-        "endColumn": 24,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 31,
-        "endColumn": 49,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/msgstream.py": [
@@ -38635,18 +38389,6 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 14,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
         "rule": "missing-attribute",
         "startColumn": 24,
         "endColumn": 33,
@@ -38665,18 +38407,6 @@
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 15,
-        "endColumn": 21,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 42,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-argument-type",
         "startColumn": 42,
         "endColumn": 43,
@@ -38692,30 +38422,6 @@
         "rule": "missing-attribute",
         "startColumn": 17,
         "endColumn": 36,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 15,
-        "endColumn": 21,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 44,
-        "endColumn": 50,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 19,
-        "endColumn": 25,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 48,
-        "endColumn": 54,
         "lineCount": 1
       },
       {
@@ -38758,20 +38464,6 @@
         "rule": "invalid-explicit-return",
         "startColumn": 15,
         "endColumn": 16,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 17,
-        "endColumn": 29,
-        "lineCount": 1
-      }
-    ],
-    "src/noc/commands/network-scan.py": [
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 40,
-        "endColumn": 56,
         "lineCount": 1
       }
     ],
@@ -38823,18 +38515,6 @@
         "startColumn": 27,
         "endColumn": 31,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 28,
-        "endColumn": 61,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 70,
-        "endColumn": 101,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/rca-debug.py": [
@@ -38863,12 +38543,6 @@
         "startColumn": 26,
         "endColumn": 43,
         "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 25,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/segment.py": [
@@ -38876,18 +38550,6 @@
         "rule": "invalid-argument-type",
         "startColumn": 41,
         "endColumn": 46,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 40,
-        "endColumn": 58,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 23,
         "lineCount": 1
       },
       {
@@ -38927,41 +38589,11 @@
         "startColumn": 48,
         "endColumn": 51,
         "lineCount": 1
-      },
-      {
-        "rule": "invalid-attribute-access",
-        "startColumn": 16,
-        "endColumn": 31,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 31,
-        "lineCount": 1
-      },
-      {
-        "rule": "not-callable",
-        "startColumn": 16,
-        "endColumn": 23,
-        "lineCount": 1
       }
     ],
     "src/noc/commands/workflow.py": [
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 42,
-        "endColumn": 50,
-        "lineCount": 1
-      },
-      {
         "rule": "invalid-attribute-access",
-        "startColumn": 16,
-        "endColumn": 32,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
         "startColumn": 16,
         "endColumn": 32,
         "lineCount": 1
@@ -38970,24 +38602,6 @@
         "rule": "not-callable",
         "startColumn": 16,
         "endColumn": 37,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 28,
-        "endColumn": 39,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 23,
-        "endColumn": 30,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 20,
-        "endColumn": 32,
         "lineCount": 1
       }
     ],

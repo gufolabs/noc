@@ -11,6 +11,7 @@ import datetime as dt
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
 
 # Third-party modules
 import orjson
@@ -63,7 +64,7 @@ class Command(BaseCommand):
             f.write(cdag.get_dot())
 
     @staticmethod
-    def input_from_file(f_input: str) -> Iterable[dict[str, float | str]]:
+    def input_from_file(f_input: str) -> Iterable[dict[str, Any]]:
         with Path(f_input).open() as f:
             for line in f:
                 line = line.strip()
@@ -164,7 +165,7 @@ class Command(BaseCommand):
 
     def iter_metrics(
         self, f_input: str | None, metrics: list[str] | None = None
-    ) -> Iterable[dict[str, float | str]]:
+    ) -> Iterable[dict[str, Any]]:
         if not f_input:
             return
         if (
@@ -191,9 +192,8 @@ class Command(BaseCommand):
         probes = {n.node_id: n for n in cdag.nodes.values() if n.name == "probe"}
         # self.die("1")
         senders = {n for n in cdag.nodes.values() if n.name == "metrics"}
-        dump = [n for n in cdag.nodes.values() if n.name == "dump"]
-        if dump:
-            dump = dump[0]
+        dump_list = [n for n in cdag.nodes.values() if n.name == "dump"]
+        dump = dump_list[0] if dump_list else None
         default_units = {n.node_id: n.config.unit for n in probes.values()}
         skip_fields = {"ts", "labels", "_units"}
         key_fields = set()

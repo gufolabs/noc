@@ -14,6 +14,7 @@ import random
 import time
 from gc import collect
 from pathlib import Path
+from typing import cast
 
 # Third-party modules
 import orjson
@@ -30,7 +31,7 @@ from noc.core.etl.bi.extractor.reboots import RebootsExtractor
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect, get_db
 from noc.core.msgstream.client import MessageStreamClient
-from noc.models import get_model, is_document
+from noc.models import NOCModel, get_model, is_document
 
 BATCH_SIZE = 10000
 
@@ -208,7 +209,7 @@ class Command(BaseCommand):
             bi_dict_model: DictionaryModel | None = loader[dcls_name]
             if not bi_dict_model:
                 continue
-            model = get_model(bi_dict_model._meta.source_model)
+            model = cast("type[NOCModel]", get_model(bi_dict_model._meta.source_model))
             ids = list(self.iter_id(model))
             while ids:
                 c_ids, ids = ids[:BATCH_SIZE], ids[BATCH_SIZE:]

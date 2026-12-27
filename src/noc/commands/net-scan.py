@@ -22,7 +22,7 @@ from noc.config import config
 from noc.core.checkers.base import TCP_CHECK, BaseChecker, Check, DataItem
 from noc.core.checkers.loader import loader
 from noc.core.checkers.snmp import SUGGEST_CHECK, SNMPProtocolChecker
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.management.base import BaseCommand
 from noc.core.mib import mib
 from noc.core.mongo.connection import connect
@@ -165,8 +165,10 @@ class Command(BaseCommand):
         # result = defaultdict(lambda: {"checks": [], "source": "network-scan", "data": {}})
         with progressbar.ProgressBar(max_value=len(addr_list)) as bar:
             asyncio.run(runner())
-        downs = metrics.get("address_down").value if metrics.get("address_down") else 0
-        ups = metrics.get("address_up").value if metrics.get("address_up") else 0
+        address_down = metrics.get("address_down")
+        downs = address_down.value if address_down else 0
+        address_up = metrics.get("address_up")
+        ups = address_up.value if address_up else 0
         self.stdout.write(
             f"\nStat: down - {downs}; up - {ups}; SNMP up - {metrics['address_snmp_up'].value}\n"
         )
@@ -320,6 +322,9 @@ class Command(BaseCommand):
             # if not is_ipv4(a):
             #    continue
             a = IP.prefix(a)
+            if not isinstance(a, IPv4):
+                # IPv6 prefixes have no .size; net-scan is IPv4-only
+                continue
             if a.size == 1:
                 r.add(a)
                 continue
@@ -353,6 +358,9 @@ class Command(BaseCommand):
             return
         for p in rule.network_ranges:
             a = IP.prefix(p.network)
+            if not isinstance(a, IPv4):
+                # IPv6 prefixes have no .size; net-scan is IPv4-only
+                continue
             if a.size == 1:
                 yield a
                 continue
@@ -371,6 +379,9 @@ class Command(BaseCommand):
                 if "netbox::role::public" in p.labels:
                     continue
                 p = IP.prefix(p.prefix)
+                if not isinstance(p, IPv4):
+                    # IPv6 prefixes have no .size; net-scan is IPv4-only
+                    continue
                 if p.size == 1:
                     yield p
                     continue
@@ -434,7 +445,7 @@ class Command(BaseCommand):
                     port=c.port,
                     args={"arg0": c.arg0},
                 )
-        for c in checks.split(";"):
+        for c in (checks or "").split(";"):
             name, *other = c.split("?")
             if not other:
                 yield Check(name=name, address=address)

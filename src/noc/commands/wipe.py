@@ -85,7 +85,13 @@ class Command(BaseCommand):
         elif mid == "aaa.User":
             g = self.get_user
         else:
-            g = model.get_by_id
+
+            def g(o_id):
+                try:
+                    return model.objects.get(id=o_id)
+                except model.DoesNotExist:
+                    return None
+
         for o_id in ids:
             o = g(o_id)
             if not o:  # Not found

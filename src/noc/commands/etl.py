@@ -189,6 +189,7 @@ class Command(BaseCommand):
             include_fields = set(options["fields"].split(","))
         chain = LoaderChain(remote_system)
         line = chain.get_loader(loader)
+        assert line.model is not None
         ls = line.get_new_state()
         if not ls:
             ls = line.get_current_state()
@@ -213,6 +214,8 @@ class Command(BaseCommand):
                     continue
                 self.print("Deleted:", o.id, o.name)
             else:
+                if o is None or n is None:
+                    continue
                 self.print(
                     "Changed:",
                     o.id,

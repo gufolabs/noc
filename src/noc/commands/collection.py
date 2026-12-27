@@ -133,7 +133,7 @@ class Command(BaseCommand):
                     return
                 objs = MODELS[list_collection].objects.all().order_by("name")
                 for o in objs:
-                    self.print(f'uuid:{o.uuid} name:"{o.name}"')
+                    self.print(f'uuid:{getattr(o, "uuid", "")} name:"{getattr(o, "name", "")}"')
         else:
             if not export_path or not export_collections:
                 return

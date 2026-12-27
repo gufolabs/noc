@@ -244,6 +244,8 @@ class Command(BaseCommand):
         if rev.ft != GridVCS.T_FILE:
             # End revision is delta
             data = self.vcs.get(mo.id, rev)
+            if data is None:
+                self.die(f"[{mo.name}] Revision data is empty")
             # Drop from revision
             num = 0
             for num, r in enumerate(self.vcs.iter_revisions(mo.id, reverse=True)):

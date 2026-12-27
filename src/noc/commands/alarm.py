@@ -155,7 +155,7 @@ class Command(BaseCommand):
         if not reference and alarm_class:
             ac = AlarmClass.get_by_name(alarm_class)
             if not ac:
-                self.print(f"Unknown Alarm Class {ac.name}")
+                self.print(f"Unknown Alarm Class {alarm_class}")
                 return
             reference = self.get_default_reference(mo, ac)
         msg = {
@@ -179,7 +179,7 @@ class Command(BaseCommand):
             self.die(f"Unknown ManagedObject {managed_object}")
         ac = AlarmClass.get_by_name(alarm_class)
         if not ac:
-            self.print(f"Unknown Alarm Class {ac.name}")
+            self.print(f"Unknown Alarm Class {alarm_class}")
             return
         if a_vars:
             a_vars = orjson.loads(a_vars)
@@ -306,6 +306,8 @@ class Command(BaseCommand):
             stream, partition = managed_object.alarms_stream_and_partition
         else:
             fm_pool = Pool.get_default_fm_pool()
+            if not fm_pool:
+                self.die("Default FM pool is not configured")
             stream, partition = f"dispose.{fm_pool.name}", 0
         self.print(f"Send message: {msg}")
         svc.publish(orjson.dumps(msg), stream=stream, partition=partition)
