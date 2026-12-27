@@ -115,7 +115,7 @@ class ResourceGroupApplication(ExtDocApplication):
     @api.get(r"^(?P<id>[0-9a-f]{24})/get_path/$", access="read")
     def api_get_path(self, request: HttpRequest, id):
         o = self.get_object_or_404(ResourceGroup, id=id)
-        path = [ResourceGroup.get_by_id(rg) for rg in o.get_path()]
+        path = [p for p in (ResourceGroup.get_by_id(rg) for rg in o.get_path()) if p is not None]
         return {
             "data": [
                 {"level": level + 1, "id": str(p.id), "label": str(p.name)}

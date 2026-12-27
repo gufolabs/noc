@@ -25,6 +25,8 @@ class PhoneRangeCard(BaseCard):
         service_groups = []
         for rg_id in self.object.effective_service_groups:
             rg = ResourceGroup.get_by_id(rg_id)
+            if rg is None:
+                continue
             service_groups.append(
                 {
                     "id": rg_id,
@@ -38,6 +40,8 @@ class PhoneRangeCard(BaseCard):
         client_groups = []
         for rg_id in self.object.effective_client_groups:
             rg = ResourceGroup.get_by_id(rg_id)
+            if rg is None:
+                continue
             client_groups.append(
                 {
                     "id": rg_id,

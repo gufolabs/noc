@@ -103,7 +103,9 @@ class ReportHistoryApplication(SimpleReport):
         if search_user:
             audit_trail = audit_trail.filter(user__iexact=search_user)
         for ll in audit_trail:
-            d = ll.timestamp.date()
+            d = ll.timestamp.date() if ll.timestamp is not None else None
+            if d is None:
+                continue
             if d != last:
                 last = d
                 r.append(SectionRow(d.isoformat()))

@@ -293,7 +293,10 @@ class EscalationSequence(BaseSequence):
                 alarm.escalation_ts = dt.datetime.now()
                 alarm.escalation_tt = tt_id
                 alarm.save()
-            if not alarm.escalation_close_ts and not alarm.escalation_close_error:
+            if not (
+                isinstance(alarm, ArchivedAlarm)
+                and (alarm.escalation_close_ts or alarm.escalation_close_error)
+            ):
                 self.escalation_doc.save()  # Will be fetched later
                 notify_close(
                     alarm_id=self.alarm.id,
@@ -857,6 +860,9 @@ class DeescalationSequence(BaseSequence):
 
     # TT System API
     def get_tt_system_context(self) -> TTSystemCtx:
+        if self.tts is None:
+            msg = "TT system is not configured"
+            raise ValueError(msg)
         tt_system = self.tts.get_system()
         if tt_system is None:
             msg = "TT system is not available"

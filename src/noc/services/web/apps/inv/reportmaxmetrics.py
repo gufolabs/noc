@@ -233,7 +233,7 @@ class ReportMaxMetricsmaxDetailApplication(ExtApplication):
                     continue
         else:
             cmap = list(range(len(cols)))
-        columns_order = columns.split(",")
+        columns_order = (columns or "").split(",")
         columns_filter = set(columns_order)
         r = [translate_row(header_row, cmap)]
 

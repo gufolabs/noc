@@ -136,11 +136,11 @@ class _SideBuilder:
         """
         Get children connected to slot name.
         """
-        if self.children is None:
-            self.children = {
-                child.parent_connection: child for child in self.o_from.iter_children()
-            }
-        return self.children.get(name)
+        children = self.children
+        if children is None:
+            children = {child.parent_connection: child for child in self.o_from.iter_children()}
+            self.children = children
+        return children.get(name)
 
     @staticmethod
     def connection_id(obj: Object, name: str) -> str:

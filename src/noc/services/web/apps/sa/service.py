@@ -181,7 +181,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
     @api.get("^(?P<id>[0-9a-f]{24})/get_path/$", access="read")
     def api_get_path(self, request: HttpRequest, id):
         o = self.get_object_or_404(Service, id=id)
-        path = [Service.get_by_id(ns) for ns in o.get_path()]
+        path = [s for s in (Service.get_by_id(ns) for ns in o.get_path()) if s is not None]
         return {
             "data": [
                 {"level": level + 1, "id": str(p.id), "label": str(p)}
@@ -190,7 +190,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
         }
 
     def instance_to_dict_si(self, o: ServiceInstance) -> dict[str, Any]:
-        r = {
+        r: dict[str, Any] = {
             "id": str(o.id),
             "sources": [ss.code.upper() for ss in o.sources],
             "type": o.type,

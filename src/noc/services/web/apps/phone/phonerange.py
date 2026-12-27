@@ -66,7 +66,7 @@ class PhoneRangeApplication(StateMixin, ExtDocApplication):
     @api.get(r"^(?P<id>[0-9a-f]{24})/get_path/$", access="read")
     def api_get_path(self, request: HttpRequest, id):
         o = self.get_object_or_404(PhoneRange, id=id)
-        path = [PhoneRange.get_by_id(r) for r in o.get_path()]
+        path = [p for p in (PhoneRange.get_by_id(r) for r in o.get_path()) if p is not None]
         return {
             "data": [
                 {"id": str(p.id), "level": path.index(p) + 1, "label": str(p.name)} for p in path

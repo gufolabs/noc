@@ -56,6 +56,8 @@ class BaseCard:
         return UserAccess.get_domains(self.current_user)
 
     def get_object(self, id):
+        if self.model is None:
+            return None
         if hasattr(self.model, "get_by_id"):
             return self.model.get_by_id(id)
         return self.model.objects.get(pk=id)

@@ -85,6 +85,8 @@ class ResourcePoolCard(BaseCard):
         if not remote_user:
             raise HTTPException(404, "Not found")
         pool = ResourcePool.get_by_id(item.resource_pool)
+        if pool is None:
+            raise HTTPException(404, "Not found")
         keys = [k.key for k in item.keys]
         with ResourcePool.acquire([pool]):
             allocator = pool.get_allocator()

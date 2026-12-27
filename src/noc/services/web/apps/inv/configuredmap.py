@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Third-party modules
-from django.http import HttpRequest
+from django.http import Http404, HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
@@ -108,6 +108,8 @@ class ConfiguredMapApplication(ExtDocApplication):
         r = []
         rid = request.GET.getlist("id")
         o = ConfiguredMap.get_by_id(map_id)
+        if o is None:
+            raise Http404
         for node in o.nodes:
             if rid and str(node.node_id) not in rid:
                 continue

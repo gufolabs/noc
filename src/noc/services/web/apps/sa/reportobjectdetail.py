@@ -117,6 +117,7 @@ class ReportObjectDetailApplication(ExtApplication):
         segment=None,
         ids=None,
     ):
+        assert user is not None
         mos = ManagedObject.objects.filter()
         if user.is_superuser and not adm and not resource_group and not segment:
             mos = ManagedObject.objects.filter()
@@ -174,6 +175,8 @@ class ReportObjectDetailApplication(ExtApplication):
         detail_stat=None,
         enable_autowidth: bool = False,
     ):
+        columns = columns or ""
+
         def row(row):
             def qe(v):
                 match v:
@@ -406,6 +409,7 @@ class ReportObjectDetailApplication(ExtApplication):
                 serial, hw_ver, boot_prom, patch = next(roa)[0]
             else:
                 serial, hw_ver, boot_prom, patch = "", "", "", ""
+            project_obj = Project.get_by_id(project) if project else None
             r.append(
                 translate_row(
                     row(
@@ -438,7 +442,7 @@ class ReportObjectDetailApplication(ExtApplication):
                             next(iface_count)[0],
                             next(link_count)[0],
                             next(rc)[0] if rc else "",
-                            Project.get_by_id(project).name if project else "",
+                            project_obj.name if project_obj else "",
                         ]
                     ),
                     cmap,

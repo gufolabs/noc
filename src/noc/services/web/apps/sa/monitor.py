@@ -47,7 +47,9 @@ class MonitorApplication(ObjectListApplication):
         if "ldur" in q:
             extra["ldur"] = {"$gte": int(q["ldur"])}
         if "pool" in q:
-            extra["pool"] = Pool.get_by_id(q["pool"]).name
+            pool = Pool.get_by_id(q["pool"])
+            if pool:
+                extra["pool"] = pool.name
         return extra, []
 
     def queryset(self, request: HttpRequest, query=None):
@@ -134,6 +136,7 @@ class JobF:
         ]
 
     def count(self):
+        assert self.mos_filter is not None
         scheduler = Scheduler(self.scheduler, pool=self.pool).get_collection()
         find = {Job.ATTR_KEY: {"$in": list(self.mos_filter.values_list("id", flat=True))}}
         if self.pipeline and "$match" in self.pipeline[0]:
@@ -141,6 +144,7 @@ class JobF:
         return scheduler.count_documents(find)
 
     def filter(self, *args, **kwargs):
+        assert self.mos_filter is not None
         self.mos_filter = self.mos_filter.filter(**kwargs)
         return self
 
@@ -159,6 +163,7 @@ class JobF:
         return self
 
     def __iter__(self):
+        assert self.mos_filter is not None
         mos_ids = list(self.mos_filter.values_list("id", flat=True))
         self.pipeline = [{"$match": {Job.ATTR_KEY: {"$in": mos_ids}}}, *self.pipeline]
         scheduler = Scheduler(self.scheduler, pool=self.pool).get_collection()

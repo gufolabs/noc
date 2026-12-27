@@ -304,7 +304,7 @@ class ActionLog:
             "when": self.when.value,
             "has_effect": self.has_effect.value if self.has_effect else None,
             "ex_effect": self.ex_effect.value if self.ex_effect else None,
-            "timestamp": self.timestamp.replace(microsecond=0),
+            "timestamp": self.timestamp.replace(microsecond=0) if self.timestamp else None,
             "status": self.status.value,
             "error": self.error,
             "stop_processing": self.stop_processing,
@@ -336,6 +336,8 @@ class ActionLog:
         if watch.effect == Effect.TT_SYSTEM:
             tt_s, tt_id = watch.key.split(":")
             tt_s = TTSystem.get_by_name(tt_s)
+            if tt_s is None:
+                return r
             args = watch.args.copy()
             # Create TT
             if not watch.clear_only:

@@ -70,6 +70,8 @@ class ObjectListApplication(ExtApplication):
             """
 
             c = nq.pop(cc)
+            if isinstance(c, list):
+                c = c[0] if c else None
             if not c:
                 continue
 

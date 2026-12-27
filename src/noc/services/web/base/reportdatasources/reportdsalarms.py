@@ -350,11 +350,16 @@ class ReportDsAlarms(ReportDataSource):
             mo = self._moss[aa["managed_object"]]
             platform, version, project = None, None, None
             if mo["platform"]:
-                platform = Platform.get_by_id(mo["platform"]).name
+                platform_obj = Platform.get_by_id(mo["platform"])
+                platform = platform_obj.name if platform_obj else None
             if mo["project"]:
-                project = Project.get_by_id(mo["project"]).name
+                project_obj = Project.get_by_id(mo["project"])
+                project = project_obj.name if project_obj else None
             if mo["version"]:
-                version = Firmware.get_by_id(mo["version"]).version
+                version_obj = Firmware.get_by_id(mo["version"])
+                version = version_obj.version if version_obj else None
+            profile_obj = Profile.get_by_id(mo["profile"])
+            profile_name = profile_obj.name if profile_obj else ""
             r = {
                 "alarm_id": str(aa["_id"]),
                 "root_id": str(aa["root"]) if aa.get("root") else "",
@@ -368,7 +373,7 @@ class ReportDsAlarms(ReportDataSource):
                 "object_name": mo["name"],
                 "object_address": mo["address"],
                 "object_hostname": self._mo_hostname.get(aa["managed_object"], ""),
-                "object_profile": Profile.get_by_id(mo["profile"]).name,
+                "object_profile": profile_name,
                 "object_object_profile": mo["object_profile__name"],
                 "object_admdomain": mo["administrative_domain__name"],
                 "object_platform": platform,

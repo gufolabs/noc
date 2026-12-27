@@ -5,16 +5,25 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Future imports
+from __future__ import annotations
+
 # Python modules
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 # NOC modules
 from noc.core.datastream.client import DataStreamClient
+
+if TYPE_CHECKING:
+    # NOC modules
+    from noc.services.topo.service import TopoService
 
 from .types import ObjectSnapshot
 
 
 class TopoDataStreamClient(DataStreamClient):
+    service: TopoService
+
     async def on_change(self, data: dict[str, Any]) -> None:
         links: list[int] = []
         uplinks: list[int] = []

@@ -7,6 +7,7 @@
 
 # Python modules
 from functools import reduce
+from typing import Any
 
 # Third-party modules
 from bson import ObjectId
@@ -202,7 +203,8 @@ class DocInline:
         return {str(k): data[k] for k in data}
 
     def cleaned_query(self, q):
-        nq = {}
+        assert self.app is not None
+        nq: dict[str | None, Any] = {}
         for p in q:
             if "__" in p:
                 np, lt = p.split("__", 1)
@@ -224,6 +226,8 @@ class DocInline:
                 v = None
             # Pass through interface cleaners
             if lt == "referred":
+                if not v:
+                    continue
                 # Unroll __referred
                 app, fn = v.split("__", 1)
                 model = self.app.site.apps[app].model
@@ -292,6 +296,7 @@ class DocInline:
         return r
 
     def list_data(self, request, formatter, parent=None):
+        assert self.app is not None
         """
         Returns a list of requested object objects
         """
@@ -338,6 +343,7 @@ class DocInline:
         return self.list_data(request, self.instance_to_dict, parent=str(parent))
 
     def api_create(self, request, parent):
+        assert self.app is not None
         parent = self.app.get_object_or_404(self.parent_model, id=ObjectId(parent))
         try:
             attrs = self.clean(self.app.deserialize(request.body), parent)
@@ -377,6 +383,7 @@ class DocInline:
             return self.app.response(r, status=self.CREATED)
 
     def api_read(self, request, parent, id):
+        assert self.app is not None
         """
         Returns dict with object's fields and values
         """
@@ -390,6 +397,7 @@ class DocInline:
         return self.app.response(self.instance_to_dict(o, fields=only), status=self.OK)
 
     def api_update(self, request, parent, id):
+        assert self.app is not None
         parent = self.app.get_object_or_404(self.parent_model, id=ObjectId(parent))
         try:
             attrs = self.clean(self.app.deserialize(request.body), parent)
@@ -414,6 +422,7 @@ class DocInline:
         return self.app.response(status=self.OK)
 
     def api_delete(self, request, parent, id):
+        assert self.app is not None
         try:
             q = {"id": ObjectId(id), self.parent_rel: ObjectId(parent)}
             o = self.queryset(request).get(**q)

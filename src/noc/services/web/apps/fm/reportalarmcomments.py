@@ -171,6 +171,10 @@ class ReportAlarmCommentsApplication(ExtApplication):
             with suppress(bson.errors.InvalidId):
                 match["adm_path"] = {"$in": ads}
 
+        def _ad_name(ad_id):
+            ad = AdministrativeDomain.get_by_id(ad_id)
+            return ad.name if ad is not None else ""
+
         addr_map = {mo[0]: (mo[1], mo[2]) for mo in mos.values_list("id", "name", "address")}
 
         # Active Alarms
@@ -186,7 +190,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
                         aa.get("escalation_tt", ""),
                         addr_map[aa["managed_object"]][0],
                         addr_map[aa["managed_object"]][1],
-                        AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
+                        _ad_name(aa["adm_path"][-1]),
                         aa["log"]["timestamp"],
                         aa["log"]["source"],
                         aa["log"]["message"],
@@ -226,7 +230,7 @@ class ReportAlarmCommentsApplication(ExtApplication):
                         aa.get("escalation_tt", ""),
                         addr_map[aa["managed_object"]][0],
                         addr_map[aa["managed_object"]][1],
-                        AdministrativeDomain.get_by_id(aa["adm_path"][-1]).name,
+                        _ad_name(aa["adm_path"][-1]),
                         aa["log"]["timestamp"],
                         aa["log"]["source"],
                         aa["log"]["message"],

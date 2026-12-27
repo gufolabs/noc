@@ -34,6 +34,7 @@ class RemoteSystemJob(PeriodicJob):
 
     def process_detail(self, details: list[StepResult], duration: float = 0) -> None:
         """Process details"""
+        assert self.object is not None
         # Send report
         summary = defaultdict(dict)
         for d in details:
@@ -56,6 +57,7 @@ class RemoteSystemJob(PeriodicJob):
         )
 
     def register_error(self, step, error) -> None:
+        assert self.object is not None
         if self.object.sync_notification != "D":
             self.object.register_error(
                 step,
@@ -64,12 +66,14 @@ class RemoteSystemJob(PeriodicJob):
             )
 
     def can_run(self):
+        assert self.object is not None
         return self.object.enable_sync and self.object.sync_interval
 
     def get_interval(self):
         """
         Returns next repeat interval
         """
+        assert self.object is not None
         return self.object.sync_interval
 
 
@@ -77,6 +81,7 @@ class ETLSyncJob(RemoteSystemJob):
     # catch lock, run, processed error
     # Add Lock to model
     def handler(self, **kwargs) -> None:
+        assert self.object is not None
         # Check run, if node changed and not archived, need manual reset
         # if self.object.last_successful_load and not self.object.check_last_state():
         #     self.object.set_error(
@@ -111,6 +116,7 @@ class ETLEventSyncJob(RemoteSystemJob):
 
     def handler(self, **kwargs) -> None:
         """Processed FM Event"""
+        assert self.object is not None
         r = self.object.extract(extractors=["fmevent"], quiet=True)
         self.logger.info("[extract] Duration")
         if not r:
@@ -130,12 +136,14 @@ class ETLEventSyncJob(RemoteSystemJob):
         details += r
 
     def can_run(self):
+        assert self.object is not None
         return self.object.enable_sync and self.object.event_sync_interval
 
     def get_interval(self):
         """
         Returns next repeat interval
         """
+        assert self.object is not None
         return self.object.event_sync_interval
 
 
@@ -144,6 +152,7 @@ class ETLMetricSyncJob(RemoteSystemJob):
 
     def handler(self, **kwargs) -> None:
         """Processed Pull metrics on Remote System"""
+        assert self.object is not None
         extractor = self.object.get_metric_extractor()
         if not extractor:
             self.logger.info("Metrics extractor not supported for RemoteSystem. Skipping..")
@@ -218,6 +227,7 @@ class ETLMetricSyncJob(RemoteSystemJob):
                 )
 
     def can_run(self):
+        assert self.object is not None
         return self.object.enable_metrics and self.object.remote_collectors_policy == "D"
 
     def get_interval(self) -> int:

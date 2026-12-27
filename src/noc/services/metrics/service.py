@@ -529,7 +529,7 @@ class MetricsService(BaseService):
 
     def update_sensors(self, target: ObjectTarget, sensors: list[dict[str, Any]]) -> None:
         """Update sensors info"""
-        if target.type != "managed_object":
+        if not isinstance(target, ManagedObjectTarget):
             return
         processed = set()
         for d in sensors:

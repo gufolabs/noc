@@ -9,6 +9,7 @@
 import datetime as dt
 
 # Third-party modules
+from django.core.files.uploadedfile import UploadedFile
 from django.http import HttpRequest
 
 # NOC modules
@@ -51,7 +52,7 @@ class FilePlugin(InvPlugin):
                 "name": f.name,
                 "mime_type": f.mime_type,
                 "size": f.size,
-                "ts": f.ts.isoformat(),
+                "ts": f.ts.isoformat() if f.ts else None,
                 "description": f.description,
             }
             for f in ObjectFile.objects.filter(object=o.id).order_by("name")
@@ -69,6 +70,9 @@ class FilePlugin(InvPlugin):
             # file_XXX -> description_XXX
             dn = f"description_{name[5:]}"
             f = left[name]
+            if not isinstance(f, UploadedFile):
+                # Multiple files under the same field name; skip
+                continue
             of = ObjectFile(
                 object=o.id,
                 name=f.name,

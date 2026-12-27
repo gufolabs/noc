@@ -5,11 +5,23 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Future imports
+from __future__ import annotations
+
+# Python modules
+from typing import TYPE_CHECKING
+
 # NOC modules
 from noc.core.datastream.client import DataStreamClient
 
+if TYPE_CHECKING:
+    # NOC modules
+    from noc.services.trapcollector.service import TrapCollectorService
+
 
 class TrapDataStreamClient(DataStreamClient):
+    service: TrapCollectorService
+
     async def on_change(self, data) -> None:
         await self.service.update_source(data)
 

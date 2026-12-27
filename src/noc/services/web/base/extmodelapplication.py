@@ -85,6 +85,7 @@ class ExtModelApplication(ExtApplication):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        assert self.model is not None
         self.db_table = self.model._meta.db_table
         self.pk_field_name = self.model._meta.pk.name
         self.pk = self.pk_field_name
@@ -202,6 +203,7 @@ class ExtModelApplication(ExtApplication):
         return int(item)
 
     def get_custom_fields(self):
+        assert self.model is not None
         # NOC modules
         from noc.models.customfield import CustomField
 
@@ -249,6 +251,7 @@ class ExtModelApplication(ExtApplication):
         """
         Filter records for lookup
         """
+        assert self.model is not None
         if query and self.query_fields:
             return self.model.objects.filter(self.get_Q(request, query))
         return self.model.objects.all()
@@ -299,7 +302,8 @@ class ExtModelApplication(ExtApplication):
         return data
 
     def cleaned_query(self, q):
-        nq = {}
+        assert self.model is not None
+        nq: dict[str | None, Any] = {}
         q = q.copy()
         # Extract IN
         # extjs not working with same parameter name in query
@@ -341,6 +345,8 @@ class ExtModelApplication(ExtApplication):
                 v = None
             # Pass through interface cleaners
             if lt == "referred":
+                if not v:
+                    continue
                 # Unroll __referred
                 app, fn = v.split("__", 1)
                 model = getattr(self.site.apps[app], "model", None)
@@ -626,6 +632,7 @@ class ExtModelApplication(ExtApplication):
             )
         if self.has_uuid and not attrs.get("uuid"):
             attrs["uuid"] = uuid.uuid4()
+        assert self.model is not None
         try:
             # Exclude callable values from query
             # (Django raises exception on pyRules)
@@ -680,6 +687,7 @@ class ExtModelApplication(ExtApplication):
         """
         Returns dict with object's fields and values
         """
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:
@@ -714,6 +722,7 @@ class ExtModelApplication(ExtApplication):
             error_report()
             return self.response({"status": False, "message": str(e)}, status=self.INTERNAL_ERROR)
         # Find object
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:
@@ -767,6 +776,7 @@ class ExtModelApplication(ExtApplication):
 
     @api.delete(r"^(?P<id>\d+)/?$", access="delete")
     def api_delete(self, request: HttpRequest, id):
+        assert self.model is not None
         try:
             o = self.queryset(request).get(**{self.pk: int(id)})
         except self.model.DoesNotExist:

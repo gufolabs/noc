@@ -5,12 +5,15 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # Third-party modules
 from django.http import HttpRequest
 
 # NOC modules
 from noc.core.i18n import t
-from noc.models import get_model
+from noc.models import NOCModel, get_model
 from noc.models.modeltemplate import ModelTemplate, Param
 from noc.services.web.base.extdocapplication import ExtDocApplication, HttpResponse, api
 
@@ -35,7 +38,7 @@ class ModelTemplateApplication(ExtDocApplication):
             else:
                 r["name__label"] = r["name"].capitalize()
             if field and field[0].model_id and r["default_expression"]:
-                m = get_model(field[0].model_id)
+                m = cast("type[NOCModel]", get_model(field[0].model_id))
                 r |= {
                     "default_dictionary": r["default_expression"],
                     "default_dictionary__label": m.get_by_id(r["default_expression"]).name,

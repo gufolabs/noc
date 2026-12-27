@@ -182,12 +182,13 @@ class ReportAvailabilityApplication(SimpleReport):
         for mo_id, mo_name, address, profile, ad_name in mos.values_list(
             "id", "name", "address", "profile", "administrative_domain__name"
         ):
+            prof = Profile.get_by_id(profile)
             s = [
                 ad_name,
                 mo_name,
                 mo_hostname.get(mo_id, ""),
                 address,
-                Profile.get_by_id(profile).name,
+                prof.name if prof is not None else "",
                 round(a.get(mo_id, (100.0, 0, 0))[0], 2),
             ]
             s.extend(a.get(mo_id, (100.0, 0, 0))[1:])

@@ -70,6 +70,8 @@ class ReportDiscoveryProblem:
 
     def __iter__(self):
         for p in self.mos_pools:
+            if p is None:
+                continue
             r = (
                 get_db()[self.coll_name % p.name]
                 .with_options(read_preference=ReadPreference.SECONDARY_PREFERRED)
@@ -167,6 +169,8 @@ class ReportFilterApplication(SimpleReport):
             pool = Pool.get_by_id(pool)
         else:
             pool = Pool.objects.filter()[0]
+        if pool is None:
+            return data
         data.append(SectionRow(name=f"Report by {pool.name}"))
         if resource_group:
             resource_group = ResourceGroup.get_by_id(resource_group)

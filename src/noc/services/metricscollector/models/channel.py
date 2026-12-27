@@ -24,8 +24,8 @@ class RemoteSystemChannel:
         service,
         remote_system: RemoteSystemConfig,
         collector: str,
+        logger: logging.Logger,
         batch_delay: int | None = None,
-        logger: logging.Logger | None = None,
     ) -> None:
         self.service = service
         self.collector = collector
@@ -159,8 +159,8 @@ class RemoteSystemEventChannel:
         service,
         remote_system: RemoteSystemConfig,
         collector: str,
+        logger: logging.Logger,
         batch_delay: int | None = None,
-        logger: logging.Logger | None = None,
     ) -> None:
         self.service = service
         self.collector = collector

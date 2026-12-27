@@ -26,11 +26,11 @@ class MXService(BaseService):
         super().__init__()
         self.slot_number = 0
         self.total_slots = 0
+        self.ready_event = asyncio.Event()
+        self.router = Router()
 
     async def init_api(self) -> None:
         # Postpone initialization process until config datastream is fully processed
-        self.ready_event = asyncio.Event()
-        self.router = Router()
         self.start_background_task(self.get_mx_routes_config())
         # Set by datastream.on_ready
         await self.ready_event.wait()
@@ -42,13 +42,19 @@ class MXService(BaseService):
         self.ready_event.set()
 
     async def on_activate(self) -> None:
-        self.logger.info("Loader %s chains: %s", len(self.router.chains), list(self.router.chains))
+        router = self.router
+        if router is None:
+            return
+        self.logger.info("Loader %s chains: %s", len(router.chains), list(router.chains))
         self.slot_number, self.total_slots = await self.acquire_slot()
         await self.subscribe_stream(MX_STREAM, self.slot_number, self.on_message, async_cursor=True)
 
     async def on_message(self, msg: Message) -> None:
+        router = self.router
+        if router is None:
+            return
         metrics["messages"] += 1
         # Apply routes
         self.logger.debug("[%d] Receiving message %s", msg.offset, msg.headers)
-        await self.router.route_message(msg, msg_id=msg.offset)
+        await router.route_message(msg, msg_id=msg.offset)
         self.logger.debug("[%s] Finish processing", msg.offset)

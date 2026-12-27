@@ -7,6 +7,7 @@
 
 # Python modules
 from collections import defaultdict
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest, HttpResponse
@@ -138,7 +139,7 @@ class ObjectModelApplication(CategoryTreeMixin, ExtDocApplication):
     def api_compatible(self, request: HttpRequest, id):
         o = self.get_object_or_404(ObjectModel, id=id)
         # Connections
-        r = []
+        r: list[dict[str, Any]] = []
         for c in o.connections:
             # Find compatible objects
             proposals = []

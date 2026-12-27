@@ -20,7 +20,7 @@ from ..models.utils import Reference
 def get_reference(item: Model | Document | None) -> Reference | None:
     if not item:
         return None
-    return Reference(id=str(item.id), label=str(item))
+    return Reference(id=str(item.pk), label=str(item))
 
 
 def get_reference_label(item: Label) -> LabelItem | None:
@@ -43,4 +43,6 @@ def get_reference_rg(item: ResourceGroup) -> Reference | None:
     if not item:
         return None
     rg = ResourceGroup.get_by_id(item)
+    if rg is None:
+        return None
     return Reference(id=str(rg.id), label=str(rg))

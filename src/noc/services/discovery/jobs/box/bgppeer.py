@@ -193,6 +193,7 @@ class BGPPeerCheck(PolicyDiscoveryCheck):
 
     def get_data_from_confdb(self) -> list[dict[str, Any]] | None:
         """Getting peer from database"""
+        assert self.confdb is not None
         r = defaultdict(list)
         for peer in self.confdb.query(self.BGP_PEER_QUERY):
             if peer.get("type", "internal") == "internal" and not peer.get("peer"):

@@ -10,7 +10,7 @@ import datetime as dt
 
 # Third-party modules
 import orjson
-from django.http import HttpRequest
+from django.http import Http404, HttpRequest
 
 # NOC modules
 from noc.config import config
@@ -114,7 +114,8 @@ class EventApplication(ExtApplication):
             r.append(f"segment = {segment}")
         if event_class:
             p = EventClass.get_by_id(event_class)
-            r.append(f"event_class_bi_id = {p.bi_id}")
+            if p is not None:
+                r.append(f"event_class_bi_id = {p.bi_id}")
         if administrative_domains:
             r.append(
                 f"administrative_domain_bi_id IN ({','.join(str(x.bi_id) for x in AdministrativeDomain.objects.filter(id__in=administrative_domains))})"
@@ -290,4 +291,6 @@ class EventApplication(ExtApplication):
     @api.get(r"^(?P<id>[a-z0-9]{24})/json/$", access="launch")
     def api_json(self, request: HttpRequest, id):
         e = Event.get_by_id(id)
+        if e is None:
+            raise Http404
         return orjson.dumps(e.model_dump(), option=orjson.OPT_INDENT_2).decode()

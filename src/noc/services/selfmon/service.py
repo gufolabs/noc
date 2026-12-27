@@ -28,11 +28,11 @@ class SelfMonService(BaseService):
         self.runner_thread = None
 
     async def on_activate(self) -> None:
-        self.collectors = [
-            collector_loader.get(name)(self)
-            for name in collector_loader
-            if collector_loader.get(name).is_enabled()
-        ]
+        self.collectors = []
+        for name in collector_loader:
+            cls = collector_loader.get(name)
+            if cls is not None and cls.is_enabled():
+                self.collectors.append(cls(self))
         if not self.collectors:
             self.die("No collectors enabled")
         await self.acquire_lock()

@@ -350,4 +350,6 @@ class RackMacro(BaseMacro):
     @classmethod
     def handle(cls, args, text):
         parser = XMLParser(text)
+        if parser.rackset is None:
+            return ""
         return parser.rackset.render_html()

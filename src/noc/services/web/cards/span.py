@@ -79,6 +79,8 @@ class SpanCard(BaseCard):
                 smap[s.parent].children.append(s)
             else:
                 root = s
+        if root is None:
+            return {"context": int(self.id), "root": None, "spans": []}
         # Set width
         for s in data:
             if s.parent:

@@ -110,22 +110,29 @@ class CapsCheck(PolicyDiscoveryCheck):
         return True
 
     def confdb_has_lldp(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.LLDP_QUERY))
 
     def confdb_has_cdp(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.CDP_QUERY))
 
     def confdb_has_stp(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.STP_QUERY))
 
     def confdb_has_udld(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.UDLD_QUERY))
 
     def confdb_has_lacp(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.LACP_QUERY))
 
     def confdb_has_ldp(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.LDP_QUERY))
 
     def confdb_has_ospf(self):
+        assert self.confdb is not None
         return any(self.confdb.query(self.OSPF_QUERY))

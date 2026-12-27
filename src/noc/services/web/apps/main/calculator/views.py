@@ -23,7 +23,11 @@ class CalculatorApplication(Application):
 
     @api.get(r"^$", url_name="index", menu="Calculators", access=HasPerm("view"))
     def api_index(self, request: HttpRequest):
-        r = [(cn, calculator_loader.get(cn).title) for cn in calculator_loader]
+        r = []
+        for cn in calculator_loader:
+            c = calculator_loader.get(cn)
+            if c is not None:
+                r.append((cn, c.title))
         r = sorted(r, key=operator.itemgetter(1))
         return self.render(request, "index.html", {"calculators": r})
 

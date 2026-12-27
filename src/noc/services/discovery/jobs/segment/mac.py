@@ -64,12 +64,12 @@ class MACDiscoveryCheck(TopologyDiscoveryCheck):
         )
         ch = connection()
         # Fill FIB
-        mtable = []  # mo_id, mac, iface, ts
+        mtable: list[tuple[ManagedObject, MAC, str, dt.datetime]] = []  # mo, mac, iface, ts
         last_ts = {}  # mo -> ts
         for mo_bi_id, mac, ts, iface in ch.execute(post=SQL):
             mo = bi_map.get(mo_bi_id)
             if mo:
-                mtable.append([mo, MAC(int(mac)), iface, ts])
+                mtable.append((mo, MAC(int(mac)), iface, ts))
                 last_ts[mo] = max(ts, last_ts.get(mo, ts))
         # Filter out aged MACs
         mtable = [m for m in mtable if m[3] == last_ts[m[0]]]

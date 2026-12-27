@@ -8,7 +8,7 @@
 # Python modules
 import datetime as dt
 from time import mktime
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 from fastapi import APIRouter
@@ -69,13 +69,12 @@ class ManagedObjectJsonDS(JsonDSAPI):
         """
         model = get_model(model_id)
         obj = model.objects.filter(name__contains=value).first()
-        if (
-            obj
-            and model_id == "sa.ManagedObject"
-            and not user.is_superuser
-            and obj.administrative_domain.id not in UserAccess.get_domains(user)
-        ):
-            raise HTTPException(status_code=404, detail="Not Access to requested device")
+        if obj is not None and model_id == "sa.ManagedObject":
+            mo = cast("ManagedObject", obj)
+            if not user.is_superuser and mo.administrative_domain.id not in UserAccess.get_domains(
+                user
+            ):
+                raise HTTPException(status_code=404, detail="Not Access to requested device")
         return obj
 
     @staticmethod

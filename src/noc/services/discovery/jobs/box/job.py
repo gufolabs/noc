@@ -79,6 +79,7 @@ class BoxDiscoveryJob(MODiscoveryJob):
     default_contexts = ("counters", "metric_windows", "active_thresholds")
 
     def handler(self, **kwargs) -> None:
+        assert self.object is not None
         with Span(sample=self.object.box_telemetry_sample), change_tracker.bulk_changes():
             has_cli = "C" in self.object.get_access_preference()
             ResolverCheck(self).run()
@@ -92,6 +93,7 @@ class BoxDiscoveryJob(MODiscoveryJob):
                 self.run_checks()
 
     def run_checks(self) -> None:
+        assert self.object is not None
         if self.object.object_profile.enable_box_discovery_version:
             VersionCheck(self).run()
         if self.object.object_profile.enable_box_discovery_config:
@@ -146,9 +148,11 @@ class BoxDiscoveryJob(MODiscoveryJob):
         DiagnosticCheck(self, run_order="E").run()
 
     def get_running_policy(self):
+        assert self.object is not None
         return self.object.get_effective_box_discovery_running_policy()
 
     def can_run(self):
+        assert self.object is not None
         return super().can_run() and self.object.object_profile.enable_box_discovery
 
     def get_interval(self):
@@ -158,21 +162,26 @@ class BoxDiscoveryJob(MODiscoveryJob):
         return random.randint(270, 330)
 
     def get_failed_interval(self):
+        assert self.object is not None
         return self.object.object_profile.box_discovery_failed_interval
 
     def can_update_alarms(self):
+        assert self.object is not None
         return self.object.can_create_box_alarms()
 
     def get_fatal_alarm_weight(self):
+        assert self.object is not None
         return self.object.object_profile.box_discovery_fatal_alarm_weight
 
     def get_alarm_weight(self):
+        assert self.object is not None
         return self.object.object_profile.box_discovery_alarm_weight
 
     def is_confdb_required(self):
         """
         Check if ConfDB is required by checks
         """
+        assert self.object is not None
         mo = self.object
         mop = self.object.object_profile
         if mop.enable_box_discovery_caps and mo.get_caps_discovery_policy() != "s":

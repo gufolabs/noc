@@ -106,7 +106,7 @@ class MODashboard(JinjaDashboard):
         radio_types = []
         dom_types = []
         selected_types = defaultdict(list)
-        selected_ifaces = set(self.extra_vars.get("var_ifaces", "").split(","))
+        selected_ifaces = set((self.extra_vars or {}).get("var_ifaces", "").split(","))
         # Get all interface profiles with configurable metrics
         all_ifaces = list(Interface.objects.filter(managed_object=self.object.id))
         iprof = {i.profile for i in all_ifaces}

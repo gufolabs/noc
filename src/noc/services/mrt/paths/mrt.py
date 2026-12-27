@@ -106,6 +106,7 @@ async def _iterdata(req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScri
         for d in req:
             if not hasattr(d, "id") or not hasattr(d, "script"):
                 continue
+            dargs = getattr(d, "args", None)
             oid = int(d.id)
             if oid not in ids:
                 yield await _write_chunk({"id": str(d.id), "error": "Access denied"})
@@ -123,7 +124,7 @@ async def _iterdata(req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScri
                         current_user,
                         oid,
                         d.script,
-                        dict(d.args),
+                        dargs.model_dump() if dargs is not None else None,
                         span_id=span.span_id,
                         bi_id=ids.get(oid),
                     )
