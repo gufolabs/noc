@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -44,7 +45,7 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
     rx_ip_with_prefix = re.compile(r"\d+\.\d+\.\d+.\d+/\d+\.\d+\.\d+.\d+")
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show interfaces")
         has_if_range = False
         for line in v.split("\n\n"):
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
                 "mac": match.group("mac"),
                 "enabled_protocols": [],
             }
-            sub = {
+            sub: dict[str, Any] = {
                 "name": ifname,
                 "admin_status": match.group("admin_status") == "enabled",
                 "oper_status": match.group("oper_status") == "up",
@@ -187,4 +188,4 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
 
         # TODO: show ipv6 interface
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

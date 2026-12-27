@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # CLI checker
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -88,8 +88,10 @@ class CLIProtocolChecker(BaseChecker):
                     profile,
                     cred.raise_privilege,
                 )
-                if not status and not self.is_unsupported_error(error.message):
-                    continue
+                if not status:
+                    assert error is not None
+                    if not self.is_unsupported_error(error.message):
+                        continue
                 yield CheckResult(
                     check=c.name,
                     args=c.args,

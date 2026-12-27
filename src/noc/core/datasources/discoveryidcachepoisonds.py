@@ -87,8 +87,10 @@ class DiscoveryIDCachePoisonDS(BaseDataSource):
                 yield row_num, "managed_object", mo["id"]
                 yield row_num, "name", mo["name"]
                 yield row_num, "address", mo["address"]
-                yield row_num, "pool", Pool.get_by_id(mo["pool"]).name
-                yield row_num, "profile", Profile.get_by_id(mo["profile"]).name
+                pool = Pool.get_by_id(mo["pool"])
+                profile = Profile.get_by_id(mo["profile"])
+                yield row_num, "pool", pool.name if pool else ""
+                yield row_num, "profile", profile.name if profile else ""
                 yield row_num, "mac", str(MAC(row["macs"][0]))
                 yield row_num, "reason", reason
                 yield row_num, "is_managed", mo["is_managed"]

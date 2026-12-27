@@ -98,6 +98,14 @@ class ManagedObjectLoader(BaseLoader):
             self.logger.info("Deactivating: %s", msg)
             self.c_delete += 1
             pool = Pool.get_by_name(msg.pool)
+            if pool is None:
+                self.logger.error(
+                    "Cannot deactivate %s:%s: Unknown pool: %s",
+                    r_id,
+                    getattr(msg, "name", None),
+                    getattr(msg, "pool", None),
+                )
+                continue
             register(
                 address=msg.address,
                 hostname=msg.name,
@@ -142,8 +150,12 @@ class ManagedObjectLoader(BaseLoader):
             # checks=item.checks,
             labels=labels or [],
             capabilities=[CapsItem(name=c.name, value=c.value) for c in item.capabilities or []],
-            service_groups=[ResourceGroup.get_by_id(sg).bi_id for sg in service_groups or []],
-            client_groups=[ResourceGroup.get_by_id(sg).bi_id for sg in client_groups or []],
+            service_groups=[
+                rg.bi_id for sg in service_groups or [] if (rg := ResourceGroup.get_by_id(sg))
+            ],
+            client_groups=[
+                rg.bi_id for sg in client_groups or [] if (rg := ResourceGroup.get_by_id(sg))
+            ],
             **data,
         )
         self.c_register += 1

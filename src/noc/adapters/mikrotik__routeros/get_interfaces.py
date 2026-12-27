@@ -9,6 +9,7 @@
 import re
 import time
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -51,7 +52,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
     }
 
     ignored_types = {"mesh", "traffic-eng", "vpls", "vrrp", "wds", "lte", "cap", "vif"}
-    si = {}
+    si: dict[str, Any] = {}
     rx_discover_interfaces = re.compile(
         r"discover-interface-list: (?P<list>\S+)\s*\n", re.MULTILINE
     )
@@ -83,7 +84,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
         return None
 
     def execute_cli(self) -> list[GetInterfaces]:
-        ifaces = {}
+        ifaces: dict[str, Any] = {}
         misc = {}
         # Get ifIndex
         n_ifindex = {}  # number -> ifIndex

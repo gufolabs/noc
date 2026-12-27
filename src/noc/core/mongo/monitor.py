@@ -32,7 +32,7 @@ class MongoCommandSpan(pymongo.monitoring.CommandListener):
 
     def succeeded(self, event) -> None:
         span = getattr(tls, str(event.request_id), None)
-        if None:
+        if span is None:
             return  # Missed span
         span.__exit__(None, None, None)
         delattr(tls, str(event.request_id))

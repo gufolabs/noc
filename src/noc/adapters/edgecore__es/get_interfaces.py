@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        ifaces = {}
+        ifaces: dict[str, Any] = {}
         current = None
         is_bundle = False
         is_svi = False

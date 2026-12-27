@@ -189,7 +189,7 @@ class DocumentReferenceDescriptor:
         self.dereference = None
 
     def dereference_cached(self, value):
-        obj = self.document.get_by_id(value)
+        obj = self.document.get_by_id(value)  # ty: ignore[missing-union-attribute]
         if not obj:
             raise self.document.DoesNotExist
         return obj

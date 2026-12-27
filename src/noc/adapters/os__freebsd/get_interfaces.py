@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -51,8 +52,8 @@ class Script(BaseGetInterfaces[OSFreeBSDProfile]):
                     if i["name"] == self.parent:
                         i["subinterfaces"].append(self.subiface)
                         break
-        self.iface = {}
-        self.subiface = {}
+        self.iface: dict[str, Any] = {}
+        self.subiface: dict[str, Any] = {}
         self.parent = ""
 
     def execute(self) -> list[GetInterfaces]:

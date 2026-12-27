@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -88,7 +89,7 @@ class Script(BaseGetInterfaces[HPArubaProfile]):
                 # "mac": mac,
                 # "snmp_ifindex": self.scripts.get_ifindex(interface=name)
             }
-            iface = {
+            iface: dict[str, Any] = {
                 "name": ifname,
                 "type": iftype,
                 "admin_status": not match.group("admin"),

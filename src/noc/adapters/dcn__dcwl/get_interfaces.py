@@ -7,6 +7,7 @@
 
 # Python modules
 import codecs
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -64,7 +65,7 @@ class Script(BaseGetInterfaces[DCNDCWLProfile]):
             return value
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         wres = self.get_radio_detail()
 
         c = self.cli("get interface all detail")

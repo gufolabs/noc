@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -84,7 +85,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
         if match.group("name") and match.group("name").strip():
             iface["description"] = match.group("name").strip()
         for match in self.rx_dsl_vpi_vci.finditer(p):
-            sub = match.groupdict()
+            sub: dict[str, Any] = match.groupdict()
             sub["name"] = f"{iface['name']}/{sub['name']}"
             sub["admin_status"] = iface["admin_status"]
             sub["enabled_afi"] = ["BRIDGE", "ATM"]
@@ -94,7 +95,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
         return iface
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface ethernet all configuration")
         for match in self.rx_eth.finditer(v):
             iface = {
@@ -200,7 +201,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
             if tagged:
                 tagged = tagged.split(", ")
                 for i in interfaces:
-                    sub = i["subinterfaces"][0]
+                    sub: dict[str, Any] = i["subinterfaces"][0]
                     if sub["name"] not in tagged:
                         continue
                     if "tagged_vlans" in sub:
@@ -211,9 +212,9 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
             if untagged:
                 untagged = untagged.split(", ")
                 for i in interfaces:
-                    sub = i["subinterfaces"][0]
+                    sub: dict[str, Any] = i["subinterfaces"][0]
                     if sub["name"] not in untagged:
                         continue
                     sub["untagged_vlan"] = vlan_id
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

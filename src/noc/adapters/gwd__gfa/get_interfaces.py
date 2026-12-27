@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -56,7 +57,7 @@ class Script(BaseGetInterfaces[GWDGFAProfile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface ethernet")
         for match in self.rx_iface.finditer(v):
             iface = {
@@ -84,7 +85,7 @@ class Script(BaseGetInterfaces[GWDGFAProfile]):
                 "admin_status": match.group("admin_status") == "UP",
                 "oper_status": match.group("oper_status") == "UP",
             }
-            sub = {
+            sub: dict[str, Any] = {
                 "name": match.group("name"),
                 "admin_status": match.group("admin_status") == "UP",
                 "oper_status": match.group("oper_status") == "UP",
@@ -143,4 +144,4 @@ class Script(BaseGetInterfaces[GWDGFAProfile]):
             iface["subinterfaces"] = [sub]
             interfaces.append(iface)
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

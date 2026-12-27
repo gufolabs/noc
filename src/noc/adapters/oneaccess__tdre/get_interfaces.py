@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -53,7 +54,7 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
     IF_TYPES = {"softwareLoopback": "loopback", "ethernet-csmacd": "SVI"}
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         self.cli("SELGRP Status")
         for etherswitch in ["1", "2"]:
             c = self.cli(f"GET ethernet{etherswitch}/")
@@ -114,7 +115,8 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
                             if vtype == "untag":
                                 i["subinterfaces"][0]["untagged_vlan"] = vlan_id
                             else:
-                                i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                                s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                                s0["tagged_vlans"].append(vlan_id)
                             break
         c = self.cli("GET ip/router/interfaces[]/")
         for match in self.rx_ip_iface.finditer(c):
@@ -134,7 +136,8 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
                 for i in interfaces:
                     if i["name"] == ifname1:
                         sub["enabled_afi"] = ["BRIDGE", "IPv4"]
-                        i["subinterfaces"][0].update(sub)
+                        s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                        s0.update(sub)
                         found = True
                         break
             if found:
@@ -155,4 +158,4 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
                 i["mac"] = mac
                 i["subinterfaces"][0]["mac"] = mac
                 break
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

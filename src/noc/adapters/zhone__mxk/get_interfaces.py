@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
     rx_vlan_ipobridge = re.compile(r"^ipobridge-(?P<vlan_id>\d+)", re.MULTILINE)
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         mac = ""
         v = self.cli("eeshow card a", cached=True)
         match = self.ensure_search(self.rx_mac, v)

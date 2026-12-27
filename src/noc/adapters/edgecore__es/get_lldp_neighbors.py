@@ -8,6 +8,7 @@
 # Python modules
 import binascii
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -102,7 +103,7 @@ class Script(BaseGetLLDPNeighbors[EdgeCoreESProfile]):
         if self.is_platform_46:
             raise self.NotSupportedError
 
-        ifs = []
+        ifs: list[dict[str, Any]] = []
         r = []
         # EdgeCore ES3526 advertises MAC address(3) port sub-type,
         # so local_interface_id parameter required Collect data

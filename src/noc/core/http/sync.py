@@ -231,7 +231,7 @@ class HttpClient(GufoHttpClient):
     def post(
         self,
         url: str,
-        body: bytes,
+        body: bytes | None,
         /,
         headers: dict[str, bytes] | None = None,
         files: dict[str, bytes | tuple[bytes, str] | tuple[bytes, str, str]] | None = None,
@@ -249,14 +249,14 @@ class HttpClient(GufoHttpClient):
                     name="data",
                     content_type=content_type.decode(),
                 )
-            body += self.encode_files(files, boundary)
+            body = (body or b"") + self.encode_files(files, boundary)
             body += f"--{boundary}--\r\n".encode()
             headers = headers | {
                 "Content-Type": f"multipart/form-data; boundary={boundary}".encode(),
                 "Content-Length": str(len(body)).encode(),
             }
         try:
-            r = super().post(url, body, headers=headers)
+            r = super().post(url, body or b"", headers=headers)
         except ConnectionResetError:
             metrics["httpclient_timeouts"] += 1
             return ERR_TIMEOUT, {}, b"Connection reset while sending request"

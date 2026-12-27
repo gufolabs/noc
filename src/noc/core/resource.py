@@ -43,7 +43,7 @@ def from_resource(resource: str) -> tuple[Model | Document, str | None]:
         raise ValueError(msg)
     model = get_model(model_id)
     # Dereference item
-    item = model.get_by_id(parts[1])
+    item = model.get_by_id(parts[1])  # ty: ignore[missing-union-attribute]
     if not item:
         msg = f"Cannot dereference `{parts[1]}`"
         raise KeyError(msg)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -53,7 +54,7 @@ class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
     }
 
     def execute_cli(self) -> list[GetInterfaces]:
-        vrfs = [
+        vrfs: list[dict[str, Any]] = [
             {
                 "forwarding_instance": "default",
                 "type": "table",
@@ -94,7 +95,7 @@ class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
                 "snmp_ifindex": match.group("snmp_ifindex"),
                 "subinterfaces": [],
             }
-            sub = {
+            sub: dict[str, Any] = {
                 "name": match.group("ifname"),
                 "admin_status": match.group("admin_status") == "Enabled",
                 "oper_status": oper_status,

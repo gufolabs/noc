@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -33,7 +34,7 @@ class Script(BaseGetInterfaces[TerayonBWProfile]):
     )
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show interfaces", cached=True)
         for match in self.rx_sh_int.finditer(v):
             if match.group("type") in ["cableDownstream", "cableUpstream", "cableUsChannel"]:
@@ -90,7 +91,7 @@ class Script(BaseGetInterfaces[TerayonBWProfile]):
             for i in interfaces:
                 if i["name"] == ifname:
                     if vlan_id == 0:
-                        sub = i["subinterfaces"][0]
+                        sub: dict[str, Any] = i["subinterfaces"][0]
                         if "IPv4" not in sub["enabled_afi"]:
                             sub["enabled_afi"].append("IPv4")
                         if "ipv4_addresses" not in sub:

@@ -97,7 +97,7 @@ class ObjectLoader(BaseLoader):
         if "model" in v and isinstance(v["model"], str):
             # Fix if model is name?
             v["model"] = ObjectModel.get_by_name(v["model"])
-        if "model" in v and v["model"].name != o.model.name:
+        if "model" in v and v["model"] is not None and v["model"].name != o.model.name:
             o.model = v["model"]
         parent = v.get("parent")
         if parent and (o.parent is None or parent != str(o.parent.id)):

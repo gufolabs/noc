@@ -74,6 +74,8 @@ class Engine:
         return False
 
     def dump(self, format: str = "tree"):
+        if self.db is None:
+            return None
         return self.db.marshall(format)
 
     def insert_bulk(self, iter) -> None:
@@ -91,6 +93,8 @@ class Engine:
         Returns:
             True if value replaced, False otherwise
         """
+        if self.db is None:
+            return False
         current = self.db.db
         for p in path:
             current = current.find(p)

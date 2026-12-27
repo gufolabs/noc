@@ -7,6 +7,7 @@
 
 # Python modules
 import operator
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -88,7 +89,7 @@ class Script(BaseGetSpanningTree[HPProCurveProfile]):
                 instances[instance_id]["bridge_id"] = bridge_id
                 instances[instance_id]["bridge_priority"] = v[instance_id].replace(",", "")
         # Get instance vlans
-        vlans = {}  # instance -> vlans
+        vlans: dict[int, Any] = {}  # instance -> vlans
         for i in [1, 2, 3, 4]:
             v = self.mib_walk(f"hpicfBridgeMSTInstanceVlanMap{int(i)}k")
             for instance_id in v:
@@ -216,7 +217,7 @@ class Script(BaseGetSpanningTree[HPProCurveProfile]):
         bridge_id = f"{bridge_id[:6]}-{bridge_id[6:]}"
 
         # Create instances
-        instance = {"id": 0, "vlans": "1-4095", "bridge_id": bridge_id}
+        instance: dict[str, Any] = {"id": 0, "vlans": "1-4095", "bridge_id": bridge_id}
 
         for l in self.cli("sh spanning-tree instance ist").splitlines():
             if l.find("Switch Priority") > 0:

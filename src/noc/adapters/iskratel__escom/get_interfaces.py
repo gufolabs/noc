@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -104,7 +105,7 @@ class Script(BaseGetInterfaces[IskratelESCOMProfile]):
     rx_split_mac = re.compile(r"(?P<mac>\S+)\((bia |)\S+\)")
 
     def execute_escom_l(self):
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         switchport = self.get_escom_l_vlans()
         # Get portchannels
         portchannel_members = {}

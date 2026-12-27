@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -48,7 +49,7 @@ class Script(BaseGetLLDPNeighbors[BDCOMxPONProfile]):
     rx_sys_descr = re.compile(r"^system description: (?P<sys_descr>.+)\s*\n", re.MULTILINE)
 
     def execute_cli(self) -> list[GetLLDPNeighbors]:
-        r = []
+        r: list[dict[str, Any]] = []
         v = self.cli("show lldp neighbors")
         for match in self.rx_local_port.finditer(v):
             local_interface = match.group("port")

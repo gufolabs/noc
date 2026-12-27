@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -29,7 +30,7 @@ class Script(BaseGetPortchannel[HPComwareProfile]):
                 v = self.cli("display link-aggregation verbose")
             except self.CLISyntaxError:
                 v = ""
-        r = []
+        r: list[dict[str, Any]] = []
         for match in self.rx_po_members.finditer(v):
             found = False
             for i in r:

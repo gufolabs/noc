@@ -136,7 +136,9 @@ def change_state(diagnostic: str, state: str, oid: str, model_id: str = "sa.Mana
     from noc.models import get_model
 
     model = get_model(model_id)
-    o = model.get_by_id(oid)
     if not hasattr(model, "diagnostic"):
+        return
+    o = model.get_by_id(oid)  # ty: ignore[missing-union-attribute]
+    if o is None:
         return
     o.diagnostic.set_state(diagnostic, DiagnosticState(state))

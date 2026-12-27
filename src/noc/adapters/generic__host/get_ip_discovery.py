@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_ip_discovery import BaseGetIPDiscovery, GetIPDiscoveryItem
 
@@ -21,7 +24,7 @@ class Script(BaseGetIPDiscovery[GenericHostProfile]):
 
     def execute(self) -> list[GetIPDiscoveryItem]:
         # Prepare VRFs
-        vrfs = {"default": {"name": "default", "addresses": []}}
+        vrfs: dict[str, Any] = {"default": {"name": "default", "addresses": []}}
         vrf_iface_map = {}
         if "get_mpls_vpn" in self.scripts:
             # fmt: off

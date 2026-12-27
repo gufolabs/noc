@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -33,7 +34,7 @@ class Script(BaseGetVersion[HuaweiVRP3Profile]):
             match = self.ensure_search(self.rx_5103_old, v)
             version = match.group("version")
             platform = "MA5103"
-        r = {
+        r: dict[str, Any] = {
             "vendor": "Huawei",
             "platform": platform,
             "version": version,

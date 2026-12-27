@@ -373,7 +373,7 @@ class DataStream:
             cls._DataStreamConfig = get_model("main.DataStreamConfig")
             DataStreamConfig = cls._DataStreamConfig
 
-        cfg = DataStreamConfig.get_by_name(cls.name)
+        cfg = DataStreamConfig.get_by_name(cls.name)  # ty: ignore[missing-union-attribute]
         if cfg:
             yield from cfg.iter_formats()
 

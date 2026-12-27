@@ -8,6 +8,7 @@
 # Python modules
 import copy
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -87,7 +88,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSeProfile]):
                 if iftype == "":
                     iftype = "unknown"
                 iface["type"] = iftype
-                sub = {
+                sub: dict[str, Any] = {
                     "name": ifname,
                     "admin_status": match.group("admin_status") == "Up",
                     "oper_status": match.group("oper_status") == "Up",

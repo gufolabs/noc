@@ -7,6 +7,9 @@
 
 # Python modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 from noc.core.snmp.render import render_bin
@@ -52,7 +55,7 @@ class Script(BaseGetSwitchport[DLinkDxSSmartProfile]):
             return p
 
         # Make a list of tags for each interface or portchannel
-        port_vlans = {}
+        port_vlans: dict[str, Any] = {}
         pmib = self.profile.get_pmib(self.scripts.get_version())
         if pmib is None:
             raise NotImplementedError

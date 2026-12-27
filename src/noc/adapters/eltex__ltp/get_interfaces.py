@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -49,7 +50,7 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
         untagged = i[5]
         if untagged in ["none", "N/S"]:
             untagged = pvid
-        iface = {
+        iface: dict[str, Any] = {
             "name": ifname,
             "type": "physical",
             "subinterfaces": [{"name": ifname, "enabled_afi": ["BRIDGE"]}],
@@ -61,7 +62,7 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
         return iface
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
 
         with self.profile.switch(self):
             c = self.cli("show vlan")
@@ -82,7 +83,7 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
                                 found = True
                                 break
                         if not found:
-                            iface = {
+                            iface: dict[str, Any] = {
                                 "name": ifname,
                                 "type": "physical",
                                 "subinterfaces": [
@@ -105,7 +106,7 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
                                 found = True
                                 break
                         if not found:
-                            iface = {
+                            iface: dict[str, Any] = {
                                 "name": ifname,
                                 "type": "physical",
                                 "subinterfaces": [
@@ -133,7 +134,7 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
         c = self.cli("show management")
         match = self.ensure_search(self.rx_mgmt, c)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
-        iface = {
+        iface: dict[str, Any] = {
             "name": "management",
             "type": "SVI",
             "admin_status": True,
@@ -153,4 +154,4 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
         iface["mac"] = mac
         iface["subinterfaces"][0]["mac"] = mac
         interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

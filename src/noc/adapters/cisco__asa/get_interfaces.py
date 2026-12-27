@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -46,7 +47,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
         return ospfs
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         ospfs = self.get_ospfint()
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):
             if self.capabilities["Cisco | ASA | Security | Context | Mode"] == "multiple":

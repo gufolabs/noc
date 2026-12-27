@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -36,7 +37,7 @@ class Script(BaseGetInterfaces[ExtremeSummit200Profile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show ports info")
         for match in self.rx_port.finditer(v):
             iface = {
@@ -81,7 +82,8 @@ class Script(BaseGetInterfaces[ExtremeSummit200Profile]):
                     for i in interfaces:
                         if i["name"] == ifname:
                             if "tagged_vlans" in i["subinterfaces"][0]:
-                                i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                                s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                                s0["tagged_vlans"].append(vlan_id)
                             else:
                                 i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
                             break
@@ -110,4 +112,4 @@ class Script(BaseGetInterfaces[ExtremeSummit200Profile]):
                         iface["subinterfaces"][0]["mac"] = match1.group("mac")
                         break
                 interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

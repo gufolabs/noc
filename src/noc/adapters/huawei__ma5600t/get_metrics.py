@@ -164,7 +164,7 @@ class Script(GetMetricsScript):
         # Group metric by port
         for probe in metrics:
             hints = probe.get_hints()
-            frame, slot, port, ont_id = hints["local_id"].split("/")
+            frame, slot, port, ont_id = str(hints["local_id"]).split("/")
             ont_ifaces[(frame, slot)].append((probe, frame, slot, port, ont_id))
         if not ont_ifaces:
             return
@@ -222,7 +222,7 @@ class Script(GetMetricsScript):
             # if m.metric not in self.SLA_METRICS_CONFIG:
             #    continue
             hints = probe.get_hints()
-            _, ont_id = hints["local_id"].rsplit("/", 1)
+            _, ont_id = str(hints["local_id"]).rsplit("/", 1)
             for m in probe.metrics:
                 if m not in self.CPE_METRICS_CONFIG:
                     continue

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -26,7 +27,7 @@ class Script(BaseGetPortchannel[OSFreeBSDProfile]):
 
     def execute(self) -> list[GetPortchannelItem]:
         self.interfaces = []
-        self.iface = {}
+        self.iface: dict[str, Any] = {}
         for s in self.cli("ifconfig -v", cached=True).splitlines():
             match = self.rx_if_name.search(s)
             if match:

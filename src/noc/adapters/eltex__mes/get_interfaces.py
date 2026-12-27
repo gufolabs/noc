@@ -9,6 +9,7 @@
 import re
 import time
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -162,7 +163,7 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 "snmp_ifindex": d[name]["sifindex"],
                 "mac": d[name]["smac"],
             }
-            iface = {
+            iface: dict[str, Any] = {
                 "type": self.profile.get_interface_type(name),
                 "name": name,
                 "admin_status": "Up",
@@ -290,7 +291,7 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 sub["snmp_ifindex"] = ifindex
             if mac:
                 sub["mac"] = mac
-            iface = {
+            iface: dict[str, Any] = {
                 "type": self.profile.get_interface_type(name),
                 "name": self.profile.convert_interface_name(name),
                 "admin_status": a_stat,
@@ -321,7 +322,8 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 iface["aggregated_interface"] = ai
                 if is_lacp:
                     iface["enabled_protocols"].append("LACP")
-            iface["subinterfaces"][0]["enabled_afi"].append("BRIDGE")
+            s0: dict[str, Any] = iface["subinterfaces"][0]
+            s0["enabled_afi"].append("BRIDGE")
             # Vlans
             cmd = self.cli(f"show interfaces switchport {name}")
             time.sleep(0.5)
@@ -386,7 +388,7 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 o_stat = match.group("oper_status").lower() == "up"
             else:
                 o_stat = True
-            iface = {
+            iface: dict[str, Any] = {
                 "name": self.profile.convert_interface_name(ifname),
                 "type": typ,
                 "admin_status": a_stat,

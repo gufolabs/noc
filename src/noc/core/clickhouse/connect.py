@@ -113,7 +113,8 @@ class ClickhouseClient:
         addr = random.choice(self.addresses)
         q_args = "&".join(qs)
         url = f"http://{addr}/?{q_args}"
-        code, _headers, body = self.http_client.post(url, post.encode())
+        data = post.encode() if post is not None else None
+        code, _headers, body = self.http_client.post(url, data)
         if code != 200:
             msg = f"{code}: {body}"
             raise ClickhouseError(msg)

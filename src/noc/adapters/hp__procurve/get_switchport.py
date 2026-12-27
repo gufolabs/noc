@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -55,7 +56,7 @@ class Script(BaseGetSwitchport[HPProCurveProfile]):
         port = self.cli("walkMIB dot1dBaseNumPorts").split("=")[1]
         portsnum = int(self.rx_portsnum.sub("", port))
         untagged, tagged = self.getVlanPort()
-        iface = {}
+        iface: dict[str, Any] = {}
         sports = []
         step = len(self.objstr)
         lines = self.cli("walkMIB " + " ".join(self.objstr)).split("\n")[:-1]

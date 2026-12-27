@@ -905,9 +905,10 @@ class ViewModel(Model, metaclass=ModelBase):
 
     @classmethod
     def ensure_mv_trigger_view(cls, connect=None) -> bool:
+        ch = connect or connection()
         mv_name = f"mv_{cls._get_raw_db_table()}"
-        connect.execute(post=f" DROP VIEW IF EXISTS {mv_name}")
-        connect.execute(
+        ch.execute(post=f" DROP VIEW IF EXISTS {mv_name}")
+        ch.execute(
             post="\n".join(
                 [
                     (

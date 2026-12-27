@@ -9,6 +9,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -42,7 +43,7 @@ class Script(BaseGetInterfaces[InfiNetWANFlexXProfile]):
 
     def execute(self) -> list[GetInterfaces]:
         # collect interfaces basic information
-        ifaces = []
+        ifaces: list[dict[str, Any]] = []
         cmd = self.cli("ifconfig -a")
         for block in cmd.split("\n\n"):
             match = self.rx_ifname.search(block)

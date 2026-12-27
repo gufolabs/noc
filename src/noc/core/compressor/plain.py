@@ -20,4 +20,5 @@ class PlainCompressor(BaseCompressor):
         return Path(self.path).open(self.mode)
 
     def close(self) -> None:
+        assert self.f is not None
         self.f.close()

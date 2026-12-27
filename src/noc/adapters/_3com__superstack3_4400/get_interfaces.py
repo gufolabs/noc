@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -43,7 +44,7 @@ class Script(BaseGetInterfaces[_3ComSuperStack34400Profile]):
             for match in self.rx_port.finditer(v)
         )
         for p in ports:
-            i = {
+            i: dict[str, Any] = {
                 "name": p["name"],
                 "type": "physical",
                 "oper_status": p["status"],
@@ -59,17 +60,18 @@ class Script(BaseGetInterfaces[_3ComSuperStack34400Profile]):
                 i["enabled_protocols"].append("LACP")
             for match in self.rx_vlan.finditer(v):
                 vlan_id = int(match.group("vlan_id"))
+                s0: dict[str, Any] = i["subinterfaces"][0]
                 if match.group("mode") == "Untagged":
-                    i["subinterfaces"][0]["untagged_vlan"] = vlan_id
-                elif "tagged_vlans" in i["subinterfaces"][0]:
-                    i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                    s0["untagged_vlan"] = vlan_id
+                elif "tagged_vlans" in s0:
+                    s0["tagged_vlans"].append(vlan_id)
                 else:
-                    i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
+                    s0["tagged_vlans"] = [vlan_id]
             interfaces.append(i)
         v = self.cli("protocol ip interface summary all")
         for match in self.rx_ipif.finditer(v):
             status = bool(match.group("status") == "Up")
-            i = {
+            i: dict[str, Any] = {
                 "name": match.group("name"),
                 "type": "SVI",
                 "admin_status": status,

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -34,7 +35,7 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8100Profile]):
 
     def execute_cli(self) -> list[GetInterfaces]:
         v = self.cli("show interface")
-        ifaces = []
+        ifaces: list[dict[str, Any]] = []
         for match in self.rx_interface.finditer(v):
             i = {
                 "name": match.group("ifname"),
@@ -69,7 +70,8 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8100Profile]):
                 for iface in ifaces:
                     if iface["name"] == ifname:
                         if tagged:
-                            iface["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                            s0: dict[str, Any] = cast("dict[str, Any]", iface["subinterfaces"][0])
+                            s0["tagged_vlans"].append(vlan_id)
                         else:
                             iface["subinterfaces"][0]["untagged_vlan"] = vlan_id
                         break
@@ -93,4 +95,4 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8100Profile]):
             }
             i["subinterfaces"][0]["vlan_ids"] = int(match.group("ifname")[4:])
             ifaces.append(i)
-        return [{"interfaces": ifaces}]
+        return [cast("GetInterfaces", {"interfaces": ifaces})]

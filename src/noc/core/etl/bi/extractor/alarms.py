@@ -39,6 +39,7 @@ class AlarmsExtractor(ArchivingExtractor):
 
     def iter_data(self):
         if self.use_archive:
+            assert self._archive_db is not None
             coll = [
                 self._archive_db.get_collection(coll_name)
                 for coll_name in self.find_archived_collections(self.start, self.stop)
@@ -106,9 +107,7 @@ class AlarmsExtractor(ArchivingExtractor):
                 services=[
                     {
                         "profile": (
-                            ServiceProfile.get_by_id(ss["profile"]).bi_id
-                            if ServiceProfile.get_by_id(ss["profile"])
-                            else 0
+                            p.bi_id if (p := ServiceProfile.get_by_id(ss["profile"])) else 0
                         ),
                         "summary": ss["summary"],
                     }
@@ -117,9 +116,7 @@ class AlarmsExtractor(ArchivingExtractor):
                 subscribers=[
                     {
                         "profile": (
-                            SubscriberProfile.get_by_id(ss["profile"]).bi_id
-                            if SubscriberProfile.get_by_id(ss["profile"])
-                            else 0
+                            p.bi_id if (p := SubscriberProfile.get_by_id(ss["profile"])) else 0
                         ),
                         "summary": ss["summary"],
                     }

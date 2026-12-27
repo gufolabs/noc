@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -55,7 +56,7 @@ class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
     rx_ma5103_ip = re.compile(r"^\s*\d+\s+Ethernet\s+(?P<ip>\S+)\s+(?P<mask>\S+)\s+", re.MULTILINE)
 
     def get_ma5103(self):
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show mac-address")
         match = self.ensure_search(self.rx_ma5103_mac, v)
         mac = MAC(match.group("mac"))
@@ -93,7 +94,7 @@ class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
         return [{"interfaces": interfaces}]
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         if self.is_ma5103:
             return self.get_ma5103()
 

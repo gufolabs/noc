@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -86,7 +87,7 @@ class Script(BaseGetInterfaces[HuaweiMA5300Profile]):
         for match in self.rx_iface.finditer(v):
             name = match.group("port")
             # description = match.group("descr").strip()
-            sub = {
+            sub: dict[str, Any] = {
                 "name": name,
                 "admin_status": True,
                 "oper_status": True,

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # LZMA compressor
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -20,4 +20,5 @@ class LZMACompressor(BaseCompressor):
         return io.TextIOWrapper(lzma.LZMAFile(self.path, self.mode))
 
     def close(self) -> None:
+        assert self.f is not None
         self.f.close()

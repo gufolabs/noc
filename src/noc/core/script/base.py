@@ -13,10 +13,15 @@ from contextlib import suppress
 from functools import reduce
 from pathlib import Path
 from time import perf_counter
-from typing import Any, ClassVar, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 # Third-party modules
 from atomicl import AtomicLong
+
+if TYPE_CHECKING:
+    # NOC modules
+    from noc.services.activator.models.controller import ControllerConfig
+    from noc.services.activator.models.streaming import StreamingConfig
 
 # NOC modules
 from noc.config import config
@@ -54,7 +59,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
     """Service Activation script base class"""
 
     # Script name in form of <vendor>.<system>.<name>
-    name = None
+    name: str | None = None
     # Default script timeout
     TIMEOUT = config.script.timeout
     # Default session timeout
@@ -156,6 +161,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         self.parent = parent
         self._motd = None
         name = name or self.name
+        assert self.name is not None
         self.logger = PrefixLoggerAdapter(
             self.base_logger, f"{self.name}] [{credentials.get('address', '-')}"
         )
@@ -183,9 +189,9 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         # Store session id
         self.session = session
         self.session_idle_timeout = session_idle_timeout or self.SESSION_IDLE_TIMEOUT
-        self.streaming = streaming
+        self.streaming: StreamingConfig | None = streaming
         if self.parent:
-            self.controller = self.parent.controller
+            self.controller: ControllerConfig | None = self.parent.controller
         else:
             self.controller = controller
         self.labels = labels or set()
@@ -284,9 +290,9 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         Args:
             result
         """
-        if self.streaming.data and isinstance(result, dict):
+        if self.streaming and self.streaming.data and isinstance(result, dict):
             result.update(self.streaming.get_data())
-        elif self.streaming.data and isinstance(result, list):
+        elif self.streaming and self.streaming.data and isinstance(result, list):
             data = self.streaming.get_data()
             for ss in result:
                 ss.update(data)
@@ -427,6 +433,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 method matched
             **kwargs
         """
+        assert self.name is not None
         # Select proper handler
         access_preference = self.get_access_preference() + "*"
         for m in access_preference:

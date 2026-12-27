@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -34,7 +35,7 @@ class Script(BaseGetInterfaces[RotekRTBSv1Profile]):
     re_ath = re.compile(r"(?P<ath>ath\d)", re.MULTILINE)
 
     def execute_snmp(self) -> list[GetInterfaces]:
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         ss = {}
         ent_oid = self.profile.get_ent_oid(self)
         for soid, sname in self.snmp.getnext(f"{ent_oid}.3.10.1.2.1.1.4"):

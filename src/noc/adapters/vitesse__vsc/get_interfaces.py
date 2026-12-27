@@ -197,7 +197,7 @@ class Script(BaseGetInterfaces[VitesseVSCProfile]):
                 iface["subinterfaces"][0]["enabled_afi"].append("IPv6")
                 iface["subinterfaces"][0]["ipv6_addresses"] = [match1.group("ip")]
             for i in snmp_indexes:
-                if ifname.lower() == i["ifname"].replace(" ", ""):
+                if ifname.lower() == str(i["ifname"]).replace(" ", ""):
                     iface["snmp_ifindex"] = i["ifindex"]
                     iface["description"] = i["ifdescr"]
                     break

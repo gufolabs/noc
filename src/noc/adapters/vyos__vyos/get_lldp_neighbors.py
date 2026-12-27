@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -71,7 +72,7 @@ class Script(BaseGetLLDPNeighbors[VyOSVyOSProfile]):
     rx_line = re.compile(r"^(?P<tlv>\S+)\_\d+\=\'(?P<value>\S*)\'", re.MULTILINE)
 
     def execute_cli(self) -> list[GetLLDPNeighbors]:
-        neighbors = []
+        neighbors: list[dict[str, Any]] = []
 
         v = self.cli("show lldp neighbors detail")
         for match in self.rx_entry.finditer(v):

@@ -9,6 +9,7 @@
 import re
 from collections.abc import Callable, Iterable
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DGS3120, DGS3420, DGS3620, DxS_L2
@@ -358,7 +359,7 @@ class Script(BaseGetInterfaces[DLinkDxSProfile]):
         vlans = self.profile.get_vlans(self)
         fdb = self.scripts.get_mac_address_table()
 
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         for p in ports:
             ifname = p["port"]
             i = {

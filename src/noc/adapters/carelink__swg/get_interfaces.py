@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -76,7 +77,8 @@ class Script(BaseGetInterfaces[CarelinkSWGProfile]):
                     continue
                 if int(i["name"]) in ports:
                     if "tagged_vlans" in i["subinterfaces"][0]:
-                        i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                        s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                        s0["tagged_vlans"].append(vlan_id)
                     else:
                         i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]

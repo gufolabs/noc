@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -25,7 +26,7 @@ class Script(BaseGetInventory[CiscoSCOSProfile]):
     )
 
     def execute(self) -> list[GetInventory]:
-        objects = []
+        objects: list[dict[str, Any]] = []
         v = self.cli("show inventory raw")
         for match in self.rx_item.finditer(v):
             vendor = None
@@ -72,13 +73,16 @@ class Script(BaseGetInventory[CiscoSCOSProfile]):
         r = []
         t = {}
         for i in objects:
-            if "XCVR" in i.get("type"):
+            if "XCVR" in (i.get("type") or ""):
                 continue
-            if "SPA" in i.get("type"):
+            if "SPA" in (i.get("type") or ""):
                 for p in objects:
-                    if "XCVR" in p.get("type") and i.get("number") == p.get("number").split("/")[1]:
+                    if (
+                        "XCVR" in (p.get("type") or "")
+                        and i.get("number") == p.get("number", "").split("/")[1]
+                    ):
                         t = p.copy()
-                        t["number"] = p.get("number").split("/")[2]
+                        t["number"] = p.get("number", "").split("/")[2]
                         r.append(i)
                         r.append(t)
             else:

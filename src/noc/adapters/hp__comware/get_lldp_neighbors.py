@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -68,7 +69,7 @@ class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
         "local": LLDP_CHASSIS_SUBTYPE_LOCAL,
     }
 
-    port_type_map = {
+    port_type_map: dict[str, Any] = {
         "interface alias": LLDP_PORT_SUBTYPE_ALIAS,
         "port component": LLDP_PORT_SUBTYPE_COMPONENT,
         "mac address": LLDP_PORT_SUBTYPE_MAC,
@@ -92,7 +93,7 @@ class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
             if not match:
                 self.logger.info("Not find local port")
                 continue
-            n = {}
+            n: dict[str, Any] = {}
             r = parse_kv(self.lldp_kv_map, nei)
             if "remote_chassis_id_subtype" in r:
                 n["remote_chassis_id_subtype"] = r["remote_chassis_id_subtype"]
@@ -108,7 +109,7 @@ class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
                 )
                 continue
             n["remote_chassis_id_subtype"] = self.chassis_type_map[
-                n["remote_chassis_id_subtype"].lower()
+                str(n["remote_chassis_id_subtype"]).lower()
             ]
             # Port fields
             if "remote_port_subtype" in r:
@@ -120,7 +121,7 @@ class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
             if "remote_port" not in n:
                 self.logger.warning("[%s] Not found port id on output", match.group("interface"))
                 continue
-            n["remote_port_subtype"] = self.port_type_map[n["remote_port_subtype"].lower()]
+            n["remote_port_subtype"] = self.port_type_map[str(n["remote_port_subtype"]).lower()]
             if "remote_system_description" in r:
                 n["remote_system_description"] = r["remote_system_description"].strip()
             if "remote_capabilities" in r:

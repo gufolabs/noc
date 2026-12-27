@@ -291,19 +291,19 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
             if IfType.group.value in block:
                 match = self.re_int_desc_group.search(block)
                 if match:
-                    iface = match.groupdict()
+                    iface: dict[str, Any] = match.groupdict()
                     if "mac" in iface and iface["mac"] == "":
                         del iface["mac"]
                     iface["type"] = "other"
                     iface["subinterfaces"] = []
             elif IfType.subsc.value in block:
                 match = self.ensure_search(self.re_int_desc_subs, block)
-                iface = match.groupdict()
+                iface: dict[str, Any] = match.groupdict()
                 if "mac" in iface and iface["mac"] == "":
                     del iface["mac"]
                 iface["subinterfaces"] = []
                 iface["type"] = "loopback"
-                sub = {
+                sub: dict[str, Any] = {
                     "name": iface["name"],
                 }
                 if "enabled_afi" in iface:
@@ -318,7 +318,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                 iface["subinterfaces"].append(sub)
             elif IfType.red.value in block:
                 match = self.ensure_search(self.re_int_desc_vprn, block)
-                iface = match.groupdict()
+                iface: dict[str, Any] = match.groupdict()
                 if "mac" in iface and iface["mac"] == "":
                     del iface["mac"]
                 iface["type"] = "tunnel"
@@ -332,7 +332,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                 match = self.re_int_desc_vprn.search(block)
                 if not match:
                     continue
-                iface = match.groupdict()
+                iface: dict[str, Any] = match.groupdict()
                 if "mac" in iface and iface["mac"] == "":
                     del iface["mac"]
                 if "subinterfaces" in iface:
@@ -377,7 +377,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                 if not isinstance(iface["subinterfaces"], (list, dict)):
                     iface["subinterfaces"] = [iface["subinterfaces"]]
                 if len(iface["subinterfaces"]) == 1:
-                    sub = {
+                    sub: dict[str, Any] = {
                         "oper_status": iface["oper_status"],
                         "admin_status": iface["admin_status"],
                         "protocols": iface["protocols"],
@@ -497,7 +497,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
         for lag in lags[1:]:
             match = self.re_lag_detail.search(lag)
             if match:
-                iface = match.groupdict()
+                iface: dict[str, Any] = match.groupdict()
                 iface["type"] = "aggregated"
                 if iface["name"]:
                     iface["name"] = f"lag-{iface['name']}"

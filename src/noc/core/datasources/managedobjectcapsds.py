@@ -65,14 +65,17 @@ class ManagedObjectCapsDS(BaseDataSource):
             requested_caps: Requested Capabilities
             include_all: Include all_caps field
         """
-        caps = {c["capability"]: c["value"] for c in caps}
-        for cid, (f_name, f_default) in requested_caps.items():
-            yield f_name, caps.get(cid, f_default)
+        caps_map: dict[Any, Any] = {c["capability"]: c["value"] for c in caps}
+        if requested_caps:
+            for cid, (f_name, f_default) in requested_caps.items():
+                yield f_name, caps_map.get(cid, f_default)
         if include_all:
-            yield (
-                "all_caps",
-                ";".join(Capability.get_by_id(c).name for c in caps if Capability.get_by_id(c)),
-            )
+            names = []
+            for c in caps_map:
+                cap = Capability.get_by_id(c)
+                if cap:
+                    names.append(cap.name)
+            yield "all_caps", ";".join(names)
 
     @staticmethod
     def get_caps_default(caps: Capability):

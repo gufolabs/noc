@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -29,7 +30,7 @@ class Script(BaseGetInterfaces[VyattaVyattaProfile]):
     rx_mac = re.compile(r"\s+link/ether\s+(?P<mac>\S+)")
 
     def execute(self) -> list[GetInterfaces]:
-        ifaces = {}
+        ifaces: dict[str | None, Any] = {}
         last_if = None
         il = []
         subs = defaultdict(list)
@@ -74,7 +75,7 @@ class Script(BaseGetInterfaces[VyattaVyattaProfile]):
                 ifaces[last_if]["ipv6_addresses"].append(match.group("inet6"))
                 continue
         # Process interfaces
-        r = []
+        r: list[dict[str, Any]] = []
         for iface in il:
             if iface in subs:
                 i = {

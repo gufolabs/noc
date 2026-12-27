@@ -722,9 +722,9 @@ def update_diagnostic_checks(results: dict[str, dict[str, Any]]) -> None:
         obj_type, oid = sid.split(":", 1)
         obj_type = get_model(obj_type)
         if oid.startswith("bi_id"):
-            obj = obj_type.get_by_bi_id(int(oid[6:]))
+            obj = obj_type.get_by_bi_id(int(oid[6:]))  # ty: ignore[missing-union-attribute]
         else:
-            obj = obj_type.get_by_id(oid)
+            obj = obj_type.get_by_id(oid)  # ty: ignore[missing-union-attribute]
         if not obj:
             diagnostic_logger.warning("Unknown Object by OID: %s", oid)
             continue

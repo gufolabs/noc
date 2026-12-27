@@ -7,6 +7,7 @@
 
 # Python modules
 from itertools import compress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -43,7 +44,7 @@ class Script(BaseGetSwitchport[GenericHostProfile]):
                     yield int(is_v)
 
     def execute_snmp(self, **kwargs) -> list[GetSwitchportItem]:
-        result = {}
+        result: dict[str, Any] = {}
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
         # Get PID -> ifindex mapping
         pid_ifindex_mappings = self.get_iface_portid_mapping()

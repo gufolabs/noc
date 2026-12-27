@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -51,7 +52,11 @@ class Script(BaseGetInterfaces[EltexMES24xxProfile]):
                 "admin_status": admin_status,
                 "oper_status": oper_status,
             }
-            sub = {"name": ifname, "admin_status": admin_status, "oper_status": oper_status}
+            sub: dict[str, Any] = {
+                "name": ifname,
+                "admin_status": admin_status,
+                "oper_status": oper_status,
+            }
             if iface["type"] == "physical":
                 sub["enabled_afi"] = ["BRIDGE"]
                 if ifname.lower().startswith("gi"):

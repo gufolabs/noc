@@ -8,6 +8,7 @@
 # Python modules
 import copy
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -43,7 +44,7 @@ class Script(BaseGetInterfaces[ZTEZXR10Profile]):
     rx_lag_member = re.compile(r"^(?P<lag_member>x?gei_\S+)")
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
-        ifaces = {}
+        ifaces: dict[str | None, Any] = {}
         last_if = None
         if_list = []
         vlans_raw = self.cli("show vlan")
@@ -102,7 +103,7 @@ class Script(BaseGetInterfaces[ZTEZXR10Profile]):
 
         # Process subinterfaces
         for iface in ifaces:
-            subif = {
+            subif: dict[str, Any] = {
                 "name": iface,
                 "description": "",
                 "admin_status": "",
@@ -120,7 +121,7 @@ class Script(BaseGetInterfaces[ZTEZXR10Profile]):
                 if iface in vlan.get("untag_ports") or iface in vlan.get("pvid_ports"):
                     subif["untagged_vlan"] = vlan.get("id")
             if subif["name"] != "" or subif["untagged_vlan"] != "":
-                if subif["name"].startswith("vlan"):
+                if (subif["name"] or "").startswith("vlan"):
                     subif["enabled_afi"].append("IPv4")
                 else:
                     subif["enabled_afi"].append("BRIDGE")

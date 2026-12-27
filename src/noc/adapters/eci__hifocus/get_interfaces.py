@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -62,7 +63,7 @@ class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
                 if ifname not in ifnames:
                     v = "{}\n{}".format(v, self.cli(f"IFSHOW {ifname}"))
                     ifnames.append(ifname)
-        interfaces = {}
+        interfaces: dict[str | None, Any] = {}
         ifname = None
         for block in self.rx_l3_iface_splitter.split(v)[1:]:
             if not block:
@@ -109,7 +110,7 @@ class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
         return interfaces
 
     def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         for oid, name in self.snmp.getnext(mib["IF-MIB::ifDescr"]):
             ifindex = int(oid.split(".")[-1])
             match = self.rx_snmp_iface.match(name)
@@ -139,7 +140,7 @@ class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         # "EXISTSH ALL"
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         # boards = self.profile.get_boards(self)
         try:
             v = self.cli("ginv all", cached=True)

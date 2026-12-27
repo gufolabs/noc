@@ -19,6 +19,7 @@ class Script(BaseGetCapabilities[VMWarevHostProfile], VIMScript):
         """
         Check box has lldp enabled
         """
+        assert self.controller is not None
         h = self.vim.get_host_by_id(self.controller.global_id)
         if not bool(h.config.capabilities.supportsNetworkHints):
             return False
@@ -29,6 +30,7 @@ class Script(BaseGetCapabilities[VMWarevHostProfile], VIMScript):
         """
         Check box has cdp enabled
         """
+        assert self.controller is not None
         h = self.vim.get_host_by_id(self.controller.global_id)
         if not bool(h.config.capabilities.supportsNetworkHints):
             return False

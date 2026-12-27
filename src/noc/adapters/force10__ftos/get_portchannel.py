@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[Force10FTOSProfile]):
     rx_next = re.compile(r"^\s+(?P<interface>\S+\s+\S+)\s+\((Up|Down)\)\s*\*?$")
 
     def execute(self) -> list[GetPortchannelItem]:
-        r = []
+        r: list[dict[str, Any]] = []
         try:
             v = self.cli("show interface port-channel brief")
         except self.CLIOperationError:

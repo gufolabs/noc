@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -118,7 +119,7 @@ class Script(BaseGetInterfaces[HPComwareProfile]):
             t = pc["type"] == "L"
             for m in pc["members"]:
                 portchannel_members[m] = (i, t)
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         v = self.cli("display interface")
         # "display interface Vlan-interface"
         # "display interface NULL"

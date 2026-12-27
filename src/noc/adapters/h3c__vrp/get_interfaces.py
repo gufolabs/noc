@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -107,7 +108,7 @@ class Script(BaseGetInterfaces[H3CVRPProfile]):
                     continue
                 ip = match.group("ip")
                 ipv4_interfaces[c_iface].append(ip)
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         # Get OSPF interfaces
         ospfs = self.get_ospfint()
 
@@ -208,7 +209,9 @@ class Script(BaseGetInterfaces[H3CVRPProfile]):
             else:
                 interfaces[-1]["subinterfaces"].append(sub)
         # Process VRFs
-        vrfs = {"default": {"forwarding_instance": "default", "type": "ip", "interfaces": []}}
+        vrfs: dict[str, Any] = {
+            "default": {"forwarding_instance": "default", "type": "ip", "interfaces": []}
+        }
         imap = {}  # interface -> VRF
         for i in interfaces:
             subs = i["subinterfaces"]

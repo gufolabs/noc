@@ -56,13 +56,13 @@ def bearing(p1: PointLike, p2: PointLike) -> float:
     """
     Bearing from p1 to p2, in degrees, clockwise from north
     """
-    p1 = _get_point(p1)
-    p2 = _get_point(p2)
+    pt1 = _get_point(p1)
+    pt2 = _get_point(p2)
     sin = math.sin
     cos = math.cos
-    lat1 = math.radians(p1.latitude)
-    lat2 = math.radians(p2.latitude)
-    dlon = math.radians(p2.longitude - p1.longitude)
+    lat1 = math.radians(pt1.latitude)
+    lat2 = math.radians(pt2.latitude)
+    dlon = math.radians(pt2.longitude - pt1.longitude)
     y = sin(dlon) * cos(lat2)
     x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dlon)
     return (math.degrees(math.atan2(y, x)) + 360) % 360

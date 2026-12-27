@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -36,7 +37,7 @@ class Script(BaseGetLACPNeighbors[HPArubaProfile]):
             # Neighbors not found
             return []
         p_map = {}
-        m = {}
+        m: dict[str, Any] = {}
         for lport, lag, port_id, _, _, system_id, _, key in self.rx_row.findall(
             v[a_match.end() : p_match.start()]
         ):

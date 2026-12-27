@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -38,12 +39,12 @@ class Script(BaseGetInterfaces[SikluEHProfile]):
 
     def execute(self) -> list[GetInterfaces]:
         v = self.cli("show eth all")
-        ifaces = []
+        ifaces: list[dict[str, Any]] = []
         for section in v.split("\n\n"):
             if not section:
                 continue
             name, cfg = self.parse_section(section)
-            i = {
+            i: dict[str, Any] = {
                 "name": name,
                 "type": "physical",
                 "mac": cfg["mac-addr"],
@@ -106,4 +107,4 @@ class Script(BaseGetInterfaces[SikluEHProfile]):
                 if int(cfg["vlan"]) > 0:
                     i["subinterfaces"][0]["vlan_ids"] = int(cfg["vlan"])
             ifaces.append(i)
-        return [{"interfaces": ifaces}]
+        return [cast("GetInterfaces", {"interfaces": ifaces})]
