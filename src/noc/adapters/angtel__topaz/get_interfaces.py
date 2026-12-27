@@ -143,7 +143,7 @@ class Script(BaseGetInterfaces[AngtelTopazProfile]):
                     sub["tagged_vlans"].append(int(vlan_id))
             iface["subinterfaces"].append(sub)
             interfaces.append(iface)
-        match = self.rx_mac.search(self.cli("show system", cached=True))
+        match = self.ensure_search(self.rx_mac, self.cli("show system", cached=True))
         mac = match.group("mac")
         for line in self.cli("show ip interface").split("\n"):
             match = self.rx_vlan_ipif.match(line.strip())

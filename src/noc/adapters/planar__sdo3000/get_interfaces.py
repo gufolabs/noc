@@ -54,9 +54,9 @@ class Script(BaseGetInterfaces[PlanarSDO3000Profile]):
         mac = cmd[0]["first_chassis_mac"]
         self.cli("4")  # Enter Configuration menu
         cmd = self.cli("1")  # Enter Network submenu
-        match = self.rx_ipaddr.search(cmd)
+        match = self.ensure_search(self.rx_ipaddr, cmd)
         ipaddr = match.group("ip")
-        match = self.rx_mask.search(cmd)
+        match = self.ensure_search(self.rx_mask, cmd)
         # netmask may be wrong when DHCP is used!
         mask = match.group("mask")
         ip = IPv4(ipaddr, mask)

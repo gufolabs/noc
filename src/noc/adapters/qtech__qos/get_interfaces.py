@@ -45,7 +45,7 @@ class Script(BaseGetInterfaces[QtechQOSProfile]):
         for port in self.rx_port.finditer(v):
             port_no = port.group("port")
             c = self.cli(f"show interface port-list {port_no} switchport")
-            match = self.rx_vlan.search(c)
+            match = self.ensure_search(self.rx_vlan, c)
             iface = {"name": f"port{port_no}", "type": "physical"}
             sub = {"name": f"port{port_no}", "enabled_afi": ["BRIDGE"]}
             if match.group("op_mode") in ["trunk", "hybrid"]:

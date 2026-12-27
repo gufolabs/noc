@@ -37,7 +37,7 @@ class Script(BaseGetInventory[RaisecomROSProfile]):
         v = self.cli("show interface brief")
         for match in self.rx_iface.finditer(v):
             ifname = self.profile.convert_interface_name(match.group("ifname"))
-            match = self.rx_ifunit.search(ifname)
+            match = self.ensure_search(self.rx_ifunit, ifname)
             iftype = match.group("iftype")
             if iftype not in ["fastethernet", "gigaethernet"]:
                 continue
@@ -45,7 +45,7 @@ class Script(BaseGetInventory[RaisecomROSProfile]):
             port = self.cli(f"show transceiver information {iftype} {ifunit} ", ignore_errors=True)
             if port.strip() == "":
                 continue
-            match = self.rx_portnum.search(ifunit)
+            match = self.ensure_search(self.rx_portnum, ifunit)
             num = match.group("portnum")
             xcvr = {"type": "XCVR", "number": num}
             for line in port.splitlines():

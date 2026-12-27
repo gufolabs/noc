@@ -179,7 +179,7 @@ class Script(BaseGetInventory[ZyxelMSANProfile]):
                 match1 = self.ensure_search(self.rx_chips, self.cli("chips info", cached=True))
                 c = match1.group("platform")
                 module = match1.group("module")
-                match = self.rx_hw2.search(self.cli("sys info show", cached=True))
+                match = self.ensure_search(self.rx_hw2, self.cli("sys info show", cached=True))
             r = [
                 {
                     "type": "CHASSIS",

@@ -48,13 +48,13 @@ class Script(BaseGetVersion[EltexLTPProfile]):
             plat = self.cli("show system environment", cached=True)
         except self.CLISyntaxError as e:
             raise NotImplementedError from e
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         hardware = match.group("hardware")
         serial = match.group("serial")
 
         ver = self.cli("show version", cached=True)
-        match = self.rx_version.search(ver)
+        match = self.ensure_search(self.rx_version, ver)
         if platform:
             platform = match.group("platform")
         version = match.group("version")

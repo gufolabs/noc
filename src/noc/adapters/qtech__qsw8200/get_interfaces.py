@@ -93,7 +93,6 @@ class Script(BaseGetInterfaces[QtechQSW8200Profile]):
                 "oper_status": match.group("oper_status") == "UP",
                 "enabled_afi": [],
             }
-            match = self.rx_hw_mac.search(ll)
             if ifname.startswith("loopback"):  # loopback has no iftype
                 iface["type"] = "loopback"
             elif ifname.startswith("NULL"):  # NULL has iftype `unknown`
@@ -102,6 +101,7 @@ class Script(BaseGetInterfaces[QtechQSW8200Profile]):
                 iface["type"] = "aggregated"
             else:
                 iface["type"] = self.profile.get_interface_type(ifname)
+                match = self.ensure_search(self.rx_hw_mac, ll)
                 iface["mac"] = match.group("mac")
                 sub["mac"] = match.group("mac")
             if iface["type"] == "physical":
@@ -144,7 +144,7 @@ class Script(BaseGetInterfaces[QtechQSW8200Profile]):
                 c = self.cli(
                     f"show switchport interface {match.group('ifname')} {match.group('ifnum')}"
                 )
-                match = self.rx_switch.search(c)
+                match = self.ensure_search(self.rx_switch, c)
                 mode = match.group("oper_mode")
                 if mode == "access":
                     i["subinterfaces"][0]["untagged_vlan"] = match.group("a_vlan")

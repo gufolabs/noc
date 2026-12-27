@@ -29,12 +29,12 @@ class Script(BaseGetVersion[EltexLTEProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         version = match.group("version")
         r = {"vendor": "Eltex", "platform": "LTE", "version": version}
         with suppress(self.CLISyntaxError):
             v = self.cli("show factory settings", cached=True)
-            match = self.rx_hw.search(v)
+            match = self.ensure_search(self.rx_hw, v)
             r["platform"] = match.group("platform")
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")

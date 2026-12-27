@@ -69,7 +69,7 @@ class Script(BaseGetInterfaces[Alstec7200Profile]):
             ifname = match.group("port")
             try:
                 v = self.cli(f"show port description {ifname}")
-                match1 = self.rx_descr.search(v)
+                match1 = self.ensure_search(self.rx_descr, v)
                 snmp_ifindex = int(match1.group("ifindex"))
                 mac = match1.group("mac")
                 descr = match1.group("descr").strip()
@@ -111,7 +111,7 @@ class Script(BaseGetInterfaces[Alstec7200Profile]):
                         iface["subinterfaces"][0]["enabled_protocols"].append("IGMP")
             interfaces.append(iface)
             snmp_ifindex += 1
-        match = self.rx_ip.search(self.cli("show network"))
+        match = self.ensure_search(self.rx_ip, self.cli("show network"))
         ip_address = match.group("ip_address")
         ip_subnet = match.group("ip_subnet")
         ip_address = f"{ip_address}/{IPv4.netmask_to_len(ip_subnet)}"

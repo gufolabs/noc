@@ -55,7 +55,7 @@ class Script(BasePing[EltexWOPProfile]):
         if not result and "Network is unreachable" in ping:
             result = self.rx_count.findall(ping)
             return {"success": len(result), "count": count}
-
+        assert result is not None
         r = {"success": result.group("success"), "count": result.group("count")}
         stat = self.rx_stat.search(ping)
         if stat:

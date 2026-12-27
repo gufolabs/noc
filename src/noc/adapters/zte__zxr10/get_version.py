@@ -35,7 +35,7 @@ class Script(BaseGetVersion[ZTEZXR10Profile]):
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         match = self.rx_snmp_ver1.search(v)
         if not match:
-            match = self.rx_snmp_ver2.search(v)
+            match = self.ensure_search(self.rx_snmp_ver2, v)
         platform = match.group("platform")
         if platform.startswith("ZXR10 ") or platform.startswith("ZXPON "):
             platform = platform[6:]

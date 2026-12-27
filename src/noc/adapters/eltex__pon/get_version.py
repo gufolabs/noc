@@ -59,13 +59,13 @@ class Script(BaseGetVersion[EltexPONProfile]):
 
         # Fallback to CLI
         plat = self.cli("show factory settings", cached=True)
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         hardware = match.group("hardware")
         serial = match.group("serial")
 
         ver = self.cli("show version", cached=True)
-        match = self.rx_version.search(ver)
+        match = self.ensure_search(self.rx_version, ver)
         version = match.group("version")
 
         return {

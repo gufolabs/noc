@@ -28,7 +28,7 @@ class Alstec7200Profile(BaseProfile):
     rx_length = re.compile(r"^Terminal length\.+ (?P<length>\d+)", re.MULTILINE)
 
     def setup_session(self, script) -> None:
-        match = self.rx_length.search(script.cli("show terminal length"))
+        match = self.ensure_search(self.rx_length, script.cli("show terminal length"))
         if int(match.group("length")) != 0:
             self.terminal_length = match.group("length")
             self.terminal_length_changed = True

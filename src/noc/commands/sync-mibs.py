@@ -22,6 +22,7 @@ import orjson
 from noc.config import config
 from noc.core.management.base import BaseCommand
 from noc.core.mongo.connection import connect
+from noc.core.text import ensure_search
 from noc.models.mib import MIB
 
 
@@ -84,7 +85,7 @@ class Command(BaseCommand):
                 if not match:
                     # Not in first chunk. Read rest
                     data += f.read()
-                    match = self.rx_last_updated.search(data)
+                    match = ensure_search(self.rx_last_updated, data)
                 last_updated = self.decode_date(match.group(1))
                 if (last_updated > mib.last_updated) or force:
                     self.print(f"    updating {mib_name}")

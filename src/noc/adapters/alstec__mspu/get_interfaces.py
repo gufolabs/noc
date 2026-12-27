@@ -38,7 +38,7 @@ class Script(BaseGetInterfaces[AlstecMSPUProfile]):
     rx_mac = re.compile(r"^\s+HWaddr (?P<mac>\S+)", re.MULTILINE)
 
     def get_phys_iface(self, c, ifname, descr):
-        match = self.rx_port_status.search(c)
+        match = self.ensure_search(self.rx_port_status, c)
         oper_status = match.group("oper_status") == "up"
         admin_status = match.group("admin_status") == "up"
         iface = {
@@ -92,7 +92,7 @@ class Script(BaseGetInterfaces[AlstecMSPUProfile]):
                 continue
             ifname = match.group("ifname")
             mac = match.group("mac")
-            match = self.rx_flags.search(l)
+            match = self.ensure_search(self.rx_flags, l)
             oper_status = "RUNNING" in match.group("flags")
             admin_status = "UP " in match.group("flags")
             mtu = match.group("mtu")

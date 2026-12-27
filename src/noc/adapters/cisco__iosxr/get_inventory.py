@@ -133,7 +133,7 @@ class Script(BaseGetInventory[CiscoIOSXRProfile]):
                 number = numbers[1][2:]
             return "PWR", number, pid
         if "Power Tray" in descr:
-            match = self.rx_new_type.search(name)
+            match = self.ensure_search(self.rx_new_type, name)
             return "PT", match.group("number"), pid
         if name.startswith("chassis"):
             return "CHASSIS", None, pid

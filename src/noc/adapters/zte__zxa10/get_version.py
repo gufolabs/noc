@@ -40,10 +40,10 @@ class Script(BaseGetVersion[ZTEZXA10Profile]):
             v = self.cli("show system-group", cached=True)
             match = self.rx_version.search(v)
             if match is None:
-                match = self.rx_version3.search(v)
+                match = self.ensure_search(self.rx_version3, v)
         except self.CLISyntaxError:
             v = self.cli("show software", cached=True)
-            match = self.rx_version2.search(v)
+            match = self.ensure_search(self.rx_version2, v)
         r = {
             "vendor": "ZTE",
             "platform": match.group("platform"),

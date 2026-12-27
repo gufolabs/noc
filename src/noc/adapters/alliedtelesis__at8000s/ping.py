@@ -37,7 +37,7 @@ class Script(BasePing[AlliedTelesisAT8000SProfile]):
             cmd += f" timeout {int(timeout)}"
         pr = self.cli(cmd)
         pr = self.strip_first_lines(pr, 1)
-        match = self.rx_result.search(pr)
+        match = self.ensure_search(self.rx_result, pr)
         r = {"success": match.group("success"), "count": match.group("count")}
         match = self.rx_result1.search(pr)
         if match:

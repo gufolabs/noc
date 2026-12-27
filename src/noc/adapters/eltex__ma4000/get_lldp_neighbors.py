@@ -52,7 +52,7 @@ class Script(BaseGetLLDPNeighbors[EltexMA4000Profile]):
         t = parse_table(self.cli("show lldp neighbor"), allow_wrap=True)
         for i in t:
             c = self.cli(f"show lldp neighbor {i[0]}")
-            match = self.rx_neighbor.search(c)
+            match = self.ensure_search(self.rx_neighbor, c)
             chassis_id = match.group("chassis_id")
             if is_ipv4(chassis_id) or is_ipv6(chassis_id):
                 chassis_id_subtype = LLDP_CHASSIS_SUBTYPE_NETWORK_ADDRESS

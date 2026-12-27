@@ -125,13 +125,13 @@ class Script(BaseGetInterfaces[EltexLTPProfile]):
                     i["subinterfaces"][0]["mac"] = match.group("mac")
                 with suppress(self.CLISyntaxError):
                     c = self.cli(f"show interfaces status {i['name']}")
-                    match = self.rx_status.search(c)
+                    match = self.ensure_search(self.rx_status, c)
                     i["oper_status"] = match.group("oper_status") == "up"
                     i["subinterfaces"][0]["oper_status"] = match.group("oper_status") == "up"
                     i["admin_status"] = match.group("oper_status") != "off"
                     i["subinterfaces"][0]["admin_status"] = match.group("oper_status") != "off"
         c = self.cli("show management")
-        match = self.rx_mgmt.search(c)
+        match = self.ensure_search(self.rx_mgmt, c)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
         iface = {
             "name": "management",

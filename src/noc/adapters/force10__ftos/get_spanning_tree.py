@@ -37,7 +37,7 @@ class Script(BaseGetSpanningTree[Force10FTOSProfile]):
     def process_mstp(self):
         # Get Instances List
         v = self.cli("show spanning-tree mst configuration")
-        match = self.rx_mstp_region.search(v)
+        match = self.ensure_search(self.rx_mstp_region, v)
         r = {
             "mode": "MSTP",
             "instances": [],
@@ -50,14 +50,14 @@ class Script(BaseGetSpanningTree[Force10FTOSProfile]):
             ri = {"id": int(instance_id), "interfaces": []}
             v = self.cli(f"show spanning-tree msti {instance_id} brief")
             # Get VLAN mapping
-            match = self.rx_mstp_vlans.search(v)
+            match = self.ensure_search(self.rx_mstp_vlans, v)
             ri["vlans"] = match.group(1)
             # Get Root ID and priority
-            match = self.rx_mstp_root.search(v)
+            match = self.ensure_search(self.rx_mstp_root, v)
             ri["root_id"] = match.group("root_id")
             ri["root_priority"] = match.group("root_priority")
             # Get Bridge ID and priority
-            match = self.rx_mstp_bridge.search(v)
+            match = self.ensure_search(self.rx_mstp_bridge, v)
             ri["bridge_id"] = match.group("bridge_id")
             ri["bridge_priority"] = match.group("bridge_priority")
             # Process interfaces

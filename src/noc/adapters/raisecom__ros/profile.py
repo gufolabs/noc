@@ -83,10 +83,10 @@ class RaisecomROSProfile(BaseProfile):
         if interface.startswith("FE"):
             return interface.replace("FE", "fastethernet")
         if self.rx_port.match(interface):
-            match = self.rx_port.match(interface)
+            match = self.ensure_match(self.rx_port, interface)
             return match.group("port")
         if self.rx_port_ip.match(interface):
-            match = self.rx_port_ip.match(interface)
+            match = self.ensure_match(self.rx_port_ip, interface)
             return f"ip {match.group('port')}"
         return interface
 

@@ -106,7 +106,7 @@ class Script(BaseGetInterfaces[IntracomUltraLinkProfile]):
         ifaces.append(ifc)
         # Management
         cli = self.cli("get system info")
-        match = self.rx_ipaddr.search(cli)
+        match = self.ensure_search(self.rx_ipaddr, cli)
         ipaddr = match.group("ipaddr")
         mask = match.group("mask")
         ip = IPv4(ipaddr, mask)

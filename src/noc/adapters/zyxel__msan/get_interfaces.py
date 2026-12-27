@@ -111,7 +111,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
             except self.CLISyntaxError:
                 for vlan in self.scripts.get_vlans():
                     v = self.cli(f"lcman svlan show {vlan['vlan_id']}")
-                    match = self.rx_vlan1.search(v)
+                    match = self.ensure_search(self.rx_vlan1, v)
                     vlans.append(
                         {
                             "vid": int(vlan["vlan_id"]),
@@ -296,7 +296,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
                             if match.group("pvid") != "*":
                                 sub["vlan_ids"] = int(match.group("pvid"))
                             i["subinterfaces"].append(sub)
-                match = self.rx_mac.search(self.cli("sys info show"))
+                match = self.ensure_search(self.rx_mac, self.cli("sys info show"))
                 iface_mac.append({"ifname": "Ethernet", "mac": match.group("mac")})
             elif ver["platform"] == "IES-1000":
                 try:
@@ -361,7 +361,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
                                 vid = int(match.group("vlan_id"))
                                 break
                         v = self.cli(f"gshdsl show pvc {ifname[6:]}")
-                        match = self.rx_sub_pvc2.search(v)
+                        match = self.ensure_search(self.rx_sub_pvc2, v)
                         sub = {
                             "name": match.group("sub"),
                             "admin_status": iface["admin_status"],
@@ -400,7 +400,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
                         ],
                     }
                     v = self.cli("vlan1q vlan status")
-                    match1 = self.rx_vlan5.search(v)
+                    match1 = self.ensure_search(self.rx_vlan5, v)
                     vid = int(match1.group("vlan_id"))
                     iface["subinterfaces"][0]["vlan_ids"] = [vid]
                     ch_id = self.scripts.get_chassis_id()
@@ -438,7 +438,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
                 iface["subinterfaces"][0]["vlan_ids"] = [int(match.group("vid"))]
             elif match.group("vid") is None:
                 v = self.cli("switch vlan cpu show")
-                match1 = self.rx_ipif_vlan.search(v)
+                match1 = self.ensure_search(self.rx_ipif_vlan, v)
                 iface["subinterfaces"][0]["vlan_ids"] = [int(match1.group("vid"))]
             for m in iface_mac:
                 if ifname == m["ifname"]:

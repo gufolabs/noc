@@ -50,7 +50,7 @@ class Script(BaseGetOAMStatus[DLinkDxSProfile]):
             if match:
                 iface = match.group("port").strip()
             for s1 in self.rx_line1.split(s)[1:]:
-                match = self.rx_mac.search(s1)
+                match = self.ensure_search(self.rx_mac, s1)
                 mac = match.group("mac")
                 if mac == "-":
                     continue

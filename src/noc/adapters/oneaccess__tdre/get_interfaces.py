@@ -57,7 +57,7 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
         self.cli("SELGRP Status")
         for etherswitch in ["1", "2"]:
             c = self.cli(f"GET ethernet{etherswitch}/")
-            match = self.rx_eth_iface.search(c)
+            match = self.ensure_search(self.rx_eth_iface, c)
             ifname = match.group("ifname").replace('"', "")
             # ifname = "port" + ifname[-1]
             iface = {
@@ -81,7 +81,7 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
             self.cli("")
             for i in self.rx_hw_port.finditer(c):
                 v = self.cli(f"GET ethernet{etherswitch}/{i.group('port')}/")
-                match = self.rx_eth_iface.search(v)
+                match = self.ensure_search(self.rx_eth_iface, v)
                 ifname = match.group("ifname").replace('"', "")
                 ifname = "port" + ifname[-1]
                 iface = {
@@ -148,7 +148,7 @@ class Script(BaseGetInterfaces[OneAccessTDREProfile]):
             }
             interfaces.append(iface)
         c = self.cli("GET bridge/bridgeGroup/macAddress")
-        match = self.rx_mac.search(c)
+        match = self.ensure_search(self.rx_mac, c)
         mac = match.group("mac")
         for i in interfaces:
             if i["name"] == "bridge":

@@ -25,9 +25,9 @@ class Script(BaseGetVersion[EltexMA4000Profile]):
         ver = self.cli("show system information 1", cached=True)
         if "Unit 1 is unavaible" in ver or "Failed to get factory information for unit 1" in ver:
             ver = self.cli("show system information 2", cached=True)
-        match = self.rx_version.search(ver)
+        match = self.ensure_search(self.rx_version, ver)
         version = match.group("version")
-        match = self.rx_serial.search(ver)
+        match = self.ensure_search(self.rx_serial, ver)
         serial = match.group("serial")
 
         return {

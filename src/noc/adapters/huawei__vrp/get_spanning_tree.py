@@ -120,7 +120,7 @@ class Script(BaseGetSpanningTree[HuaweiVRPProfile]):
 
     def process_mstp(self, ports=None):
         v = self.cli("display stp region-configuration")
-        match = self.rx_mstp_region.search(v)
+        match = self.ensure_search(self.rx_mstp_region, v)
         r = {
             "mode": "MSTP",
             "instances": [],
@@ -161,13 +161,13 @@ class Script(BaseGetSpanningTree[HuaweiVRPProfile]):
             for si in instance_list[0:]:
                 # instance_id = int(instance_id)
                 if instance_id == 0:
-                    match = self.rx_mstp0_bridge.search(si)
+                    match = self.ensure_search(self.rx_mstp0_bridge, si)
                     v2 = self.rx_mstp0_interfaces.finditer(si)
                 elif "MSTI" in si:
-                    match = self.rx_mstp_bridge.search(si)
+                    match = self.ensure_search(self.rx_mstp_bridge, si)
                     v2 = self.rx_mstp_interfaces.finditer(si)
                 else:
-                    match = self.rx_stp_bridge.search(si)
+                    match = self.ensure_search(self.rx_stp_bridge, si)
                     v2 = self.rx_mstp_interfaces.finditer(si)
                 r["instances"].append(
                     {

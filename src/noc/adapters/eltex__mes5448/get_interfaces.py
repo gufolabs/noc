@@ -152,7 +152,7 @@ class Script(BaseGetInterfaces[EltexMES5448Profile]):
                     i["subinterfaces"][0]["tagged_vlans"] = tagged
                     break
         c = self.cli("show ip vlan")
-        match = self.rx_mac.search(c)
+        match = self.ensure_search(self.rx_mac, c)
         mac = match.group("mac")
         for i in parse_table(c):
             for iface in interfaces:

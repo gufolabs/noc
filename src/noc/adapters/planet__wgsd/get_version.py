@@ -98,7 +98,7 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
             "version": version.group("version"),
             "attributes": {"Serial Number": serial},
         }
-        if bootprom:
+        if bootprom and hardware:
             r["attributes"]["Boot PROM"] = bootprom.group("bootprom")
             r["attributes"]["HW version"] = hardware.group("hardware")
         return r

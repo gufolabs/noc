@@ -73,12 +73,12 @@ class Script(BaseGetInterfaces[_3ComSuperStack34500Profile]):
                         if match:
                             tagged = match.group("tagged")
                         else:
-                            match = self.rx_tagged2.search(i)
+                            match = self.ensure_search(self.rx_tagged2, i)
                             tagged = match.group("tagged")
                         tagged = tagged.replace("(default vlan)", "")
                         tagged = tagged.replace("all", "1-4094")
                         sub["tagged_vlans"] = self.expand_rangelist(tagged)
-                    match = self.rx_pvid.search(i)
+                    match = self.ensure_search(self.rx_pvid, i)
                     sub["untagged_vlan"] = match.group("pvid")
                 match = self.rx_ip.search(i)
                 if match:

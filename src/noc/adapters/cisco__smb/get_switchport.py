@@ -102,7 +102,7 @@ class Script(BaseGetSwitchport[CiscoSMBProfile]):
             # Parse header
             match = self.rx_body.search(v)
             if not match:
-                match = self.rx_body2.search(v)
+                match = self.ensure_search(self.rx_body2, v)
             amode = match.group("amode").strip().lower()
             # can native vlan mismatch with untagged?
             untagged = match.group("nvlan")

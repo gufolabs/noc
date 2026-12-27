@@ -167,7 +167,7 @@ class Script(BaseGetInterfaces[NAGSNRProfile]):
         v = self.cli("show ip", cached=True)
         match = self.rx_mgmt.search(v)
         if not match:
-            match = self.rx_mgmt2.search(v)
+            match = self.ensure_search(self.rx_mgmt2, v)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
         interfaces.append(
             {
@@ -247,7 +247,7 @@ class Script(BaseGetInterfaces[NAGSNRProfile]):
                 "subinterfaces": [sub],
             }
             # MAC
-            match1 = self.rx_hw.search(other)
+            match1 = self.ensure_search(self.rx_hw, other)
             if match1.group("mac"):
                 iface["mac"] = match1.group("mac")
                 sub["mac"] = match1.group("mac")

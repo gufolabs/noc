@@ -64,7 +64,7 @@ class Script(BaseGetVersion[DLinkDVGProfile]):
 
         # Fallback to CLI
         plat = self.cli("GET STATUS HARDWARE", cached=True)
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = self.platforms_cli.get(match.group("platform"), "????")
         r = {"vendor": "DLink", "platform": platform, "version": match.group("version")}
         if match.group("hardware"):

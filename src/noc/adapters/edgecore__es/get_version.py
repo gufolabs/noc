@@ -93,7 +93,7 @@ class Script(BaseGetVersion[EdgeCoreESProfile]):
         else:
             v = ""
         # Detect platform
-        match = self.rx_sys_35.search(show_system)
+        match = self.ensure_search(self.rx_sys_35, show_system)
         platform = match.group("platform")
         if "ES3526XA" in platform:
             # Detect ES3626XA hardware version

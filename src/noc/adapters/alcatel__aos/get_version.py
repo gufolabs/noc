@@ -33,10 +33,10 @@ class Script(BaseGetVersion[AlcatelAOSProfile]):
         match_sys = self.ensure_search(self.rx_sys, v)
         match_serial = self.ensure_search(self.rx_ser, v)
         v = self.cli("show system")
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
         if version == "Alcatel-Lucent":
-            match = self.rx_ver1.search(v)
+            match = self.ensure_search(self.rx_ver1, v)
             version = match.group("version")
             if version.endswith(","):
                 version = match.group("ver1")

@@ -38,9 +38,9 @@ class Script(BaseGetChassisID[EltexPONProfile]):
         # Fallback to CLI
         with self.profile.switch(self):
             mac = self.cli("show interfaces mac-address front-port 0\r", cached=True)
-            match = self.rx_mac.search(mac)
+            match = self.ensure_search(self.rx_mac, mac)
             mac1 = match.group("mac")
             mac = self.cli("show interfaces mac-address pon-port 7\r", cached=True)
-            match = self.rx_mac.search(mac)
+            match = self.ensure_search(self.rx_mac, mac)
             mac2 = match.group("mac")
         return {"first_chassis_mac": mac1, "last_chassis_mac": mac2}

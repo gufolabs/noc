@@ -267,7 +267,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                         my_dict["type"] = "other"
                     my_dict["subinterfaces"] = []
             elif iftypeSubsc in iface:
-                match_obj = self.re_int_desc_subs.search(iface)
+                match_obj = self.ensure_search(self.re_int_desc_subs, iface)
                 if "mac" in my_dict and not my_dict["mac"]:
                     my_dict.pop("mac")
                 my_dict = match_obj.groupdict()
@@ -289,7 +289,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                     my_dict.pop("ipv6_addresses")
                 my_dict["subinterfaces"][0].update(my_sub)
             elif iftypeRed in iface:
-                match_obj = self.re_int_desc_vprn.search(iface)
+                match_obj = self.ensure_search(self.re_int_desc_vprn, iface)
                 my_dict = match_obj.groupdict()
                 if "subinterfaces" in my_dict:
                     my_dict["subinterfaces"] = [

@@ -84,7 +84,7 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
                 f"show port statistics interface {i['name']}",
                 cached=True,  # used in get_mac_address_table
             )
-            match = self.rx_port_stat.search(v)
+            match = self.ensure_search(self.rx_port_stat, v)
             i["snmp_ifindex"] = match.group("snmp_ifindex")
             if match.group("descr").strip():
                 i["description"] = match.group("descr").strip()
@@ -93,7 +93,7 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
             if match.group("mac") != "00:00:00:00:00:00":
                 i["mac"] = match.group("mac")
                 sub["mac"] = match.group("mac")
-            match = self.rx_port_name.search(v)
+            match = self.ensure_search(self.rx_port_name, v)
             port_map[i["name"]] = match.group("ifname")
 
         for vlans in self.scripts.get_vlans():

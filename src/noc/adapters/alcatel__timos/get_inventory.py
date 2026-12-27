@@ -69,7 +69,7 @@ class Script(BaseGetInventory[AlcatelTIMOSProfile]):
             v = self.cli("show chassis detail")
         except self.CLISyntaxError:
             v = self.cli("show chassis")
-        match = self.rx_ch.search(v)
+        match = self.ensure_search(self.rx_ch, v)
         p = {
             "type": "CHASSIS",
             "vendor": "ALU",
@@ -77,7 +77,7 @@ class Script(BaseGetInventory[AlcatelTIMOSProfile]):
             "serial": match.group("serial"),
             "mfg_date": self.get_date(match.group("mfg_date")),
         }
-        match = self.rx_descr.search(v)
+        match = self.ensure_search(self.rx_descr, v)
         p["description"] = match.group("type").strip()
         r.append(p)
         v = self.cli("show card state")

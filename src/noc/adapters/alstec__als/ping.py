@@ -45,5 +45,5 @@ class Script(BasePing[AlstecALSProfile]):
                 "avg": match.group("avg"),
                 "max": match.group("max"),
             }
-        match = self.rx_result2.search(s)
+        match = self.ensure_search(self.rx_result2, s)
         return {"success": match.group("success"), "count": match.group("count")}

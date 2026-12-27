@@ -297,7 +297,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                     iface["type"] = "other"
                     iface["subinterfaces"] = []
             elif IfType.subsc.value in block:
-                match = self.re_int_desc_subs.search(block)
+                match = self.ensure_search(self.re_int_desc_subs, block)
                 iface = match.groupdict()
                 if "mac" in iface and iface["mac"] == "":
                     del iface["mac"]
@@ -317,7 +317,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                     iface.pop("ipv6_addresses")
                 iface["subinterfaces"].append(sub)
             elif IfType.red.value in block:
-                match = self.re_int_desc_vprn.search(block)
+                match = self.ensure_search(self.re_int_desc_vprn, block)
                 iface = match.groupdict()
                 if "mac" in iface and iface["mac"] == "":
                     del iface["mac"]
@@ -476,7 +476,7 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                 if not match_detail:
                     match_detail = self.re_port_detail_info_sr.search(port_detail)
                     if not match_detail:
-                        match_detail = self.re_port_detail_info_sar.search(port_detail)
+                        match_detail = self.ensure_search(self.re_port_detail_info_sar, port_detail)
                 iface: dict[str, Any] = match.groupdict()
                 iface.update(match_detail.groupdict())
                 if "aggregated_interface" in iface:

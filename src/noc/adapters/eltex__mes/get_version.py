@@ -92,19 +92,19 @@ class Script(BaseGetVersion[EltexMESProfile]):
             ver = self.cli("show version", cached=True)
             ser = self.cli("show system id", cached=True)
 
-        match = self.rx_platform.search(plat)
+        match = self.ensure_search(self.rx_platform, plat)
         platform = match.group("platform")
         platform = platform.split(".")[8]
         platform, revision = self.profile.get_platform(platform)
 
         match = self.rx_version1.search(ver)
         if match:
-            version = self.rx_version1.search(ver)
+            version = self.ensure_search(self.rx_version1, ver)
             bootprom = self.rx_bootprom.search(ver)
             hardware = self.rx_hardware.search(ver)
             image = None
         else:
-            version = self.rx_version2.search(ver)
+            version = self.ensure_search(self.rx_version2, ver)
             bootprom = None
             hardware = None
             image = version.group("image").split("/")[-1]

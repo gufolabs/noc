@@ -23,9 +23,9 @@ class Script(BaseGetVersion[ZhoneMXKProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("swversion", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
         v = self.cli("slots", cached=True)
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         platform = match.group("platform")
         return {"vendor": "Zhone", "version": version, "platform": platform}

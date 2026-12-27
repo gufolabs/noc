@@ -33,6 +33,6 @@ class Script(BaseGetVersion[UTSTONUProfile]):
         vcmd = self.cli("show version")
         match = self.rx_ver.search(vcmd)
         if not match:
-            match = self.rx_ver2.search(vcmd)
+            match = self.ensure_search(self.rx_ver2, vcmd)
         version = match.group("version")
         return {"vendor": "UTST", "platform": platform, "version": version}

@@ -91,7 +91,7 @@ class Script(BaseGetSpanningTree[CiscoSMBProfile]):
         spanning_tree_detail = self.cli("show spanning-tree detail")
         instance_id = 0
         interfaces[instance_id] = []
-        match = self.rx_pvst_bridge.search(spanning_tree_detail)
+        match = self.ensure_search(self.rx_pvst_bridge, spanning_tree_detail)
         reply["instances"].append(
             {
                 "id": instance_id,
@@ -149,7 +149,7 @@ class Script(BaseGetSpanningTree[CiscoSMBProfile]):
         # Save port attributes
         ports = self.get_ports_attrs(cli_stp, instance_sep)
         spanning_tree_mst_configuration = self.cli("show spanning-tree mst-configuration")
-        match = self.rx_mstp_region.search(spanning_tree_mst_configuration)
+        match = self.ensure_search(self.rx_mstp_region, spanning_tree_mst_configuration)
         reply = {
             "mode": "MSTP",
             "instances": [],
@@ -165,7 +165,7 @@ class Script(BaseGetSpanningTree[CiscoSMBProfile]):
             instance_id = int(INS.split(" ", 1)[0])
             if instance_id not in interfaces:
                 interfaces[instance_id] = []
-            match = self.rx_mstp_bridge.search(INS)
+            match = self.ensure_search(self.rx_mstp_bridge, INS)
             root_id = match.group("root_id")
             root_priority = match.group("root_priority")
             bridge_id = match.group("bridge_id")

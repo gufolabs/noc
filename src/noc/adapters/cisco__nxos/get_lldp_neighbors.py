@@ -79,7 +79,7 @@ class Script(BaseGetLLDPNeighbors[CiscoNXOSProfile]):
                 # Need testing...
                 raise self.NotSupportedError from e
             # Get remote port
-            match = self.rx_remote_port.search(v)
+            match = self.ensure_search(self.rx_remote_port, v)
             remote_port = match.group("remote_if")
             remote_port_subtype = LLDP_PORT_SUBTYPE_UNSPECIFIED
             if self.rx_mac.match(remote_port):

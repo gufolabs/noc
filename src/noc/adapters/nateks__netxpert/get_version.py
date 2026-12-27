@@ -29,13 +29,13 @@ class Script(BaseGetVersion[NateksNetXpertProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
-        match = self.rx_boot.search(v)
+        match = self.ensure_search(self.rx_boot, v)
         bootrom = match.group("bootrom")
-        match = self.rx_sn.search(v)
+        match = self.ensure_search(self.rx_sn, v)
         sn = match.group("sn")
-        match = self.rx_plat.search(v)
+        match = self.ensure_search(self.rx_plat, v)
         platform = match.group("platform")
 
         return {

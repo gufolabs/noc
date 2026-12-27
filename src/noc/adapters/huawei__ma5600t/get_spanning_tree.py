@@ -113,15 +113,15 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
                 if not match:
                     continue
                 instance["id"] = int(match.group("id"))
-                match = self.rx_inst.search(inst)
+                match = self.ensure_search(self.rx_inst, inst)
                 instance.update(match.groupdict())
                 if instance["id"] == 0:
-                    match = self.rx_ist_root.search(inst)
+                    match = self.ensure_search(self.rx_ist_root, inst)
                     instance.update(match.groupdict())
                 else:
                     match = self.rx_cst_root.search(inst)
                     if not match:
-                        match = self.rx_ist_root.search(inst)
+                        match = self.ensure_search(self.rx_ist_root, inst)
                     instance.update(match.groupdict())
                 vlans = ""
                 for i in c.split("\n"):
@@ -150,12 +150,12 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
                     iface["port_id"] = p.group("port_id1") + "." + p.group("port_id2")
                     match = self.rx_port_rstp_state.search(p1)
                     if not match:
-                        match = self.rx_port_id_state.search(p1)
+                        match = self.ensure_search(self.rx_port_id_state, p1)
                     iface["state"] = self.PORT_STATE[match.group("state")]
-                    match = self.rx_port_role_pri.search(p1)
+                    match = self.ensure_search(self.rx_port_role_pri, p1)
                     iface["role"] = self.PORT_ROLE[match.group("role").replace("CIST ", "")]
                     iface["priority"] = match.group("priority")
-                    match = self.rx_designated.search(p1)
+                    match = self.ensure_search(self.rx_designated, p1)
                     iface.update(match.groupdict())
                     match = self.rx_edge.search(p1)
                     if match:
@@ -173,9 +173,9 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
         elif "IEEE Rapid Spanning Tree protocol" in v:
             r["mode"] = "RSTP"
             instance = {"id": 0, "vlans": "1-4095", "interfaces": []}
-            match = self.rx_root.search(v)
+            match = self.ensure_search(self.rx_root, v)
             instance.update(match.groupdict())
-            match = self.rx_inst.search(v)
+            match = self.ensure_search(self.rx_inst, v)
             instance.update(match.groupdict())
             for p in self.rx_port.finditer(v):
                 ifname = p.group("port").replace(" ", "")
@@ -184,12 +184,12 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
                     continue
                 iface = {"interface": ifname}
                 iface["port_id"] = p.group("port_id1") + "." + p.group("port_id2")
-                match = self.rx_port_rstp_state.search(p1)
+                match = self.ensure_search(self.rx_port_rstp_state, p1)
                 iface["state"] = self.PORT_STATE[match.group("state")]
-                match = self.rx_port_rstp_role_pri.search(p1)
+                match = self.ensure_search(self.rx_port_rstp_role_pri, p1)
                 iface["role"] = self.PORT_ROLE[match.group("role").replace("CIST ", "")]
                 iface["priority"] = match.group("priority")
-                match = self.rx_rstp_designated.search(p1)
+                match = self.ensure_search(self.rx_rstp_designated, p1)
                 iface.update(match.groupdict())
                 iface["designated_port_id"] = (
                     f"{int(iface['designated_bridge_priority']):004X}.{iface['designated_bridge_id'][-4:]}"

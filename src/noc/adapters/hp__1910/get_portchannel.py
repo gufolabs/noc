@@ -38,6 +38,7 @@ class Script(BaseGetPortchannel[HP1910Profile]):
                 match = self.rx_po.search(raw)
             if i == L:
                 break
+            assert match is not None
             port = "Po" + match.group("port")
             i += 1
             raw = data[i]

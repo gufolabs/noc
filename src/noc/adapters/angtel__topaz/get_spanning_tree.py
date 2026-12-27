@@ -69,7 +69,7 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
         if mode == "MSTP":
             with suppress(self.CLISyntaxError):
                 c = self.cli("show spanning-tree mst-configuration")
-                match = self.rx_mstp.search(c)
+                match = self.ensure_search(self.rx_mstp, c)
                 stp["configuration"] = {}
                 stp["configuration"]["MSTP"] = match.groupdict()
             for instanses in v.split("######"):
@@ -91,7 +91,7 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
             if match:
                 inst = match.groupdict()
             else:
-                match = self.rx_inst1.search(v)
+                match = self.ensure_search(self.rx_inst1, v)
                 inst = match.groupdict()
                 inst["id"] = 1
                 inst["bridge_priority"] = inst["root_priority"]
@@ -99,7 +99,7 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
                 inst["interfaces"] = []
                 try:
                     c = self.cli("show spanning-tree mst-configuration")
-                    match = self.rx_vlans.search(c)
+                    match = self.ensure_search(self.rx_vlans, c)
                     inst["vlans"] = match.group("vlans")
                 except Exception:
                     inst["vlans"] = "1-4094"

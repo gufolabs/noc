@@ -43,7 +43,7 @@ class Script(BaseGetVersion[HPProCurveProfile]):
         else:
             match = self.rx_ver.search(v)
         if not match:
-            match = self.rx_ver_new.search(v)
+            match = self.ensure_search(self.rx_ver_new, v)
         return {
             "vendor": "HP",
             "platform": match.group("platform"),
@@ -58,7 +58,7 @@ class Script(BaseGetVersion[HPProCurveProfile]):
             raise NotImplementedError from e
         match = self.rx_ver.search(v)
         if not match:
-            match = self.rx_ver_new.search(v)
+            match = self.ensure_search(self.rx_ver_new, v)
         return {
             "vendor": "HP",
             "platform": match.group("platform"),

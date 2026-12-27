@@ -66,11 +66,11 @@ class Script(BaseGetVersion[HP1910Profile]):
         match = self.rx_platform_HP.search(plat)
         if not match:
             vendor = "3Com"
-            match = self.rx_platform_3Com.search(plat)
-            version = self.rx_version_3Com.search(plat)
+            match = self.ensure_search(self.rx_platform_3Com, plat)
+            version = self.ensure_search(self.rx_version_3Com, plat)
         else:
             vendor = "HP"
-            version = self.rx_version_HP.search(plat)
+            version = self.ensure_search(self.rx_version_HP, plat)
         platform = match.group("platform")
         bootprom = self.ensure_search(self.rx_bootprom, plat)
         hardware = self.ensure_search(self.rx_hardware, plat)

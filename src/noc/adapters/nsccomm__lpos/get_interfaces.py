@@ -67,7 +67,7 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
                             i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
                             break
             else:
-                match = self.rx_vlan2.search(c)
+                match = self.ensure_search(self.rx_vlan2, c)
                 for uport in match.group("uport").split(","):
                     for i in interfaces:
                         if uport and uport == i["name"]:
@@ -78,7 +78,7 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
                             i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
                             break
         v = self.cli("ipconfig")
-        match = self.rx_ip.search(v)
+        match = self.ensure_search(self.rx_ip, v)
         ip_address = match.group("ip_address")
         ip_subnet = match.group("ip_subnet")
         ip_address = f"{ip_address}/{IPv4.netmask_to_len(ip_subnet)}"

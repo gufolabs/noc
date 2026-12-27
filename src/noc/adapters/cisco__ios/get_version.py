@@ -198,7 +198,7 @@ class Script(BaseGetVersion[CiscoIOSProfile]):
                     raise self.NotSupportedError from e
         if c == "":
             c = self.cli("show version", cached=True)
-        match = self.rx_version.search(c)
+        match = self.ensure_search(self.rx_version, c)
         if not platform:
             platform = match.group("platform")
         if self.rx_invalid_platforms.search(platform):

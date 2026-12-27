@@ -31,8 +31,8 @@ class Script(BaseGetChassisID[RotekRTBSv1Profile]):
         except self.CLISyntaxError as e:
             msg = "Not support getting information by CLI"
             raise NotImplementedError(msg) from e
-        match = self.rx_iface.search(c)
+        match = self.ensure_search(self.rx_iface, c)
         ifname = match.group("ifname")
         c = self.cli(f"show interface {ifname} mac")
-        match = self.rx_mac.search(c)
+        match = self.ensure_search(self.rx_mac, c)
         return [{"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}]

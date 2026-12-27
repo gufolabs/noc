@@ -49,7 +49,7 @@ class Script(BaseGetChassisID[EltexMESProfile]):
 
         else:
             c = self.cli("show system", cached=True)
-            match = self.rx_mac.search(c)
+            match = self.ensure_search(self.rx_mac, c)
             mac_begin = match.group("mac")
             mac_end = match.group("mac")
             r = [{"first_chassis_mac": mac_begin, "last_chassis_mac": mac_end}]

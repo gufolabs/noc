@@ -84,14 +84,14 @@ class Script(BaseGetVersion[DLinkDASProfile]):
     def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("get system info")
         vendor = "DLink"
-        match = self.rx_descr.search(v)
+        match = self.ensure_search(self.rx_descr, v)
         platform = match.group("platform")
         if not platform:
             raise NotImplementedError
         # Version
         match = self.rx_ver.search(v)
         if not match:
-            match = self.rx_ver2.search(v)
+            match = self.ensure_search(self.rx_ver2, v)
         # Fix vendor
         if not platform.startswith("DAS-"):
             match1 = self.rx_vendor.search(v)

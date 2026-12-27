@@ -30,7 +30,7 @@ class Script(BaseGetInventory[AlentisNetPingProfile]):
         if self.has_snmp():
             with suppress(TimeoutError):
                 ver = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
-                match = self.rx_snmp.search(ver)
+                match = self.ensure_search(self.rx_snmp, ver)
                 return [
                     {
                         "type": "CHASSIS",
@@ -42,9 +42,9 @@ class Script(BaseGetInventory[AlentisNetPingProfile]):
 
         # Fallback to HTTP
         response = self.http.get("/devname.cgi")
-        match = self.rx_plat.search(response.body)
+        match = self.ensure_search(self.rx_plat, response.body)
         platform = match.group("platform")
-        match = self.rx_rev.search(response.body)
+        match = self.ensure_search(self.rx_rev, response.body)
         revision = match.group("revision")
 
         data = self.profile.var_data(self, "/setup_get.cgi")

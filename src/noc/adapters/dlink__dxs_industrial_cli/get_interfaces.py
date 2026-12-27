@@ -85,7 +85,7 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
                     v1 = self.cli(f"show lldp interface ethernet {if_range} | include Admin Status")
                 if "TX and RX" in v1:
                     i["enabled_protocols"].append("LLDP")
-            match = self.rx_mtu.search(line)
+            match = self.ensure_search(self.rx_mtu, line)
             sub["mtu"] = match.group("mtu")
             if i["type"] == "aggregated" and ifname.startswith("Port-channel"):
                 portgroup = ifname[12:]
@@ -174,7 +174,7 @@ class Script(BaseGetInterfaces[DLinkDxSIndustrialCLIProfile]):
                     has_space = True
                 else:
                     v1 = self.cli(f"show interface {ifname_with_space}")
-            match1 = self.rx_iface.search(v1)
+            match1 = self.ensure_search(self.rx_iface, v1)
             descr = match1.group("descr").strip()
             if descr:
                 i["description"] = descr

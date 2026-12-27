@@ -33,7 +33,7 @@ class Script(BaseGetInventory[ZhoneMXKProfile]):
         r = [{"type": "CHASSIS", "vendor": "ZHONE", "part_no": v["platform"]}]
         for i in ["SHELFME", "BACKPLANE", "FANTRAY"]:
             v = self.cli(f"eeshow {i} 0")
-            match = self.rx_card.search(v)
+            match = self.ensure_search(self.rx_card, v)
             r.append(
                 {
                     "type": i,

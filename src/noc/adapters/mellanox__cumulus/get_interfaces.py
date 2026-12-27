@@ -81,7 +81,7 @@ class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
             c = self.cli(f"net show interface {ifname} detail")
             if "Interface Type VRF" in c:
                 continue
-            match = self.rx_iface.search(c)
+            match = self.ensure_search(self.rx_iface, c)
             if match.group("oper_status"):
                 oper_status = match.group("oper_status") == "up"
             else:

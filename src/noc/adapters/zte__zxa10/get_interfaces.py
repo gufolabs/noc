@@ -141,7 +141,7 @@ class Script(BaseGetInterfaces[ZTEZXA10Profile]):
                     # In some card we have only `gpon_onu_` interfaces
                     elif prefix == "gpon-olt_" and p["realtype"] == "GTGOG":
                         continue
-                match = self.rx_iface.search(v)
+                match = self.ensure_search(self.rx_iface, v)
                 admin_status = bool(match.group("admin_status") in ["up", "activate"])
                 oper_status = bool(match.group("oper_status") == "up")
                 iface = {
@@ -157,7 +157,7 @@ class Script(BaseGetInterfaces[ZTEZXA10Profile]):
                         iface["description"] = descr
                 if prefix in ["gei_", "gpon-olt_", "epon-olt_", "gei-", "xgei-"]:
                     v = self.cli(f"show vlan port {ifname}")
-                    match = self.rx_vlan.search(v)
+                    match = self.ensure_search(self.rx_vlan, v)
                     sub = {
                         "name": ifname,
                         "admin_status": admin_status,
@@ -175,16 +175,16 @@ class Script(BaseGetInterfaces[ZTEZXA10Profile]):
                         iface["enabled_protocols"] = ["LACP"]
                 if prefix in ["gpon_olt-", "epon_olt-"] and admin_status is True:
                     v = self.cli(f"show vlan port vport-{port_num}.?", command_submit=b"")
-                    match1 = self.rx_range.search(v)
+                    match1 = self.ensure_search(self.rx_range, v)
                     for dim1 in self.expand_rangelist(match1.group("range")):
                         v = self.cli(
                             f"\x01\x0bshow vlan port vport-{port_num}.{dim1}:?",
                             command_submit=b"",
                         )
-                        match2 = self.rx_range.search(v)
+                        match2 = self.ensure_search(self.rx_range, v)
                         for dim2 in self.expand_rangelist(match2.group("range")):
                             v = self.cli(f"\x01\x0bshow vlan port vport-{port_num}.{dim1}:{dim2}")
-                            match3 = self.rx_vlan.search(v)
+                            match3 = self.ensure_search(self.rx_vlan, v)
                             sub = {
                                 "name": f"vport-{port_num}.{dim1}:{dim2}",
                                 "admin_status": admin_status,
@@ -231,13 +231,13 @@ class Script(BaseGetInterfaces[ZTEZXA10Profile]):
             }
             try:
                 c = self.cli(f"show interface {ifname}")
-                match1 = self.rx_mac.search(c)
+                match1 = self.ensure_search(self.rx_mac, c)
                 iface["mac"] = match1.group("mac")
                 iface["subinterfaces"][0]["mac"] = match1.group("mac")
             except self.CLISyntaxError:
                 with suppress(self.CLISyntaxError):
                     c = self.cli(f"show ipv6 interface {ifname}")
-                    match1 = self.rx_mac2.search(c)
+                    match1 = self.ensure_search(self.rx_mac2, c)
                     iface["mac"] = match1.group("mac")
                     iface["subinterfaces"][0]["mac"] = match1.group("mac")
                     match1 = self.rx_ipv6.search(c)

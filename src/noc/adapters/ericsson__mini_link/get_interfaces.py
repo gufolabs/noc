@@ -33,7 +33,7 @@ class Script(BaseGetInterfaces[EricssonMINILINKProfile]):
         interfaces = []
         v = self.cli_clean("show interface")
         for p in self.rx_port.finditer(v):
-            match = self.rx_iface.search(p.group("port"))
+            match = self.ensure_search(self.rx_iface, p.group("port"))
             i = {
                 "name": match.group("ifname"),
                 "type": self.profile.INTERFACE_TYPES.get(match.group("hw")),

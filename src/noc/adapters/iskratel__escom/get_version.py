@@ -77,7 +77,7 @@ class Script(BaseGetVersion[IskratelESCOMProfile]):
         v = self.cli("show system", cached=True)
         match = self.rx_platform.search(v)
         if not match:
-            match = self.rx_platform1.search(v)
+            match = self.ensure_search(self.rx_platform1, v)
         r["platform"] = match.group("platform")
         v = self.cli("show system id", cached=True)
         match = self.rx_serial.search(v)

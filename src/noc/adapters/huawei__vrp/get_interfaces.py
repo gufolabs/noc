@@ -487,7 +487,7 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
             if "." not in ifname:
                 if o_stat is None:
                     o_stat = False
-                match = self.rx_iftype.match(ifname)
+                match = self.ensure_match(self.rx_iftype, ifname)
                 iftype = self.profile.get_interface_type(match.group(1))
                 if iftype is None:
                     self.logger.info("Iface name %s, type unknown", match.group(1))

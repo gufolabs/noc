@@ -40,7 +40,7 @@ class Script(BaseGetVersion[CiscoSMBProfile]):
         v = self.cli("show version", cached=True)
         vmatch = self.rx_ver.search(v)
         if not vmatch:
-            vmatch = self.rx_ver2.search(v)
+            vmatch = self.ensure_search(self.rx_ver2, v)
             if vmatch:
                 return {
                     "vendor": "Cisco",

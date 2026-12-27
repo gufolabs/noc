@@ -34,13 +34,13 @@ class Script(BaseGetVersion[AlliedTelesisAT9400Profile]):
                 ver = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.5.1")
                 return {"vendor": "Allied Telesis", "platform": pl, "version": ver.lstrip("v")}
         s = self.cli("show system", cached=True)
-        match = self.rx_platform.search(s)
+        match = self.ensure_search(self.rx_platform, s)
         platform = match.group("platform")
-        match = self.rx_version.search(s)
+        match = self.ensure_search(self.rx_version, s)
         version = match.group("version")
-        match = self.rx_bootprom.search(s)
+        match = self.ensure_search(self.rx_bootprom, s)
         bootprom = match.group("bootprom")
-        match = self.rx_serial.search(s)
+        match = self.ensure_search(self.rx_serial, s)
         serial = match.group("serial")
 
         return {

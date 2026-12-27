@@ -95,7 +95,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
             L = self.rx_log_split.split(v)
             phy = L.pop(0)
             phy = phy.replace(" )", "")
-            match = self.rx_phy_name.search(phy)
+            match = self.ensure_search(self.rx_phy_name, phy)
             name = match.group("ifname")
             name = name.removesuffix(")")
             # Do not remove, additional verification
@@ -136,7 +136,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
             # Process subinterfaeces
             subs = []
             for s in L:
-                match = self.rx_log_name.search(s)
+                match = self.ensure_search(self.rx_log_name, s)
                 sname = match.group("name")
                 if not self.profile.valid_interface_name(self, sname):
                     continue
@@ -177,7 +177,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
                     vlan_ids = [l3_ids[sname]]
                 # Process protocols
                 for p in self.rx_log_protocol.split(s)[1:]:
-                    match = self.rx_log_pname.search(p)
+                    match = self.ensure_search(self.rx_log_pname, p)
                     proto = match.group("proto")
                     local_addresses = self.rx_log_address.findall(p)
                     if proto == "iso":

@@ -75,7 +75,7 @@ class Script(BaseGetInventory[BrocadeIronWareProfile]):
         objects = []
         v = self.cli("show version", cached=True)
         media = self.cli("show media")
-        match = self.rx_hw.search(v)
+        match = self.ensure_search(self.rx_hw, v)
         if match:
             objects.append(
                 {
@@ -89,7 +89,7 @@ class Script(BaseGetInventory[BrocadeIronWareProfile]):
                 }
             )
         if "Turbo" in match.group("platform"):
-            match1 = self.rx_item_ti.search(v)
+            match1 = self.ensure_search(self.rx_item_ti, v)
             objects[0].update({"serial": match1.group("serial")})
             self.logger.debug(media)
             for match2 in media.splitlines():

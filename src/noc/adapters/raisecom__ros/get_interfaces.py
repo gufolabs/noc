@@ -205,7 +205,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
         for iface in v.split("\n\n"):
             if not iface:
                 continue
-            match = self.rx_iface_iscom2624g.search(f"{iface}\n")
+            match = self.ensure_search(self.rx_iface_iscom2624g, f"{iface}\n")
             ifname = match.group("ifname")
             if match.group("hw_type"):
                 hw_type = match.group("hw_type")
@@ -243,7 +243,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
                 sub["enabled_afi"].append("BRIDGE")
                 if ifname in lldp_ifaces:
                     i["enabled_protocols"] = ["LLDP"]
-                match = self.rx_ifunit.search(ifname)
+                match = self.ensure_search(self.rx_ifunit, ifname)
                 ifunit = match.group("ifunit")
                 with suppress(self.CLISyntaxError):
                     v = self.cli(f"show switchport interface {hw_type} {ifunit}")
@@ -254,7 +254,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
                         sub["untagged_vlan"] = int(vlans["trunk_native_vlan"])
                         sub["tagged_vlans"] = self.expand_rangelist(vlans["op_trunk_allowed_vlan"])
             if i["type"] == "SVI":
-                match = self.rx_ifunit.search(ifname)
+                match = self.ensure_search(self.rx_ifunit, ifname)
                 ifunit = match.group("ifunit")
                 sub["vlan_ids"] = [int(ifunit)]
             i["subinterfaces"] = [sub]

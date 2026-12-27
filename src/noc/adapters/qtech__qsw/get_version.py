@@ -83,18 +83,18 @@ class Script(BaseGetVersion[QtechQSWProfile]):
         if match:
             platform = match.group("platform")
             version = match.group("version")
-            bootprom = self.rx_bootprom.search(ver)
-            hardware = self.rx_hardware.search(ver)
-            serial = self.rx_serial.search(ver)
+            bootprom = self.ensure_search(self.rx_bootprom, ver)
+            hardware = self.ensure_search(self.rx_hardware, ver)
+            serial = self.ensure_search(self.rx_serial, ver)
         else:
             match = self.rx_plat1.search(ver)
             if not match:
-                match = self.rx_plat2.search(ver)
+                match = self.ensure_search(self.rx_plat2, ver)
             platform = match.group("platform")
             version = self.ensure_search(self.rx_soft1, ver).group("version")
-            bootprom = self.rx_bootprom1.search(ver)
-            hardware = self.rx_hardware1.search(ver)
-            serial = self.rx_serial1.search(ver)
+            bootprom = self.ensure_search(self.rx_bootprom1, ver)
+            hardware = self.ensure_search(self.rx_hardware1, ver)
+            serial = self.ensure_search(self.rx_serial1, ver)
         return {
             "vendor": "Qtech",
             "platform": platform,

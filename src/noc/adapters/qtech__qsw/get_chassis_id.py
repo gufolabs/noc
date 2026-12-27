@@ -41,6 +41,6 @@ class Script(BaseGetChassisID[QtechQSWProfile]):
         match = self.rx_mac.search(v)
         if not match:
             v = self.cli("show mac-address-table static")
-            match = self.rx_mac1.search(v)
+            match = self.ensure_search(self.rx_mac1, v)
         mac = match.group("mac")
         return {"first_chassis_mac": mac, "last_chassis_mac": mac}

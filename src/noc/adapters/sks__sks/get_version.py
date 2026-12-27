@@ -52,7 +52,7 @@ class Script(BaseGetVersion[SKSSKSProfile]):
                 },
             }
             v = self.cli("show system", cached=True)
-            match = self.rx_platform.search(v)
+            match = self.ensure_search(self.rx_platform, v)
             platform = match.group("platform")
             if platform == "SKS 10G":
                 platform = "SKS-16E1-IP-1U"
@@ -71,7 +71,7 @@ class Script(BaseGetVersion[SKSSKSProfile]):
                     "platform": match.group("platform"),
                     "version": match.group("version"),
                 }
-                match = self.rx_rs.search(v)
+                match = self.ensure_search(self.rx_rs, v)
                 r["attributes"] = {
                     "Boot PROM": match.group("bootprom"),
                     "HW version": match.group("hardware"),

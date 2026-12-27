@@ -70,7 +70,7 @@ class Script(BaseGetLLDPNeighbors[IskratelESCOMProfile]):
             if not match:
                 continue
             iface = self.cli(f"show lldp neighbors interface {match.group('iface')}")
-            iface_match = self.rx_port2.search(iface)
+            iface_match = self.ensure_search(self.rx_port2, iface)
             chassis_id = iface_match.group("device_id")
             if is_ipv4(chassis_id) or is_ipv6(chassis_id):
                 chassis_id_subtype = 5

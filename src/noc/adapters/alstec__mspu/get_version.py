@@ -28,7 +28,7 @@ class Script(BaseGetVersion[AlstecMSPUProfile]):
         platform = "MSPU"
         try:
             c = self.cli("context dslam version ", cached=True)
-            match = self.rx_ver1.search(c)
+            match = self.ensure_search(self.rx_ver1, c)
             return {
                 "vendor": "Alstec",
                 "platform": platform,
@@ -39,6 +39,6 @@ class Script(BaseGetVersion[AlstecMSPUProfile]):
             c = self.cli("version", cached=True)
             match = self.rx_ver2.search(c)
             if not match:
-                match = self.rx_ver3.search(c)
+                match = self.ensure_search(self.rx_ver3, c)
                 platform = match.group("platform")
             return {"vendor": "Alstec", "platform": platform, "version": match.group("version")}

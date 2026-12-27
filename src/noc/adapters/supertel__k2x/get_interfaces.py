@@ -159,7 +159,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
                     r"(?P<admin_status>(Up|Down))\s*$",
                     re.MULTILINE,
                 )
-            match = rx_config.search(config)
+            match = self.ensure_search(rx_config, config)
             a_stat = match.group("admin_status").lower() == "up"
             rx_descr = re.compile(r"^" + ifname + r"\s+(?P<desc>\S+)$", re.MULTILINE)
             match = rx_descr.search(descr)

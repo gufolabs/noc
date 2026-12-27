@@ -70,7 +70,7 @@ class Script(BaseGetLLDPNeighbors[BDCOMxPONProfile]):
                 else:
                     port_id_subtype = LLDP_PORT_SUBTYPE_LOCAL
             else:
-                match1 = self.rx_remote2.search(c)
+                match1 = self.ensure_search(self.rx_remote2, c)
                 chassis_id = match1.group("chassis_id")
                 chassis_id_subtype = {
                     "mac address": LLDP_CHASSIS_SUBTYPE_MAC,

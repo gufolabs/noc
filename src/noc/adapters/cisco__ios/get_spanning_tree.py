@@ -109,7 +109,7 @@ class Script(BaseGetSpanningTree[CiscoIOSProfile]):
         interfaces = {}
         for I in self.cli("show spanning-tree detail").split("\n VLAN")[1:]:
             instance_id, _ = I.split(" ", 1)
-            match = self.rx_pvst_bridge.search(I)
+            match = self.ensure_search(self.rx_pvst_bridge, I)
             r["instances"].append(
                 {
                     "id": int(instance_id),
@@ -172,7 +172,7 @@ class Script(BaseGetSpanningTree[CiscoIOSProfile]):
         # Save port attributes
         ports = self.get_ports_attrs(cli_stp, "\nMST")
         v = self.cli("show spanning-tree mst configuration")
-        match = self.rx_mstp_region.search(v)
+        match = self.ensure_search(self.rx_mstp_region, v)
         r = {
             "mode": "MSTP",
             "instances": [],
@@ -188,7 +188,7 @@ class Script(BaseGetSpanningTree[CiscoIOSProfile]):
         interfaces = {}
         for I in self.cli("show spanning-tree mst detail").split("\n##### MST")[1:]:
             instance_id, _ = I.split(" ", 1)
-            match = self.rx_mstp_bridge.search(I)
+            match = self.ensure_search(self.rx_mstp_bridge, I)
             r["instances"].append(
                 {
                     "id": int(instance_id),

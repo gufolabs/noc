@@ -51,5 +51,5 @@ class Script(BasePing[BDCOMxPONProfile]):
                 "avg": float(match.group("avg")),
                 "max": float(match.group("max")),
             }
-        match = self.rx_result1.search(c)
+        match = self.ensure_search(self.rx_result1, c)
         return {"success": int(match.group("success")), "count": int(match.group("count"))}
