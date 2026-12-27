@@ -444,7 +444,7 @@ class TableSection(ReportSection):
         """
 
         def render_subtotals():
-            if current_section is None or current_section.data is None:
+            if current_section is None or not current_section.data:
                 return []
             data = current_section.data
             s = ["<tr style='font-style:italic;background-color:#C0C0C0'>"]
