@@ -17,7 +17,7 @@ class Script(VIMScript):
     cache = True
     interface = IGetVersion
 
-    def execute_controller(self, hid: str):
+    def execute_controller(self, hid: int | None):
         vm = self.vim.get_vm_by_id(hid)
         return {
             "vendor": "VMWare",

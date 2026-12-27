@@ -10,6 +10,7 @@ import re
 import time
 from collections import defaultdict
 from itertools import chain, compress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -439,7 +440,7 @@ class Script(BaseGetInterfaces[CiscoIOSProfile]):
                 continue
             ip = f"{match.group('address')}/{match.group('mask')}"
             ipv6_interfaces[c_iface].append(ip)
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         # Get OSPF interfaces
         ospfs = self.get_ospfint()
         # Get PIM interfaces

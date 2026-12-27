@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -69,7 +70,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
                 return True
 
     def get_port_vlans(self):
-        r = {}
+        r: dict[str, Any] = {}
         # @todo 'show vlan' parser
         # @todo add QinQ translation parser
         v = self.cli("show switchport interface")
@@ -107,7 +108,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
             if match:
                 ifname = match.group("interface")
                 # some initial settings
-                iface = {
+                iface: dict[str, Any] = {
                     "name": ifname,
                     "admin_status": "up" in match.group("admin_status"),
                     "oper_status": "up" in match.group("oper_status"),
@@ -124,7 +125,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
                         iface["enabled_protocols"].append("OAM")
                 # process subinterfaces
                 if "aggregated_interface" not in iface:
-                    sub = {
+                    sub: dict[str, Any] = {
                         "name": ifname,
                         "admin_status": iface["admin_status"],
                         "oper_status": iface["oper_status"],

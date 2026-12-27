@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -85,7 +86,7 @@ class Script(BaseGetInterfaces[CDataxPONProfile]):
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         vlans = []
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         with self.configure():
             v = self.cli("show vlan all")
             for vlan in v.split("-----\n"):
@@ -112,7 +113,7 @@ class Script(BaseGetInterfaces[CDataxPONProfile]):
                     "enabled_protocols": [],
                     "subinterfaces": [],
                 }
-                sub = {
+                sub: dict[str, Any] = {
                     "name": ifname,
                     "admin_status": True,
                     "oper_status": match.group("oper_status").lower() == "1",
@@ -264,4 +265,4 @@ class Script(BaseGetInterfaces[CDataxPONProfile]):
                         }
                         interfaces.append(iface)
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

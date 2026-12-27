@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -51,7 +52,7 @@ class Script(BaseGetInterfaces[EltexMA4000Profile]):
         return iface
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
 
         lldp = []
         c = self.cli("show lldp configuration")

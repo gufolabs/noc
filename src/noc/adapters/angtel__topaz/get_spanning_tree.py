@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import (
@@ -75,7 +76,7 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
             for instanses in v.split("######"):
                 match = self.rx_inst.search(instanses)
                 if match:
-                    inst = match.groupdict()
+                    inst: dict[str, Any] = match.groupdict()
                     inst["interfaces"] = []
                     for port in instanses.split("\n\n"):
                         match = self.rx_port.search(port)
@@ -89,10 +90,10 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
         else:
             match = self.rx_inst.search(v)
             if match:
-                inst = match.groupdict()
+                inst: dict[str, Any] = match.groupdict()
             else:
                 match = self.ensure_search(self.rx_inst1, v)
-                inst = match.groupdict()
+                inst: dict[str, Any] = match.groupdict()
                 inst["id"] = 1
                 inst["bridge_priority"] = inst["root_priority"]
                 inst["bridge_id"] = inst["root_id"]

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -303,7 +304,7 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
         return untagged, tagged
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         stp_ports = self.get_stp()
 
         # Get portchannels

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -63,7 +64,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                 match1 = self.ensure_search(self.rx_status, v)
                 oper_status = bool(match1.group("oper_status") == "On")
                 admin_status = bool(match1.group("admin_status") == "On")
-                i = {
+                i: dict[str, Any] = {
                     "name": ifname,
                     "type": "physical",
                     "oper_status": oper_status,
@@ -88,7 +89,8 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                             if v["vlan_id"] == "1":
                                 continue
                             if "tagged_vlans" in i["subinterfaces"][0]:
-                                i["subinterfaces"][0]["tagged_vlans"].append(int(v["vlan_id"]))
+                                s0: dict[str, Any] = i["subinterfaces"][0]
+                                s0["tagged_vlans"].append(int(v["vlan_id"]))
                             else:
                                 i["subinterfaces"][0]["tagged_vlans"] = [int(v["vlan_id"])]
                         else:
@@ -105,7 +107,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                     match1 = self.ensure_search(self.rx_status, v)
                     oper_status = bool(match1.group("oper_status") == "On")
                     admin_status = bool(match1.group("admin_status") == "On")
-                i = {
+                i: dict[str, Any] = {
                     "name": ifname,
                     "type": "physical",
                     "oper_status": oper_status,
@@ -130,7 +132,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                         )
                 interfaces.append(i)
         v = self.cli("show management gbe")
-        i = {
+        i: dict[str, Any] = {
             "name": "gbe",
             "type": "SVI",
             "oper_status": True,
@@ -151,7 +153,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                 i["subinterfaces"][0]["vlan_ids"] = [int(match.group("vlan_id"))]
         interfaces.append(i)
         v = self.cli("show management mgmt")
-        i = {
+        i: dict[str, Any] = {
             "name": "mgmt",
             "type": "management",
             "oper_status": True,

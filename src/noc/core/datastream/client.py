@@ -149,6 +149,7 @@ class DataStreamClient:
                 break  # No data, Stop if non-blocking mode
 
     async def resolve(self, host):
+        assert self.service is not None
         try:
             svc = await self.service.dcs.resolve(host)
         except ResolutionError:

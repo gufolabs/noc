@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -118,7 +119,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
             for instanses in v.split("######"):
                 match = self.rx_inst.search(instanses)
                 if match:
-                    inst = match.groupdict()
+                    inst: dict[str, Any] = match.groupdict()
                     inst["interfaces"] = []
                     for port in instanses.split("\n\n"):
                         match = self.rx_port1.search(port)
@@ -132,18 +133,18 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
         else:
             match = self.rx_inst.search(v)
             if match:
-                inst = match.groupdict()
+                inst: dict[str, Any] = match.groupdict()
             else:
                 match = self.rx_inst1.search(v)
                 if match:
-                    inst = match.groupdict()
+                    inst: dict[str, Any] = match.groupdict()
                     inst["id"] = 0
                     inst["interfaces"] = []
                     inst["vlans"] = "1-4095"
                 else:
                     match = self.rx_inst2.search(v)
                     if match:
-                        inst = match.groupdict()
+                        inst: dict[str, Any] = match.groupdict()
                         inst["id"] = 0
                         inst["bridge_priority"] = inst["root_priority"]
                         inst["bridge_id"] = inst["root_id"]
@@ -160,7 +161,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                     else:
                         match = self.rx_inst3.search(v)
                         if match:
-                            inst = match.groupdict()
+                            inst: dict[str, Any] = match.groupdict()
                             inst["id"] = 0
                             inst["root_priority"] = inst["bridge_priority"]
                             inst["root_id"] = inst["bridge_id"]
@@ -168,7 +169,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                             inst["vlans"] = "1-4095"
                         else:
                             match = self.ensure_search(self.rx_inst4, v)
-                            inst = match.groupdict()
+                            inst: dict[str, Any] = match.groupdict()
                             inst["id"] = 0
                             inst["interfaces"] = []
                             inst["vlans"] = "1-4095"

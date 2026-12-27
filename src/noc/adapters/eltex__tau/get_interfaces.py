@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -29,7 +30,7 @@ class Script(BaseGetInterfaces[EltexTAUProfile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("ifconfig", cached=True)
         for line in v.split("\n\n"):
             match = self.rx_sh_int.search(line)

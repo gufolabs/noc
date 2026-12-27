@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -58,10 +59,10 @@ class Script(BaseGetInterfaces[DLinkDASProfile]):
     }
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("get interface stats")
         for match in self.rx_stats.finditer(v):
-            i = {
+            i: dict[str, Any] = {
                 "name": match.group("name"),
                 "type": self.IF_TYPES[match.group("type")],
                 "admin_status": match.group("admin_status") == "Up",
@@ -133,4 +134,4 @@ class Script(BaseGetInterfaces[DLinkDASProfile]):
                             i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
                         break
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -52,7 +53,7 @@ class Script(BaseGetInterfaces[CiscoIOSXRProfile]):
     rx_ifindex = re.compile(r"^ifName : (?P<name>\S+)\s+ifIndex : (?P<ifindex>\d+)")
 
     def execute_cli(self) -> list[GetInterfaces]:
-        ifaces = {}
+        ifaces: dict[str, Any] = {}
         ifindex = self.get_ifindex_map()
         current = None
         is_bundle = False

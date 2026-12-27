@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -79,7 +80,11 @@ class Script(BaseGetInterfaces[EltexDSLAMProfile]):
                 column = items1[0].index(i)
                 ifname = f"s{i}" if i.startswith("p") else i
                 iface = {"name": ifname, "type": "physical", "oper_status": oper_status}
-                sub = {"name": ifname, "oper_status": oper_status, "enabled_afi": ["BRIDGE"]}
+                sub: dict[str, Any] = {
+                    "name": ifname,
+                    "oper_status": oper_status,
+                    "enabled_afi": ["BRIDGE"],
+                }
                 for ii in range(1, len(items1)):
                     vlan_id = int(items1[ii][0])
                     vlan_type = items1[ii][column].upper()

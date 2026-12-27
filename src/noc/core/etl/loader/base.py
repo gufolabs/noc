@@ -71,7 +71,7 @@ class BaseLoader:
     # Loader name
     name: str
     # Loader model (Database)
-    model = None
+    model: Any = None
     # Data model
     data_model: BaseModel
 
@@ -82,7 +82,9 @@ class BaseLoader:
     model_mappings: dict[str, str] = {}  # scope -> Model
 
     rx_archive = re.compile(
-        r"^import-\d{{4}}(?:-\d{{2}}){{5}}.jsonl{}$".format(compressor.ext.replace(".", r"\."))
+        r"^import-\d{{4}}(?:-\d{{2}}){{5}}.jsonl{}$".format(
+            (compressor.ext or "").replace(".", r"\.")
+        )
     )
 
     # Discard records which cannot be dereferenced

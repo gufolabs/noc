@@ -7,6 +7,7 @@
 
 # Python modules
 import string
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -28,7 +29,7 @@ class Script(BaseGetMPLSVPN[GenericHostProfile]):
             x["ifindex"]: x["interface"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)
         }
-        r = {}
+        r: dict[str, Any] = {}
         for conf_id, vrf_vpn_id, vrf_rd, vrf_descr, vrf_oper in self.snmp.get_tables(
             [
                 mib["MPLS-L3VPN-STD-MIB::mplsL3VpnVrfVpnId"],

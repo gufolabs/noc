@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_table
@@ -19,7 +22,7 @@ class Script(BaseGetPortchannel[EltexMES5448Profile]):
 
     def execute(self) -> list[GetPortchannelItem]:
         r = []
-        interface = {}
+        interface: dict[str, Any] = {}
         for i in parse_table(self.cli("show port-channel all")):
             if i[3] == "Up":
                 if interface:

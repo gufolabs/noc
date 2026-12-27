@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -42,7 +43,7 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         if self.is_sprinter:
             raise NotImplementedError
         v = self.cli("ethstat")
@@ -64,7 +65,8 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
                 for port in match.group("ports").split(","):
                     for i in interfaces:
                         if port == i["name"]:
-                            i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                            s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                            s0["tagged_vlans"].append(vlan_id)
                             break
             else:
                 match = self.ensure_search(self.rx_vlan2, c)
@@ -75,7 +77,8 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
                 for tports in match.group("tports").split(","):
                     for i in interfaces:
                         if tports == i["name"]:
-                            i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                            s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                            s0["tagged_vlans"].append(vlan_id)
                             break
         v = self.cli("ipconfig")
         match = self.ensure_search(self.rx_ip, v)
@@ -102,4 +105,4 @@ class Script(BaseGetInterfaces[NSCCommLPOSProfile]):
             ],
         }
         interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

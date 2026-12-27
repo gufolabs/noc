@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -41,7 +42,7 @@ class Script(BaseGetPortchannel[HuaweiVRPProfile]):
         if self.is_kernel_3:
             self.logger.info("Huawei 3.XX not portchannel command")
             return []
-        r = []
+        r: list[dict[str, Any]] = []
         try:
             trunk = self.cli("display eth-trunk", cached=True)
         except self.CLISyntaxError:

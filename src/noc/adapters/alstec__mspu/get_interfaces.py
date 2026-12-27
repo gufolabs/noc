@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -63,7 +64,7 @@ class Script(BaseGetInterfaces[AlstecMSPUProfile]):
         return iface
 
     def execute_cli(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         try:
             v = self.cli("port adsl ", command_submit=b"\t")
         except self.CLISyntaxError:

@@ -8,6 +8,7 @@
 # Python modules
 import time
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -28,7 +29,7 @@ class Script(BaseGetSwitchport[HP1905Profile]):
 
         # Get interafces status
         interface_status = {}
-        port_vlans = {}
+        port_vlans: dict[str, Any] = {}
         for s in self.scripts.get_interface_status():
             interface_status[s["interface"]] = s["status"]
 

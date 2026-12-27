@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -49,7 +50,7 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
     rx_ip = re.compile(r"^\s+inet (?P<ip>\S+) broadcast \S+\s*\n", re.MULTILINE)
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         port_map = {}
 
         v = self.cli("show port", cached=True)  # used in get_mac_address_table
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
             else:
                 iftype = "physical"
                 admin_status = match.group("admin_status") == "Up"
-            iface = {
+            iface: dict[str, Any] = {
                 "name": match.group("port"),
                 "type": iftype,
                 "admin_status": admin_status,
@@ -111,7 +112,7 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
                     match1 = self.rx_ifname_sub.search(ifname)
                     if match1:
                         ifname1 = match1.group("ifname")
-                        sub = {
+                        sub: dict[str, Any] = {
                             "name": ifname,
                             "enabled_afi": ["BRIDGE", "ATM"],
                             "vlan_ids": [vlan_id],
@@ -212,4 +213,4 @@ class Script(BaseGetInterfaces[NSNhiX56xxProfile]):
                 i["name"] = new_name
                 i["subinterfaces"][0]["name"] = new_name
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

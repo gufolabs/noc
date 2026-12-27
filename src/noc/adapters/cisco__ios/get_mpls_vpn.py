@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -112,7 +113,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
         return r
 
     def execute_cli(self, **kwargs) -> list[GetMPLSVPNItem]:
-        vpns = []
+        vpns: list[dict[str, Any]] = []
         if self.capabilities.get("Network | LDP"):
             vpns += self.get_mpls_vpn()
         try:
@@ -217,7 +218,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
         return vpns
 
     def execute_vrf(self, **kwargs):
-        vpns = []
+        vpns: list[dict[str, Any]] = []
         v = self.cli("show ip vrf")
         for line in v.splitlines():
             match = self.rx_line.match(line)
@@ -256,7 +257,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
 
     def execute_snmp_vrf_mib(self):
         names = {x: y for y, x in self.scripts.get_ifindexes().items()}
-        r = {}
+        r: dict[int | str, Any] = {}
         for vrfindex, vrf_name, vrf_tag, vrf_status in self.snmp.get_tables(
             [
                 mib["CISCO-VRF-MIB::cvVrfName"],
@@ -288,7 +289,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
             x["ifindex"]: x["interface"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)
         }
-        r = {}
+        r: dict[str, Any] = {}
         for conf_id, vrf_descr, vrf_rd, vrf_oper in self.snmp.get_tables(
             [
                 mib["MPLS-VPN-MIB::mplsVpnVrfDescription"],

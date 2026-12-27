@@ -64,6 +64,9 @@ class Document(BaseDocument):
         from: https://github.com/python/peps/commit/ada7d3566e26edf5381d1339b61e48a82c51c566#diff-da7d638a3d189515209a80943cdc8eaf196b75d20ccc0d6a796393c025d1f975R1169
         """
         ...
+    # NOC patch: Document.clean exists at runtime (validation hook) but is
+    # missing from the upstream stubs.
+    def clean(self, *args: Any, **kwargs: Any) -> None: ...
 
 class EmbeddedDocument(BaseDocument):
     _fields: Dict[str, Any]

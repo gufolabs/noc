@@ -149,6 +149,7 @@ class AdmDivExtractor(BaseExtractor):
 
     def iter_data(self, checkpoint=None, **kwargs):
         self.download()
+        assert self.csv_path is not None
         with self.csv_path.open(encoding="cp1251") as f:
             reader = csv.reader(f, delimiter=";", quotechar='"')
             for row in reader:

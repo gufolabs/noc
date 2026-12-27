@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -26,7 +27,7 @@ class Script(BaseGetPortchannel[QtechQSW2800Profile]):
     )
 
     def execute_cli(self) -> list[GetPortchannelItem]:
-        r = []
+        r: list[dict[str, Any]] = []
 
         cmd = self.cli("show port-group brief", cached=True)
         r.extend(

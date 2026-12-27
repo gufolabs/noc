@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -65,7 +66,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
         untagged = i[5]
         if untagged in ["none", "N/S"]:
             untagged = pvid
-        iface = {
+        iface: dict[str, Any] = {
             "name": ifname,
             "type": "physical",
             "subinterfaces": [{"name": ifname, "enabled_afi": ["BRIDGE"]}],
@@ -77,7 +78,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
         return iface
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         macs = {}
         tagged_vlans = {}
         untagged_vlans = {}
@@ -103,7 +104,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
                     ip_mac = ""
             ports = self.scripts.get_interface_status()
             for i in ports:
-                iface = {
+                iface: dict[str, Any] = {
                     "name": i["interface"],
                     "type": "physical",
                     "oper_status": i["status"],
@@ -158,7 +159,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
                                 )
                             else:
                                 iftype = "physical"
-                            iface = {
+                            iface: dict[str, Any] = {
                                 "name": ifname,
                                 "type": iftype,
                                 "subinterfaces": [
@@ -181,7 +182,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
                                 found = True
                                 break
                         if not found:
-                            iface = {
+                            iface: dict[str, Any] = {
                                 "name": ifname,
                                 "type": "physical",
                                 "subinterfaces": [
@@ -216,7 +217,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
         cmd = self.cli("show system information")
         match = self.rx_ip.search(cmd)
         if match:
-            iface = {
+            iface: dict[str, Any] = {
                 "name": "ip",
                 "type": "SVI",
                 "subinterfaces": [
@@ -229,7 +230,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
             interfaces.append(iface)
         match = self.rx_mgmt_ip.search(cmd)
         if match:
-            iface = {
+            iface: dict[str, Any] = {
                 "name": "mgmt",
                 "type": "management",
                 "oper_status": match.group("state") == "enabled",
@@ -247,4 +248,4 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
             if match.group("vlan_id") != "none":
                 iface["subinterfaces"][0]["vlan_id"] = [match.group("vlan_id")]
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

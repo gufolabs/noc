@@ -202,6 +202,8 @@ def on_delete_check(
         if not instance:
             # If mongo document instance
             instance = kwargs.get("document")
+        if instance is None:
+            return
         # Run on_before_delete if defined
         if hasattr(instance, "on_before_delete"):
             instance.on_before_delete()
@@ -366,6 +368,8 @@ def tree(cls=None, *, field: str = "parent"):
         sender, instance=None, document=None, parent_field=field, *args, **kwargs
     ) -> None:
         instance = instance or document
+        if instance is None:
+            return
         parent = getattr(instance, parent_field, None)
         seen = {instance.id}
         while parent:

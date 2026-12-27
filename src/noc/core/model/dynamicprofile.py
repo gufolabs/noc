@@ -92,7 +92,7 @@ def dynamic_profile(
         profile_field = profile_field or "profile"
         profile = getattr(instance, profile_field)
         if profile_id and profile.id != profile_id:
-            profile = profile_model.get_by_id(profile_id)
+            profile = profile_model.get_by_id(profile_id)  # ty: ignore[missing-union-attribute]
             setattr(instance, profile_field, profile)
 
     def on_profile_post_save(
@@ -105,6 +105,8 @@ def dynamic_profile(
         **kwargs,
     ) -> None:
         instance = instance or document
+        if instance is None:
+            return
         if document:
             changed_fields = getattr(document, "_changed_fields", None) or []
         else:
@@ -190,12 +192,15 @@ def update_profiles(
             profile_id,
         )
     profile_model = get_model(profile_model_id)
-    classifier = profile_model.get_profiles_matcher()
+    classifier = profile_model.get_profiles_matcher()  # ty: ignore[missing-union-attribute]
     instance_model = get_model(instance_model_id)
     oos = instance_model.objects.filter()
     if profile_id:
         # iter_affected_instances
-        profile = profile_model.get_by_id(profile_id)
+        profile = profile_model.get_by_id(profile_id)  # ty: ignore[missing-union-attribute]
+        if profile is None:
+            logger.error("Invalid profile with id '%s'", profile_id)
+            return
         oos = instance_model.objects.filter(profile.get_instance_affected_query(include_match=True))
     processed, changed = 0, 0
     with change_tracker.bulk_changes(user=user):
@@ -203,7 +208,7 @@ def update_profiles(
         for o in oos:
             ll = get_label(o)
             processed += 1
-            ctx = o.get_matcher_ctx()
+            ctx = o.get_matcher_ctx()  # ty: ignore[missing-union-attribute]
             for p_id, matchers in classifier:
                 match = any(match(ctx) for match in matchers)
                 if match:
@@ -213,7 +218,7 @@ def update_profiles(
                 continue
             profile = getattr(o, profile_field)
             if str(p_id) != str(profile.id):
-                profile = profile_model.get_by_id(p_id)
+                profile = profile_model.get_by_id(p_id)  # ty: ignore[missing-union-attribute]
                 if not profile:
                     logger.error(
                         "[%s|%s] Invalid profile with id '%s'. Skipping",
@@ -222,7 +227,7 @@ def update_profiles(
                         p_id,
                     )
                     return
-                if profile != o.profile:
+                if profile != o.profile:  # ty: ignore[missing-union-attribute]
                     logger.info(
                         "[%s|%s] Object has been classified as '%s'", o.id, ll, profile.name
                     )

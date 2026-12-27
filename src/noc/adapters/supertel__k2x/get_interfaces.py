@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -55,7 +56,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
         # Get IP interfaces
         mac = self.scripts.get_chassis_id()
         mac = mac[0]["first_chassis_mac"]
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         ip_iface = self.cli("show ip interface")
         for match in self.rx_sh_ip_int.finditer(ip_iface):
             ifname = match.group("interface")
@@ -65,7 +66,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
             ip = ip + "/" + netmask
             a_stat = True
             o_stat = True
-            iface = {
+            iface: dict[str, Any] = {
                 "name": ifname,
                 "type": typ,
                 "admin_status": a_stat,
@@ -108,7 +109,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
                 typ = self.types[ifname[:1]]
                 a_stat = True
                 o_stat = True
-                iface = {
+                iface: dict[str, Any] = {
                     "name": ifname,
                     "type": typ,
                     "admin_status": a_stat,
@@ -183,7 +184,7 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
                     iface = i
 
             if ifac:
-                iface = {
+                iface: dict[str, Any] = {
                     "name": ifname,
                     "type": self.types[ifname[:1]],
                     "admin_status": a_stat,
@@ -213,11 +214,12 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
                 if is_lacp:
                     iface["enabled_protocols"].append("LACP")
             elif ifac:
-                iface["subinterfaces"][0]["enabled_afi"].append("BRIDGE")
+                s0: dict[str, Any] = iface["subinterfaces"][0]
+                s0["enabled_afi"].append("BRIDGE")
                 if switchports[ifname][1]:
-                    iface["subinterfaces"][0]["tagged_vlans"] = switchports[ifname][1]
+                    s0["tagged_vlans"] = switchports[ifname][1]
                 if switchports[ifname][0]:
-                    iface["subinterfaces"][0]["untagged_vlan"] = switchports[ifname][0]
+                    s0["untagged_vlan"] = switchports[ifname][0]
 
             # GVRP
             rx_gvrp = re.compile(
@@ -242,4 +244,4 @@ class Script(BaseGetInterfaces[SupertelK2XProfile]):
             if match:
                 iface["enabled_protocols"].append("STP")
 
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

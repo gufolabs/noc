@@ -67,7 +67,11 @@ class SNMPProtocolChecker(BaseChecker):
     def get_oids(check: Check, cred=None) -> list[str]:
         if check.args and "oids" in check.args:
             return check.args["oids"].split(",")
-        if check.credential and check.credential.oids:
+        if (
+            check.credential
+            and isinstance(check.credential, (SNMPCredential, SNMPv3Credential))
+            and check.credential.oids
+        ):
             return check.credential.oids
         if cred and cred.oids:
             return cred.oids
@@ -95,10 +99,12 @@ class SNMPProtocolChecker(BaseChecker):
 
     def get_checks_by_address(
         self, checks: list[Check]
-    ) -> dict[tuple[str, int | None], dict[SNMPCredential | SNMPv3Credential, list[Check]]]:
+    ) -> dict[tuple[str, int | None], dict[SNMPCredential | SNMPv3Credential, set[Check]]]:
         """Group checks by address"""
         # Group by address
-        processed = {}
+        processed: dict[
+            tuple[str, int | None], dict[SNMPCredential | SNMPv3Credential, set[Check]]
+        ] = {}
         for check in checks:
             for c in self.iter_suggest_check(check):
                 if c.name not in self.CHECKS:

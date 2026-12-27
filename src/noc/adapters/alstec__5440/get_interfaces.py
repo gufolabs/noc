@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -27,7 +28,7 @@ class Script(BaseGetInterfaces[Alstec5440Profile]):
     )
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         for match in self.rx_iface.finditer(self.cli("ifconfig")):
             ifname = match.group("ifname")
             iface = {

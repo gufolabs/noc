@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -37,8 +38,8 @@ class Script(BaseGetInventory[CiscoNXOSProfile]):
     gem_w_o_sfp = {"N55-M160L3", "N55-M160L3-V2"}
 
     def execute_cli(self) -> list[GetInventory]:
-        objects = []
-        trans = []
+        objects: list[dict[str, Any]] = []
+        trans: list[dict[str, Any]] = []
         v = self.cli("show inventory | no-more")
         s = self.cli("sh int transceiver | no-more")
 

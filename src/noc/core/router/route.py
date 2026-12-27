@@ -282,6 +282,9 @@ class Route:
             self.transmute_handler = h.get_handler() if h else None
         if "transmute_template" in data:
             template = Template.get_by_id(data["transmute_template"])
+            if template is None:
+                msg = f"Unknown transmute template: {data['transmute_template']}"
+                raise ValueError(msg)
             self.transmute_template = TransmuteTemplate(JTemplate(template.body))
         # Compile action part
         self.actions = [Action.from_data(data)]

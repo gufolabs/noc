@@ -17,6 +17,7 @@ class Script(VIMScript):
 
     def execute_controller(self, hid, **kwargs):
         h = self.vim.get_host_by_id(hid)
+        assert self.controller is not None
         hns = h.configManager.networkSystem
         result = []
         for q in hns.QueryNetworkHint():
@@ -30,4 +31,5 @@ class Script(VIMScript):
         return result
 
     def execute(self, **kwargs):
+        assert self.controller is not None
         return self.execute_controller(hid=self.controller.global_id)

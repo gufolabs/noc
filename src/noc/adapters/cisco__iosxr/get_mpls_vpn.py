@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -37,7 +38,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSXRProfile]):
                     # Write existing VRF
                     vpns.append(current)
                 # Create new VRF
-                current = {
+                current: dict[str, Any] = {
                     "name": match.group("name"),
                     "type": "VRF",
                     "status": True,

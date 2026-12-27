@@ -169,7 +169,9 @@ class ParamInfo:
         m = get_model(self.model)
         for v in values:
             v = self.clean_model(m, v)
-            r |= set(m.get_nested_ids(v.id))
+            if v is None:
+                continue
+            r |= set(m.get_nested_ids(v.id))  # ty: ignore[missing-union-attribute]
         return list(r)
 
     def clean_model(self, model, value: str | Any) -> Any | None:
@@ -445,6 +447,8 @@ class BaseDataSource:
         """Extract Datasource data from Clickhouse"""
         ch: ClickhouseClient = connection()
         snapshot = cls.get_latest_snapshot()
+        if snapshot is None:
+            return None
         r = ch.execute(
             f"SELECT * FROM {cls._get_db_table()} WHERE report_ts = %s FORMAT JSONColumns",
             return_raw=True,

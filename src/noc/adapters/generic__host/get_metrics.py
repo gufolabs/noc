@@ -475,7 +475,8 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             "managed_object": mo.bi_id,
         }
         """
-        data = {}
+        assert self.streaming is not None
+        data: dict[tuple[str, tuple[Any, ...]], dict[str, Any]] = {}
         s_data = self.streaming.get_data()
         self.streaming.data = None
         managed_object = s_data["managed_object"]

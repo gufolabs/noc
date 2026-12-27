@@ -536,7 +536,7 @@ class Script(GetMetricsScript):
         # Group metric by port
         for probe in metrics:
             hints = probe.get_hints()
-            port, ont_id = hints["local_id"].split("/")
+            port, ont_id = str(hints["local_id"]).split("/")
             ont_ifaces[port][ont_id] = probe
         if not ont_ifaces:
             return

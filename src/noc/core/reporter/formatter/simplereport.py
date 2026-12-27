@@ -144,7 +144,7 @@ class SimpleReportFormatter(DataFormatter):
             msg = "Not setting column for Report"
             raise ValueError(msg)
         data = []
-        fields = [c.name.rsplit(".", maxsplit=1)[-1] for c in columns]
+        fields = [c.name.rsplit(".", maxsplit=1)[-1] for c in columns if c is not None]
         for rb in self.root_band.iter_report_bands():
             if rb.name == HEADER_BAND:
                 # Skip Header Band

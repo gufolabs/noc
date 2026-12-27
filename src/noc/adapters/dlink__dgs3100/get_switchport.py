@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -82,7 +83,7 @@ class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
                 return p
 
             with suppress(TimeoutError):
-                port_vlans = {}
+                port_vlans: dict[str, Any] = {}
                 for v in self.snmp.get_tables(
                     [
                         "1.3.6.1.2.1.17.7.1.4.2.1.3",

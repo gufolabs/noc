@@ -233,6 +233,8 @@ class OduDiscriminator:
         """
         if isinstance(d, str):
             d = discriminator(d)
+        if not isinstance(d, OduDiscriminator):
+            return []
         limit = self.get_limit(d)
         if not limit:
             return []

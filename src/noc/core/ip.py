@@ -1019,6 +1019,8 @@ class PrefixDB:
         """Check whether a key is stored for *prefix*."""
         if isinstance(prefix, str):
             prefix = IPv4.prefix(prefix)
+        if not isinstance(prefix, IPv4):
+            return False
         node = self
         for n in prefix.iter_bits():
             c = node.children[n]

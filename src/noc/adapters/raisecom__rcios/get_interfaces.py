@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -48,7 +49,7 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
         v = self.cli("show interface", cached=True)
         for match in self.rx_iface.finditer(v):
             ifname = match.group("iface")
-            iface = {
+            iface: dict[str, Any] = {
                 "name": ifname,
                 "type": self.profile.get_interface_type(ifname),
                 "oper_status": match.group("oper") == "up",
@@ -62,38 +63,37 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
                     }
                 ],
             }
+            s0: dict[str, Any] = iface["subinterfaces"][0]
             if match.group("mac"):
                 iface["mac"] = match.group("mac")
-                iface["subinterfaces"][0]["mac"] = match.group("mac")
+                s0["mac"] = match.group("mac")
             if match.group("mtu"):
-                iface["subinterfaces"][0]["mtu"] = int(match.group("mtu"))
+                s0["mtu"] = int(match.group("mtu"))
             if match.group("ip_addr"):
                 ip = match.group("ip_addr")
                 netmask = str(IPv4.netmask_to_len(match.group("ip_mask")))
                 ip = ip + "/" + netmask
                 ip_list = [ip]
-                iface["subinterfaces"][0]["ipv4_addresses"] = ip_list
-                iface["subinterfaces"][0]["enabled_afi"].append("IPv4")
+                s0["ipv4_addresses"] = ip_list
+                s0["enabled_afi"].append("IPv4")
             if match.group("ipv6_addr"):
                 ip = match.group("ipv6_addr")
                 netmask = match.group("ipv6_mask")
                 ip = IPv6(ip, netmask=match.group("ipv6_mask")).prefix
                 ip_list = [ip]
-                iface["subinterfaces"][0]["ipv6_addresses"] = ip_list
-                iface["subinterfaces"][0]["enabled_afi"].append("IPv6")
+                s0["ipv6_addresses"] = ip_list
+                s0["enabled_afi"].append("IPv6")
             else:
-                iface["subinterfaces"][0]["enabled_afi"].append("BRIDGE")
+                s0["enabled_afi"].append("BRIDGE")
             if match.group("pvid"):
-                iface["subinterfaces"][0]["untagged_vlan"] = int(match.group("pvid"))
+                s0["untagged_vlan"] = int(match.group("pvid"))
             if conf_interfaces.get(ifname):
                 cfg = conf_interfaces[ifname]
                 for match in self.rx_trunk.finditer(cfg):
-                    if iface["subinterfaces"][0].get("tagged_vlans"):
-                        iface["subinterfaces"][0]["tagged_vlans"].append(
-                            int(match.group("vlan_id"))
-                        )
+                    if s0.get("tagged_vlans"):
+                        s0["tagged_vlans"].append(int(match.group("vlan_id")))
                     else:
-                        iface["subinterfaces"][0]["tagged_vlans"] = [int(match.group("vlan_id"))]
+                        s0["tagged_vlans"] = [int(match.group("vlan_id"))]
             interfaces.append(iface)
 
         return [{"interfaces": interfaces}]

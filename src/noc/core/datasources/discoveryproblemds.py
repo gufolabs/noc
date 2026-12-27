@@ -164,6 +164,8 @@ class DiscoveryProblemDS(BaseDataSource):
         row_num = 0
         pools = [Pool.get_by_id(p) for p in mos.values_list("pool", flat=True).distinct()]
         for p in pools:
+            if p is None:
+                continue
             s = Scheduler("discovery", pool=p.name)
             coll = s.get_collection()
             for discovery in coll.with_options(

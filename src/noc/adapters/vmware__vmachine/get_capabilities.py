@@ -19,6 +19,7 @@ class Script(BaseGetCapabilities[VMWarevMachineProfile], VIMScript):
 
     def execute_platform_cli(self, caps) -> None:
         self.logger.info("Execute Platform")
+        assert self.controller is not None
         vm = self.vim.get_vm_by_id(self.controller.global_id)
         caps |= {
             "VM | vCPU": vm.summary.config.numCpu,

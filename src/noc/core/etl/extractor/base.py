@@ -63,7 +63,9 @@ class BaseExtractor:
     suppress_deduplication_log: bool = False
 
     rx_archive = re.compile(
-        r"^import-\d{{4}}(?:-\d{{2}}){{5}}.jsonl{}$".format(compressor.ext.replace(".", r"\."))
+        r"^import-\d{{4}}(?:-\d{{2}}){{5}}.jsonl{}$".format(
+            (compressor.ext or "").replace(".", r"\.")
+        )
     )
 
     def __init__(self, system: BaseRemoteSystem) -> None:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -92,7 +93,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
 
     def execute_cli(self) -> list[GetInterfaces]:
         slots = self.profile.get_slots_n(self)
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         iface_mac = []
         vlans = []
         if_pvid = {}
@@ -147,7 +148,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
                         untagged = v["vid"]
                     if v["ports"][port_num] == "F" and v["mode"][port_num] == "T":
                         tagged.append(v["vid"])
-                iface = {
+                iface: dict[str, Any] = {
                     "name": ifname,
                     "type": "physical",
                     "admin_status": admin_status,

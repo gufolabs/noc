@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -65,7 +66,7 @@ class Script(BaseGetInterfaces[IskratelMSANProfile]):
     )
 
     def get_switchport_cli(self):
-        result = defaultdict(lambda: {"tagged_vlans": [], "untagged_vlan": None})
+        result: dict[str, Any] = defaultdict(lambda: {"tagged_vlans": [], "untagged_vlan": None})
         for v in self.scripts.get_vlans():
             c = self.cli(f"show vlan {v['vlan_id']}")
             for match in self.rx_vlan1.finditer(c):

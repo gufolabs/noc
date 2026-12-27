@@ -334,7 +334,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
         Get inventory table from "display device" command.
          Detect Slot and Subcard number and inventory type
         """
-        inv = []
+        inv: list[dict[str, Any]] = []
         unit = False
         v = self.cli("display device")
         if "Unit " in v:
@@ -486,7 +486,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
             parse_result = self.parse_elabel(v)
         except self.CLISyntaxError:
             r = self.scripts.get_version()
-            inv = {
+            inv: dict[str, Any] = {
                 "type": "CHASSIS",
                 "number": 0,
                 "vendor": "Huawei",

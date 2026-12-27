@@ -34,8 +34,10 @@ class ConfDB:
 
     def marshall(self, marshaller: str = "tree"):
         mcls = marshaller_loader.get(marshaller)
+        assert mcls is not None
         return mcls.marshall(self.db)
 
     def unmarshall(self, data, marshaller) -> None:
         mcls = marshaller_loader.get(marshaller)
+        assert mcls is not None
         self.db = mcls.unmarshall(data)

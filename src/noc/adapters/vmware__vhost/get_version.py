@@ -16,8 +16,9 @@ class Script(VIMScript):
     cache = True
     interface = IGetVersion
 
-    def execute_controller(self, hid: str):
+    def execute_controller(self, hid: int | None):
         h = self.vim.get_host_by_id(hid)
+        assert self.controller is not None
         return {
             "vendor": "VMWare",
             "platform": str(h.summary.config.product.name),
@@ -25,4 +26,5 @@ class Script(VIMScript):
         }
 
     def execute(self, **kwargs):
+        assert self.controller is not None
         return self.execute_controller(hid=self.controller.global_id)

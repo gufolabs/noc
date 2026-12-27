@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -74,7 +75,7 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
     )
 
     def execute_cli(self) -> list[GetInterfaces]:
-        vrfs = [
+        vrfs: list[dict[str, Any]] = [
             {
                 "forwarding_instance": "default",
                 "type": "table",
@@ -96,7 +97,7 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
         for item in c.split("\n\n"):
             match = self.rx_iface.search(item)
             if match:
-                iface = {
+                iface: dict[str, Any] = {
                     "name": match.group("ifname"),
                     "type": "physical",
                     "admin_status": match.group("admin_state") == "Enabled",
@@ -119,7 +120,7 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
             else:
                 match = self.rx_iface2.search(item)
                 if match:
-                    iface = {
+                    iface: dict[str, Any] = {
                         "name": match.group("ifname"),
                         "admin_status": match.group("admin_state") == "yes",
                         "oper_status": match.group("oper_state") == "yes",
@@ -143,7 +144,8 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
                         iface["subinterfaces"][0]["ipv4_addresses"] = [ip_address]
                     if match.group("ipv6_enable") == "yes":
                         if "enabled_afi" in iface["subinterfaces"][0]:
-                            iface["subinterfaces"][0]["enabled_afi"].append("IPv6")
+                            s0: dict[str, Any] = iface["subinterfaces"][0]
+                            s0["enabled_afi"].append("IPv6")
                         else:
                             iface["subinterfaces"][0]["enabled_afi"] = ["IPv6"]
                     if match.group("vrf"):
@@ -155,7 +157,8 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
                     iface["subinterfaces"][0]["ipv6_addresses"] = []
                     for line in item.splitlines():
                         if is_ipv6_prefix(line.strip()):
-                            iface["subinterfaces"][0]["ipv6_addresses"].append(line.strip())
+                            s0: dict[str, Any] = iface["subinterfaces"][0]
+                            s0["ipv6_addresses"].append(line.strip())
                 match = self.rx_iface4.search(item)
                 if match:
                     iface["subinterfaces"][0]["mtu"] = match.group("mtu")
@@ -185,7 +188,7 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
 
         c = self.cli("show ip interface")
         for match in self.rx_ip.finditer(c):
-            iface = {
+            iface: dict[str, Any] = {
                 "name": match.group("ifname"),
                 "type": "SVI",
                 "admin_status": match.group("admin_state") == "Enabled",

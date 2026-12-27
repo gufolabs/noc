@@ -85,7 +85,9 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
 
     def get_switchport(self) -> defaultdict[int, _GenericPortVlans]:
         # noc::interface::bridge_mode:: access/trunk/hybrid
-        result = defaultdict(lambda: {"tagged_vlans": [], "untagged_vlan": None})
+        result: defaultdict[int, dict[str, Any]] = defaultdict(
+            lambda: {"tagged_vlans": [], "untagged_vlan": None}
+        )
         pid_ifindex_mappings = self.get_bridge_ifindex_mappings()
         self.logger.debug("PID <-> ifindex mappings: %s", pid_ifindex_mappings)
         pvid_oid, tagged_oid = self.get_port_vlan_oids()

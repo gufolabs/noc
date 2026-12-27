@@ -5,7 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import IGetInterfaces
 
@@ -16,9 +18,10 @@ class Script(VIMScript):
     name = "VMWare.vMachine.get_interfaces"
     interface = IGetInterfaces
 
-    def execute_controller(self, hid: str):
+    def execute_controller(self, hid: int | None):
         vm = self.vim.get_vm_by_id(hid)
-        interfaces = {}
+        assert self.controller is not None
+        interfaces: dict[str, Any] = {}
         networks = {}
         for n in vm.network:
             if n._moId.startswith("network"):
@@ -71,4 +74,5 @@ class Script(VIMScript):
         return [{"forwarding_instance": "default", "interfaces": list(interfaces.values())}]
 
     def execute(self, **kwargs):
+        assert self.controller is not None
         return self.execute_controller(hid=self.controller.global_id)

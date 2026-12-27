@@ -254,11 +254,11 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
 
         for iface in ifaces[1:]:
             parent_iface = ""
-            my_dict = {}
+            my_dict: dict[str, Any] = {}
             if iftypeGroup in iface:
                 match_obj = self.re_int_desc_group.search(iface)
                 if match_obj:
-                    my_dict = match_obj.groupdict()
+                    my_dict: dict[str, Any] = match_obj.groupdict()
                     if "mac" in my_dict and not my_dict["mac"]:
                         my_dict.pop("mac")
                     if my_dict["name"].startswith("Vlan"):
@@ -270,10 +270,10 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                 match_obj = self.ensure_search(self.re_int_desc_subs, iface)
                 if "mac" in my_dict and not my_dict["mac"]:
                     my_dict.pop("mac")
-                my_dict = match_obj.groupdict()
+                my_dict: dict[str, Any] = match_obj.groupdict()
                 my_dict["subinterfaces"] = [{}]
                 my_dict["type"] = "loopback"
-                my_sub = {
+                my_sub: dict[str, Any] = {
                     "oper_status": my_dict["oper_status"],
                     "admin_status": my_dict["admin_status"],
                     "name": my_dict["name"],
@@ -290,7 +290,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                 my_dict["subinterfaces"][0].update(my_sub)
             elif iftypeRed in iface:
                 match_obj = self.ensure_search(self.re_int_desc_vprn, iface)
-                my_dict = match_obj.groupdict()
+                my_dict: dict[str, Any] = match_obj.groupdict()
                 if "subinterfaces" in my_dict:
                     my_dict["subinterfaces"] = [
                         {"name": my_dict["subinterfaces"], "type": "tunnel"}
@@ -299,7 +299,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
             elif iftypeNetwork in iface or iftypeVPRN in iface or iftypeIES in iface:
                 match_obj = self.re_int_desc_vprn.search(iface)
                 if match_obj:
-                    my_dict = match_obj.groupdict()
+                    my_dict: dict[str, Any] = match_obj.groupdict()
                     if "mac" in my_dict and not my_dict["mac"]:
                         my_dict.pop("mac")
                     if "subinterfaces" in my_dict:
@@ -340,7 +340,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
                 if not isinstance(my_dict["subinterfaces"], (list, dict)):
                     my_dict["subinterfaces"] = [my_dict["subinterfaces"]]
                 if len(my_dict["subinterfaces"]) == 1:
-                    my_sub = {
+                    my_sub: dict[str, Any] = {
                         "oper_status": my_dict["oper_status"],
                         "admin_status": my_dict["admin_status"],
                         "protocols": my_dict["protocols"],
@@ -511,7 +511,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
             if match:
                 port_detail = self.cli(f"show port {match.group('name')} detail")
                 match_detail = self.ensure_search(self.re_port_detail_info, port_detail)
-                my_dict = match.groupdict()
+                my_dict: dict[str, Any] = match.groupdict()
                 my_dict.update(match_detail.groupdict())
                 if "aggregated_interface" in my_dict:
                     if is_int(my_dict["aggregated_interface"]):
@@ -532,7 +532,7 @@ class Script(BaseGetInterfaces[AlcatelTIMOSProfile]):
         for lag in lags[1:]:
             match = self.re_lag_detail.search(lag)
             if match:
-                my_dict = match.groupdict()
+                my_dict: dict[str, Any] = match.groupdict()
                 my_dict["type"] = "aggregated"
                 if my_dict["name"]:
                     my_dict["name"] = "-".join(["lag", my_dict["name"]])

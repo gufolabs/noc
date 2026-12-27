@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -200,7 +201,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
         v = self.cli("show lldp local config")
         lldp_ifaces_raw = self.rx_lldp_iscom2624g.findall(v)
         lldp_ifaces.extend(self.profile.convert_interface_name(iface) for iface in lldp_ifaces_raw)
-        ifaces = []
+        ifaces: list[dict[str, Any]] = []
         v = self.cli("show interface")
         for iface in v.split("\n\n"):
             if not iface:
@@ -259,11 +260,11 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
                 sub["vlan_ids"] = [int(ifunit)]
             i["subinterfaces"] = [sub]
             ifaces.append(i)
-        return [{"interfaces": ifaces}]
+        return [cast("GetInterfaces", {"interfaces": ifaces})]
 
     def execute_iscom2924g(self):
         lldp_ifaces = self.get_lldp_config()
-        interfaces = {}
+        interfaces: dict[int | str, Any] = {}
         try:
             v = self.cli("show interface port-list 1-28 description")
         except self.CLISyntaxError as e:
@@ -337,7 +338,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
         if self.is_iscom2924g:
             return self.execute_iscom2924g()
         lldp_ifaces = self.get_lldp_config()
-        interfaces = {}
+        interfaces: dict[int | str, Any] = {}
         if not self.is_rotek and not self.is_gazelle:
             v = self.cli("show interface port description")
             for line in v.splitlines()[2:-1]:

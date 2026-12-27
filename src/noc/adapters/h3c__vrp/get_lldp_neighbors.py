@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -34,7 +35,7 @@ class Script(BaseGetLLDPNeighbors[H3CVRPProfile]):
             # No lldp on 3.02 and older
             raise self.NotSupportedError
         r = []
-        i = {}
+        i: dict[str, Any] = {}
         try:
             lldp = self.cli("display lldp neighbor")
         except self.CLISyntaxError as e:

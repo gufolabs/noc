@@ -7,9 +7,13 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
-from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
+from noc.core.adapters.get_interfaces import (
+    BaseGetInterfaces,
+    GetInterfaces,
+)
 from noc.core.ip import IPv4
 from noc.core.validators import is_int
 
@@ -32,7 +36,7 @@ class Script(BaseGetInterfaces[_3ComSuperStack3Profile]):
     )
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         ports = []
         gstp = bool("Network | STP" in self.scripts.get_capabilities())
         v = self.profile.get_hardware(self)
@@ -43,7 +47,7 @@ class Script(BaseGetInterfaces[_3ComSuperStack3Profile]):
             for match in self.rx_port.finditer(v)
         )
         for p in ports:
-            i = {
+            i: dict[str, Any] = {
                 "name": p["name"],
                 "type": "physical",
                 "oper_status": p["status"],
@@ -59,17 +63,18 @@ class Script(BaseGetInterfaces[_3ComSuperStack3Profile]):
                 i["enabled_protocols"].append("LACP")
             for match in self.rx_vlan.finditer(v):
                 vlan_id = int(match.group("vlan_id"))
+                sub: dict[str, Any] = i["subinterfaces"][0]
                 if match.group("mode") == "Untagged":
-                    i["subinterfaces"][0]["untagged_vlan"] = vlan_id
-                elif "tagged_vlans" in i["subinterfaces"][0]:
-                    i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                    sub["untagged_vlan"] = vlan_id
+                elif "tagged_vlans" in sub:
+                    sub["tagged_vlans"].append(vlan_id)
                 else:
-                    i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
+                    sub["tagged_vlans"] = [vlan_id]
             interfaces.append(i)
         v = self.cli("protocol ip interface summary all")
         for match in self.rx_ipif.finditer(v):
             status = bool(match.group("status") == "Up")
-            i = {
+            i: dict[str, Any] = {
                 "name": match.group("name"),
                 "type": "SVI",
                 "admin_status": status,
@@ -99,4 +104,4 @@ class Script(BaseGetInterfaces[_3ComSuperStack3Profile]):
             ip_address = f"{addr}/{IPv4.netmask_to_len(mask)}"
             i["subinterfaces"][0]["ipv4_addresses"] = [ip_address]
             interfaces.append(i)
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

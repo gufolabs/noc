@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -52,7 +53,7 @@ class Script(BaseGetInterfaces[EltexESRProfile]):
         for line in parse_table(c):
             if is_ipv6(line[0]):
                 ipv6_addresses[line[1]] = line[0]
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         c = self.cli("show interfaces status", cached=True)
         # ESR-12V ver.1.0.9 produce random empty lines
         c = "\n".join(s for s in c.split("\n") if s)

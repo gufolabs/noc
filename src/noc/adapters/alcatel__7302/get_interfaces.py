@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from itertools import chain
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -183,7 +184,7 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
                 tagged_vlans[ifname] = [match.group("vlan_id")]
         boards_status = self.get_boards_status_cli()
         self.logger.debug("Boards status: %s", boards_status)
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         uplink_found = False
         v = self.cli("show interface port detail")
         for p in v.split("----\nport\n----"):
@@ -351,9 +352,9 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
         return r
 
     def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
-        ifaces = {}  # For interfaces
+        ifaces: dict[int | str, dict[str, Any]] = {}  # For interfaces
         subifaces = defaultdict(list)  # For subinterfaces like Fa 0/1.XXX
-        ethernet = {}
+        ethernet: dict[int, dict[str, Any]] = {}
         switchports = self.get_switchport()
         portchannels = self.get_portchannels()  # portchannel map
         boards_status = self.get_boards_status()
@@ -470,7 +471,7 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
         for ifindex, iface in ifaces.items():
             if ifindex in data:
                 iface.update(data[ifindex])
-            port_id = self.get_port_id(ifindex)
+            port_id = self.get_port_id(int(ifindex))
             if port_id in subifaces:
                 iface["subinterfaces"] += subifaces[port_id]
             interfaces[iface["name"]] = iface
@@ -478,7 +479,7 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
             # Ethernet ports
             if ifindex in data:
                 iface.update(data[ifindex])
-            port_id = self.get_port_id(ifindex)
+            port_id = self.get_port_id(int(ifindex))
             if port_id in subifaces:
                 iface["subinterfaces"] += subifaces[port_id]
             if ifindex in ips:

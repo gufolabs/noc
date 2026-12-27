@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -51,7 +52,7 @@ class Script(BaseGetLLDPNeighbors[CiscoIOSProfile]):
     rx_descr = re.compile(r"^Port Description:\s*(?P<descr>.+)$", re.MULTILINE)
 
     def execute_cli(self) -> list[GetLLDPNeighbors]:
-        r = []
+        r: list[dict[str, Any]] = []
         v = self.cli("show lldp neighbors")
         v = self.rx_summary_split.split(v)[1]
         lldp_interfaces = []

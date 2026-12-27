@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -34,7 +35,7 @@ class Script(BaseGetInterfaces[EricssonMINILINKProfile]):
         v = self.cli_clean("show interface")
         for p in self.rx_port.finditer(v):
             match = self.ensure_search(self.rx_iface, p.group("port"))
-            i = {
+            i: dict[str, Any] = {
                 "name": match.group("ifname"),
                 "type": self.profile.INTERFACE_TYPES.get(match.group("hw")),
                 "admin_status": "RUNNING" in match.group("flags"),
@@ -68,6 +69,7 @@ class Script(BaseGetInterfaces[EricssonMINILINKProfile]):
                     i["subinterfaces"][0]["enabled_afi"].append("IPv4")
                 if "ipv4_addresses" not in i["subinterfaces"][0]:
                     i["subinterfaces"][0]["ipv4_addresses"] = []
-                i["subinterfaces"][0]["ipv4_addresses"].append(match.group("ip_address"))
+                s0: dict[str, Any] = i["subinterfaces"][0]
+                s0["ipv4_addresses"].append(match.group("ip_address"))
             interfaces.append(i)
         return [{"interfaces": interfaces}]

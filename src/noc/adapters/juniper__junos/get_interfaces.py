@@ -8,6 +8,7 @@
 # Python modules
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -82,7 +83,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSProfile]):
         tagged = {}
         l3_ids = {}
         vlans_requested = False
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         ifaces = []
 
         v = self.cli("show interfaces media | match interface:")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -59,7 +60,7 @@ class Script(BaseGetSwitchport[EltexMESProfile]):
                     interface_status.update({name: v[3]})
 
         # Make a list of tags for each interface or portchannel
-        port_vlans = {}
+        port_vlans: dict[str, Any] = {}
         for v in self.snmp.get_tables(
             ["1.3.6.1.2.1.17.7.1.4.3.1.2", "1.3.6.1.2.1.17.7.1.4.3.1.4"], bulk=True
         ):
@@ -165,7 +166,7 @@ class Script(BaseGetSwitchport[EltexMESProfile]):
         for s in self.scripts.get_interface_status():
             interface_status[s["interface"]] = s["status"]
 
-        port_vlans = {}
+        port_vlans: dict[str, Any] = {}
         port_channels = portchannels
         for interface in interface_status:
             if interface in portchannel_members:

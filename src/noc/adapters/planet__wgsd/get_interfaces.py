@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -148,7 +149,7 @@ class Script(BaseGetInterfaces[PlanetWGSDProfile]):
                 sub["mtu"] = mtu
             if mac:
                 sub["mac"] = mac
-            iface = {
+            iface: dict[str, Any] = {
                 "type": self.profile.get_interface_type(name),
                 "name": name,
                 "admin_status": a_stat,
@@ -177,7 +178,8 @@ class Script(BaseGetInterfaces[PlanetWGSDProfile]):
                 iface["aggregated_interface"] = ai
                 if is_lacp:
                     iface["enabled_protocols"].append("LACP")
-            iface["subinterfaces"][0]["enabled_afi"].append("BRIDGE")
+            s0: dict[str, Any] = iface["subinterfaces"][0]
+            s0["enabled_afi"].append("BRIDGE")
             # Vlans
             cmd = self.cli(f"show interfaces switchport ethernet {name}")
             rcmd = cmd.split("\n\n")
@@ -241,7 +243,7 @@ class Script(BaseGetInterfaces[PlanetWGSDProfile]):
                 o_stat = match.group("oper_status").lower() == "up"
             else:
                 o_stat = True
-            iface = {
+            iface: dict[str, Any] = {
                 "name": ifname,
                 "type": typ,
                 "admin_status": a_stat,

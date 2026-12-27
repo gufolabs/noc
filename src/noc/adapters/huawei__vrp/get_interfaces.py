@@ -9,7 +9,7 @@
 import re
 from collections import defaultdict
 from itertools import chain, compress
-from typing import TypedDict
+from typing import Any, TypedDict
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -378,7 +378,7 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                 continue
             ip = match.group("ip")
             ipv4_interfaces[c_iface].append(ip)
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         # Get OSPF interfaces
         ospfs = self.get_ospfint()
         # Get NDP interfaces

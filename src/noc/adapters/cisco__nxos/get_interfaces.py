@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from io import StringIO
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -194,7 +195,7 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
             ip = f"{match.group('address')}/{match.group('mask')}"
             ipv6_interfaces[c_iface].append(ip)
 
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
 
         # Get interfaces SNMP ifIndex
         ifindex = self.get_ifindex()
@@ -202,8 +203,8 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
         try:
             v = self.cli("show interface | xml | no-more")
             nsmap = {}
-            results = []
-            row = []
+            results: list[dict[str, Any]] = []
+            row: dict[str, Any] | None = None
             for event, elem in ET.iterparse(StringIO(v), events=("end", "start-ns")):
                 if event == "start-ns":
                     ns, url = elem
@@ -213,9 +214,11 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
                         full_ifname = elem.text.strip()
                         if full_ifname[:2] in ["Vi", "Di", "GM", "CP", "Nv", "Do", "Nu", "fc"]:
                             continue
-                        results.append(row)
+                        if row is not None:
+                            results.append(row)
                         row = {"name": full_ifname, "enabled_afi": [], "enabled_protocols": []}
                     if full_ifname.startswith("Vlan"):
+                        assert row is not None
                         if elem.tag == self.fixtag("", "svi_line_proto", nsmap):
                             row["oper_status"] = elem.text.strip()
                         elif elem.tag == self.fixtag("", "svi_admin_state", nsmap):
@@ -228,16 +231,22 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
                             row["ip_addr"] = elem.text
                         continue
                     if elem.tag == self.fixtag("", "state", nsmap):
+                        assert row is not None
                         row["oper_status"] = elem.text.strip()
                     elif elem.tag == self.fixtag("", "state_rsn_desc", nsmap):
+                        assert row is not None
                         row["reason"] = elem.text
                     elif elem.tag == self.fixtag("", "desc", nsmap):
+                        assert row is not None
                         row["description"] = elem.text
                     elif elem.tag == self.fixtag("", "eth_hw_addr", nsmap):
+                        assert row is not None
                         row["mac"] = elem.text.strip()
                     elif elem.tag == self.fixtag("", "eth_encap_vlan", nsmap):
+                        assert row is not None
                         row["vlan_ids"] = elem.text
                     elif elem.tag == self.fixtag("", "eth_ip_addr", nsmap):
+                        assert row is not None
                         row["ip_addr"] = elem.text
 
             for ifdata in results:
@@ -454,7 +463,9 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
                         interfaces[-1]["subinterfaces"] = [sub]
 
         # Process VRFs
-        vrfs = {"default": {"forwarding_instance": "default", "type": "ip", "interfaces": []}}
+        vrfs: dict[str, Any] = {
+            "default": {"forwarding_instance": "default", "type": "ip", "interfaces": []}
+        }
         imap = {}  # interface -> VRF
         r = self.scripts.get_mpls_vpn()
         for v in r:

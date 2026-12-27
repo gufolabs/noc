@@ -14,6 +14,8 @@ Copy of `mongoengine-stubs` from `mongo-types` (0.15.1) with local patches:
 - `document.pyi`: nested `Document.MultipleObjectsReturned` added, mirroring
   the per-model exception classes created by `TopLevelDocumentMetaclass`
   for every concrete document.
+- `document.pyi`: `Document.clean(**kwargs)` added; the validation hook
+  exists at runtime but is missing from the upstream stubs.
 - `document.pyi`: `Document._meta` and `EmbeddedDocument._meta` typed as
   `Any` instead of the upstream `_UnderMetaDict` TypedDict. At runtime
   `_meta` is a `MetaDict` (a `dict` subclass with dynamic attributes),

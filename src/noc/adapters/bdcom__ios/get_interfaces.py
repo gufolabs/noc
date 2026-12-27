@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -48,7 +49,7 @@ class Script(BaseGetInterfaces[BDCOMIOSProfile]):
     }
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         c = self.cli("show interface")
         for match in self.rx_iface.finditer(c):
             iface = {
@@ -103,8 +104,9 @@ class Script(BaseGetInterfaces[BDCOMIOSProfile]):
                 for i in interfaces:
                     if p == i["name"]:
                         if "tagged_vlans" in i["subinterfaces"][0]:
-                            i["subinterfaces"][0]["tagged_vlans"].append(vlan_id)
+                            s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
+                            s0["tagged_vlans"].append(vlan_id)
                         else:
                             i["subinterfaces"][0]["tagged_vlans"] = [vlan_id]
                         break
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

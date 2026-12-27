@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -184,7 +185,7 @@ class Script(BaseGetLLDPNeighbors[JuniperJUNOSProfile]):
                         iface_found = True
                         break
                 if not iface_found:
-                    i = {"local_interface": local_if, "neighbors": [n]}
+                    i: dict[str, Any] = {"local_interface": local_if, "neighbors": [n]}
                     if local_if in local_port_ids:
                         i["local_interface_id"] = local_port_ids[local_if]
                     r.append(i)

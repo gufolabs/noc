@@ -63,6 +63,7 @@ class ArchivingExtractor(BaseExtractor):
         Returns:
             Result of generator yielding archived collection names.
         """
+        assert self._archive_db is not None
         for c in self._archive_db.list_collection_names():
             if not c.startswith(self.archive_collection_prefix):
                 continue
@@ -74,6 +75,7 @@ class ArchivingExtractor(BaseExtractor):
         Returns:
             Result of calculate meta information about archived collection.
         """
+        assert self._archive_db is not None
         coll = self._archive_db.get_collection(collection_name)
         start_document = coll.find_one(
             sort=([("clear_timestamp", pymongo.ASCENDING)]), projection={"clear_timestamp": 1}
@@ -90,6 +92,7 @@ class ArchivingExtractor(BaseExtractor):
 
     def fill_meta(self) -> None:
         for collection_name in self.iter_archived_collections():
+            assert self._archive_db is not None
             coll = self._archive_db.get_collection(collection_name)
             meta_doc = coll.find_one({"type": "metadata"})
             if not meta_doc:

@@ -129,6 +129,8 @@ class MovedMACsDS(BaseDataSource):
         *args,
         **kwargs,
     ) -> AsyncIterable[tuple[str, str]]:
+        assert start is not None
+        assert end is not None
         end = end + dt.timedelta(days=1)
         if interface_profile:
             iface_filter = (

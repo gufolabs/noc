@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -38,14 +39,14 @@ class Script(BaseGetInterfaces[IskratelMBANProfile]):
     )
 
     def execute(self) -> list[GetInterfaces]:
-        interfaces = []
+        interfaces: list[dict[str, Any]] = []
         v = self.cli("show interface")
         iface_procc = set()
         sub_map = {}
         for match in self.rx_port.finditer(v):
             ifname = match.group("port")
             if ifname not in iface_procc:
-                i = {
+                i: dict[str, Any] = {
                     "name": ifname,
                     "type": "physical",
                     "admin_status": match.group("admin_status") == "Yes",
@@ -127,4 +128,4 @@ class Script(BaseGetInterfaces[IskratelMBANProfile]):
                     sub_map[ifname]["untagged"] = match.group("vlan_id")
                 else:
                     sub_map[ifname]["vlan_ids"] = [match.group("vlan_id")]
-        return [{"interfaces": interfaces}]
+        return [cast("GetInterfaces", {"interfaces": interfaces})]

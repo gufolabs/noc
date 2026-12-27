@@ -24,7 +24,7 @@ from noc.core.etl.models.resourcegroup import ResourceGroup
 from noc.core.etl.models.typing import ETLMapping, MappingItem, RemoteReference
 from noc.core.etl.remotesystem.base import BaseRemoteSystem
 from noc.core.fm.event import EventSeverity
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.text import alnum_key
 from noc.core.validators import is_fqdn, is_ipv4
 
@@ -196,10 +196,12 @@ class VCenterManagedObjectExtractor(VCenterExtractor):
         """Parse VM Management Address"""
         if not obj.guest or not obj.guest.ipAddress:
             return None
+        ip = IP.prefix(obj.guest.ipAddress)
         if (
             not obj.guest.ipAddress.startswith("10.0.0.")
             and is_ipv4(obj.guest.ipAddress)
-            and not IP.prefix(obj.guest.ipAddress).is_link_local
+            and isinstance(ip, IPv4)
+            and not ip.is_link_local
         ):
             return obj.guest.ipAddress
         addresses = []
@@ -207,7 +209,10 @@ class VCenterManagedObjectExtractor(VCenterExtractor):
             addresses.extend(
                 a
                 for a in net.ipAddress
-                if is_ipv4(a) and not a.startswith("10.0.0.") and not IP.prefix(a).is_link_local
+                if (ip := IP.prefix(a))
+                and isinstance(ip, IPv4)
+                and not a.startswith("10.0.0.")
+                and not ip.is_link_local
             )
         return addresses[0] if addresses else None
 

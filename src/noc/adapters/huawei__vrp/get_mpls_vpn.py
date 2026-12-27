@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -124,7 +125,7 @@ class Script(BaseGetMPLSVPN[HuaweiVRPProfile]):
         return r
 
     def execute_cli(self, **kwargs) -> list[GetMPLSVPNItem]:
-        vpns = []
+        vpns: list[dict[str, Any]] = []
         if self.capabilities.get("Network | LDP"):
             vpns += self.get_mpls_vpn()
         try:

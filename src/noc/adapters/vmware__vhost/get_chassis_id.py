@@ -17,8 +17,9 @@ class Script(VIMScript):
     cache = True
     interface = IGetChassisID
 
-    def execute_controller(self, hid: str):
+    def execute_controller(self, hid: int | None):
         h = self.vim.get_host_by_id(hid)
+        assert self.controller is not None
         r = []
         for v_nic in h.config.network.vnic:
             if not v_nic.spec.mac:
@@ -27,4 +28,5 @@ class Script(VIMScript):
         return r
 
     def execute(self, **kwargs):
+        assert self.controller is not None
         return self.execute_controller(hid=self.controller.global_id)

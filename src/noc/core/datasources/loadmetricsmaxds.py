@@ -177,6 +177,9 @@ class LoadMetricsMaxDS(BaseDataSource):
         *args,
         **kwargs,
     ) -> AsyncIterable[tuple[str, str]]:
+        assert start is not None
+        assert end is not None
+
         def str_to_float(str):
             return float(f"{float(str):.3f}")
 

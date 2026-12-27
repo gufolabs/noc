@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 
@@ -20,7 +23,7 @@ class Script(BaseGetLLDPNeighbors[VyattaVyattaProfile]):
 
     def execute(self) -> list[GetLLDPNeighbors]:
         r = []
-        i = {}
+        i: dict[str, Any] = {}
         # @todo: Check LLDP is not enabled
         try:
             v = self.cli("show lldp neighbors detail")

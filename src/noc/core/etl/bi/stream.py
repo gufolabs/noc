@@ -36,6 +36,7 @@ class Stream:
 
     def __del__(self) -> None:
         if self.out:
+            assert self.out_path is not None
             self.out_path.unlink()
 
     def push(self, date=None, **kwargs) -> None:

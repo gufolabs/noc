@@ -5,7 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC Modules
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import IGetInterfaces
 from noc.core.ip import IPv4
@@ -17,10 +19,11 @@ class Script(VIMScript):
     name = "VMWare.vHost.get_interfaces"
     interface = IGetInterfaces
 
-    def execute_controller(self, hid: str):
+    def execute_controller(self, hid: int | None):
         h = self.vim.get_host_by_id(hid)
+        assert self.controller is not None
         networks = {}
-        fis = {"default": {"forwarding_instance": "default", "interfaces": []}}
+        fis: dict[str, Any] = {"default": {"forwarding_instance": "default", "interfaces": []}}
         for n in h.network:
             if n._moId.startswith("network"):
                 # Local Network
@@ -41,7 +44,7 @@ class Script(VIMScript):
         uplinks = {}
         fis_nic = {}
         lags = {}
-        interfaces = {}
+        interfaces: dict[str, Any] = {}
         # h.config.network.vswitch
         for nic in h.config.network.pnic:
             iface = {
@@ -178,4 +181,5 @@ class Script(VIMScript):
         return list(fis.values())
 
     def execute(self, **kwargs):
+        assert self.controller is not None
         return self.execute_controller(hid=self.controller.global_id)
