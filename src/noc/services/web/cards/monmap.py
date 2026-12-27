@@ -218,7 +218,9 @@ class MonMapCard(BaseCard):
         # from noc.models.object import Object
         # If None - all objects
         """
-        root = Object.get_by_id(root_id)
+        root = Object.get_by_id(root_id) if root_id else None
+        if root is None:
+            return set()
         coll = Object._get_collection().with_options(
             read_preference=ReadPreference.SECONDARY_PREFERRED
         )

@@ -443,9 +443,10 @@ class AlarmApplication(ExtApplication):
         d["fav_status"] = str(alarm.id) in self.get_favorite_items(user)
         # Explanations
         d["body"] = alarm.body
-        d["symptoms"] = alarm.alarm_class.symptoms
-        d["probable_causes"] = alarm.alarm_class.probable_causes
-        d["recommended_actions"] = alarm.alarm_class.recommended_actions
+        ac = alarm.alarm_class
+        d["symptoms"] = ac.symptoms if ac else []
+        d["probable_causes"] = ac.probable_causes if ac else []
+        d["recommended_actions"] = ac.recommended_actions if ac else []
         d["vars"] = sorted(alarm.vars.items())
         d["status"] = alarm.status
         d["status__label"] = {"A": "Active", "C": "Cleared"}[alarm.status]
@@ -460,7 +461,9 @@ class AlarmApplication(ExtApplication):
                 "segment": mo.segment.name,
                 "segment_id": str(mo.segment.id),
                 "segment_path": " | ".join(
-                    NetworkSegment.get_by_id(p).name for p in NetworkSegment.get_path(mo.segment)
+                    ns.name
+                    for p in NetworkSegment.get_path(mo.segment)
+                    if (ns := NetworkSegment.get_by_id(p)) is not None
                 ),
                 "tags": mo.labels,
             }
@@ -550,7 +553,7 @@ class AlarmApplication(ExtApplication):
                 )
         # Apply plugins
         plugins = []
-        acp = alarm.alarm_class.plugins or []
+        acp = (alarm.alarm_class.plugins if alarm.alarm_class else None) or []
         acp.append(self.diagnostic_plugin)
         for p in acp:
             if p.name in self.plugins:
@@ -603,8 +606,8 @@ class AlarmApplication(ExtApplication):
                     c = {
                         "id": str(a.id),
                         "subject": a.subject,
-                        "alarm_class": str(a.alarm_class.id),
-                        "alarm_class__label": a.alarm_class.name,
+                        "alarm_class": str(a.alarm_class.id) if a.alarm_class else "",
+                        "alarm_class__label": a.alarm_class.name if a.alarm_class else "",
                         "managed_object": a.managed_object.id if a.managed_object else None,
                         "managed_object__label": (
                             a.managed_object.name if a.managed_object else None
@@ -736,7 +739,7 @@ class AlarmApplication(ExtApplication):
     )
     def api_clear(self, request: HttpRequest, id, msg: str = ""):
         alarm = get_alarm(id)
-        if not alarm.alarm_class.user_clearable:
+        if alarm.alarm_class is None or not alarm.alarm_class.user_clearable:
             return {"status": False, "error": "Deny clear alarm by user"}
         if alarm.status == "A":
             # Send clear signal to the correlator
@@ -757,7 +760,11 @@ class AlarmApplication(ExtApplication):
         failed = 0
         for alarm_id in alarms:
             alarm = get_alarm(alarm_id)
-            if not alarm.alarm_class.user_clearable or alarm.status != "A":
+            if (
+                alarm.alarm_class is None
+                or not alarm.alarm_class.user_clearable
+                or alarm.status != "A"
+            ):
                 failed += 1
                 continue
             alarm.register_clear(msg, user=request.user)

@@ -98,9 +98,10 @@ def close_maintenance(maintenance_id) -> None:
     if not tts:
         logger.error("[%s] TT system '%s' is not found", maintenance_id, tts_name)
         return
+    mo = m.escalate_managed_object
     with TTSystemCtx(
         tt_system=tts,
-        queue=m.escalate_managed_object.tt_queue or 1,
+        queue=(mo.tt_queue if mo is not None else None) or 1,
         reason="0",
         login="correlator",
         timestamp=m.start,

@@ -27,6 +27,8 @@ def fix() -> None:
                 continue
 
             mo = ManagedObject.get_by_id(mo_id)
+            if mo is None:
+                continue
             if not (mo.get_status() and mo.object_profile.enable_ping and mo.is_managed):
                 continue
             keys.append(mo_id)

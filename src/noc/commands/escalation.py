@@ -76,11 +76,15 @@ class Command(BaseCommand):
         for a_id in close_alarms:
             alarm = get_alarm(a_id)
             if alarm and alarm.status == "A" and alarm.escalation_tt:
+                mo = alarm.managed_object
+                if mo is None:
+                    self.print(f"ERROR: Alarm {alarm.id} has no managed object. Skipping")
+                    continue
                 self.print(f"Sending TT close for alarm {alarm.id} to escalator")
                 call_later(
                     "noc.services.escalator.escalation.notify_close",
                     scheduler="escalator",
-                    pool=alarm.managed_object.escalator_shard,
+                    pool=mo.escalator_shard,
                     alarm_id=alarm.id,
                     tt_id=alarm.escalation_tt,
                     subject="Closed",

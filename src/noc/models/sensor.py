@@ -281,6 +281,8 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
             metrics: list[MetricItem] = []
             for mt_name in ["Sensor | Value", "Sensor | Status"]:
                 mt = MetricType.get_by_name(mt_name)
+                if mt is None:
+                    continue
                 mi = MetricItem(
                     name=mt_name,
                     field_name=mt.field_name,

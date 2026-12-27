@@ -119,7 +119,7 @@ class CommutationPlugin(InvPlugin):
             node.external = True
             nodes[node.object_id] = node
             parent = None
-            if obj.parent_connection:
+            if obj.parent_connection and obj.parent is not None:
                 # Add parent
                 parent = nodes.get(str(obj.parent.id))
                 if not parent:

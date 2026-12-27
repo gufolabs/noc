@@ -322,7 +322,10 @@ class Command(BaseCommand):
     ) -> None:
         conditions = {}
         if alarm_class:
-            conditions["alarm_class"] = AlarmClass.get_by_name(alarm_class).id
+            ac = AlarmClass.get_by_name(alarm_class)
+            if ac is None:
+                self.die(f"Alarm class {alarm_class} not found")
+            conditions["alarm_class"] = ac.id
         if before:
             conditions["timestamp"] = {"$lte": dt.datetime.strptime(before, "%Y-%m-%d")}
         elif before_days:

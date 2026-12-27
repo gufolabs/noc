@@ -776,6 +776,8 @@ class InvApplication(ExtApplication):
             result = []
             for oid in o.get_path():
                 obj = Object.get_by_id(oid)
+                if obj is None:
+                    continue
                 connection = obj.connections[0] if obj.connections else None
                 result.append(
                     {

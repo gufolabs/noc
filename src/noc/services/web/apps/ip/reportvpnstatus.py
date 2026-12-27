@@ -29,7 +29,7 @@ class ReportVPNStatusApplication(SimpleReport):
                 ]
                 si = sorted(si)
                 if si:
-                    d.append([fi.managed_object.name, ", ".join(si)])
+                    d.append([fi.managed_object.name if fi.managed_object else "", ", ".join(si)])
             if d:
                 data.append(SectionRow(name=f"VRF {vrf.name}, RD: {vrf.rd} [{vrf.state.name}]"))
                 data += d

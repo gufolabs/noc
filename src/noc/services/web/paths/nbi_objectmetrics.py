@@ -193,6 +193,8 @@ class ObjectMetricsAPI(NBIAPI):
             mo_bi_id = id_to_bi[mc.object]
             for mn in mc.metric_types:
                 mt = MetricType.get_by_name(mn)
+                if mt is None:
+                    raise HTTPException(status_code=404, detail=f"MetricType {mn} not found")
                 table = mt.scope.table_name
                 field = mt.field_name
                 if table == S_INTERFACE:

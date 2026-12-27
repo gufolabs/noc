@@ -109,16 +109,19 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     effective_labels = ListField(StringField())
 
     def __str__(self) -> str:
-        return f"{self.managed_object.name} {self.name}"
+        return f"{self.managed_object.name} {self.name}" if self.managed_object else str(self.name)
 
     @property
     def allow_subinterface_metrics(self):
         return self.profile.subinterface_apply_policy != "D" and self.profile.metrics
 
     def iter_changed_datastream(self, changed_fields=None) -> Iterator[tuple[str, int]]:
-        if config.datastream.enable_managedobject:
+        changed_fields = changed_fields or set()
+        if config.datastream.enable_managedobject and self.managed_object is not None:
             yield "managedobject", self.managed_object.id
-        if "ipv4_addresses" in changed_fields or "id" in changed_fields:
+        if ("ipv4_addresses" in changed_fields or "id" in changed_fields) and (
+            self.managed_object is not None
+        ):
             yield "cfgtarget", self.managed_object.id
 
     def on_delete(self) -> None:
@@ -134,7 +137,7 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     def effective_vlan_domain(self):
         if self.l2_domain:
             return self.l2_domain
-        return self.managed_object.l2_domain
+        return self.managed_object.l2_domain if self.managed_object else None
 
     def get_profile(self):
         if self.profile:
@@ -155,7 +158,8 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
             yield Label.get_effective_prefixfilter_labels(
                 "subinterface_ipv4_addresses", instance.ipv4_addresses
             )
-        l2_domain = instance.managed_object.get_effective_l2_domain()
+        mo = instance.managed_object
+        l2_domain = mo.get_effective_l2_domain() if mo is not None else None
         if instance.untagged_vlan and l2_domain:
             vlan = VLAN.get_by_vlan_num(l2_domain.id, instance.untagged_vlan)
             if vlan and vlan.vlan_role_label:

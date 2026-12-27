@@ -122,6 +122,8 @@ class MetricsCheck(DiscoveryCheck):
         data = {}
         for rr in result:
             mt = MetricType.get_by_name(rr["metric"])
+            if mt is None:
+                continue
             scope_name = mt.scope.table_name
             m_id = (scope_name, tuple(rr.get("labels", [])))
             if m_id not in data:

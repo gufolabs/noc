@@ -644,6 +644,8 @@ class MapApplication(ExtApplication):
             roots: set[int] = set()
             blocked: set[str] = set()
             object = ManagedObject.get_by_id(object_id)
+            if object is None:
+                return roots, blocked
             sr = object.scripts.get_spanning_tree()
             for instance in sr["instances"]:
                 ro = DiscoveryID.find_object_by_mac(instance["root_id"])

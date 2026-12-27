@@ -426,7 +426,8 @@ class ReportDsAlarms(BaseDataSource):
             yield row_num, "object_platform", platform
             yield row_num, "object_version", version
             yield row_num, "object_project", project
-            yield row_num, "alarm_class", AlarmClass.get_by_id(aa["alarm_class"]).name
+            ac = AlarmClass.get_by_id(aa["alarm_class"])
+            yield row_num, "alarm_class", ac.name if ac else ""
             yield row_num, "alarm_subject", ""
             yield row_num, "objects", aa["total_objects_sum"]["sum"]
             yield row_num, "subscribers", aa["total_subscribers_sum"]["sum"]

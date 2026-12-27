@@ -45,6 +45,8 @@ class L2DomainApplication(StateMixin, ExtDocApplication):
                 counts[ld] += cnt
                 continue
             ns = NetworkSegment.get_by_id(segment)
+            if ns is None or ns.l2_domain is None:
+                continue
             counts[str(ns.l2_domain.id)] += cnt
         for row in data:
             row["count"] = counts.get(row["id"], 0)

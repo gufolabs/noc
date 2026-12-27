@@ -186,6 +186,8 @@ class ObjectStatus(ModelIdMixin, Document):
             # Sent outages
             oid, start, stop = out
             mo = ManagedObject.get_by_id(oid)
+            if mo is None:
+                continue
             svc.register_metrics(
                 "outages",
                 [

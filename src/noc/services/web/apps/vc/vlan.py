@@ -82,6 +82,8 @@ class VLANApplication(StateMixin, ExtDocApplication):
                 objects[l2_domain].append(mo_id)
                 continue
             ns = NetworkSegment.get_by_id(segment)
+            if ns is None or ns.l2_domain is None:
+                continue
             objects[str(ns.l2_domain.id)].append(mo_id)
         interfaces_count = {}
         for l2_domain in objects:
@@ -110,7 +112,8 @@ class VLANApplication(StateMixin, ExtDocApplication):
             & Q(vlan_ids__in=vlans)
             & (Q(enabled_afi=["IPv4"]) | Q(enabled_afi=["IPv6"]))
         ).only("managed_object", "enabled_afi", "ipv4_addresses", "ipv6_addresses", "vlan_ids"):
-            d = si.managed_object.get_effective_l2_domain()
+            mo = si.managed_object
+            d = mo.get_effective_l2_domain() if mo is not None else None
             if not d:
                 continue
             if "IPv4" in si.enabled_afi:

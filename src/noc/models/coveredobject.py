@@ -34,4 +34,7 @@ class CoveredObject(ModelIdMixin, Document):
     object: Object | None = PlainReferenceField(Object)
 
     def __str__(self) -> str:
-        return f"{self.coverage.name} {self.object.name or self.object.id}"
+        coverage_name = self.coverage.name if self.coverage is not None else ""
+        if self.object is None:
+            return coverage_name
+        return f"{coverage_name} {self.object.name or self.object.id}"

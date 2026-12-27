@@ -40,9 +40,11 @@ class SegmentTopology(TopologyBase):
     PARAMS = {"segment"}
 
     def __init__(self, segment, **settings) -> None:
-        self.segment = (
-            segment if isinstance(segment, NetworkSegment) else NetworkSegment.get_by_id(segment)
-        )
+        seg = segment if isinstance(segment, NetworkSegment) else NetworkSegment.get_by_id(segment)
+        if seg is None:
+            msg = f"NetworkSegment {segment} not found"
+            raise ValueError(msg)
+        self.segment: NetworkSegment = seg
         self.logger = PrefixLoggerAdapter(logger, self.segment.name)
         self.segment_siblings = self.segment.get_siblings()
         self._uplinks_cache = {}
@@ -352,4 +354,6 @@ class SegmentTopology(TopologyBase):
             return
         for level, ns_id in enumerate(o.get_path(), start=1):
             ns = NetworkSegment.get_by_id(ns_id)
+            if ns is None:
+                continue
             yield PathItem(title=str(ns.name), id=str(ns.id), level=level)

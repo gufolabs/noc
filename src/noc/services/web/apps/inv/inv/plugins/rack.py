@@ -76,7 +76,7 @@ class RackPlugin(InvPlugin):
     ):
         o = self.app.get_object_or_404(Object, id=id)
         co = self.app.get_object_or_404(Object, id=cid)
-        if co.parent.id != o.id:
+        if co.parent is None or co.parent.id != o.id:
             return self.app.response_not_found()
         user = logged_user(request)
         if position_front:

@@ -36,8 +36,12 @@ class ObjectContainerTopology(TopologyBase):
     CONTAINER_MODELS = None
 
     def __init__(self, container, **settings) -> None:
-        self.container = Object.get_by_id(container)
-        self.logger = PrefixLoggerAdapter(logger, self.container.name)
+        obj = Object.get_by_id(container)
+        if obj is None:
+            msg = f"Object {container} not found"
+            raise ValueError(msg)
+        self.container: Object = obj
+        self.logger = PrefixLoggerAdapter(logger, obj.name)
         super().__init__(**settings)
 
     def gen_id(self) -> str | None:
@@ -62,7 +66,6 @@ class ObjectContainerTopology(TopologyBase):
         data = Object.objects.filter(container=parent, model__in=cls.CONTAINER_MODELS).order_by(
             "name"
         )
-        print(parent, cls.CONTAINER_MODELS, data)
         if query:
             data = data.filter(name__icontains=query)
         # Apply paging
@@ -83,6 +86,8 @@ class ObjectContainerTopology(TopologyBase):
             return
         for level, ns_id in enumerate(o.get_path(), start=1):
             cont = Object.get_by_id(ns_id)
+            if cont is None:
+                continue
             yield PathItem(title=str(cont.name), id=str(cont.id), level=level)
 
     def load(self) -> None:

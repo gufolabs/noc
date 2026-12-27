@@ -209,6 +209,8 @@ class ReportFilterApplication(SimpleReport):
             exclude_method += ["lldp", "lacp", "cdp", "huawei_ndp"]
         for discovery in rdp:
             mo = ManagedObject.get_by_id(discovery["key"])
+            if mo is None:
+                continue
             for method in [x for x in discovery["job"][0]["problems"] if x not in exclude_method]:
                 problem = discovery["job"][0]["problems"][method]
                 if filter_none_objects and not problem:

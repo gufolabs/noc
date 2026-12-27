@@ -104,13 +104,14 @@ class ReportDiscoveryTopologyProblemApplication(SimpleReport):
             if mo_id not in mos:
                 continue
             name, address, profile, platform, segment = mos[mo_id]
+            ns = NetworkSegment.get_by_id(segment) if segment else None
             data.append(
                 [
                     name,
                     address,
                     profile.name,
                     Platform.get_by_id(platform).name if platform else "",
-                    NetworkSegment.get_by_id(segment).name if segment else "",
+                    ns.name if ns else "",
                     problems[mo_id],
                 ]
             )

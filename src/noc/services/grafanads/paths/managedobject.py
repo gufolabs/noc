@@ -113,20 +113,22 @@ class ManagedObjectJsonDS(JsonDSAPI):
                 },
             ):
                 if f <= d["timestamp"] <= t:
+                    ac = AlarmClass.get_by_id(d["alarm_class"])
                     yield {
                         "annotation": annotation,
                         "time": mktime(d["timestamp"].timetuple()) * 1000
                         + d["timestamp"].microsecond / 1000,
-                        "title": AlarmClass.get_by_id(d["alarm_class"]).name,
+                        "title": ac.name if ac else "",
                         # "tags": X,
                         # "text": X
                     }
                 if "clear_timestamp" in d and f <= d["clear_timestamp"] <= t:
+                    ac = AlarmClass.get_by_id(d["alarm_class"])
                     yield {
                         "annotation": annotation,
                         "time": mktime(d["timestamp"].timetuple()) * 1000
                         + d["timestamp"].microsecond / 1000,
-                        "title": f"[CLEAR] {AlarmClass.get_by_id(d['alarm_class']).name}",
+                        "title": f"[CLEAR] {ac.name if ac else ''}",
                         # "tags": X,
                         # "text": X
                     }

@@ -116,6 +116,8 @@ class InterfaceProfileTarget(BaseModel):
         return ManagedObject.get_by_bi_id(self.managed_object)
 
     def get_variables(self, user: User = None):
+        if self.mo is None:
+            raise HTTPException(status_code=404, detail="Managed Object not found")
         if not user.is_superuser and self.mo.id not in UserAccess.get_domains(user):
             raise HTTPException(
                 status_code=404, detail=f"User has no access to ManagedObject: {self.mo}"

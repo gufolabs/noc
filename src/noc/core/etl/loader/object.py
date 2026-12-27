@@ -99,10 +99,9 @@ class ObjectLoader(BaseLoader):
             v["model"] = ObjectModel.get_by_name(v["model"])
         if "model" in v and v["model"].name != o.model.name:
             o.model = v["model"]
-        if (not o.parent and v.get("parent")) or (
-            v.get("parent") and v["parent"] != str(o.parent.id)
-        ):
-            o.parent = v["parent"]
+        parent = v.get("parent")
+        if parent and (o.parent is None or parent != str(o.parent.id)):
+            o.parent = parent
         if "data" not in v or not v["data"]:
             # reset only RemoteSystem Scope
             # o.data = []

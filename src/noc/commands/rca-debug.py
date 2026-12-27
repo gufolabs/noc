@@ -47,6 +47,8 @@ class Command(BaseCommand):
             a0 = ArchivedAlarm.objects.get(id=alarm[0])
         except ArchivedAlarm.DoesNotExist:
             self.die("Cannot find alarm")
+        if a0.managed_object is None or a0.managed_object.segment is None:
+            self.die("Alarm has no managed object or segment")
         t0 = a0.timestamp - dt.timedelta(seconds=delta)
         t1 = a0.timestamp + dt.timedelta(seconds=delta)
         alarms = {}
@@ -54,6 +56,8 @@ class Command(BaseCommand):
         for a in ArchivedAlarm.objects.filter(
             timestamp__gte=t0, timestamp__lte=t1, managed_object__in=[o.id for o in mos]
         ):
+            if a.managed_object is None:
+                continue
             alarms[a.managed_object.id] = a
         # Enrich with roots
 
@@ -167,6 +171,11 @@ class Command(BaseCommand):
             return
         # Get neighboring alarms
         na = {}
+
+        def _mo_name(oid):
+            mo = ManagedObject.get_by_id(oid)
+            return mo.name if mo is not None else str(oid)
+
         uplinks = set()
         mo = alarm.managed_object.id
         for n in alarms:
@@ -176,13 +185,10 @@ class Command(BaseCommand):
                 uplinks |= set(a.uplinks)
         self.print(
             "    Neighbor alarms: {}".format(
-                ", ".join(
-                    f"{'U:' if x in uplinks else ''}{na[x]} ({ManagedObject.get_by_id(x).name})"
-                    for x in na
-                )
+                ", ".join(f"{'U:' if x in uplinks else ''}{na[x]} ({_mo_name(x)})" for x in na)
             )
         )
-        self.print(f"    Uplinks: {', '.join(ManagedObject.get_by_id(u).name for u in uplinks)}")
+        self.print(f"    Uplinks: {', '.join(_mo_name(u) for u in uplinks)}")
         # Correlate current alarm
         correlate(alarm)
         # Correlate all downlink alarms

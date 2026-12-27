@@ -65,7 +65,8 @@ class NetworkSegmentApplication(ExtDocApplication):
     @api.get(r"^(?P<id>[0-9a-f]{24})/get_path/$", access="read")
     def api_get_path(self, request: HttpRequest, id):
         o = self.get_object_or_404(NetworkSegment, id=id)
-        path = [NetworkSegment.get_by_id(ns) for ns in o.get_path()]
+        data = [NetworkSegment.get_by_id(ns) for ns in o.get_path()]
+        path = [ns for ns in data if ns is not None]
         return {
             "data": [
                 {"level": level + 1, "id": str(p.id), "label": p.name}

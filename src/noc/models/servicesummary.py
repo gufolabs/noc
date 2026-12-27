@@ -256,7 +256,8 @@ class ServiceSummary(ModelIdMixin, Document):
                 logger.error("Bulk write error: '%s'", e.details)
                 logger.error("Stopping check")
         mo = ManagedObject.get_by_id(managed_object)
-        NetworkSegment.update_summary(mo.segment)
+        if mo is not None:
+            NetworkSegment.update_summary(mo.segment)
 
     @classmethod
     def get_object_summary(cls, managed_object):

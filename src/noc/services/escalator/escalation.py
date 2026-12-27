@@ -325,7 +325,10 @@ class EscalationSequence(BaseSequence):
         """
         Return true if alarm is unavailable service
         """
-        return self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
+        return (
+            self.alarm.alarm_class is not None
+            and self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
+        )
 
     # TT System API
     def get_tt_system_context(
@@ -900,6 +903,8 @@ class DeescalationSequence(BaseSequence):
         with self.get_tt_system_context() as ctx:
             ctx.close(self.subject, self.body)
         r = ctx.get_result()
+        mo = self.alarm.managed_object
+        tts_name = mo.tt_system.name if mo is not None and mo.tt_system else ""
         if r.is_ok:
             metrics["escalation_tt_close"] += 1
             self.escalation_doc.leader.deescalation_status = "ok"
@@ -911,9 +916,7 @@ class DeescalationSequence(BaseSequence):
             )
             metrics["escalation_tt_close_retry"] += 1
             self.tts.register_failure()
-            self.alarm.set_escalation_close_error(
-                f"[{self.alarm.managed_object.tt_system.name}] {r.error}"
-            )
+            self.alarm.set_escalation_close_error(f"[{tts_name}] {r.error}")
             self.escalation_doc.leader.escalation_status = "temp"
             self.escalation_doc.leader.escalation_error = str(r.error)
             self.escalation_doc.save()
@@ -921,9 +924,7 @@ class DeescalationSequence(BaseSequence):
         else:
             self.logger.info("Failed to close tt %s: %s", self.tt_id, r.error)
             metrics["escalation_tt_close_fail"] += 1
-            self.alarm.set_escalation_close_error(
-                f"[{self.alarm.managed_object.tt_system.name}] {r.error}"
-            )
+            self.alarm.set_escalation_close_error(f"[{tts_name}] {r.error}")
             self.escalation_doc.leader.escalation_status = "fail"
             self.escalation_doc.leader.escalation_error = str(r.error)
 
@@ -998,7 +999,10 @@ class DeescalationSequence(BaseSequence):
         """
         Return true if alarm is unavailable service
         """
-        return self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
+        return (
+            self.alarm.alarm_class is not None
+            and self.alarm.alarm_class.name == "NOC | Managed Object | Ping Failed"
+        )
 
     def process(self) -> None:
         """
@@ -1013,11 +1017,18 @@ class DeescalationSequence(BaseSequence):
             self.escalation_doc.save()
         # Run deescalation check when nessessary
         if self.has_active_alarms():
+            mo = self.alarm.managed_object
+            ac = self.alarm.alarm_class
+            delay = (
+                ac.recover_time + ESCALATION_CHECk_CLOSE_DELAY
+                if ac is not None and ac.recover_time
+                else ESCALATION_CHECk_CLOSE_DELAY
+            )
             call_later(
                 "noc.services.escalator.escalation.check_close",
                 scheduler="escalator",
-                pool=self.alarm.managed_object.escalator_shard,
-                delay=self.alarm.alarm_class.recover_time + ESCALATION_CHECk_CLOSE_DELAY,
+                pool=mo.escalator_shard if mo is not None else None,
+                delay=delay,
                 doc_id=str(self.escalation_doc.id),
             )
 

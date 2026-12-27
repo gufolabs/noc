@@ -405,10 +405,10 @@ class CorrelatorService(BaseService):
             self.logger.info(
                 "[%s|%s|%s] %s reopens alarm %s(%s)",
                 event.id,
-                arch.managed_object.name,
-                arch.managed_object.address,
+                arch.managed_object.name if arch.managed_object else "",
+                arch.managed_object.address if arch.managed_object else "",
                 event.type.event_class,
-                arch.alarm_class.name,
+                arch.alarm_class.name if arch.alarm_class else "",
                 arch.id,
             )
             reason = f"Reopened by {event.type.event_class}({event.id})"
@@ -791,10 +791,13 @@ class CorrelatorService(BaseService):
             rs = None
         # Extract variables
         r_vars = rule.get_vars(event.vars)
-        if rule.alarm_class.id in self.alarm_class_vars:
+        ac = rule.alarm_class
+        if ac and ac.id in self.alarm_class_vars:
             # Calculate dynamic defaults
-            context = {"components": ComponentHub(rule.alarm_class, managed_object, r_vars.copy())}
-            for k, v in self.alarm_class_vars[rule.alarm_class.id].items():
+            if r_vars is None:
+                r_vars = {}
+            context = {"components": ComponentHub(ac, managed_object, r_vars.copy())}
+            for k, v in self.alarm_class_vars[ac.id].items():
                 x = eval(v, {}, context)
                 if x:
                     r_vars[k] = str(x)

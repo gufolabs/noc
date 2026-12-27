@@ -196,7 +196,7 @@ class _SideBuilder:
     def _get_inner(self, c: ObjectModelConnection) -> dict[str, Any]:
         r = {"valid": True, "free": True}
         # Apply filter
-        if self.right_filter:
+        if self.right_filter and self.o_to is not None:
             r["valid"] = any(
                 self.o_from.iter_connection_proposals(c.name, self.o_to.model, self.right_filter)
             )
@@ -235,15 +235,16 @@ class _SideBuilder:
     def _get_outer(self, c: ObjectModelConnection) -> dict[str, Any]:
         r = {"valid": True, "free": True}
         # Apply filter
-        if self.right_filter:
+        if self.right_filter and self.o_to is not None:
             r["valid"] = any(
                 self.o_from.iter_connection_proposals(c.name, self.o_to.model, self.right_filter)
             )
-        if not self.o_from.parent and not self.o_from.parent_connection:
+        parent = self.o_from.parent
+        if parent is None or not self.o_from.parent_connection:
             return r  # Not connected
         # Connected
         r["free"] = False
-        if self.is_on_map(self.o_from.parent):
+        if self.is_on_map(parent):
             if self.has_wires:
                 self.wires.append(
                     [
@@ -253,9 +254,7 @@ class _SideBuilder:
                             "side": "left",
                         },
                         {
-                            "id": self.connection_id(
-                                self.o_from.parent, self.o_from.parent_connection
-                            ),
+                            "id": self.connection_id(parent, self.o_from.parent_connection),
                             "name": self.o_from.parent_connection,
                             "side": "right",
                         },
@@ -263,8 +262,8 @@ class _SideBuilder:
                 )
         else:
             r["remote_device"] = {
-                "name": self.object_name(self.o_from.parent),
-                "id": str(self.o_from.parent.id),
+                "name": self.object_name(parent),
+                "id": str(parent.id),
                 "slot": self.o_from.parent_connection,
             }
         return r
@@ -276,14 +275,12 @@ class _SideBuilder:
         if self.left_filter == c.name and self.key == "left":  # @todo
             # Same connection
             valid = False
-        elif self.o_to or self.cable:
+        elif self.o_to is not None and self.cable is None:
             valid = any(
-                self.o_from.iter_connection_proposals(
-                    c.name,
-                    self.cable or self.o_to.model,
-                    self.right_filter if not self.cable else None,
-                )
+                self.o_from.iter_connection_proposals(c.name, self.o_to.model, self.right_filter)
             )
+        elif self.cable is not None:
+            valid = any(self.o_from.iter_connection_proposals(c.name, self.cable, None))
         else:
             valid = not self.internal and c.type.name != "Composed"
         r["free"] = not oc
