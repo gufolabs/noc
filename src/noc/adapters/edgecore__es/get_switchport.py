@@ -63,7 +63,7 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
         if self.is_platform_4626:
             cmd = self.cli("show interface switchport")
             for block in cmd.split("\n\n"):
-                match = self.rx_interface_swport_4626.search(block)
+                match = self.ensure_search(self.rx_interface_swport_4626, block)
                 name = match.group("interface")
                 swport = {
                     "interface": name,
@@ -108,8 +108,8 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
                     # skip strange port state
                     r.append(swport)
                     continue
-                match = self.rx_interface_swport_3526.search(block)
-                if match and match.group("mode").lower() in ["hybrid", "trunk"]:
+                match = self.ensure_search(self.rx_interface_swport_3526, block)
+                if match.group("mode").lower() in ["hybrid", "trunk"]:
                     swport["802.1Q Enabled"] = "True"
                 # QinQ
                 mqinq = self.rx_interface_qinq_3526.search(block)
@@ -122,7 +122,7 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
                 untagged = None
                 tagged = []
                 for i in vlans.split(","):
-                    m = self.rx_vlan_tag.search(i)
+                    m = self.ensure_search(self.rx_vlan_tag, i)
                     if m.group("tag") == "u":
                         if m.group("vlan") == match.group("native"):
                             untagged = m.group("vlan")

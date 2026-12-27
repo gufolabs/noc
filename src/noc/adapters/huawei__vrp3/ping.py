@@ -54,5 +54,5 @@ class Script(BasePing[HuaweiVRP3Profile]):
                 "avg": float(match.group("avg")),
                 "max": float(match.group("max")),
             }
-        match = self.rx_result2.search(s)
+        match = self.ensure_search(self.rx_result2, s)
         return {"success": int(match.group("success")), "count": int(match.group("count"))}

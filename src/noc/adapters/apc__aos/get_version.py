@@ -41,7 +41,7 @@ class Script(BaseGetVersion[APCAOSProfile]):
         if m:
             match = self.rx_platform.search(m)
             if not match:
-                match = self.rx_platform1.search(m)
+                match = self.ensure_search(self.rx_platform1, m)
             platform = match.group("platform").strip()
             version = self.ensure_search(self.rx_fwver, m).group("version")
         else:

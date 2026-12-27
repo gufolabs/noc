@@ -68,7 +68,7 @@ class Script(BaseGetSpanningTree[AlcatelOS62xxProfile]):
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
             return {"mode": "None", "instances": []}
-        match = self.rx_mode.search(v)
+        match = self.ensure_search(self.rx_mode, v)
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         try:
@@ -76,7 +76,7 @@ class Script(BaseGetSpanningTree[AlcatelOS62xxProfile]):
         except self.CLISyntaxError:
             c = ""
         if mode == "MSTP":
-            match = self.rx_mstp.search(c)
+            match = self.ensure_search(self.rx_mstp, c)
             stp["configuration"] = {}
             stp["configuration"]["MSTP"] = match.groupdict()
             for instanses in v.split("######"):
@@ -99,7 +99,7 @@ class Script(BaseGetSpanningTree[AlcatelOS62xxProfile]):
             if match:
                 inst = match.groupdict()
             else:
-                match = self.rx_inst3.search(v)  # This device is 'root'
+                match = self.ensure_search(self.rx_inst3, v)  # This device is 'root'
                 inst = match.groupdict()
                 inst["bridge_priority"] = inst["root_priority"]
                 inst["bridge_id"] = inst["root_id"]

@@ -181,7 +181,7 @@ class Script(BaseGetInterfaces[H3CVRPProfile]):
             if "." not in ifname:
                 if o_stat is None:
                     o_stat = False
-                match = self.rx_iftype.match(ifname)
+                match = self.ensure_match(self.rx_iftype, ifname)
                 iftype = self.types[match.group(1)]
                 if iftype is None:
                     continue  # Skip ignored interfaces

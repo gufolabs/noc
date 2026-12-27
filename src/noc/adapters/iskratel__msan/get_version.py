@@ -44,7 +44,7 @@ class Script(BaseGetVersion[IskratelMSANProfile]):
             serial = match.group("serial")
         # 1.3.6.1.4.1.1332.1.1.5.1.3.11.1.3.1
         c = self.cli("show version")
-        match = self.rx_ver.search(c)
+        match = self.ensure_search(self.rx_ver, c)
         version = match.group("version")
         return {
             "vendor": "Iskratel",

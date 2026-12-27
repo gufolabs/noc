@@ -63,7 +63,7 @@ class Script(BaseGetLLDPNeighbors[_3Com4500Profile]):
                 # Get capability
                 while not self.rx_capabilities.search(lldp[i]):
                     i += 1
-                match = self.rx_capabilities.search(lldp[i])
+                match = self.ensure_search(self.rx_capabilities, lldp[i])
                 cap = 0
                 for c in match.group("capabilities").split(","):
                     c = c.strip()

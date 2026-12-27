@@ -522,7 +522,7 @@ class Script(BaseGetInterfaces[CiscoIOSProfile]):
                     sub["ipv6_addresses"] = ipv6_interfaces[ifname]
             matchifn = self.rx_cisco_interface_name.match(ifname)
             if not matchifn:
-                matchifn = self.rx_cisco_interface_sonet.match(ifname)
+                matchifn = self.ensure_match(self.rx_cisco_interface_sonet, ifname)
             shotn = matchifn.group("type").capitalize() + matchifn.group("number")
             if shotn in ospfs:
                 sub["enabled_protocols"].append("OSPF")

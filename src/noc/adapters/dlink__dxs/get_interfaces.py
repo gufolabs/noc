@@ -657,13 +657,13 @@ class Script(BaseGetInterfaces[DLinkDxSProfile]):
                 ],
             }
             if self.is_des_a1:
-                match = self.rx_ipif_des_a1.search(ipif)
+                match = self.ensure_search(self.rx_ipif_des_a1, ipif)
                 ip_address = match.group("ip_address")
                 ip_subnet = match.group("ip_subnet")
                 ip_address = f"{ip_address}/{IPv4.netmask_to_len(ip_subnet)}"
                 i["subinterfaces"][0]["ipv4_addresses"] = [ip_address]
                 v = self.cli("show management vlan")
-                match = self.rx_mgmt_vlan.search(v)
+                match = self.ensure_search(self.rx_mgmt_vlan, v)
                 i["subinterfaces"][0]["vlan_ids"] = [match.group("vlan_id")]
                 mac_address = self.ensure_search(self.rx_mac, c).group("mac")
                 i["mac"] = mac_address

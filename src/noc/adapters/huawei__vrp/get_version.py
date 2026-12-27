@@ -114,7 +114,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
             )
             if r:
                 _oid, r = r[0]
-                r = self.rx_hw_extended_platform.search(r)
+                r = self.ensure_search(self.rx_hw_extended_platform, r)
                 return r.group("platform")
         return platform
 

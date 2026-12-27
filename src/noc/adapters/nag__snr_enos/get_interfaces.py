@@ -156,7 +156,7 @@ class Script(BaseGetInterfaces[NAGSNReNOSProfile]):
                 "subinterfaces": [sub],
             }
             # MAC
-            match1 = self.rx_hw.search(other)
+            match1 = self.ensure_search(self.rx_hw, other)
             if match1.group("mac"):
                 iface["mac"] = match1.group("mac")
                 sub["mac"] = match1.group("mac")

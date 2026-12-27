@@ -32,8 +32,8 @@ class Script(BaseGetVersion[VyOSVyOSProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version")
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         platform = match.group("platform")
         return {"vendor": "VyOS", "platform": platform, "version": version}

@@ -38,9 +38,9 @@ class Script(BaseGetVersion[AlentisNetPingProfile]):
 
         # Fallback to HTTP
         data = self.http.get("/devname.cgi")
-        match = self.rx_plat.search(data)
+        match = self.ensure_search(self.rx_plat, data)
         platform = match.group("platform")
-        match = self.rx_ver.search(data)
+        match = self.ensure_search(self.rx_ver, data)
         version = match.group("version")
 
         data = self.profile.var_data(self, "/setup_get.cgi")

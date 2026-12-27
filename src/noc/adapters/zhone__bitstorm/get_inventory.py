@@ -80,7 +80,7 @@ class Script(BaseGetInventory[ZhoneBitstormProfile]):
         if "Paradyne DSLAM" in v or "Zhone DSLAM" in v:
             v = self.cli("show slot-information", cached=True)
             for card in v.split("\n\n"):
-                match = self.rx_card1.search(card)
+                match = self.ensure_search(self.rx_card1, card)
                 r = {
                     "number": match.group("number"),
                     "type": "CARD",

@@ -33,10 +33,10 @@ class Script(BaseGetVersion[VitesseVSCProfile]):
         v = self.cli("show version", cached=True)
         match1 = self.rx_board.search(v)
         if not match1 or not match1.group("platform").startswith("NTS"):
-            match1 = self.rx_platform.search(v)
+            match1 = self.ensure_search(self.rx_platform, v)
         match2 = self.rx_version.search(v)
         if not match2:
-            match2 = self.rx_version2.search(v)
+            match2 = self.ensure_search(self.rx_version2, v)
         return {
             "vendor": "Vitesse",
             "platform": match1.group("platform"),

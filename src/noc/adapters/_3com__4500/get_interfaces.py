@@ -166,17 +166,17 @@ class Script(BaseGetInterfaces[_3Com4500Profile]):
                     iface["subinterfaces"][0]["enabled_afi"] = ["BRIDGE"]
                     while not self.rx_type.search(ifaces[i]):
                         i += 1
-                    match = self.rx_type.search(ifaces[i])
+                    match = self.ensure_search(self.rx_type, ifaces[i])
                     vtype = match.group("type")
                     i += 1
                     if vtype == "trunk":
-                        match = self.rx_tagged.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tagged, ifaces[i])
                         tagged = match.group("tagged")
                         tagged = tagged.replace("(default vlan)", "")
                         tagged_ = [int(j) for j in self.expand_rangelist(tagged)]
                         iface["subinterfaces"][0]["tagged_vlans"] = tagged_
                     else:
-                        match = self.rx_tag.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tag, ifaces[i])
                         tagged = match.group("tagged")
                         # try:
                         if "none" not in tagged:

@@ -46,8 +46,8 @@ class Script(BaseGetChassisID[PlanetWGSDProfile]):
             mac_end = match.group("mac")
         else:
             c = self.cli("show system unit 1", cached=True)
-            match = self.rx_mac.search(c)
+            match = self.ensure_search(self.rx_mac, c)
             mac_begin = match.group("mac")
-            match = self.rx_mac2.search(c)
+            match = self.ensure_search(self.rx_mac2, c)
             mac_end = match.group("mac")
         return {"first_chassis_mac": mac_begin, "last_chassis_mac": mac_end}

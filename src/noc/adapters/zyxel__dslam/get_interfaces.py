@@ -83,7 +83,7 @@ class Script(BaseGetInterfaces[ZyxelDSLAMProfile]):
                     if match.group("pvid") != "*":
                         sub["vlan_ids"] = int(match.group("pvid"))
                     i["subinterfaces"].append(sub)
-        match = self.rx_mac.search(self.cli("sys info show"))
+        match = self.ensure_search(self.rx_mac, self.cli("sys info show"))
         iface_mac.append({"ifname": "Ethernet", "mac": match.group("mac")})
         c = self.cli("ip show")
         for match in self.rx_ipif.finditer(c):
@@ -109,7 +109,7 @@ class Script(BaseGetInterfaces[ZyxelDSLAMProfile]):
             if (match.group("vid") is not None) and (match.group("vid") != "-"):
                 iface["subinterfaces"][0]["vlan_ids"] = [int(match.group("vid"))]
             elif match.group("vid") is None:
-                match = self.rx_ipif_vlan.search(self.cli("switch vlan cpu show"))
+                match = self.ensure_search(self.rx_ipif_vlan, self.cli("switch vlan cpu show"))
                 iface["subinterfaces"][0]["vlan_ids"] = [int(match.group("vid"))]
             for m in iface_mac:
                 if ifname == m["ifname"]:

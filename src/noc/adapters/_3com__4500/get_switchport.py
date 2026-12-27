@@ -223,21 +223,21 @@ class Script(BaseGetSwitchport[_3Com4500Profile]):
                             j += 2
                             while not self.rx_type.search(ifaces[j]):
                                 j += 1
-                            match = self.rx_type.search(ifaces[j])
+                            match = self.ensure_search(self.rx_type, ifaces[j])
                             vtype = match.group("type")
                             j += 1
                             if vtype == "trunk":
-                                match = self.rx_tagged.search(ifaces[j])
+                                match = self.ensure_search(self.rx_tagged, ifaces[j])
                                 tagged = match.group("tagged")
                                 tagged = tagged.replace("(default vlan)", "")
                                 port_vlans[name]["tagged"] = self.expand_rangelist(tagged)
                             else:
-                                match = self.rx_tag.search(ifaces[j])
+                                match = self.ensure_search(self.rx_tag, ifaces[j])
                                 tagged = match.group("tagged")
                                 if "none" not in tagged:
                                     port_vlans[name]["tagged"] = self.expand_rangelist(tagged)
                                 j += 1
-                                match = self.rx_untag.search(ifaces[j])
+                                match = self.ensure_search(self.rx_untag, ifaces[j])
                                 untagged = match.group("untagged")
                                 if untagged != "none":
                                     port_vlans[name]["untagged"] = int(untagged.split(",")[0])
@@ -255,21 +255,21 @@ class Script(BaseGetSwitchport[_3Com4500Profile]):
                         description = name + " Interface"
                     while not self.rx_type.search(ifaces[i]):
                         i += 1
-                    match = self.rx_type.search(ifaces[i])
+                    match = self.ensure_search(self.rx_type, ifaces[i])
                     vtype = match.group("type")
                     i += 1
                     if vtype == "trunk":
-                        match = self.rx_tagged.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tagged, ifaces[i])
                         tagged = match.group("tagged")
                         tagged = tagged.replace("(default vlan)", "")
                         port_vlans[name]["tagged"] = self.expand_rangelist(tagged)
                     else:
-                        match = self.rx_tag.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tag, ifaces[i])
                         tagged = match.group("tagged")
                         if "none" not in tagged:
                             port_vlans[name]["tagged"] = self.expand_rangelist(tagged)
                         i += 1
-                        match = self.rx_untag.search(ifaces[i])
+                        match = self.ensure_search(self.rx_untag, ifaces[i])
                         untagged = match.group("untagged")
                         if untagged != "none":
                             port_vlans[name]["untagged"] = int(untagged.split(",")[0])

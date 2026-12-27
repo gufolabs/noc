@@ -153,7 +153,7 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
         try:
             enabled_afi = []
             ip_int = self.cli("show ip interface")  # QWS-3xxx
-            match = self.rx_mac.search(ip_int)
+            match = self.ensure_search(self.rx_mac, ip_int)
             mac = match.group("mac")
 
             # TODO Get router interfaces
@@ -213,7 +213,7 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
         except self.CLISyntaxError:
             enabled_afi = []
             ip_int = self.cli("show ip")  # QWS-2xxx
-            match = self.rx_sh_mng.search(ip_int)
+            match = self.ensure_search(self.rx_sh_mng, ip_int)
             ip = match.group("ip")
             if ":" in ip:
                 ip_interfaces = "ipv6_addresses"

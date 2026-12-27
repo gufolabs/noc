@@ -44,7 +44,7 @@ class Script(BaseGetVersion[CiscoIOSXRProfile]):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
                 match = self.rx_snmp_ver.search(v)
                 if not match:
-                    match = self.rx_snmp_ver2.search(v)
+                    match = self.ensure_search(self.rx_snmp_ver2, v)
                 return {
                     "vendor": "Cisco",
                     "platform": match.group("platform"),
@@ -53,7 +53,7 @@ class Script(BaseGetVersion[CiscoIOSXRProfile]):
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)
         if not match:
-            match = self.rx_ver2.search(v)
+            match = self.ensure_search(self.rx_ver2, v)
         return {
             "vendor": "Cisco",
             "platform": match.group("platform"),

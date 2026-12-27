@@ -24,10 +24,10 @@ class Script(BaseGetVersion[DLinkDFLProfile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("about", cached=True)
-        match = self.rx_ver.search(v)
+        match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")
         v = self.cli("show Device", cached=True)
-        match = self.rx_dev.search(v)
+        match = self.ensure_search(self.rx_dev, v)
         platform = match.group("platform")
 
         return {"vendor": "DLink", "platform": platform, "version": version}

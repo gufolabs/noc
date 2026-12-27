@@ -55,10 +55,10 @@ class Script(BaseGetInterfaces[HuaweiMA5300Profile]):
             if not match:
                 break
             vlan = {"vlan_id": match.group("vlan_id"), "tagged": [], "untagged": []}
-            match = self.rx_tagged.search(vlan_entry)
+            match = self.ensure_search(self.rx_tagged, vlan_entry)
             for v in self.rx_port.finditer(match.group("tagged")):
                 vlan["tagged"].append(v.group("port"))
-            match = self.rx_untagged.search(vlan_entry)
+            match = self.ensure_search(self.rx_untagged, vlan_entry)
             for v in self.rx_port.finditer(match.group("untagged")):
                 if v != "none":
                     # Found on SmartAX MA5300 V100R006 VRP Version V3R000M03

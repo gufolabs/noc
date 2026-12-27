@@ -92,7 +92,7 @@ class Script(BaseGetInterfaces[EltexMA4000Profile]):
             if iface is not None:
                 interfaces.append(iface)
         c = self.cli("show management")
-        match = self.rx_mgmt.search(c)
+        match = self.ensure_search(self.rx_mgmt, c)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
         iface = {
             "name": "management",
@@ -107,7 +107,7 @@ class Script(BaseGetInterfaces[EltexMA4000Profile]):
             ],
         }
         c = self.cli("show stack")
-        match = self.rx_mac.search(c)
+        match = self.ensure_search(self.rx_mac, c)
         iface["mac"] = match.group("mac")
         iface["subinterfaces"][0]["mac"] = match.group("mac")
         interfaces.append(iface)

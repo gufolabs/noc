@@ -78,7 +78,7 @@ class IskratelMSANProfile(BaseProfile):
         match = self.rx_hw.search(c)
         if match:
             return match.groupdict()
-        match = self.rx_hw2.search(c)
+        match = self.ensure_search(self.rx_hw2, c)
         return match.groupdict()
 
     rx_iface = re.compile(r"[01]/\d+")

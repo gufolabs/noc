@@ -374,7 +374,7 @@ class Script(BaseGetInterfaces[CiscoNXOSProfile]):
                 a_stat = False
                 if match.group("reason"):
                     a_stat = match.group("reason").lower() != "Administratively down"
-                match = self.rx_int_mac.search(ifdata)
+                match = self.ensure_search(self.rx_int_mac, ifdata)
                 hw = match.group("hardw")
                 sub = {
                     "name": ifname,

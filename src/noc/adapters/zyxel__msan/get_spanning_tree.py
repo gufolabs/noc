@@ -75,10 +75,10 @@ class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
             v = self.cli(f"show mstp {inst_id}")
         except self.CLISyntaxError:
             v = self.cli("statistics rstp")
-        match = self.rx_root.search(v)
+        match = self.ensure_search(self.rx_root, v)
         inst["root_priority"] = int(match.group("root_priority"), 16)
         inst["root_id"] = match.group("root_id")
-        match = self.rx_bridge.search(v)
+        match = self.ensure_search(self.rx_bridge, v)
         inst["bridge_priority"] = int(match.group("bridge_priority"), 16)
         inst["bridge_id"] = match.group("bridge_id")
         for match in self.rx_port.finditer(v):
@@ -121,13 +121,13 @@ class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
         except self.CLISyntaxError:
             v = self.cli("switch rstp show", cached=True)
             mode = "rstp"
-        match = self.rx_status.search(v)
+        match = self.ensure_search(self.rx_status, v)
         if match.group("status") != "enable":
             return {"mode": "None", "instances": []}
         if mode == "rstp":
             r = {"mode": "RSTP", "instances": [self.process_rstp()]}
         else:
-            match = self.rx_config.search(v)
+            match = self.ensure_search(self.rx_config, v)
             r = {
                 "mode": "MSTP",
                 "configuration": {

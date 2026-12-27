@@ -111,7 +111,7 @@ class Script(BaseGetSpanningTree[SupertelK2XProfile]):
         for I in self.cli("show spanning-tree detail").split("BPDU: sent"):
             match_r = self.rx_pvst_root.search(I)
             match_b = self.rx_pvst_bridge.search(I)
-            if match_b:
+            if match_b and match_r:
                 r["instances"].append(
                     {
                         "id": instance_id,
@@ -197,7 +197,7 @@ class Script(BaseGetSpanningTree[SupertelK2XProfile]):
         ports = self.get_ports_attrs(cli_stp, sep)
 
         v = self.cli("show spanning-tree mst-configuration")
-        match = self.rx_mstp_rev.search(v)
+        match = self.ensure_search(self.rx_mstp_rev, v)
         r = {
             "mode": "MSTP",
             "instances": [],
@@ -219,7 +219,7 @@ class Script(BaseGetSpanningTree[SupertelK2XProfile]):
             for I in instance.split("BPDU: sent"):
                 match_r = self.rx_mstp_root.search(I)
                 match_b = self.rx_mstp_bridge.search(I)
-                if match_b:
+                if match_b and match_r:
                     r["instances"].append(
                         {
                             "id": instance_id,

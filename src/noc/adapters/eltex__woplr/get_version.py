@@ -26,16 +26,16 @@ class Script(BaseGetVersion[EltexWOPLRProfile]):
     def execute_cli(self, **kwargs) -> GetVersion:
         c = self.cli("monitoring information", cached=True)
 
-        match = self.rx_platform.search(c)
+        match = self.ensure_search(self.rx_platform, c)
         platform = match.group("platform")
 
-        match = self.rx_version.search(c)
+        match = self.ensure_search(self.rx_version, c)
         version = match.group("version")
 
-        match = self.rx_sn.search(c)
+        match = self.ensure_search(self.rx_sn, c)
         sn = match.group("sn")
 
-        match = self.rx_hwversion.search(c)
+        match = self.ensure_search(self.rx_hwversion, c)
         hwversion = match.group("hwversion")
         return {
             "vendor": "Eltex",

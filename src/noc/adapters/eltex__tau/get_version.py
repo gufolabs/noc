@@ -58,20 +58,20 @@ class Script(BaseGetVersion[EltexTAUProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("cat /version", cached=True)
-        match = self.rx_shell_version.search(v)
+        match = self.ensure_search(self.rx_shell_version, v)
         version = match.group("version")
 
         v = self.cli("cat /tmp/factory", cached=True)
         if "No such file or directory" not in v:
             if v != "":
-                match = self.rx_shell_platform.search(v)
+                match = self.ensure_search(self.rx_shell_platform, v)
             else:
                 v = self.cli("cat /tmp/arm_version; echo", cached=True)
-                match = self.rx_shell_platform_a.search(v)
+                match = self.ensure_search(self.rx_shell_platform_a, v)
             platform = match.group("platform")
             serial = match.group("serial")
             v = self.cli("cat /tmp/msp_version; echo", cached=True)
-            match = self.rx_shell_fwversion.search(v)
+            match = self.ensure_search(self.rx_shell_fwversion, v)
             fwversion = match.group("fwversion")
             return {
                 "vendor": "Eltex",
@@ -81,7 +81,7 @@ class Script(BaseGetVersion[EltexTAUProfile]):
             }
         v = self.cli("cat /tmp/.board_desc", cached=True)
         if "No such file or directory" not in v:
-            match = self.rx_shell_platform_tau4.search(v)
+            match = self.ensure_search(self.rx_shell_platform_tau4, v)
             platform = match.group("platform")
             serial = match.group("serial")
             hardware = match.group("hardware")
@@ -93,10 +93,10 @@ class Script(BaseGetVersion[EltexTAUProfile]):
             }
         v = self.cli("cat /tmp/board_type", cached=True)
         if "No such file or directory" not in v:
-            match = self.rx_shell_platform_tau8.search(v)
+            match = self.ensure_search(self.rx_shell_platform_tau8, v)
             platform = match.group("platform")
             v = self.cli("cat /tmp/board_serial", cached=True)
-            match = self.rx_shell_serial_tau8.search(v)
+            match = self.ensure_search(self.rx_shell_serial_tau8, v)
             serial = match.group("serial")
             return {
                 "vendor": "Eltex",

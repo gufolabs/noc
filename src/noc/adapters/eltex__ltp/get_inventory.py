@@ -50,13 +50,13 @@ class Script(BaseGetInventory[EltexLTPProfile]):
             v = self.cli("show system environment", cached=True)
         except self.CLISyntaxError as e:
             raise NotImplementedError from e
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         platform = match.group("part_no")
         serial = match.group("serial")
         rev = match.group("revision")
         ver = self.cli("show version", cached=True)
         match = self.rx_version.search(ver)
-        if platform:
+        if platform and match:
             platform = match.group("platform")
         r = [
             {

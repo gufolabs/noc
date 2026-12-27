@@ -37,7 +37,7 @@ class Script(BaseGetVersion[ECISAMProfile]):
             version = match.group("version").strip()
             cardtype = match.group("cardtype").strip()
             c = self.cli("EXISTSH ALL")
-            match = self.rx_platform.search(c)
+            match = self.ensure_search(self.rx_platform, c)
             platform = match.group("platform")
         return {
             "vendor": "ECI",

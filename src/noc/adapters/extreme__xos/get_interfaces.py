@@ -108,7 +108,7 @@ class Script(BaseGetInterfaces[ExtremeXOSProfile]):
                         vltag = tg.group("tag")
                     else:
                         # loopback TAG search
-                        tg = self.rx_tagloop.search(tagmode)
+                        tg = self.ensure_search(self.rx_tagloop, tagmode)
                         vltag = tg.group("tag")
                 mt = self.rx_ip.search(sv.strip())  # Primary IP
                 if mt:

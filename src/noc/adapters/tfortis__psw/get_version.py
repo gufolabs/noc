@@ -28,7 +28,7 @@ class Script(BaseGetVersion[TFortisPSWProfile]):
         v = strip_html_tags(v)
         platform = self.rx_html_platform.search(v)
         if not platform:
-            platform = self.rx_html_platform2.search(v)
+            platform = self.ensure_search(self.rx_html_platform2, v)
         v = self.http.get("/main.shtml", eof_mark=b"</html>")
         v = strip_html_tags(v)
         match = self.ensure_search(self.rx_html_ver, v)

@@ -22,9 +22,9 @@ class Script(BaseGetChassisID[EltexWOPLRProfile]):
 
     def execute_cli(self, **kwargs):
         d = self.cli("monitoring information", cached=True)
-        match = self.rx_mac_wan.search(d)
+        match = self.ensure_search(self.rx_mac_wan, d)
         wan_mac = match.group("wan_mac")
 
-        match = self.rx_mac_lan.search(d)
+        match = self.ensure_search(self.rx_mac_lan, d)
         lan_mac = match.group("lan_mac")
         return [{"first_chassis_mac": wan_mac, "last_chassis_mac": lan_mac}]

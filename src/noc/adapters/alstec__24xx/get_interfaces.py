@@ -118,7 +118,7 @@ class Script(BaseGetInterfaces[Alstec24xxProfile]):
             snmp_ifindex += 1
         self.fix_last_port_description(interfaces)
         v = self.cli("show network", cached=True)
-        match = self.rx_ip.search(v)
+        match = self.ensure_search(self.rx_ip, v)
         ip_address = match.group("ip_address")
         ip_subnet = match.group("ip_subnet")
         ip_address = f"{ip_address}/{IPv4.netmask_to_len(ip_subnet)}"

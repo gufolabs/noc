@@ -125,7 +125,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
         if match and match.group("platform"):
             platform = match.group("platform")
         else:
-            match = self.rx_ver_old.search(s)
+            match = self.ensure_search(self.rx_ver_old, s)
             v = self.cli("show lldp", cached=True)
             platform = self.ensure_search(self.rx_platform_lldp, v).group("platform")
         r = {

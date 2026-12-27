@@ -184,23 +184,23 @@ class Script(BaseGetInterfaces[HP1910Profile]):
                     iface["subinterfaces"][0]["enabled_afi"] = ["BRIDGE"]
                     while not self.rx_type.search(ifaces[i]):
                         i += 1
-                    match = self.rx_type.search(ifaces[i])
+                    match = self.ensure_search(self.rx_type, ifaces[i])
                     vtype = match.group("type")
                     i += 1
                     if vtype == "trunk":
-                        match = self.rx_tagged.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tagged, ifaces[i])
                         tagged = match.group("tagged")
                         tagged = tagged.replace("(default vlan)", "")
                         iface["subinterfaces"][0]["tagged_vlans"] = self.expand_rangelist(tagged)
                     else:
-                        match = self.rx_tag.search(ifaces[i])
+                        match = self.ensure_search(self.rx_tag, ifaces[i])
                         tagged = match.group("tagged")
                         if "none" not in tagged:
                             iface["subinterfaces"][0]["tagged_vlans"] = self.expand_rangelist(
                                 tagged
                             )
                         i += 1
-                        match = self.rx_untag.search(ifaces[i])
+                        match = self.ensure_search(self.rx_untag, ifaces[i])
                         untagged = match.group("untagged")
                         if untagged == "none":
                             pass

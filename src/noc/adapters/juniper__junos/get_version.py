@@ -59,7 +59,7 @@ class Script(BaseGetVersion[JuniperJUNOSProfile]):
         v = self.cli("show version")
         match = self.rx_ver.search(v)
         if not match:
-            match = self.rx_ver2.search(v)
+            match = self.ensure_search(self.rx_ver2, v)
         r = {
             "vendor": "Juniper",
             "platform": match.group("platform"),

@@ -53,9 +53,9 @@ class ZyxelMSANProfile(BaseProfile):
             slots = script.cli("lcman show 100", cached=True)
             if "slot id" in slots:
                 # IES-2000
-                match = self.rx_slots2.search(slots)
+                match = self.ensure_search(self.rx_slots2, slots)
             else:
-                match = self.rx_slots.search(slots)
+                match = self.ensure_search(self.rx_slots, slots)
             return int(match.group("slot"))
         except script.CLISyntaxError:
             return 1

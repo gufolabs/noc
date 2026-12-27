@@ -60,7 +60,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
             if match:
                 ifname = self.profile.convert_interface_name(match.group("ifname"))
                 v = self.cli(f"show interface gigabit {ifname[-1]}")
-                match1 = self.rx_status.search(v)
+                match1 = self.ensure_search(self.rx_status, v)
                 oper_status = bool(match1.group("oper_status") == "On")
                 admin_status = bool(match1.group("admin_status") == "On")
                 i = {
@@ -102,7 +102,7 @@ class Script(BaseGetInterfaces[NateksFlexGainProfile]):
                     oper_status = False
                     admin_status = False
                 else:
-                    match1 = self.rx_status.search(v)
+                    match1 = self.ensure_search(self.rx_status, v)
                     oper_status = bool(match1.group("oper_status") == "On")
                     admin_status = bool(match1.group("admin_status") == "On")
                 i = {

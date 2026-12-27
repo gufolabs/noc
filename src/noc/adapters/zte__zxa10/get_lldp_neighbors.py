@@ -69,7 +69,7 @@ class Script(BaseGetLLDPNeighbors[ZTEZXA10Profile]):
             v1 = self.cli(f"show lldp entry interface {local_interface}")
             match1 = self.rx_detail.search(v1)
             if not match1:
-                match1 = self.rx_detail1.search(v1)
+                match1 = self.ensure_search(self.rx_detail1, v1)
             remote_chassis_id = match1.group("chassis_id")
             remote_chassis_id_subtype = self.CHASSIS_TYPES[match1.group("chassis_id_type").strip()]
             remote_port = match1.group("port_id")

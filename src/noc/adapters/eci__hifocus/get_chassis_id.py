@@ -33,7 +33,7 @@ class Script(BaseGetChassisID[ECIHiFOCuSProfile]):
             fmac = match.group("mac1")
             lmac = match.group("mac2")
         else:
-            match = self.rx_mac2.search(cmd)
+            match = self.ensure_search(self.rx_mac2, cmd)
             fmac = match.group("mac")
             lmac = fmac
         return [{"first_chassis_mac": fmac, "last_chassis_mac": lmac}]

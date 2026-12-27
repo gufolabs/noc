@@ -52,7 +52,7 @@ class Script(BaseGetVersion[HuaweiMA5600TProfile]):
                     "version": match.group("version"),
                 }
             else:
-                match = self.rx_ver3.search(v)
+                match = self.ensure_search(self.rx_ver3, v)
                 r = {
                     "vendor": "Huawei",
                     "platform": match.group("platform"),

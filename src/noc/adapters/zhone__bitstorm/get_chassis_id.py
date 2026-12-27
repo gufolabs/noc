@@ -42,7 +42,7 @@ class Script(BaseGetChassisID[ZhoneBitstormProfile]):
             }
         if "Paradyne DSLAM" in v or "Zhone DSLAM" in v:
             v = self.cli("show slot-information", cached=True)
-            match = self.rx_mac.search(v)
+            match = self.ensure_search(self.rx_mac, v)
             base = match.group("mac")
             count = int(match.group("count"))
             return [{"first_chassis_mac": base, "last_chassis_mac": MAC(base).shift(count - 1)}]

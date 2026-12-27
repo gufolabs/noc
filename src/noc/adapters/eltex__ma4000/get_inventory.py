@@ -54,8 +54,6 @@ class Script(BaseGetInventory[EltexMA4000Profile]):
         for i in parse_table(v):
             if i[2] == "none":
                 continue
-            c = self.cli(f"show slot {i[0]} information")
-            match = self.rx_slot.search(c)
             if i[1] == "none" and i[2] == "plc8":
                 r = {
                     "type": "LINECARD",
@@ -65,6 +63,8 @@ class Script(BaseGetInventory[EltexMA4000Profile]):
                     "part_no": "PLC8",
                 }
             else:
+                c = self.cli(f"show slot {i[0]} information")
+                match = self.ensure_search(self.rx_slot, c)
                 r = {
                     "type": "LINECARD",
                     "number": i[0],
@@ -86,15 +86,15 @@ class Script(BaseGetInventory[EltexMA4000Profile]):
                 except IndexError:
                     break
             sfp_count = i
-            match = self.rx_gpon_vendor.search(c)
+            match = self.ensure_search(self.rx_gpon_vendor, c)
             items = self.rx_sep.split(match.group(1))
             for i in range(sfp_count):
                 sfp[i]["vendor"] = items[i].strip()
-            match = self.rx_gpon_part_no.search(c)
+            match = self.ensure_search(self.rx_gpon_part_no, c)
             items = self.rx_sep.split(match.group(1))
             for i in range(sfp_count):
                 sfp[i]["part_no"] = items[i].strip()
-            match = self.rx_gpon_rev.search(c)
+            match = self.ensure_search(self.rx_gpon_rev, c)
             items = self.rx_sep.split(match.group(1))
             for i in range(sfp_count):
                 sfp[i]["revision"] = items[i].strip()

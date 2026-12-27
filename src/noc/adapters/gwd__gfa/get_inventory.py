@@ -38,7 +38,7 @@ class Script(BaseGetInventory[GWDGFAProfile]):
         u = self.cli("show sfp-online uplink")
         sfp = f"{u}{p}"
         v = self.cli("show version", cached=True)
-        match = self.rx_chassis.search(v)
+        match = self.ensure_search(self.rx_chassis, v)
         r = [
             {
                 "type": "CHASSIS",

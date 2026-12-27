@@ -197,7 +197,7 @@ class Script(BaseGetInterfaces[JuniperJUNOSeProfile]):
         for v in self.profile.get_interfaces_list(self):
             cmd = f"show interface {v}"
             c = self.cli(cmd)
-            match = self.rx_iface.search(c)
+            match = self.ensure_search(self.rx_iface, c)
             iface = {
                 "name": match.group("interface"),
                 "type": "physical",

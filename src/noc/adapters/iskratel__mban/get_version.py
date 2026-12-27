@@ -37,7 +37,7 @@ class Script(BaseGetVersion[IskratelMBANProfile]):
 
     def execute(self) -> GetVersion:
         c = self.cli("show version", cached=True)
-        match = self.rx_ver.search(c)
+        match = self.ensure_search(self.rx_ver, c)
         version = match.group("version")
         if self.rx_steer_ver.search(c):
             version = self.ensure_search(self.rx_steer_ver, c).group("version")
@@ -49,7 +49,7 @@ class Script(BaseGetVersion[IskratelMBANProfile]):
         c = self.cli("show board", cached=True)
         match = self.rx_inv1.search(c)
         if not match:
-            match = self.rx_inv2.search(c)
+            match = self.ensure_search(self.rx_inv2, c)
         if match.group("serial") != "N/A":
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")

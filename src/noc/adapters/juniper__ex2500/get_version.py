@@ -25,9 +25,9 @@ class Script(BaseGetVersion[JuniperEX2500Profile]):
 
     def execute(self) -> GetVersion:
         v = self.cli("show sys-info", cached=True)
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         platform = match.group("platform")
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         r = {
             "vendor": "Juniper",
             "platform": platform,

@@ -38,7 +38,7 @@ class Script(BaseGetLLDPNeighbors[CiscoSMBProfile]):
         for i in t:
             local_if = i[0]
             v = self.cli(f"show lldp neighbors {local_if}")
-            match = self.rx_neighbor.search(v)
+            match = self.ensure_search(self.rx_neighbor, v)
             remote_chassis_id = match.group("remote_chassis_id")
             if is_ipv4(remote_chassis_id) or is_ipv6(remote_chassis_id):
                 # Actually networkAddress(4)

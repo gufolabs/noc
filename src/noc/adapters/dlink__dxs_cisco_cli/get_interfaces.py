@@ -145,7 +145,7 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
             iface = self.profile.convert_interface_name(iface)
             status = match.group("status")
 
-            match = self.rx_descr.search(s)
+            match = self.ensure_search(self.rx_descr, s)
             description = match.group("description")
             if iface in portchannel_members:
                 ai, _is_lacp = portchannel_members[iface]
@@ -189,15 +189,15 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
                 continue
             iface = self.profile.convert_interface_name(match.group("name"))
             status = match.group("status")
-            match = self.rx_ip.search(s)
+            match = self.ensure_search(self.rx_ip, s)
             ip = match.group("ip")
             if ip == "no ip address":
                 ip = "127.0.0.1/32"
-            match = self.rx_vlan.search(s)
+            match = self.ensure_search(self.rx_vlan, s)
             vlan = match.group("vlan")
             vlan_ids = [vlan]
             ip_list = [ip]
-            match = self.rx_mac_local.search(s)
+            match = self.ensure_search(self.rx_mac_local, s)
             mac = match.group("mac")
             match = self.rx_des.search(s)
             if match:

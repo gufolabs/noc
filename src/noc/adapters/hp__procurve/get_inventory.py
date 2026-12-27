@@ -34,7 +34,7 @@ class Script(BaseGetInventory[HPProCurveProfile]):
         except self.CLISyntaxError:
             v = self.scripts.get_version()
             return [{"type": "CHASSIS", "vendor": "HP", "part_no": v["platform"]}]
-        match = self.rx_chassis.search(v)
+        match = self.ensure_search(self.rx_chassis, v)
         r = [
             {
                 "type": "CHASSIS",
@@ -55,7 +55,7 @@ class Script(BaseGetInventory[HPProCurveProfile]):
             )
         t = parse_table(v, allow_wrap=True)
         for i in t:
-            match = self.rx_linecard.search(i[1])
+            match = self.ensure_search(self.rx_linecard, i[1])
             r.append(
                 {
                     "type": "LINECARD",

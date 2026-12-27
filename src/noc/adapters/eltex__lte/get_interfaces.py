@@ -148,7 +148,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
                             if ifname.startswith("port-channel"):
                                 iftype = "aggregated"
                                 c = self.cli(f"show channel-group hw {ifname}")
-                                match = self.rx_portchannel.search(c)
+                                match = self.ensure_search(self.rx_portchannel, c)
                                 portchannel_members.append(
                                     {
                                         "interface": ifname,
@@ -207,7 +207,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
                             break
                 with suppress(self.CLISyntaxError):
                     c = self.cli(f"show interfaces status {i['name']}")
-                    match = self.rx_status.search(c)
+                    match = self.ensure_search(self.rx_status, c)
                     i["oper_status"] = match.group("oper_status") == "up"
                     i["subinterfaces"][0]["oper_status"] = match.group("oper_status") == "up"
                     i["admin_status"] = match.group("oper_status") != "off"

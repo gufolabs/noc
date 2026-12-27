@@ -70,13 +70,13 @@ class Script(BaseGetSpanningTree[IskratelESCOMProfile]):
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
             return {"mode": "None", "instances": []}
-        match = self.rx_mode.search(v)
+        match = self.ensure_search(self.rx_mode, v)
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         if mode == "MSTP":
             with suppress(self.CLISyntaxError):
                 c = self.cli("show spanning-tree mst-configuration")
-                match = self.rx_mstp.search(c)
+                match = self.ensure_search(self.rx_mstp, c)
                 stp["configuration"] = {}
                 stp["configuration"]["MSTP"] = match.groupdict()
             for instanses in v.split("######"):
@@ -106,13 +106,13 @@ class Script(BaseGetSpanningTree[IskratelESCOMProfile]):
                     inst["bridge_id"] = inst["root_id"]
                     inst["interfaces"] = []
                 else:
-                    match = self.rx_inst2.search(v)
+                    match = self.ensure_search(self.rx_inst2, v)
                     inst = match.groupdict()
                     inst["id"] = 0
                     inst["interfaces"] = []
                 try:
                     c = self.cli("show spanning-tree mst-configuration")
-                    match = self.rx_vlans.search(c)
+                    match = self.ensure_search(self.rx_vlans, c)
                     inst["vlans"] = match.group("vlans")
                 except self.CLISyntaxError:
                     inst["vlans"] = "1-4094"

@@ -84,7 +84,7 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8000Profile]):
                         break
 
         v = self.cli("show ip interface")
-        match = self.rx_ip.search(v)
+        match = self.ensure_search(self.rx_ip, v)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
 
         i = {

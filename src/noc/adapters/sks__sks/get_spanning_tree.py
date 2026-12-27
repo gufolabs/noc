@@ -106,13 +106,13 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
             return {"mode": "None", "instances": []}
         match = self.rx_mode1.search(v)
         if not match:
-            match = self.rx_mode2.search(v)
+            match = self.ensure_search(self.rx_mode2, v)
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         if mode == "MSTP":
             with suppress(self.CLISyntaxError):
                 c = self.cli("show spanning-tree mst-configuration")
-                match = self.rx_mstp.search(c)
+                match = self.ensure_search(self.rx_mstp, c)
                 stp["configuration"] = {}
                 stp["configuration"]["MSTP"] = match.groupdict()
             for instanses in v.split("######"):
@@ -153,7 +153,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                         else:  # PVST ?
                             try:
                                 c = self.cli("show spanning-tree mst-configuration")
-                                match = self.rx_vlans.search(c)
+                                match = self.ensure_search(self.rx_vlans, c)
                                 inst["vlans"] = match.group("vlans")
                             except self.CLISyntaxError:
                                 inst["vlans"] = "1-4095"
@@ -167,7 +167,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                             inst["interfaces"] = []
                             inst["vlans"] = "1-4095"
                         else:
-                            match = self.rx_inst4.search(v)
+                            match = self.ensure_search(self.rx_inst4, v)
                             inst = match.groupdict()
                             inst["id"] = 0
                             inst["interfaces"] = []
@@ -182,9 +182,9 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                     iface["edge"] = False
                     inst["interfaces"].append(iface)
                 else:
-                    match = self.rx_port2.search(port)
                     if not port.strip().startswith("Port"):
                         continue
+                    match = self.ensure_search(self.rx_port2, port)
                     iface = match.groupdict()
                     iface["point_to_point"] = "auto ptop" in port
                     # iface["priority"] = \

@@ -75,21 +75,20 @@ class Script(BaseGetInventory[BrocadeIronWareProfile]):
         objects = []
         v = self.cli("show version", cached=True)
         media = self.cli("show media")
-        match = self.rx_hw.search(v)
-        if match:
-            objects.append(
-                {
-                    "builtin": False,
-                    "description": "Chassis",
-                    "number": 0,
-                    "part_no": match.group("platform"),
-                    "serial": "None",
-                    "vendor": "BROCADE",
-                    "type": "CHASSIS",
-                }
-            )
+        match = self.ensure_search(self.rx_hw, v)
+        objects.append(
+            {
+                "builtin": False,
+                "description": "Chassis",
+                "number": 0,
+                "part_no": match.group("platform"),
+                "serial": "None",
+                "vendor": "BROCADE",
+                "type": "CHASSIS",
+            }
+        )
         if "Turbo" in match.group("platform"):
-            match1 = self.rx_item_ti.search(v)
+            match1 = self.ensure_search(self.rx_item_ti, v)
             objects[0].update({"serial": match1.group("serial")})
             self.logger.debug(media)
             for match2 in media.splitlines():

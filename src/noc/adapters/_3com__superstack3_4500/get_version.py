@@ -39,11 +39,11 @@ class Script(BaseGetVersion[_3ComSuperStack34500Profile]):
         v = self.cli("display version", cached=True)
         match = self.rx_version.search(v)
         if not match:
-            match = self.rx_version2.search(v)
+            match = self.ensure_search(self.rx_version2, v)
         v = self.cli("display device", cached=True)
         match1 = self.rx_dev.search(v)
         if not match1:
-            match1 = self.rx_dev2.search(v)
+            match1 = self.ensure_search(self.rx_dev2, v)
         r = {
             "vendor": "3Com",
             "platform": match.group("platform"),

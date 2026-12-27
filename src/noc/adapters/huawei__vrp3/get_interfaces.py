@@ -57,10 +57,10 @@ class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
     def get_ma5103(self):
         interfaces = []
         v = self.cli("show mac-address")
-        match = self.rx_ma5103_mac.search(v)
+        match = self.ensure_search(self.rx_ma5103_mac, v)
         mac = MAC(match.group("mac"))
         v = self.cli("show atmlan ip-address 1")
-        match = self.rx_ma5103_ip.search(v)
+        match = self.ensure_search(self.rx_ma5103_ip, v)
         ip_address = f"{match.group('ip')}/{IPv4.netmask_to_len(match.group('mask'))}"
         iface = {
             "name": "mgmt",
@@ -153,7 +153,7 @@ class Script(BaseGetInterfaces[HuaweiVRP3Profile]):
         ip_address = f"{addr}/{IPv4.netmask_to_len(mask)}"
         with self.configure():
             c = self.cli("show nms")
-            match = self.rx_vlan.search(c)
+            match = self.ensure_search(self.rx_vlan, c)
             vlan = int(match.group("vlanid"))
         iface = {
             "name": "mgmt",

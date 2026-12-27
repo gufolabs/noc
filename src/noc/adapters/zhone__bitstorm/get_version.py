@@ -49,10 +49,9 @@ class Script(BaseGetVersion[ZhoneBitstormProfile]):
         platform = "Unknown"
         version = ""
         if "Paradyne DSLAM" in v or "Zhone DSLAM" in v:
-            match = self.rx_ver2.match(v)
-            if match:
-                platform = match.group("description")
-                platform = platform.split(";")[1].split(":")[1].strip()
+            match = self.ensure_match(self.rx_ver2, v)
+            platform = match.group("description")
+            platform = platform.split(";")[1].split(":")[1].strip()
             v = self.cli("show system status", cached=True)
             v = parse_table(v)
             for l in v:

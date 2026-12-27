@@ -52,7 +52,7 @@ class Script(BaseGetChassisID[ZyxelMSANProfile]):
                         "last_chassis_mac": match.group("mac"),
                     }
                 ]
-            match = self.rx_mac3.search(self.cli("statistics rstp"))
+            match = self.ensure_search(self.rx_mac3, self.cli("statistics rstp"))
             return [
                 {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
             ]

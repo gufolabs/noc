@@ -33,5 +33,5 @@ class Script(BaseGetChassisID[IskratelESCOMProfile]):
         match = self.rx_mac.search(v)
         if match:
             return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
-        match = self.rx_mac_oob.search(self.cli("show system unit 1", cached=True))
+        match = self.ensure_search(self.rx_mac_oob, self.cli("show system unit 1", cached=True))
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("oob")}

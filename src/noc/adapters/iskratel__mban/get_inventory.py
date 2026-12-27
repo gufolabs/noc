@@ -37,7 +37,7 @@ class Script(BaseGetInventory[IskratelMBANProfile]):
         c = self.cli("show board", cached=True)
         match = self.rx_inv1.search(c)
         if not match:
-            match = self.rx_inv2.search(c)
+            match = self.ensure_search(self.rx_inv2, c)
         lc = {
             "type": "LINECARD",
             "number": match.group("number"),

@@ -47,7 +47,7 @@ class Script(BaseGetInventory[NateksFlexGainProfile]):
     def execute(self) -> list[GetInventory]:
         r = []
         v = self.cli("show system inventory")
-        match = self.rx_chassis.search(v)
+        match = self.ensure_search(self.rx_chassis, v)
         r.append(
             {
                 "type": "CHASSIS",

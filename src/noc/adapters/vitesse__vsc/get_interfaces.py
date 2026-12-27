@@ -148,7 +148,7 @@ class Script(BaseGetInterfaces[VitesseVSCProfile]):
                 "tagged_vlans": [],
             }
             s = self.cli(f"show interface {ifname} switchport")
-            match1 = self.rx_switchport.search(s)
+            match1 = self.ensure_search(self.rx_switchport, s)
             if match1.group("mode") == "access":
                 sub["untagged_vlan"] = int(match1.group("access_vlan"))
             elif match1.group("mode") == "trunk":
@@ -169,7 +169,7 @@ class Script(BaseGetInterfaces[VitesseVSCProfile]):
             vlan_id = match.group("vlan")
             ll = self.cli(f"show interface vlan {vlan_id}")
             ifname = f"VLAN{vlan_id}"
-            match1 = self.rx_link.search(ll)
+            match1 = self.ensure_search(self.rx_link, ll)
             iface = {
                 "name": ifname,
                 "type": "SVI",

@@ -86,11 +86,11 @@ class Script(BaseGetVersion[ECIHiFOCuSProfile]):
     def execute_cli(self, **kwargs) -> GetVersion:
         try:
             c = self.cli("EXISTSH ALL")
-            match = self.rx_platform.search(c)
+            match = self.ensure_search(self.rx_platform, c)
             platform = match.group("platform")
         except self.CLISyntaxError as e:
             raise NotImplementedError from e
-        match = self.rx_ver.search(self.cli("ver"))
+        match = self.ensure_search(self.rx_ver, self.cli("ver"))
         version = match.group("version").strip()
         cardtype = match.group("cardtype").strip()
 

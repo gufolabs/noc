@@ -24,10 +24,10 @@ class Script(BaseGetVersion[CiscoWLCProfile]):
 
     def execute_cli(self, **kwargs) -> GetVersion:
         v = self.cli("show sysinfo")
-        match = rx_ver.search(v)
+        match = self.ensure_search(rx_ver, v)
         version = match.group("version")
         v = self.cli("show inventory")
-        match = rx_inv.search(v)
+        match = self.ensure_search(rx_inv, v)
         platform = match.group("platform")
         return {"vendor": "Cisco", "platform": platform, "version": version}
 

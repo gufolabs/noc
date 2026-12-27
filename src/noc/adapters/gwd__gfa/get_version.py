@@ -26,9 +26,9 @@ class Script(BaseGetVersion[GWDGFAProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show version", cached=True)
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         version = match.group("version")
-        match = self.rx_hardware.search(v)
+        match = self.ensure_search(self.rx_hardware, v)
 
         return {
             "vendor": "GWD",

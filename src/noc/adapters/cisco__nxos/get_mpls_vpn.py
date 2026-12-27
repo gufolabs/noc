@@ -40,9 +40,9 @@ class Script(BaseGetMPLSVPN[CiscoNXOSProfile]):
 
         v = self.cli("show vrf detail")
         for I in self.rx_line_split.split(v)[1:]:
-            match = self.rx_line_name.search(I)
+            match = self.ensure_search(self.rx_line_name, I)
             name = match.group("name")
-            match = self.rx_line_rd.search(I)
+            match = self.ensure_search(self.rx_line_rd, I)
             rd = match.group("rd")
 
             vpn = {

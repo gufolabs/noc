@@ -42,7 +42,7 @@ class Script(BaseGetChassisID[ZyxelDSLAMProfile]):
             except self.CLISyntaxError:
                 break
         if not r:
-            match = self.rx_mac2.search(self.cli("sys info show"))
+            match = self.ensure_search(self.rx_mac2, self.cli("sys info show"))
             return [
                 {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}
             ]

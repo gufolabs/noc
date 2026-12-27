@@ -35,9 +35,9 @@ class Script(BaseGetVersion[TPLinkT2600GProfile]):
 
     def execute_cli(self) -> GetVersion:
         ver = self.cli("show system-info", cached=True)
-        match = rx_platform.search(ver)
+        match = self.ensure_search(rx_platform, ver)
         platform = match.group("platform")
-        match = rx_version.search(ver)
+        match = self.ensure_search(rx_version, ver)
         version = match.group("version")
 
         return {"vendor": "TPLink", "platform": platform, "version": version}

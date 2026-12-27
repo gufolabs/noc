@@ -30,5 +30,5 @@ class Script(BaseGetChassisID[SKSSKSProfile]):
         match = self.rx_mac.search(c)
         if not match:
             c = self.cli("show system unit 1 ", cached=True)
-            match = self.rx_mac.search(c)
+            match = self.ensure_search(self.rx_mac, c)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

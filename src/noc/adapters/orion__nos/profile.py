@@ -84,7 +84,7 @@ class OrionNOSProfile(BaseProfile):
         if not match:
             match = self.rx_ver2.search(c)
             if not match:
-                match = self.rx_ver3.search(c)
+                match = self.ensure_search(self.rx_ver3, c)
         return match.groupdict()
 
     def get_port_count(self, script):

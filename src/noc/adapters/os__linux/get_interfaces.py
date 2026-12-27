@@ -38,7 +38,7 @@ class Script(BaseGetInterfaces[OSLinuxProfile]):
             # In a very rare situation
             if "does not exist" in ipdev:
                 continue
-            match = self.rx_iface.search(ipdev)
+            match = self.ensure_search(self.rx_iface, ipdev)
             ipmatch = self.rx_ip.search(ipdev)
             admin_status = True
             if match.group("admin_status") == "DOWN":

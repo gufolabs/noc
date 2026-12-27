@@ -173,7 +173,7 @@ class Script(BaseGetInterfaces[ZhoneBitstormProfile]):
             interfaces.append(iface)
 
         v = self.cli("show management out-of-band")
-        match = self.rx_outband.search(v)
+        match = self.ensure_search(self.rx_outband, v)
         iface = {
             "name": "mgmt_o",
             "type": "SVI",

@@ -41,12 +41,12 @@ class Script(BaseGetChassisID[H3CVRPProfile]):
             shift = 1
         try:
             v = self.cli("display stp")
-            match = self.rx_mac.search(v)
+            match = self.ensure_search(self.rx_mac, v)
             mac = match.group("id")
         except self.CLISyntaxError:
             try:
                 v = self.cli("display device manuinfo")
-                match = self.rx_mac1.search(v)
+                match = self.ensure_search(self.rx_mac1, v)
                 mac = match.group("id")
             except self.CLISyntaxError as e:
                 raise NotImplementedError from e

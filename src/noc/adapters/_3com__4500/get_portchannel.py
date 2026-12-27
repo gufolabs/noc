@@ -68,6 +68,7 @@ class Script(BaseGetPortchannel[_3Com4500Profile]):
                 match = self.rx_po.search(ll)
             if i == L:
                 break
+            assert match is not None
             port = "Po" + match.group("port")
             i += 1
             ll = data[i]

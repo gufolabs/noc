@@ -63,11 +63,11 @@ class Script(BaseGetInterfaces[ZhoneMXKProfile]):
         interfaces = []
         mac = ""
         v = self.cli("eeshow card a", cached=True)
-        match = self.rx_mac.search(v)
+        match = self.ensure_search(self.rx_mac, v)
         start_mac = match.group("mac")
         count_mac = match.group("count")
         v = self.cli("list ether")
-        match = self.rx_ether_count.search(v)
+        match = self.ensure_search(self.rx_ether_count, v)
         if int(count_mac) != int(match.group("count")):
             raise self.CLIOperationError
         ifcount = 0

@@ -34,7 +34,7 @@ class Script(BaseGetCDPNeighbors[ExtremeXOSProfile]):
         return port.strip()
 
     def execute(self) -> GetCDPNeighbors:
-        match = self.rx_dev_id.search(self.cli("show cdp"))
+        match = self.ensure_search(self.rx_dev_id, self.cli("show cdp"))
         device_id = match.group("device_id")
         if device_id == "System":  # DeviceID is System MAC
             device_id = self.rx_mac.search(self.cli("show switch", cached=True))

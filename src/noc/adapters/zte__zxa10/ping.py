@@ -42,5 +42,5 @@ class Script(BasePing[ZTEZXA10Profile]):
                 "avg": float(match.group("avg")),
                 "max": float(match.group("max")),
             }
-        match = self.rx_fail.search(v)
+        match = self.ensure_search(self.rx_fail, v)
         return {"success": int(match.group("success")), "count": int(match.group("count"))}

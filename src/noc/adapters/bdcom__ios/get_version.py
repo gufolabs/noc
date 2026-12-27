@@ -33,16 +33,16 @@ class Script(BaseGetVersion[BDCOMIOSProfile]):
 
     def execute(self) -> GetVersion:
         c = self.cli("show version", cached=True)
-        match = self.rx_platform.search(c)
+        match = self.ensure_search(self.rx_platform, c)
         platform = self.platforms[match.group("platform")]
-        match = self.rx_version.search(c)
+        match = self.ensure_search(self.rx_version, c)
         version = match.group("version")
-        match = self.rx_bootprom.search(c)
+        match = self.ensure_search(self.rx_bootprom, c)
         bootprom = match.group("bootprom")
-        match = self.rx_serial.search(c)
+        match = self.ensure_search(self.rx_serial, c)
         serial = match.group("serial")
         serial = serial.strip(",")
-        match = self.rx_hardware.search(c)
+        match = self.ensure_search(self.rx_hardware, c)
         hardware = match.group("hardware")
         return {
             "vendor": "BDCOM",

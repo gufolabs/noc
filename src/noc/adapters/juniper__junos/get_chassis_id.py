@@ -47,7 +47,7 @@ class Script(BaseGetChassisID[JuniperJUNOSProfile]):
                 macs.append([f, t])
         # Found in some oldest switches
         if not macs and self.rx_range2.search(v):
-            match = self.rx_range2.search(v)
+            match = self.ensure_search(self.rx_range2, v)
             base = match.group("mac")
             count = int(match.group("count"))
             if MAC(base):

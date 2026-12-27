@@ -339,7 +339,7 @@ class Script(BaseGetInterfaces[OrionNOSProfile]):
                     sub["description"] = i["descr"].strip()
                     break
             s = self.cli(f"show interface port {ifname} switchport")
-            match1 = self.rx_switchport.search(s)
+            match1 = self.ensure_search(self.rx_switchport, s)
             if match1.group("mode") == "access":
                 sub["untagged_vlan"] = int(match1.group("access_vlan"))
             elif match1.group("mode") == "trunk":

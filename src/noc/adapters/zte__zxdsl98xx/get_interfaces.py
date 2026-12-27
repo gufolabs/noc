@@ -159,7 +159,7 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
                 raise self.NotSupportedError
         with suppress(self.CLISyntaxError):
             v = self.cli("show ip host")
-            match = self.rx_ip_host.search(v)
+            match = self.ensure_search(self.rx_ip_host, v)
             ip = match.group("ip")
             mask = match.group("mask")
             ip_address = f"{ip}/{IPv4.netmask_to_len(mask)}"
@@ -216,7 +216,7 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
                         "subinterfaces": [],
                     }
                     v = self.cli(f"show atm pvc interface {ifname}")
-                    match1 = self.rx_pvc.search(v)
+                    match1 = self.ensure_search(self.rx_pvc, v)
                     i["subinterfaces"] = [
                         {
                             "name": f"{ifname}/{'1'}",
@@ -286,9 +286,9 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
                     interfaces.append(i)
                 match = self.rx_ether_type.search(v)
                 if match:
-                    match = self.rx_if_admin_status.search(v)
+                    match = self.ensure_search(self.rx_if_admin_status, v)
                     admin_status = match.group("status") == "enable"
-                    match = self.rx_if_oper_status.search(v)
+                    match = self.ensure_search(self.rx_if_oper_status, v)
                     oper_status = match.group("status") == "up"
                     i = {
                         "name": ifname,
@@ -309,7 +309,7 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
                         ],
                     }
                     v = self.cli(f"show interface {ifname} vlan-config")
-                    match = self.rx_ether_vlan.search(v)
+                    match = self.ensure_search(self.rx_ether_vlan, v)
                     if match.group("tagged").strip():
                         i["subinterfaces"][0]["tagged_vlans"] = self.expand_rangelist(
                             match.group("tagged").strip()
@@ -322,9 +322,9 @@ class Script(BaseGetInterfaces[ZTEZXDSL98xxProfile]):
                     interfaces.append(i)
                 match = self.rx_adsl_type.search(v)
                 if match:
-                    match = self.rx_if_admin_status.search(v)
+                    match = self.ensure_search(self.rx_if_admin_status, v)
                     admin_status = match.group("status") == "enable"
-                    match = self.rx_if_oper_status.search(v)
+                    match = self.ensure_search(self.rx_if_oper_status, v)
                     oper_status = match.group("status") == "up"
                     i = {
                         "name": ifname,

@@ -25,7 +25,7 @@ class Script(BaseGetVersion[MellanoxOnyxProfile]):
 
     def execute_cli(self) -> GetVersion:
         v = self.cli("show inventory", cached=True)
-        match = self.rx_platform.search(v)
+        match = self.ensure_search(self.rx_platform, v)
         r = {
             "vendor": "Mellanox",
             "platform": match.group("platform"),
@@ -35,6 +35,6 @@ class Script(BaseGetVersion[MellanoxOnyxProfile]):
             },
         }
         v = self.cli("show version", cached=True)
-        match = self.rx_version.search(v)
+        match = self.ensure_search(self.rx_version, v)
         r["version"] = match.group("version")
         return r
