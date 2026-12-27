@@ -190,10 +190,12 @@ class ReportEngine:
             fields = set(fields)
         else:
             fields: set[str] = set()
-            for name, bf in template.bands_format.items():
-                if not bf.columns or name == HEADER_BAND:
-                    continue
-                fields |= {c.name for c in bf.columns if c is not None}
+            bands_format = template.bands_format
+            if bands_format:
+                for name, bf in bands_format.items():
+                    if not bf.columns or name == HEADER_BAND:
+                        continue
+                    fields |= {c.name for c in bf.columns if c is not None}
         r = defaultdict(list)
         for f in fields:
             f, *ds = f.split(".")

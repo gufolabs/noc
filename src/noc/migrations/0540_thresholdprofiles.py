@@ -7,6 +7,7 @@
 
 # Python modules
 import itertools
+from typing import Any
 
 # Third-party modules
 import bson
@@ -46,7 +47,7 @@ class Migration(BaseMigration):
                     assert tp, "Broken threshold profile"
                     tp["_id"] = tp_id
                 else:
-                    tp = {"_id": tp_id}
+                    tp: dict[str, Any] = {"_id": tp_id}
                 # Fill profile
                 tp["name"] = f"ip-{int(next(current)):05}-{int(n):03}"
                 tp["description"] = (

@@ -127,6 +127,9 @@ class ModelInterface(
                 msg = f"Unknown interface '{interface}'"
                 raise ModelDataError(msg)
             a = mi.get_attr(item["attr"])
+            if a is None:
+                msg = f"Unknown attribute '{item['attr']}'"
+                raise ModelDataError(msg)
             vv = item["value"]
             if a.type == "strlist":
                 if isinstance(vv, str):

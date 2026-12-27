@@ -38,7 +38,7 @@ class Favorites(ModelIdMixin, Document):
     favorites = ListField()
 
     def __str__(self) -> str:
-        return f"{self.user.username}:{self.app}"
+        return f"{self.user.username if self.user else None}:{self.app}"
 
     @classmethod
     def add_item(cls, user: User, app_id: str, item: Any) -> None:
@@ -68,8 +68,10 @@ class Favorites(ModelIdMixin, Document):
     @classmethod
     def remove_item(cls, user: User, app_id: str, item: Any) -> None:
         fv = Favorites.objects.filter(user=user.id, app=app_id).first()
+        if fv is None:
+            return
         fi = list(fv.favorites) or []
-        if fv and item and item in fi:
+        if item and item in fi:
             logger.info("Resetting favorite item %s@%s for user %s", item, app_id, user.username)
             fi.remove(item)
             fv.favorites = fi

@@ -313,6 +313,9 @@ class Job:
         # Validate inputs
         if req.inputs:
             action: type[BaseAction] | None = action_loader.get(req.action)
+            if action is None:
+                msg = f"Action not found: {req.action}"
+                raise ValueError(msg)
             seen_inputs: set[str] = set()
             for i in req.inputs:
                 if not i.is_kv:

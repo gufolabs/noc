@@ -60,6 +60,7 @@ class MetricActionItem(EmbeddedDocument):
         self.metric_action_params = ma_params
 
     def get_config(self, rule_id: str) -> GraphConfig:
+        fm_pool = Pool.get_default_fm_pool()
         return GraphConfig(
             nodes=[
                 NodeItem(
@@ -73,7 +74,7 @@ class MetricActionItem(EmbeddedDocument):
                         "{{alarm_class}}:{{';'.join(labels)}}",
                         "error_text_template": None,
                         "thresholds": [t.get_config() for t in self.thresholds],
-                        "pool": Pool.get_default_fm_pool().name,
+                        "pool": fm_pool.name if fm_pool else None,
                         "vars": [
                             VarItem(name="rule", value=str(rule_id)),
                             VarItem(name="metric", value=str(self.metric_type.name)),

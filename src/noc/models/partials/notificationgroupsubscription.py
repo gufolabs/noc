@@ -68,7 +68,7 @@ class NotificationGroupSubscription(ModelIdMixin, NOCModel):
                 continue
             mid, oid = w.split(":")
             model = get_model(mid)
-            w = model.get_by_id(oid)
+            w = model.get_by_id(oid)  # ty: ignore[missing-union-attribute]
             if w:
                 r.append(w)
         return r

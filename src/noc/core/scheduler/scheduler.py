@@ -464,7 +464,7 @@ class Scheduler:
             return  # Nothing to apply
         t0 = perf_counter()
         try:
-            r = self.collection.bulk_write(ops)
+            r = self.get_collection().bulk_write(ops)
             dt = perf_counter() - t0
             self.logger.info(
                 "%d bulk operations complete in %dms: inserted=%d, updated=%d, removed=%d",

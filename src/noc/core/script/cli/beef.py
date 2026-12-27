@@ -24,6 +24,7 @@ class BeefStream(TelnetStream):
         self.cli = None
 
     async def connect(self, address: str, port: int | None = None):
+        assert self.cli is not None
         self.beef = self.cli.script.request_beef()
         if not self.beef:
             # Connection refused
@@ -40,6 +41,8 @@ class BeefStream(TelnetStream):
                 return data
 
     async def write(self, data: bytes, raw: bool = False) -> None:
+        assert self.cli is not None
+        assert self.beef is not None
         try:
             self.read_buffer += list(self.beef.iter_cli_reply(data))
         except KeyError:
@@ -53,6 +56,7 @@ class BeefStream(TelnetStream):
         pass
 
     async def enter_state(self, state) -> None:
+        assert self.beef is not None
         self.read_buffer += list(self.beef.iter_fsm_state_reply(state))
         self.read_event.set()
 

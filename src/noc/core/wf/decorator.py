@@ -445,8 +445,9 @@ def wipe(model_id: str, oid) -> None:
     if not o:
         logger.info("[%s:%s] Object is not found. End..", model_id, oid)
         return
-    if not o.state.is_wiping:
-        logger.info("[%s] Object state: %s is not enable wiping. End..", o, o.state)
+    state = o.state  # ty: ignore[missing-union-attribute]
+    if not state.is_wiping:
+        logger.info("[%s] Object state: %s is not enable wiping. End..", o, state)
         return
     logger.info("[%s] Delete...", oid)
     try:
@@ -460,7 +461,7 @@ def wipe(model_id: str, oid) -> None:
         o.delete()
     except Exception as e:
         logger.error("[%s] Error when wipe: %s", o, str(e))
-        Job.retry_after(o.state.ttl or 600)
+        Job.retry_after(state.ttl or 600)
 
 
 def wipe_alarm(model_id: str, oid) -> None:

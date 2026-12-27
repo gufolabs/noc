@@ -117,4 +117,6 @@ class ProtocolVariant:
                 f"{self.protocol.discriminator}::{self.discriminator or self.protocol.discriminator_default}"
             )
         ds = self.protocol.get_discriminator_source(self.data)
+        if ds is None:
+            return None
         return ds.get_discriminator_instance(self.discriminator)

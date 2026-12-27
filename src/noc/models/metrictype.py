@@ -155,7 +155,7 @@ class MetricType(
             "field_type": self.field_type,
             "description": self.description,
             "measure": self.measure,
-            "units__code": self.units.code,
+            "units__code": self.units.code if self.units else None,
             "scale__code": self.scale.code,
         }
         if self.collector_mappings:

@@ -189,7 +189,7 @@ class Agent(
         """Return MetricConfig for Target service"""
         from .sensor import Sensor
 
-        if not agent.state.is_productive:
+        if not agent.state or not agent.state.is_productive:
             return {}
         r = {
             "type": "agent",

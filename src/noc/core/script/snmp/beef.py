@@ -48,6 +48,7 @@ class BeefSNMPSocket:
         # NOC modules
         from noc.core.snmp.ber import BERDecoder, BEREncoder
 
+        assert self.logger is not None
         pdu = BERDecoder().parse_sequence(data)[0]
         self.logger.info("SNMP REQUEST: %r", pdu)
         version = pdu[0]
@@ -99,6 +100,7 @@ class BeefSNMPSocket:
         Returns:
             error_status, error_index, varbinds
         """
+        assert self.script is not None
         beef = self.script.request_beef()
         r = []
         err_status = NO_ERROR
@@ -123,6 +125,7 @@ class BeefSNMPSocket:
         Returns:
             error_status, error_index, varbinds
         """
+        assert self.script is not None
         beef = self.script.request_beef()
         err_status = NO_ERROR
         err_index = 0
@@ -147,6 +150,7 @@ class BeefSNMPSocket:
         Returns:
             error_status, error_index, varbinds
         """
+        assert self.script is not None
         beef = self.script.request_beef()
         r = []
         err_status = NO_ERROR

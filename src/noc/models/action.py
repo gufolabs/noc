@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 import threading
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import suppress
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -131,6 +131,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
     ) -> Iterable[tuple[Any, dict[str, Any], dict[str, Any]]]:
         """Apply action to topology"""
         ports = {}
+        constraints = constraints or {}
         mo_c, c_ports = constraints.get("managed_object"), set()
         for n in topology.G.nodes.values():
             if not mo_c or n["mo"] == mo_c:
@@ -219,7 +220,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
 
     def iter_configs(
         self, profile, match_ctx, **kwargs
-    ) -> tuple[ActionCommandConfig, dict[str, Any], dict[str, Any]]:
+    ) -> Iterator[tuple[ActionCommandConfig, dict[str, Any], dict[str, Any]]]:
         """Iterate over Action Commands Configurations"""
         # ActionSet First
         ctx = {}
@@ -309,7 +310,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
         if not self.handler:
             raise ValueError
         h = get_handler(self.handler)
-        req: JobRequest | None = h(obj, **kwargs)
+        req = h(obj, **kwargs)
         req.submit()
 
     def get_execute_commands(self, managed_object, **kwargs) -> tuple[str, bool]:

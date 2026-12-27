@@ -93,8 +93,9 @@ class EscalationItem(EmbeddedDocument):
 
     def get_key(self, tt_system: str | None = None) -> str:
         if self.member == EscalationMember.TT_SYSTEM:
-            tt_system = tt_system or self.tt_system.id
-            return str(tt_system)
+            tt_system = tt_system or (str(self.tt_system.id) if self.tt_system else None)
+            # Unresolvable tt_system: return empty key (no-escalation miss)
+            return tt_system or ""
         if self.member == EscalationMember.NOTIFICATION_GROUP:
             return str(self.notification_group.id)
         return ""

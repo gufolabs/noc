@@ -48,6 +48,9 @@ class ReportDiscoveryLinks(ReportSource):
     def get_data(self, request=None, **kwargs) -> list[Band]:
         data = []
         ds = data_source_loader.get("managedobjectds")
+        if ds is None:
+            msg = "managedobjectds data source is not available"
+            raise ValueError(msg)
         sql = pl.SQLContext()
         r = ds.query_sync(fields=["pool", "status", "enable_ping", "enable_box", "link_count"])
         sql.register("mo", r.lazy())
@@ -70,6 +73,8 @@ class ReportDiscoveryLinks(ReportSource):
             if not row["all"]:
                 continue
             pool = Pool.get_by_name(row["pool"])
+            if pool is None:
+                continue
             rows = []
             for x, condition in [
                 ("all", ""),

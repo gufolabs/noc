@@ -283,7 +283,7 @@ class User(ModelIdMixin, ModelByIdMixin, NOCModel):
             List of (method, params)
         """
         now = dt.datetime.now()
-        return [c for c in self.contacts if c.time_pattern.match(now)]
+        return [c for c in self.contacts if c.time_pattern and c.time_pattern.match(now)]
 
     def get_full_name(self) -> str:
         """

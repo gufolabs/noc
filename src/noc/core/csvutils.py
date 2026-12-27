@@ -71,7 +71,7 @@ def get_model_fields(model):
             if isinstance(document, str):
                 document = get_model(document)
             k = document._meta["id_field"]
-            for ff, fi in document._fields.items():
+            for ff, fi in document._fields.items():  # ty: ignore[missing-union-attribute]
                 if fi.name != k and fi.unique and fi.name not in IGNORED_FIELDS:
                     k = fi.name
                     break
@@ -113,7 +113,7 @@ def csv_export(model, queryset=None, first_row_only=False):
             }:
                 row.append(",".join(v))
             elif f == "vendor" and getattr(v, "code", None):
-                row += v.code
+                row.append(getattr(v, "code", None))
             elif rel is None or not v:
                 row.append(v)
             else:

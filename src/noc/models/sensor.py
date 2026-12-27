@@ -354,7 +354,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
                             self.managed_object.effective_labels or [],
                             "expose_metric",
                         ),
-                        "_units": {"value": mt.units.code},
+                        "_units": {"value": mt.units.code if mt.units else None},
                         mt.field_name: value,
                     }
                 )

@@ -37,4 +37,9 @@ class CoveredBuilding(ModelIdMixin, Document):
     homes = IntField()
 
     def __str__(self) -> str:
-        return f"{self.coverage.name} {self.building.primary_address.display_ru()}"
+        coverage_name = self.coverage.name if self.coverage else ""
+        building = self.building
+        address = (
+            building.primary_address.display_ru() if building and building.primary_address else ""
+        )
+        return f"{coverage_name} {address}"

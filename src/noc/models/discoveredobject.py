@@ -35,7 +35,7 @@ from pymongo import UpdateOne
 
 # NOC modules
 from noc.config import config
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.model.decorator import on_delete_check
 from noc.core.model.mixins.bi.base import bi_hash
 from noc.core.model.mixins.bi.document import DocumentBiSyncMixin
@@ -177,7 +177,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             labels += list(Label.merge_labels(self.extra_labels.values()))
         if not changed and set(self.effective_labels or []) == set(labels):
             return
-        self.address_bin = IP.prefix(self.address).d
+        p = IP.prefix(self.address)
+        self.address_bin = p.d if isinstance(p, IPv4) else None
         self.is_dirty = True  # if data changed
         self.hostname = data.get("hostname")
         self.description = data.get("description")
@@ -212,6 +213,8 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             return False
         now = dt.date.today()
         ts = ts or self.last_seen
+        if ts is None:
+            return False
         return (now - ts.date()).seconds > self.rule.expired_ttl
 
     def change_rule(self, rule) -> None:
@@ -609,20 +612,24 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
 
         duplicate_keys = {self.address_bin}
         if address and address != self.address:
-            duplicate_keys.add(IP.prefix(address).d)
+            p = IP.prefix(address)
+            if isinstance(p, IPv4):
+                duplicate_keys.add(p.d)
         if hostname or self.hostname:
             duplicate_keys.add(bi_hash(hostname or self.hostname))
         # pool = self.pool
         if managed_object:
             # pool = managed_object.pool
-            duplicate_keys.add(IP.prefix(managed_object.address).d)
+            p = IP.prefix(managed_object.address)
+            if isinstance(p, IPv4):
+                duplicate_keys.add(p.d)
             for d in SubInterface._get_collection().find(
                 {"managed_object": managed_object.id, "ipv4_addresses": {"$exists": True}},
                 {"ipv4_addresses": 1},
             ):
                 for a in d.get("ipv4_addresses", []):
                     ip = IP.prefix(a)
-                    if ip.is_loopback:
+                    if not isinstance(ip, IPv4) or ip.is_loopback:
                         continue
                     duplicate_keys.add(ip.d)
         return DiscoveredObject.objects.filter(
@@ -677,7 +684,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             ):
                 for a in d.get("ipv4_addresses", []):
                     ip = IP.prefix(a)
-                    if ip.is_loopback:
+                    if isinstance(ip, IPv4) and ip.is_loopback:
                         continue
                     addresses.add(ip.address)
             q |= m_q(address__in=addresses)

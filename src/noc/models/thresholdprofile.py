@@ -109,12 +109,16 @@ class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Documen
                 "$collection": self._json_collection.name,
                 "uuid": str(self.uuid),
                 "description": self.description,
-                "umbrella_filter_handler__handler": self.umbrella_filter_handler.handler,
+                "umbrella_filter_handler__handler": (
+                    self.umbrella_filter_handler.handler if self.umbrella_filter_handler else None
+                ),
                 "window_type": self.window_type,
                 "window": self.window,
                 "window_function": self.window_function,
                 "window_config": self.window_config,
-                "value_handler__handler": self.value_handler.handler,
+                "value_handler__handler": self.value_handler.handler
+                if self.value_handler
+                else None,
                 "thresholds": [thrh.to_json() for thrh in self.thresholds],
             },
             order=["name", "uuid", "thresholds"],

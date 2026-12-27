@@ -273,7 +273,7 @@ class ValueType(enum.Enum):
         m = get_model(m)
         # Get component?
         if is_document(m) or isinstance(self.value, int):
-            return m.get_by_id(self.value)
+            return m.get_by_id(self.value)  # ty: ignore[missing-union-attribute]
         if isinstance(self.value, str) and self.value.isdigit():
-            return m.get_by_id(int(self.value))
-        return m.get_by_name(self.value)
+            return m.get_by_id(int(self.value))  # ty: ignore[missing-union-attribute]
+        return m.get_by_name(self.value)  # ty: ignore[missing-union-attribute]

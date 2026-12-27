@@ -35,7 +35,7 @@ from pymongo import ReadPreference, UpdateOne
 from noc.config import config
 from noc.core.change.decorator import change
 from noc.core.checkers.base import Check
-from noc.core.ip import IP
+from noc.core.ip import IP, IPv4
 from noc.core.model.decorator import on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.model_id.base import ModelIdMixin
@@ -478,8 +478,14 @@ class ServiceInstance(ModelIdMixin, DocumentByIdMixin, Document):
             processed.add(a.address)
         # New Addresses
         for a in set(addresses) - set(processed):
+            p = IP.prefix(a)
             new_addresses.append(
-                AddressItem(address=a, address_bin=IP.prefix(a).d, sources=[source], pool=pool),
+                AddressItem(
+                    address=a,
+                    address_bin=p.d if isinstance(p, IPv4) else None,
+                    sources=[source],
+                    pool=pool,
+                ),
             )
             changed |= True
         self.addresses = new_addresses

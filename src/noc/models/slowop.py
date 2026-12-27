@@ -51,6 +51,7 @@ class SlowOp(ModelIdMixin, Document):
     @classmethod
     def submit(cls, fn, app_id=None, user=None, *args, **kwargs):
         def on_complete(f) -> None:
+            assert so is not None
             logger.debug("Completion slow operation %s", so.id)
             if f.exception():
                 so.status = cls.STATUS_FAILED
@@ -58,10 +59,14 @@ class SlowOp(ModelIdMixin, Document):
                     f.result()
                 except Exception:
                     error_report()
-                so.pickled_result = dumps(f.exception(), HIGHEST_PROTOCOL)
+                so.pickled_result = dumps(  # ty: ignore[invalid-assignment]
+                    f.exception(), HIGHEST_PROTOCOL
+                )
             else:
                 so.status = cls.STATUS_COMPLETE
-                so.pickled_result = dumps(f.result(), HIGHEST_PROTOCOL)
+                so.pickled_result = dumps(  # ty: ignore[invalid-assignment]
+                    f.result(), HIGHEST_PROTOCOL
+                )
             so.duration = time.time() - t0
             so.save()
 

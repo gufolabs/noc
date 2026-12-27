@@ -35,7 +35,7 @@ from noc.core.confdb.collator.typing import PathItem, PortItem
 from noc.core.copy import deep_merge
 from noc.core.defer import call_later
 from noc.core.deprecations import RemovedInNOC2501Warning
-from noc.core.discriminator import discriminator
+from noc.core.discriminator import OduDiscriminator, discriminator
 from noc.core.gridvcs.manager import GridVCSField
 from noc.core.middleware.tls import get_user
 from noc.core.model.decorator import on_delete_check, on_save
@@ -514,6 +514,11 @@ class Object(
                         continue
                     if not pd or not lpd:
                         # Not supported discriminators
+                        continue
+                    if not isinstance(pd, OduDiscriminator) or not isinstance(
+                        lpd, OduDiscriminator
+                    ):
+                        # Crossing proposals are only defined for ODU discriminators
                         continue
                     # remove discriminators from crossing
                     if c.cross == "o":

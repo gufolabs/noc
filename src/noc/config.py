@@ -1416,6 +1416,8 @@ class Config(BaseConfig):
         """
         now = dt.datetime.now(dt.UTC)
         offset = now.astimezone(self.timezone).utcoffset()
+        if offset is None:
+            return 0
         return int(offset.total_seconds())
 
     @staticmethod

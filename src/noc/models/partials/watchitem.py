@@ -74,7 +74,8 @@ class WatchItem(EmbeddedDocument):
                 AlarmEscalation.watch_alarm(**self.get_args(alarm, is_clear))
             case Effect.NOTIFICATION_GROUP:
                 ng = NotificationGroup.get_by_id(int(self.key))
-                ng.notify(**self.get_args(alarm, is_clear))
+                if ng:
+                    ng.notify(**self.get_args(alarm, is_clear))
             case Effect.SUBSCRIPTION:
                 u = User.get_by_id(int(self.key))
                 NotificationGroup.notify_user(

@@ -710,8 +710,9 @@ class Service(
     @property
     def alarms_stream_and_partition(self) -> tuple[str, int]:
         fm_pool = Pool.get_default_fm_pool()
-        slots = config.get_slot_limits(f"correlator-{fm_pool}") or 1
-        return f"dispose.{fm_pool.name}", self.bi_id % slots
+        pool_name = fm_pool.name if fm_pool else "default"
+        slots = config.get_slot_limits(f"correlator-{pool_name}") or 1
+        return f"dispose.{pool_name}", self.bi_id % slots
 
     @property
     def message_meta(self) -> dict[MessageMeta, Any]:

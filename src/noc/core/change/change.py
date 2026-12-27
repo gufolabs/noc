@@ -80,7 +80,7 @@ def on_change(
         if op == "delete":
             item = None
         else:
-            item = model_cls.get_by_id(item_id)
+            item = model_cls.get_by_id(item_id)  # ty: ignore[missing-union-attribute]
             if not item:
                 logger.error("[%s|%s] Missed item. Skipping", model_id, item_id)
                 return
@@ -207,4 +207,6 @@ def apply_reactions(changes: list[dict[str, Any]]) -> None:
             item = ChangeItem.from_dict(item)
             for rule_id in item.affected_rules or []:
                 rule = ReactionRule.get_by_id(rule_id)
+                if rule is None:
+                    continue
                 rule.run(item.instance, domains=item.domains)
